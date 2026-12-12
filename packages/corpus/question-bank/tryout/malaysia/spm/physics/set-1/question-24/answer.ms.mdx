@@ -1,28 +1,20 @@
-# Tekanan sama dan isi padu sama
+# Diberi
 
-Prinsip Pascal menyatakan **tekanan dipindahkan sama rata ke seluruh cecair**, jadi daya berkadar dengan luas keratan rentas. Cecair juga tidak boleh dimampatkan, jadi isi padu yang ditolak oleh omboh kecil sama dengan isi padu yang mengangkat omboh besar.
+Luas omboh kecil ialah <InlineMath math="0.0020\text{ m}^2" /> dan luas omboh besar <InlineMath math="0.10\text{ m}^2" />. **Daya <InlineMath math="150\text{ N}" /> menolak omboh kecil ke bawah sejauh <InlineMath math="20\text{ cm}" />**. Ambil <InlineMath math="g=10\text{ m s}^{-2}" /> dan abaikan geseran.
 
-Tolak omboh kecil dalam makmal. Tekanan sama di seluruh minyak, jadi daya bertambah mengikut nisbah luas manakala jarak naik berkurang mengikut nisbah yang sama.
+# Ditanya
 
-<HydraulicJackLab
-  title={<>Jek hidraulik</>}
-  description={<>Omboh <InlineMath math="0.0020\text{ m}^2" /> dan <InlineMath math="0.10\text{ m}^2" />, dengan <InlineMath math="150\text{ N}" /> menolak omboh kecil ke bawah <InlineMath math="20\text{ cm}" />.</>}
-  labels={{
-    force: <>Daya pada omboh kecil</>,
-    forceName: "Daya pada omboh kecil",
-    lifted: <>Daya pada omboh besar</>,
-    mass: <>Jisim diangkat</>,
-    pressure: <>Tekanan dalam minyak</>,
-    rise: <>Omboh besar naik</>,
-    viewLabel: "Jek hidraulik",
-  }}
-  force={150}
-  largeArea={0.1}
-  smallArea={0.002}
-  stroke={20}
-/>
+Jisim maksimum yang boleh diangkat oleh omboh besar dan jarak omboh besar itu naik.
 
-Tandakan tekanan yang dikongsi pada jek itu. Tekanan <InlineMath math="75{,}000\text{ Pa}" /> yang sama menolak kedua-dua omboh, jadi daya bertambah mengikut luas, manakala isi padu cecair yang berpindah kekal sama.
+# Penyelesaian
+
+Seorang mekanik mengepam pemegang kecil jek berkali-kali untuk menaikkan sebuah kereta beberapa sentimeter sahaja. Jek itu **menukar jarak kepada daya**, iaitu tolakan kecil sepanjang langkah yang jauh menjadi tolakan besar sepanjang langkah yang pendek.
+
+> Tekanan pada kedua-dua omboh sama, dan isi padu cecair yang keluar dari silinder kecil sama dengan isi padu yang masuk ke silinder besar.
+
+## Daya pada omboh besar
+
+Rajah di bawah menandakan tekanan yang dikongsi oleh kedua-dua omboh. Baca tekanan itu pada omboh kecil, kemudian bawa nilai yang sama ke omboh besar.
 
 <MathVisual
   title={<>Satu tekanan pada kedua-dua omboh</>}
@@ -55,15 +47,60 @@ Tandakan tekanan yang dikongsi pada jek itu. Tekanan <InlineMath math="75{,}000\
   }}
 />
 
+**Satu tekanan bertindak pada kedua-dua omboh**, jadi daya pada setiap omboh bertambah mengikut luasnya. Cari tekanan daripada omboh kecil, darabkan dengan luas omboh besar, kemudian bahagikan dengan <InlineMath math="g" /> untuk mendapatkan jisim.
+
 <BlockMath math="\begin{aligned}
-F_2&=F_1\cdot\frac{A_2}{A_1}=150\times\frac{0.10}{0.0020}=7500\text{ N}\ \Rightarrow\ m=\frac{7500}{10}=750\text{ kg}\\
-d_2&=d_1\cdot\frac{A_1}{A_2}=20\times\frac{0.0020}{0.10}=0.40\text{ cm}
+P&=\frac{F_1}{A_1}=\frac{150}{0.0020}=75{,}000\text{ Pa}\\
+F_2&=PA_2=75{,}000\times0.10=7500\text{ N}\\
+m&=\frac{F_2}{g}=\frac{7500}{10}=750\text{ kg}
 \end{aligned}" />
 
-Daya diperbesar <InlineMath math="50" /> kali, tetapi jarak dikecilkan <InlineMath math="50" /> kali, jadi kerja pada kedua-dua omboh sama, <InlineMath math="150\times0.20=7500\times0.0040=30\text{ J}" />. Jadi, omboh besar boleh mengangkat <InlineMath math="750\text{ kg}" /> dan naik <InlineMath math="0.40\text{ cm}" />.
+Omboh besar menolak dengan daya <InlineMath math="50" /> kali ganda kerana luasnya <InlineMath math="50" /> kali lebih besar.
 
-# Kenapa pilihan lain salah
+## Jarak omboh besar naik
 
-- Naik <InlineMath math="20\text{ cm}" /> menganggap kedua-dua omboh bergerak sama jauh, sedangkan **isi padu cecair yang berpindah adalah sama**, bukan jaraknya.
-- <InlineMath math="7500\text{ kg}" /> menggunakan daya <InlineMath math="7500\text{ N}" /> sebagai jisim tanpa membahaginya dengan <InlineMath math="g" />.
-- <InlineMath math="0.30\text{ kg}" /> dengan <InlineMath math="1000\text{ cm}" /> menyongsangkan nisbah luas dalam kedua-dua langkah.
+Minyak tidak boleh dimampatkan, jadi **isi padu yang ditolak keluar** dari silinder kecil memenuhi silinder besar. Luas yang besar hanya memerlukan kenaikan yang kecil untuk menampung isi padu itu.
+
+<BlockMath math="\begin{aligned}
+A_1d_1&=A_2d_2\\
+d_2&=\frac{A_1d_1}{A_2}=\frac{0.0020\times20}{0.10}=0.40\text{ cm}
+\end{aligned}" />
+
+Daya bertambah <InlineMath math="50" /> kali ganda manakala jarak berkurang <InlineMath math="50" /> kali ganda. Kerja yang dilakukan pada kedua-dua omboh mengesahkan bahawa tiada tenaga yang tercipta.
+
+<BlockMath math="\begin{aligned}
+W_1&=F_1d_1=150\times0.20=30\text{ J}\\
+W_2&=F_2d_2=7500\times0.0040=30\text{ J}
+\end{aligned}" />
+
+Gerakkan peluncur daya dalam makmal di bawah dan perhatikan tekanan, jisim yang diangkat dan kenaikan omboh besar.
+
+<HydraulicJackLab
+  title={<>Jek hidraulik</>}
+  description={<>Omboh <InlineMath math="0.0020\text{ m}^2" /> dan <InlineMath math="0.10\text{ m}^2" />, dengan <InlineMath math="150\text{ N}" /> menolak omboh kecil ke bawah <InlineMath math="20\text{ cm}" />.</>}
+  labels={{
+    force: <>Daya pada omboh kecil</>,
+    forceName: "Daya pada omboh kecil",
+    lifted: <>Daya pada omboh besar</>,
+    mass: <>Jisim diangkat</>,
+    pressure: <>Tekanan dalam minyak</>,
+    rise: <>Omboh besar naik</>,
+    viewLabel: "Jek hidraulik",
+  }}
+  force={150}
+  largeArea={0.1}
+  smallArea={0.002}
+  stroke={20}
+/>
+
+Tekanan dan jisim yang diangkat berubah mengikut tolakan, tetapi **kenaikan kekal <InlineMath math="0.40\text{ cm}" />**, kerana kenaikan hanya bergantung pada langkah omboh kecil dan kedua-dua luas.
+
+## Silap antara daya dengan jarak
+
+- Kenaikan <InlineMath math="20\text{ cm}" /> menganggap kedua-dua omboh bergerak sama jauh, sedangkan yang sama ialah **isi padu cecair yang berpindah**, bukan jaraknya.
+- <InlineMath math="7500\text{ kg}" /> menganggap daya <InlineMath math="7500\text{ N}" /> sebagai jisim tanpa membahagikannya dengan <InlineMath math="g" />.
+- <InlineMath math="0.30\text{ kg}" /> dengan kenaikan <InlineMath math="1000\text{ cm}" /> menyongsangkan nisbah luas dalam kedua-dua langkah, seolah-olah jek melemahkan tolakan.
+
+# Jawapan
+
+Omboh besar boleh mengangkat **jisim maksimum <InlineMath math="750\text{ kg}" /> dan naik sejauh <InlineMath math="0.40\text{ cm}" />**.

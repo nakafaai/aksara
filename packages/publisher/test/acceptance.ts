@@ -89,6 +89,8 @@ export const makeAcceptanceTestSources: Effect.Effect<
     "InlineMath",
     "MathContainer",
     "MathVisual",
+    "PendulumEnergyLab",
+    "ProductShowcase",
   ];
   const rendererManifest = yield* createRendererManifest({
     base,

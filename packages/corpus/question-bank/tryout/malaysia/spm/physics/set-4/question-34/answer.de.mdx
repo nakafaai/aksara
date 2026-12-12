@@ -1,6 +1,27 @@
-# Schnelleres Schneiden verdoppelt den Strom, doch der Stoß ist auch kürzer
+# Gegeben
 
-Nach dem Induktionsgesetz hängt die EMK von der **Geschwindigkeit der Flussänderung** ab. Dieselbe Änderung in der halben Zeit verdoppelt die EMK, der Strom steigt also auf <InlineMath math="4{,}0" /> mA.
+Ein Stabmagnet, der gleichmäßig in eine Spule geschoben wird, erzeugt **einen konstanten Induktionsstrom von <InlineMath math="2{,}0\text{ mA}" />**. Danach wird er über dieselbe Strecke mit **doppelter Geschwindigkeit** hineingeschoben, bei unverändertem Widerstand. Zuletzt wird der schnelle Stoß mit einer Spule mit **doppelter Windungszahl und doppeltem Widerstand** wiederholt.
+
+# Gesucht
+
+Der Strom beim schnellen Stoß, wie seine elektrische Energie im Vergleich zum ersten Stoß ausfällt, und wie Strom und Energie des letzten Stoßes im Vergleich zum ersten ausfallen.
+
+# Lösung
+
+Pump einen Fahrradreifen mit schnellen statt langsamen Hüben auf. Jeder Hub fühlt sich **schwerer an**, aber es braucht gleich viele Hübe, nur in kürzerer Zeit. Auch schnelleres Schneiden eines Magnetfelds erzeugt eine größere Wirkung für kürzere Zeit, also braucht die Gesamtenergie beide Faktoren.
+
+> Die induzierte Spannung hängt von der Geschwindigkeit der Flussänderung ab. Elektrische Energie ist Leistung mal Zeit, also erhöht ein schnellerer Stoß die Leistung, verkürzt aber die Zeit.
+
+## Der schnellere Stoß
+
+Nach dem Induktionsgesetz **verdoppelt dieselbe Flussänderung in halber Zeit die induzierte Spannung**, und bei gleichem Widerstand verdoppelt sich auch der Strom. Schreib den ersten Stoß mit Strom <InlineMath math="I_0" />, Widerstand <InlineMath math="R" /> und Zeit <InlineMath math="t" />:
+
+<BlockMath math="\begin{aligned}
+I_1 &= 2I_0=2\times2{,}0=4{,}0\text{ mA}\\
+E_1 &= I_1^2R\cdot\tfrac{t}{2}=(2I_0)^2R\cdot\tfrac{t}{2}=2\,I_0^2Rt
+\end{aligned}" />
+
+Das Flussdiagramm unten verfolgt den schnelleren Stoß. Folge den zwei Zweigen von der Flussänderung aus, einem über Strom und Leistung und einem über die Zeit, bis zu ihrem Treffpunkt.
 
 <Mermaid
   title={<>Schnellere Änderung, gleiche Gesamtänderung</>}
@@ -16,12 +37,25 @@ Nach dem Induktionsgesetz hängt die EMK von der **Geschwindigkeit der Flussänd
   `}
 />
 
-Die elektrische Leistung <InlineMath math="I^2R" /> wird viermal so groß, dauert aber nur halb so lange, die erzeugte Energie ist also <InlineMath math="4 \times \tfrac{1}{2} = 2" />-mal so groß. Nach der Lenzschen Regel bremst die Spule den Magneten stärker, die schiebende Person verrichtet also die doppelte Arbeit dagegen, und daher stammt die zusätzliche Energie.
+Die Leistung steigt auf das Vierfache, aber **der Stoß dauert nur halb so lange**, also ist die Energie doppelt so groß wie beim ersten Stoß. Nach der Lenzschen Regel bremst die Spule den Magneten stärker, und die zusätzliche Arbeit der schiebenden Person liefert diese Energie.
 
-**Eine größere Spule**: Doppelte Windungszahl verdoppelt die EMK noch einmal, auf das Vierfache, doch der doppelte Widerstand halbiert den Strom zurück auf <InlineMath math="4{,}0" /> mA. Die Leistung <InlineMath math="I^2R" /> ist <InlineMath math="4 \times 2 = 8" />-mal so groß, für die halbe Zeit: die vierfache Energie.
+## Die Spule mit doppelter Windungszahl und doppeltem Widerstand
 
-# Warum die anderen Antworten falsch sind
+Doppelte Windungszahl verdoppelt die Spannung noch einmal, während **der doppelte Widerstand den Strom wieder halbiert**:
 
-- <InlineMath math="8{,}0\text{ mA}" /> vergisst, dass die neue Spule den **doppelten Widerstand** hat, der den Strom halbiert.
+<BlockMath math="\begin{aligned}
+I_2 &= \frac{4\varepsilon_0}{2R}=2I_0=4{,}0\text{ mA}\\
+E_2 &= I_2^2(2R)\cdot\tfrac{t}{2}=(2I_0)^2(2R)\cdot\tfrac{t}{2}=4\,I_0^2Rt
+\end{aligned}" />
+
+Der Strom gleicht dem des schnellen Stoßes, doch der größere Widerstand nimmt die doppelte Leistung auf, also ist die Energie viermal so groß wie beim ersten Stoß.
+
+## Antworten mit einem fehlenden Faktor
+
+- <InlineMath math="8{,}0\text{ mA}" /> vergisst, dass die neue Spule **den doppelten Widerstand** hat, der den Strom halbiert.
 - Wieder die doppelte Energie sieht nur den Strom, doch der größere Widerstand nimmt beim selben Strom die doppelte Leistung auf.
 - Die vierfache Energie beim ersten schnellen Stoß multipliziert die Leistung, vergisst aber, dass er nur halb so lange dauert.
+
+# Antwort
+
+Der schnellere Stoß liefert **<InlineMath math="4{,}0\text{ mA}" /> mit der doppelten Energie, und die größere Spule liefert <InlineMath math="4{,}0\text{ mA}" /> mit der vierfachen Energie** des ersten Stoßes.

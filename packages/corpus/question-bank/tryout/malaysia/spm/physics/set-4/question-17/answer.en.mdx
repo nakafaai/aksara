@@ -1,6 +1,22 @@
-# Find the critical angle in each surrounding, then test the ray against it
+# Given
 
-In air <InlineMath math="\sin c = 1 \div 2.42" />, so <InlineMath math="c = 24^\circ" />, and the <InlineMath math="30^\circ" /> ray is totally reflected. That is why a diamond sparkles.
+Diamond has a refractive index of <InlineMath math="2.42" />, and a ray inside it meets a face at <InlineMath math="30^\circ" />. The diamond is then **dropped into water of refractive index <InlineMath math="1.33" />**, with the water surface parallel to that face. At a boundary the angles obey the relation below:
+
+<BlockMath math="n_1\sin\theta_1=n_2\sin\theta_2" />
+
+# Asked
+
+The critical angle of diamond in air, and what happens to the same ray under water.
+
+# Solution
+
+Think of a fence that a dog cannot jump in one go but can clear with a step in between. **Water acts as that step** for the ray leaving the diamond. Whether the ray then gets past the water surface is a second, separate test.
+
+> The critical angle depends on the medium on both sides, so test each boundary the ray meets with its own critical angle.
+
+## The diamond face in air and in water
+
+Water raises the critical angle of the diamond face because **the drop in refractive index is smaller**. The flowchart below tests the <InlineMath math="30^\circ" /> ray against the face in each medium. Compare the two branches.
 
 <Mermaid
   title={<>The Critical Angle Depends on the Outside Medium</>}
@@ -14,12 +30,31 @@ In air <InlineMath math="\sin c = 1 \div 2.42" />, so <InlineMath math="c = 24^\
   `}
 />
 
-Under water the critical angle depends on **both** refractive indices: <InlineMath math="\sin c = 1.33 \div 2.42" />, so <InlineMath math="c = 33^\circ" />. Now <InlineMath math="30^\circ" /> is below it and the ray escapes: <InlineMath math="\sin \theta = 2.42 \times \sin 30^\circ \div 1.33 = 0.91" />, so it leaves at <InlineMath math="66^\circ" />.
+**In air the ray is trapped, but in water it escapes**, as the steps below show:
 
-**The water surface**: with parallel surfaces the ray meets the water surface at the same <InlineMath math="66^\circ" />. Water's critical angle is <InlineMath math="\sin^{-1}(1 \div 1.33) = 49^\circ" />, so the ray is totally reflected there. Through parallel layers, <InlineMath math="n \sin\theta" /> stays <InlineMath math="2.42 \times \sin 30^\circ = 1.21" />, more than one, so the ray can never reach the air.
+<BlockMath math="\begin{aligned}
+\sin c_{\text{air}}&=\tfrac{1}{2.42},\quad c_{\text{air}}=24^\circ\\
+\sin c_{\text{water}}&=\tfrac{1.33}{2.42},\quad c_{\text{water}}=33^\circ\\
+\sin\theta&=\tfrac{2.42\times\sin30^\circ}{1.33}=0.91,\quad\theta=66^\circ
+\end{aligned}" />
 
-# Why the other options are wrong
+## The water surface
 
-- Water raises the critical angle of the diamond face to <InlineMath math="33^\circ" />, so the <InlineMath math="30^\circ" /> ray **does leave** the diamond.
-- Escaping into the air ignores the water surface, where <InlineMath math="66^\circ" /> is beyond water's critical angle of <InlineMath math="49^\circ" />.
-- <InlineMath math="16^\circ" /> turns the ratio of the refractive indices upside down, bending the ray towards the normal.
+With parallel surfaces the ray meets the water surface at the same <InlineMath math="66^\circ" />, which is **beyond water's own critical angle**:
+
+<BlockMath math="\begin{aligned}
+\sin c&=\tfrac{1}{1.33},\quad c=49^\circ\\
+n\sin\theta&=2.42\times\sin30^\circ=1.21>1
+\end{aligned}" />
+
+Through parallel layers <InlineMath math="n\sin\theta" /> stays at <InlineMath math="1.21" />, so the ray can never reach the air.
+
+## Answers that slip
+
+- Staying trapped in the diamond ignores that **water raises the critical angle to <InlineMath math="33^\circ" />**.
+- Escaping into the air ignores the water surface, though <InlineMath math="66^\circ" /> is beyond its critical angle of <InlineMath math="49^\circ" />.
+- <InlineMath math="16^\circ" /> turns the ratio of refractive indices upside down, though the ray bends away from the normal.
+
+# Answer
+
+**The critical angle of diamond in air is <InlineMath math="24^\circ" />, and under water the ray leaves the diamond at <InlineMath math="66^\circ" /> but is then totally reflected at the water surface**.

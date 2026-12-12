@@ -1,0 +1,129 @@
+export const metadata = {
+  title: "Tenaga dan Kuasa Elektrik",
+  description:
+    "Kira kuasa elektrik dengan tiga rumus, catat tenaga dalam kilowatt jam, bandingkan kecekapan mentol, ramalkan pemanas pada voltan rendah, dan pilih fius.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Elektrik",
+};
+
+## Tenaga Dihantar Setiap Saat
+
+**Kuasa elektrik** ialah kadar sesuatu komponen memindahkan tenaga elektrik, dalam joule per saat atau watt. Kuasa sama dengan beza keupayaan didarab arus, dan tenaga yang digunakan ialah kuasa didarab masa:
+
+<BlockMath math="P = VI, \qquad E = Pt" />
+
+Perkakas <InlineMath math="60\text{ W}" /> memindahkan <InlineMath math="60\text{ J}" /> setiap saat. Graf nanti menunjukkan bagaimana kuasa dalam perintang bertambah apabila arus naik, dan makmal pemanas menguji apa yang berlaku kepada pemanas yang disambung pada voltan yang bukan untuknya.
+
+Dari mana datangnya <InlineMath math="P = VI" />? Setiap coulomb melepaskan <InlineMath math="V" /> joule, dan <InlineMath math="I" /> coulomb melalui setiap saat, jadi **<InlineMath math="VI" /> joule dipindahkan setiap saat**.
+
+## Tiga Bentuk Rumus Kuasa
+
+Hukum Ohm, <InlineMath math="V = IR" />, memberi satu rumus tiga bentuk. Gantikan <InlineMath math="V" /> atau <InlineMath math="I" /> dalam <InlineMath math="P = VI" />, kemudian pilih bentuk yang sepadan dengan kuantiti yang kamu tahu:
+
+<BlockMath math="P = VI = I^2R = \frac{V^2}{R}" />
+
+Guna <InlineMath math="I^2R" /> apabila arus diberi, contohnya dalam litar bersiri yang setiap perintangnya berkongsi satu arus. Guna <InlineMath math="V^2/R" /> apabila voltan diberi, contohnya dalam litar selari. Secepat mana haba bertambah dengan arus? Ubah rintangan dan arus, kemudian baca kuasanya.
+
+<MathVisual
+  title={<>Kuasa dalam Perintang melawan Arus</>}
+  description={
+    <>
+      Lengkung kuadratik <InlineMath math="P = I^2R" />. Bagi perintang{" "}
+      <InlineMath math="10\ \Omega" />, arus <InlineMath math="2\text{ A}" />{" "}
+      melesapkan <InlineMath math="40\text{ W}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 3 }, y: { min: 0, max: 200 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "r", min: 2, max: 20, value: 10, step: 1, label: "r" },
+      { name: "c", min: 0, max: 3, value: 2, step: 0.1, label: "c" },
+    ],
+    objects: [
+      { id: "power", kind: "function", appearance: "primary", formula: "r*x^2", domain: { min: 0, max: 3 } },
+      { id: "now", kind: "marker", x: "c", y: "r*c^2", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "watt", formula: "r*c^2" },
+    ],
+  }}
+  labels={{
+    r: <>Rintangan <InlineMath math="R" /> dalam <InlineMath math="\Omega" /></>,
+    c: <>Arus <InlineMath math="I" /> dalam <InlineMath math="\text{A}" /></>,
+    watt: <>Kuasa dalam <InlineMath math="\text{W}" /></>,
+  }}
+/>
+
+Lengkung itu membengkok ke atas kerana kuasa bertambah dengan **kuasa dua arus**. Pada <InlineMath math="1\text{ A}" />, perintang <InlineMath math="10\ \Omega" /> memberi <InlineMath math="10\text{ W}" />, dan pada <InlineMath math="2\text{ A}" /> memberi <InlineMath math="40\text{ W}" />, empat kali ganda, bukan dua kali ganda.
+
+## Bil Elektrik dan Kecekapan
+
+Kuasa memberitahu secepat mana tenaga mengalir. Dua soalan harian timbul daripadanya: berapa banyak tenaga yang digunakan sesuatu perkakas selama berjam-jam, dan **berapa bahagian tenaga itu yang benar-benar berguna** untuk tujuan kamu.
+
+### Mengira Kilowatt Jam
+
+Joule terlalu kecil untuk kegunaan rumah, jadi meter elektrik mencatat **kilowatt jam**. Satu kilowatt jam ialah tenaga yang digunakan oleh perkakas <InlineMath math="1\text{ kW}" /> selama satu jam:
+
+<BlockMath math="1\text{ kWh} = 1000\text{ W} \times 3600\text{ s} = 3.6 \times 10^6\text{ J}" />
+
+Cerek <InlineMath math="2.0\text{ kW}" /> yang dihidupkan selama <InlineMath math="6" /> minit, iaitu <InlineMath math="0.10" /> jam, menggunakan <InlineMath math="0.20\text{ kWh}" />. Dalam joule, nilainya <InlineMath math="2000\text{ W}" /> didarab <InlineMath math="360\text{ s}" />, atau <InlineMath math="7.2 \times 10^5\text{ J}" />, jumlah yang sama dalam unit yang berbeza.
+
+### Output Berguna Mentol
+
+Tiada perkakas yang menukar semua inputnya kepada bentuk yang kamu mahu. **Kecekapan** ialah output berguna sebagai bahagian daripada input:
+
+<BlockMath math="\text{kecekapan} = \frac{\text{kuasa output berguna}}{\text{kuasa input}} \times 100\%" />
+
+Beri dua mentol masing-masing <InlineMath math="1\text{ W}" />. LED berkecekapan <InlineMath math="40\%" /> memancarkan <InlineMath math="0.40\text{ W}" /> cahaya, manakala mentol berfilamen yang kecekapannya kira-kira <InlineMath math="5\%" /> hanya memancarkan <InlineMath math="0.05\text{ W}" />. Bakinya menjadi haba, sebab itulah mentol berfilamen lama terlalu panas untuk disentuh.
+
+## Pemanas pada Voltan Rendah
+
+Label pemanas <InlineMath math="240\text{ V}" /> dan <InlineMath math="1000\text{ W}" /> hanya sah pada <InlineMath math="240\text{ V}" />. Sambungkan pada bekalan lain, dan **rintangannya yang kekal tetap**, bukan kuasanya. Jadi cari rintangan daripada label dahulu:
+
+<BlockMath math="R = \frac{V^2}{P} = \frac{240^2}{1000} = 57.6\ \Omega" />
+
+Ramal kuasa pada separuh voltan sebelum kamu menggerakkan gelangsar. Adakah separuh kuasa kadaran, atau lebih kecil lagi?
+
+<HeaterSupplyLab
+  title={<>Pemanas Air pada Separuh Voltan Kadaran</>}
+  description={
+    <>
+      Pemanas berlabel <InlineMath math="240\text{ V}" /> dan{" "}
+      <InlineMath math="1000\text{ W}" /> digunakan pada{" "}
+      <InlineMath math="120\text{ V}" /> selama <InlineMath math="2.0" /> jam.
+    </>
+  }
+  labels={{
+    energy: <>Tenaga dalam <InlineMath math="2.0" /> jam</>,
+    power: <>Kuasa</>,
+    resistance: <>Rintangan</>,
+    supply: <>Voltan bekalan</>,
+    supplyName: "Voltan bekalan",
+    viewLabel: "Pemanas air disambung pada bekalan kuasa",
+  }}
+  hours={2}
+  ratedPower={1000}
+  ratedVoltage={240}
+  supplyVoltage={120}
+/>
+
+Pada <InlineMath math="120\text{ V}" />, unsur <InlineMath math="57.6\ \Omega" /> yang sama hanya memberi suku kuasa kadarannya:
+
+<BlockMath math="P = \frac{120^2}{57.6} = 250\text{ W}, \qquad E = 0.25\text{ kW} \times 2.0\text{ jam} = 0.50\text{ kWh}" />
+
+> Bagi pemanas berintangan tetap, kuasa berkadar dengan kuasa dua voltan bekalan, jadi separuh voltan hanya menghasilkan suku kuasa kadaran.
+
+## Memilih Fius yang Selamat
+
+**Fius** ialah dawai halus pada wayar hidup yang melebur dan memutuskan litar apabila arus menjadi terlalu tinggi. Kadarannya mesti berada **sedikit di atas arus normal**: cukup tinggi supaya tidak terbakar semasa kegunaan biasa, cukup rendah supaya terbakar apabila berlaku kerosakan.
+
+Cerek <InlineMath math="2000\text{ W}" /> pada <InlineMath math="240\text{ V}" /> menarik arus normal daripada <InlineMath math="I = P/V" />:
+
+<BlockMath math="I = \frac{2000}{240} = 8.3\text{ A}" />
+
+Daripada kadaran fius yang biasa, contohnya <InlineMath math="3\text{ A}" />, <InlineMath math="5\text{ A}" />, <InlineMath math="10\text{ A}" /> dan <InlineMath math="13\text{ A}" />, pilih <InlineMath math="10\text{ A}" />. Fius <InlineMath math="3\text{ A}" /> akan terus terbakar sebaik cerek dihidupkan. Fius <InlineMath math="30\text{ A}" /> membiarkan arus kerosakan memanaskan kabel lama sebelum fius itu melebur.
+
+Fius dipasang pada wayar hidup supaya apabila fius terbakar, perkakas itu terputus daripada voltan tinggi dan tidak lagi bervoltan.

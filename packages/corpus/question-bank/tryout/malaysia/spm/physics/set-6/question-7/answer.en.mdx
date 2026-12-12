@@ -1,26 +1,72 @@
-# Write every drag as a multiple of the weight, using the terminal speed
+# Given
 
-At terminal speed the drag equals the weight, <InlineMath math="k \times 50^2 = mg" />. At half that speed the drag is a **quarter** of the weight, so the net force is three quarters of the weight and <InlineMath math="a = 7.5\text{ m s}^{-2}" />.
+A skydiver falls through air that exerts a drag force depending on the speed <InlineMath math="v" /> and a constant <InlineMath math="k" />.
+
+<BlockMath math="F = kv^2" />
+
+Before the parachute opens, the skydiver reaches a terminal speed of <InlineMath math="50\text{ m s}^{-1}" />. **The parachute makes <InlineMath math="k" /> twenty-five times larger**. Take <InlineMath math="g = 10\text{ m s}^{-2}" />.
+
+# Asked
+
+The deceleration just after the parachute opens at <InlineMath math="50\text{ m s}^{-1}" />, and the new terminal speed with the parachute open.
+
+# Solution
+
+Hold your hand out of a car window at highway speed, then turn your palm flat into the wind. The push jumps at once, although the car has not slowed. **Drag depends on the speed you already have**, so a parachute opened at full speed brings a huge sudden force.
+
+> At terminal speed the drag equals the weight. Writing every other drag as a multiple of the weight removes the need to know the mass or the value of <InlineMath math="k" />.
+
+## Drag as a multiple of the weight
+
+At <InlineMath math="50\text{ m s}^{-1}" /> without the parachute the drag balances the weight. The parachute multiplies <InlineMath math="k" /> by twenty-five while **the speed is still <InlineMath math="50\text{ m s}^{-1}" />**.
+
+<BlockMath math="\begin{aligned}
+k(50)^2 &= mg\\
+F' &= 25k(50)^2 = 25\,mg
+\end{aligned}" />
+
+## Deceleration just after opening
+
+The drag now pushes up with <InlineMath math="25mg" /> while the weight still pulls down with <InlineMath math="mg" />, so the **net force points upwards**.
+
+<BlockMath math="\begin{aligned}
+F_\text{net} &= 25mg - mg = 24mg\\
+a &= \frac{24mg}{m} = 24g = 240\text{ m s}^{-2}
+\end{aligned}" />
+
+The flowchart follows the drag from the terminal condition to the deceleration. Watch where the weight is subtracted before the division by the mass.
 
 <Mermaid
   title={<>Drag Measured Against the Weight</>}
   description={<>At terminal speed the drag equals the weight, so every other drag can be written as a fraction or a multiple of the weight.</>}
   chart={`
     flowchart LR
-      N0["Terminal: k × 50² = mg"] --> N1["At 25 m s⁻¹: drag = mg × (25 ÷ 50)² = mg ÷ 4"]
-      N1 --> N2["a = g − g ÷ 4 = 7.5 m s⁻²"]
-      N2 --> N3["Parachute: drag = 25 × mg at 50 m s⁻¹"]
+      N0["Terminal: k × 50² = mg"] --> N3["Parachute: drag = 25 × mg at 50 m s⁻¹"]
       N3 --> N4["Net upward: 25mg − mg = 24mg"]
       N4 --> N5["Deceleration = 24g = 240 m s⁻²"]
   `}
 />
 
-When the parachute opens at <InlineMath math="50" /> m/s the drag jumps to <InlineMath math="25mg" />. The net force is <InlineMath math="25mg - mg = 24mg" /> upwards, a deceleration of <InlineMath math="240\text{ m s}^{-2}" />, which is why parachutes open **gradually**.
+**The mass cancels in the last step**, so the deceleration needs only <InlineMath math="g" />. A deceleration this large is why real parachutes are built to open gradually.
 
-**The new terminal speed**: with <InlineMath math="k" /> twenty-five times larger, the drag equals the weight when <InlineMath math="v^2" /> is twenty-five times smaller, so <InlineMath math="v = 50 \div \sqrt{25} = 10" /> m/s, **a fifth** of the speed without the parachute.
+## The new terminal speed
 
-# Why the other options are wrong
+With the parachute open the skydiver slows down until the drag once again **equals the weight**.
 
-- <InlineMath math="2.0\text{ m s}^{-1}" /> divides the speed by twenty-five, but the drag goes as the **speed squared**.
-- <InlineMath math="250\text{ m s}^{-2}" /> leaves out the **weight**, which still pulls down after the parachute opens.
-- Still <InlineMath math="50\text{ m s}^{-1}" /> ignores that a larger <InlineMath math="k" /> balances the weight at a **lower speed**.
+<BlockMath math="\begin{aligned}
+25k\,v_\text{T}^2 &= mg = k(50)^2\\
+v_\text{T}^2 &= \frac{50^2}{25} = 100\\
+v_\text{T} &= 10\text{ m s}^{-1}
+\end{aligned}" />
+
+Twenty-five times the <InlineMath math="k" /> gives only a fifth of the speed, because **drag grows with the square of the speed**.
+
+## Choices that drop the weight or the square
+
+- <InlineMath math="240\text{ m s}^{-2}" /> with <InlineMath math="2.0\text{ m s}^{-1}" /> divides the speed by twenty-five, but drag goes as the **speed squared**, so the speed falls by the square root of twenty-five.
+- <InlineMath math="250\text{ m s}^{-2}" /> with <InlineMath math="10\text{ m s}^{-1}" /> leaves out the **weight**, which still pulls down after the parachute opens.
+- <InlineMath math="240\text{ m s}^{-2}" /> with a terminal speed still at <InlineMath math="50\text{ m s}^{-1}" /> ignores that a larger <InlineMath math="k" /> balances the weight at a **lower speed**.
+
+# Answer
+
+Just after the parachute opens the skydiver decelerates at **<InlineMath math="240\text{ m s}^{-2}" />**, and the new terminal speed is **<InlineMath math="10\text{ m s}^{-1}" />**.

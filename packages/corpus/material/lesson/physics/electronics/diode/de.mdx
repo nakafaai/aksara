@@ -1,0 +1,114 @@
+export const metadata = {
+  title: "Halbleiterdiode und Gleichrichtung",
+  description:
+    "Sieh, wie Dotierung n-Leiter und p-Leiter erzeugt, warum eine Diode nur in eine Richtung leitet und wie Brückenschaltung und Kondensator Wechselstrom gleichrichten.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Elektronik",
+};
+
+## Reines Silizium dotieren
+
+Eine **Diode** ist ein Bauteil, das Strom nur in eine Richtung durchlässt. Sie besteht aus Silizium mit zwei unterschiedlich behandelten Hälften. Reines Silizium leitet schlecht, deshalb setzen Hersteller winzige Mengen fremder Atome zu, ein Vorgang namens **Dotierung**, damit es Ladungsträger bekommt.
+
+Mit Phosphor entsteht **n-dotiertes Silizium**, in dem zusätzliche freie Elektronen den Strom tragen. Mit Bor entsteht **p-dotiertes Silizium**, in dem fehlende Elektronen, die **Löcher**, als positive Ladungsträger wirken. Das Strom-Spannungs-Schaubild und der Gleichrichter-Arbeitsplatz zeigen später, was die Einbahnstraße im Stromkreis bewirkt.
+
+Ein häufiger Fehler ist zu glauben, n-dotiertes Silizium sei negativ geladen. Jedes Phosphoratom bringt zwar ein zusätzliches Elektron mit, aber auch ein zusätzliches Proton im Kern, deshalb **bleiben beide dotierten Kristalle insgesamt neutral**. Die Namen beschreiben die Mehrheitsladungsträger, nicht die Ladung des Kristalls.
+
+## Wo beide Hälften sich treffen
+
+Fügst du p- und n-dotiertes Silizium zusammen, füllen die freien Elektronen nahe der Grenze die Löcher in der Nähe auf. Zurück bleibt eine dünne Zone ohne freie Ladungsträger, die **Sperrschicht**, die wie eine Barriere wirkt. Die Richtung, in die die Batterie drückt, entscheidet, ob diese Barriere schrumpft oder wächst.
+
+### Durchlassrichtung leitet
+
+Verbinde die p-Seite mit dem Pluspol, dann schrumpft die Barriere. Zuerst fließt fast nichts, dann schießt der Strom nach oben, sobald eine Siliziumdiode etwa <InlineMath math="0{,}7\text{ V}" /> erreicht. Verschiebe die Spannung in Durchlassrichtung und beobachte, wo die Kurve abhebt.
+
+<MathVisual
+  title={<>Kennlinie einer Siliziumdiode in Durchlassrichtung</>}
+  description={
+    <>
+      Diodenmodell <InlineMath math="I = 0{,}0001 \cdot e^{U/0{,}05}" /> in mA.
+      Bei <InlineMath math="0{,}4\ \text{V}" /> bleibt der Strom unter{" "}
+      <InlineMath math="0{,}3\ \text{mA}" />, bei <InlineMath math="0{,}7\ \text{V}" />{" "}
+      übersteigt er <InlineMath math="100\ \text{mA}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 0.72 }, y: { min: 0, max: 200 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "d", min: 0, max: 0.72, value: 0.6, step: 0.01, label: "d" },
+    ],
+    objects: [
+      { id: "diode", kind: "function", appearance: "primary", formula: "0.0001*exp(x/0.05)", domain: { min: 0, max: 0.72 } },
+      { id: "now", kind: "marker", x: "d", y: "0.0001*exp(d/0.05)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "current", formula: "0.0001*exp(d/0.05)" },
+    ],
+  }}
+  labels={{
+    d: <>Spannung in Durchlassrichtung in <InlineMath math="\text{V}" /></>,
+    current: <>Diodenstrom in <InlineMath math="\text{mA}" /></>,
+  }}
+/>
+
+Bei <InlineMath math="0{,}4\text{ V}" /> bleibt der Strom unter <InlineMath math="0{,}3\text{ mA}" />, bei <InlineMath math="0{,}7\text{ V}" /> übersteigt er bereits <InlineMath math="100\text{ mA}" />. Diese scharfe **Schwellenspannung** ist der Grund, warum eine Siliziumdiode im Stromkreis immer etwa <InlineMath math="0{,}7\text{ V}" /> für sich beansprucht.
+
+### Sperrrichtung blockiert
+
+Verbinde die p-Seite mit dem Minuspol, dann verbreitert sich die Sperrschicht, und **fast kein Strom fließt**. Die Diode verhält sich wie ein Rückschlagventil in einer Wasserleitung: Ein Druck von hinten dichtet es nur fester ab.
+
+Eine **Leuchtdiode** oder LED funktioniert genauso, doch in Durchlassrichtung treffen ihre Elektronen und Löcher aufeinander und geben Energie als Licht ab. Deshalb bleibt eine verkehrt eingebaute LED einfach dunkel.
+
+## Gleichrichten von Wechselstrom
+
+Der Netzstrom wechselt seine Richtung, während Ladegeräte und Radios Gleichstrom brauchen. **Gleichrichtung** wandelt das eine ins andere um. Eine einzelne Diode lässt nur die positive Hälfte jeder Schwingung durch, das ist die **Einweggleichrichtung**. Eine Brücke aus vier Dioden klappt auch die negativen Hälften um, das ist die **Zweiweggleichrichtung**.
+
+Vergleiche die drei Betriebsarten an einer Quelle mit <InlineMath math="12\text{ V}" /> und <InlineMath math="50\text{ Hz}" />. Welche Dioden leiten in jeder Halbwelle, und wie verändert sich das Bild auf dem Oszilloskop?
+
+<RectifierDiodeLab
+  title={<>Dioden-Gleichrichterbank mit Oszilloskop</>}
+  description={
+    <>
+      Vergleiche Einweggleichrichtung, Brückengleichrichtung mit vier Dioden und
+      Kondensatorglättung an einer Wechselspannungsquelle mit{" "}
+      <InlineMath math="12\ \text{V}" /> und <InlineMath math="50\ \text{Hz}" />.
+    </>
+  }
+  frequency={{ max: 100, min: 25, value: 50 }}
+  modes={["halfWave", "fullWave", "smoothed"]}
+  peakVoltage={12}
+  labels={{
+    conduction: <>Leitender Diodenpfad</>,
+    frequency: "Wechselspannungsfrequenz (Hz)",
+    inputWave: <>Wechselspannung am Eingang</>,
+    mode: "Gleichrichtermodus",
+    modes: {
+      fullWave: "Brückengleichrichtung",
+      halfWave: "Einweggleichrichtung",
+      smoothed: "Mit Glättungskondensator",
+    },
+    outputWave: <>Gleichspannung am Ausgang</>,
+    parts: {
+      acSource: "Wechselspannungsquelle",
+      capacitor: "Glättungskondensator",
+      diodeBridge: "Diodenbrücke",
+      loadResistor: "Lastwiderstand",
+      oscilloscope: "Oszilloskop",
+    },
+    ripple: <>Welligkeitsfaktor</>,
+    view: "Dreidimensionale Dioden-Gleichrichterbank mit Oszilloskop",
+  }}
+/>
+
+An einer <InlineMath math="50\text{ Hz}" />-Quelle liefert die Einweggleichrichtung <InlineMath math="50" /> Pulse pro Sekunde, die Brückenschaltung dagegen <InlineMath math="100" />, weil **sie beide Hälften jeder Schwingung nutzt**. Beide Ausgänge sind Gleichstrom, weil sie nie das Vorzeichen wechseln, aber sie steigen und fallen noch.
+
+## Welligkeit glätten
+
+Ein **Kondensator** parallel zur Last glättet diese Buckel. Er lädt sich bis zur Scheitelspannung auf und gibt seine gespeicherte Ladung an die Last ab, während die gleichgerichtete Spannung fällt, und füllt so die Täler zwischen den Spitzen.
+
+> Eine Brücke aus vier Dioden klappt die negativen Halbwellen um und verdoppelt so die Pulsrate, und ein Kondensator parallel zur Last lädt sich an jeder Spitze auf und entlädt sich in die Täler, um die Welligkeit zu glätten.
+
+Ein größerer Kondensator oder ein kleinerer Laststrom lässt die Spannung zwischen den Spitzen weniger absinken. Auch die Zweiweggleichrichtung lässt sich leichter glätten, denn die nächste Spitze kommt schon nach <InlineMath math="0{,}01\text{ s}" /> statt nach <InlineMath math="0{,}02\text{ s}" />, sodass der Kondensator **nur halb so lange entladen wird**.

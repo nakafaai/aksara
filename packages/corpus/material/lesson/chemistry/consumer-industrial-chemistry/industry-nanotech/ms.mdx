@@ -1,0 +1,120 @@
+export const metadata = {
+  title: "Kimia Industri dan Nanoteknologi",
+  description:
+    "Imbangkan kadar dan hasil dalam proses Haber, lihat sebab nanozarah mempunyai luas permukaan besar, bandingkan dua kubus, dan rawat sisa industri secara hijau.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Kimia Konsumer dan Industri",
+};
+
+## Proses Haber
+
+Kimia industri berskala besar mengimbangi kadar tindak balas dengan hasil keseimbangan melalui mangkin serta keadaan operasi terkawal. Dalam **Proses Haber**, nitrogen udara bertindak balas berbalik dengan hidrogen di atas mangkin ferum bagi menghasilkan ammonia untuk baja dan asid nitrik:
+
+<BlockMath math="\mathrm{N_2(g)} + 3\mathrm{H_2(g)} \rightleftharpoons 2\mathrm{NH_3(g)} \qquad \Delta H = -92\text{ kJ mol}^{-1}" />
+
+Laraskan tekanan dan suhu reaktor di bawah untuk melihat sebab kilang beroperasi berhampiran <InlineMath math="200\text{ atm}" /> dan <InlineMath math="450^\circ\text{C}" /> bersama kitar semula gas yang belum bertindak balas.
+
+<HaberAmmoniaConverterLab
+  title={<>Penukar Ammonia Proses Haber dan Gelung Kitar Semula</>}
+  description={
+    <>
+      Ubah suhu dan tekanan merentasi lapisan mangkin ferum untuk mengimbangi
+      kadar tindak balas pantas dengan hasil keseimbangan eksotermik.
+    </>
+  }
+  pressure={{ min: 50, max: 350, value: 200 }}
+  temperature={{ min: 300, max: 600, value: 450 }}
+  labels={{
+    pressure: "Tekanan reaktor (atm)",
+    temperature: "Suhu reaktor (°C)",
+    equilibriumYield: <>Hasil keseimbangan</>,
+    rateNote: <>Kadar tindak balas dan kompromi kilang</>,
+    view: "Penukar Proses Haber dengan mangkin ferum dan paip kitar semula",
+    parts: {
+      compressor: "Pemampat gas",
+      ironCatalystBed: "Lapisan mangkin ferum",
+      coolingCondenser: "Kondenser penyejuk",
+      liquidAmmonia: "Saluran ammonia cecair",
+      recyclePipe: "Paip kitar semula gas",
+    },
+  }}
+/>
+
+Menaikkan suhu mempercepat perlanggaran tetapi menganjak keseimbangan eksotermik ke belakang, manakala menaikkan tekanan mengutamakan dua mol hasil ammonia namun menaikkan kos kebuk. Mencecairkan ammonia di kondenser lalu **mengitar semula nitrogen dan hidrogen yang tinggal** meningkatkan penukaran keseluruhan melebihi sembilan puluh peratus.
+
+## Memilih Keadaan Tindak Balas
+
+Kilang memilih **kompromi** kira-kira <InlineMath math="200\text{ atm}" /> dan <InlineMath math="450^\circ\text{C}" /> dengan mangkin besi. Suhu yang lebih rendah memang memberikan lebih banyak ammonia semasa keseimbangan, tetapi tindak balas terlalu perlahan untuk menampung kos kilang.
+
+Setiap laluan melalui penukar hanya menukarkan kira-kira <InlineMath math="15\%" /> gas kepada ammonia. **Bakinya tidak dibazirkan**, kerana gas itu kembali ke penukar berulang kali sehingga hampir semuanya bertindak balas.
+
+> Mangkin mempercepat laluan ke arah keseimbangan tetapi tidak sesekali menganjakkan keseimbangan, maka mangkin menjimatkan masa dan tenaga tanpa meningkatkan hasil.
+
+## Nanoteknologi
+
+**Nanoteknologi** membina bahan berskala <InlineMath math="1" /> hingga <InlineMath math="100\text{ nm}" />. Jangan sangka zarah lebih kecil mempunyai nisbah luas permukaan kepada isi padu yang lebih kecil. Bagi kiub bersisi <InlineMath math="L" />, nisbah itu meningkat secara berkadar songsang dengan saiz:
+
+<BlockMath math="\frac{\text{luas permukaan}}{\text{isi padu}} = \frac{6L^2}{L^3} = \frac{6}{L}" />
+
+Gerakkan sisi kiub di bawah daripada <InlineMath math="100\text{ nm}" /> turun kepada <InlineMath math="10\text{ nm}" /> dan lihat nisbahnya melonjak sepuluh kali ganda.
+
+<MathVisual
+  title={<>Nisbah Luas Permukaan kepada Isi Padu melawan Saiz Zarah</>}
+  description={
+    <>
+      Bagi kiub bersisi <InlineMath math="L" /> nanometer, nisbahnya sama dengan{" "}
+      <InlineMath math="\dfrac{6}{L}\text{ nm}^{-1}" />. Pada{" "}
+      <InlineMath math="L = 10\text{ nm}" />, bacaannya{" "}
+      <InlineMath math="0.6\text{ nm}^{-1}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 1, max: 100 }, y: { min: 0, max: 6.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 1, max: 100, value: 10, step: 1, label: "a" },
+    ],
+    objects: [
+      { id: "ratio", kind: "function", appearance: "primary", formula: "6/x", domain: { min: 1, max: 100 } },
+      { id: "now", kind: "marker", x: "a", y: "6/a", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "surface", formula: "6/a" },
+    ],
+  }}
+  labels={{
+    a: <>Sisi kiub <InlineMath math="L" /> (<InlineMath math="\text{nm}" />)</>,
+    surface: <>Luas/isi padu (<InlineMath math="\text{nm}^{-1}" />)</>,
+  }}
+/>
+
+Mendedahkan lebih banyak atom di permukaan menjadikan zarah nano mangkin lebih pantas dan penghadang UV lebih berkesan. **Grafena**, kepingan karbon setebal satu atom, menggabungkan kekuatan amat tinggi dengan kekonduksian elektrik baik. Sementara itu, **teknologi hijau** mengurangkan pencemaran dan permintaan tenaga melalui rawatan air sisa, tenaga boleh diperbaharui, dan laluan kilang lebih bersih.
+
+### Membandingkan Dua Kubus
+
+Bandingkan kubus bersisi <InlineMath math="20\text{ nm}" /> dengan kubus bersisi <InlineMath math="2\ \mu\text{m}" />, iaitu <InlineMath math="2000\text{ nm}" />. Gunakan **unit yang sama** sebelum membahagi:
+
+<MathContainer>
+<BlockMath math="\frac{6}{20} = 0.3\text{ nm}^{-1}" />
+<BlockMath math="\frac{6}{2000} = 0.003\text{ nm}^{-1}" />
+</MathContainer>
+
+Nisbah luas permukaan kepada isi padu kiub nano ialah **seratus kali lebih besar**, sepadan dengan sisinya yang seratus kali lebih kecil.
+
+### Nanobahan dalam Produk
+
+Pelindung matahari menggunakan **nanozarah titanium dioksida dan zink oksida**, yang menyekat sinar ultraungu tetapi kekal lutsinar pada kulit. Nanozarah argentum dalam pembalut luka dan bekas makanan membunuh bakteria kerana permukaannya yang luas membebaskan ion argentum dengan cepat.
+
+## Teknologi Hijau
+
+Teknologi hijau mereka bentuk proses yang **menghasilkan kurang sisa dan merawat bakinya**. Kilang mengitar semula pelarut, memerangkap haba untuk digunakan semula, dan meneutralkan efluen berasid sebelum sampai ke sungai. Kapur mati ialah bes yang murah untuk tugas terakhir itu:
+
+<BlockMath math="\mathrm{Ca(OH)_2} + \mathrm{H_2SO_4} \rightarrow \mathrm{CaSO_4} + 2\mathrm{H_2O}" />
+
+Nisbahnya satu kepada satu, maka <InlineMath math="7.4\text{ kg}" /> kalsium hidroksida (<InlineMath math="100\text{ mol}" /> pada <InlineMath math="74\text{ g mol}^{-1}" />) meneutralkan <InlineMath math="100\text{ mol}" /> asid sulfurik:
+
+<BlockMath math="m(\mathrm{H_2SO_4}) = 100 \times 98 = 9800\text{ g} = 9.8\text{ kg}" />
+
+Kimia hijau juga mengutamakan tindak balas dengan **ekonomi atom yang tinggi**, iaitu kebanyakan atom bahan tindak balas berakhir dalam hasil yang berguna dan bukan dalam sisa.

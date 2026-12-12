@@ -1,6 +1,28 @@
-# Bandingkan daya, bukan arus, lalu ubah daya yang hilang menjadi energi
+# Diketahui
 
-Daya masukan: <InlineMath math="240 \times 0{,}050 = 12" /> W. Daya keluaran: <InlineMath math="5{,}0 \times 2{,}0 = 10" /> W. Efisiensi: <InlineMath math="10 \div 12 = 83\%" />. Arus saja tidak berarti sampai masing-masing **dikalikan dengan tegangannya sendiri**.
+Transformator pengisi daya **menurunkan <InlineMath math="240\text{ V}" /> menjadi <InlineMath math="5{,}0\text{ V}" />**. Saat mengisi, ia memberikan <InlineMath math="2{,}0\text{ A}" /> ke ponsel dan menarik <InlineMath math="0{,}050\text{ A}" /> dari jala-jala listrik. **Kumparan sekunder berhambatan <InlineMath math="0{,}30\,\Omega" />**.
+
+# Ditanyakan
+
+Efisiensi transformator, perbandingan lilitannya <InlineMath math="N_p:N_s" />, energi yang terbuang dalam satu jam pengisian, dan seberapa besar daya yang hilang menjadi panas di kumparan sekunder.
+
+# Penyelesaian
+
+Arus sekunder empat puluh kali arus primer, seolah transformator menciptakan sesuatu dari ketiadaan. Kenyataannya tidak, karena tegangan sekundernya jauh lebih rendah. Hanya **arus dikali tegangan**, yaitu daya, yang bisa dibandingkan di kedua sisi.
+
+> Bandingkan daya masuk dengan daya keluar, jangan hanya arusnya. Transformator step-down punya lebih banyak lilitan di kumparan primer, dan kumparan membuang <InlineMath math="I^2R" /> sebagai panas.
+
+## Efisiensi dari dua daya
+
+Kalikan tiap arus dengan **tegangan di sisinya sendiri**, lalu bagi daya keluar dengan daya masuk.
+
+<BlockMath math="\begin{aligned}
+P_{\text{masuk}}&=240\times 0{,}050=12\text{ W}\\
+P_{\text{keluar}}&=5{,}0\times 2{,}0=10\text{ W}\\
+\eta&=\frac{10}{12}\times 100\%=83\%
+\end{aligned}" />
+
+Diagram alir di bawah membandingkan daya masuk dengan daya keluar dan membawa selisihnya ke langkah berikutnya. Perhatikan langkah terakhir, saat daya yang hilang menjadi energi selama satu jam.
 
 <Mermaid
   title={<>Daya Masuk, Daya Keluar, Daya Hilang</>}
@@ -13,12 +35,34 @@ Daya masukan: <InlineMath math="240 \times 0{,}050 = 12" /> W. Daya keluaran: <I
   `}
 />
 
-Perbandingan lilitan mengikuti tegangan: <InlineMath math="240 : 5{,}0 = 48 : 1" />, lebih banyak lilitan di primer untuk trafo penurun. <InlineMath math="2{,}0" /> W yang hilang sebagai kalor, selama <InlineMath math="3600" /> s, adalah <InlineMath math="7200" /> J, atau <InlineMath math="7{,}2" /> kJ.
+Transformator kehilangan **<InlineMath math="2{,}0\text{ W}" /> selama mengisi**, dan kehilangan itu berulang tiap detik ponsel terpasang.
 
-**Kalor di sekunder**: kumparan sekunder dialiri seluruh <InlineMath math="2{,}0" /> A, jadi mengubah <InlineMath math="I^2 R = 2{,}0^2 \times 0{,}30 = 1{,}2" /> W menjadi kalor, lebih dari separuh <InlineMath math="2{,}0" /> W yang hilang. Sisanya hilang di kumparan primer dan inti besi.
+## Perbandingan lilitan dan energi yang terbuang
 
-# Kenapa pilihan lain salah
+Lilitan mengikuti tegangan, jadi transformator step-down punya **lebih banyak lilitan di kumparan primer**. Daya yang hilang bekerja selama <InlineMath math="3600\text{ s}" /> dalam satu jam.
 
-- <InlineMath math="100\%" /> menganggap trafo **ideal**, padahal <InlineMath math="12" /> W masuk dan hanya <InlineMath math="10" /> W keluar.
-- <InlineMath math="1 : 48" /> akan menaikkan tegangan, padahal pengisi daya ini menurunkannya.
-- <InlineMath math="0{,}60\text{ W}" /> adalah <InlineMath math="IR" />, tegangan pada kumparan, bukan daya yang diubahnya menjadi kalor.
+<BlockMath math="\begin{aligned}
+\frac{N_p}{N_s}&=\frac{V_p}{V_s}=\frac{240}{5{,}0}=48,\quad N_p:N_s=48:1\\
+E_{\text{hilang}}&=(12-10)\times 3600=7200\text{ J}=7{,}2\text{ kJ}
+\end{aligned}" />
+
+## Panas di kumparan sekunder
+
+Kumparan sekunder dialiri **seluruh <InlineMath math="2{,}0\text{ A}" />** yang diberikan ke ponsel, jadi hambatannya mengubah daya menjadi panas.
+
+<BlockMath math="\begin{aligned}
+P_{\text{sekunder}}&=I_s^2R_s=2{,}0^2\times 0{,}30\\
+&=1{,}2\text{ W}
+\end{aligned}" />
+
+Nilai itu lebih dari separuh <InlineMath math="2{,}0\text{ W}" /> yang hilang. **Sisanya hilang di kumparan primer dan inti besi**.
+
+## Jawaban yang mengabaikan kerugian atau menukar kumparan
+
+- <InlineMath math="100\%" /> tanpa energi terbuang menganggap transformator **ideal**, padahal <InlineMath math="12\text{ W}" /> masuk dan hanya <InlineMath math="10\text{ W}" /> keluar.
+- <InlineMath math="1:48" /> menaruh lebih banyak lilitan di kumparan sekunder, yang justru akan menaikkan tegangan.
+- <InlineMath math="0{,}60\text{ W}" /> adalah angka dari <InlineMath math="IR" />, yaitu tegangan pada kumparan, bukan daya yang diubahnya menjadi panas.
+
+# Jawaban
+
+Transformator itu **berefisiensi <InlineMath math="83\%" /> dengan perbandingan lilitan <InlineMath math="48:1" />, membuang <InlineMath math="7{,}2\text{ kJ}" /> tiap jam pengisian, dan <InlineMath math="1{,}2\text{ W}" /> dari kerugiannya menjadi panas di kumparan sekunder**.

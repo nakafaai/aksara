@@ -1,8 +1,30 @@
-# Jumlahkan luas tiap tahap grafik kelajuan-waktu
+# Diketahui
 
-**Jatuh bebas**: setelah <InlineMath math="4{,}0" /> s kelajuannya <InlineMath math="10 \times 4{,}0 = 40\text{ m s}^{-1}" />, dan jaraknya <InlineMath math="\tfrac{1}{2} \times 10 \times 4{,}0^2 = 80" /> m.
+Penerjun mulai dari diam dan **jatuh bebas selama <InlineMath math="4{,}0\text{ s}" />** dengan hambatan udara yang dapat diabaikan. Parasut lalu memperlambat jatuhnya **secara merata** menjadi <InlineMath math="5{,}0\text{ m s}^{-1}" /> dalam <InlineMath math="3{,}0\text{ s}" /> berikutnya, dan sesudah itu kelajuannya tetap. Massa penerjun beserta perlengkapannya <InlineMath math="80\text{ kg}" />, dengan <InlineMath math="g=10\text{ m s}^{-2}" />.
 
-**Melambat**: kelajuan turun beraturan dari <InlineMath math="40" /> ke <InlineMath math="5\text{ m s}^{-1}" />, jadi rata-ratanya <InlineMath math="22{,}5\text{ m s}^{-1}" /> dan jaraknya <InlineMath math="22{,}5 \times 3{,}0 = 67{,}5" /> m.
+# Ditanyakan
+
+Jarak jatuh dalam <InlineMath math="10{,}0\text{ s}" /> pertama, dan gaya rata-rata ke atas dari udara selama jatuhnya diperlambat.
+
+# Penyelesaian
+
+Bayangkan perjalanan mobil dalam tiga bagian: mempercepat, mengerem, lalu melaju tetap. Untuk mencari jarak perjalanan, kamu menjumlahkan jarak tiap bagian, dan pada grafik kelajuan-waktu **tiap bagian adalah sebuah luas** yang bisa dihitung sendiri.
+
+> Jarak tempuh adalah luas di bawah grafik kelajuan-waktu. Gaya yang memperlambat benda jatuh harus menahan beratnya sekaligus menghasilkan perlambatan.
+
+## Tiga tahap jatuh
+
+Hitung tiap tahap secara terpisah, dan gunakan kelajuan rata-rata saat kelajuan berubah secara merata. Tahap perlambatan berakhir pada <InlineMath math="5{,}0\text{ m s}^{-1}" />, **bukan pada keadaan diam**.
+
+<BlockMath math="\begin{aligned}
+v &= gt = 10\times4{,}0 = 40\text{ m s}^{-1}\\
+s_1 &= \tfrac{1}{2}(10)(4{,}0)^2 = 80\text{ m}\\
+s_2 &= \frac{40+5{,}0}{2}\times3{,}0 = 67{,}5\text{ m}\\
+s_3 &= 5{,}0\times3{,}0 = 15\text{ m}\\
+s &= 80+67{,}5+15 = 162{,}5\text{ m}
+\end{aligned}" />
+
+Grafik di bawah memplot kelajuan terhadap waktu untuk seluruh <InlineMath math="10\text{ s}" />. Baca tiga bagian lurusnya sebagai tiga luas, yaitu segitiga, trapesium, dan persegi panjang.
 
 <Chart
   title={<>Kelajuan Penerjun</>}
@@ -14,12 +36,26 @@
   description={<>Waktu dalam detik di sumbu bawah. Kelajuan naik ke <InlineMath math="40\text{ m s}^{-1}" /> pada <InlineMath math="4\text{ s}" />, turun ke <InlineMath math="5\text{ m s}^{-1}" /> pada <InlineMath math="7\text{ s}" />, lalu tetap. Jaraknya adalah luas di bawah garis.</>}
 />
 
-**Tetap**: dari <InlineMath math="7" /> s sampai <InlineMath math="10" /> s, <InlineMath math="5{,}0 \times 3{,}0 = 15" /> m. Total: <InlineMath math="80 + 67{,}5 + 15 = 162{,}5" /> m.
+Trapesium dari <InlineMath math="4\text{ s}" /> sampai <InlineMath math="7\text{ s}" /> memberi <InlineMath math="67{,}5\text{ m}" />, karena sisi kanannya **berdiri pada <InlineMath math="5\text{ m s}^{-1}" />** dan tidak turun ke nol.
 
-**Gaya udara**: kelajuan turun dari <InlineMath math="40" /> ke <InlineMath math="5{,}0" /> m/s dalam <InlineMath math="3{,}0" /> s, perlambatan <InlineMath math="35 \div 3{,}0 = 11{,}7\text{ m s}^{-2}" />. Udara harus menahan berat sekaligus memperlambat: <InlineMath math="F - mg = ma" />, jadi <InlineMath math="F = 80 \times (10 + 11{,}7) = 1{,}73 \times 10^3" /> N.
+## Gaya udara selama perlambatan
 
-# Kenapa pilihan lain salah
+Kelajuan turun dari <InlineMath math="40\text{ m s}^{-1}" /> menjadi <InlineMath math="5{,}0\text{ m s}^{-1}" /> dalam <InlineMath math="3{,}0\text{ s}" />. Ambil arah ke atas sebagai positif, jadi udara mendorong ke atas, berat menarik ke bawah, dan **selisih keduanya** menghasilkan percepatan ke atas.
 
-- <InlineMath math="155\text{ m}" /> merata-ratakan <InlineMath math="40" /> dan <InlineMath math="0" /> pada tahap perlambatan, padahal kelajuan hanya turun ke <InlineMath math="5\text{ m s}^{-1}" />.
-- <InlineMath math="930\text{ N}" /> adalah gaya resultan, <InlineMath math="80 \times 11{,}7" />, padahal udara **juga harus menahan berat**.
-- <InlineMath math="110\text{ m}" /> menurunkan kelajuan ke <InlineMath math="5\text{ m s}^{-1}" /> seketika saat parasut terbuka.
+<BlockMath math="\begin{aligned}
+a &= \frac{40-5{,}0}{3{,}0} = 11{,}667\text{ m s}^{-2}\\
+F-mg &= ma\\
+F &= m(g+a) = 80(10+11{,}667) = 1733\text{ N} \approx 1730\text{ N}
+\end{aligned}" />
+
+Udara mendorong ke atas dengan **lebih dari dua kali berat** <InlineMath math="800\text{ N}" /> selama parasut memperlambat jatuhnya.
+
+## Pilihan yang melewatkan sebagian gerak
+
+- <InlineMath math="155\text{ m}" /> dengan <InlineMath math="1730\text{ N}" /> merata-ratakan <InlineMath math="40" /> dan <InlineMath math="0" /> pada tahap perlambatan, padahal kelajuan hanya **turun ke <InlineMath math="5{,}0\text{ m s}^{-1}" />**.
+- <InlineMath math="162{,}5\text{ m}" /> dengan <InlineMath math="930\text{ N}" /> hanya memberi gaya resultan <InlineMath math="ma" />, dan lupa bahwa udara juga harus menahan berat.
+- <InlineMath math="110\text{ m}" /> dengan <InlineMath math="930\text{ N}" /> menurunkan kelajuan ke <InlineMath math="5{,}0\text{ m s}^{-1}" /> seketika saat parasut terbuka, dan juga mengabaikan berat.
+
+# Jawaban
+
+Penerjun jatuh sejauh **<InlineMath math="162{,}5\text{ m}" />** dalam <InlineMath math="10{,}0\text{ s}" /> pertama, dan udara mendorong ke atas dengan gaya rata-rata **sekitar <InlineMath math="1730\text{ N}" />** selama jatuhnya diperlambat.

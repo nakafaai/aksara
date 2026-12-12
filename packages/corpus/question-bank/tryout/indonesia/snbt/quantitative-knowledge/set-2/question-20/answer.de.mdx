@@ -1,20 +1,40 @@
-Die linke Seite ist eine Differenz zweier Quadrate, also **schreibst du die Gleichung als Produkt zweier Faktoren**: <InlineMath math="(x-y)(x+y)=144" />. Setze <InlineMath math="d=x-y" /> und <InlineMath math="e=x+y" />. Dann ist <InlineMath math="x=\tfrac{d+e}{2}" /> und <InlineMath math="y=\tfrac{e-d}{2}" />, also liefert jedes geordnete Paar <InlineMath math="(d,e)" /> mit <InlineMath math="de=144" /> genau ein Paar <InlineMath math="(x,y)" />, sofern die Ergebnisse ganzzahlig sind. Der Plan: Bestimme diese Ganzzahligkeitsbedingung und zähle dann die Faktorpaare, auch die negativen.
+# Gegeben
 
-# Die Paritätsbedingung
+Untersucht wird die folgende Gleichung, wobei **<InlineMath math="x" /> und <InlineMath math="y" /> ganze Zahlen sind**.
+
+<BlockMath math="x^2-y^2=144" />
+
+Gezählt werden **geordnete Paare <InlineMath math="(x,y)" />**, also zählen <InlineMath math="(13,5)" /> und <InlineMath math="(13,-5)" /> als zwei verschiedene Paare.
+
+# Gesucht
+
+Die Anzahl der ganzzahligen Paare <InlineMath math="(x,y)" />, die die Gleichung erfüllen.
+
+# Lösung
+
+> Die Faktoren <InlineMath math="x-y" /> und <InlineMath math="x+y" /> haben immer dieselbe Parität, denn ihre Differenz <InlineMath math="2y" /> ist gerade. Diese Bedingung siebt die Teilerpaare von <InlineMath math="144" />, bevor du zählst.
+
+Die linke Seite ist eine Differenz zweier Quadrate, also **schreibst du die Gleichung als Produkt zweier Faktoren**.
+
+<BlockMath math="(x-y)(x+y)=144" />
+
+Setze <InlineMath math="d=x-y" /> und <InlineMath math="e=x+y" />. Dann ist <InlineMath math="x=\tfrac{d+e}{2}" /> und <InlineMath math="y=\tfrac{e-d}{2}" />, also liefert jedes geordnete Paar <InlineMath math="(d,e)" /> mit <InlineMath math="de=144" /> genau ein Paar <InlineMath math="(x,y)" />, sofern die Ergebnisse ganzzahlig sind. Der Plan: Bestimme diese Ganzzahligkeitsbedingung und zähle dann die Faktorpaare, auch die negativen.
+
+## Die Paritätsbedingung
 
 Der Wert <InlineMath math="x=\tfrac{d+e}{2}" /> ist nur ganzzahlig, wenn <InlineMath math="d+e" /> gerade ist, also wenn <InlineMath math="d" /> und <InlineMath math="e" /> **beide gerade oder beide ungerade** sind. Beide ungerade geht nicht, denn das Produkt zweier ungerader Zahlen ist ungerade, aber <InlineMath math="144" /> ist gerade. Also sind beide gerade: <InlineMath math="d=2m" /> und <InlineMath math="e=2n" /> mit
 
 <BlockMath math="(2m)(2n)=144\ \Rightarrow\ mn=36,\quad x=m+n,\quad y=n-m" />
 
-# Die Faktorpaare zählen
+## Die Faktorpaare zählen
 
 Die positiven Teiler von <InlineMath math="36" /> sind <InlineMath math="1" />, <InlineMath math="2" />, <InlineMath math="3" />, <InlineMath math="4" />, <InlineMath math="6" />, <InlineMath math="9" />, <InlineMath math="12" />, <InlineMath math="18" /> und <InlineMath math="36" />, also gibt es <InlineMath math="9" /> geordnete Paare <InlineMath math="(m,n)" /> mit zwei positiven Zahlen. **Negative Faktoren sind ebenfalls erlaubt**: <InlineMath math="(-m)(-n)=36" /> liefert <InlineMath math="9" /> weitere Paare.
 
 <BlockMath math="9+9=18" />
 
-# Probe mit einer Lösungsliste
+## Probe mit einer Lösungsliste
 
-Die positiven Paare <InlineMath math="(m,n)" /> mit <InlineMath math="m<n" /> liefern für <InlineMath math="(x,y)" /> die Paare <InlineMath math="(37,35)" />, <InlineMath math="(20,16)" />, <InlineMath math="(15,9)" /> und <InlineMath math="(13,5)" />. Jedes davon ergibt vier Paare, weil die Vorzeichen von <InlineMath math="x" /> und <InlineMath math="y" /> frei sind, also <InlineMath math="4\times4=16" />. Das Paar <InlineMath math="m=n=6" /> liefert <InlineMath math="y=0" />, und hier gibt es **nur zwei Paare**, <InlineMath math="(12,0)" /> und <InlineMath math="(-12,0)" />, weil <InlineMath math="0" /> und <InlineMath math="-0" /> gleich sind. Insgesamt sind es <InlineMath math="16+2=18" />, das passt.
+Die positiven Paare <InlineMath math="(m,n)" /> mit <InlineMath math="m<n" /> liefern für <InlineMath math="(x,y)" /> die Paare <InlineMath math="(37,35)" />, <InlineMath math="(20,16)" />, <InlineMath math="(15,9)" /> und <InlineMath math="(13,5)" />. Jedes davon ergibt vier Paare, weil die Vorzeichen von <InlineMath math="x" /> und <InlineMath math="y" /> frei sind, also <InlineMath math="4\times4=16" />. Das Paar <InlineMath math="m=6" /> und <InlineMath math="n=6" /> liefert <InlineMath math="y=0" />, und hier gibt es **nur zwei Paare**, <InlineMath math="(12,0)" /> und <InlineMath math="(-12,0)" />, weil <InlineMath math="0" /> und <InlineMath math="-0" /> gleich sind. Insgesamt sind es <InlineMath math="16+2=18" />, das passt.
 
 Die Hyperbel unten markiert die Gitterpunkte im ersten Quadranten und den Punkt <InlineMath math="(12,0)" />. Jeder Punkt mit <InlineMath math="y\ne0" /> **hat drei Spiegelbilder** in den anderen Quadranten, der Punkt <InlineMath math="(12,0)" /> dagegen nur eins, nämlich <InlineMath math="(-12,0)" />.
 
@@ -48,11 +68,15 @@ Die Hyperbel unten markiert die Gitterpunkte im ersten Quadranten und den Punkt 
   }}
 />
 
-# Häufige Fehler
+Der hervorgehobene Punkt <InlineMath math="(12,0)" /> ist der Scheitel des rechten Asts und liegt genau auf der Symmetrieachse, also entsteht beim Spiegeln nach oben oder unten kein neuer Punkt. Jeder der vier anderen Punkte im ersten Quadranten wird zu vier Punkten, insgesamt also <InlineMath math="4\times4+2" />, das heißt <InlineMath math="18" />.
+
+## Häufige Fehler
 
 - Das Ergebnis <InlineMath math="16" /> vergisst die Lösungen mit <InlineMath math="y=0" />.
 - Das Ergebnis <InlineMath math="20" /> zählt <InlineMath math="(\pm12,0)" /> als vier Paare.
 - Das Ergebnis <InlineMath math="30" /> nimmt alle <InlineMath math="15" /> Teiler von <InlineMath math="144" /> **ohne Paritätsbedingung**, aber ein Paar wie <InlineMath math="d=1" /> und <InlineMath math="e=144" /> liefert <InlineMath math="x=\tfrac{145}{2}" />, keine ganze Zahl.
 - Das Ergebnis <InlineMath math="9" /> vergisst, dass beide Faktoren negativ sein dürfen.
 
-Es gibt also <InlineMath math="18" /> ganzzahlige Paare <InlineMath math="(x,y)" />, die die Gleichung erfüllen.
+# Antwort
+
+**Es gibt <InlineMath math="18" /> ganzzahlige Paare <InlineMath math="(x,y)" />, die <InlineMath math="x^2-y^2=144" /> erfüllen**.

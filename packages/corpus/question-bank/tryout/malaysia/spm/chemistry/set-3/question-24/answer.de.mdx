@@ -1,8 +1,68 @@
-# Die Kathode legt die Elektronen fest, die Anode entscheidet, was geschieht
+# Gegeben
 
-In beiden Zellen scheiden sich <InlineMath math="1{,}08 \div 108 = 0{,}010" /> mol Silber ab, und <InlineMath math="\text{Ag}^+ + e^- \rightarrow \text{Ag}" /> braucht je ein Elektron: <InlineMath math="0{,}010" /> mol Elektronen.
+Zwei getrennte Zellen enthalten je <InlineMath math="100\text{ cm}^3" /> Silbernitratlösung mit <InlineMath math="0{,}20\text{ mol dm}^{-3}" />. Zelle X hat **Kohleelektroden**, Zelle Y **Silberelektroden**. Jede Zelle läuft, bis sich **<InlineMath math="1{,}08\text{ g}" /> Silber** an ihrer Kathode abgeschieden haben, und die Volumina bleiben gleich. Die relative Atommasse von Silber ist <InlineMath math="108" />, und ein Mol Gas nimmt bei Raumbedingungen <InlineMath math="24\text{ dm}^3" /> ein.
 
-**Zelle X**: Kohle ist inert, und statt Nitrationen werden Hydroxidionen oder Wasser entladen: <InlineMath math="2\text{H}_2\text{O} \rightarrow \text{O}_2 + 4\text{H}^+ + 4e^-" />. Sauerstoff: <InlineMath math="0{,}010 \div 4 = 0{,}0025" /> mol, also <InlineMath math="60\text{ cm}^3" />. Dieselbe Reaktion hinterlässt <InlineMath math="0{,}010" /> mol Wasserstoffionen in <InlineMath math="0{,}100\text{ dm}^3" />: <InlineMath math="0{,}10\text{ mol dm}^{-3}" />, pH <InlineMath math="1" />.
+# Gesucht
+
+Das Volumen an Sauerstoff und der End-pH in Zelle X sowie was mit der Silberanode und der Konzentration der Lösung in Zelle Y geschieht.
+
+# Lösung
+
+Stell dir zwei Tanks vor, die durch gleiche Hähne leerlaufen. Ein Tank hat zusätzlich einen Schlauch, der genau so viel nachfüllt, wie abfließt, der andere nicht. In beiden Zellen entzieht die Kathode Silberionen, aber **nur die Silberanode füllt sie wieder auf**.
+
+> Eine inerte Kohleanode entlädt Hydroxidionen und lässt Wasserstoffionen zurück, während eine aktive Silberanode sich auflöst und jedes Silberion ersetzt, das die Kathode abnimmt.
+
+Lass beide Zellen aus der Aufgabe im Labor unten mit <InlineMath math="0{,}010" /> mol Elektronen laufen. Vergleich, was jede Anode bildet und wie sich der pH-Wert ändert.
+
+<ElectrolysisLab
+  title={<>Elektrolyse von Silbernitratlösung</>}
+  description={<>Zelle X hat Kohleelektroden und Zelle Y Silberelektroden, beide in Silbernitratlösung.</>}
+  cells={[{ electrode: "carbon", electrolyte: "silver-nitrate" }, { electrode: "silver", electrolyte: "silver-nitrate" }]}
+  electrons={0.01}
+  showProducts
+  labels={{
+    anode: "Anode",
+    atAnode: <>An der Anode</>,
+    atCathode: <>An der Kathode</>,
+    battery: "Batterie",
+    cathode: "Kathode",
+    cells: [<>Zelle X: Kohleelektroden</>, <>Zelle Y: Silberelektroden</>],
+    electrons: <>Geflossene Elektronen</>,
+    ph: <>pH-Wert des Elektrolyten</>,
+    trends: { falls: <>sinkt</>, rises: <>steigt</>, steady: <>bleibt gleich</> },
+    view: "Zwei Elektrolysezellen",
+  }}
+/>
+
+Silber überzieht beide Kathoden. In X steigt an der Kohleanode Sauerstoff auf und der pH-Wert sinkt, in Y wird die Silberanode dünner und der pH-Wert bleibt gleich.
+
+## Elektronen aus dem abgeschiedenen Silber
+
+An jeder Kathode **macht ein Elektron aus einem Silberion ein Silberatom**, also ist die Stoffmenge an Elektronen gleich der an Silber:
+
+<BlockMath math="\begin{aligned}
+n(\text{Ag})&=\frac{1{,}08}{108}=0{,}010\text{ mol}\\
+n(e^-)&=0{,}010\text{ mol}
+\end{aligned}" />
+
+## Sauerstoff und Säure in Zelle X
+
+Kohle ist inert, und **Hydroxidionen werden bevorzugt vor Nitrationen entladen**, also gehen mit jedem Sauerstoffmolekül vier Elektronen ab:
+
+<BlockMath math="\begin{aligned}
+4\text{OH}^-&\rightarrow\text{O}_2+2\text{H}_2\text{O}+4e^-\\
+n(\text{O}_2)&=\frac{0{,}010}{4}=0{,}0025\text{ mol}\\
+V(\text{O}_2)&=0{,}0025\times24\,000=60\text{ cm}^3
+\end{aligned}" />
+
+Jedes entladene Hydroxidion lässt sein Partner-Wasserstoffion aus dem Wasser zurück, also sammeln sich <InlineMath math="0{,}010" /> mol <InlineMath math="\text{H}^+" /> in <InlineMath math="0{,}100\text{ dm}^3" /> Lösung:
+
+<BlockMath math="\begin{aligned}
+[\text{H}^+]&=\frac{0{,}010}{0{,}100}=0{,}10\text{ mol dm}^{-3}\\
+\text{pH}&=-\log0{,}10=1
+\end{aligned}" />
+
+Das Diagramm unten stellt beide Anoden für dieselben <InlineMath math="0{,}010" /> mol Elektronen nebeneinander. Folg jedem Zweig bis zu seinem Produkt.
 
 <Mermaid
   title={<>Eine Kathode, zwei verschiedene Anoden</>}
@@ -16,10 +76,18 @@ In beiden Zellen scheiden sich <InlineMath math="1{,}08 \div 108 = 0{,}010" /> m
   `}
 />
 
-**Zelle Y**: Die Silberanode selbst löst sich auf, <InlineMath math="\text{Ag} \rightarrow \text{Ag}^+ + e^-" />, und verliert <InlineMath math="1{,}08" /> g. Jedes an der Kathode entfernte Silberion wird an der Anode ersetzt, also bleibt die Lösung bei <InlineMath math="0{,}20\text{ mol dm}^{-3}" />.
+Beide Zweige beginnen bei derselben Elektronenzahl. Das Diagramm schreibt die Kohleanode als Wasser, das Sauerstoff und Wasserstoffionen bildet, und das ist dieselbe Änderung wie das Entladen von Hydroxidionen aus Wasser.
 
-# Warum die anderen Antworten falsch sind
+## Die Silberanode in Zelle Y
 
-- <InlineMath math="120\text{ cm}^3" /> gibt jedem Sauerstoffmolekül zwei Elektronen, doch es braucht **vier**.
-- Das Entladen von Wasser an der Anode setzt Wasserstoffionen frei, die Lösung wird sauer, **nicht alkalisch**.
-- In Y löst sich das Silber an der Anode, sie wird also leichter, und die Konzentration der Silberionen ändert sich nicht.
+Eine Silberanode **löst sich auf, statt Sauerstoff zu bilden**, <InlineMath math="\text{Ag}\rightarrow\text{Ag}^++e^-" />, verliert also <InlineMath math="0{,}010" /> mol, das sind <InlineMath math="1{,}08\text{ g}" />. Die Kathode entnimmt <InlineMath math="0{,}010" /> mol Silberionen, die Anode liefert genauso viele nach, also bleibt die Lösung bei <InlineMath math="0{,}20\text{ mol dm}^{-3}" />.
+
+## Wo die beiden Anoden verwechselt werden
+
+- <InlineMath math="120\text{ cm}^3" /> Sauerstoff gibt jedem Sauerstoffmolekül zwei Elektronen, doch **die Bildung eines Sauerstoffmoleküls setzt vier frei**.
+- pH <InlineMath math="13" /> nimmt an, dass sich Hydroxidionen anreichern, doch die Anode entfernt sie und lässt Wasserstoffionen zurück, die Lösung wird sauer.
+- Eine Silberanode, die zunimmt, während die Lösung auf <InlineMath math="0{,}10\text{ mol dm}^{-3}" /> fällt, behandelt Y wie eine inerte Zelle, obwohl sich ihre Anode auflöst und die Silberionen nachliefert.
+
+# Antwort
+
+In Zelle X entstehen **<InlineMath math="60\text{ cm}^3" /> Sauerstoff** und die Lösung fällt auf **pH <InlineMath math="1" />**, in Zelle Y verliert die Silberanode **<InlineMath math="1{,}08\text{ g}" />** und die Lösung **bleibt bei <InlineMath math="0{,}20\text{ mol dm}^{-3}" />**.

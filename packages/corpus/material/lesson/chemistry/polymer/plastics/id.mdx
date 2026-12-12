@@ -1,0 +1,79 @@
+export const metadata = {
+  title: "Plastik dan Lingkungan",
+  description:
+    "Kaitkan panjang rantai dan ikatan silang dengan termoplastik, termoset, dan elastomer, timbang penimbunan dan pembakaran, serta bandingkan daur ulang dan biopolimer.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Polimer",
+};
+
+## Rantai Panjang yang Kusut
+
+Rantai polimer sintetis berisi ribuan unit berulang sehingga jauh lebih panjang daripada molekul kecil biasa. Satu unit etena menambah sekitar <InlineMath math="0{,}255\ \text{nm}" /> pada panjang **rantai polietena** yang terentang lurus. Ubah jumlah unit di bawah untuk melihat skala nanometer tumbuh ke skala mikrometer.
+
+<MathVisual
+  title={<>Panjang Rantai Polietena terhadap Jumlah Unit</>}
+  description={
+    <>
+      Panjang rantainya <InlineMath math="0{,}255n" /> nanometer. Rantai{" "}
+      <InlineMath math="10.000" /> unit panjangnya sekitar{" "}
+      <InlineMath math="2550\ \text{nm}" />, atau{" "}
+      <InlineMath math="2{,}55\ \mu\text{m}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 20000 }, y: { min: 0, max: 5200 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "c", min: 1000, max: 20000, value: 10000, step: 500, label: "c" },
+    ],
+    objects: [
+      { id: "chain", kind: "function", appearance: "primary", formula: "0.255x", domain: { min: 0, max: 20000 } },
+      { id: "now", kind: "marker", x: "c", y: "0.255c", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "length", formula: "0.255c" },
+    ],
+  }}
+  labels={{
+    c: <>Jumlah unit etena</>,
+    length: <>Panjang rantai (<InlineMath math="\text{nm}" />)</>,
+  }}
+/>
+
+Pada <InlineMath math="20.000" /> unit berulang, satu molekul polietena sudah melebihi <InlineMath math="5\ \mu\text{m}" />, sebanding dengan panjang satu sel bakteri. Rantai sepanjang ini mudah saling melilit rapat sehingga plastik berkerapatan tinggi terasa kuat dan sulit sobek.
+
+Percabangan mengubah kerapatan susunan rantai. Polietena berdensitas rendah memiliki banyak cabang samping yang menjauhkan rantainya, sehingga lunak dan lentur, sedangkan polietena berdensitas tinggi memiliki rantai lurus yang tersusun rapat menjadi **plastik yang lebih kaku dan kuat**.
+
+## Tiga Jenis Plastik
+
+Pengaruh panas pada plastik bergantung pada **ikatan antarrantainya**. Rantai yang hanya ditahan gaya antarmolekul lemah dapat bergeser saling menjauh, sedangkan rantai yang disambung ikatan silang kovalen tidak bisa.
+
+### Termoplastik
+
+Polietena, PVC, dan PET memiliki rantai panjang **tanpa ikatan silang**. Plastik ini melunak saat dipanaskan dan mengeras lagi saat didinginkan, sehingga bisa dilelehkan dan dicetak berkali-kali.
+
+### Termoset
+
+Melamin dan resin epoksi mengeras menjadi **jaringan kaku** dengan banyak ikatan silang saat pertama kali dipanaskan. Pemanasan berikutnya tidak dapat menggeser rantainya, sehingga termoset gosong alih-alih meleleh, cocok untuk gagang panci dan stopkontak.
+
+Karet tervulkanisasi berada di antara keduanya, yaitu elastomer yang hanya memiliki **sedikit ikatan silang**. Rantainya yang melingkar menjadi lurus saat ditarik, lalu ikatan silang menariknya kembali begitu gaya dilepas. Ban, karet gelang, dan karet pintu bergantung pada pemulihan elastis yang cepat ini.
+
+## Sampah Plastik
+
+Karena kebanyakan polimer sintetis **tidak terurai secara hayati** dan pembakaran PVC melepaskan gas hidrogen klorida yang beracun, pengurangan, pemakaian ulang, dan daur ulang plastik tetap wajib dijaga.
+
+Mikroorganisme tidak dapat mencerna rantai ini, sehingga **plastik di tempat penimbunan dapat bertahan berabad-abad**. Sinar matahari dan ombak hanya memecah plastik yang mengapung menjadi mikroplastik, serpihan lebih kecil dari <InlineMath math="5\text{ mm}" /> yang tertelan ikan dan burung laut.
+
+Membakar plastik memulihkan energi tetapi melepaskan karbon dioksida, dan pembakaran tidak sempurna menambah karbon monoksida beracun serta jelaga.
+
+## Daur Ulang dan Biopolimer
+
+Hanya termoplastik yang dapat **dilelehkan dan dibentuk ulang**, sehingga botol PET yang sudah dipilah dicuci, dicacah, lalu dipintal menjadi serat poliester untuk pakaian fleece. Termoset tidak bisa dilelehkan lagi dan biasanya digiling menjadi bahan pengisi.
+
+Angka <InlineMath math="1" /> sampai <InlineMath math="7" /> di dalam segitiga daur ulang memberi tahu petugas pemilah jenis polimer suatu barang, dan PET selalu bernomor <InlineMath math="1" />.
+
+Polimer yang dapat terurai hayati seperti asam polilaktat, PLA, dibuat dari pati jagung atau tebu. Dalam pengomposan industri, mikroorganisme menguraikan PLA menjadi karbon dioksida dan air dalam beberapa bulan.
+
+> Ikatan silang menentukan pengaruh panas pada plastik: tanpa ikatan silang rantai bergeser dan meleleh, dan dengan banyak ikatan silang plastik justru gosong.

@@ -1,6 +1,36 @@
-# Work out the swing, then check it against the supply
+# Given
 
-The collector current swings by <InlineMath math="150\times10\,\mu\text{A}=1.5\text{ mA}" />, so the voltage across the collector resistor swings by <InlineMath math="1.5\text{ mA}\times2.2\text{ k}\Omega=3.3\text{ V}" />. **The collector-emitter voltage starts at <InlineMath math="3.0\text{ V}" /> and can only move between <InlineMath math="0" /> and <InlineMath math="6.0\text{ V}" />**, which is <InlineMath math="3.0\text{ V}" /> either way.
+The collector resistor is <InlineMath math="2.2\text{ k}\Omega" />, the supply is <InlineMath math="6.0\text{ V}" />, and **with no signal the collector-emitter voltage is <InlineMath math="3.0\text{ V}" />**. The base current swings <InlineMath math="10\,\mu\text{A}" /> either way, and the collector current is <InlineMath math="150" /> times the base current. **The collector-emitter voltage can never go below <InlineMath math="0" /> or above <InlineMath math="6.0\text{ V}" />**.
+
+# Asked
+
+The peak output voltage, measured as the change from <InlineMath math="3.0\text{ V}" />.
+
+# Solution
+
+Throw a ball up and down in a room with a low ceiling. However hard you throw, **it stops at the ceiling and at the floor**. The collector-emitter voltage has a floor at <InlineMath math="0" /> and a ceiling at the <InlineMath math="6.0\text{ V}" /> supply, so the output can only swing as far as the room allows.
+
+> An amplifier's output can never swing beyond its supply limits, so compare the swing the transistor asks for with the room on each side of the steady point.
+
+## The swing the transistor asks for
+
+The collector current is <InlineMath math="150" /> times the base current, so **its swing is <InlineMath math="150" /> times as large too**. Across the collector resistor that becomes a voltage swing:
+
+<BlockMath math="\begin{aligned}
+\Delta I_C&=150\times10\,\mu\text{A}=1.5\text{ mA}\\
+\Delta V&=\Delta I_C\,R_C=(1.5\times10^{-3})(2200)=3.3\text{ V}
+\end{aligned}" />
+
+## Room around the steady point
+
+The collector-emitter voltage starts at <InlineMath math="3.0\text{ V}" /> and **can only move between <InlineMath math="0" /> and <InlineMath math="6.0\text{ V}" />**:
+
+<BlockMath math="\begin{aligned}
+\text{room up}&=6.0-3.0=3.0\text{ V}\\
+\text{room down}&=3.0-0=3.0\text{ V}
+\end{aligned}" />
+
+The figure below draws the swing the transistor asks for and the output it actually gives. Look at what happens where the wave meets the limits.
 
 <MathVisual
   title={<>The output is clipped</>}
@@ -26,10 +56,14 @@ The collector current swings by <InlineMath math="150\times10\,\mu\text{A}=1.5\t
   }}
 />
 
-The output asks for <InlineMath math="3.3\text{ V}" /> but has only <InlineMath math="3.0\text{ V}" /> of room, so the wave is clipped and its peak is <InlineMath math="3.0\text{ V}" />.
+The unclipped wave would reach <InlineMath math="3.3\text{ V}" />, but **the output is cut flat at <InlineMath math="3.0\text{ V}" />** on both sides. The peak output is therefore <InlineMath math="3.0\text{ V}" />.
 
-# Why the other options are wrong
+## Peaks that ignore the limits
 
-- <InlineMath math="3.3\text{ V}" /> is the swing the transistor would give with a larger supply. **The output cannot pass <InlineMath math="0" /> or <InlineMath math="6.0\text{ V}" />**.
-- <InlineMath math="1.5\text{ V}" /> treats the collector current swing in milliamperes as a voltage, leaving out the resistor.
-- <InlineMath math="6.0\text{ V}" /> takes the whole supply as the peak, but the steady point sits at <InlineMath math="3.0\text{ V}" />, halfway.
+- <InlineMath math="3.3\text{ V}" /> is the swing the transistor asks for, but **the output cannot pass <InlineMath math="0" /> or <InlineMath math="6.0\text{ V}" />**.
+- <InlineMath math="1.5\text{ V}" /> treats the collector current swing in milliamperes as a voltage and leaves out the resistor.
+- <InlineMath math="6.0\text{ V}" /> takes the whole supply as the peak, but the steady point sits halfway at <InlineMath math="3.0\text{ V}" />.
+
+# Answer
+
+The peak output voltage is **<InlineMath math="3.0\text{ V}" />**, because the <InlineMath math="3.3\text{ V}" /> swing is clipped at the supply limits.

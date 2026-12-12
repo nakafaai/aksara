@@ -1,6 +1,27 @@
-# Beide Ablesungen korrigieren, dann über die Fläche zur Masse
+# Gegeben
 
-Ein positiver Nullpunktfehler wird von jeder Ablesung **abgezogen**: <InlineMath math="3{,}46 - 0{,}04 = 3{,}42" /> cm und <InlineMath math="2{,}86 - 0{,}04 = 2{,}82" /> cm.
+Ein Messschieber hat einen **Nullpunktfehler von <InlineMath math="+0{,}04\text{ cm}" />**. Er zeigt <InlineMath math="3{,}46\text{ cm}" /> über die Außenseite eines Aluminiumrohrs und <InlineMath math="2{,}86\text{ cm}" /> über die Innenseite. Das Rohr ist <InlineMath math="50{,}0\text{ cm}" /> lang, Aluminium hat die Dichte <InlineMath math="2{,}70\text{ g cm}^{-3}" />, und der Wandquerschnitt beträgt <InlineMath math="\tfrac{\pi}{4}(D^2-d^2)" />.
+
+# Gesucht
+
+Die Masse des Rohrs und wie sich das Ignorieren des Nullpunktfehlers auf dieses Ergebnis auswirkt.
+
+# Lösung
+
+Denk an eine Küchenwaage, die ohne Last schon ein paar Gramm anzeigt. Du ziehst diesen Wert von jeder Wägung ab, und **der Unterschied zweier Wägungen stimmt trotzdem**, auch wenn du es vergisst. Eine Rechnung, die Ablesungen addiert, verzeiht das nicht.
+
+> Ein positiver Nullpunktfehler wird von jeder Ablesung abgezogen, und er hebt sich nur in einer einfachen Differenz auf, nie in einer Differenz von Quadraten.
+
+## Beide Ablesungen korrigieren
+
+Der Nullpunktfehler kommt von jedem Durchmesser weg, bevor **eine Fläche berechnet wird**:
+
+<BlockMath math="\begin{aligned}
+D&=3{,}46-0{,}04=3{,}42\text{ cm}\\
+d&=2{,}86-0{,}04=2{,}82\text{ cm}
+\end{aligned}" />
+
+Das Flussdiagramm unten führt die korrigierten Ablesungen bis zur Masse. Lies es von links nach rechts.
 
 <Mermaid
   title={<>Von zwei Ablesungen zur Masse</>}
@@ -14,12 +35,37 @@ Ein positiver Nullpunktfehler wird von jeder Ablesung **abgezogen**: <InlineMath
   `}
 />
 
-Die Wandfläche ist <InlineMath math="\tfrac{\pi}{4}(3{,}42^2 - 2{,}82^2) = 2{,}94\text{ cm}^2" />, das Volumen also <InlineMath math="2{,}94 \times 50{,}0 = 147\text{ cm}^3" /> und die Masse <InlineMath math="147 \times 2{,}70 = 397" /> g.
+**Jeder Schritt multipliziert den vorigen**, also geht ein Fehler in der Fläche direkt in die Masse über.
 
-Der Nullpunktfehler hebt sich in der Wanddicke <InlineMath math="D - d" /> auf, aber nicht in <InlineMath math="D^2 - d^2 = (D - d)(D + d)" />. Mit den Rohwerten ist die Fläche <InlineMath math="2{,}98\text{ cm}^2" /> und die Masse <InlineMath math="402" /> g, etwa <InlineMath math="1{,}3\%" /> zu groß.
+## Die Masse des Rohrs
 
-# Warum die anderen Antworten falsch sind
+Wandfläche, Volumen und **Masse folgen nacheinander**:
 
-- Der Fehler hebt sich **nicht auf**, denn die Fläche hängt von <InlineMath math="D + d" /> ab, das den doppelten Nullpunktfehler behält.
-- <InlineMath math="402\text{ g}" /> ist die unkorrigierte Masse, sie kann also nicht aus einem sich aufhebenden Fehler stammen.
-- <InlineMath math="1590\text{ g}" /> nimmt die Durchmesser als Radien, die Fläche wird viermal zu groß.
+<BlockMath math="\begin{aligned}
+A&=\tfrac{\pi}{4}(3{,}42^2-2{,}82^2)=2{,}941\text{ cm}^2\\
+V&=2{,}941\times50{,}0=147{,}0\text{ cm}^3\\
+m&=147{,}0\times2{,}70=397\text{ g}
+\end{aligned}" />
+
+## Den Nullpunktfehler ignorieren
+
+Die Wanddicke <InlineMath math="D-d" /> bleibt in beiden Fällen gleich, doch **die Fläche hängt auch von <InlineMath math="D+d" /> ab**, und diese Summe behält den doppelten Nullpunktfehler:
+
+<BlockMath math="D^2-d^2=(D-d)(D+d)" />
+
+Mit den Rohwerten fällt die Masse größer aus:
+
+<BlockMath math="\begin{aligned}
+m'&=\tfrac{\pi}{4}(3{,}46^2-2{,}86^2)\times50{,}0\times2{,}70=402\text{ g}\\
+\tfrac{m'-m}{m}&=\tfrac{402{,}1-397{,}0}{397{,}0}\times100\%=1{,}3\%
+\end{aligned}" />
+
+## Aussagen mit Fehlern
+
+- Wer sagt, der Fehler hebe sich auf, behandelt die Fläche wie eine Dicke, doch **die Summe <InlineMath math="D+d" /> behält den Fehler**.
+- <InlineMath math="402\text{ g}" /> sind die Masse aus den Rohwerten, obwohl der Nullpunktfehler zuerst abgezogen werden muss.
+- <InlineMath math="1590\text{ g}" /> nehmen die Durchmesser als Radien, obwohl das die Fläche viermal zu groß macht.
+
+# Antwort
+
+**Das Rohr hat eine Masse von <InlineMath math="397\text{ g}" />, und das Ignorieren des Nullpunktfehlers macht sie um etwa <InlineMath math="1{,}3\%" /> zu groß**.

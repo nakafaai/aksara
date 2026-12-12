@@ -1,10 +1,33 @@
-# Es zählt die senkrechte Höhe
+# Gegeben
 
-Kipp eine volle Flasche, und die Wasseroberfläche bleibt waagerecht, wie schief du sie auch hältst. Quecksilber in einem schrägen Rohr verhält sich genauso, denn die Luft hält es auf derselben Höhe über der Schale, nicht auf derselben Länge entlang des Rohrs. **Nur die senkrechte Höhe zählt, <InlineMath math="69{,}3\cos30^\circ=60{,}0\text{ cm}" /> Quecksilber**, also <InlineMath math="p_0=0{,}600\times13600\times10=8{,}2\times10^{4}\text{ Pa}" />. Wer die ganze Länge von <InlineMath math="69{,}3\text{ cm}" /> nimmt, bekommt <InlineMath math="9{,}4\times10^{4}\text{ Pa}" />, und alle folgenden Zahlen wachsen mit.
+Das Dorfbarometer hat einen Quecksilberfaden von **<InlineMath math="69{,}3\text{ cm}" /> Länge in einem Rohr, das <InlineMath math="30^\circ" /> gegen die Senkrechte geneigt ist**. Die Pumpe senkt den Druck über dem Wasser im Rohr bestenfalls auf **<InlineMath math="12\text{ kPa}" />**. Der ruhige Brunnenspiegel liegt <InlineMath math="9{,}5\text{ m}" /> unter dem Boden und **sinkt beim Pumpen um weitere <InlineMath math="1{,}5\text{ m}" />**. Quecksilber und Wasser haben die Dichten <InlineMath math="13600" /> und <InlineMath math="1000\text{ kg m}^{-3}" />, und <InlineMath math="g=10\text{ m s}^{-2}" />.
 
-# Die Pumpe leert das Rohr nicht ganz
+# Gesucht
 
-Egal wie stark du am Strohhalm saugst, etwas Luft bleibt darin. Auch die Saugpumpe schafft kein volles Vakuum. **Nur der Unterschied, <InlineMath math="81{,}6-12=69{,}6\text{ kPa}" />, trägt das Wasser**, also <InlineMath math="h=69600/(1000\times10)=7{,}0\text{ m}" />. Wer die <InlineMath math="12\text{ kPa}" /> addiert statt abzieht, kommt auf <InlineMath math="9{,}4\text{ m}" />, als würde die Restluft mitschieben.
+Der Luftdruck im Dorf, die größte Höhe über dem Wasserspiegel, bis zu der die Pumpe Wasser hebt, und die kleinste Tiefe der Grube, in der die Pumpe stehen muss.
+
+# Lösung
+
+So fest du auch am Strohhalm saugst, etwas Luft bleibt darin, und eigentlich hebt die Luft draußen das Getränk. Eine Saugpumpe arbeitet genauso: Sie **senkt nur den Druck über dem Wasser**, und die Atmosphäre drückt das Wasser im Rohr nach oben.
+
+> Der Druck einer Flüssigkeitssäule hängt von ihrer senkrechten Höhe ab, nicht von ihrer Länge in einem schrägen Rohr.
+
+## Der Luftdruck
+
+Kippst du eine Wasserflasche, bleibt der Wasserspiegel waagerecht. Genauso hält die Luft das Quecksilber auf **derselben senkrechten Höhe**, egal wie schräg das Rohr steht:
+
+<BlockMath math="\begin{aligned}
+h_v&=69{,}3\cos30^\circ=60{,}0\text{ cm}\\
+p_0&=\rho gh=13600\times10\times0{,}600=8{,}16\times10^{4}\text{ Pa}
+\end{aligned}" />
+
+## Die größte Förderhöhe
+
+Nur **der Unterschied zwischen der Luft draußen und den <InlineMath math="12\text{ kPa}" /> innen** trägt die Wassersäule:
+
+<BlockMath math="h=\frac{8{,}16\times10^{4}-1{,}2\times10^{4}}{1000\times10}=6{,}96\text{ m}\approx7{,}0\text{ m}" />
+
+Das Diagramm unten verfolgt den Druck im Rohr, während das Wasser steigt. Achte auf die Höhe, bei der er den tiefsten Druck der Pumpe erreicht.
 
 <Chart
   title={<>Druck im Rohr, während das Wasser steigt</>}
@@ -17,12 +40,23 @@ Egal wie stark du am Strohhalm saugst, etwas Luft bleibt darin. Auch die Saugpum
   valueLabel="Druck (kPa)"
 />
 
-# Beim Pumpen sinkt das Wasser
+Jeder Meter Wasser verbraucht <InlineMath math="10\text{ kPa}" />, also erreicht der Druck im Rohr **die <InlineMath math="12\text{ kPa}" /> der Pumpe bei <InlineMath math="7{,}0\text{ m}" />**. Tiefer kann die Pumpe den Druck nicht senken, also steigt das Wasser nicht höher.
 
-Schöpf Wasser aus einem Eimer, und der Spiegel sinkt nach und nach. Der Brunnen sinkt auch, hier um <InlineMath math="1{,}5\text{ m}" />. **Beim Pumpen steht das Wasser <InlineMath math="9{,}5+1{,}5=11{,}0\text{ m}" /> unter dem Boden, und die Pumpe darf höchstens <InlineMath math="7{,}0\text{ m}" /> darüber stehen**, also muss die Grube mindestens <InlineMath math="11{,}0-7{,}0=4{,}0\text{ m}" /> tief sein. Wer vom ruhigen Wasser aus misst, kommt auf <InlineMath math="2{,}5\text{ m}" />, und die Pumpe verliert ihr Wasser, sobald sie anläuft.
+## Die Tiefe der Grube
+
+Beim Pumpen liegt der Wasserspiegel **<InlineMath math="1{,}5\text{ m}" /> tiefer als im ruhigen Brunnen**, und die Pumpe muss innerhalb von <InlineMath math="6{,}96\text{ m}" /> über diesem Spiegel bleiben:
 
 <BlockMath math="\begin{aligned}
-h_v&=69{,}3\cos30^\circ=60{,}0\text{ cm},\quad p_0=0{,}600\times13600\times10=8{,}16\times10^{4}\text{ Pa}\\
-h&=\frac{8{,}16\times10^{4}-1{,}2\times10^{4}}{1000\times10}=6{,}96\text{ m}\\
-d&=(9{,}5+1{,}5)-6{,}96=4{,}0\text{ m}
+h_{\text{Wasser}}&=9{,}5+1{,}5=11{,}0\text{ m}\\
+d&=11{,}0-6{,}96=4{,}0\text{ m}
 \end{aligned}" />
+
+## Antworten mit falschen Säulenhöhen
+
+- Ein Druck von <InlineMath math="9{,}4\times10^{4}\text{ Pa}" /> mit den daraus folgenden <InlineMath math="8{,}2\text{ m}" /> und <InlineMath math="2{,}8\text{ m}" /> nimmt **die Länge im Rohr** statt der senkrechten Höhe.
+- Eine Förderhöhe von <InlineMath math="9{,}4\text{ m}" /> mit der daraus folgenden Grube von <InlineMath math="1{,}6\text{ m}" /> addiert die <InlineMath math="12\text{ kPa}" /> der Pumpe, statt sie abzuziehen, als würde die Restluft mitschieben.
+- Eine Grube von <InlineMath math="2{,}5\text{ m}" /> misst vom ruhigen Wasser aus, also verlöre die Pumpe ihr Wasser kurz nach dem Start.
+
+# Antwort
+
+Der Luftdruck beträgt **<InlineMath math="8{,}2\times10^{4}\text{ Pa}" />, die Pumpe hebt Wasser höchstens <InlineMath math="7{,}0\text{ m}" /> hoch, und die Grube muss mindestens <InlineMath math="4{,}0\text{ m}" /> tief sein**.

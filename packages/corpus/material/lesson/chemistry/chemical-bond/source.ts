@@ -11,7 +11,7 @@ const lesson: LessonModule = {
     de: "chemische-bindung",
     ms: "ikatan-kimia",
   },
-  sections: ["bond-types"],
+  sections: ["ionic", "covalent", "forces", "properties"],
   slug: "chemical-bond",
   translations: {
     en: {

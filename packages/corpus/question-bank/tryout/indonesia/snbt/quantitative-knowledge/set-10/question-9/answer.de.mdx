@@ -1,10 +1,24 @@
+# Gegeben
+
+Für jede ganze Zahl <InlineMath math="n\ge2" /> ist <InlineMath math="P_n" /> das Produkt der Faktoren <InlineMath math="1-\tfrac{1}{k^2}" /> für <InlineMath math="k=2" /> bis <InlineMath math="k=n" />.
+
+Jedes <InlineMath math="P_n" /> wird **vollständig gekürzt geschrieben**, und untersucht werden nur <InlineMath math="P_2" /> bis <InlineMath math="P_{100}" />, also <InlineMath math="99" /> Brüche.
+
+# Gesucht
+
+Wie viele der Werte <InlineMath math="P_2,P_3,\ldots,P_{100}" /> einen geraden Zähler haben.
+
+# Lösung
+
+> Ein gerader Zähler <InlineMath math="n+1" /> bleibt nicht unbedingt gerade, weil der Faktor <InlineMath math="2" /> im Nenner einen Teil davon wegkürzt. Der neue Zähler bleibt nur gerade, wenn <InlineMath math="n+1" /> zweimal den Faktor <InlineMath math="2" /> enthält.
+
 Du brauchst den Zähler von <InlineMath math="P_n" /> **nach dem vollständigen Kürzen**, und zwar für jedes <InlineMath math="n" /> von <InlineMath math="2" /> bis <InlineMath math="100" />. Der Plan: Mach aus dem langen Produkt einen kurzen Bruch, kürze ihn je nach Art von <InlineMath math="n" /> und zähle dann.
 
-# Eine kurze Form des Produkts
+## Eine kurze Form des Produkts
 
-Jeder Faktor zerfällt mit der dritten binomischen Formel <InlineMath math="k^2-1=(k-1)(k+1)" /> in zwei Brüche.
+Jeder Faktor zerfällt in zwei Brüche, weil der Zähler <InlineMath math="k^2-1" /> nach der dritten binomischen Formel zerlegt werden kann.
 
-<BlockMath math="1-\frac{1}{k^2}=\frac{k^2-1}{k^2}=\frac{k-1}{k}\cdot\frac{k+1}{k}" />
+<BlockMath math="1-\frac{1}{k^2}=\frac{k^2-1}{k^2}=\frac{(k-1)(k+1)}{k^2}=\frac{k-1}{k}\cdot\frac{k+1}{k}" />
 
 Sammle alle Brüche der ersten Sorte und alle Brüche der zweiten Sorte. In jeder Gruppe **kürzt sich der Nenner eines Bruchs mit dem Zähler des nächsten**, sodass nur die Enden übrig bleiben.
 
@@ -14,14 +28,14 @@ Sammle alle Brüche der ersten Sorte und alle Brüche der zweiten Sorte. In jede
 P_n &= \frac{1}{n}\cdot\frac{n+1}{2}=\frac{n+1}{2n}
 \end{aligned}" />
 
-# Den Bruch kürzen
+## Den Bruch kürzen
 
 Die Zahlen <InlineMath math="n" /> und <InlineMath math="n+1" /> folgen direkt aufeinander, ihr größter gemeinsamer Teiler ist also <InlineMath math="1" />. Deshalb kann sich in <InlineMath math="\tfrac{n+1}{2n}" /> höchstens ein Faktor <InlineMath math="2" /> kürzen. **Ob <InlineMath math="n" /> gerade oder ungerade ist, entscheidet** also über die gekürzte Form.
 
 - Ist <InlineMath math="n" /> gerade, dann ist <InlineMath math="n+1" /> ungerade, und nichts lässt sich kürzen. Der Zähler ist <InlineMath math="n+1" />, also ungerade.
-- Ist <InlineMath math="n" /> ungerade, dann ist <InlineMath math="n+1" /> gerade, und du teilst Zähler und Nenner durch <InlineMath math="2" />. Du bekommst <InlineMath math="P_n=\dfrac{(n+1)/2}{n}" /> mit dem Zähler <InlineMath math="\tfrac{n+1}{2}" />.
+- Ist <InlineMath math="n" /> ungerade, dann ist <InlineMath math="n+1" /> gerade, und du teilst Zähler und Nenner durch <InlineMath math="2" />. Du bekommst einen Bruch mit dem Zähler <InlineMath math="\tfrac{n+1}{2}" /> und dem Nenner <InlineMath math="n" />.
 
-# Wann der Zähler gerade ist
+## Wann der Zähler gerade ist
 
 Nur ungerade <InlineMath math="n" /> kommen infrage, und der Zähler <InlineMath math="\tfrac{n+1}{2}" /> muss gerade sein. Das heißt, **<InlineMath math="n+1" /> ist ein Vielfaches von <InlineMath math="4" />**, also <InlineMath math="n=3,7,11,\ldots,99" />.
 
@@ -41,7 +55,9 @@ Das Diagramm zeigt den Zähler von <InlineMath math="P_n" /> in gekürzter Form 
   valueLabel="Zähler"
 />
 
-# Probe mit einigen Werten
+Gerade Balken gibt es nur bei <InlineMath math="n=3" />, <InlineMath math="7" /> und <InlineMath math="11" />, also bei einem von vier Werten von <InlineMath math="n" />. Genau dieses Muster im Abstand vier wird von <InlineMath math="3" /> bis <InlineMath math="99" /> gezählt und ergibt <InlineMath math="25" />.
+
+## Probe mit einigen Werten
 
 Rechne die ersten Werte direkt aus.
 
@@ -52,7 +68,7 @@ P_5 &= \tfrac{3}{5}, & P_6 &= \tfrac{7}{12}, & P_7 &= \tfrac{4}{7}
 
 Gerade Zähler tauchen genau bei <InlineMath math="n=3" /> und <InlineMath math="n=7" /> auf. Das passt zum Muster: **<InlineMath math="n" /> lässt beim Teilen durch <InlineMath math="4" /> den Rest <InlineMath math="3" />**.
 
-# Die falschen Antworten
+## Die falschen Antworten
 
 Jede andere Antwort entsteht aus **einem falsch gelesenen Fall**.
 
@@ -61,4 +77,6 @@ Jede andere Antwort entsteht aus **einem falsch gelesenen Fall**.
 - <InlineMath math="50" /> ist die Anzahl der <InlineMath math="P_n" /> mit geradem Nenner, also aller geraden <InlineMath math="n" />. Hier wurden Zähler und Nenner verwechselt.
 - <InlineMath math="74" /> ist die Anzahl der <InlineMath math="P_n" /> mit ungeradem Zähler, nämlich <InlineMath math="99-25" />.
 
-Also haben <InlineMath math="25" /> der Werte <InlineMath math="P_n" /> einen geraden Zähler.
+# Antwort
+
+**Von <InlineMath math="P_2" /> bis <InlineMath math="P_{100}" /> haben genau <InlineMath math="25" /> Werte einen geraden Zähler, nämlich die mit <InlineMath math="n=3,7,11,\ldots,99" />**.

@@ -1,6 +1,20 @@
+# Gegeben
+
+Die Zahl <InlineMath math="S" /> ist eine Summe aus <InlineMath math="2046" /> Summanden der Form <InlineMath math="d^{2024}" />, wobei <InlineMath math="d" /> von <InlineMath math="1" /> bis <InlineMath math="2046" /> läuft.
+
+Alle Summanden haben **denselben Exponenten <InlineMath math="2024" />**, und dieser Exponent ist durch <InlineMath math="4" /> teilbar.
+
+# Gesucht
+
+Die Einerstelle der Summe <InlineMath math="S" />.
+
+# Lösung
+
+> Bei einem Exponenten aus der Viererreihe endet jeder Summand nur auf <InlineMath math="0" />, <InlineMath math="1" />, <InlineMath math="5" /> oder <InlineMath math="6" />, deshalb liefert ein Block aus zehn Summanden <InlineMath math="33" /> und nicht <InlineMath math="45" />.
+
 Die Einerstelle einer Summe **hängt nur von den Einerstellen ihrer Summanden ab**. Du brauchst also nur die Einerstelle von jedem <InlineMath math="d^{2024}" />, addierst sie in Blöcken aus <InlineMath math="10" /> aufeinanderfolgenden Zahlen und nimmst dann den letzten, unvollständigen Block dazu.
 
-# Einerstellen bei einem Exponenten aus der Viererreihe
+## Einerstellen bei einem Exponenten aus der Viererreihe
 
 Der Exponent ist <InlineMath math="2024=4\cdot 506" />, also gilt <InlineMath math="d^{2024}=\left(d^4\right)^{506}" />. Die Einerstelle von <InlineMath math="d^4" /> ist immer <InlineMath math="0" />, <InlineMath math="1" />, <InlineMath math="5" /> oder <InlineMath math="6" />, und eine Zahl mit einer dieser vier Endziffern behält ihre Einerstelle bei jeder Potenz. Deshalb ist **die Einerstelle von <InlineMath math="d^{2024}" /> dieselbe wie die von <InlineMath math="d^4" />**.
 
@@ -28,7 +42,9 @@ Das Diagramm vergleicht beide Muster in einem Block. Die Linie ist die Einerziff
   valueLabel="Einerziffer"
 />
 
-# Volle Blöcke und die übrigen Summanden
+Bei den Ziffern <InlineMath math="7" />, <InlineMath math="8" /> und <InlineMath math="9" /> liegen die Balken weit unter der Linie. Deshalb **liefert ein Block nur <InlineMath math="33" />**, und genau diese Zahl multiplizierst du mit der Anzahl der vollen Blöcke.
+
+## Volle Blöcke und die übrigen Summanden
 
 Die Zahlen <InlineMath math="1" /> bis <InlineMath math="2040" /> bilden <InlineMath math="204" /> volle Blöcke. Übrig bleiben **die letzten sechs Summanden** <InlineMath math="2041" /> bis <InlineMath math="2046" /> mit den Einerstellen <InlineMath math="1" /> bis <InlineMath math="6" />.
 
@@ -40,12 +56,21 @@ Die Zahlen <InlineMath math="1" /> bis <InlineMath math="2040" /> bilden <Inline
 
 Die Einerstelle von <InlineMath math="6{.}757" /> ist <InlineMath math="7" />, also hat <InlineMath math="S" /> die Einerstelle <InlineMath math="7" />.
 
-# Probe mit Divisionsresten
+## Probe mit Divisionsresten
 
-Prüfe das Ergebnis mit zwei Resten. Der Summand <InlineMath math="d^{2024}" /> ist genau dann ungerade, wenn <InlineMath math="d" /> ungerade ist, und von <InlineMath math="1" /> bis <InlineMath math="2046" /> gibt es <InlineMath math="1{.}023" /> ungerade Zahlen, also ist <InlineMath math="S" /> ungerade. Laut Tabelle liefert jedes <InlineMath math="d" />, das nicht durch <InlineMath math="5" /> teilbar ist, die Einerstelle <InlineMath math="1" /> oder <InlineMath math="6" />, lässt also **bei Division durch <InlineMath math="5" /> den Rest <InlineMath math="1" />**. Solche Summanden gibt es <InlineMath math="2046-409=1{.}637" />, und <InlineMath math="1{.}637" /> lässt bei Division durch <InlineMath math="5" /> den Rest <InlineMath math="2" />. Die einzige ungerade Einerstelle mit Rest <InlineMath math="2" /> bei Division durch <InlineMath math="5" /> ist <InlineMath math="7" />, das passt.
+Prüfe das Ergebnis mit zwei Resten. Der Summand <InlineMath math="d^{2024}" /> ist genau dann ungerade, wenn <InlineMath math="d" /> ungerade ist, und von <InlineMath math="1" /> bis <InlineMath math="2046" /> gibt es <InlineMath math="1{.}023" /> ungerade Zahlen, also ist <InlineMath math="S" /> ungerade.
 
-# Die anderen Antworten prüfen
+Laut Tabelle liefert jedes <InlineMath math="d" />, das nicht durch <InlineMath math="5" /> teilbar ist, die Einerstelle <InlineMath math="1" /> oder <InlineMath math="6" />, lässt also **bei Division durch <InlineMath math="5" /> den Rest <InlineMath math="1" />**. Solche Summanden gibt es <InlineMath math="2046-409=1{.}637" />, und <InlineMath math="1{.}637" /> lässt bei Division durch <InlineMath math="5" /> den Rest <InlineMath math="2" />. Die einzige ungerade Einerstelle mit Rest <InlineMath math="2" /> bei Division durch <InlineMath math="5" /> ist <InlineMath math="7" />, das passt.
 
-Die Antwort <InlineMath math="2" /> entsteht, wenn du **die letzten sechs Summanden vergisst** und nur <InlineMath math="204\cdot 33=6{.}732" /> zählst. Die Antwort <InlineMath math="5" /> kommt von der Abkürzung "ein Block ergibt <InlineMath math="45" />", die aber nur für Exponenten gilt, die nicht in der Viererreihe liegen. Die Antwort <InlineMath math="6" /> entsteht, wenn jedes <InlineMath math="d^{2024}" /> wie <InlineMath math="d^0" /> auf <InlineMath math="1" /> endet, sodass die Summe <InlineMath math="2046" /> wird. Die Antwort <InlineMath math="1" /> entsteht, wenn <InlineMath math="d^{2024}" /> dieselbe Endziffer wie <InlineMath math="d" /> bekommt, denn dann rechnest du in Wahrheit <InlineMath math="1+2+\cdots+2046=2{.}094{.}081" />.
+## Die anderen Antworten prüfen
 
-Die Einerstelle von <InlineMath math="S" /> ist also <InlineMath math="7" />.
+Jede falsche Antwort entsteht aus einem übersprungenen Schritt oder einem Muster an der falschen Stelle.
+
+- Die Antwort <InlineMath math="2" /> entsteht, wenn du **die letzten sechs Summanden vergisst** und nur <InlineMath math="204\cdot 33=6{.}732" /> zählst.
+- Die Antwort <InlineMath math="5" /> kommt von der Abkürzung "ein Block ergibt <InlineMath math="45" />", also <InlineMath math="204\cdot45+25=9{.}205" />, die aber nur für Exponenten gilt, die nicht in der Viererreihe liegen.
+- Die Antwort <InlineMath math="6" /> entsteht, wenn jedes <InlineMath math="d^{2024}" /> wie <InlineMath math="d^0" /> auf <InlineMath math="1" /> endet, sodass die Summe <InlineMath math="2046" /> wird.
+- Die Antwort <InlineMath math="1" /> entsteht, wenn <InlineMath math="d^{2024}" /> dieselbe Endziffer wie <InlineMath math="d" /> bekommt, denn dann addierst du in Wahrheit die Zahlen <InlineMath math="1" /> bis <InlineMath math="2046" /> und erhältst <InlineMath math="2{.}094{.}081" />.
+
+# Antwort
+
+**Die Summe der <InlineMath math="2024" />-ten Potenzen von <InlineMath math="1" /> bis <InlineMath math="2046" /> hat die Einerstelle <InlineMath math="7" />**.

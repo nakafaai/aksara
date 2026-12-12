@@ -1,8 +1,23 @@
-The question asks for the total horizontal distance: the horizontal run of the first part, plus the landing, plus the horizontal run of the second part. The two parts have different slopes, so **the height of the second part has to come from whatever height the first part hasn't climbed yet**.
+# Given
 
-# The first part
+A ramp rises from a yard to the floor of a lookout that is <InlineMath math="2.9\text{ m}" /> higher. It has two straight sloped parts rising in the same direction, joined by **a flat landing with a horizontal length of <InlineMath math="1.5\text{ m}" />**.
 
-Each sloped part is the hypotenuse of a right triangle: the vertical side is the height it climbs, and the horizontal side is its horizontal run. From <InlineMath math="\sin\alpha=\frac{7}{25}" />, the opposite side is <InlineMath math="7" /> and the hypotenuse is <InlineMath math="25" />, so **you find the adjacent side with Pythagoras**:
+- The first part starts in the yard, is <InlineMath math="5\text{ m}" /> long along its slope, and makes angle <InlineMath math="\alpha" /> with the horizontal, where the sine of <InlineMath math="\alpha" /> is <InlineMath math="\frac{7}{25}" />.
+- The second part rises from the landing exactly to the lookout floor at angle <InlineMath math="\beta" />, whose sine is <InlineMath math="\frac{5}{13}" />.
+
+# Asked
+
+The horizontal distance from the foot of the ramp in the yard to the top end of the second part.
+
+# Solution
+
+> Each sloped part is its own right triangle, with sine for the height and cosine for the horizontal run. Never subtract two sides of a triangle to get the third.
+
+The distance asked for is the run of the first part, plus the landing, plus the run of the second part. The slopes differ, so **the second part's height comes from the height the first part hasn't climbed yet**.
+
+## The first part
+
+Each sloped part is the hypotenuse of a right triangle: the vertical side is the height it climbs, and the horizontal side is its horizontal run. Since the sine of <InlineMath math="\alpha" /> is <InlineMath math="\frac{7}{25}" />, the opposite side is <InlineMath math="7" /> and the hypotenuse is <InlineMath math="25" />, so **you find the adjacent side with Pythagoras**:
 
 <BlockMath math="\begin{aligned}
 \text{adjacent}&=\sqrt{25^2-7^2}=\sqrt{576}=24 \quad\Rightarrow\quad \cos\alpha=\frac{24}{25} \\
@@ -10,19 +25,24 @@ Each sloped part is the hypotenuse of a right triangle: the vertical side is the
 \text{run}_1&=5\cdot\frac{24}{25}=4.8\text{ m}
 \end{aligned}" />
 
-# The second part
+## The second part
 
-The flat landing adds no height. So the second part has to climb the rest. For angle <InlineMath math="\beta" />, the adjacent side is <InlineMath math="\sqrt{13^2-5^2}=12" />, so <InlineMath math="\cos\beta=\frac{12}{13}" />:
+The flat landing adds no height. So the second part has to climb the rest. For angle <InlineMath math="\beta" />, find the adjacent side the same way first.
 
 <BlockMath math="\begin{aligned}
+\text{adjacent}&=\sqrt{13^2-5^2}=12 \quad\Rightarrow\quad \cos\beta=\frac{12}{13} \\
 \text{height}_2&=2.9-1.4=1.5\text{ m} \\
 \text{slanted length}_2&=\frac{1.5}{\sin\beta}=1.5\cdot\frac{13}{5}=3.9\text{ m} \\
 \text{run}_2&=3.9\cdot\frac{12}{13}=3.6\text{ m}
 \end{aligned}" />
 
-**Check with Pythagoras**: <InlineMath math="1.5^2+3.6^2=2.25+12.96=15.21=3.9^2" />. It fits.
+Check the result with Pythagoras.
 
-# The total horizontal distance
+<BlockMath math="1.5^2+3.6^2=2.25+12.96=15.21=3.9^2" />
+
+**All three sides fit**, so the second run really is <InlineMath math="3.6\text{ m}" />.
+
+## The total horizontal distance
 
 All three pieces go in the same direction, so **their horizontal distances add up**:
 
@@ -63,11 +83,15 @@ All three pieces go in the same direction, so **their horizontal distances add u
   }}
 />
 
-So the horizontal distance from the foot of the ramp to the top end of the second part is <InlineMath math="9.9\text{ m}" />.
+**The cross-section shows that the landing adds horizontal distance even though it adds no height**, so the total distance is <InlineMath math="9.9\text{ m}" />.
 
-# Why the other options are wrong
+## Traps with the remaining height and slanted lengths
 
-- <InlineMath math="13.26\text{ m}" /> uses the whole height <InlineMath math="2.9\text{ m}" /> for the second part: <InlineMath math="2.9\cdot\frac{12}{5}=6.96" />. **The first part has already climbed <InlineMath math="1.4\text{ m}" />**.
+- <InlineMath math="13.26\text{ m}" /> uses the whole height <InlineMath math="2.9\text{ m}" /> for the second part, so the second run becomes <InlineMath math="6.96\text{ m}" />. **The first part has already climbed <InlineMath math="1.4\text{ m}" />**.
 - <InlineMath math="10.4\text{ m}" /> adds the slanted lengths <InlineMath math="5+1.5+3.9" />. The question asks for the horizontal distance, not the length of the ramp surface.
 - <InlineMath math="8.4\text{ m}" /> forgets to add the <InlineMath math="1.5\text{ m}" /> landing.
 - <InlineMath math="7.5\text{ m}" /> takes the horizontal run as slanted length minus height: <InlineMath math="5-1.4=3.6" /> and <InlineMath math="3.9-1.5=2.4" />. You can't just subtract the sides of a right triangle, use Pythagoras or the cosine.
+
+# Answer
+
+**The horizontal distance is <InlineMath math="9.9\text{ m}" />**, that is <InlineMath math="4.8\text{ m}" /> from the first part, <InlineMath math="1.5\text{ m}" /> from the landing and <InlineMath math="3.6\text{ m}" /> from the second part.

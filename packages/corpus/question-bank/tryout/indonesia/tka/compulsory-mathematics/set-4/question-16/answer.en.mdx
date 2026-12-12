@@ -1,12 +1,24 @@
-Each roof plane is a rectangle. So you need its two measurements: **the sloping length from the lower edge up to the ridge** and the length along the ridge. Both have to include the parts that stick out past the walls.
+# Given
 
-# Sloping length up to the wall
+A gable roof covers a house with a <InlineMath math="11\text{ m}\times8\text{ m}" /> floor plan, with the ridge <InlineMath math="3\text{ m}" /> above the tops of the walls, right over the middle line of the plan. **The roof sticks out <InlineMath math="80\text{ cm}" /> horizontally at the lower edges** and <InlineMath math="50\text{ cm}" /> at both ends of the ridge, keeping the same slope.
+
+# Asked
+
+The area of both roof planes, including the parts that stick out past the walls.
+
+# Solution
+
+> A measurement taken horizontally isn't the same as one taken along a sloping surface. Convert every measurement to the direction of the surface you're working with before you multiply.
+
+Each roof plane is a rectangle. **Find its sloping length from the lower edge up to the ridge and its length along the ridge**, then multiply and double for the two planes. Both measurements have to include the overhangs.
+
+## Sloping length up to the wall
 
 Look at the cross-section. From the top of a wall to the point under the ridge is half the house's width, <InlineMath math="\tfrac12\cdot8=4\text{ m}" />, and the ridge is <InlineMath math="3\text{ m}" /> higher. The piece of roof from the wall top to the ridge is the **hypotenuse of that right triangle**:
 
 <BlockMath math="s_1=\sqrt{4^2+3^2}=\sqrt{25}=5\text{ m}" />
 
-# The overhang at the lower edge
+## The overhang at the lower edge
 
 The <InlineMath math="80\text{ cm}" /> is measured **horizontally**, not along the roof. The slope stays the same, so the overhang forms a small triangle similar to the big one. In the big triangle, every <InlineMath math="4\text{ m}" /> across matches <InlineMath math="5\text{ m}" /> along the roof. The same ratio holds in the small triangle:
 
@@ -51,17 +63,23 @@ s_2&=0.8\cdot\frac{5}{4}=1\text{ m} \\
   }}
 />
 
-# Length along the ridge and the area
+Both triangles have the same slope, so **their sloping and horizontal sides are always in the ratio <InlineMath math="5" /> to <InlineMath math="4" />**. That is why <InlineMath math="0.8\text{ m}" /> horizontally becomes <InlineMath math="1\text{ m}" /> along the roof.
 
-Along the ridge, the roof sticks out <InlineMath math="50\text{ cm}" /> at **both** ends, so its length is <InlineMath math="11+0.5+0.5=12\text{ m}" />. The roof is made of two equal rectangles:
+## Length along the ridge and the area
+
+Along the ridge, the roof sticks out <InlineMath math="50\text{ cm}" /> at **both** ends, so its length is <InlineMath math="11\text{ m}" /> plus two lots of <InlineMath math="0.5\text{ m}" />, which is <InlineMath math="12\text{ m}" />. The roof is made of two equal rectangles:
 
 <BlockMath math="L=2\cdot(6\cdot12)=144\text{ m}^2" />
 
-# Why the other options are wrong
+## Traps with horizontal sizes and overhangs
+
+Each other option **leaves out part of the roof** or uses a horizontal measurement as a sloping one.
 
 - <InlineMath math="115.2\text{ m}^2" /> uses the horizontal width <InlineMath math="4+0.8=4.8\text{ m}" /> as the width of a roof plane. The plane is tilted, so **its width is measured along the slope**.
 - <InlineMath math="120\text{ m}^2" /> forgets the overhang at the lower edge and uses only <InlineMath math="5\text{ m}" />.
 - <InlineMath math="132\text{ m}^2" /> forgets the extra <InlineMath math="50\text{ cm}" /> at both ends of the ridge and uses a length of <InlineMath math="11\text{ m}" />.
 - <InlineMath math="139.2\text{ m}^2" /> adds <InlineMath math="0.8\text{ m}" /> straight onto <InlineMath math="5\text{ m}" />. The <InlineMath math="0.8" /> is a horizontal measurement, and its sloping length is <InlineMath math="1\text{ m}" />.
 
-So the whole roof surface has an area of <InlineMath math="144\text{ m}^2" />.
+# Answer
+
+**The whole roof surface has an area of <InlineMath math="144\text{ m}^2" />**. Each roof plane measures <InlineMath math="6\text{ m}" /> along the slope and <InlineMath math="12\text{ m}" /> along the ridge, and the roof has two such planes.

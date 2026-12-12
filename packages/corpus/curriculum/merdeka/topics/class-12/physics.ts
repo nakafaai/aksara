@@ -19,7 +19,7 @@ export const merdekaClass12PhysicsTopicNodes = [
             ...merdekaLearningOutcomes,
           },
           {
-            code: "Bab 2 Listrik Arus Searah, A sampai D dan F",
+            code: "Bab 2 Listrik Arus Searah, A sampai F",
             ...physicsBookXII,
           },
         ],
@@ -68,7 +68,7 @@ export const merdekaClass12PhysicsTopicNodes = [
             ...merdekaLearningOutcomes,
           },
           {
-            code: "Bab 3 Kemagnetan, B, C, E, F dan G",
+            code: "Bab 3 Kemagnetan, A sampai G",
             ...physicsBookXII,
           },
         ],
@@ -114,7 +114,7 @@ export const merdekaClass12PhysicsTopicNodes = [
             ...merdekaLearningOutcomes,
           },
           {
-            code: "Bab 6 Pengantar Instrumental Digital, A Sistem Elektronika dan B Semikonduktor",
+            code: "Bab 6 Pengantar Instrumental Digital, A sampai C",
             ...physicsBookXII,
           },
         ],
@@ -172,7 +172,7 @@ export const merdekaClass12PhysicsTopicNodes = [
             ...merdekaLearningOutcomes,
           },
           {
-            code: "Bab 8 Gejala Kuantum, A Konsep Foton dan B Efek Fotolistrik",
+            code: "Bab 8 Gejala Kuantum, A sampai D",
             ...physicsBookXII,
           },
         ],
@@ -181,19 +181,19 @@ export const merdekaClass12PhysicsTopicNodes = [
     key: "class-12-physics-quantum-phenomena",
     materialCard: {
       de: {
-        description: "Berechne Photonenenergie und den Photoeffekt.",
+        description: "Berechne Photonen, Photoeffekt und Röntgenstrahlung.",
         title: "Quantenphänomene",
       },
       en: {
-        description: "Work out photon energy and the photoelectric effect.",
+        description: "Work out photon energy, photoemission and X rays.",
         title: "Quantum Phenomena",
       },
       id: {
-        description: "Hitung energi foton dan efek fotolistrik.",
+        description: "Hitung energi foton, efek fotolistrik, dan sinar X.",
         title: "Gejala Kuantum",
       },
       ms: {
-        description: "Kira tenaga foton dan kesan fotoelektrik.",
+        description: "Kira tenaga foton, kesan fotoelektrik dan sinar X.",
         title: "Fenomena Kuantum",
       },
     },
@@ -218,7 +218,7 @@ export const merdekaClass12PhysicsTopicNodes = [
             ...merdekaLearningOutcomes,
           },
           {
-            code: "Bab 9 Fisika Inti dan Radioaktivitas",
+            code: "Bab 9 Fisika Inti dan Radioaktivitas, A sampai F",
             ...physicsBookXII,
           },
         ],

@@ -1,6 +1,22 @@
+# Gegeben
+
+Vier Geraden in der Koordinatenebene begrenzen **genau ein viereckiges Gebiet**.
+
+<BlockMath math="x+y=12,\qquad x-4y=-3,\qquad 4x-y=3,\qquad x-4y=-18" />
+
+Zwei davon, <InlineMath math="x-4y=-3" /> und <InlineMath math="x-4y=-18" />, haben dieselbe linke Seite, **sie sind also parallel**.
+
+# Gesucht
+
+Der Flächeninhalt des viereckigen Gebiets, das die vier Geraden begrenzen.
+
+# Lösung
+
+> Fünf Schnittpunkte bedeuten nicht automatisch fünf Ecken. Ein Schnittpunkt ist nur dann eine Ecke, wenn er im Streifen zwischen den beiden Parallelen liegt.
+
 Gesucht ist der Flächeninhalt des Vierecks, das von vier Geraden begrenzt wird. Du gehst so vor: Bestimme alle Schnittpunkte, erkenne das parallele Paar, **entscheide, welche Schnittpunkte wirklich Ecken sind**, und berechne dann den Flächeninhalt mit der Koordinatenformel.
 
-# Die Schnittpunkte der vier Geraden
+## Die Schnittpunkte der vier Geraden
 
 Die Geraden <InlineMath math="x-4y=-3" /> und <InlineMath math="x-4y=-18" /> haben dieselbe linke Seite, aber verschiedene rechte Seiten. Die beiden Geraden sind also **parallel und schneiden sich nie**. Die übrigen <InlineMath math="5" /> Paare schneiden sich. Löse jedes Paar mit dem Additionsverfahren.
 
@@ -14,7 +30,7 @@ x-4y=-18\ \text{und}\ x+y=12&\ \Longrightarrow\ (6,6)\\
 
 Jeden Punkt kannst du prüfen, indem du ihn in seine beiden Geraden einsetzt. Zum Beispiel liefert <InlineMath math="(6,6)" /> die Werte <InlineMath math="6-24=-18" /> und <InlineMath math="6+6=12" />.
 
-# Die richtigen Ecken auswählen
+## Die richtigen Ecken auswählen
 
 Es gibt <InlineMath math="5" /> Schnittpunkte, aber ein Viereck hat nur <InlineMath math="4" /> Ecken. Berechne <InlineMath math="x-4y" /> in jedem Punkt, um zu sehen, wo er relativ zu den beiden Parallelen liegt.
 
@@ -58,9 +74,11 @@ Die vier Geraden zeigen beide geschlossenen Bereiche. Das Trapez zwischen den be
   }}
 />
 
-# Der Flächeninhalt aus den Koordinaten
+Beachte, dass die Gerade <InlineMath math="x+y=12" /> und die steile Gerade <InlineMath math="4x-y=3" /> über die obere Parallele hinauslaufen und sich erst bei <InlineMath math="(3,9)" /> treffen. Das Stück oberhalb dieser Parallelen ist ein eigenes Dreieck, also sind die Ecken des Trapezes nur die vier Punkte auf den beiden Parallelen.
 
-Die Koordinatenformel, oft Gaußsche Trapezformel oder Schnürsenkelformel genannt, liefert den Flächeninhalt eines Vielecks aus seinen Ecken. Die eine Bedingung lautet: **Die Ecken stehen der Reihe nach entlang des Randes**, also <InlineMath math="(1,1)\to(9,3)\to(6,6)\to(2,5)" />.
+## Der Flächeninhalt aus den Koordinaten
+
+Die Koordinatenformel, oft Gaußsche Trapezformel oder Schnürsenkelformel genannt, liefert den Flächeninhalt eines Vielecks aus seinen Ecken. Die eine Bedingung lautet: **Die Ecken stehen der Reihe nach entlang des Randes**, also <InlineMath math="(1,1)" />, <InlineMath math="(9,3)" />, <InlineMath math="(6,6)" />, dann <InlineMath math="(2,5)" />.
 
 <BlockMath math="\begin{aligned}
 A&=\tfrac12\left|(1\cdot3-9\cdot1)+(9\cdot6-6\cdot3)+(6\cdot5-2\cdot6)+(2\cdot1-1\cdot5)\right|\\
@@ -68,13 +86,23 @@ A&=\tfrac12\left|(1\cdot3-9\cdot1)+(9\cdot6-6\cdot3)+(6\cdot5-2\cdot6)+(2\cdot1-
 &=\tfrac12\cdot45=22{,}5
 \end{aligned}" />
 
-Prüfe auf einem zweiten Weg. Das große Dreieck <InlineMath math="(1,1)" />, <InlineMath math="(9,3)" />, <InlineMath math="(3,9)" /> hat den Flächeninhalt <InlineMath math="\tfrac12\left|8\cdot8-2\cdot2\right|=30" />. Das kleine Dreieck <InlineMath math="(2,5)" />, <InlineMath math="(6,6)" />, <InlineMath math="(3,9)" /> hat den Flächeninhalt <InlineMath math="\tfrac12\left|4\cdot4-1\cdot1\right|=7{,}5" />. Die Differenz <InlineMath math="30-7{,}5=22{,}5" /> bestätigt das Ergebnis.
+Prüfe auf einem zweiten Weg, nämlich als Fläche des großen Dreiecks <InlineMath math="(1,1)" />, <InlineMath math="(9,3)" />, <InlineMath math="(3,9)" /> minus Fläche des kleinen Dreiecks <InlineMath math="(2,5)" />, <InlineMath math="(6,6)" />, <InlineMath math="(3,9)" />.
 
-# Die falschen Antworten
+<BlockMath math="\begin{aligned}
+L_{\text{groß}}&=\tfrac12\left|8\cdot8-2\cdot2\right|=30\\
+L_{\text{klein}}&=\tfrac12\left|4\cdot4-1\cdot1\right|=7{,}5\\
+L&=30-7{,}5=22{,}5
+\end{aligned}" />
+
+Das bestätigt das Ergebnis der Koordinatenformel.
+
+## Die falschen Antworten
 
 - <InlineMath math="30" /> Flächeneinheiten entstehen, wenn <InlineMath math="(3,9)" /> als Ecke genommen wird. Dann ist **die Gerade <InlineMath math="x-4y=-18" /> vergessen**, und du berechnest das große Dreieck.
 - <InlineMath math="37{,}5" /> Flächeneinheiten entstehen, wenn das kleine Dreieck addiert statt abgezogen wird: <InlineMath math="30+7{,}5" />.
 - <InlineMath math="45" /> Flächeneinheiten entstehen, wenn der Faktor <InlineMath math="\tfrac12" /> in der Koordinatenformel fehlt.
 - <InlineMath math="60" /> Flächeneinheiten entstehen, wenn das große Dreieck ohne den Faktor <InlineMath math="\tfrac12" /> berechnet wird.
 
-Der Flächeninhalt des Vierecks beträgt also <InlineMath math="22{,}5" /> Flächeneinheiten.
+# Antwort
+
+**Das von den vier Geraden begrenzte Viereck hat einen Flächeninhalt von <InlineMath math="22{,}5" /> Flächeneinheiten**.

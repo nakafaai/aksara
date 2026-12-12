@@ -1,8 +1,50 @@
-# Turns from voltage, current from power
+# Given
 
-The turns ratio follows the voltage ratio, <InlineMath math="\dfrac{N_p}{N_s}=\dfrac{V_p}{V_s}" />. For the primary current, remember the transformer is not ideal: **the input power is larger than the output power**, because some energy is lost as heat.
+A **step-down transformer changes <InlineMath math="240\text{ V}" /> to <InlineMath math="12\text{ V}" />** and lights a <InlineMath math="12\text{ V},\ 24\text{ W}" /> bulb normally. The **efficiency of the transformer is <InlineMath math="80\%" />**.
 
-Play the lab. The turns ratio follows the voltages, but the input power has to cover the bulb's power and the heat lost in the core and coils.
+# Asked
+
+The ratio of the number of turns in the primary coil to the secondary coil, and the current in the primary coil.
+
+# Solution
+
+A phone charger gets warm while it works. That warmth is energy the mains supplies but the phone never receives, so **the wall socket must give more** than the phone takes.
+
+> An efficiency below <InlineMath math="100\%" /> means the input power is larger than the output power, never smaller.
+
+## The turns ratio
+
+The turns ratio of a transformer equals its voltage ratio, and a step-down transformer has **more turns on the primary coil**.
+
+<BlockMath math="\frac{N_p}{N_s}=\frac{V_p}{V_s}=\frac{240}{12}=\frac{20}{1}" />
+
+The primary coil has <InlineMath math="20" /> turns for every turn of the secondary coil.
+
+## The input power and the primary current
+
+The bulb lights normally, so the output power is <InlineMath math="24\text{ W}" />. Divide by the efficiency to get **the larger input power**, then divide that by the primary voltage.
+
+<BlockMath math="\begin{aligned}
+P_p&=\frac{P_s}{0.80}=\frac{24}{0.80}=30\text{ W}\\
+I_p&=\frac{P_p}{V_p}=\frac{30}{240}=0.125\text{ A}
+\end{aligned}" />
+
+The chart below follows the power through the transformer. Compare the input bar with the output bar.
+
+<Chart
+  title={<>Power in and out of the transformer</>}
+  description={<>Bar chart of power: the primary coil takes in <InlineMath math="30\text{ W}" />, the secondary coil delivers <InlineMath math="24\text{ W}" /> to the bulb, and <InlineMath math="6\text{ W}" /> is lost as heat, which is an efficiency of <InlineMath math="80\%" />.</>}
+  bars="apart"
+  categories={["Input power", "Output power", "Lost as heat"]}
+  series={[
+    { label: "Power", mark: "bar", values: [30, 24, 6] },
+  ]}
+  valueLabel="Power (W)"
+/>
+
+The primary coil takes in <InlineMath math="30\text{ W}" />, the bulb receives <InlineMath math="24\text{ W}" />, and **<InlineMath math="6\text{ W}" /> is lost as heat** in the core and the coils.
+
+Run the lab below and read the turns ratio, the input power and the primary current.
 
 <TransformerLab
   title={<>A step-down transformer at <InlineMath math="80\%" /> efficiency</>}
@@ -20,29 +62,14 @@ Play the lab. The turns ratio follows the voltages, but the input power has to c
   secondaryVoltage={12}
 />
 
-<BlockMath math="\begin{aligned}
-\frac{N_p}{N_s}&=\frac{240}{12}=\frac{20}{1}\\
-P_p&=\frac{P_s}{0.80}=\frac{24}{0.80}=30\text{ W}\\
-I_p&=\frac{P_p}{V_p}=\frac{30}{240}=0.125\text{ A}
-\end{aligned}" />
+The lab gives the same ratio of <InlineMath math="20:1" /> and a primary current of <InlineMath math="0.125\text{ A}" />.
 
-Follow the power through the transformer. The bulb takes <InlineMath math="24\text{ W}" />, but the primary must supply <InlineMath math="30\text{ W}" />, because <InlineMath math="6\text{ W}" /> turns into heat on the way.
+## Using the efficiency the wrong way
 
-<Chart
-  title={<>Power in and out of the transformer</>}
-  description={<>Bar chart of power: the primary coil takes in <InlineMath math="30\text{ W}" />, the secondary coil delivers <InlineMath math="24\text{ W}" /> to the bulb, and <InlineMath math="6\text{ W}" /> is lost as heat, which is an efficiency of <InlineMath math="80\%" />.</>}
-  bars="apart"
-  categories={["Input power", "Output power", "Lost as heat"]}
-  series={[
-    { label: "Power", mark: "bar", values: [30, 24, 6] },
-  ]}
-  valueLabel="Power (W)"
-/>
-
-So the turns ratio is <InlineMath math="20:1" /> and the current in the primary coil is <InlineMath math="0.125\text{ A}" />.
-
-# Why the other options are wrong
-
-- <InlineMath math="0.10\text{ A}" /> assumes <InlineMath math="100\%" /> efficiency, giving <InlineMath math="24/240" />.
+- <InlineMath math="0.10\text{ A}" /> assumes an efficiency of <InlineMath math="100\%" /> and divides <InlineMath math="24\text{ W}" /> straight by <InlineMath math="240\text{ V}" />.
 - <InlineMath math="1:20" /> inverts the ratio, but a step-down transformer has **more turns on the primary**.
-- <InlineMath math="0.080\text{ A}" /> multiplies the current by the efficiency, but the input power must be larger than the output, not smaller.
+- <InlineMath math="0.080\text{ A}" /> multiplies by the efficiency, which makes the input power smaller than the output power.
+
+# Answer
+
+The turns ratio is **<InlineMath math="20:1" /> and the current in the primary coil is <InlineMath math="0.125\text{ A}" />**.

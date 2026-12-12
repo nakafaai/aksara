@@ -1,6 +1,36 @@
-# Only the forward parts of the pulls beat the drag
+# Given
 
-Resolve each pull. The sideways parts, <InlineMath math="800 \sin 30^\circ" /> each way, **cancel**. The forward parts add: <InlineMath math="2 \times 800 \times 0.866 = 1386" /> N.
+Two tugs pull a **<InlineMath math="400\text{ kg}" /> boat from rest**, one rope on each side. Each rope makes <InlineMath math="30^\circ" /> with the direction of motion and pulls with <InlineMath math="800\text{ N}" />. The water resists with a **roughly constant <InlineMath math="1000\text{ N}" />**, and <InlineMath math="\cos 30^\circ=0.866" />. The ropes pull for <InlineMath math="5.0\text{ s}" /> and are then released.
+
+# Asked
+
+The acceleration of the boat, its speed after <InlineMath math="5.0\text{ s}" />, and how far it coasts once both ropes are released.
+
+# Solution
+
+Picture two friends pulling a wagon with ropes held out to either side. Each pull drags the wagon a little towards its own side, and the other friend cancels that. Only the **forward share of each pull** moves the wagon ahead, and the drag of the water then takes its cut from that share.
+
+> Resolve a slanted force before you add it. Only the component along the motion changes the speed, and once the driving force stops, the resistance alone sets the deceleration.
+
+## Resolving the two pulls
+
+Each rope pulls partly forward and partly sideways. The two sideways components point in opposite directions and **cancel each other**, so only the forward components add up.
+
+<BlockMath math="\begin{aligned}
+F_{\text{forward}}&=2\times 800\cos 30^\circ\\
+&=2\times 800\times 0.866\\
+&=1385.6\text{ N}
+\end{aligned}" />
+
+The water takes <InlineMath math="1000\text{ N}" /> of that forward pull. Newton's second law turns what is left, the **net force**, into the acceleration.
+
+<BlockMath math="\begin{aligned}
+F_{\text{net}}&=1385.6-1000=385.6\text{ N}\\
+a&=\frac{F_{\text{net}}}{m}=\frac{385.6}{400}\\
+&=0.964\text{ m s}^{-2}\approx 0.96\text{ m s}^{-2}
+\end{aligned}" />
+
+The flowchart below follows the force from the ropes to the speed. Look at where the sideways parts drop out and where the drag is subtracted.
 
 <Mermaid
   title={<>Resolve, Subtract, Divide</>}
@@ -14,12 +44,36 @@ Resolve each pull. The sideways parts, <InlineMath math="800 \sin 30^\circ" /> e
   `}
 />
 
-Net force: <InlineMath math="1386 - 1000 = 386" /> N, so <InlineMath math="a = 386 \div 400 = 0.96\text{ m s}^{-2}" />. From rest, after <InlineMath math="5.0" /> s, <InlineMath math="v = 0.96 \times 5.0 = 4.8\text{ m s}^{-1}" />.
+Of the <InlineMath math="1600\text{ N}" /> the ropes pull with, **only about <InlineMath math="386\text{ N}" /> is left** to speed the boat up. The angle and the drag together remove more than three quarters of the pull.
 
-**Coasting**: once the ropes are released only the <InlineMath math="1000" /> N resistance acts, a deceleration of <InlineMath math="1000 \div 400 = 2.5\text{ m s}^{-2}" />. The boat stops in <InlineMath math="4.8^2 \div (2 \times 2.5) = 4.6" /> m.
+## Speed after five seconds
 
-# Why the other options are wrong
+The boat starts from rest, and the acceleration stays **constant while the ropes pull**, so the equation of uniform motion applies.
 
-- <InlineMath math="1.5\text{ m s}^{-2}" /> adds the full <InlineMath math="1600" /> N as if both ropes pulled **straight ahead**.
-- <InlineMath math="12\text{ m}" /> keeps the old <InlineMath math="0.96\text{ m s}^{-2}" /> for the coasting, but without the ropes the resistance alone slows the boat.
-- <InlineMath math="3.5\text{ m s}^{-2}" /> resolves the pulls correctly but leaves out the resistance while the ropes pull.
+<BlockMath math="\begin{aligned}
+v&=u+at\\
+&=0+0.964\times 5.0\\
+&=4.82\text{ m s}^{-1}\approx 4.8\text{ m s}^{-1}
+\end{aligned}" />
+
+## Coasting against the drag alone
+
+Once the ropes are released, **only the drag acts** on the boat. It now slows the boat down, and the boat stops when its speed reaches zero.
+
+<BlockMath math="\begin{aligned}
+a_{\text{coast}}&=\frac{1000}{400}=2.5\text{ m s}^{-2}\\
+s&=\frac{v^2}{2a_{\text{coast}}}=\frac{4.82^2}{2\times 2.5}\\
+&=4.65\text{ m}\approx 4.6\text{ m}
+\end{aligned}" />
+
+The deceleration of <InlineMath math="2.5\text{ m s}^{-2}" /> is far stronger than the acceleration of <InlineMath math="0.96\text{ m s}^{-2}" />, because the full drag now **works against the boat with nothing pulling back**. That is why the coast is so short.
+
+## Options that drop the angle or the drag
+
+- <InlineMath math="1.5\text{ m s}^{-2}" /> uses the full <InlineMath math="1600\text{ N}" /> as if both ropes pulled **straight ahead**, and its speed and coast follow from that error.
+- A coast of <InlineMath math="12\text{ m}" /> keeps <InlineMath math="0.96\text{ m s}^{-2}" /> as the deceleration, although without the ropes the drag alone slows the boat.
+- <InlineMath math="3.5\text{ m s}^{-2}" /> resolves the pulls correctly but leaves out the drag while the ropes are still pulling.
+
+# Answer
+
+The boat accelerates at **<InlineMath math="0.96\text{ m s}^{-2}" />, reaches <InlineMath math="4.8\text{ m s}^{-1}" /> after <InlineMath math="5.0\text{ s}" /> and then coasts <InlineMath math="4.6\text{ m}" />** before it stops.

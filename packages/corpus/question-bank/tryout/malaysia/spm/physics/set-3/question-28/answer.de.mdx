@@ -1,6 +1,27 @@
-# Ein paralleles Voltmeter ändert den Widerstand, den es misst
+# Gegeben
 
-Ohne Messgerät bekäme jeder Widerstand die halbe Spannung, <InlineMath math="6{,}0" /> V. Doch das <InlineMath math="10\text{ k}\Omega" />-Voltmeter liegt **parallel** zum unteren Widerstand: <InlineMath math="(10 \times 10) \div (10 + 10) = 5\text{ k}\Omega" />.
+Zwei Widerstände von <InlineMath math="10\text{ k}\Omega" /> liegen in Reihe an einer Quelle von <InlineMath math="12\text{ V}" /> mit vernachlässigbarem Innenwiderstand. Ein Voltmeter von **<InlineMath math="10\text{ k}\Omega" />** wird über den unteren Widerstand geschaltet und dann durch eines von **<InlineMath math="1\text{ M}\Omega" />** ersetzt. Die Anzeige muss **höchstens <InlineMath math="1\%" /> von den wahren <InlineMath math="6{,}0\text{ V}" /> abweichen**.
+
+# Gesucht
+
+Die Anzeige jedes Voltmeters und der kleinste Widerstand, den ein Voltmeter haben darf, damit es auf <InlineMath math="1\%" /> genau <InlineMath math="6{,}0\text{ V}" /> anzeigt.
+
+# Lösung
+
+Misst du die Tiefe einer Pfütze mit einem großen Schwamm, änderst du die Tiefe, die du misst. Ein parallel geschaltetes Voltmeter wirkt wie dieser Schwamm, denn es **öffnet dem Strom einen zweiten Weg** um den gemessenen Widerstand herum. Nur ein Messgerät mit viel größerem Widerstand lässt den Stromkreis fast unverändert.
+
+> Ein Voltmeter wird Teil des Stromkreises, parallel zu dem Bauteil, das es misst. Je kleiner sein Widerstand im Vergleich zu diesem Bauteil ist, desto stärker senkt es die Spannung, die es anzeigen soll.
+
+## Anzeige mit zehn Kiloohm
+
+Voltmeter und unterer Widerstand bilden ein **paralleles Paar**, und dieses Paar liegt in Reihe mit dem oberen Widerstand.
+
+<BlockMath math="\begin{aligned}
+R_{\text{Paar}}&=\frac{10\times 10}{10+10}=5{,}0\text{ k}\Omega\\
+V&=12\times\frac{5{,}0}{10+5{,}0}=4{,}0\text{ V}
+\end{aligned}" />
+
+Das Flussdiagramm unten rechnet denselben Spannungsteiler zweimal, einmal mit jedem Voltmeter. Achte darauf, wie stark die untere Hälfte des Teilers jeweils schrumpft.
 
 <Mermaid
   title={<>Das Messgerät wird Teil der Schaltung</>}
@@ -13,12 +34,43 @@ Ohne Messgerät bekäme jeder Widerstand die halbe Spannung, <InlineMath math="6
   `}
 />
 
-Jetzt besteht der Teiler aus <InlineMath math="10\text{ k}\Omega" /> und <InlineMath math="5\text{ k}\Omega" />, unten liegen also <InlineMath math="12 \times 5 \div 15 = 4{,}0" /> V an. Mit dem <InlineMath math="1\text{ M}\Omega" />-Gerät ist der untere Teil etwa <InlineMath math="9{,}9\text{ k}\Omega" />, und die Anzeige ist etwa <InlineMath math="6{,}0" /> V, weil ein Gerät, viel größer als der Widerstand, kaum Strom zieht.
+Das Voltmeter mit <InlineMath math="10\text{ k}\Omega" /> halbiert den unteren Widerstand, also bekommt die untere Hälfte nur ein Drittel der Quellspannung. Das Voltmeter mit <InlineMath math="1\text{ M}\Omega" /> **ändert die untere Hälfte kaum**.
 
-**Kleinster Widerstand für <InlineMath math="1\%" />**: Die Anzeige muss mindestens <InlineMath math="5{,}94" /> V betragen, das untere Paar braucht also <InlineMath math="12 R_p \div (10\,000 + R_p) \ge 5{,}94" />, das gibt <InlineMath math="R_p \ge 9802\,\Omega" />. Parallel zu <InlineMath math="10\text{ k}\Omega" /> verlangt das <InlineMath math="R_V \ge 9802 \times 10\,000 \div 198 = 4{,}95 \times 10^5\,\Omega" />, etwa <InlineMath math="0{,}50\text{ M}\Omega" />.
+## Anzeige mit einem Megaohm
 
-# Warum die anderen Antworten falsch sind
+Das zweite Voltmeter ist hundertmal größer als der Widerstand, also bleibt das parallele Paar nahe <InlineMath math="10\text{ k}\Omega" /> und die Anzeige **nahe am wahren Wert**.
 
-- <InlineMath math="6{,}0\text{ V}" /> mit beiden Geräten hält beide Voltmeter für **ideal**, doch das erste ist nicht größer als der Widerstand, an dem es liegt.
-- <InlineMath math="1{,}0\text{ M}\Omega" /> ist sicher, aber nicht das Kleinste: ein Gerät mit dem halben Widerstand liegt schon innerhalb von <InlineMath math="1\%" />.
-- <InlineMath math="8{,}0\text{ V}" /> ist die Spannung am **oberen** Widerstand, solange das erste Gerät angeschlossen ist.
+<BlockMath math="\begin{aligned}
+R_{\text{Paar}}&=\frac{10\times 1000}{10+1000}=9{,}90\text{ k}\Omega\\
+V&=12\times\frac{9{,}90}{10+9{,}90}=5{,}97\text{ V}\approx 6{,}0\text{ V}
+\end{aligned}" />
+
+## Kleinster Widerstand für ein Prozent Fehler
+
+Die Anzeige muss mindestens <InlineMath math="0{,}99\times 6{,}0=5{,}94\text{ V}" /> betragen. Bestimme zuerst das **kleinste parallele Paar** mit dieser Anzeige und dann das Voltmeter, das dieses Paar ergibt.
+
+<BlockMath math="\begin{aligned}
+12\times\frac{R_p}{10\,000+R_p}&\ge 5{,}94\\
+6{,}06\,R_p&\ge 59\,400\\
+R_p&\ge 9802\,\Omega
+\end{aligned}" />
+
+Das Paar besteht aus dem unteren Widerstand und dem Voltmeter in Parallelschaltung, also löst du diese Beziehung nach dem Voltmeter auf.
+
+<BlockMath math="\begin{aligned}
+\frac{1}{R_V}&=\frac{1}{R_p}-\frac{1}{10\,000}\\
+R_V&=\frac{9802\times 10\,000}{10\,000-9802}\\
+&=4{,}95\times 10^5\,\Omega\approx 0{,}50\text{ M}\Omega
+\end{aligned}" />
+
+Ein Voltmeter mit **etwa dem fünfzigfachen Widerstand** des gemessenen Bauteils hält den Fehler unter <InlineMath math="1\%" />.
+
+## Antworten mit idealem Voltmeter oder vertauschtem Widerstand
+
+- <InlineMath math="6{,}0\text{ V}" /> mit beiden Geräten behandelt beide Voltmeter als **ideal**, obwohl das erste nicht größer ist als der gemessene Widerstand.
+- <InlineMath math="1{,}0\text{ M}\Omega" /> ist sicher, aber nicht das Kleinste, denn schon ein Voltmeter mit halb so großem Widerstand bleibt innerhalb von <InlineMath math="1\%" />.
+- <InlineMath math="8{,}0\text{ V}" /> ist die Spannung am oberen Widerstand mit dem ersten Voltmeter, nicht die Anzeige am unteren.
+
+# Antwort
+
+Das Voltmeter mit <InlineMath math="10\text{ k}\Omega" /> zeigt **<InlineMath math="4{,}0\text{ V}" />, das mit <InlineMath math="1\text{ M}\Omega" /> etwa <InlineMath math="6{,}0\text{ V}" />, und ein Voltmeter braucht mindestens <InlineMath math="0{,}50\text{ M}\Omega" />**, um innerhalb von <InlineMath math="1\%" /> zu bleiben.

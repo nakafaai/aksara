@@ -1,6 +1,20 @@
+# Given
+
+There are <InlineMath math="30" /> marked points, namely every lattice point <InlineMath math="(x,y)" /> with <InlineMath math="0\le x\le5" /> and <InlineMath math="0\le y\le4" />, so the points form <InlineMath math="6" /> columns and <InlineMath math="5" /> rows.
+
+A square counts if all four of its corners are marked points, and **its sides need not be parallel to the axes**.
+
+# Asked
+
+The number of squares whose four corners all lie among those <InlineMath math="30" /> points.
+
+# Solution
+
+> Every tilted square sits inside exactly one upright box that touches all four of its corners. Counting the upright boxes and multiplying by the number of squares inside each one captures every square with none counted twice.
+
 You need to count every square whose four corners are marked points, **including the tilted ones**. The plan: group the squares by the smallest upright box that holds each one, count the squares inside one box, then count where that box can sit.
 
-# The box around each square
+## The box around each square
 
 The marked points form <InlineMath math="6" /> columns and <InlineMath math="5" /> rows. Every square, upright or tilted, **fits exactly inside one smallest upright square**, the square with sides parallel to the axes whose four sides each carry one corner of it. Call the side length of that box <InlineMath math="s" />.
 
@@ -34,7 +48,9 @@ The figure below shows what one box of side <InlineMath math="4" /> holds. Besid
   }}
 />
 
-# Where the box can sit
+All three tilted squares in the figure turn inside the same box, and each of their corners always stays on a side of the box. Because the shift <InlineMath math="a" /> can only take the values <InlineMath math="0" /> to <InlineMath math="s-1" />, a box of side <InlineMath math="s" /> cannot hold more than <InlineMath math="s" /> squares.
+
+## Where the box can sit
 
 A box of side <InlineMath math="s" /> can shift right in <InlineMath math="6-s" /> ways and up in <InlineMath math="5-s" /> ways. The points are only <InlineMath math="4" /> units tall, so **the side of the box is at most <InlineMath math="4" />**.
 
@@ -47,10 +63,16 @@ A box of side <InlineMath math="s" /> can shift right in <InlineMath math="6-s" 
 
 <BlockMath math="20+24+18+8=70" />
 
-# Checking on a small board
+## Checking on a small board
 
-Try the same method on <InlineMath math="9" /> points in <InlineMath math="3" /> columns and <InlineMath math="3" /> rows. The formula gives <InlineMath math="1\cdot 2\cdot 2+2\cdot 1\cdot 1=6" />. The list really has six: four small squares, one large square, and **one tilted square** whose corners are the midpoints of the four sides. So the method checks out.
+Try the same method on <InlineMath math="9" /> points in <InlineMath math="3" /> columns and <InlineMath math="3" /> rows. The same formula gives the following count.
 
-A common mistake is to answer <InlineMath math="40" /> by counting only the squares with sides parallel to the axes, which is <InlineMath math="20+12+6+2" />.
+<BlockMath math="\underbrace{1}_{s=1}\cdot(2\cdot 2)+\underbrace{2}_{s=2}\cdot(1\cdot 1)=4+2=6" />
 
-So <InlineMath math="70" /> squares can be formed.
+The list really has six: four small squares, one large square, and **one tilted square** whose corners are the midpoints of the four sides. So the method checks out.
+
+A common mistake is to answer <InlineMath math="40" /> by counting only the squares with sides parallel to the axes, which adds the <InlineMath math="20" />, <InlineMath math="12" />, <InlineMath math="6" />, and <InlineMath math="2" /> boxes of the four sizes.
+
+# Answer
+
+**From those <InlineMath math="30" /> points you can form <InlineMath math="70" /> squares, namely <InlineMath math="40" /> upright squares and <InlineMath math="30" /> tilted ones**.

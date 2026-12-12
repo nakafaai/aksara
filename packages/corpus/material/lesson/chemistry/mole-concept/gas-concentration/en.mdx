@@ -1,0 +1,153 @@
+export const metadata = {
+  title: "Molar Gas Volume and Concentration",
+  description:
+    "Use the molar volume of gases at STP and RTP, compare reacting gas volumes, and calculate the concentration and dilution of solutions.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "The Mole Concept, Chemical Formula and Equation",
+};
+
+## Molar Volume of Gases
+
+Gas molecules zip around with huge empty gaps between them, so the actual size of each molecule barely affects the total space the gas fills.
+
+As a result, at the same temperature and pressure, one mole of **any gas** occupies the exact same volume. This constant is the **molar volume**, <InlineMath math="V_m" />: <InlineMath math="22.4\ \text{dm}^3\text{ mol}^{-1}" /> at standard temperature and pressure (STP) and <InlineMath math="24.0\ \text{dm}^3\text{ mol}^{-1}" /> at room temperature and pressure (RTP).
+
+Molar volume applies **only to gases**, never to solids or liquids, whose particles sit tightly packed together. Switch between STP and RTP in the gas cylinder below and slide the number of moles to watch the piston rise.
+
+<AvogadroGasVolumeLab
+  title={<>Molar Gas Volume Inside a Moving Piston Cylinder</>}
+  description={
+    <>
+      Toggle between STP and RTP and adjust the moles of gas. Notice how the
+      piston climbs steadily as more gas molecules enter the cylinder.
+    </>
+  }
+  conditions={["stp", "rtp"]}
+  moles={{ min: 0.25, max: 4, value: 1 }}
+  labels={{
+    condition: "Choose gas condition",
+    conditions: {
+      stp: {
+        molarVolume: <InlineMath math="22.4\ \mathrm{dm^3\,mol^{-1}}" />,
+        name: "STP",
+      },
+      rtp: {
+        molarVolume: <InlineMath math="24.0\ \mathrm{dm^3\,mol^{-1}}" />,
+        name: "RTP",
+      },
+    },
+    gasVolume: <>Gas volume <InlineMath math="V" /></>,
+    moles: "Number of moles",
+    particleCount: <>Particle count <InlineMath math="N" /></>,
+    parts: {
+      piston: "Movable piston",
+      cylinder: "Graduated cylinder",
+      gasParticles: "Gas particles",
+      volumeScale: "Volume scale",
+      thermometer: "Thermometer",
+    },
+    view: "Avogadro gas volume cylinder",
+  }}
+/>
+
+Whether the cylinder holds light hydrogen or heavy carbon dioxide, setting the slider to <InlineMath math="1\ \text{mol}" /> lifts the piston to the exact same mark at each temperature.
+
+## Volume and Mass Together
+
+Compare the two straight-line graphs directly below. Both pass through the origin, and the warmer RTP line rises **slightly steeper** than STP.
+
+<MathVisual
+  title={<>Gas Volume against Number of Moles</>}
+  description={
+    <>
+      The upper line shows <InlineMath math="V = 24n" /> at room conditions and
+      the lower line shows <InlineMath math="V = 22.4n" /> at STP, with{" "}
+      <InlineMath math="V" /> in <InlineMath math="\text{dm}^3" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 2.2 }, y: { min: 0, max: 52 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "n", min: 0, max: 2, value: 0.25, step: 0.05, label: "n" },
+    ],
+    objects: [
+      { id: "room", kind: "function", appearance: "primary", formula: "24x", domain: { min: 0, max: 2 } },
+      { id: "standard", kind: "function", appearance: "secondary", formula: "22.4x", domain: { min: 0, max: 2 } },
+      { id: "now", kind: "marker", x: "n", y: "24n", appearance: "warning" },
+    ],
+    labels: [
+      { key: "room", objectId: "room", at: { x: 2, y: 48 }, placement: "left" },
+      { key: "standard", objectId: "standard", at: { x: 2, y: 44.8 }, placement: "below-left" },
+    ],
+    readouts: [
+      { key: "room-volume", formula: "24n" },
+      { key: "standard-volume", formula: "22.4n" },
+    ],
+  }}
+  labels={{
+    n: <>Number of moles <InlineMath math="n" /></>,
+    room: <>Room conditions</>,
+    standard: <>STP</>,
+    "room-volume": <>Volume at room conditions in <InlineMath math="\text{dm}^3" /></>,
+    "standard-volume": <>Volume at STP in <InlineMath math="\text{dm}^3" /></>,
+  }}
+/>
+
+Check one point on the graph at <InlineMath math="n = 0.25\ \text{mol}" /> of carbon dioxide under room conditions. Multiply moles by molar volume for space and by molar mass for weight:
+
+<MathContainer>
+<BlockMath math="V = nV_m = 0.25 \times 24 = 6.0\ \text{dm}^3" />
+<BlockMath math="m = nM = 0.25 \times 44 = 11\ \text{g}" />
+</MathContainer>
+
+The model readout matches <InlineMath math="6.0\ \text{dm}^3" /> right on the marker, linking gas volume and mass cleanly through moles.
+
+## Equal Volumes of Gases
+
+Because one mole of every gas fills the same volume, **gas volumes react in the same ratio as moles** when they are measured at the same temperature and pressure. In the synthesis of ammonia:
+
+<BlockMath math="\mathrm{N_2(g)} + 3\mathrm{H_2(g)} \rightarrow 2\mathrm{NH_3(g)}" />
+
+So <InlineMath math="10\ \text{cm}^3" /> of nitrogen needs <InlineMath math="30\ \text{cm}^3" /> of hydrogen and forms <InlineMath math="20\ \text{cm}^3" /> of ammonia. The molar volume cancels out, so you can compare the gas volumes directly.
+
+The same shortcut works for burning methane:
+
+<BlockMath math="\mathrm{CH_4} + 2\mathrm{O_2} \rightarrow \mathrm{CO_2} + 2\mathrm{H_2O}" />
+
+At room temperature the water condenses to a liquid, so <InlineMath math="50\ \text{cm}^3" /> of methane uses <InlineMath math="100\ \text{cm}^3" /> of oxygen and leaves only <InlineMath math="50\ \text{cm}^3" /> of carbon dioxide gas.
+
+## Concentration of Solutions
+
+For a dissolved substance, moles come from **concentration**, the amount of solute in each cubic decimetre of solution. Here <InlineMath math="c" /> is in <InlineMath math="\text{mol dm}^{-3}" /> and <InlineMath math="V" /> must be in <InlineMath math="\text{dm}^3" />, so divide a volume in <InlineMath math="\text{cm}^3" /> by <InlineMath math="1000" /> first:
+
+<BlockMath math="c = \frac{n}{V}" />
+
+### Making a Solution
+
+Dissolve <InlineMath math="4.0\ \text{g}" /> of sodium hydroxide, <InlineMath math="\mathrm{NaOH}" /> with <InlineMath math="M = 40\ \text{g mol}^{-1}" />, and make the solution up to <InlineMath math="250\ \text{cm}^3" />:
+
+<MathContainer>
+<BlockMath math="n = \frac{4.0}{40} = 0.10\ \text{mol}" />
+<BlockMath math="c = \frac{0.10}{0.250} = 0.40\ \text{mol dm}^{-3}" />
+</MathContainer>
+
+Multiply by the molar mass of <InlineMath math="40" /> and the same solution has a **mass concentration** of <InlineMath math="16\ \text{g dm}^{-3}" />.
+
+Prepare such a solution in a **volumetric flask**: dissolve the solid in a little water first, pour it into the flask, then add water exactly up to the mark so that the final volume is known precisely.
+
+### Diluting a Solution
+
+Adding water changes the volume but **not the number of moles** of solute, so the moles before and after dilution are equal:
+
+<BlockMath math="c_1 V_1 = c_2 V_2" />
+
+Dilute <InlineMath math="25.0\ \text{cm}^3" /> of hydrochloric acid with <InlineMath math="c = 2.0\ \text{mol dm}^{-3}" /> to <InlineMath math="250\ \text{cm}^3" />:
+
+<BlockMath math="c_2 = \frac{2.0 \times 25.0}{250} = 0.20\ \text{mol dm}^{-3}" />
+
+Ten times the volume gives one tenth of the concentration. One stock solution can therefore serve many experiments, because a measured portion diluted in a volumetric flask gives any weaker concentration you need.
+
+> Molar volume works only for gases, so for a dissolved substance you count moles through concentration and volume instead.

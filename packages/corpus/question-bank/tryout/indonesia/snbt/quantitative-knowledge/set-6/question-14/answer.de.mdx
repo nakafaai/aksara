@@ -1,12 +1,31 @@
+# Gegeben
+
+Die notierten Punktwerte von sieben Teilnehmenden sind <InlineMath math="2,5,6,7,9,10,10" />. **Genau ein Wert wurde falsch notiert**. Nach der Korrektur **steigt der Mittelwert um <InlineMath math="1" />**, während **Median und Modus gleich bleiben**.
+
+# Gesucht
+
+Der richtige Wert des falsch notierten Punktwerts.
+
+# Lösung
+
+> Ein Wert bis einschließlich Median springt beim Anheben über den Median, und ein Wert, der den Modus bildet, darf nicht verändert werden. Deshalb lässt sich nur ein einziger Wert gefahrlos korrigieren.
+
 Gesucht ist, welcher Punktwert falsch notiert wurde und wie sein richtiger Wert lautet. Der Anstieg des Mittelwerts liefert **die Größe der Korrektur**, und dann filtern die Bedingungen für Median und Modus, welcher Wert es sein kann. Du brauchst beide Bedingungen, denn jede allein lässt noch mehr als einen Kandidaten übrig.
 
-# Die Größe der Korrektur bestimmen
+## Die Größe der Korrektur bestimmen
 
-Die ursprünglichen Daten haben die Summe <InlineMath math="2+5+6+7+9+10+10=49" />, der Mittelwert ist also <InlineMath math="\tfrac{49}{7}=7" />. Der Median ist der vierte Wert der geordneten Liste, also <InlineMath math="7" />, und der Modus ist <InlineMath math="10" />. Steigt der Mittelwert von sieben Werten um <InlineMath math="1" />, dann **steigt die Summe um <InlineMath math="7\times1=7" />**.
+Berechne zuerst Summe und Mittelwert der ursprünglichen Daten.
+
+<BlockMath math="\begin{aligned}
+2+5+6+7+9+10+10 &= 49 \\
+\bar{x} &= \tfrac{49}{7}=7
+\end{aligned}" />
+
+Der Median ist der vierte Wert der geordneten Liste, also <InlineMath math="7" />, und der Modus ist <InlineMath math="10" />. Steigt der Mittelwert von sieben Werten um <InlineMath math="1" />, dann **steigt die Summe um <InlineMath math="7\times1=7" />**.
 
 <BlockMath math="\text{richtiger Wert}=\text{notierter Wert}+7" />
 
-# Die Bedingung für den Median prüfen
+## Die Bedingung für den Median prüfen
 
 Der Median bleibt der vierte Wert. Wird <InlineMath math="2" />, <InlineMath math="5" />, <InlineMath math="6" /> oder <InlineMath math="7" /> korrigiert, springt dieser Wert über <InlineMath math="7" />, und **der neue vierte Wert wird <InlineMath math="9" />**. Hier das Beispiel, in dem <InlineMath math="7" /> zu <InlineMath math="14" /> korrigiert wird.
 
@@ -14,7 +33,7 @@ Der Median bleibt der vierte Wert. Wird <InlineMath math="2" />, <InlineMath mat
 
 Der falsche Wert muss also über dem Median liegen, also <InlineMath math="9" /> oder <InlineMath math="10" /> sein.
 
-# Die Bedingung für den Modus prüfen
+## Die Bedingung für den Modus prüfen
 
 Wird ein Wert <InlineMath math="10" /> zu <InlineMath math="17" /> korrigiert, kommt <InlineMath math="10" /> nur noch einmal vor. Dann kommt jeder Wert genau einmal vor, und **der Modus <InlineMath math="10" /> verschwindet**. Übrig bleibt der Wert <InlineMath math="9" />, korrigiert zu <InlineMath math="16" />.
 
@@ -40,7 +59,9 @@ Das Diagramm vergleicht die Daten vor und nach der Korrektur, beide sortiert. **
   valueLabel="Punktzahl"
 />
 
-# Warum die anderen Antworten nicht passen
+Im Diagramm stehen die ersten sechs Balken beider Datenreihen fast gleich hoch nebeneinander, nur der letzte Balken springt auf <InlineMath math="16" />. Weil dieser Sprung am rechten Ende passiert, bleiben der vierte Wert und das Paar der Werte <InlineMath math="10" /> unberührt.
+
+## Warum die anderen Antworten nicht passen
 
 Jede falsche Antwort ist ein Kandidat, der **eine Bedingung erfüllt, aber an einer anderen scheitert**.
 
@@ -48,4 +69,6 @@ Jede falsche Antwort ist ein Kandidat, der **eine Bedingung erfüllt, aber an ei
 - <InlineMath math="14" /> stammt vom Wert <InlineMath math="7" /> und <InlineMath math="12" /> vom Wert <InlineMath math="5" />. Der Modus bleibt <InlineMath math="10" />, aber der Median wird <InlineMath math="9" />.
 - <InlineMath math="9" /> stammt vom Wert <InlineMath math="2" />. Der Median wird <InlineMath math="9" />, und es gibt nun zwei Modi, <InlineMath math="9" /> und <InlineMath math="10" />.
 
-Der richtige Wert des falsch notierten Punktwerts ist also <InlineMath math="16" />.
+# Antwort
+
+**Falsch notiert wurde der Wert <InlineMath math="9" />, sein richtiger Wert ist <InlineMath math="16" />**.

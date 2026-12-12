@@ -1,33 +1,32 @@
-# Yang kekal ialah rintangan
+# Diberi
 
-Label <InlineMath math="240\text{ V},\ 1000\text{ W}" /> hanya berlaku pada <InlineMath math="240\text{ V}" />. Pada voltan lain, **rintangan pemanas yang kekal**, bukan kuasanya. Jadi, cari rintangan daripada label, kemudian kuasa pada <InlineMath math="120\text{ V}" />.
+Sebuah pemanas air **berlabel <InlineMath math="240\text{ V},\ 1000\text{ W}" />** tersilap disambung kepada **bekalan <InlineMath math="120\text{ V}" />** dan digunakan selama <InlineMath math="2.0\text{ jam}" />. Rintangannya kekal tetap.
 
-Ubah voltan bekalan dalam makmal. Rintangan tetap, jadi kuasa mengikut kuasa dua voltan, dan voltan separuh memberi suku kuasa.
+# Ditanya
 
-<HeaterSupplyLab
-  title={<>Pemanas pada separuh voltannya</>}
-  description={<>Pemanas <InlineMath math="240\text{ V},\ 1000\text{ W}" /> digunakan pada <InlineMath math="120\text{ V}" /> selama <InlineMath math="2.0\text{ jam}" />.</>}
-  labels={{
-    energy: <>Tenaga dalam <InlineMath math="2.0\text{ jam}" /></>,
-    power: <>Kuasa</>,
-    resistance: <>Rintangan</>,
-    supply: <>Voltan bekalan</>,
-    supplyName: "Voltan bekalan",
-    viewLabel: "Pemanas air pada bekalan kuasa",
-  }}
-  hours={2}
-  ratedPower={1000}
-  ratedVoltage={240}
-  supplyVoltage={120}
-/>
+Tenaga elektrik yang digunakan oleh pemanas itu, dalam kilowatt-jam.
 
-<BlockMath math="\begin{aligned}
-R&=\frac{V^2}{P}=\frac{240^2}{1000}=57.6\,\Omega\\
-P'&=\frac{120^2}{57.6}=250\text{ W}=0.25\text{ kW}\\
-E&=P't=(0.25)(2.0)=0.50\text{ kWj}
-\end{aligned}" />
+# Penyelesaian
 
-Plot kuasa melawan voltan bagi rintangan tetap ini. Kuasa bertambah mengikut kuasa dua voltan, jadi separuh voltan memberi suku kuasa.
+Label kadaran seperti resipi yang ditulis untuk satu suhu ketuhar sahaja, dan hanya benar pada voltan yang tertulis. Sambungkan pemanas kepada separuh voltan itu dan air **menjadi panas dengan jauh lebih perlahan**, kerana tolakan pada cas dan aliran cas kedua-duanya lebih kecil.
+
+> Apabila voltan bekalan berubah, pemanas mengekalkan rintangannya, bukan kuasanya.
+
+## Rintangan daripada label
+
+Label itu memberi kuasa pada <InlineMath math="240\text{ V}" />, jadi label menetapkan rintangan melalui **rumus kuasa dengan voltan**.
+
+<BlockMath math="R=\frac{V^2}{P}=\frac{240^2}{1000}=57.6\,\Omega" />
+
+Rintangan <InlineMath math="57.6\,\Omega" /> ini kekal sama pada sebarang bekalan.
+
+## Kuasa pada bekalan yang lebih rendah
+
+Gunakan rintangan yang sama dengan voltan baharu, iaitu <InlineMath math="120\text{ V}" />.
+
+<BlockMath math="P'=\frac{V'^2}{R}=\frac{120^2}{57.6}=250\text{ W}=0.25\text{ kW}" />
+
+Graf di bawah memplot kuasa bagi rintangan tetap ini melawan voltan bekalan. Cari titik pada <InlineMath math="120\text{ V}" /> dan bandingkan dengan titik kadaran.
 
 <MathVisual
   title={<>Kuasa pemanas pada rintangan tetap</>}
@@ -56,10 +55,41 @@ Plot kuasa melawan voltan bagi rintangan tetap ini. Kuasa bertambah mengikut kua
   }}
 />
 
-Voltan yang separuh menjadikan arus juga separuh, jadi kuasa turun kepada satu perempat. Jadi, tenaga yang digunakan oleh pemanas itu ialah <InlineMath math="0.50\text{ kWj}" />.
+Separuh voltan memberi **satu perempat kuasa**, kerana separuh voltan juga menjadikan arus separuh.
 
-# Kenapa pilihan lain salah
+## Tenaga dalam dua jam
+
+Tenaga dalam kilowatt-jam ialah kuasa dalam kilowatt didarab dengan masa dalam jam.
+
+<BlockMath math="E=P't=0.25\times2.0=0.50\text{ kWj}" />
+
+Ubah voltan bekalan dalam makmal di bawah dan perhatikan kuasa serta tenaga yang digunakan dalam dua jam.
+
+<HeaterSupplyLab
+  title={<>Pemanas pada separuh voltannya</>}
+  description={<>Pemanas <InlineMath math="240\text{ V},\ 1000\text{ W}" /> digunakan pada <InlineMath math="120\text{ V}" /> selama <InlineMath math="2.0\text{ jam}" />.</>}
+  labels={{
+    energy: <>Tenaga dalam <InlineMath math="2.0\text{ jam}" /></>,
+    power: <>Kuasa</>,
+    resistance: <>Rintangan</>,
+    supply: <>Voltan bekalan</>,
+    supplyName: "Voltan bekalan",
+    viewLabel: "Pemanas air pada bekalan kuasa",
+  }}
+  hours={2}
+  ratedPower={1000}
+  ratedVoltage={240}
+  supplyVoltage={120}
+/>
+
+Pada <InlineMath math="120\text{ V}" />, pemanas menggunakan **hanya <InlineMath math="0.50\text{ kWj}" />**, iaitu satu perempat daripada <InlineMath math="2.0\text{ kWj}" /> yang digunakan pada <InlineMath math="240\text{ V}" />.
+
+## Menganggap kuasa tidak berubah
 
 - <InlineMath math="1.0\text{ kWj}" /> menganggap kuasa hanya turun separuh, kerana terlupa bahawa **arus juga berkurang** apabila voltan berkurang.
-- <InlineMath math="2.0\text{ kWj}" /> menganggap pemanas masih bekerja pada <InlineMath math="1000\text{ W}" />.
-- <InlineMath math="8.0\text{ kWj}" /> mengira rintangan dengan <InlineMath math="120\text{ V}" /> kemudian menggunakan <InlineMath math="240\text{ V}" />, jadi kuasanya menjadi empat kali ganda.
+- <InlineMath math="2.0\text{ kWj}" /> menganggap pemanas masih bekerja pada <InlineMath math="1000\text{ W}" />, seolah-olah label itu benar pada sebarang bekalan.
+- <InlineMath math="8.0\text{ kWj}" /> mengira rintangan dengan <InlineMath math="120\text{ V}" /> kemudian menggunakan <InlineMath math="240\text{ V}" />, jadi kuasanya menjadi empat kali ganda, bukan satu perempat.
+
+# Jawapan
+
+Pada bekalan <InlineMath math="120\text{ V}" /> selama <InlineMath math="2.0\text{ jam}" />, pemanas itu menggunakan **<InlineMath math="0.50\text{ kWj}" /> tenaga elektrik**.

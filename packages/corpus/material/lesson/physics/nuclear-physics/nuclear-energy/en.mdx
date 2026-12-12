@@ -1,0 +1,110 @@
+export const metadata = {
+  title: "Nuclear Fission and Fusion",
+  description:
+    "Convert mass defects into energy, follow uranium-235 fission and chain reactions inside a reactor, and see how fusion powers the Sun.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Nuclear Physics",
+};
+
+## Mass Becomes Energy
+
+In every nuclear reaction that releases energy, the products have slightly **less mass** than the reactants. Einstein's equation turns that mass defect into energy:
+
+<BlockMath math="E = \Delta m\,c^2" />
+
+Here <InlineMath math="c" /> is <InlineMath math="3.00 \times 10^8\text{ m s}^{-1}" />. Masses of nuclei are usually given in **atomic mass units**, so convert with <InlineMath math="1\text{ u} = 1.66 \times 10^{-27}\text{ kg}" /> before you compute joules. A shortcut gives the energy directly, since one atomic mass unit is equivalent to <InlineMath math="931.5\text{ MeV}" />.
+
+Because <InlineMath math="c^2" /> is so large, a tiny mass carries a **huge energy**. One kilogram of mass corresponds to <InlineMath math="9 \times 10^{16}\text{ J}" />, more than a large power station delivers in a year.
+
+## Splitting Uranium
+
+In **nuclear fission**, a heavy nucleus splits into two lighter fragments. Uranium-235 absorbs a slow neutron, becomes unstable and splits, releasing energy and two or three new neutrons:
+
+<BlockMath math="{}^{235}_{92}\mathrm{U} + {}^{1}_{0}n \rightarrow {}^{141}_{56}\mathrm{Ba} + {}^{92}_{36}\mathrm{Kr} + 3\,{}^{1}_{0}n + \text{energy}" />
+
+Compare the total mass before and after the split in the lab below.
+
+<FissionLab
+  title={<>Mass Defect in Uranium-235 Fission</>}
+  description={
+    <>
+      One slow neutron splits uranium-235 into barium-141, krypton-92, and three
+      neutrons, turning <InlineMath math="0.1859\text{ u}" /> into energy.
+    </>
+  }
+  labels={{
+    defect: <>Mass defect</>,
+    energy: <>Energy released</>,
+    kilograms: <>Mass defect in kg</>,
+    viewLabel: "Uranium-235 nucleus splitting into barium-141, krypton-92, and three neutrons",
+  }}
+  fragments={[140.9144, 91.9262]}
+  lightSpeed={3e8}
+  neutron={1.0087}
+  parent={235.0439}
+  released={3}
+  unit={1.66e-27}
+/>
+
+The products are about <InlineMath math="0.19\text{ u}" /> lighter than the reactants. One fission therefore releases about <InlineMath math="2.8 \times 10^{-11}\text{ J}" />, or <InlineMath math="173\text{ MeV}" />. That is **millions of times more** than one chemical reaction, such as burning a molecule of methane. The fragments fly apart at high speed, and their kinetic energy becomes heat in the fuel.
+
+## Chain Reactions
+
+The neutrons released by one fission can split further uranium nuclei. This **chain reaction** can stay steady or grow out of control, depending on how many neutrons go on to cause new fissions. A reactor keeps the chain under careful control, while a nuclear weapon is designed for runaway growth.
+
+### Multiplication Factor
+
+If on average <InlineMath math="k" /> neutrons from each fission cause another fission, generation <InlineMath math="g" /> contains <InlineMath math="k^g" /> fissions. Vary <InlineMath math="k" /> below to compare steady output with runaway growth.
+
+<MathVisual
+  title={<>Fissions Across Chain-Reaction Generations</>}
+  description={
+    <>
+      Number of fissions in generation <InlineMath math="g" /> for multiplication
+      factor <InlineMath math="k" />, jumping to <InlineMath math="1024" /> at
+      generation ten when <InlineMath math="k" /> equals two.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10 }, y: { min: 0, max: 1100 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "k", min: 1, max: 2, value: 1.5, step: 0.05, label: "k" },
+      { name: "g", min: 0, max: 10, value: 10, step: 1, label: "g" },
+    ],
+    objects: [
+      { id: "chain", kind: "function", appearance: "primary", formula: "k^x", domain: { min: 0, max: 10 } },
+      { id: "now", kind: "marker", x: "g", y: "k^g", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "fissions", formula: "k^g" },
+    ],
+  }}
+  labels={{
+    k: <>Multiplication factor <InlineMath math="k" /></>,
+    g: <>Generation <InlineMath math="g" /></>,
+    fissions: <>Fissions in generation</>,
+  }}
+/>
+
+With <InlineMath math="k = 1" /> the number of fissions stays constant, which is what a power station needs. With <InlineMath math="k = 2" />, ten generations already give <InlineMath math="1024" /> fissions, and the **reaction runs away**.
+
+### Inside a Reactor
+
+A **moderator** such as water or graphite slows fast neutrons so that uranium-235 captures them readily. **Control rods** of boron or cadmium absorb surplus neutrons and hold <InlineMath math="k" /> at one. A coolant carries the heat to a boiler, where steam drives turbines.
+
+The used fuel stays radioactive for thousands of years and must be stored safely. Thick concrete walls around the core absorb radiation and keep workers safe.
+
+## Joining Light Nuclei
+
+In **nuclear fusion**, two light nuclei join to form a heavier one. Deuterium and tritium fuse into helium-4 and a neutron, releasing <InlineMath math="17.6\text{ MeV}" />:
+
+<BlockMath math="{}^{2}_{1}\mathrm{H} + {}^{3}_{1}\mathrm{H} \rightarrow {}^{4}_{2}\mathrm{He} + {}^{1}_{0}n + \text{energy}" />
+
+> Fusion only happens at temperatures of millions of kelvin, where nuclei move fast enough to overcome their electric repulsion.
+
+The Sun fuses hydrogen into helium in its core and loses about <InlineMath math="4 \times 10^{9}\text{ kg}" /> of mass every second as radiated energy. Engineers are still working to build **fusion reactors** on Earth, because holding such a hot plasma in place is extremely hard.
+
+The reward would be large, since deuterium can be extracted from seawater and fusion leaves far less long lived waste than fission.

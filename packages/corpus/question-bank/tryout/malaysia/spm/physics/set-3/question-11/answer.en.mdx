@@ -1,6 +1,29 @@
-# Use absolute pressure and kelvin, then convert back
+# Given
 
-The pressure law <InlineMath math="p \propto T" /> needs the **absolute** pressure, <InlineMath math="220 + 100 = 320" /> kPa, and temperatures in kelvin: <InlineMath math="300" /> K and <InlineMath math="330" /> K.
+Before the drive the tyre gauge reads <InlineMath math="220\text{ kPa}" /> at <InlineMath math="27^\circ\text{C}" />, and **a tyre gauge reads the pressure above atmospheric pressure**, which is <InlineMath math="100\text{ kPa}" />. After the drive the air is at <InlineMath math="57^\circ\text{C}" />, and the volume of the tyre **stays the same**. The driver then lets air out at <InlineMath math="57^\circ\text{C}" /> until the gauge reads <InlineMath math="220\text{ kPa}" />, and the tyre cools back to <InlineMath math="27^\circ\text{C}" />.
+
+# Asked
+
+The gauge reading after the drive, and the gauge reading after the air is let out hot and the tyre has cooled.
+
+# Solution
+
+Think of a bottle of fizzy drink left in a hot car. The gas inside pushes harder on the cap as it warms, with nowhere to expand. A tyre on a long drive does the same, but **its gauge hides part of the story**, since it ignores the air pressing from outside.
+
+> The pressure law, with pressure divided by temperature staying constant, holds only for absolute pressure and temperature in kelvin. Turn the gauge reading into absolute pressure first, and turn it back only at the end.
+
+## Pressure after the drive
+
+Add atmospheric pressure to the gauge reading and change both temperatures to kelvin. Then apply the pressure law **at constant volume**.
+
+<BlockMath math="\begin{aligned}
+p_1 &= 220+100 = 320\text{ kPa}\\
+T_1 &= 27+273 = 300\text{ K},\quad T_2 = 57+273 = 330\text{ K}\\
+p_2 &= p_1\times\frac{T_2}{T_1} = 320\times\frac{330}{300} = 352\text{ kPa}\\
+p_{\text{gauge}} &= 352-100 = 252\text{ kPa}
+\end{aligned}" />
+
+The flowchart below shows the same steps as one chain. Check that the gauge value enters only at the first box and leaves only at the last.
 
 <Mermaid
   title={<>Gauge to Absolute and Back</>}
@@ -13,12 +36,26 @@ The pressure law <InlineMath math="p \propto T" /> needs the **absolute** pressu
   `}
 />
 
-After the drive: <InlineMath math="320 \times 330 \div 300 = 352" /> kPa absolute. The gauge shows the excess over the atmosphere: <InlineMath math="352 - 100 = 252" /> kPa.
+The gauge reading rises by <InlineMath math="32\text{ kPa}" />, **about <InlineMath math="15\%" />**, while the absolute pressure rises by only <InlineMath math="10\%" />.
 
-**Air let out while hot**: a gauge reading of <InlineMath math="220" /> kPa at <InlineMath math="330" /> K is an absolute <InlineMath math="320" /> kPa. Cooling at constant volume to <InlineMath math="300" /> K gives <InlineMath math="320 \times 300 \div 330 = 291" /> kPa absolute, so the gauge reads only <InlineMath math="191" /> kPa, well below where the driver started.
+## Letting air out while the tyre is hot
 
-# Why the other options are wrong
+At <InlineMath math="330\text{ K}" /> the driver lets air out until the gauge shows <InlineMath math="220\text{ kPa}" />, which is an absolute <InlineMath math="320\text{ kPa}" />. **The air left inside** then cools at constant volume.
 
-- <InlineMath math="465\text{ kPa}" /> takes the ratio of the **Celsius** temperatures, but pressure is proportional to the kelvin temperature.
-- <InlineMath math="242\text{ kPa}" /> and <InlineMath math="200\text{ kPa}" /> apply the pressure law to the gauge reading, leaving out the atmosphere's <InlineMath math="100" /> kPa.
-- <InlineMath math="352\text{ kPa}" /> and <InlineMath math="291\text{ kPa}" /> are absolute pressures, but the gauge reads the pressure above atmospheric pressure.
+<BlockMath math="\begin{aligned}
+p_3 &= 220+100 = 320\text{ kPa at }330\text{ K}\\
+p_4 &= 320\times\frac{300}{330} = 290.9\text{ kPa}\\
+p_{\text{gauge}} &= 290.9-100 = 190.9\text{ kPa} \approx 191\text{ kPa}
+\end{aligned}" />
+
+The tyre ends up **well below the <InlineMath math="220\text{ kPa}" />** the driver started with, which is why tyre pressures are set while the tyres are cold.
+
+## Choices that mix gauge and absolute pressure
+
+- <InlineMath math="465\text{ kPa}" /> and then <InlineMath math="220\text{ kPa}" /> take the ratio of the **Celsius** temperatures, but pressure is proportional to the kelvin temperature.
+- <InlineMath math="242\text{ kPa}" /> and then <InlineMath math="200\text{ kPa}" /> apply the pressure law to the gauge reading, leaving out the <InlineMath math="100\text{ kPa}" /> of the atmosphere.
+- <InlineMath math="352\text{ kPa}" /> and then <InlineMath math="291\text{ kPa}" /> are the absolute pressures, but the gauge reads only the part above atmospheric pressure.
+
+# Answer
+
+The gauge reads **<InlineMath math="252\text{ kPa}" />** after the drive and **about <InlineMath math="191\text{ kPa}" />** once the tyre has cooled back to <InlineMath math="27^\circ\text{C}" />.

@@ -1,6 +1,18 @@
+# Given
+
+Of the residents, <InlineMath math="10\%" /> are sick. The test is positive for <InlineMath math="90\%" /> of sick people and **also for <InlineMath math="20\%" /> of healthy people**. Only people who test positive the first time are tested again, and **for people in the same condition the two results are independent**. The person picked tested positive twice.
+
+# Asked
+
+The probability that the person who tested positive twice really has the disease.
+
+# Solution
+
+> A small false-positive rate still piles up when there are many healthy people, so the chance of being sick has to come from everyone who tests positive, not from the test's accuracy alone.
+
 The question asks for a conditional probability: **among the people who test positive twice, what fraction is really sick**. The safest way is to picture <InlineMath math="1{,}000" /> residents and follow them through the first test and the second test.
 
-# The first test
+## The first test
 
 Out of <InlineMath math="1{,}000" /> people, <InlineMath math="10\%" /> are sick and the rest are healthy. The first test is positive for <InlineMath math="90\%" /> of the sick people and **also for <InlineMath math="20\%" /> of the healthy people**.
 
@@ -10,7 +22,7 @@ Out of <InlineMath math="1{,}000" /> people, <InlineMath math="10\%" /> are sick
 \text{healthy and positive}&=20\%\times900=180
 \end{aligned}" />
 
-# The second test
+## The second test
 
 **The second test only goes to the <InlineMath math="90+180=270" /> people who were positive the first time**. Since the two results are independent for people in the same condition, the positive rates are the same as in the first test.
 
@@ -35,19 +47,27 @@ The diagram below follows <InlineMath math="1{,}000" /> residents through both t
     H2 --> T`}
 />
 
-# The conditional probability
+Compare the two boxes at the end of the diagram. Only <InlineMath math="36" /> healthy people get through both tests, fewer than half of the <InlineMath math="81" /> sick ones, even though healthy people started nine times as many. **The two end boxes together form the denominator**, and the sick box forms the numerator of the conditional probability.
+
+## The conditional probability
 
 There are <InlineMath math="81+36=117" /> people who tested positive twice, and <InlineMath math="81" /> of them are sick.
 
 <BlockMath math="P(\text{sick}\mid\text{positive twice})=\frac{81}{117}=\frac{9}{13}" />
 
-Check it with the probability formula, without the <InlineMath math="1{,}000" /> people: <InlineMath math="\tfrac{0.1\times0.9^2}{0.1\times0.9^2+0.9\times0.2^2}=\tfrac{0.081}{0.117}=\tfrac{9}{13}" />. The value is bigger than the probability after one positive test, and that makes sense because **the second test filters out more healthy people**.
+Check it with the probability formula, without the <InlineMath math="1{,}000" /> people.
 
-# Why the other options are wrong
+<BlockMath math="\frac{0.1\times0.9^2}{0.1\times0.9^2+0.9\times0.2^2}=\frac{0.081}{0.117}=\frac{9}{13}" />
+
+The value is bigger than the probability after one positive test, and that makes sense because **the second test filters out more healthy people**.
+
+## Why the other options are wrong
 
 - <InlineMath math="\tfrac13" /> **stops after the first test**: <InlineMath math="\tfrac{90}{90+180}" />.
 - <InlineMath math="\tfrac{9}{29}" /> counts the healthy people who test positive the second time out of all <InlineMath math="900" /> healthy people, which gives <InlineMath math="\tfrac{81}{81+180}" />.
 - <InlineMath math="\tfrac{81}{100}" /> is the probability of testing positive twice if you're sick, which is the reverse of what's asked.
 - <InlineMath math="\tfrac{81}{85}" /> ignores that only <InlineMath math="10\%" /> of the residents are sick: <InlineMath math="\tfrac{0.81}{0.81+0.04}" />.
 
-So the probability that a person who tested positive twice really has the disease is <InlineMath math="\tfrac{9}{13}" />.
+# Answer
+
+**The probability that the person who tested positive twice is really sick is <InlineMath math="\tfrac{9}{13}" />**.

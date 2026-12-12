@@ -1,6 +1,24 @@
-# Die Zeilen aus der Wahrheitstabelle zählen, dann die Schaltung für NAND-Gatter umschreiben
+# Gegeben
 
-Die Heizung läuft in den **vier Zeilen** mit <InlineMath math="F = 1" /> und in einer weiteren mit <InlineMath math="T = W = 1" />, aber <InlineMath math="F = 0" />: <InlineMath math="5" /> der <InlineMath math="8" /> Kombinationen.
+Eine Gewächshausheizung folgt **der Regel unten**: Sie läuft, wenn es kalt und das Fenster zu ist, oder immer, wenn der Frostalarm an ist:
+
+<BlockMath math="H=(T\cdot W)+F" />
+
+Die Schaltung darf nur NAND-Gatter mit zwei Eingängen verwenden.
+
+# Gesucht
+
+Die Zahl der acht Kombinationen von <InlineMath math="T" />, <InlineMath math="W" /> und <InlineMath math="F" />, bei denen die Heizung läuft, und die kleinste Zahl von NAND-Gattern für die Schaltung.
+
+# Lösung
+
+Eine Regel wie "geh raus, wenn es sonnig ist und du Zeit hast, oder immer, wenn ein Freund anruft" hat zwei Wege zum Ja. **Jeder Weg reicht für sich allein**. Die Regel der Heizung funktioniert genauso, mit dem Frostalarm als anrufendem Freund.
+
+> Ein ODER aus einem UND wird ein NAND aus zwei NAND-Ausgängen, also reichen drei Gatter.
+
+## Die Zeilen zählen
+
+Der Frostalarm allein **schaltet die Heizung in vier Zeilen ein**, und Kälte bei geschlossenem Fenster fügt eine weitere hinzu. Das Balkendiagramm unten zeigt die Heizung für jede Kombination in der Reihenfolge <InlineMath math="T" />, <InlineMath math="W" />, <InlineMath math="F" />. Lies es von links nach rechts.
 
 <Chart
   title={<>Die Heizung für jede Kombination</>}
@@ -13,10 +31,24 @@ Die Heizung läuft in den **vier Zeilen** mit <InlineMath math="F = 1" /> und in
   description={<>Die Eingänge stehen in der Reihenfolge T, W, F. Die Heizung läuft in den vier Zeilen mit eingeschaltetem Frostalarm und in einer weiteren, wenn es kalt und das Fenster zu ist.</>}
 />
 
-Nach De Morgan ist <InlineMath math="H = \overline{\overline{T \cdot W} \cdot \overline{F}}" />. Ein NAND-Gatter bildet <InlineMath math="\overline{T \cdot W}" />, ein zweites mit verbundenen Eingängen bildet <InlineMath math="\overline{F}" />, ein drittes NAND verknüpft beide. **Drei** Gatter genügen also.
+**Fünf der acht Balken stehen auf eins**.
 
-# Warum die anderen Antworten falsch sind
+## Der Aufbau aus NAND Gattern
 
-- <InlineMath math="5" /> Gatter ersetzt UND und ODER einzeln durch ihre NAND-Form, doch die Inverter dazwischen **heben sich auf**.
-- <InlineMath math="4" /> Kombinationen zählt nur die Frostzeilen und übersieht die Zeile **kalt und geschlossen**.
-- <InlineMath math="2" /> Gatter lässt das Gatter weg, das <InlineMath math="F" /> **invertiert**.
+Die Regel von De Morgan macht aus dem ODER **ein NAND aus zwei invertierten Eingängen**:
+
+<BlockMath math="H=(T\cdot W)+F=\overline{\overline{T\cdot W}\cdot\overline{F}}" />
+
+- Das erste NAND-Gatter nimmt <InlineMath math="T" /> und <InlineMath math="W" /> und liefert <InlineMath math="\overline{T\cdot W}" />.
+- Beim zweiten liegen beide Eingänge an <InlineMath math="F" />, und es liefert <InlineMath math="\overline{F}" />.
+- Das dritte NAND-Gatter nimmt diese beiden Ausgänge und liefert <InlineMath math="H" />.
+
+## Antworten mit Fehlern
+
+- <InlineMath math="5" /> Gatter ersetzen jedes UND und ODER einzeln durch NAND-Versionen, doch **die Inverter dazwischen heben sich auf**.
+- <InlineMath math="4" /> Kombinationen zählen nur die Frostzeilen, obwohl auch die kalte Zeile mit geschlossenem Fenster die Heizung einschaltet.
+- <InlineMath math="2" /> Gatter lassen das Gatter weg, das <InlineMath math="F" /> invertiert, obwohl das letzte NAND <InlineMath math="\overline{F}" /> braucht.
+
+# Antwort
+
+**Die Heizung läuft bei <InlineMath math="5" /> Kombinationen, und <InlineMath math="3" /> NAND-Gatter bauen die Schaltung**.

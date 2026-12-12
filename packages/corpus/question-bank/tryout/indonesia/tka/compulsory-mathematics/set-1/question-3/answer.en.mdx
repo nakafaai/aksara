@@ -1,4 +1,18 @@
-# Two fare functions
+# Given
+
+The door fare of <InlineMath math="\text{Rp}10{,}000" /> covers the first <InlineMath math="2\text{ km}" />, then the fare is <InlineMath math="\text{Rp}4{,}500" /> per km up to km <InlineMath math="12" /> and <InlineMath math="\text{Rp}3{,}500" /> per km after that. At peak hour **only the per-km part is multiplied by <InlineMath math="1.2" />**, while the door fare stays fixed. The distance may be **any positive real number**.
+
+# Asked
+
+Whether each of the four statements about the off-peak fare function and the peak-hour fare function is true or false.
+
+# Solution
+
+> Because the door fare does not go up, the peak fare is not simply a multiple of the normal fare, so every comparison has to separate the fixed part from the per-km part.
+
+Picture two staircases that start from the same floor at <InlineMath math="\text{Rp}10{,}000" />. The peak-hour steps are <InlineMath math="1.2" /> times taller, but the floor is not raised. **All four statements test whether you keep that floor apart from the steps**.
+
+## Two fare functions
 
 All four statements compare two functions: the off-peak fare <InlineMath math="F(d)" /> and the peak-hour fare <InlineMath math="P(d)" />, where <InlineMath math="d" /> is the distance in km. To keep things tidy, call <InlineMath math="K(d)" /> the part of the off-peak fare that's charged per km:
 
@@ -14,7 +28,7 @@ Draw both graphs first, because the next three statements read straight off thei
 
 <MathVisual
   title={<>Off-peak and peak-hour fares</>}
-  description={<>The horizontal axis is the distance <InlineMath math="d" /> in km, and the vertical axis is the fare in tens of thousands of rupiah. Both graphs coincide at <InlineMath math="1" /> for <InlineMath math="0<d\le2" />. Graph <InlineMath math="F" /> rises <InlineMath math="0.45" /> per km up to <InlineMath math="d=12" />, then <InlineMath math="0.35" /> per km. Graph <InlineMath math="P" /> rises <InlineMath math="0.54" /> per km, then <InlineMath math="0.42" /> per km. A horizontal segment at height <InlineMath math="7.3" /> joins the point of <InlineMath math="P" /> at <InlineMath math="d=\frac{99}{7}" /> to the point of <InlineMath math="F" /> at <InlineMath math="d=\frac{120}{7}" />, exactly <InlineMath math="3\text{ km}" /> further.</>}
+  description={<>The horizontal axis is the distance <InlineMath math="d" /> in km, and the vertical axis is the fare in rupiah. Both graphs coincide at <InlineMath math="10{,}000" /> for <InlineMath math="0<d\le2" />. Graph <InlineMath math="F" /> rises <InlineMath math="4{,}500" /> per km up to <InlineMath math="d=12" />, then <InlineMath math="3{,}500" /> per km. Graph <InlineMath math="P" /> rises <InlineMath math="5{,}400" /> per km, then <InlineMath math="4{,}200" /> per km. A horizontal segment at height <InlineMath math="73{,}000" /> joins the point of <InlineMath math="P" /> at <InlineMath math="d=\frac{99}{7}" /> to the point of <InlineMath math="F" /> at <InlineMath math="d=\frac{120}{7}" />, exactly <InlineMath math="3\text{ km}" /> further.</>}
   labels={{
     door: <InlineMath math="F=P=\text{Rp}10{,}000" />,
     off: <InlineMath math="F" />,
@@ -26,29 +40,31 @@ Draw both graphs first, because the next three statements read straight off thei
     frame: {
       kind: "cartesian",
       x: { min: -1, max: 20 },
-      y: { min: -0.5, max: 10 },
+      y: { min: -5000, max: 100000 },
     },
     view: { kind: "fit", padding: 0.1 },
     objects: [
-      { id: "door", kind: "function", appearance: "reference", formula: "1", domain: { min: 0, max: 2 } },
-      { id: "off-middle", kind: "function", appearance: "secondary", formula: "1 + 0.45(x - 2)", domain: { min: 2, max: 12 } },
-      { id: "off", kind: "function", appearance: "secondary", formula: "5.5 + 0.35(x - 12)", domain: { min: 12, max: 18 } },
-      { id: "peak-middle", kind: "function", appearance: "primary", formula: "1 + 0.54(x - 2)", domain: { min: 2, max: 12 } },
-      { id: "peak", kind: "function", appearance: "primary", formula: "6.4 + 0.42(x - 12)", domain: { min: 12, max: 18 } },
-      { id: "shift", kind: "segment", appearance: "answer", from: { x: 99 / 7, y: 7.3 }, to: { x: 120 / 7, y: 7.3 } },
-      { id: "peak-meet", kind: "point", appearance: "answer", at: { x: 99 / 7, y: 7.3 } },
-      { id: "off-meet", kind: "point", appearance: "answer", at: { x: 120 / 7, y: 7.3 } },
+      { id: "door", kind: "function", appearance: "reference", formula: "10000", domain: { min: 0, max: 2 } },
+      { id: "off-middle", kind: "function", appearance: "secondary", formula: "10000 + 4500(x - 2)", domain: { min: 2, max: 12 } },
+      { id: "off", kind: "function", appearance: "secondary", formula: "55000 + 3500(x - 12)", domain: { min: 12, max: 18 } },
+      { id: "peak-middle", kind: "function", appearance: "primary", formula: "10000 + 5400(x - 2)", domain: { min: 2, max: 12 } },
+      { id: "peak", kind: "function", appearance: "primary", formula: "64000 + 4200(x - 12)", domain: { min: 12, max: 18 } },
+      { id: "shift", kind: "segment", appearance: "answer", from: { x: 99 / 7, y: 73000 }, to: { x: 120 / 7, y: 73000 } },
+      { id: "peak-meet", kind: "point", appearance: "answer", at: { x: 99 / 7, y: 73000 } },
+      { id: "off-meet", kind: "point", appearance: "answer", at: { x: 120 / 7, y: 73000 } },
     ],
     labels: [
-      { key: "door", objectId: "door", at: { x: 1, y: 1 }, placement: "above" },
-      { key: "off", objectId: "off", at: { x: 18, y: 7.6 }, placement: "right" },
-      { key: "peak", objectId: "peak", at: { x: 18, y: 8.92 }, placement: "right" },
-      { key: "shift", objectId: "shift", at: { x: 219 / 14, y: 7.3 }, placement: "below" },
+      { key: "door", objectId: "door", at: { x: 1, y: 10000 }, placement: "above" },
+      { key: "off", objectId: "off", at: { x: 18, y: 76000 }, placement: "right" },
+      { key: "peak", objectId: "peak", at: { x: 18, y: 89200 }, placement: "right" },
+      { key: "shift", objectId: "shift", at: { x: 219 / 14, y: 73000 }, placement: "below" },
     ],
   }}
 />
 
-# Statement one
+This graph settles three statements at once. **The flat start** shows two distances with the same fare, **graph <InlineMath math="P" /> after km <InlineMath math="12" /> is less steep** than graph <InlineMath math="F" /> before km <InlineMath math="12" />, and the horizontal segment at <InlineMath math="\text{Rp}73{,}000" /> joins two points exactly <InlineMath math="3\text{ km}" /> apart.
+
+## Statement one
 
 From the formula for <InlineMath math="F" />, the per-km part is <InlineMath math="K=F-10{,}000" />. Put that into the formula for <InlineMath math="P" />:
 
@@ -58,9 +74,13 @@ P&=10{,}000+1.2\,(F-10{,}000) \\
 &=1.2F-2{,}000
 \end{aligned}" />
 
-This works in every part of the range, including <InlineMath math="d\le2" />. There <InlineMath math="F=10{,}000" /> and <InlineMath math="1.2\cdot10{,}000-2{,}000=10{,}000" />, which equals <InlineMath math="P" />. So **the peak fare isn't <InlineMath math="1.2F" />, it's <InlineMath math="1.2F" /> minus <InlineMath math="2{,}000" />**, because the door fare doesn't go up. This statement is **True**.
+This works in every part of the range, including <InlineMath math="d\le2" />. There <InlineMath math="F=10{,}000" />, and the new formula still gives the door fare.
 
-# Statement two
+<BlockMath math="1.2\cdot10{,}000-2{,}000=10{,}000=P" />
+
+So **the peak fare isn't <InlineMath math="1.2F" />, it's <InlineMath math="1.2F" /> minus <InlineMath math="2{,}000" />**, because the door fare doesn't go up. This statement is **True**.
+
+## Statement two
 
 Up to <InlineMath math="2\text{ km}" />, a passenger pays only the door fare. Take rides of <InlineMath math="1\text{ km}" /> and <InlineMath math="2\text{ km}" />:
 
@@ -68,7 +88,7 @@ Up to <InlineMath math="2\text{ km}" />, a passenger pays only the door fare. Ta
 
 Two different distances give the same fare, so **the function <InlineMath math="F" /> isn't one-to-one** at the start of a ride. One counterexample is enough. This statement is **False**.
 
-# Statement three
+## Statement three
 
 Compare what one extra km costs. At peak hour after km <InlineMath math="12" />, one extra km costs <InlineMath math="1.2\cdot3{,}500" />. Off-peak between km <InlineMath math="2" /> and km <InlineMath math="12" />, one extra km costs <InlineMath math="4{,}500" />.
 
@@ -76,7 +96,7 @@ Compare what one extra km costs. At peak hour after km <InlineMath math="12" />,
 
 Peak hour is more expensive for **the same distance**, but here you're comparing the rate of increase on two different parts of the range. The peak increase is actually smaller. This statement is **False**.
 
-# Statement four
+## Statement four
 
 The condition <InlineMath math="P(d)=F(d+3)" /> is the same as <InlineMath math="1.2\,K(d)=K(d+3)" />. The formula for <InlineMath math="K" /> changes at km <InlineMath math="2" /> and km <InlineMath math="12" />, so **check every case and throw out any root that falls outside its own case**.
 
@@ -96,6 +116,15 @@ Here's the last case worked out:
 d&=\tfrac{99}{7}
 \end{aligned}" />
 
-Check: the per-km part for <InlineMath math="\frac{99}{7}\text{ km}" /> is <InlineMath math="45{,}000+3{,}500\cdot\frac{15}{7}=52{,}500" />, so <InlineMath math="P=10{,}000+1.2\cdot52{,}500=73{,}000" />. For <InlineMath math="\frac{120}{7}\text{ km}" /> the per-km part is <InlineMath math="45{,}000+3{,}500\cdot\frac{36}{7}=63{,}000" />, so <InlineMath math="F=73{,}000" />. If you only try the <InlineMath math="4{,}500" /> per km formula, you get the rejected <InlineMath math="d=17" /> and might think there's no answer. This statement is **True**.
+Check both fares at the distances you found. A ride of <InlineMath math="\frac{99}{7}\text{ km}" /> goes <InlineMath math="\frac{15}{7}\text{ km}" /> past km <InlineMath math="12" />, while a ride of <InlineMath math="\frac{120}{7}\text{ km}" /> goes <InlineMath math="\frac{36}{7}\text{ km}" /> past it.
 
-So the verdicts are: True, False, False, True.
+<BlockMath math="\begin{aligned}
+P\left(\tfrac{99}{7}\right)&=10{,}000+1.2\left(45{,}000+3{,}500\cdot\tfrac{15}{7}\right)=10{,}000+1.2\cdot52{,}500=73{,}000 \\
+F\left(\tfrac{120}{7}\right)&=10{,}000+45{,}000+3{,}500\cdot\tfrac{36}{7}=10{,}000+63{,}000=73{,}000
+\end{aligned}" />
+
+If you only try the <InlineMath math="4{,}500" /> per km formula, you get the rejected <InlineMath math="d=17" /> and might think there's no answer. This statement is **True**.
+
+# Answer
+
+**Statement one is True, two is False, three is False, and four is True**. The peak fare equals <InlineMath math="1.2F-2{,}000" />, the function <InlineMath math="F" /> is not one-to-one over the first <InlineMath math="2\text{ km}" />, the peak per-km increase after km <InlineMath math="12" /> is only <InlineMath math="\text{Rp}4{,}200" />, and the distance <InlineMath math="\frac{99}{7}\text{ km}" /> satisfies statement four.

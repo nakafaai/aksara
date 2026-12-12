@@ -1,4 +1,18 @@
-# Every way to get exactly one hundred twenty pieces
+# Given
+
+The committee needs **exactly** <InlineMath math="120" /> pieces of cake. A box of <InlineMath math="3" /> pieces costs <InlineMath math="\text{Rp}20{,}000" /> and a box of <InlineMath math="5" /> pieces costs <InlineMath math="\text{Rp}30{,}000" />. It buys **at least one** box of each kind, and some of the <InlineMath math="\text{Rp}760{,}000" /> budget must be **left over** after paying.
+
+# Asked
+
+The number of purchase plans, that is pairs of numbers of <InlineMath math="3" />-piece and <InlineMath math="5" />-piece boxes, that meet every condition.
+
+# Solution
+
+> The words left over turn the budget limit into a less than sign. When you count plans, also check the point that sits exactly on the limit and the at least one condition, because those two are the easiest to miss.
+
+One plan is one pair of numbers of <InlineMath math="3" />-piece and <InlineMath math="5" />-piece boxes. **First find every pair that gives exactly <InlineMath math="120" /> pieces**, then filter them with the budget condition.
+
+## Every way to get exactly one hundred twenty pieces
 
 Say the committee buys <InlineMath math="x" /> boxes of <InlineMath math="3" /> and <InlineMath math="y" /> boxes of <InlineMath math="5" />. There are three conditions: exactly <InlineMath math="120" /> pieces, at least one box of each kind, and some budget **still left over**, which means the cost must be less than <InlineMath math="760{,}000" />, not equal to it.
 
@@ -15,11 +29,13 @@ x&=40-5k
 
 At least one box of each kind gives <InlineMath math="y=3k\ge1" /> and <InlineMath math="x=40-5k\ge1" />, so <InlineMath math="k=1,2,\ldots,7" />.
 
-# The budget condition
+## The budget condition
 
-The cost in thousands of rupiah is <InlineMath math="20x+30y" />. Substitute <InlineMath math="x=40-5k" /> and <InlineMath math="y=3k" />.
+The purchase costs <InlineMath math="20{,}000x+30{,}000y" /> rupiah, and that cost must be less than <InlineMath math="760{,}000" />. Divide both sides by <InlineMath math="1{,}000" />, then substitute <InlineMath math="x=40-5k" /> and <InlineMath math="y=3k" />.
 
 <BlockMath math="\begin{aligned}
+20{,}000x+30{,}000y&<760{,}000 \\
+20x+30y&<760 \\
 20(40-5k)+30(3k)&<760 \\
 800-10k&<760 \\
 k&>4
@@ -79,7 +95,7 @@ Draw every plan that gives exactly <InlineMath math="120" /> pieces, together wi
 
 There are <InlineMath math="3" /> plans that meet every condition.
 
-# The tempting options
+## Traps that loosen a condition
 
 Each of the other options **loosens one condition**.
 
@@ -88,4 +104,6 @@ Each of the other options **loosens one condition**.
 - <InlineMath math="7" /> is the number of plans for <InlineMath math="k=1" /> to <InlineMath math="7" /> if you forget the budget.
 - <InlineMath math="11" /> comes from solving the inequality for <InlineMath math="y" /> only, <InlineMath math="12<y\le23" />, and counting every whole number <InlineMath math="y=13,\ldots,23" />. But when <InlineMath math="y" /> isn't a multiple of <InlineMath math="3" />, the number of boxes <InlineMath math="x" /> isn't a whole number.
 
-So the number of purchase plans that meet every condition is <InlineMath math="3" />.
+# Answer
+
+**There are <InlineMath math="3" /> purchase plans that meet every condition**, namely <InlineMath math="(15,15)" />, <InlineMath math="(10,18)" /> and <InlineMath math="(5,21)" />. The plan <InlineMath math="(20,12)" /> fails because it costs exactly <InlineMath math="\text{Rp}760{,}000" />, so no budget is left over.

@@ -1,6 +1,22 @@
-# What each view demands
+# Given
 
-The question asks for the **fewest** cubes, so you're looking for an arrangement that matches all three views with as few cubes as possible. Each view sets its own condition:
+Unit cubes are stacked upright on a <InlineMath math="3\times3" /> grid with front, middle and back rows and left, middle and right columns. **The top view shows seven filled squares and two empty ones, back-left and front-middle**.
+
+The front view gives the tallest stack in each column: left <InlineMath math="3" />, middle <InlineMath math="2" />, right <InlineMath math="3" />. The side view gives the tallest stack in each row: front <InlineMath math="3" />, middle <InlineMath math="3" />, back <InlineMath math="2" />.
+
+# Asked
+
+The fewest cubes the stack can have.
+
+# Solution
+
+> In a views problem, one tall stack can meet a column condition and a row condition at the same time. To use as few cubes as possible, pair up the tallest conditions on the same square, then give every other square just one cube.
+
+First write down what each view requires. **Then put the tall stacks on squares that meet a column condition and a row condition at once**, and make sure the arrangement can't be made any smaller.
+
+## What each view demands
+
+You're looking for an arrangement that matches all three views with **as few cubes as possible**. Each view sets its own condition:
 
 - Top view: the seven squares marked ■ must hold at least one cube, and the two squares marked □ are empty.
 - Front view: the left column must have a stack of height <InlineMath math="3" />, the middle column one of height <InlineMath math="2" />, and the right column one of height <InlineMath math="3" />.
@@ -8,9 +24,11 @@ The question asks for the **fewest** cubes, so you're looking for an arrangement
 
 Also, no stack can be taller than its column view or its row view allows.
 
-# One stack for two conditions
+## One stack for two conditions
 
-The trick is that **one tall stack can meet a column condition and a row condition at the same time**. A stack of <InlineMath math="3" /> on the front-right square meets the right column and the front row. A stack of <InlineMath math="3" /> on the middle-left square meets the left column and the middle row. A stack of <InlineMath math="2" /> on the back-middle square meets the middle column and the back row. Every other ■ square only needs one cube.
+The trick is that **one tall stack can meet a column condition and a row condition at the same time**.
+
+A stack of <InlineMath math="3" /> on the front-right square meets the right column and the front row. A stack of <InlineMath math="3" /> on the middle-left square meets the left column and the middle row. A stack of <InlineMath math="2" /> on the back-middle square meets the middle column and the back row. Every other ■ square only needs one cube.
 
 | Row | Left | Middle | Right |
 | :---: | :---: | :---: | :---: |
@@ -63,13 +81,23 @@ Write the height of each stack on the top-view grid. **The three squares in the 
   }}
 />
 
+Add up the heights of all the stacks on that plan:
+
 <BlockMath math="3+3+2+1+1+1+1=12" />
 
-You can't do it with fewer. Those three tall stacks have to be there, and no other square can cover two such conditions at once, because the front-middle and back-left squares are empty. The other four ■ squares each need at least one cube.
+You can't do it with fewer. There are four conditions of height <InlineMath math="3" />: the left column, the right column, the front row and the middle row, while one stack sits in only one column and one row. **So you need at least two stacks of <InlineMath math="3" />**.
 
-So the fewest cubes possible is <InlineMath math="12" />.
+The middle column and the back row only allow height <InlineMath math="2" />, so neither stack of <InlineMath math="3" /> can stand there. Those two lines need at least one more stack of <InlineMath math="2" />, and the other four ■ squares each need one cube.
+
+## Traps in reading the views and counting stacks
+
+The wrong options come from **ignoring one view, counting a stack twice, or finding the largest arrangement instead**.
 
 - <InlineMath math="8" /> ignores the top view, so four ■ squares are treated as if they could be empty.
 - <InlineMath math="16" /> adds the numbers of the front view and the side view, as if no stack could count twice.
 - <InlineMath math="18" /> is the **largest** possible number of cubes, with every stack as tall as its column and row views allow.
 - <InlineMath math="21" /> assumes all seven ■ squares hold stacks of height <InlineMath math="3" />.
+
+# Answer
+
+**The fewest cubes possible is <InlineMath math="12" />**. Two stacks of <InlineMath math="3" /> and one stack of <InlineMath math="2" /> meet every condition from the front and side views, and the other four filled squares need just one cube each.

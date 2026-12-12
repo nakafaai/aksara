@@ -1,13 +1,50 @@
-# One photon, one bond
+# Given
 
-Light arrives in tiny packets called **photons**. Each packet either has enough energy to snap one bond or it does not, and weak packets cannot team up to do it together.
+The lamp emits ultraviolet light of **wavelength <InlineMath math="254\text{ nm}" />**, and breaking carbon-carbon bonds needs **<InlineMath math="348\text{ kJ}" /> per mole of bonds**. **One photon breaks at most one bond**, and the constants are:
+
+<BlockMath math="\begin{aligned}
+h&=6.63\times10^{-34}\text{ J s}\\
+c&=3.0\times10^{8}\text{ m s}^{-1}\\
+N_A&=6.02\times10^{23}\text{ mol}^{-1}
+\end{aligned}" />
+
+The lamp emits <InlineMath math="5.0\text{ W}" /> of this light, and **<InlineMath math="2.0\%" /> of its photons** each break one bond.
+
+# Asked
+
+The energy of one photon, the longest wavelength that can still break a bond, the moles of bonds broken in one hour, the minutes needed for <InlineMath math="1.0\times10^{-3}\text{ mol}" />, and the time a <InlineMath math="5.0\text{ W}" /> lamp at <InlineMath math="365\text{ nm}" /> would take.
+
+# Solution
+
+Think of a vending machine that takes only single coins of at least a set value. A bigger coin works, but **a pile of small coins never does**. A photon and a bond behave like that coin and that machine.
+
+> The energy of one photon, not the power of the lamp, decides whether a bond can break at all, and the power only decides how many photons arrive each second.
+
+## The photon and the bond
+
+Find the energy of one <InlineMath math="254\text{ nm}" /> photon and the **energy one bond needs**, then the wavelength whose photons just match it:
 
 <BlockMath math="\begin{aligned}
 E&=\frac{hc}{\lambda}=\frac{6.63\times10^{-34}\times3.0\times10^{8}}{254\times10^{-9}}=7.83\times10^{-19}\text{ J}\\
 E_b&=\frac{348\times10^{3}}{6.02\times10^{23}}=5.78\times10^{-19}\text{ J},\qquad \lambda_{\max}=\frac{hc}{E_b}=3.44\times10^{-7}\text{ m}\approx340\text{ nm}
 \end{aligned}" />
 
-Longer waves carry less energy, so the limit has to be longer than <InlineMath math="254\text{ nm}" />. Scaling the wavelength the wrong way round, <InlineMath math="254\times5.78/7.83" />, gives <InlineMath math="190\text{ nm}" />.
+Longer waves carry less energy, so the limit sits above <InlineMath math="254\text{ nm}" />, at about <InlineMath math="340\text{ nm}" />.
+
+## Bonds broken by the lamp
+
+The lamp sends out <InlineMath math="5.0\text{ J}" /> each second, so dividing by one photon's energy counts the photons. **Only one photon in fifty breaks a bond**:
+
+<BlockMath math="\begin{aligned}
+N&=\frac{5.0}{7.83\times10^{-19}}=6.39\times10^{18}\text{ s}^{-1}\\
+N_{\text{hour}}&=0.020\times6.39\times10^{18}\times3600=4.60\times10^{20}\\
+n&=\frac{4.60\times10^{20}}{6.02\times10^{23}}=7.64\times10^{-4}\text{ mol}\approx7.6\times10^{-4}\text{ mol}\\
+t&=\frac{1.0\times10^{-3}}{7.64\times10^{-4}}\times60=78.5\text{ min}\approx79\text{ min}
+\end{aligned}" />
+
+## The lamp at three hundred and sixty five nanometres
+
+The chart below compares the energy of each kind of photon with the energy one bond needs. Look at which photon bar clears the bond bar.
 
 <Chart
   title={<>Photon energies against the bond energy</>}
@@ -20,17 +57,16 @@ Longer waves carry less energy, so the limit has to be longer than <InlineMath m
   valueLabel="Energy (10⁻¹⁹ J)"
 />
 
-# From watts to moles of bonds
+A <InlineMath math="365\text{ nm}" /> photon falls **just short of the bond energy**. Not one of these photons can break a bond, and more of them each second does not help, so that lamp never breaks the bonds. The energy check confirms it:
 
-The lamp sends out <InlineMath math="5.0" /> joules every second, and each photon carries <InlineMath math="7.83\times10^{-19}\text{ J}" />, so dividing tells you how many photons leave each second. **Only one photon in fifty actually breaks a bond**.
+<BlockMath math="E_{365}=\frac{6.63\times10^{-34}\times3.0\times10^{8}}{365\times10^{-9}}=5.45\times10^{-19}\text{ J}<5.78\times10^{-19}\text{ J}" />
 
-<BlockMath math="\begin{aligned}
-N&=\frac{5.0}{7.83\times10^{-19}}=6.39\times10^{18}\text{ s}^{-1},\qquad 0.020\times6.39\times10^{18}\times3600=4.60\times10^{20}\\
-n&=\frac{4.60\times10^{20}}{6.02\times10^{23}}=7.6\times10^{-4}\text{ mol},\qquad t=\frac{1.0\times10^{-3}}{7.64\times10^{-4}}\times60=79\text{ min}
-\end{aligned}" />
+## Answers that mix up photon energy and lamp power
 
-Forgetting the <InlineMath math="2.0\%" /> makes the lamp fifty times faster: <InlineMath math="3.8\times10^{-2}\text{ mol}" /> an hour and under two minutes for the job.
+- A limit of <InlineMath math="190\text{ nm}" /> scales the wavelength **the wrong way round**, although longer waves carry less energy.
+- An amount of <InlineMath math="3.8\times10^{-2}\text{ mol}" /> with <InlineMath math="1.6" /> minutes forgets that only <InlineMath math="2.0\%" /> of the photons break bonds.
+- A time of <InlineMath math="55" /> minutes for the <InlineMath math="365\text{ nm}" /> lamp counts its larger number of photons and forgets that each photon must break a bond alone.
 
-# Why the other lamp never manages
+# Answer
 
-A <InlineMath math="365\text{ nm}" /> photon carries <InlineMath math="5.45\times10^{-19}\text{ J}" />, just under the <InlineMath math="5.78\times10^{-19}\text{ J}" /> one bond needs. **Not one of them is strong enough**, and sending more of them each second does not help. So the answer is never. Working out <InlineMath math="55" /> minutes from the larger number of photons forgets that each photon has to do the job alone.
+A <InlineMath math="254\text{ nm}" /> photon carries **<InlineMath math="7.8\times10^{-19}\text{ J}" />, light up to about <InlineMath math="340\text{ nm}" /> can break the bond, the lamp breaks <InlineMath math="7.6\times10^{-4}\text{ mol}" /> of bonds an hour and <InlineMath math="1.0\times10^{-3}\text{ mol}" /> in <InlineMath math="79" /> minutes, and the <InlineMath math="365\text{ nm}" /> lamp never breaks them**.

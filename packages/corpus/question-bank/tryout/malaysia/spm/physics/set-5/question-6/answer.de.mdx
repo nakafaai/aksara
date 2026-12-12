@@ -1,29 +1,86 @@
-# Den Anhänger freischneiden für die Spannung, dann bestimmt die Seilgrenze die Beschleunigung
+# Gegeben
 
-Für den Anhänger allein gilt <InlineMath math="T - 200 = 800 \times 1{,}5" />, also <InlineMath math="T = 1400" /> N. Das Seil muss auch den **Widerstand des Anhängers** überwinden.
+- Ein Auto von <InlineMath math="1200\text{ kg}" /> zieht einen Anhänger von <InlineMath math="800\text{ kg}" /> an einem Seil, das **über <InlineMath math="2000\text{ N}" /> Zugkraft reißt**.
+- Der Widerstand beträgt <InlineMath math="200\text{ N}" /> am Anhänger und <InlineMath math="300\text{ N}" /> am Auto, auch am Hang.
+- Für den Hang gilt <InlineMath math="\sin\theta=0{,}050" />, und <InlineMath math="g=10\text{ N kg}^{-1}" />.
+- Das Seil reißt, während das Gespann mit <InlineMath math="6{,}0\text{ m s}^{-1}" /> den Hang hinauffährt.
+
+# Gesucht
+
+Die größte Beschleunigung den Hang hinauf, die das Seil zulässt, und wie lange nach dem Reißen der Anhänger an der Rissstelle vorbei zurückrollt.
+
+# Lösung
+
+Ziehst du einen beladenen Bollerwagen an einer Schnur eine Rampe hinauf, kämpft die Schnur gegen **Hang und Reibung** zugleich. Lässt du los, rollt der Wagen noch ein Stück hinauf, bleibt stehen und rollt dann langsamer zurück, als er hinaufkam, weil die Reibung jetzt gegen das Zurückrollen wirkt.
+
+> Der Widerstand wirkt immer gegen die Bewegung. Kehrt der Anhänger am Hang um, kehrt sich auch der Widerstand um, während die Hangabtriebskraft weiter hangabwärts zeigt.
+
+## Drei Abschnitte der Fahrt des Anhängers
+
+Das Flussdiagramm begleitet den Anhänger vom gespannten Seil über das Reißen bis zurück nach unten. Achte darauf, wohin der Widerstand von <InlineMath math="200\text{ N}" /> in jedem Abschnitt zeigt.
 
 <Mermaid
-  title={<>Das Seil zieht nur den Anhänger</>}
-  description={<>Das Seil muss den Anhänger beschleunigen und seinen Widerstand überwinden. Der Motor muss das und mehr für beide Fahrzeuge leisten.</>}
+  title={<>Die Kräfte auf den Anhänger entlang des Hangs</>}
+  description={<>Solange das Seil hält, muss es Hangabtriebskraft und Widerstand überwinden. Nach dem Reißen zeigt der Widerstand zuerst mit der Hangabtriebskraft hangabwärts und dreht dann hangaufwärts.</>}
   chart={`
     flowchart LR
-      N0["Anhänger: T − 200 = 800 × 1,5"] --> N1["T = 1400 N"]
-      N2["Grenze: 2000 − 200 = 800a"] --> N3["a max = 2,25 m s⁻²"]
-      N3 --> N4["Motor: F − 500 = 2000 × 2,25"]
-      N4 --> N5["F = 5,0 kN"]
+      N0["Seil an der Grenze: 2000 − 400 − 200 = 800a"] --> N1["a max = 1,75 m s⁻²"]
+      N2["Seil reißt bei 6,0 m s⁻¹"] --> N3["Noch bergauf: 400 + 200 = 600 N hangabwärts"]
+      N3 --> N4["Stillstand nach 8,0 s und 24 m"]
+      N4 --> N5["Zurückrollen: 400 − 200 = 200 N hangabwärts"]
+      N5 --> N6["Zurück an der Rissstelle 13,9 s später"]
   `}
 />
 
-An der Grenze gilt <InlineMath math="2000 - 200 = 800a" />, also <InlineMath math="a = 2{,}25\text{ m s}^{-2}" />. Für beide Fahrzeuge zusammen braucht der Motor <InlineMath math="2000 \times 2{,}25 + 200 + 300 = 5{,}0 \times 10^3" /> N.
+Die Hangabtriebskraft des Anhängers bleibt in jedem Abschnitt **<InlineMath math="400\text{ N}" /> hangabwärts**, und nur der Widerstand wechselt die Seite.
 
-**Den Hang hinauf**: Das Seil muss jetzt auch die Hangabtriebskraft des Anhängers halten, <InlineMath math="800 \times 10 \times 0{,}050 = 400" /> N. Also gibt <InlineMath math="2000 = 800a + 200 + 400" /> den Wert <InlineMath math="a = 1{,}75\text{ m s}^{-2}" />. Für das ganze Gespann muss das Auto <InlineMath math="2000 \times 1{,}75 + 500 + 2000 \times 10 \times 0{,}050 = 5000" /> N liefern, **beide Hangabtriebskräfte eingeschlossen**.
+<BlockMath math="\begin{aligned}
+W_{\parallel} &= mg\sin\theta\\
+&= 800\times10\times0{,}050=400\text{ N}
+\end{aligned}" />
 
-**Nach dem Seilriss**: Widerstand und Hangabtriebskraft des Anhängers wirken beide hangabwärts, <InlineMath math="200 + 400 = 600" /> N, er verzögert also mit <InlineMath math="600 \div 800 = 0{,}75\text{ m s}^{-2}" /> und fährt <InlineMath math="6{,}0^2 \div (2 \times 0{,}75) = 24" /> m weit, **dann rollt er zurück**.
+## Größte zulässige Beschleunigung am Seil
 
-**Zurückrollen**: Der Aufstieg dauert <InlineMath math="6{,}0 \div 0{,}75 = 8{,}0" /> s. Bergab **kehrt der Widerstand seine Richtung um** und bremst jetzt das Rollen, die Nettokraft ist also <InlineMath math="400 - 200 = 200" /> N und <InlineMath math="a = 0{,}25\text{ m s}^{-2}" />. Die <InlineMath math="24" /> m zurück dauern <InlineMath math="\sqrt{2 \times 24 \div 0{,}25} = 13{,}9" /> s, insgesamt also etwa <InlineMath math="22" /> s.
+Das Seil ist die einzige Kraft, die den Anhänger hangaufwärts zieht. Betrachte den Anhänger allein und setze die Zugkraft auf ihre **Grenze von <InlineMath math="2000\text{ N}" />**.
 
-# Warum die anderen Antworten falsch sind
+<BlockMath math="\begin{aligned}
+T-W_{\parallel}-200 &= 800a\\
+2000-400-200 &= 800a\\
+a &= \frac{1400}{800}=1{,}75\text{ m s}^{-2}
+\end{aligned}" />
 
-- <InlineMath math="2{,}25\text{ m s}^{-2}" /> und <InlineMath math="24\text{ s}" /> lassen die **Hangabtriebskraft des Anhängers** für das Seil weg und übersehen den Widerstand am Hang.
-- Etwa <InlineMath math="16\text{ s}" /> macht die Talfahrt zum Spiegelbild der Bergfahrt, doch der Widerstand **wirkt stets gegen die Bewegung**.
-- Etwa <InlineMath math="18\text{ s}" /> lässt den Widerstand bergab weg, doch er **bremst weiter das Rollen**.
+Die <InlineMath math="300\text{ N}" /> am Auto kommen nicht vor, weil das Seil nur den Anhänger zieht.
+
+## Weiterrollen bergauf nach dem Reißen
+
+Direkt nach dem Reißen bewegt sich der Anhänger noch mit <InlineMath math="6{,}0\text{ m s}^{-1}" /> hangaufwärts. Hangabtriebskraft und Widerstand **zeigen beide hangabwärts**, also wird der Anhänger schnell langsamer.
+
+<BlockMath math="\begin{aligned}
+a_1 &= \frac{400+200}{800}=0{,}75\text{ m s}^{-2}\\
+t_1 &= \frac{6{,}0}{0{,}75}=8{,}0\text{ s}\\
+s &= \frac{6{,}0^2}{2(0{,}75)}=24\text{ m}
+\end{aligned}" />
+
+Der Anhänger bleibt <InlineMath math="24\text{ m}" /> oberhalb der Rissstelle stehen, <InlineMath math="8{,}0\text{ s}" /> nach dem Reißen.
+
+## Zurückrollen zur Rissstelle
+
+Beim Zurückrollen **dreht der Widerstand hangaufwärts** und wirkt nun gegen die Hangabtriebskraft. Der Anhänger startet aus der Ruhe und rollt dieselben <InlineMath math="24\text{ m}" /> zurück.
+
+<BlockMath math="\begin{aligned}
+a_2 &= \frac{400-200}{800}=0{,}25\text{ m s}^{-2}\\
+t_2 &= \sqrt{\frac{2(24)}{0{,}25}}=\sqrt{192}=13{,}9\text{ s}\\
+t &= 8{,}0+13{,}9=21{,}9\text{ s}
+\end{aligned}" />
+
+Der Anhänger rollt etwa <InlineMath math="22\text{ s}" /> nach dem Reißen an der Rissstelle vorbei.
+
+## Antworten mit falsch gesetztem Hang oder Widerstand
+
+- <InlineMath math="2{,}25\text{ m s}^{-2}" /> mit etwa <InlineMath math="24\text{ s}" /> lässt die **Hangabtriebskraft** in der Seilgleichung weg und übersieht den Widerstand nach dem Reißen.
+- Etwa <InlineMath math="16\text{ s}" /> macht das Zurückrollen zum Spiegelbild des Hinaufrollens, als würde der Widerstand noch **hangabwärts zeigen**.
+- Etwa <InlineMath math="18\text{ s}" /> lässt den Widerstand beim Zurückrollen weg, obwohl er weiter **gegen das Rollen wirkt**.
+
+# Antwort
+
+Das Seil lässt eine **größte Beschleunigung von <InlineMath math="1{,}75\text{ m s}^{-2}" />** hangaufwärts zu, und der Anhänger rollt **etwa <InlineMath math="22\text{ s}" /> nach dem Reißen** an der Rissstelle vorbei.

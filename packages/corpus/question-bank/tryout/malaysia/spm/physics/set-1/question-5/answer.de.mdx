@@ -1,8 +1,43 @@
-# Die Ankunftszeit jedes Balls
+# Gegeben
 
-Rechne jede Ankunftszeit ab dem Moment, in dem Ball A geworfen wird. Für Ball A nimmst du nach oben als positiv: Seine Endverschiebung ist <InlineMath math="-15\text{ m}" />. Ball B beginnt erst bei <InlineMath math="t=1{,}0\text{ s}" /> zu fallen, also **kommt zu seiner Fallzeit eine Sekunde dazu**.
+Ball A wird **mit <InlineMath math="10\text{ m s}^{-1}" /> senkrecht nach oben geworfen**, und zwar vom Rand einer Klippe <InlineMath math="15\text{ m}" /> über dem Meer. Ball B wird **<InlineMath math="1{,}0\text{ s}" /> später am selben Punkt aus der Ruhe losgelassen**. Der Luftwiderstand wird vernachlässigt, und <InlineMath math="g=10\text{ m s}^{-2}" />.
 
-Starte das Labor und verfolge beide Uhren. Ball A braucht Zeit zum Steigen und Zurückkommen, bevor er überhaupt den Fall beginnt, den Ball B macht.
+# Gesucht
+
+Welcher Ball zuerst die Meeresoberfläche erreicht und wie viel früher er dort ankommt.
+
+# Lösung
+
+Stell dir zwei Freunde auf einem Balkon vor. Einer wirft einen Schlüssel in die Luft, eine Sekunde später lässt der andere seinen Schlüssel einfach los. Der geworfene Schlüssel muss erst steigen und umkehren, bevor er nach unten fällt, also kann **wer früher startet trotzdem später ankommen**.
+
+> Miss die Zeit beider Bälle mit einer Uhr, die beim Wurf von Ball A startet, und behalte für jede ganze Bewegung eine Richtung als positiv. Ein Ball, der unterhalb seines Abwurfpunkts landet, hat eine negative Verschiebung, wenn nach oben positiv ist.
+
+## Ankunftszeit von Ball A
+
+Nimm nach oben als positiv. Ball A endet <InlineMath math="15\text{ m}" /> unter dem Klippenrand, seine Verschiebung ist also <InlineMath math="-15\text{ m}" />.
+
+<BlockMath math="\begin{aligned}
+s &= ut-\tfrac12 gt^2\\
+-15 &= 10t-5t^2\\
+t^2-2t-3 &= 0\\
+(t-3)(t+1) &= 0
+\end{aligned}" />
+
+**Die negative Lösung <InlineMath math="t=-1\text{ s}" /> fällt weg**, weil diese Uhr beim Wurf startet. Ball A landet bei <InlineMath math="t=3{,}0\text{ s}" />.
+
+## Ankunftszeit von Ball B
+
+Ball B fällt <InlineMath math="15\text{ m}" /> aus der Ruhe, danach **kommt eine Sekunde dazu**, weil er erst startet, wenn die Uhr schon <InlineMath math="1{,}0\text{ s}" /> zeigt.
+
+<BlockMath math="\begin{aligned}
+15 &= \tfrac12(10)\,t_B^2\\
+t_B &= \sqrt{3{,}0} = 1{,}73\text{ s}\\
+t &= 1{,}0+1{,}73 = 2{,}73\text{ s}
+\end{aligned}" />
+
+## Beide Bälle auf einer Uhr
+
+Starte das Labor und verfolge beide Uhren. Achte darauf, wo Ball A in dem Moment ist, in dem Ball B losgelassen wird.
 
 <CliffThrowLab
   title={<>Zwei Bälle von der Klippe</>}
@@ -19,12 +54,9 @@ Starte das Labor und verfolge beide Uhren. Ball A braucht Zeit zum Steigen und Z
   speed={10}
 />
 
-<BlockMath math="\begin{aligned}
-\text{A: }-15&=10t-5t^2\ \Rightarrow\ t^2-2t-3=0\ \Rightarrow\ t=3{,}0\text{ s}\\
-\text{B: }15&=5t_B^2\ \Rightarrow\ t_B=\sqrt3\approx1{,}73\text{ s},\quad t=1{,}0+1{,}73=2{,}73\text{ s}
-\end{aligned}" />
+Ball A verbringt seine erste Sekunde mit Steigen, also ist er noch über der Klippe, wenn Ball B zu fallen beginnt. Das Labor zeigt den **Unterschied der beiden Ankunftszeiten** direkt an.
 
-Der Höhe-Zeit-Graph zeigt, warum Ball B gewinnt, obwohl er später startet. Ball A steigt zuerst eine Sekunde lang, während die Kurve von Ball B erst bei <InlineMath math="t=1{,}0\text{ s}" /> oben an der Klippe beginnt.
+Der Höhe-Zeit-Graph unten zeigt beide Bälle auf einer Zeitachse. Sieh dir die beiden Kurven bei <InlineMath math="t=1{,}0\text{ s}" /> an.
 
 <MathVisual
   title={<>Höhe über dem Meer für beide Bälle</>}
@@ -57,10 +89,16 @@ Der Höhe-Zeit-Graph zeigt, warum Ball B gewinnt, obwohl er später startet. Bal
   }}
 />
 
-Die negative Lösung <InlineMath math="t=-1\text{ s}" /> in der Gleichung von Ball A fällt weg. Ball B kommt bei <InlineMath math="2{,}73\text{ s}" /> an, Ball A bei <InlineMath math="3{,}0\text{ s}" />. Ball B erreicht das Meer also zuerst, etwa <InlineMath math="0{,}27\text{ s}" /> früher.
+Bei <InlineMath math="t=1{,}0\text{ s}" /> ruht Ball A kurz in <InlineMath math="20\text{ m}" /> Höhe, während Ball B in <InlineMath math="15\text{ m}" /> Höhe aus der Ruhe startet. **Ball A muss <InlineMath math="5{,}0\text{ m}" /> weiter fallen**, also landet er später.
 
-# Warum die anderen Antworten falsch sind
+<BlockMath math="\Delta t = 3{,}0-2{,}73 = 0{,}27\text{ s}" />
 
-- Ball A zuerst nimmt an, Ball A falle sofort, doch Ball A **steigt eine Sekunde lang**, bevor er fällt.
-- <InlineMath math="1{,}27\text{ s}" /> vergleicht die Fallzeit von B, <InlineMath math="1{,}73\text{ s}" />, mit <InlineMath math="3{,}0\text{ s}" /> ohne die Verzögerung von einer Sekunde.
-- Gleichzeitig nimmt an, beide Bälle bräuchten ab der Klippenkante gleich lange, doch ihre Geschwindigkeiten dort sind verschieden.
+## Antworten die die Uhr aus dem Blick verlieren
+
+- Ball A zuerst nimmt an, der zuerst geworfene Ball lande zuerst, doch Ball A **steigt eine Sekunde lang**, bevor er nach unten startet.
+- Ball B <InlineMath math="1{,}27\text{ s}" /> früher vergleicht die Fallzeit von B, <InlineMath math="1{,}73\text{ s}" />, mit <InlineMath math="3{,}0\text{ s}" /> und vergisst, dass B <InlineMath math="1{,}0\text{ s}" /> später startet.
+- Gleichzeitig stellt sich beide Bälle aus der Ruhe in derselben Höhe vor, doch bei <InlineMath math="t=1{,}0\text{ s}" /> ist Ball A <InlineMath math="5{,}0\text{ m}" /> höher.
+
+# Antwort
+
+**Ball B erreicht das Meer zuerst, etwa <InlineMath math="0{,}27\text{ s}" /> früher** als Ball A.

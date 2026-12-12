@@ -1,4 +1,18 @@
-# When Andi can win
+# Given
+
+Andi and Budi take turns throwing, starting with Andi, and **the game stops as soon as a throw goes in**. Each player throws at most <InlineMath math="3" /> times, and if all six throws miss the game is a draw. Andi scores with probability <InlineMath math="\tfrac14" />, rising by <InlineMath math="\tfrac14" /> after every miss, Budi always scores with probability <InlineMath math="\tfrac13" />, and all throws are independent.
+
+# Asked
+
+The probability that Andi wins the game.
+
+# Solution
+
+> In a turn-based game, every path to a win has to pass through all of the opponent's misses. When a draw is possible, the chance of winning isn't one minus the chance of losing.
+
+Andi wins if one of his throws goes in before one of Budi's does. **List every path to an Andi win**, multiply the probabilities along each path, then add them because the paths can't happen together.
+
+## When Andi can win
 
 Andi wins if one of his throws goes in **before any of Budi's throws goes in**. Andi's chance changes: <InlineMath math="\tfrac14" />, then <InlineMath math="\tfrac12" />, then <InlineMath math="\tfrac34" />. Budi's chance of missing is always <InlineMath math="1-\tfrac13=\tfrac23" />.
 
@@ -32,13 +46,27 @@ The tree below follows the game throw by throw. **Andi only gets another throw i
 
 <BlockMath math="P(\text{Andi wins})=\tfrac14+\tfrac14+\tfrac18=\tfrac58" />
 
-# Check with the other outcomes
+## Check with the other outcomes
 
-Budi wins with probability <InlineMath math="\tfrac34\cdot\tfrac13+\tfrac34\cdot\tfrac23\cdot\tfrac12\cdot\tfrac13+\tfrac34\cdot\tfrac23\cdot\tfrac12\cdot\tfrac23\cdot\tfrac14\cdot\tfrac13=\tfrac{25}{72}" />, and a draw has probability <InlineMath math="\tfrac{1}{36}" />. They add up to <InlineMath math="\tfrac{45}{72}+\tfrac{25}{72}+\tfrac{2}{72}=1" />, so **the calculation is consistent**.
+Budi's chance of winning and the chance of a draw are worked out the same way, then all three are added.
 
-So the probability that Andi wins is <InlineMath math="\tfrac58" />.
+<BlockMath math="\begin{aligned}
+P(\text{Budi wins})&=\tfrac34\cdot\tfrac13+\tfrac34\cdot\tfrac23\cdot\tfrac12\cdot\tfrac13+\tfrac34\cdot\tfrac23\cdot\tfrac12\cdot\tfrac23\cdot\tfrac14\cdot\tfrac13=\tfrac{25}{72} \\
+P(\text{draw})&=\tfrac34\cdot\tfrac23\cdot\tfrac12\cdot\tfrac23\cdot\tfrac14\cdot\tfrac23=\tfrac{2}{72} \\
+\tfrac{45}{72}+\tfrac{25}{72}+\tfrac{2}{72}&=1
+\end{aligned}" />
+
+The three probabilities add up to exactly <InlineMath math="1" />, so **the calculation is consistent**.
+
+## Traps with the draw and the changing chances
+
+Each other option **forgets one rule of the game**.
 
 - <InlineMath math="\tfrac{47}{72}" /> works out <InlineMath math="1-\tfrac{25}{72}" />, forgetting that the game can end in a draw.
 - <InlineMath math="\tfrac12" /> counts only the first two rounds.
 - <InlineMath math="\tfrac{7}{16}" /> keeps Andi's chance at <InlineMath math="\tfrac14" /> on every throw.
 - <InlineMath math="\tfrac{13}{32}" /> uses Budi's chance of scoring, <InlineMath math="\tfrac13" />, but Andi only throws again if Budi misses.
+
+# Answer
+
+**The probability that Andi wins is <InlineMath math="\tfrac58" />**. Andi wins on his first, second or third throw with probabilities <InlineMath math="\tfrac14" />, <InlineMath math="\tfrac14" /> and <InlineMath math="\tfrac18" />, and these add up to <InlineMath math="\tfrac58" />.

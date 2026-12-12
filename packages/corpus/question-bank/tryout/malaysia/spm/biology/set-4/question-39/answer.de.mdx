@@ -1,6 +1,20 @@
-# Schnitte auf einem Ring und Verdopplungen in einer Kultur zählen
+# Gegeben
 
-Ein Restriktionsenzym schneidet überall, wo seine **Erkennungssequenz** vorkommt. Auf einem ringförmigen Plasmid liegt jeder Schnitt zwischen zwei Stücken, die Zahl der Fragmente ist also gleich der Zahl der Schnitte. Danach kopieren die Bakterien das Gen bei jeder Teilung.
+Das Insulingen wird aus menschlicher DNA geschnitten, in ein Plasmid eingebaut und von einem Bakterium aufgenommen. Das Restriktionsenzym **erkennt eine Sequenz aus <InlineMath math="6" /> Basen, die etwa einmal pro <InlineMath math="4096" /> Basen vorkommt**, und **die Bakterien teilen sich alle <InlineMath math="20" /> Minuten durch Zweiteilung**.
+
+# Gesucht
+
+Welche der vier Aussagen über die Herstellung von Humaninsulin in Bakterien stimmen.
+
+# Lösung
+
+Einen Absatz aus einem Buch auszuschneiden und in ein anderes einzukleben, klappt nur, wenn **beide Schnitte passende Ränder haben**. Ist die Seite eingeklebt, füllt ein Kopierer, der sie alle zwanzig Minuten verdoppelt, bald ein ganzes Lager.
+
+> Ein Restriktionsenzym schneidet überall dort, wo seine Erkennungssequenz vorkommt, und bei einem ringförmigen Plasmid ist die Zahl der Fragmente gleich der Zahl der Schnitte.
+
+## Vom menschlichen Gen zum Insulin
+
+Das Flussdiagramm unten verfolgt das Insulingen von der menschlichen DNA bis in die sich teilenden Bakterien.
 
 <Mermaid
   title={<>Schritte zur Herstellung von Humaninsulin in Bakterien</>}
@@ -8,17 +22,29 @@ Ein Restriktionsenzym schneidet überall, wo seine **Erkennungssequenz** vorkomm
   chart={"flowchart LR\n  H[Menschliche DNA] -- Restriktionsenzym --> G[Insulingen mit klebrigen Enden]\n  P[Plasmid] -- dasselbe Restriktionsenzym --> O[Geöffnetes Plasmid mit passenden Enden]\n  G --> J[DNA-Ligase verbindet sie]\n  O --> J\n  J --> R[Rekombinantes Plasmid wird von einem Bakterium aufgenommen]\n  R --> C[Bakterium teilt sich alle 20 Minuten und kopiert das Plasmid]\n  C --> I[Bakterien lesen das Gen und bilden Insulin]"}
 />
 
+**Dasselbe Restriktionsenzym** öffnet beide DNAs, also tragen Gen und Plasmid passende klebrige Enden, die die DNA-Ligase verbinden kann.
+
+## Schnitte und Kopien zählen
+
+Die erwarteten Schnitte im Plasmid und die Kopien nach zehn Stunden folgen aus den gegebenen Zahlen:
+
 <BlockMath math="\text{erwartete Stellen}=\frac{12\,288}{4096}=3,\qquad \text{Teilungen in }10\text{ Stunden}=\frac{600}{20}=30,\qquad 2^{30}=1\,073\,741\,824" />
+
+Aus **einem Bakterium werden also gut eine Milliarde**, und jedes trägt das Gen.
+
+## Die vier Aussagen prüfen
 
 - I: Ein Restriktionsenzym schneidet beide DNAs an derselben Sequenz und hinterlässt passende **klebrige Enden**. Aussage I stimmt.
 - II: <InlineMath math="12\,288" /> Basen enthalten etwa <InlineMath math="3" /> Stellen. Ein Ring, der an <InlineMath math="3" /> Stellen geschnitten wird, zerfällt in <InlineMath math="3" /> Fragmente, nicht in <InlineMath math="4" />. Aussage II stimmt.
 - III: <InlineMath math="30" /> Verdopplungen machen aus einem Bakterium <InlineMath math="2^{30}" />, gut eine Milliarde Zellen, jede mit dem Gen. Aussage III stimmt.
 - IV: Die Bakterien behalten ihre eigene DNA und lesen das eine hinzugefügte Gen, weil alle Lebewesen denselben genetischen Code nutzen. Aussage IV ist falsch.
 
-Richtig sind also die Aussagen I, II und III.
-
-# Warum die anderen Antworten falsch sind
+## Antworten mit falscher Zählung oder übertriebener Änderung
 
 - Nur I und II verwirft III, meist nach <InlineMath math="30\cdot2" /> **statt** <InlineMath math="2" /> **hoch** <InlineMath math="30" />.
 - Nur II und III verwirft I und übersieht, dass **passende klebrige Enden** dasselbe Restriktionsenzym brauchen.
 - Nur I, II und IV behauptet, die Bakterien würden menschlich, **obwohl nur ein Gen hinzukam**.
+
+# Antwort
+
+Die Aussagen **I, II und III stimmen**, weil ein Enzym passende klebrige Enden liefert, das Plasmid etwa drei Schnittstellen hat und dreißig Verdopplungen über eine Milliarde Kopien ergeben.

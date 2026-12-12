@@ -1,35 +1,65 @@
-# Hidup sepenuhnya bermakna tikar menentukan arus
+# Diberi
 
-Buka pili taman sepenuhnya, dan aliran air kini ditentukan oleh hos, bukan oleh pili lagi. Transistor yang hidup sepenuhnya ialah pili yang terbuka itu: tikar mendapat <InlineMath math="12-0.20=11.8\text{ V}" />, dan tapak perlu membekalkan sekurang-kurangnya satu perlima puluh daripada arus yang kemudian diambil oleh tikar. Perintang tapak membawa arus tapak itu dengan <InlineMath math="3.3-0.70\text{ V}" /> merentasinya.
+Sebuah mikropengawal menghidupkan **tikar pemanas <InlineMath math="24\,\Omega" />** melalui transistor npn. Tikar itu terletak antara bekalan <InlineMath math="12\text{ V}" /> dan pengumpul, dan pemancar disambung ke <InlineMath math="0\text{ V}" />. Output <InlineMath math="3.3\text{ V}" /> sampai ke tapak melalui <InlineMath math="R_B" />. Semasa transistor mengalirkan arus, voltan tapak-pemancar ialah <InlineMath math="0.70\text{ V}" />, dan sehingga transistor hidup sepenuhnya:
+
+<BlockMath math="I_C=50\,I_B" />
+
+Apabila hidup sepenuhnya, voltan pengumpul-pemancar ialah <InlineMath math="0.20\text{ V}" />.
+
+# Ditanya
+
+<InlineMath math="R_B" /> terbesar yang menghidupkan transistor sepenuhnya, kuasa haba dalam transistor apabila hidup sepenuhnya, dan kuasa haba dalam transistor dengan perintang tapak <InlineMath math="1.0\text{ k}\Omega" />.
+
+# Penyelesaian
+
+Buka pili taman sepenuhnya, dan **hos, bukan pili, yang menentukan aliran**. Transistor yang hidup sepenuhnya ialah pili yang terbuka itu, dan tikar sahaja yang menentukan arus.
+
+> Haba yang terhasil dalam transistor ialah voltan merentasinya didarab arus melaluinya. Apabila hidup sepenuhnya, voltan itu sangat kecil, manakala apabila separa hidup, voltan dan arus kedua-duanya agak besar.
+
+## Perintang tapak terbesar
+
+Apabila hidup sepenuhnya, tikar mendapat <InlineMath math="11.8\text{ V}" />, dan **tapak mesti membekalkan sekurang-kurangnya satu perlima puluh arus tikar**. Tapak menyimpan <InlineMath math="0.70\text{ V}" /> daripada <InlineMath math="3.3\text{ V}" /> untuk dirinya:
 
 <BlockMath math="\begin{aligned}
 I_C&=\frac{12-0.20}{24}=0.492\text{ A},\qquad I_B=\frac{0.492}{50}=9.83\times10^{-3}\text{ A}\\
 R_B&\le\frac{3.3-0.70}{9.83\times10^{-3}}=264\,\Omega
 \end{aligned}" />
 
-**Perintang tapak paling besar yang masih menghidupkan transistor sepenuhnya ialah <InlineMath math="264\,\Omega" />**. Meletakkan seluruh <InlineMath math="3.3\text{ V}" /> merentasi <InlineMath math="R_B" /> memberi <InlineMath math="336\,\Omega" />, tetapi tapak menyimpan <InlineMath math="0.70\text{ V}" /> untuk dirinya, jadi perintang itu hanya mengalirkan <InlineMath math="7.75\text{ mA}" /> dan transistor tidak sampai hidup sepenuhnya.
+## Haba apabila hidup sepenuhnya
 
-# Suis yang hidup sepenuhnya hampir tidak panas
+Pintu yang terbuka luas membiarkan orang ramai lalu tanpa sesiapa bergesel dengan bingkainya. Apabila hidup sepenuhnya, transistor hanya mempunyai <InlineMath math="0.20\text{ V}" /> merentasinya, jadi **ia hampir tidak panas**:
 
-Pintu yang terbuka luas membolehkan orang ramai lalu tanpa sesiapa bergesel dengan bingkainya. Haba yang terhasil dalam transistor ialah voltan merentasinya didarab dengan arus yang melaluinya, dan apabila hidup sepenuhnya, voltan merentasinya hanya <InlineMath math="0.20\text{ V}" />. **Apabila hidup sepenuhnya, transistor menukar <InlineMath math="0.20\times0.492=0.0983\text{ W}" /> kepada haba**, manakala tikar mendapat <InlineMath math="11.8\times0.492=5.80\text{ W}" />. Transistor kecil mampu menanganinya tanpa sink haba.
+<BlockMath math="P=V_{CE}\,I_C=0.20\times0.492=0.0983\text{ W}" />
 
-# Separa hidup ialah keadaan paling panas
+## Haba dengan perintang yang lebih besar
 
-Tahan pintu separuh terbuka ketika orang ramai tergesa-gesa, dan mereka akan berasak-asak melanggarnya. Dengan <InlineMath math="1.0\text{ k}\Omega" />, arus tapak hanya <InlineMath math="2.60\text{ mA}" />, jadi arus pengumpul ialah lima puluh kali ganda, <InlineMath math="0.130\text{ A}" />, jauh di bawah <InlineMath math="0.492\text{ A}" /> ketika hidup sepenuhnya. Kini tikar hanya mengambil <InlineMath math="0.130\times24=3.12\text{ V}" />, dan bakinya ditanggung oleh transistor.
+Tahan pintu separuh terbuka ketika orang ramai tergesa-gesa dan mereka akan berasak-asak melaluinya. Dengan <InlineMath math="1.0\text{ k}\Omega" /> arus tapak terlalu kecil untuk menghidupkan transistor sepenuhnya, jadi **transistor menanggung sebahagian besar voltan bekalan**:
 
 <BlockMath math="\begin{aligned}
 I_C&=50\times\frac{3.3-0.70}{1000}=0.130\text{ A}\\
 P&=I_C\,(12-24I_C)=0.130\times8.88=1.15\text{ W}
 \end{aligned}" />
 
-**Transistor kini menukar <InlineMath math="1.15\text{ W}" /> kepada haba**, kira-kira dua belas kali ganda berbanding ketika hidup sepenuhnya, manakala tikar sendiri hanya mendapat <InlineMath math="0.406\text{ W}" />. Mengekalkan <InlineMath math="0.0983\text{ W}" /> menganggap perintang yang lebih besar itu masih menghidupkannya sepenuhnya. Jawapan <InlineMath math="0.406\text{ W}" /> ialah haba dalam tikar, bukan dalam transistor.
+Carta di bawah menunjukkan haba dalam transistor bagi pelbagai perintang tapak. Bandingkan dua perintang dalam soalan ini.
 
 <Chart
   title={<>Haba dalam transistor bagi setiap perintang tapak</>}
-  description={<>Perintang tapak dalam ohm di sepanjang paksi bawah. Sehingga <InlineMath math="264\,\Omega" /> transistor hidup sepenuhnya dan kekal sejuk. Selepas itu ia hanya separa hidup, dan habanya mencapai puncak <InlineMath math="1.5\text{ W}" /> berhampiran <InlineMath math="520\,\Omega" />, apabila tikar dan transistor berkongsi <InlineMath math="12\text{ V}" /> sama banyak. Dengan perintang yang sangat besar, transistor hampir mati dan habanya berkurang semula.</>}
+  description={<>Perintang tapak dalam ohm di sepanjang paksi bawah. Sehingga <InlineMath math="264\,\Omega" /> transistor hidup sepenuhnya dan kekal sejuk. Selepas itu ia hanya separa hidup dan jauh lebih panas, dengan <InlineMath math="1.15\text{ W}" /> pada <InlineMath math="1000\,\Omega" />.</>}
   categories={["200", "300", "400", "500", "700", "1000", "2000", "4000"]}
   series={[
     { label: "Haba dalam transistor", mark: "line", values: [0.098, 0.693, 1.365, 1.498, 1.401, 1.154, 0.679, 0.365] },
   ]}
   valueLabel="Kuasa (W)"
 />
+
+**Perintang <InlineMath math="1.0\text{ k}\Omega" /> menjadikan transistor kira-kira dua belas kali lebih panas daripada ketika hidup sepenuhnya**, jadi perintang tapak patut kekal pada <InlineMath math="264\,\Omega" /> atau kurang.
+
+## Jawapan yang salah menilai tapak
+
+- <InlineMath math="336\,\Omega" /> meletakkan seluruh <InlineMath math="3.3\text{ V}" /> merentasi <InlineMath math="R_B" />, sedangkan tapak menyimpan <InlineMath math="0.70\text{ V}" />, jadi perintang itu tidak menghidupkan transistor sepenuhnya.
+- <InlineMath math="0.0983\text{ W}" /> dengan <InlineMath math="1.0\text{ k}\Omega" /> menganggap **perintang yang lebih besar masih menghidupkan transistor sepenuhnya**.
+- <InlineMath math="0.406\text{ W}" /> ialah haba dalam tikar, bukan dalam transistor.
+
+# Jawapan
+
+Perintang tapak terbesar ialah **<InlineMath math="264\,\Omega" />, transistor yang hidup sepenuhnya menukar <InlineMath math="0.0983\text{ W}" /> kepada haba, dan dengan <InlineMath math="1.0\text{ k}\Omega" /> ia menukar <InlineMath math="1.15\text{ W}" /> kepada haba**.

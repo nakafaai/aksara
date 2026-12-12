@@ -1,6 +1,20 @@
-# Hitung potongan pada lingkaran dan penggandaan di kultur
+# Diketahui
 
-Enzim restriksi memotong di mana pun **urutan pengenalnya** muncul. Pada plasmid melingkar, tiap potongan berada di antara dua fragmen, jadi jumlah fragmen sama dengan jumlah potongan. Setelah itu, bakteri menyalin gen tiap kali membelah.
+Gen insulin dipotong dari DNA manusia, disisipkan ke plasmid, lalu diambil oleh bakteri. Enzim restriksi itu **mengenali satu urutan <InlineMath math="6" /> basa, yang muncul sekitar sekali dalam tiap <InlineMath math="4096" /> basa**, dan **bakteri membelah diri secara biner tiap <InlineMath math="20" /> menit**.
+
+# Ditanyakan
+
+Pernyataan yang benar tentang pembuatan insulin manusia oleh bakteri.
+
+# Penyelesaian
+
+Menggunting satu paragraf dari sebuah buku lalu menempelkannya ke buku lain hanya berhasil jika **kedua potongan punya tepi yang cocok**. Setelah halaman itu ditempel, mesin fotokopi yang menggandakannya tiap dua puluh menit akan cepat memenuhi sebuah gudang.
+
+> Enzim restriksi memotong di setiap tempat urutan pengenalnya muncul, dan pada plasmid melingkar jumlah fragmen sama dengan jumlah potongan.
+
+## Langkah dari gen manusia menjadi insulin
+
+Diagram alir di bawah mengikuti gen insulin dari DNA manusia sampai ke bakteri yang membelah.
 
 <Mermaid
   title={<>Tahapan Membuat Insulin Manusia dalam Bakteri</>}
@@ -8,17 +22,29 @@ Enzim restriksi memotong di mana pun **urutan pengenalnya** muncul. Pada plasmid
   chart={"flowchart LR\n  H[DNA manusia] -- enzim restriksi --> G[Gen insulin dengan ujung lengket]\n  P[Plasmid] -- enzim restriksi yang sama --> O[Plasmid terbuka dengan ujung yang cocok]\n  G --> J[DNA ligase menyambungkannya]\n  O --> J\n  J --> R[Plasmid rekombinan masuk ke bakteri]\n  R --> C[Bakteri membelah tiap 20 menit, menyalin plasmid]\n  C --> I[Bakteri membaca gen dan membuat insulin]"}
 />
 
+**Enzim restriksi yang sama** membuka kedua DNA, jadi gen dan plasmid punya ujung lengket yang cocok dan bisa disambung oleh DNA ligase.
+
+## Menghitung potongan dan salinan
+
+Jumlah potongan yang diperkirakan pada plasmid dan jumlah salinan setelah sepuluh jam diperoleh dari angka yang diberikan:
+
 <BlockMath math="\text{situs perkiraan}=\frac{12\,288}{4096}=3,\qquad \text{pembelahan dalam }10\text{ jam}=\frac{600}{20}=30,\qquad 2^{30}=1\,073\,741\,824" />
+
+Jadi **satu bakteri menjadi sedikit di atas seribu juta**, masing-masing membawa gen itu.
+
+## Memeriksa keempat pernyataan
 
 - I: satu enzim restriksi memotong kedua DNA pada urutan yang sama dan menyisakan **ujung lengket** yang berpasangan. Pernyataan I benar.
 - II: <InlineMath math="12\,288" /> basa berisi sekitar <InlineMath math="3" /> situs. Lingkaran yang dipotong di <InlineMath math="3" /> tempat terbagi menjadi <InlineMath math="3" /> fragmen, bukan <InlineMath math="4" />. Pernyataan II benar.
 - III: <InlineMath math="30" /> kali penggandaan mengubah satu bakteri menjadi <InlineMath math="2^{30}" />, sedikit di atas seribu juta sel, masing-masing membawa gen itu. Pernyataan III benar.
 - IV: bakteri tetap memiliki DNA sendiri dan membaca satu gen tambahan, karena semua makhluk hidup memakai kode genetik yang sama. Pernyataan IV salah.
 
-Jadi pernyataan I, II, dan III benar.
-
-# Mengapa pilihan lain salah
+## Jawaban yang salah hitung atau melebihkan perubahan
 
 - I dan II saja menolak III, biasanya setelah mengalikan <InlineMath math="30\times2" /> **alih-alih memangkatkan** <InlineMath math="2" /> **dengan** <InlineMath math="30" />.
 - II dan III saja menolak I, melewatkan bahwa **ujung lengket yang cocok** butuh enzim restriksi yang sama.
 - I, II, dan IV saja mengklaim bakteri menjadi manusia, **padahal hanya satu gen yang ditambahkan**.
+
+# Jawaban
+
+Pernyataan **I, II, dan III benar**, karena satu enzim memberi ujung lengket yang cocok, plasmid memuat sekitar tiga situs, dan tiga puluh kali penggandaan melampaui seribu juta salinan.

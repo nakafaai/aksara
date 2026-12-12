@@ -1,23 +1,39 @@
+# Given
+
+The geometric sequence <InlineMath math="u_1,u_2,u_3,\ldots" /> consists of **real numbers**. **The product of its first four terms is <InlineMath math="144" />**, and the sum of the two middle terms, <InlineMath math="u_2+u_3" />, equals <InlineMath math="1" />.
+
+# Asked
+
+The value of the sum of the first and fourth terms, <InlineMath math="u_1+u_4" />.
+
+# Solution
+
+> In a geometric sequence, terms equally far from the middle share the same product, not the same sum. The real-terms condition matters too, because it removes one of the two possible signs of the product.
+
 You don't know the first term or the ratio yet, but both facts can be turned into **facts about the middle terms** <InlineMath math="u_2" /> and <InlineMath math="u_3" />. The plan: turn the product of four terms into <InlineMath math="u_2u_3" />, check the possible signs, then write <InlineMath math="u_1+u_4" /> in terms of <InlineMath math="u_2" /> and <InlineMath math="u_3" />.
 
-# The product of four terms
+## The product of four terms
 
-With first term <InlineMath math="a" /> and ratio <InlineMath math="r" />, you get <InlineMath math="u_1u_4=a\cdot ar^3=a^2r^3" /> and <InlineMath math="u_2u_3=ar\cdot ar^2=a^2r^3" />. So **terms equally far from the middle have the same product**.
+With first term <InlineMath math="a" /> and ratio <InlineMath math="r" />, the product of the outer terms turns out to equal the product of the middle terms.
+
+<BlockMath math="u_1u_4=a\cdot ar^3=a^2r^3,\qquad u_2u_3=ar\cdot ar^2=a^2r^3" />
+
+So **terms equally far from the middle have the same product**.
 
 <BlockMath math="\begin{aligned}
 u_1u_2u_3u_4=\left(u_2u_3\right)^2&=144\\
 u_2u_3=12\ \text{or}\ u_2u_3&=-12
 \end{aligned}" />
 
-# Checking both signs
+## Checking both signs
 
-The numbers <InlineMath math="u_2" /> and <InlineMath math="u_3" /> add up to <InlineMath math="1" />, so they're the roots of <InlineMath math="t^2-t+p=0" /> with <InlineMath math="p=u_2u_3" />. For <InlineMath math="p=12" />, the discriminant is <InlineMath math="1-48<0" />, so **there are no real terms**, and this case drops out. For <InlineMath math="p=-12" />:
+The numbers <InlineMath math="u_2" /> and <InlineMath math="u_3" /> add up to <InlineMath math="1" />, so they're the roots of a quadratic in <InlineMath math="t" /> whose roots add up to <InlineMath math="1" /> and multiply to <InlineMath math="p=u_2u_3" />. For <InlineMath math="p=12" />, the discriminant is <InlineMath math="1-48<0" />, so **there are no real terms**, and this case drops out. For <InlineMath math="p=-12" />:
 
 <BlockMath math="t^2-t-12=(t-4)(t+3)=0" />
 
 So <InlineMath math="\{u_2,u_3\}=\{4,-3\}" />, in either order. The ratio is negative.
 
-# The sum of the outer terms
+## The sum of the outer terms
 
 In a geometric sequence, the middle one of three consecutive terms is their geometric mean, so <InlineMath math="u_1u_3=u_2^2" /> and <InlineMath math="u_2u_4=u_3^2" />. That gives <InlineMath math="u_1=\tfrac{u_2^2}{u_3}" /> and <InlineMath math="u_4=\tfrac{u_3^2}{u_2}" />. Use the sum-of-cubes identity so that **both orders are covered at once**.
 
@@ -26,7 +42,14 @@ u_1+u_4&=\frac{u_2^3+u_3^3}{u_2u_3}=\frac{\left(u_2+u_3\right)^3-3u_2u_3\left(u_
 &=\frac{1^3-3(-12)(1)}{-12}=\frac{37}{-12}=-\frac{37}{12}
 \end{aligned}" />
 
-Check with an actual sequence. For <InlineMath math="u_2=4" /> and <InlineMath math="u_3=-3" />, the ratio is <InlineMath math="-\tfrac34" />, so <InlineMath math="u_1=-\tfrac{16}{3}" /> and <InlineMath math="u_4=\tfrac94" />. Their sum is <InlineMath math="-\tfrac{64}{12}+\tfrac{27}{12}=-\tfrac{37}{12}" />, and the product is <InlineMath math="\left(-\tfrac{16}{3}\right)(4)(-3)\left(\tfrac94\right)=144" />. The reverse order, <InlineMath math="u_2=-3" /> and <InlineMath math="u_3=4" />, just swaps <InlineMath math="u_1" /> and <InlineMath math="u_4" />, so the sum is the same.
+Check with an actual sequence. For <InlineMath math="u_2=4" /> and <InlineMath math="u_3=-3" />, the ratio is <InlineMath math="-\tfrac34" />, so <InlineMath math="u_1=-\tfrac{16}{3}" /> and <InlineMath math="u_4=\tfrac94" />. The sum of the outer terms and the product of all four terms match the calculation and the problem.
+
+<BlockMath math="\begin{aligned}
+u_1+u_4&=-\frac{64}{12}+\frac{27}{12}=-\frac{37}{12}\\
+u_1u_2u_3u_4&=\left(-\frac{16}{3}\right)(4)(-3)\left(\frac94\right)=144
+\end{aligned}" />
+
+The reverse order, <InlineMath math="u_2=-3" /> and <InlineMath math="u_3=4" />, just swaps <InlineMath math="u_1" /> and <InlineMath math="u_4" />, so the sum is the same.
 
 A chart of that example sequence shows the sign pattern. A negative ratio makes the signs **take turns**, so the outer terms <InlineMath math="u_1" /> and <InlineMath math="u_4" /> have opposite signs too, and their sum isn't the same as <InlineMath math="u_2+u_3=1" />.
 
@@ -42,11 +65,15 @@ A chart of that example sequence shows the sign pattern. A negative ratio makes 
   valueLabel="Value of the term"
 />
 
-# Traps in the other options
+The outer-term bars in the picture point in opposite directions and are unbalanced, since <InlineMath math="-\tfrac{16}{3}" /> is much longer than <InlineMath math="\tfrac94" />. That's why their sum is negative, <InlineMath math="-\tfrac{37}{12}" />, even though the middle-term bars add up to a positive number.
+
+## Traps in the other options
 
 - <InlineMath math="-\tfrac{35}{12}" /> uses <InlineMath math="u_2u_3=12" />, but that case gives no real terms.
-- <InlineMath math="-\tfrac{1}{12}" /> assumes <InlineMath math="u_2^3+u_3^3=\left(u_2+u_3\right)^3" />, so the term <InlineMath math="-3u_2u_3\left(u_2+u_3\right)" /> goes missing.
-- <InlineMath math="1" /> assumes <InlineMath math="u_1+u_4=u_2+u_3" />. Only **the products are equal, not the sums**.
+- <InlineMath math="-\tfrac{1}{12}" /> assumes <InlineMath math="u_2^3+u_3^3" /> equals <InlineMath math="\left(u_2+u_3\right)^3" />, so the term <InlineMath math="-3u_2u_3\left(u_2+u_3\right)" /> goes missing.
+- <InlineMath math="1" /> assumes the outer terms have the same sum as the middle terms. Only **the products are equal, not the sums**.
 - <InlineMath math="\tfrac{37}{12}" /> forgets that the denominator <InlineMath math="u_2u_3=-12" /> is negative.
 
-So the value of <InlineMath math="u_1+u_4" /> is <InlineMath math="-\tfrac{37}{12}" />.
+# Answer
+
+**The sum of the first and fourth terms of the sequence is <InlineMath math="u_1+u_4=-\tfrac{37}{12}" />**.

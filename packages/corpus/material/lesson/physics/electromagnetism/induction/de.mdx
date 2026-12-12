@@ -1,0 +1,104 @@
+export const metadata = {
+  title: "Elektromagnetische Induktion und Generator",
+  description:
+    "Berechne mit dem Induktionsgesetz eine Induktionsspannung, wende die Lenzsche Regel auf Magnete im Kupferrohr an und sieh, wie ein Generator Wechselspannung erzeugt.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Elektromagnetismus",
+};
+
+## Flussänderung erzeugt Spannung
+
+**Elektromagnetische Induktion** bedeutet, dass in einem Leiter eine Spannung entsteht, sobald sich das Magnetfeld durch ihn ändert. Schiebst du einen Magneten in eine Spule, bewegst du einen Draht durch ein Feld oder schaltest du einen nahen Strom ein, entsteht **eine Induktionsspannung am Leiter**. Das Induktionsgesetz von Faraday liefert ihren Betrag:
+
+<BlockMath math="U_{\text{ind}} = -N \cdot \frac{\Delta \Phi}{\Delta t}, \qquad \Phi = B \cdot A" />
+
+Dabei ist <InlineMath math="N" /> die Windungszahl, <InlineMath math="\Phi" /> der **magnetische Fluss** in Weber, <InlineMath math="B" /> die Flussdichte und <InlineMath math="A" /> die durchsetzte Fläche. Das Minuszeichen ist die Lenzsche Regel, die du später im Kupferrohrlabor direkt beobachten kannst.
+
+Der Fluss misst, wie viel Feld eine Leiterschleife durchsetzt. Ein starkes Feld durch eine große Schleife bedeutet viel Fluss. Solange der Fluss gleich bleibt, wird nichts induziert, selbst in einem sehr starken Feld. Nur **eine Änderung des Flusses** induziert eine Spannung, und je schneller die Änderung, desto größer die Spannung.
+
+## Induktionsgesetz in Zahlen
+
+Eine Spule mit <InlineMath math="200" /> Windungen hat eine Fläche von <InlineMath math="0{,}010\text{ m}^2" /> und liegt in einem Feld von <InlineMath math="0{,}50\text{ T}" />. Der Magnet wird weggezogen, sodass das Feld in <InlineMath math="0{,}10\text{ s}" /> auf null fällt. Bestimme zuerst die Flussänderung durch eine Windung und dann die Spannung:
+
+<MathContainer>
+<BlockMath math="\Delta \Phi = \Delta B \cdot A = (0 - 0{,}50) \cdot 0{,}010 = -5{,}0 \cdot 10^{-3}\text{ Wb}" />
+<BlockMath math="U_{\text{ind}} = -N \cdot \frac{\Delta \Phi}{\Delta t} = -200 \cdot \frac{-5{,}0 \cdot 10^{-3}}{0{,}10} = 10\text{ V}" />
+</MathContainer>
+
+Ziehst du den Magneten doppelt so schnell weg, in <InlineMath math="0{,}050\text{ s}" />, verdoppelt sich die Spannung auf <InlineMath math="20\text{ V}" />. **Schnellere Änderung, mehr Windungen oder ein stärkerer Magnet** erhöhen die Induktionsspannung, und genau so werden Fahrraddynamos und Kraftwerksgeneratoren ausgelegt.
+
+## Lenzsche Regel bremst
+
+Das Induktionsgesetz liefert den Betrag. Die **Lenzsche Regel** liefert die Richtung: Der Induktionsstrom fließt immer so, dass sein eigenes Magnetfeld **der Änderung entgegenwirkt, die ihn hervorruft**. Energie muss irgendwoher kommen, deshalb verrichtest du immer Arbeit gegen diese Gegenkraft.
+
+### Magnet in die Spule
+
+Schieb den Nordpol eines Magneten auf eine Spule zu. Der Induktionsstrom macht das nahe Spulenende **ebenfalls zu einem Nordpol**, sodass die Spule den Magneten zurückdrückt. Ziehst du den Magneten weg, wird das nahe Ende zum Südpol, der am Magneten zieht und sein Weggehen bremst.
+
+Würde der Induktionsstrom die Bewegung unterstützen, würde der Magnet von selbst schneller und Energie aus dem Nichts entstehen. Deshalb kann die Regel nicht andersherum gelten.
+
+### Bremse im Kupferrohr
+
+Lass einen starken Magneten durch drei gleich große Rohre fallen: Kunststoff, Vollkupfer und Kupfer mit einem Längsschlitz. Kupfer ist nicht magnetisch, also sag zuerst voraus: Bremst das Kupfer den Magneten überhaupt? Lass alle drei los und vergleiche.
+
+<MagnetPipeLab
+  title={<>Ein Magnet fällt durch drei Rohre</>}
+  description={
+    <>
+      Derselbe Magnet wird gleichzeitig durch ein Kupferrohr, ein geschlitztes
+      Kupferrohr und ein Kunststoffrohr fallen gelassen.
+    </>
+  }
+  labels={{
+    copper: <>Kupfer</>,
+    plastic: <>Kunststoff</>,
+    slit: <>Geschlitztes Kupfer</>,
+    viewLabel: "Magneten fallen gleichzeitig durch drei Rohre",
+  }}
+/>
+
+Im Vollkupferrohr sinkt der Magnet langsam, weil die Flussänderung **ringförmige Wirbelströme in der Rohrwand** antreibt, deren Feld dem Fall entgegenwirkt. Im Kunststoff kann kein Strom fließen, also fällt der Magnet frei. Der Schlitz unterbricht jeden Ringweg, deshalb werden Wirbelströme und Bremswirkung viel schwächer.
+
+> Induzierte Wirbelströme im Vollkupferrohr bauen ein Gegenfeld auf, das den fallenden Magneten bremst und seine Energie im Kupfer in Wärme umwandelt.
+
+## Generator mit Drehspule
+
+Ein **Wechselstromgenerator** dreht eine Spule in einem Magnetfeld. Während sich die Spule dreht, steigt und fällt der Fluss durch sie, also schwingt die Induktionsspannung wie eine Sinuskurve zwischen positiv und negativ. Schleifringe und Bürsten führen diese Wechselspannung nach außen in den Stromkreis.
+
+Wie verändert schnelleres Drehen die Ausgangsspannung? Stell die Drehzahl ein und vergleiche den Scheitelwert und die Zahl der Schwingungen pro Sekunde.
+
+<MathVisual
+  title={<>Ausgangsspannung eines Wechselstromgenerators bei verschiedenen Drehzahlen</>}
+  description={
+    <>
+      Induktionsspannung <InlineMath math="u = 2s \sin(2\pi s t)" /> bei{" "}
+      <InlineMath math="s" /> Umdrehungen pro Sekunde. Höhere Drehzahl steigert
+      Gipfel und Frequenz gemeinsam.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 1 }, y: { min: -10, max: 10 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "s", min: 1, max: 5, value: 2, step: 1, label: "s" },
+    ],
+    objects: [
+      { id: "output", kind: "function", appearance: "primary", formula: "2s*sin(2*pi*s*x)", domain: { min: 0, max: 1 } },
+    ],
+    readouts: [
+      { key: "peak", formula: "2s" },
+      { key: "frequency", formula: "s" },
+    ],
+  }}
+  labels={{
+    s: <>Drehzahl in Umdrehungen pro Sekunde</>,
+    peak: <>Scheitelspannung in <InlineMath math="\text{V}" /></>,
+    frequency: <>Frequenz in <InlineMath math="\text{Hz}" /></>,
+  }}
+/>
+
+Schnelleres Drehen ändert den Fluss schneller, also **steigen Scheitelspannung und Frequenz gemeinsam**. Bei <InlineMath math="2" /> Umdrehungen pro Sekunde beträgt der Scheitelwert <InlineMath math="4\text{ V}" /> bei <InlineMath math="2\text{ Hz}" />, bei <InlineMath math="4" /> Umdrehungen pro Sekunde <InlineMath math="8\text{ V}" /> bei <InlineMath math="4\text{ Hz}" />.
+
+Ersetzt du die Schleifringe durch einen Kommutator, liefert der Generator **Gleichstrom**, weil der Kommutator die Anschlüsse jede halbe Umdrehung umpolt, genau wie im Motor. Die Richtung des Stroms in einem bewegten Leiter findest du mit der **Rechte-Hand-Regel**: Zeigefinger entlang des Felds, Daumen in Bewegungsrichtung, Mittelfinger in Richtung des Induktionsstroms.

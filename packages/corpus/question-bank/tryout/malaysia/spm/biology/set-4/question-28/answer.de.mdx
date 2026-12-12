@@ -1,6 +1,22 @@
-# Den Index berechnen und fragen, was er über die Artenzahl hinaus misst
+# Gegeben
 
-Beide Lebensräume haben vier Arten, die Artenzahl allein unterscheidet sie also nicht. Der Simpson-Index berücksichtigt auch, **wie gleichmäßig** sich die Individuen auf die Arten verteilen.
+In jedem Lebensraum werden zwanzig Tiere gefangen. Lebensraum X hat **je fünf Tiere von vier Arten**, Lebensraum Y hat <InlineMath math="17" /> Tiere einer Art und **je eines der drei anderen**. Der Simpson-Index reicht von <InlineMath math="0" /> bis <InlineMath math="1" />, ein höherer Wert bedeutet mehr Vielfalt:
+
+<BlockMath math="D=1-\frac{\sum n(n-1)}{N(N-1)}" />
+
+# Gesucht
+
+Der Wert von <InlineMath math="D" /> für jeden Lebensraum und die richtige Schlussfolgerung über ihre Vielfalt.
+
+# Lösung
+
+Zieh zufällig zwei Bonbons aus einem Glas. Haben fast alle dieselbe Sorte, **bekommst du fast immer ein gleiches Paar**, und das Glas wirkt langweilig, auch wenn vier Sorten darin sind. Der Simpson-Index misst genau diese Chance auf ein gleiches Paar.
+
+> Vielfalt zählt die Zahl der Arten und auch, wie gleichmäßig sich die Individuen auf sie verteilen, also senkt eine dominierende Art sie.
+
+## Wie sich die Tiere verteilen
+
+Das Diagramm unten zeigt die Zahl der Tiere jeder Art in beiden Lebensräumen. Vergleiche, wie gleichmäßig die Balken verteilt sind.
 
 <Chart
   title={<>Individuen jeder Art in zwei Lebensräumen</>}
@@ -14,18 +30,22 @@ Beide Lebensräume haben vier Arten, die Artenzahl allein unterscheidet sie also
   description={<>Lebensraum X hat von jeder der vier Arten <InlineMath math="5" /> Individuen. Lebensraum Y hat <InlineMath math="17" /> von Art A und je <InlineMath math="1" /> von B, C und D.</>}
 />
 
+Beide Lebensräume haben vier Arten, doch in Y **stellt eine Art <InlineMath math="17" /> der <InlineMath math="20" />** Tiere. Der Index für jeden Lebensraum:
+
 <MathContainer>
 <BlockMath math="N(N-1)=20\cdot19=380" />
 <BlockMath math="\text{X}: \sum n(n-1)=4\cdot(5\cdot4)=80,\qquad D=1-\frac{80}{380}\approx0{,}79" />
 <BlockMath math="\text{Y}: \sum n(n-1)=17\cdot16+0+0+0=272,\qquad D=1-\frac{272}{380}\approx0{,}28" />
 </MathContainer>
 
-In Lebensraum Y stellt eine Art <InlineMath math="17" /> der <InlineMath math="20" /> Tiere, zwei zufällig gezogene Tiere gehören also sehr wahrscheinlich zur selben Art. Das ist geringe Vielfalt, obwohl vier Arten vorkommen.
+Der Bruch ist die Chance, dass zwei zufällig gewählte Tiere zur selben Art gehören, also ergibt eins minus diesen Bruch die Vielfalt.
 
-X liegt also bei etwa <InlineMath math="0{,}79" /> und Y bei etwa <InlineMath math="0{,}28" />, und X ist vielfältiger, obwohl beide vier Arten haben.
-
-# Warum die anderen Antworten falsch sind
+## Antworten ohne Blick auf die Gleichmäßigkeit
 
 - Gleich vielfältig betrachtet nur die **Artenzahl** und übersieht, wie gleichmäßig die Tiere verteilt sind.
 - <InlineMath math="0{,}21" /> und <InlineMath math="0{,}72" /> bleibt beim Bruch stehen und **vergisst, ihn von eins abzuziehen**, was das Ergebnis umkehrt.
 - Y vielfältiger hält eine erfolgreiche Art für Vielfalt, **doch die Vorherrschaft einer Art senkt die Vielfalt**.
+
+# Antwort
+
+Lebensraum X hat **<InlineMath math="D\approx0{,}79" /> und Y etwa <InlineMath math="0{,}28" />, also ist X vielfältiger**, obwohl beide vier Arten haben.

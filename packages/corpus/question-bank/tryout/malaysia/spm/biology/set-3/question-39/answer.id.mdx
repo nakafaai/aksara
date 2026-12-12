@@ -1,6 +1,22 @@
-# Tentukan apakah W pembawa sebelum melihat anaknya
+# Diketahui
 
-Anak laki-laki mendapat satu-satunya kromosom X dari **ibunya**. Saudara laki-laki W menderita hemofilia, jadi ibu mereka menurunkan <InlineMath math="X^h" /> kepadanya dan pasti pembawa, <InlineMath math="X^HX^h" />. Ayah mereka <InlineMath math="X^HY" />.
+- Hemofilia disebabkan oleh **alel resesif** <InlineMath math="X^h" /> pada kromosom X.
+- W dan kedua orang tuanya tidak menderita hemofilia, tetapi **saudara laki-lakinya menderita hemofilia**.
+- W menikah dengan laki-laki yang tidak menderita hemofilia.
+
+# Ditanyakan
+
+Peluang anak pertama mereka adalah anak laki-laki penderita hemofilia.
+
+# Penyelesaian
+
+Anak laki-laki mendapat satu-satunya kromosom X dari ibunya, seperti paket yang hanya bisa datang dari satu pengirim. Jadi hemofilia saudara laki-laki W memberi tahu kita **dari mana** <InlineMath math="X^h" /> **miliknya berasal**, dan itu memberi tahu apa yang mungkin dibawa W.
+
+> Alel resesif pada kromosom X muncul pada setiap laki-laki yang membawanya, karena laki-laki tidak punya kromosom X kedua untuk menutupinya. Perempuan dengan satu salinan adalah pembawa yang tidak menunjukkan penyakitnya.
+
+## Menentukan orang tua W
+
+Saudara laki-laki W bergenotipe <InlineMath math="X^hY" />, jadi ibunya memberinya <InlineMath math="X^h" /> dan pasti pembawa, <InlineMath math="X^HX^h" />. Ayah mereka <InlineMath math="X^HY" />.
 
 <Mermaid
   title={<>Yang Diketahui tentang Keluarga Itu</>}
@@ -8,25 +24,41 @@ Anak laki-laki mendapat satu-satunya kromosom X dari **ibunya**. Saudara laki-la
   chart={"flowchart TD\n  GF[Ayah W: XHY] --> B[Saudara laki-laki W: XhY, hemofilia]\n  GM[Ibu W: XHXh, pembawa] --> B\n  GF --> W[W: XHXH atau XHXh]\n  GM --> W\n  W --> C[Anak pertama]\n  H[Suami: XHY] --> C"}
 />
 
-W mendapat <InlineMath math="X^H" /> dari ayahnya dan salah satu dari dua kromosom X ibunya, jadi:
+W menerima <InlineMath math="X^H" /> dari ayahnya dan **salah satu kromosom X ibunya**, jadi dia <InlineMath math="X^HX^H" /> atau <InlineMath math="X^HX^h" />.
+
+## Mencari peluang W pembawa
+
+Tiap kromosom X dari ibu sama mungkinnya sampai ke W.
 
 <BlockMath math="P(\text{W adalah } X^HX^h)=\tfrac{1}{2}" />
 
-Jika W pembawa, anaknya dengan suami <InlineMath math="X^HY" /> jatuh di salah satu dari empat kotak yang sama peluangnya:
+Ada **peluang satu dari dua** bahwa W membawa alel hemofilia.
+
+## Menyilangkan W pembawa dengan suaminya
+
+Jika W pembawa, anaknya dengan suami <InlineMath math="X^HY" /> jatuh ke salah satu dari empat kotak yang sama mungkinnya.
 
 | Gamet | <InlineMath math="X^H" /> dari suami | <InlineMath math="Y" /> dari suami |
 | --- | --- | --- |
 | <InlineMath math="X^H" /> dari W | <InlineMath math="X^HX^H" /> perempuan, normal | <InlineMath math="X^HY" /> laki-laki, normal |
 | <InlineMath math="X^h" /> dari W | <InlineMath math="X^HX^h" /> perempuan, pembawa | <InlineMath math="X^hY" /> laki-laki, hemofilia |
 
-Hanya satu kotak dari empat yang berupa anak laki-laki penderita hemofilia, jadi:
+Hanya **satu kotak dari empat** yang berupa anak laki-laki penderita hemofilia.
+
+## Menggabungkan kedua peluang
+
+Kalikan peluang W pembawa dengan peluang kotak itu.
 
 <BlockMath math="P(\text{anak laki-laki hemofilia})=\tfrac{1}{2}\times\tfrac{1}{4}=\tfrac{1}{8}" />
 
-Jadi peluang anak pertama mereka adalah anak laki-laki penderita hemofilia adalah <InlineMath math="\tfrac{1}{8}" />.
+Kedua peluang bersama memberi **satu dari delapan**.
 
-# Mengapa pilihan lain salah
+## Pilihan yang melewatkan atau mengulang satu langkah
 
-- <InlineMath math="\tfrac{1}{4}" /> menganggap W pasti pembawa dan melewatkan **peluang separuh** bahwa ia bukan pembawa.
-- <InlineMath math="\tfrac{1}{2}" /> adalah peluang anak laki-laki dari seorang pembawa terkena, **tetapi jenis kelamin anak belum diketahui**, dan W belum tentu pembawa.
-- <InlineMath math="\tfrac{1}{16}" /> membagi dua sekali lagi untuk anak laki-laki, **padahal tabel sudah memperhitungkan jenis kelamin**.
+- <InlineMath math="\tfrac{1}{4}" /> menganggap W pasti pembawa dan melewatkan **peluang satu dari dua** bahwa dia bukan pembawa.
+- <InlineMath math="\tfrac{1}{2}" /> adalah peluang anak laki-laki dari pembawa terkena, tetapi **jenis kelamin anak belum diketahui** dan W mungkin bukan pembawa.
+- <InlineMath math="\tfrac{1}{16}" /> membagi dua sekali lagi karena anaknya laki-laki, padahal **kotak itu sudah menghitung jenis kelamin**.
+
+# Jawaban
+
+Peluang anak pertama mereka adalah anak laki-laki penderita hemofilia adalah **<InlineMath math="\tfrac{1}{8}" />**.

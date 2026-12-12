@@ -11,23 +11,28 @@ const lesson: LessonModule = {
     de: "zellatmung",
     ms: "respirasi-sel",
   },
-  sections: ["aerobic-fermentation"],
+  sections: [
+    "aerobic-respiration",
+    "measuring-respiration",
+    "lactic-acid-fermentation",
+    "alcoholic-fermentation",
+  ],
   slug: "cellular-respiration",
   translations: {
     en: {
-      description: "Compare respiration, fermentation and oxygen debt.",
+      description: "Aerobic respiration, respirometers, and fermentation.",
       title: "Cellular Respiration",
     },
     id: {
-      description: "Bandingkan respirasi, fermentasi, dan utang oksigen.",
+      description: "Respirasi aerob, respirometer, dan fermentasi.",
       title: "Respirasi Sel",
     },
     de: {
-      description: "Vergleiche Zellatmung, Gärung und Sauerstoffschuld.",
+      description: "Aerobe Atmung, Respirometer und Gärung.",
       title: "Zellatmung",
     },
     ms: {
-      description: "Bandingkan respirasi, fermentasi dan hutang oksigen.",
+      description: "Respirasi aerob, respirometer dan fermentasi.",
       title: "Respirasi Sel",
     },
   },

@@ -1,6 +1,36 @@
-# Hitung ayunannya, lalu cocokkan dengan sumber
+# Diketahui
 
-Arus kolektor berayun sebesar <InlineMath math="150\times10\,\mu\text{A}=1{,}5\text{ mA}" />, jadi tegangan pada hambatan kolektor berayun sebesar <InlineMath math="1{,}5\text{ mA}\times2{,}2\text{ k}\Omega=3{,}3\text{ V}" />. **Tegangan kolektor-emitor mulai dari <InlineMath math="3{,}0\text{ V}" /> dan hanya bisa bergerak antara <InlineMath math="0" /> dan <InlineMath math="6{,}0\text{ V}" />**, yaitu <InlineMath math="3{,}0\text{ V}" /> ke tiap arah.
+Hambatan kolektor <InlineMath math="2{,}2\text{ k}\Omega" />, sumber <InlineMath math="6{,}0\text{ V}" />, dan **tanpa sinyal, tegangan kolektor-emitor <InlineMath math="3{,}0\text{ V}" />**. Arus basis berayun <InlineMath math="10\,\mu\text{A}" /> ke atas dan ke bawah, dan arus kolektor <InlineMath math="150" /> kali arus basis. **Tegangan kolektor-emitor tidak bisa turun di bawah <InlineMath math="0" /> atau naik di atas <InlineMath math="6{,}0\text{ V}" />**.
+
+# Ditanyakan
+
+Tegangan keluaran puncak, diukur sebagai perubahan dari <InlineMath math="3{,}0\text{ V}" />.
+
+# Penyelesaian
+
+Lempar bola naik turun di ruangan yang langit-langitnya rendah. Sekuat apa pun kamu melempar, **bola berhenti di langit-langit dan di lantai**. Tegangan kolektor-emitor punya lantai di <InlineMath math="0" /> dan langit-langit di sumber <InlineMath math="6{,}0\text{ V}" />, jadi keluaran hanya bisa berayun sejauh ruang yang tersedia.
+
+> Keluaran penguat tidak pernah bisa berayun melewati batas sumbernya, jadi bandingkan ayunan yang diminta transistor dengan ruang di tiap sisi titik kerja.
+
+## Ayunan yang diminta transistor
+
+Arus kolektor <InlineMath math="150" /> kali arus basis, jadi **ayunannya juga <InlineMath math="150" /> kali lebih besar**. Pada hambatan kolektor, ayunan itu menjadi ayunan tegangan:
+
+<BlockMath math="\begin{aligned}
+\Delta I_C&=150\times10\,\mu\text{A}=1{,}5\text{ mA}\\
+\Delta V&=\Delta I_C\,R_C=(1{,}5\times10^{-3})(2200)=3{,}3\text{ V}
+\end{aligned}" />
+
+## Ruang di sekitar titik kerja
+
+Tegangan kolektor-emitor mulai dari <InlineMath math="3{,}0\text{ V}" /> dan **hanya bisa bergerak antara <InlineMath math="0" /> dan <InlineMath math="6{,}0\text{ V}" />**:
+
+<BlockMath math="\begin{aligned}
+\text{ruang ke atas}&=6{,}0-3{,}0=3{,}0\text{ V}\\
+\text{ruang ke bawah}&=3{,}0-0=3{,}0\text{ V}
+\end{aligned}" />
+
+Gambar di bawah melukis ayunan yang diminta transistor dan keluaran yang benar-benar dihasilkan. Perhatikan apa yang terjadi saat gelombang menyentuh batas.
 
 <MathVisual
   title={<>Keluaran terpotong</>}
@@ -26,10 +56,14 @@ Arus kolektor berayun sebesar <InlineMath math="150\times10\,\mu\text{A}=1{,}5\t
   }}
 />
 
-Keluaran meminta <InlineMath math="3{,}3\text{ V}" /> tetapi ruangnya hanya <InlineMath math="3{,}0\text{ V}" />, jadi gelombangnya terpotong dan puncaknya <InlineMath math="3{,}0\text{ V}" />.
+Gelombang tanpa pemotongan akan mencapai <InlineMath math="3{,}3\text{ V}" />, tetapi **keluaran terpotong rata di <InlineMath math="3{,}0\text{ V}" />** pada kedua sisi. Karena itu tegangan keluaran puncaknya <InlineMath math="3{,}0\text{ V}" />.
 
-# Kenapa pilihan lain salah
+## Puncak yang mengabaikan batas
 
-- <InlineMath math="3{,}3\text{ V}" /> adalah ayunan yang akan diberikan transistor dengan sumber yang lebih besar. **Keluaran tidak bisa melewati <InlineMath math="0" /> atau <InlineMath math="6{,}0\text{ V}" />**.
-- <InlineMath math="1{,}5\text{ V}" /> menganggap ayunan arus kolektor dalam miliampere sebagai tegangan, tanpa hambatan.
-- <InlineMath math="6{,}0\text{ V}" /> mengambil seluruh sumber sebagai puncak, padahal titik kerja ada di <InlineMath math="3{,}0\text{ V}" />, di tengah.
+- <InlineMath math="3{,}3\text{ V}" /> adalah ayunan yang diminta transistor, padahal **keluaran tidak bisa melewati <InlineMath math="0" /> atau <InlineMath math="6{,}0\text{ V}" />**.
+- <InlineMath math="1{,}5\text{ V}" /> menganggap ayunan arus kolektor dalam miliampere sebagai tegangan dan melupakan hambatannya.
+- <InlineMath math="6{,}0\text{ V}" /> mengambil seluruh sumber sebagai puncak, padahal titik kerja ada di tengah pada <InlineMath math="3{,}0\text{ V}" />.
+
+# Jawaban
+
+Tegangan keluaran puncaknya **<InlineMath math="3{,}0\text{ V}" />**, karena ayunan <InlineMath math="3{,}3\text{ V}" /> terpotong pada batas sumber.

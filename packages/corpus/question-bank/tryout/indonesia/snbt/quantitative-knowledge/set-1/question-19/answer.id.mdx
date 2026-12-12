@@ -1,8 +1,28 @@
+# Diketahui
+
+Sistem tiga persamaan linear berikut memuat parameter real <InlineMath math="k" /> pada dua koefisiennya.
+
+<BlockMath math="\begin{aligned}
+x+y+z&=2\\
+2x+3y+kz&=5\\
+3x+ky+3z&=6
+\end{aligned}" />
+
+Empat pernyataan menilai **banyak penyelesaian** untuk <InlineMath math="k=2" />, untuk <InlineMath math="k=3" />, untuk penyelesaian dengan <InlineMath math="z=0" />, dan untuk semua <InlineMath math="k" /> selain <InlineMath math="2" /> dan <InlineMath math="3" />.
+
+# Ditanyakan
+
+Benar atau salahnya keempat pernyataan tentang banyak penyelesaian sistem itu.
+
+# Penyelesaian
+
+> Koefisien yang bisa bernilai nol harus dipisah menjadi kasus tersendiri, karena membagi dengan <InlineMath math="k-3" /> atau <InlineMath math="k-2" /> tanpa memeriksa nolnya menghapus kasus khusus.
+
 Banyak penyelesaian sistem ini bergantung pada <InlineMath math="k" />. Rencananya: buang <InlineMath math="x" /> dengan bantuan persamaan pertama, lihat kapan sistemnya **macet di satu faktor**, lalu periksa keempat pernyataan satu per satu.
 
-# Menyederhanakan sistem
+## Menyederhanakan sistem
 
-Dari persamaan pertama, <InlineMath math="x=2-y-z" />. Masukkan bentuk ini ke persamaan kedua dan ketiga.
+Dari persamaan pertama, <InlineMath math="x" /> sama dengan <InlineMath math="2-y-z" />. Masukkan bentuk ini ke persamaan kedua dan ketiga.
 
 <BlockMath math="\begin{aligned}
 2(2-y-z)+3y+kz&=5 &&\Longrightarrow\quad y+(k-2)z=1\\
@@ -11,11 +31,11 @@ Dari persamaan pertama, <InlineMath math="x=2-y-z" />. Masukkan bentuk ini ke pe
 
 Persamaan kedua yang baru, <InlineMath math="(k-3)y=0" />, adalah kuncinya. **Jika <InlineMath math="k\ne3" />, maka <InlineMath math="y=0" />**, sedangkan jika <InlineMath math="k=3" />, persamaan itu berlaku untuk setiap <InlineMath math="y" />.
 
-# Tiga kasus nilai k
+## Tiga kasus nilai k
 
-Untuk <InlineMath math="k\ne2" /> dan <InlineMath math="k\ne3" />, kamu dapat <InlineMath math="y=0" />, lalu <InlineMath math="(k-2)z=1" />, jadi <InlineMath math="z=\tfrac{1}{k-2}" /> dan <InlineMath math="x=2-\tfrac{1}{k-2}" />. Penyelesaiannya **tepat satu**.
+Untuk <InlineMath math="k\ne2" /> dan <InlineMath math="k\ne3" />, kamu dapat <InlineMath math="y=0" />, lalu <InlineMath math="(k-2)z=1" />, jadi <InlineMath math="z=\tfrac{1}{k-2}" /> dan <InlineMath math="x" /> adalah <InlineMath math="2" /> dikurangi nilai <InlineMath math="z" /> itu. Penyelesaiannya **tepat satu**.
 
-Untuk <InlineMath math="k=2" />, kamu tetap dapat <InlineMath math="y=0" />, tetapi persamaan <InlineMath math="y+0\cdot z=1" /> meminta <InlineMath math="y=1" />. Dua tuntutan ini bertabrakan, jadi **sistem tidak mempunyai penyelesaian**.
+Untuk <InlineMath math="k=2" />, kamu tetap dapat <InlineMath math="y=0" />, tetapi suku <InlineMath math="z" /> pada persamaan pertama yang baru hilang, sehingga persamaan itu meminta <InlineMath math="y=1" />. Dua tuntutan ini bertabrakan, jadi **sistem tidak mempunyai penyelesaian**.
 
 Untuk <InlineMath math="k=3" />, syaratnya tinggal <InlineMath math="y+z=1" />, dan <InlineMath math="y" /> boleh apa saja. Setiap pilihan <InlineMath math="y" /> memberi satu penyelesaian, jadi **penyelesaiannya tak hingga banyak**.
 
@@ -31,20 +51,30 @@ Diagram berikut menyusun ketiga kasus sebagai cabang. Semua jalan **berangkat da
     C -->|"k bukan 2"| E["z = 1/(k - 2): tepat satu, y = 0"]`}
 />
 
-Cek dengan determinan koefisien:
+Hanya dua cabang yang keluar dari jalur tepat satu penyelesaian, yaitu <InlineMath math="k=3" /> di cabang pertama dan <InlineMath math="k=2" /> di cabang kedua. Jadi **nilai <InlineMath math="k" /> yang istimewa hanya <InlineMath math="2" /> dan <InlineMath math="3" />**, dan determinan koefisien menguatkan hal itu.
 
 <BlockMath math="\begin{vmatrix}1&1&1\\2&3&k\\3&k&3\end{vmatrix}=(9-k^2)-(6-3k)+(2k-9)=-(k-2)(k-3)" />
 
 Determinannya nol tepat untuk <InlineMath math="k=2" /> dan <InlineMath math="k=3" />, **sama dengan dua kasus khusus tadi**.
 
-# Memeriksa setiap pernyataan
+## Memeriksa setiap pernyataan
 
 Pernyataan pertama salah. Untuk <InlineMath math="k=2" />, sistem justru **tidak mempunyai penyelesaian**, bukan tak hingga banyak.
 
 Pernyataan kedua salah. Untuk <InlineMath math="k=3" />, sistem mempunyai tak hingga banyak penyelesaian, jadi **pasti ada penyelesaian**.
 
-Pernyataan ketiga salah. Untuk <InlineMath math="k=3" />, pilih <InlineMath math="y=1" /> sehingga <InlineMath math="z=0" /> dan <InlineMath math="x=1" />. Cek: <InlineMath math="1+1+0=2" />, <InlineMath math="2+3+0=5" />, dan <InlineMath math="3+3+0=6" />. Jadi **ada nilai <InlineMath math="k" /> yang memberi penyelesaian dengan <InlineMath math="z=0" />**.
+Pernyataan ketiga salah. Untuk <InlineMath math="k=3" />, pilih <InlineMath math="y=1" /> sehingga <InlineMath math="z=0" /> dan <InlineMath math="x=1" />. Ketiga persamaan asal terpenuhi.
+
+<BlockMath math="\begin{aligned}
+x+y+z&=1+1+0=2\\
+2x+3y+3z&=2+3+0=5\\
+3x+3y+3z&=3+3+0=6
+\end{aligned}" />
+
+Jadi **ada nilai <InlineMath math="k" /> yang memberi penyelesaian dengan <InlineMath math="z=0" />**.
 
 Pernyataan keempat benar. Untuk setiap <InlineMath math="k" /> selain <InlineMath math="2" /> dan <InlineMath math="3" />, penyelesaiannya tunggal dan **selalu memenuhi <InlineMath math="y=0" />**, seperti hasil kasus pertama.
 
-Jadi, pernyataan pertama, kedua, dan ketiga salah, sedangkan pernyataan keempat benar.
+# Jawaban
+
+**Pernyataan tak hingga banyak penyelesaian untuk <InlineMath math="k=2" /> Salah, pernyataan tanpa penyelesaian untuk <InlineMath math="k=3" /> Salah, pernyataan bahwa tidak ada <InlineMath math="k" /> dengan penyelesaian <InlineMath math="z=0" /> Salah, dan pernyataan penyelesaian tunggal dengan <InlineMath math="y=0" /> untuk <InlineMath math="k" /> selain <InlineMath math="2" /> dan <InlineMath math="3" /> Benar**.

@@ -1,6 +1,18 @@
+# Given
+
+The polynomial <InlineMath math="P(x)" /> has **integer coefficients**, with **<InlineMath math="P(1)=6" />** and **<InlineMath math="P(4)=12" />**. Its degree is not given, so <InlineMath math="P" /> may be linear, quadratic, or higher.
+
+# Asked
+
+Which statement cannot be true among <InlineMath math="P(-1)=7" />, <InlineMath math="P(0)=0" />, <InlineMath math="P(5)=14" />, <InlineMath math="P(6)=6" />, and <InlineMath math="P(7)=0" />.
+
+# Solution
+
+> With integer coefficients, the difference of two inputs always divides the difference of the outputs, and you have to test this against every known value, because a single pair can let an impossible statement slip through.
+
 You're looking for the one statement that's impossible for every polynomial with integer coefficients, <InlineMath math="P(1)=6" />, and <InlineMath math="P(4)=12" />. The plan: use a property that every integer-coefficient polynomial has to test each option, and then **prove that the options that pass really can happen** by showing an actual polynomial.
 
-# The difference property
+## The difference property
 
 For integers <InlineMath math="a\ne b" />, <InlineMath math="a-b" /> divides <InlineMath math="P(a)-P(b)" />. Here's why: <InlineMath math="P(a)-P(b)" /> is a sum of terms <InlineMath math="c_k\left(a^k-b^k\right)" /> with integer <InlineMath math="c_k" />, and each <InlineMath math="a^k-b^k" /> factors.
 
@@ -8,7 +20,7 @@ For integers <InlineMath math="a\ne b" />, <InlineMath math="a-b" /> divides <In
 
 The second factor is an integer, so **every term is divisible by <InlineMath math="a-b" />**, and so is the sum. The given data pass this test: <InlineMath math="4-1=3" /> divides <InlineMath math="12-6=6" />.
 
-# Testing each option
+## Testing each option
 
 Each option has to pass the test against **both known values**, not just the nearest one.
 
@@ -22,7 +34,7 @@ Each option has to pass the test against **both known values**, not just the nea
 
 Only <InlineMath math="P(-1)=7" /> fails, because <InlineMath math="-1-1=-2" /> doesn't divide <InlineMath math="7-6=1" />. In other words, **<InlineMath math="P(-1)" /> and <InlineMath math="P(1)" /> must be both even or both odd**, but <InlineMath math="7" /> is odd and <InlineMath math="6" /> is even. Testing against <InlineMath math="P(4)" /> alone won't catch it, since <InlineMath math="-1-4=-5" /> really does divide <InlineMath math="7-12=-5" />.
 
-# Making sure the other options can happen
+## Making sure the other options can happen
 
 Passing the test doesn't prove an option is possible yet, so **show an integer-coefficient polynomial that actually fits it**.
 
@@ -68,14 +80,24 @@ Graphing both examples shows that the other four options really can happen. The 
   }}
 />
 
-Check the second polynomial: <InlineMath math="P(0)=0" />, <InlineMath math="P(4)=28-16=12" />, <InlineMath math="P(6)=42-36=6" />, and <InlineMath math="P(7)=49-49=0" />. So the other four statements can all be true.
+The picture shows both curves meeting at the two data points, then separating and passing through the four other option points. The point <InlineMath math="(-1,7)" /> stays apart from both. Recompute the parabola <InlineMath math="P(x)=7x-x^2" /> to be sure, with <InlineMath math="P(0)=0" /> visible right away.
 
-# Why the other options fail
+<BlockMath math="\begin{aligned}
+P(4) &= 28-16=12 \\
+P(6) &= 42-36=6 \\
+P(7) &= 49-49=0
+\end{aligned}" />
+
+So the other four statements can all be true.
+
+## Why the other options fail
 
 The other options only look impossible if you **assume the polynomial must be linear** or pair the values wrongly.
 
-- <InlineMath math="P(0)=0" /> and <InlineMath math="P(7)=0" /> look impossible if you think this polynomial can't have an integer root. The polynomial <InlineMath math="7x-x^2=x(7-x)" /> shows that roots at <InlineMath math="0" /> and <InlineMath math="7" /> are both possible.
+- <InlineMath math="P(0)=0" /> and <InlineMath math="P(7)=0" /> look impossible if you think this polynomial can't have an integer root. The polynomial <InlineMath math="7x-x^2" />, which equals <InlineMath math="x(7-x)" />, shows that roots at <InlineMath math="0" /> and <InlineMath math="7" /> are both possible.
 - <InlineMath math="P(6)=6" /> looks impossible if you think <InlineMath math="P" /> must keep rising because <InlineMath math="P(1)<P(4)" />. The polynomial <InlineMath math="7x-x^2" /> rises and then falls.
 - <InlineMath math="P(5)=14" /> looks impossible if you pair <InlineMath math="5-1=4" /> with <InlineMath math="14-12=2" />, but the difference of values has to use the same pair of points.
 
-So the statement that can't be true is <InlineMath math="P(-1)=7" />.
+# Answer
+
+**The statement <InlineMath math="P(-1)=7" /> cannot be true, because <InlineMath math="-1-1=-2" /> does not divide <InlineMath math="7-6=1" />**.

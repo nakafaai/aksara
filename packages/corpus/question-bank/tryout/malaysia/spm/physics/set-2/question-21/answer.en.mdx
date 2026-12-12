@@ -1,11 +1,28 @@
-# Find which wire reaches <InlineMath math="30\text{ N}" /> first
+# Given
 
-Balance the horizontal and vertical components for a picture of weight <InlineMath math="W" />.
+A picture hangs from **two wires at <InlineMath math="30^\circ" /> and <InlineMath math="60^\circ" /> to the horizontal**, on opposite sides. **Each wire snaps once its tension exceeds <InlineMath math="30\text{ N}" />**. The heaviest picture is later rehung from two identical wires, each at the same angle <InlineMath math="\theta" /> to the horizontal.
+
+# Asked
+
+The weight of the heaviest picture the first pair of wires can hold, and the smallest angle <InlineMath math="\theta" /> at which the two identical wires still hold it safely.
+
+# Solution
+
+Think of two friends carrying a heavy bag by two straps. The friend whose strap is **closer to vertical** takes most of the load, while a strap pulled out to the side mostly tugs against the other strap. Here the steeper wire Q does most of the lifting, so Q reaches its limit first.
+
+> A wire lifts only with its vertical component, so the flatter a wire hangs, the larger its tension must be for the same load.
+
+## Finding the wire that breaks first
+
+At rest, **the horizontal pulls cancel and the vertical pulls add up to the weight** <InlineMath math="W" />. Write both conditions and solve for each tension:
 
 <BlockMath math="\begin{aligned}
 T_P\cos30^\circ&=T_Q\cos60^\circ\ \Rightarrow\ T_Q=\sqrt3\,T_P\\
-T_P\sin30^\circ+T_Q\sin60^\circ&=W\ \Rightarrow\ T_P=\frac{W}{2},\ T_Q=0.87W
+T_P\sin30^\circ+T_Q\sin60^\circ&=\tfrac12T_P+\tfrac32T_P=2T_P=W\\
+T_P&=0.500W,\qquad T_Q=0.866W
 \end{aligned}" />
+
+The force diagram below shows the three forces meeting at the picture's hook. Compare the lengths of the two tension arrows.
 
 <MathVisual
   title={<>Forces on the picture</>}
@@ -33,16 +50,29 @@ T_P\sin30^\circ+T_Q\sin60^\circ&=W\ \Rightarrow\ T_P=\frac{W}{2},\ T_Q=0.87W
   }}
 />
 
-**The steeper wire carries more**, so Q snaps first: <InlineMath math="0.87W=30\text{ N}" /> gives <InlineMath math="W=34.6\text{ N}" />.
+Wire Q's arrow is the longer one, because **the steeper wire carries more**. Q therefore sets the limit. Put Q's tension equal to <InlineMath math="30\text{ N}" /> to find the heaviest picture:
 
-# Hang the same picture symmetrically
+<BlockMath math="\begin{aligned}
+0.866W&=30\text{ N}\\
+W&=\frac{30}{0.866}=34.64\text{ N}\approx34.6\text{ N}
+\end{aligned}" />
 
-**Each wire now supports half the weight through its vertical component**. The tension falls as the wires get steeper, so the smallest safe angle is the one where the tension is exactly <InlineMath math="30\text{ N}" />.
+## Sharing the load equally
 
-<BlockMath math="2(30)\sin\theta=34.6\ \Rightarrow\ \sin\theta=0.577\ \Rightarrow\ \theta=35.3^\circ" />
+With identical wires at the same angle, **each wire lifts half the weight** with its vertical component. A smaller <InlineMath math="\theta" /> makes the wires flatter and their tension larger, so the smallest safe angle is the one where the tension reaches exactly <InlineMath math="30\text{ N}" />:
 
-# Why the other options are wrong
+<BlockMath math="\begin{aligned}
+2T\sin\theta&=W\\
+\sin\theta&=\frac{34.64}{2(30)}=0.5773\\
+\theta&=35.3^\circ
+\end{aligned}" />
 
-- <InlineMath math="54.7^\circ" /> **solves <InlineMath math="\cos\theta=0.577" />, using the horizontal component as if it held the weight**.
-- <InlineMath math="30.0^\circ" /> solves <InlineMath math="\tan\theta=0.577" />, and at <InlineMath math="30^\circ" /> each wire would need <InlineMath math="34.6\text{ N}" /> and snap.
-- <InlineMath math="60.0\text{ N}" /> lets wire P reach <InlineMath math="30\text{ N}" /> first, but Q has already snapped at <InlineMath math="34.6\text{ N}" />.
+## Weights and angles from the wrong component
+
+- <InlineMath math="34.6\text{ N}" /> with <InlineMath math="54.7^\circ" /> solves <InlineMath math="\cos\theta=0.577" />, so it lets **the horizontal component hold up the weight**.
+- <InlineMath math="34.6\text{ N}" /> with <InlineMath math="30.0^\circ" /> solves <InlineMath math="\tan\theta=0.577" />, yet at <InlineMath math="30^\circ" /> each wire would need <InlineMath math="34.6\text{ N}" /> and snap.
+- <InlineMath math="60.0\text{ N}" /> with <InlineMath math="35.3^\circ" /> checks only wire P, but wire Q has already snapped once the weight passes <InlineMath math="34.6\text{ N}" />.
+
+# Answer
+
+The heaviest picture weighs **<InlineMath math="34.6\text{ N}" />**, and the two identical wires hold it safely down to a smallest angle of **<InlineMath math="\theta=35.3^\circ" />**.

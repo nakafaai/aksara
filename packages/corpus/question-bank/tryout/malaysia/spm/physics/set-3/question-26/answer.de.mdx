@@ -1,6 +1,28 @@
-# Der Luftdruck wirkt auf beiden Seiten, also zählt nur das Wasser
+# Gegeben
 
-Außen herrscht Luftdruck plus Wasser: <InlineMath math="1{,}0 \times 10^5 + h\rho g" />. Innen herrscht Luftdruck. Die Luftdruckanteile **heben sich auf**, der Nettodruck ist also <InlineMath math="50 \times 1030 \times 10 = 515\,000" /> Pa.
+Das U-Boot liegt <InlineMath math="50\text{ m}" /> unter der Meeresoberfläche, und seine Luke hat die Fläche <InlineMath math="0{,}50\text{ m}^2" />. Die **Luft im Inneren steht unter Atmosphärendruck**, <InlineMath math="1{,}0\times 10^5\text{ Pa}" />, wie an der Oberfläche. Meerwasser hat die Dichte <InlineMath math="1030\text{ kg m}^{-3}" />, <InlineMath math="g=10\text{ m s}^{-2}" />, und die Luke hält eine **resultierende Kraft von höchstens <InlineMath math="6{,}0\times 10^5\text{ N}" />** aus.
+
+# Gesucht
+
+Die resultierende Kraft des Wassers auf die Luke, die größte sichere Tiefe und der Innendruck, bei dem die resultierende Kraft auf die Luke in dieser Tiefe null ist.
+
+# Lösung
+
+Drückst du eine Tür von beiden Seiten gleich stark, bewegt sie sich nicht. Die Luft über dem Meer drückt auf das Wasser vor der Luke, und die Luft im Inneren drückt mit **demselben Atmosphärendruck** zurück. Nur der zusätzliche Druck der Wassersäule belastet die Luke.
+
+> Wirkt derselbe Atmosphärendruck auf beiden Seiten einer Fläche, hebt er sich auf, und nur der Schweredruck <InlineMath math="h\rho g" /> erzeugt eine resultierende Kraft. Um den gesamten Außendruck aufzuheben, muss der Innendruck dagegen Wasser und Atmosphäre zusammen ausgleichen.
+
+## Resultierende Kraft in fünfzig Metern Tiefe
+
+Außen wirkt die Atmosphäre plus die Wassersäule, innen nur die Atmosphäre. Die **Anteile der Atmosphäre heben sich auf**, also bleibt als resultierender Druck nur die Wassersäule.
+
+<BlockMath math="\begin{aligned}
+\Delta p&=h\rho g=50\times 1030\times 10=515\,000\text{ Pa}\\
+F&=\Delta p\,A=515\,000\times 0{,}50\\
+&=2{,}575\times 10^5\text{ N}\approx 2{,}6\times 10^5\text{ N}
+\end{aligned}" />
+
+Das Flussdiagramm unten stellt Außendruck und Innendruck nebeneinander. Achte auf die Stelle, an der sich die beiden Atmosphärenterme treffen und nur das Wasser übrig lassen.
 
 <Mermaid
   title={<>Der Luftdruck hebt sich auf</>}
@@ -14,12 +36,34 @@ Außen herrscht Luftdruck plus Wasser: <InlineMath math="1{,}0 \times 10^5 + h\r
   `}
 />
 
-Nettokraft: <InlineMath math="515\,000 \times 0{,}50 = 2{,}6 \times 10^5" /> N. Weil der Nettodruck allein <InlineMath math="h\rho g" /> ist, ist er proportional zur Tiefe und verdoppelt sich bei <InlineMath math="100" /> m.
+Der resultierende Druck ist allein <InlineMath math="h\rho g" />, also ist die resultierende Kraft **proportional zur Tiefe**. In doppelter Tiefe trüge die Luke die doppelte Kraft.
 
-**Größte sichere Tiefe, dann die Luke öffnen**: Der Nettodruck darf <InlineMath math="6{,}0 \times 10^5 \div 0{,}50 = 1{,}2 \times 10^6" /> Pa erreichen, den die Wassersäule bei <InlineMath math="h = 1{,}2 \times 10^6 \div (1030 \times 10) = 117" /> m liefert. Das Wasser außen drückt dann samt der Atmosphäre darüber mit <InlineMath math="1{,}0 \times 10^5 + 1{,}2 \times 10^6 = 1{,}3 \times 10^6" /> Pa, die Luft innen muss also diesen Druck erreichen, damit keine Nettokraft bleibt.
+## Größte sichere Tiefe
 
-# Warum die anderen Antworten falsch sind
+Rechne die größte zulässige Kraft in den größten resultierenden Druck um und bestimme dann die Wassertiefe, die diesen Druck liefert. Das ist die **Tiefengrenze der Luke**.
 
-- <InlineMath math="3{,}1 \times 10^5\text{ N}" /> und <InlineMath math="107\text{ m}" /> zählen die Atmosphäre außen, vergessen aber, dass die Luft innen mit **einer Atmosphäre** zurückdrückt.
-- <InlineMath math="1{,}2 \times 10^6\text{ Pa}" /> bei richtiger Tiefe gleicht nur die Wassersäule aus und vergisst, dass auch die **Atmosphäre über dem Meer** auf die Luke drückt.
-- <InlineMath math="5{,}2 \times 10^5\text{ N}" /> und <InlineMath math="58\text{ m}" /> lassen die Fläche der Luke weg, einen halben Quadratmeter.
+<BlockMath math="\begin{aligned}
+\Delta p_{\max}&=\frac{F_{\max}}{A}=\frac{6{,}0\times 10^5}{0{,}50}=1{,}2\times 10^6\text{ Pa}\\
+h_{\max}&=\frac{\Delta p_{\max}}{\rho g}=\frac{1{,}2\times 10^6}{1030\times 10}\\
+&=116{,}5\text{ m}\approx 117\text{ m}
+\end{aligned}" />
+
+## Innendruck für eine resultierende Kraft von null
+
+In dieser Tiefe drückt das Wasser außen mit seiner eigenen Säule **und mit der Atmosphäre über dem Meer**. Damit keine resultierende Kraft bleibt, muss die Innenluft beides zusammen ausgleichen.
+
+<BlockMath math="\begin{aligned}
+p_{\text{innen}}&=p_{\text{atm}}+h\rho g\\
+&=1{,}0\times 10^5+1{,}2\times 10^6\\
+&=1{,}3\times 10^6\text{ Pa}
+\end{aligned}" />
+
+## Antworten ohne Atmosphäre oder ohne Fläche
+
+- <InlineMath math="3{,}1\times 10^5\text{ N}" /> mit etwa <InlineMath math="107\text{ m}" /> zählt die Atmosphäre außen mit, vergisst aber, dass die Innenluft **ebenfalls mit einer Atmosphäre** zurückdrückt.
+- <InlineMath math="1{,}2\times 10^6\text{ Pa}" /> mit richtiger Kraft und Tiefe gleicht nur die Wassersäule aus und vergisst die Atmosphäre über dem Meer.
+- <InlineMath math="5{,}2\times 10^5\text{ N}" /> mit etwa <InlineMath math="58\text{ m}" /> setzt den Druck mit der Kraft gleich und lässt die Fläche von einem halben Quadratmeter weg.
+
+# Antwort
+
+Die resultierende Kraft auf die Luke beträgt **<InlineMath math="2{,}6\times 10^5\text{ N}" />, das U-Boot darf höchstens etwa <InlineMath math="117\text{ m}" /> tief liegen, und die Innenluft muss dort <InlineMath math="1{,}3\times 10^6\text{ Pa}" /> erreichen**, damit keine resultierende Kraft bleibt.

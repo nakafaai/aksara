@@ -1,6 +1,27 @@
-# Faster turning raises both the voltage and the frequency, and power goes as voltage squared
+# Given
 
-By Faraday's law the e.m.f. depends on the **rate of cutting flux**. Twice the speed doubles that rate, so the peak becomes <InlineMath math="12" /> V. One turn makes one cycle, so twice as many turns each second gives <InlineMath math="100" /> Hz.
+A simple a.c. generator lights a **<InlineMath math="12\,\Omega" /> lamp** with a peak voltage of <InlineMath math="6.0\text{ V}" /> at <InlineMath math="50\text{ Hz}" />. The coil is then **turned twice as fast**, and the lamp's resistance stays the same. Later the coil is rewound with **half as many turns**, still turned twice as fast, and connected to two such lamps in parallel.
+
+# Asked
+
+The peak voltage and the frequency when the coil turns twice as fast, and the average power in each lamp after the rewinding.
+
+# Solution
+
+Picture a cyclist pedalling a dynamo. Pedal twice as fast and the light glows brighter, and it also **flickers twice as often**, because each turn of the wheel is one cycle. A coil with fewer turns cuts less flux in each turn, so it gives a smaller voltage at the same speed.
+
+> The peak e.m.f. of a generator is proportional to both the number of turns and the turning rate, while the frequency depends on the turning rate alone. For an a.c. supply, the average power is <InlineMath math="V_{\text{rms}}^2/R" />, where the r.m.s. voltage is the peak voltage divided by <InlineMath math="\sqrt{2}" />.
+
+## Turning twice as fast
+
+By Faraday's law the e.m.f. depends on the **rate of cutting flux**, which doubles with the speed. Each turn of the coil is one cycle, so the frequency doubles too.
+
+<BlockMath math="\begin{aligned}
+V_0&=2\times 6.0=12\text{ V}\\
+f&=2\times 50=100\text{ Hz}
+\end{aligned}" />
+
+The flowchart below traces one change, faster turning, into its effects. Look at how the single cause splits into a voltage branch and a frequency branch.
 
 <Mermaid
   title={<>One Change, Three Effects</>}
@@ -15,12 +36,26 @@ By Faraday's law the e.m.f. depends on the **rate of cutting flux**. Twice the s
   `}
 />
 
-With <InlineMath math="P = V^2 \div R" /> and a fixed resistance, doubling the voltage makes the power four times as large. The average power rises from <InlineMath math="(6.0 \div \sqrt{2})^2 \div 12 = 1.5" /> W to <InlineMath math="6.0" /> W.
+The flowchart ends with the power of the single lamp, which rises from <InlineMath math="1.5" /> to <InlineMath math="6.0\text{ W}" />. **Doubling the voltage quadruples the power** in a fixed resistance.
 
-**Fewer turns, two lamps**: halving the turns halves the e.m.f., so the doubled speed now gives a <InlineMath math="6.0" /> V peak, while the frequency stays <InlineMath math="100" /> Hz because it depends only on the turning rate. Each lamp in parallel gets the whole <InlineMath math="6.0" /> V peak and takes <InlineMath math="(6.0 \div \sqrt{2})^2 \div 12 = 1.5" /> W, so the generator supplies <InlineMath math="3.0" /> W in all.
+## Half the turns and two lamps
 
-# Why the other options are wrong
+Halving the turns halves the e.m.f., so the doubled speed now gives a peak of <InlineMath math="6.0\text{ V}" />. The frequency stays <InlineMath math="100\text{ Hz}" />, and each lamp in parallel gets the **full output voltage**.
 
-- <InlineMath math="0.38\text{ W}" /> halves the original <InlineMath math="6.0" /> V instead of the new <InlineMath math="12" /> V, as if the faster turning no longer counted.
-- The frequency is the number of turns each second, so it cannot stay at <InlineMath math="50" /> Hz.
-- <InlineMath math="0.75\text{ W}" /> shares one lamp's power between two, but lamps **in parallel** each get the full voltage.
+<BlockMath math="\begin{aligned}
+V_0&=\tfrac{1}{2}\times 12=6.0\text{ V}\\
+V_{\text{rms}}&=\frac{6.0}{\sqrt{2}}=4.24\text{ V}\\
+P_{\text{each}}&=\frac{V_{\text{rms}}^2}{R}=\frac{4.24^2}{12}=1.5\text{ W}
+\end{aligned}" />
+
+The generator now supplies <InlineMath math="3.0\text{ W}" /> in all, **<InlineMath math="1.5\text{ W}" /> to each lamp**, because two lamps in parallel each draw their own current.
+
+## Answers that lose a factor or split the power
+
+- <InlineMath math="0.38\text{ W}" /> halves the original <InlineMath math="6.0\text{ V}" /> instead of the new <InlineMath math="12\text{ V}" />, as if the **faster turning** no longer counted.
+- <InlineMath math="50\text{ Hz}" /> keeps the old frequency, although the frequency is the number of turns each second and doubles with the speed.
+- <InlineMath math="0.75\text{ W}" /> shares the power of one lamp between two, although lamps in parallel each get the full voltage.
+
+# Answer
+
+Turned twice as fast, the generator gives **a peak of <InlineMath math="12\text{ V}" /> at <InlineMath math="100\text{ Hz}" />, and after the rewinding each of the two lamps takes an average of <InlineMath math="1.5\text{ W}" />**.

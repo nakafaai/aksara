@@ -11,7 +11,7 @@ const lesson: LessonModule = {
     id: "kimia-sel",
     ms: "kimia-sel",
   },
-  sections: ["water-biomolecules"],
+  sections: ["water", "carbohydrates", "proteins", "lipids", "nucleic-acids"],
   slug: "cell-chemistry",
   translations: {
     de: {

@@ -1,6 +1,20 @@
-# Beide Anhaltewege addieren, dann Kraft und Zeit bestimmen
+# Gegeben
 
-Gegenüber dem Boden legt der Fahrer den Weg der Knautschzone **plus** die Gurtdehnung zurück, <InlineMath math="0{,}40 + 0{,}20 = 0{,}60" /> m, während er von <InlineMath math="15" /> m/s zur Ruhe kommt.
+Ein Auto prallt mit <InlineMath math="15\text{ m s}^{-1}" /> gegen eine Wand. Seine Knautschzone faltet sich beim Anhalten um <InlineMath math="0{,}40\text{ m}" />, und **der Gurt dehnt sich um weitere <InlineMath math="0{,}20\text{ m}" />**, während der Fahrer von <InlineMath math="70\text{ kg}" /> anhält, wobei der Gurt die einzige Kraft auf ihn ist. Ohne Gurt erreichte der Fahrer das Armaturenbrett <InlineMath math="0{,}40\text{ m}" /> weiter vorn noch mit <InlineMath math="15\text{ m s}^{-1}" /> und käme innerhalb von <InlineMath math="5{,}0\text{ cm}" /> zum Stehen. Jede Verzögerung ist konstant.
+
+# Gesucht
+
+Die mittlere Kraft des Gurts und wievielmal so groß die mittlere Kraft des Armaturenbretts wäre.
+
+# Lösung
+
+Denk ans Fangen eines schnellen Balls. Ziehst du die Hände beim Fangen zurück, verlängert sich der Bremsweg, und **je länger der Bremsweg, desto sanfter die Kraft**. Gurt und Knautschzone geben dem Fahrer einen langen Fang, das Armaturenbrett nur einen sehr kurzen.
+
+> Bei gleichem Geschwindigkeitsverlust ist die mittlere Bremskraft umgekehrt proportional zum Bremsweg.
+
+## Der Bremsweg mit Gurt
+
+Gegenüber dem Boden bewegt sich der Fahrer mit dem knautschenden Auto und dann in den sich dehnenden Gurt, also **addieren sich beide Strecken**. Das Flussdiagramm unten führt diese Strecke bis zur Gurtkraft. Lies es von links nach rechts.
 
 <Mermaid
   title={<>Wie weit der Fahrer beim Anhalten kommt</>}
@@ -9,17 +23,32 @@ Gegenüber dem Boden legt der Fahrer den Weg der Knautschzone **plus** die Gurtd
     flowchart LR
       N0["Knautschzone 0,40 m + Gurt 0,20 m = 0,60 m"] --> N1["a = 15² ÷ (2 × 0,60) = 188 m s⁻²"]
       N1 --> N2["F = 70 × 188 = 1,3 × 10⁴ N"]
-      N0 --> N4["t = 0,60 ÷ 7,5 = 0,080 s"]
-      N3["Mittlere Geschwindigkeit 7,5 m s⁻¹"] --> N4
   `}
 />
 
-Die Verzögerung ist <InlineMath math="15^2 \div (2 \times 0{,}60) = 188\text{ m s}^{-2}" />, der Gurt zieht also mit <InlineMath math="70 \times 188 = 1{,}3 \times 10^4" /> N. Die mittlere Geschwindigkeit ist <InlineMath math="7{,}5" /> m/s, das Anhalten dauert also <InlineMath math="0{,}60 \div 7{,}5 = 0{,}080" /> s.
+**Die ganzen <InlineMath math="0{,}60\text{ m}" /> bremsen den Fahrer**, wie die Schritte unten zeigen:
 
-**Ohne Gurt**: Der Fahrer erreicht das Armaturenbrett noch mit <InlineMath math="15" /> m/s und kommt auf <InlineMath math="0{,}050" /> m zum Stehen: <InlineMath math="a = 15^2 \div (2 \times 0{,}050) = 2250\text{ m s}^{-2}" />, eine Kraft von <InlineMath math="70 \times 2250 = 1{,}6 \times 10^5" /> N. Das ist das <InlineMath math="0{,}60 \div 0{,}050 = 12" />-Fache der Gurtkraft, denn dieselbe kinetische Energie wird auf einem Zwölftel des Weges abgebaut.
+<BlockMath math="\begin{aligned}
+a&=\dfrac{v^2}{2s}=\dfrac{15^2}{2\times0{,}60}=187{,}5\text{ m s}^{-2}\\
+F&=70\times187{,}5=1{,}3\times10^4\text{ N}
+\end{aligned}" />
 
-# Warum die anderen Antworten falsch sind
+## Ohne Gurt
 
-- <InlineMath math="3{,}9 \times 10^4\text{ N}" /> nimmt nur die <InlineMath math="0{,}20" /> m des Gurts und vergisst, dass sich der Fahrer mit dem **zerknautschenden Auto** bewegt.
-- <InlineMath math="1{,}3" />-mal lässt das Armaturenbrett den Fahrer auch über die Knautschstrecke bremsen, doch ohne Gurt trifft er es noch mit voller Geschwindigkeit.
-- <InlineMath math="2{,}6 \times 10^4\text{ N}" /> teilt den Weg für die Zeit durch die Anfangsgeschwindigkeit, doch der Fahrer wird langsamer, seine mittlere Geschwindigkeit ist nur die Hälfte.
+Der nicht angeschnallte Fahrer erreicht das Armaturenbrett **noch mit voller Geschwindigkeit** und hält innerhalb von <InlineMath math="0{,}050\text{ m}" /> an:
+
+<BlockMath math="\begin{aligned}
+a'&=\dfrac{15^2}{2\times0{,}050}=2250\text{ m s}^{-2}\\
+F'&=70\times2250=1{,}6\times10^5\text{ N}\\
+\tfrac{F'}{F}&=\tfrac{0{,}60}{0{,}050}=12
+\end{aligned}" />
+
+## Kräfte mit Fehlern
+
+- <InlineMath math="3{,}9\times10^4\text{ N}" /> nutzen nur die <InlineMath math="0{,}20\text{ m}" /> des Gurts, doch **der Fahrer bewegt sich auch mit dem knautschenden Auto**.
+- Das <InlineMath math="1{,}3" />-Fache lässt das Armaturenbrett den Fahrer auch über die Knautschstrecke bremsen, obwohl der Fahrer ohne Gurt es mit voller Geschwindigkeit erreicht.
+- <InlineMath math="2{,}6\times10^4\text{ N}" /> nehmen die Bremszeit aus der Anfangsgeschwindigkeit, obwohl die mittlere Geschwindigkeit nur halb so groß ist.
+
+# Antwort
+
+**Der Gurt übt eine mittlere Kraft von etwa <InlineMath math="1{,}3\times10^4\text{ N}" /> aus, und die Kraft des Armaturenbretts wäre etwa <InlineMath math="12" />-mal so groß**.

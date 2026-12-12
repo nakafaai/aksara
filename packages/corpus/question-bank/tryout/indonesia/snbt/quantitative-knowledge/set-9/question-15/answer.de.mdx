@@ -1,10 +1,26 @@
+# Gegeben
+
+Die ganze Zahl <InlineMath math="n" /> erfüllt die folgende logarithmische Ungleichung, und **beide Logarithmusargumente müssen positiv sein**.
+
+<BlockMath math="{}^{2}\log n+{}^{2}\log(n-2)\le3" />
+
+Verglichen werden die Größen <InlineMath math="P=2^n" /> und <InlineMath math="Q=n^2" />.
+
+# Gesucht
+
+Welche Beziehung zwischen <InlineMath math="P=2^n" /> und <InlineMath math="Q=n^2" /> für diese Zahl <InlineMath math="n" /> sicher gilt.
+
+# Lösung
+
+> Die Definitionsbedingung streicht alle kleinen <InlineMath math="n" />, übrig bleiben nur <InlineMath math="3" /> und <InlineMath math="4" />, genau dort, wo sich <InlineMath math="2^n" /> und <InlineMath math="n^2" /> treffen.
+
 <InlineMath math="P" /> und <InlineMath math="Q" /> hängen beide von <InlineMath math="n" /> ab, also bestimme zuerst **alle zulässigen ganzen Zahlen <InlineMath math="n" />**. Vergleiche dann <InlineMath math="P" /> und <InlineMath math="Q" /> für jeden dieser Werte. Ändert sich die Beziehung von einem zulässigen <InlineMath math="n" /> zum nächsten, reichen die Informationen nicht.
 
-# Der Definitionsbereich der Logarithmen
+## Der Definitionsbereich der Logarithmen
 
 Ein Logarithmus ist nur für positive Zahlen definiert. Also gilt <InlineMath math="n>0" /> und <InlineMath math="n-2>0" />, zusammen <InlineMath math="n>2" />. **Diese Bedingung gilt schon, bevor du die Ungleichung löst**.
 
-# Die Ungleichung lösen
+## Die Ungleichung lösen
 
 Die Summe zweier Logarithmen zur selben Basis ist der Logarithmus des Produkts, und <InlineMath math="3={}^{2}\log8" />. Die Basis <InlineMath math="2" /> ist größer als <InlineMath math="1" />, also **behält die Ungleichung ihre Richtung**, wenn du die Logarithmen weglässt.
 
@@ -15,9 +31,11 @@ n^2-2n-8&\le0\\
 -2\le n&\le4
 \end{aligned}" />
 
-Zusammen mit <InlineMath math="n>2" /> bleiben nur die ganzen Zahlen <InlineMath math="n=3" /> und <InlineMath math="n=4" />. Prüf den Rand: Für <InlineMath math="n=4" /> ist die linke Seite <InlineMath math="{}^{2}\log4+{}^{2}\log2=3" />, das passt. Für <InlineMath math="n=5" /> ist sie <InlineMath math="{}^{2}\log15>{}^{2}\log8=3" />, das passt nicht.
+Zusammen mit <InlineMath math="n>2" /> bleiben nur die ganzen Zahlen <InlineMath math="n=3" /> und <InlineMath math="n=4" />. Prüf den Rand: Für <InlineMath math="n=4" /> ist die linke Seite <InlineMath math="{}^{2}\log4+{}^{2}\log2=3" />, das passt. Für <InlineMath math="n=5" /> ist sie <InlineMath math="{}^{2}\log15" /> und damit größer als <InlineMath math="{}^{2}\log8=3" />, das passt nicht.
 
-# P und Q vergleichen
+## P und Q vergleichen
+
+Berechne beide Größen für jeden zulässigen Wert von <InlineMath math="n" />.
 
 <BlockMath math="\begin{aligned}
 n=3&\;\Longrightarrow\;P=2^3=8,\quad Q=3^2=9\\
@@ -26,7 +44,7 @@ n=4&\;\Longrightarrow\;P=2^4=16,\quad Q=4^2=16
 
 Für <InlineMath math="n=3" /> gilt <InlineMath math="Q>P" />, für <InlineMath math="n=4" /> dagegen <InlineMath math="P=Q" />. Beide Werte sind zulässig, also **gibt es keine Beziehung, die immer gilt**.
 
-Das Diagramm vergleicht <InlineMath math="P=2^n" /> und <InlineMath math="Q=n^2" /> für <InlineMath math="n=1" /> bis <InlineMath math="6" />. Bei <InlineMath math="n=3" /> liegt die Linie für <InlineMath math="Q" /> oben, bei <InlineMath math="n=4" /> **treffen sich beide Linien**, und erst bei <InlineMath math="n=5" /> zieht <InlineMath math="P" /> vorbei, aber dieser Wert ist nicht erlaubt.
+Das Diagramm vergleicht <InlineMath math="P=2^n" /> und <InlineMath math="Q=n^2" /> für <InlineMath math="n=1" /> bis <InlineMath math="6" />.
 
 <Chart
   title={<>Die Werte von <InlineMath math="2^n" /> und <InlineMath math="n^2" /> für <InlineMath math="n=1" /> bis <InlineMath math="6" /></>}
@@ -39,10 +57,14 @@ Das Diagramm vergleicht <InlineMath math="P=2^n" /> und <InlineMath math="Q=n^2"
   ]}
 />
 
-# Die verlockenden falschen Antworten
+Bei <InlineMath math="n=3" /> liegt die Linie für <InlineMath math="Q" /> oben, bei <InlineMath math="n=4" /> **treffen sich beide Linien**, und erst bei <InlineMath math="n=5" /> zieht <InlineMath math="P" /> vorbei, aber dieser Wert ist nicht erlaubt. Die beiden zulässigen Punkte liefern zwei verschiedene Beziehungen.
+
+## Die verlockenden falschen Antworten
 
 - <InlineMath math="Q>P" /> **prüft nur <InlineMath math="n=3" />**. Zwar ist <InlineMath math="Q" /> hier nie kleiner als <InlineMath math="P" />, aber für <InlineMath math="n=4" /> sind beide gleich.
 - <InlineMath math="P=Q" /> prüft nur <InlineMath math="n=4" /> und vergisst <InlineMath math="n=3" />.
 - <InlineMath math="P>Q" /> ignoriert die Ungleichung und verwendet die allgemeine Tatsache <InlineMath math="2^n>n^2" /> für <InlineMath math="n\ge5" />, obwohl <InlineMath math="n" /> hier höchstens <InlineMath math="4" /> ist.
 
-Die gegebenen Informationen reichen also nicht, um die Beziehung zwischen <InlineMath math="P" /> und <InlineMath math="Q" /> festzulegen.
+# Antwort
+
+**Für <InlineMath math="n=3" /> gilt <InlineMath math="Q>P" />, für <InlineMath math="n=4" /> gilt <InlineMath math="P=Q" />, also reichen die Angaben nicht, um die Beziehung zwischen <InlineMath math="P" /> und <InlineMath math="Q" /> zu entscheiden**.

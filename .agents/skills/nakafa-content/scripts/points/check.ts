@@ -12,6 +12,7 @@ import {
 } from "effect";
 import { parseLessonMdx } from "#nakafa-content/mdx/parse";
 import {
+  baseFiles,
   changedFiles,
   readBase,
   resolveBase,
@@ -68,6 +69,84 @@ const loadDocument = Effect.fn("PointsCheck.loadDocument")(function* (
     .pipe(Effect.mapError(unreadable(file)));
   const document = yield* parseDocument(file, source);
   return { document, source };
+});
+
+/**
+ * One changed section file, named with the lesson it came from at the base and
+ * the lesson it sits in now, in one locale.
+ */
+interface LessonChange {
+  readonly base: string;
+  readonly file: string;
+  readonly head: string;
+  readonly locale: string;
+}
+
+/**
+ * Pairs a changed section file with its lesson at the base and now. Sections
+ * of one lesson split, merge, and trade visuals, so a section is compared as
+ * part of its whole lesson rather than as one file. A file that leaves a lesson
+ * or changes locale keeps the file comparison.
+ */
+function lessonChange(
+  file: string,
+  baseFile: string
+): Option.Option<LessonChange> {
+  return Option.flatMap(lessonOf(file), (head) =>
+    lessonOf(baseFile).pipe(
+      Option.filter((old) => old.locale === head.locale),
+      Option.map((old) => ({
+        base: old.lesson,
+        file,
+        head: head.lesson,
+        locale: head.locale,
+      }))
+    )
+  );
+}
+
+/** Tells whether one file is a section of the lesson in the locale. */
+function inLesson(file: string, lesson: string, locale: string): boolean {
+  return Option.exists(
+    lessonOf(file),
+    (section) => section.lesson === lesson && section.locale === locale
+  );
+}
+
+/** Joins the visuals of every section file of one lesson in one locale. */
+function lessonParts(
+  documents: readonly (readonly [string, DocumentParts])[],
+  lesson: string,
+  locale: string
+): DocumentParts {
+  const sections = Arr.filter(documents, ([file]) =>
+    inLesson(file, lesson, locale)
+  );
+  return {
+    elements: Arr.flatMap(sections, ([, parts]) => parts.elements),
+    nodes: Arr.flatMap(sections, ([, parts]) => parts.nodes),
+  };
+}
+
+/** Reads every section file one lesson had in one locale at the base revision. */
+const baseLessonParts = Effect.fn("PointsCheck.baseLessonParts")(function* (
+  root: string,
+  base: string,
+  change: LessonChange
+) {
+  const files = yield* baseFiles(root, base, change.base);
+  const sections = Arr.filter(files, (file) =>
+    inLesson(file, change.base, change.locale)
+  );
+  const documents = yield* Effect.forEach(sections, (file) =>
+    readBase(root, base, file).pipe(
+      Effect.flatMap((source) =>
+        parseDocument(`${file} at ${shortRevision(base)}`, source)
+      ),
+      Effect.map((document) => [file, document] as const)
+    )
+  );
+  return lessonParts(documents, change.base, change.locale);
 });
 
 /** The lesson folders that the touched files belong to. */
@@ -141,13 +220,23 @@ const checkPoints = Effect.fn("PointsCheck.checkPoints")(function* (
   const touched = yield* touchedFiles(root, base, targets);
   const findings: FileFinding[] = [];
   const documents: [string, DocumentParts][] = [];
+  const lessonChanges = new Map<string, LessonChange>();
   let compared = 0;
   for (const file of files) {
     const { document, source } = yield* loadDocument(root, file);
     documents.push([file, document]);
     const found = findLiteralPoints(source, document);
     const baseFile = changed.get(file);
-    if (baseFile !== undefined) {
+    const change =
+      baseFile === undefined ? Option.none() : lessonChange(file, baseFile);
+    if (Option.isSome(change)) {
+      compared += 1;
+      const { base: from, head, locale } = change.value;
+      const key = `${from} ${head} ${locale}`;
+      if (!lessonChanges.has(key)) {
+        lessonChanges.set(key, change.value);
+      }
+    } else if (baseFile !== undefined) {
       compared += 1;
       const baseSource = yield* readBase(root, base, baseFile);
       const baseDocument = yield* parseDocument(
@@ -165,6 +254,15 @@ const checkPoints = Effect.fn("PointsCheck.checkPoints")(function* (
   }
   const lessons = lessonsOf(touched);
   const scenes = yield* corpusLessonDocuments(root, lessons, documents);
+  for (const change of lessonChanges.values()) {
+    const loss = findVisualLoss(
+      yield* baseLessonParts(root, base, change),
+      lessonParts(scenes, change.head, change.locale)
+    );
+    if (loss) {
+      findings.push({ ...loss, file: change.file });
+    }
+  }
   // A lesson whose change only corrects its figures keeps its count (D26).
   const corrections = yield* figureCorrections(root, base, touched, changed);
   const now = lessonScenes(scenes);

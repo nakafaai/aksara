@@ -1,0 +1,124 @@
+export const metadata = {
+  title: "Keplersche Gesetze der Planetenbewegung",
+  description:
+    "Die drei Keplerschen Gesetze, Ellipsenbahnen mit flächengleichen Sektoren, der Zusammenhang von Umlaufzeit und Bahnradius und eine Berechnung der Sonnenmasse.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Gravitation",
+};
+
+## Drei Regeln für Bahnen
+
+Lange bevor Newton die Gravitation erklärte, wertete Johannes Kepler jahrelange Planetenbeobachtungen aus und fand drei geometrische Regeln, die **jede Planeten- und Satellitenbahn** beschreiben:
+
+1. Jeder Planet bewegt sich auf einer **Ellipse**, in deren einem Brennpunkt die Sonne steht.
+2. Die Verbindungslinie zwischen Planet und Sonne überstreicht **in gleichen Zeiten gleiche Flächen**.
+3. Das Quadrat der Umlaufzeit ist proportional zur dritten Potenz des mittleren Bahnradius.
+
+Diese Regeln beschreiben, wie sich Planeten bewegen, ohne den Grund zu nennen. Newton zeigte später, dass alle drei aus einer einzigen Ursache folgen, einer Anziehungskraft, die mit dem Quadrat des Abstands abnimmt.
+
+## Ellipsen und Flächen
+
+Eine **Ellipse** hat zwei Brennpunkte. Die Sonne steht in einem davon, der andere bleibt leer, also ändert sich der Abstand eines Planeten zur Sonne während jedes Umlaufs ständig.
+
+### Perihel und Aphel
+
+Der sonnennächste Punkt heißt **Perihel**, der sonnenfernste Punkt **Aphel**. Die Erde erreicht das Perihel Anfang Januar bei etwa <InlineMath math="1{,}47 \times 10^{11}\text{ m}" /> und das Aphel Anfang Juli bei etwa <InlineMath math="1{,}52 \times 10^{11}\text{ m}" />.
+
+> Im Perihel ist ein Planet am schnellsten und im Aphel am langsamsten, weil die Gravitation ihn beim Annähern beschleunigt und beim Entfernen abbremst.
+
+### Gleiche Flächen
+
+Nahe dem Perihel ist die Linie zur Sonne kurz, also muss der Planet schneller laufen, um jeden Tag dieselbe Fläche zu überstreichen. Wechsle unten den Himmelskörper oder passe die **Exzentrizität** an und beobachte die Lage des Brennpunkts, die flächengleichen Sektoren und das Verhältnis von Umlaufzeit und Radius.
+
+<KeplerOrbitPeriodLab
+  title={<>Ellipsenbahnen und die Keplerschen Gesetze</>}
+  description={
+    <>
+      Wähle einen Himmelskörper und passe die Exzentrizität an, um
+      Geschwindigkeit im Perihel und Aphel, flächengleiche Sektoren und das
+      Kepler-Verhältnis zu prüfen.
+    </>
+  }
+  bodies={["mercury", "earth", "mars", "jupiter", "comet"]}
+  eccentricity={{ min: 0, max: 0.75, value: 0.25 }}
+  labels={{
+    body: "Himmelskörper",
+    bodies: {
+      mercury: "Merkur",
+      earth: "Erde",
+      mars: "Mars",
+      jupiter: "Jupiter",
+      comet: "Komet",
+    },
+    eccentricity: "Exzentrizität",
+    radius: <>Mittlerer Bahnradius</>,
+    ratio: <>Kepler-Verhältnis</>,
+    period: <>Umlaufzeit</>,
+    speed: <>Aktuelle Bahngeschwindigkeit</>,
+    parts: {
+      sun: "Sonne",
+      planet: "Himmelskörper",
+      perihelion: "Perihel",
+      aphelion: "Aphel",
+      focus: "Leerer Brennpunkt",
+      areaSector: "Flächengleicher Sektor",
+    },
+    view: "Heliozentrische 3D-Ellipsenbahn mit Sonne in einem Brennpunkt, Perihel, Aphel und flächengleichen Sektoren",
+  }}
+/>
+
+Eine größere Exzentrizität streckt die Ellipse und verstärkt den Geschwindigkeitsunterschied zwischen Perihel und Aphel, doch das **Verhältnis aus Umlaufzeit zum Quadrat und mittlerem Radius hoch drei** bleibt an die Sonnenmasse gebunden.
+
+## Umlaufzeit und Bahnradius
+
+Bei einer nahezu kreisförmigen Bahn liefert die Gravitation die **Zentripetalkraft**. Setzt du <InlineMath math="GMm/r^2" /> gleich <InlineMath math="m(2\pi/T)^2 r" /> und kürzt die Planetenmasse <InlineMath math="m" />, erhältst du das dritte Keplersche Gesetz in Newtons Form.
+
+<BlockMath math="T^2 = \frac{4\pi^2}{GM} r^3" />
+
+Die Konstante auf der rechten Seite hängt nur von der Zentralmasse <InlineMath math="M" /> ab. Alle Planeten der Sonne teilen einen Wert von <InlineMath math="T^2/r^3" />, alle Satelliten der Erde einen anderen.
+
+Echte Messwerte von fünf Planeten bestätigen diesen **steilen Potenzzusammenhang**, wenn Abstände in Astronomischen Einheiten und Umlaufzeiten in Erdjahren angegeben werden.
+
+<ScatterDiagram
+  title={<>Umlaufzeiten von fünf Planeten</>}
+  description={
+    <>
+      Mittlerer Sonnenabstand in Astronomischen Einheiten gegen die Umlaufzeit
+      in Erdjahren, von Merkur bis Jupiter.
+    </>
+  }
+  xAxisLabel="Sonnenabstand (AE)"
+  yAxisLabel="Umlaufzeit (Jahre)"
+  datasets={[
+    {
+      name: "Planeten",
+      color: "var(--chart-1)",
+      points: [
+        { x: 0.387, y: 0.241 },
+        { x: 0.723, y: 0.615 },
+        { x: 1, y: 1 },
+        { x: 1.524, y: 1.881 },
+        { x: 5.203, y: 11.86 },
+      ],
+    },
+  ]}
+/>
+
+In diesen Einheiten ist die Konstante der Sonne gleich eins, also gilt <InlineMath math="T^2 = r^3" /> direkt. Die Punkte krümmen sich nach oben, weil die Umlaufzeit schneller wächst als der Abstand.
+
+## Das dritte Gesetz anwenden
+
+Zwei kurze Rechnungen zeigen, wie das dritte Gesetz eine Umlaufzeit vorhersagt und eine Masse bestimmt, die keine Waage tragen könnte.
+
+Der Mars umkreist die Sonne im mittleren Abstand von <InlineMath math="1{,}524\text{ AE}" />. In Astronomischen Einheiten und Erdjahren liefert das dritte Gesetz sofort seine **Umlaufzeit**.
+
+<BlockMath math="T = \sqrt{1{,}524^3} = 1{,}88\text{ Jahre}" />
+
+Das Ergebnis passt zum eingetragenen Marspunkt bei <InlineMath math="1{,}881" /> Jahren.
+
+Die Erde läuft bei <InlineMath math="r = 1{,}496 \times 10^{11}\text{ m}" /> mit der Umlaufzeit <InlineMath math="T = 3{,}156 \times 10^{7}\text{ s}" /> um die Sonne. Stellst du das dritte Gesetz um, wird aus dieser Bahn die **Masse der Sonne**.
+
+<BlockMath math="M = \frac{4\pi^2 (1{,}496 \times 10^{11})^3}{(6{,}67 \times 10^{-11})(3{,}156 \times 10^{7})^2} = 1{,}99 \times 10^{30}\text{ kg}" />
+
+Mit derselben Methode lässt sich über die Bahn eines Mondes **jeder Planet wiegen**, und so schätzte Newton erstmals die Masse des Jupiters aus der Bewegung seiner Monde.

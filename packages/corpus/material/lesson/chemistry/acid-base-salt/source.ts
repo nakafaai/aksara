@@ -11,7 +11,13 @@ const lesson: LessonModule = {
     de: "saeuren-basen-und-salze",
     ms: "asid-bes-dan-garam",
   },
-  sections: ["acid-alkali"],
+  sections: [
+    "acids-alkalis",
+    "ph-strength",
+    "concentration",
+    "neutralisation",
+    "salts",
+  ],
   slug: "acid-base-salt",
   translations: {
     en: {

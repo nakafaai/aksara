@@ -1,6 +1,18 @@
+# Gegeben
+
+Die Zahl <InlineMath math="n" /> ist eine **positive ganze Zahl höchstens <InlineMath math="100" />**. Der Ausdruck <InlineMath math="n^2+n+1" /> muss **durch <InlineMath math="7" /> teilbar** sein, aber **nicht durch <InlineMath math="49" />**. Die Antwort wird als ganze Zahl angegeben.
+
+# Gesucht
+
+Die Anzahl der positiven ganzen Zahlen <InlineMath math="n\le100" />, die beide Teilbarkeitsbedingungen erfüllen.
+
+# Lösung
+
+> Teilbarkeit durch <InlineMath math="49" /> lässt sich nicht allein am Rest modulo <InlineMath math="7" /> ablesen, denn zwei Zahlen mit demselben Rest können sich gegenüber <InlineMath math="49" /> verschieden verhalten.
+
 Du zählst die Zahlen <InlineMath math="n" /> von <InlineMath math="1" /> bis <InlineMath math="100" />, für die <InlineMath math="n^2+n+1" /> durch <InlineMath math="7" />, aber nicht durch <InlineMath math="49" /> teilbar ist. Du gehst so vor: Finde die passenden Reste von <InlineMath math="n" /> bei Division durch <InlineMath math="7" />, zähle diese Zahlen bis <InlineMath math="100" /> und **streiche dann die, die zusätzlich durch <InlineMath math="49" /> teilbar sind**.
 
-# Die passenden Reste
+## Die passenden Reste
 
 Der Rest von <InlineMath math="n^2+n+1" /> bei Division durch <InlineMath math="7" /> hängt nur vom Rest von <InlineMath math="n" /> ab, weil Addieren und Multiplizieren die Reste respektieren. Du musst also nur die Reste <InlineMath math="r" /> von <InlineMath math="0" /> bis <InlineMath math="6" /> ausprobieren.
 
@@ -11,11 +23,11 @@ Der Rest von <InlineMath math="n^2+n+1" /> bei Division durch <InlineMath math="
 
 Also ist <InlineMath math="n^2+n+1" /> durch <InlineMath math="7" /> teilbar, **genau wenn <InlineMath math="n" /> bei Division durch <InlineMath math="7" /> den Rest <InlineMath math="2" /> oder <InlineMath math="4" /> lässt**.
 
-# Bis zur Grenze zählen
+## Bis zur Grenze zählen
 
 Zahlen mit Rest <InlineMath math="2" /> haben die Form <InlineMath math="n=7k+2" />. Aus <InlineMath math="7k+2\le100" /> folgt <InlineMath math="k\le14" />, also gibt es <InlineMath math="15" /> Zahlen, von <InlineMath math="2" /> bis <InlineMath math="100" />. Beachte, dass **<InlineMath math="100=7\cdot14+2" /> mitzählt**. Zahlen mit Rest <InlineMath math="4" /> haben die Form <InlineMath math="n=7k+4" /> mit <InlineMath math="k\le13" />, das sind <InlineMath math="14" /> Zahlen, von <InlineMath math="4" /> bis <InlineMath math="95" />. Zusammen sind es <InlineMath math="15+14=29" />.
 
-# Die verbotenen Fälle streichen
+## Die verbotenen Fälle streichen
 
 Multipliziere <InlineMath math="n^2+n+1" /> für jede Form von <InlineMath math="n" /> aus. Ein Faktor <InlineMath math="7" /> lässt sich ausklammern, und der Rest entscheidet, ob ein zweiter Faktor <InlineMath math="7" /> dazukommt.
 
@@ -29,7 +41,16 @@ Die Zahl <InlineMath math="n^2+n+1" /> ist genau dann durch <InlineMath math="49
 - <InlineMath math="5k+1" /> ist durch <InlineMath math="7" /> teilbar für <InlineMath math="k=4" /> und <InlineMath math="k=11" /> (unter <InlineMath math="0" /> bis <InlineMath math="14" />), also <InlineMath math="n=30" /> und <InlineMath math="n=79" />.
 - <InlineMath math="9k+3" /> ist durch <InlineMath math="7" /> teilbar für <InlineMath math="k=2" /> und <InlineMath math="k=9" /> (unter <InlineMath math="0" /> bis <InlineMath math="13" />), also <InlineMath math="n=18" /> und <InlineMath math="n=67" />.
 
-Direkte Probe: <InlineMath math="18^2+18+1=343=7\cdot49" />, <InlineMath math="30^2+30+1=931=19\cdot49" />, <InlineMath math="67^2+67+1=4557=93\cdot49" /> und <InlineMath math="79^2+79+1=6321=129\cdot49" />. Es fallen also <InlineMath math="4" /> Zahlen weg.
+Prüfe die vier Zahlen direkt, indem du <InlineMath math="n^2+n+1" /> ausrechnest.
+
+<BlockMath math="\begin{aligned}
+18^2+18+1&=343=7\cdot49\\
+30^2+30+1&=931=19\cdot49\\
+67^2+67+1&=4557=93\cdot49\\
+79^2+79+1&=6321=129\cdot49
+\end{aligned}" />
+
+Es fallen also <InlineMath math="4" /> Zahlen weg.
 
 Das Diagramm teilt die <InlineMath math="29" /> Zahlen mit Rest <InlineMath math="2" /> oder <InlineMath math="4" /> in zwei Teile. **Nur die kleinen Balken werden entfernt**: die vier Zahlen, bei denen <InlineMath math="n^2+n+1" /> auch durch <InlineMath math="49" /> teilbar ist.
 
@@ -45,8 +66,12 @@ Das Diagramm teilt die <InlineMath math="29" /> Zahlen mit Rest <InlineMath math
   valueLabel="Anzahl der Zahlen"
 />
 
+Der gestrichene Teil ist bei beiden Balken gleich klein, jeweils nur <InlineMath math="2" /> Zahlen. Übrig bleiben also <InlineMath math="13" /> und <InlineMath math="12" />, und ihre Summe stimmt mit der folgenden Subtraktion überein.
+
 <BlockMath math="29-4=25" />
 
 Häufige Fehler sind, bei <InlineMath math="29" /> stehen zu bleiben und damit die Bedingung mit <InlineMath math="49" /> zu vergessen, oder <InlineMath math="n=100" /> zu übersehen und <InlineMath math="24" /> zu erhalten.
 
-Es gibt also <InlineMath math="25" /> positive ganze Zahlen <InlineMath math="n\le100" />, die die Bedingungen erfüllen.
+# Antwort
+
+**Es gibt <InlineMath math="25" /> positive ganze Zahlen <InlineMath math="n\le100" />, für die <InlineMath math="n^2+n+1" /> durch <InlineMath math="7" />, aber nicht durch <InlineMath math="49" /> teilbar ist**.

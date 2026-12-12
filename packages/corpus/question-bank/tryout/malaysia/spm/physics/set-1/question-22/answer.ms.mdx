@@ -1,26 +1,20 @@
-# Arah daya geseran semasa blok naik
+# Diberi
 
-Semasa blok bergerak ke atas, komponen berat yang selari dengan satah dan **daya geseran kedua-duanya menghala ke bawah satah**, kerana geseran sentiasa menentang gerakan. Kedua-duanya memperlahankan blok.
+Sebuah blok berjisim <InlineMath math="5.0\text{ kg}" /> sedang bergerak **ke atas satah condong <InlineMath math="30^\circ" />** dan dilepaskan pada <InlineMath math="7.0\text{ m s}^{-1}" />. **Daya geseran ialah <InlineMath math="10\text{ N}" />** dan <InlineMath math="g=10\text{ m s}^{-2}" />.
 
-Mainkan makmal. Semasa naik, komponen berat selari dengan cerun dan geseran kedua-duanya menghala ke bawah cerun, jadi kedua-duanya bertambah untuk memperlahankan blok.
+# Ditanya
 
-<InclineSlideLab
-  title={<>Blok menggelongsor ke atas cerun</>}
-  description={<>Blok <InlineMath math="5.0\text{ kg}" /> dilepaskan pada <InlineMath math="7.0\text{ m s}^{-1}" /> ke atas cerun <InlineMath math="30^\circ" /> dengan geseran <InlineMath math="10\text{ N}" />.</>}
-  labels={{
-    along: <>Komponen berat selari dengan cerun</>,
-    deceleration: <>Nyahpecutan</>,
-    distance: <>Jarak ke atas cerun</>,
-    viewLabel: "Blok menggelongsor ke atas satah condong",
-  }}
-  angle={30}
-  friction={10}
-  gravity={10}
-  mass={5}
-  speed={7}
-/>
+Jarak yang dilalui blok ke atas satah selepas dilepaskan sehingga blok berhenti seketika.
 
-Tambahkan daya-daya di sepanjang satah pada gambar, dilukis mengikut skala. Kedua-dua anak panah ke bawah cerun berjumlah <InlineMath math="35\text{ N}" />, dan jumlah itulah yang menentukan nyahpecutan.
+# Penyelesaian
+
+Tolak sebuah kotak berat ke atas tanjakan pemunggah, kemudian lepaskan. Kotak itu masih menggelongsor sedikit lalu berhenti, kerana **cerun dan permukaan yang bergeser** sama-sama melawannya. Semakin kuat gabungan kedua-duanya, semakin cepat kotak itu berhenti.
+
+> Daya geseran sentiasa menentang arah gerakan, jadi semasa blok naik, geseran menghala ke bawah cerun bersama komponen berat.
+
+## Daya di sepanjang satah
+
+Rajah di bawah melukis daya di sepanjang satah mengikut skala. Perhatikan arah setiap anak panah semasa blok masih bergerak naik.
 
 <MathVisual
   title={<>Daya di sepanjang satah semasa blok naik</>}
@@ -52,16 +46,53 @@ Tambahkan daya-daya di sepanjang satah pada gambar, dilukis mengikut skala. Kedu
   }}
 />
 
+Kedua-dua anak panah menghala ke bawah satah, jadi kedua-duanya **bertambah, bukan saling membatalkan**. Komponen berat yang berserenjang dengan satah diimbangi oleh daya normal dan tidak mengubah gerakan di sepanjang cerun. Jumlahkan kedua-dua daya dan bahagikan dengan jisim.
+
 <BlockMath math="\begin{aligned}
-mg\sin30^\circ&=(5.0)(10)(0.5)=25\text{ N}\\
-a&=\frac{25+10}{5.0}=7.0\text{ m s}^{-2}\ \text{(nyahpecutan)}\\
-s&=\frac{u^2}{2a}=\frac{7.0^2}{2(7.0)}=3.5\text{ m}
+F&=mg\sin30^\circ+f\\
+&=(5.0)(10)(0.50)+10\\
+&=35\text{ N}\\
+a&=\frac{F}{m}=\frac{35}{5.0}=7.0\text{ m s}^{-2}
 \end{aligned}" />
 
-Komponen yang berserenjang dengan satah diimbangi oleh daya normal, jadi tidak diambil kira. Maka, blok itu bergerak <InlineMath math="3.5\text{ m}" /> ke atas sebelum berhenti seketika.
+Blok kehilangan halaju sebanyak <InlineMath math="7.0\text{ m s}^{-1}" /> setiap saat, jadi blok tidak dapat naik jauh.
 
-# Kenapa pilihan lain salah
+## Jarak sehingga blok berhenti
+
+Blok berhenti apabila halajunya menjadi sifar. Ambil arah ke atas cerun sebagai positif, jadi pecutan bernilai negatif, dan gunakan **persamaan gerakan linear tanpa masa**.
+
+<BlockMath math="\begin{aligned}
+v^2&=u^2+2as\\
+0&=7.0^2+2(-7.0)s\\
+s&=\frac{49}{14}=3.5\text{ m}
+\end{aligned}" />
+
+Jalankan makmal di bawah dan perhatikan jarak ke atas cerun semasa nyahpecutan memberhentikan blok.
+
+<InclineSlideLab
+  title={<>Blok menggelongsor ke atas cerun</>}
+  description={<>Blok <InlineMath math="5.0\text{ kg}" /> dilepaskan pada <InlineMath math="7.0\text{ m s}^{-1}" /> ke atas cerun <InlineMath math="30^\circ" /> dengan geseran <InlineMath math="10\text{ N}" />.</>}
+  labels={{
+    along: <>Komponen berat selari dengan cerun</>,
+    deceleration: <>Nyahpecutan</>,
+    distance: <>Jarak ke atas cerun</>,
+    viewLabel: "Blok menggelongsor ke atas satah condong",
+  }}
+  angle={30}
+  friction={10}
+  gravity={10}
+  mass={5}
+  speed={7}
+/>
+
+Blok berhenti **<InlineMath math="3.5\text{ m}" /> ke atas cerun**, sama seperti hasil pengiraan.
+
+## Silap dengan daya di sepanjang cerun
 
 - <InlineMath math="8.2\text{ m}" /> menolak daya geseran daripada komponen berat, seolah-olah geseran membantu blok naik, sedangkan **geseran menentang gerakan**.
-- <InlineMath math="2.3\text{ m}" /> menggunakan <InlineMath math="\cos30^\circ" />, iaitu komponen yang berserenjang dengan satah.
-- <InlineMath math="4.9\text{ m}" /> mengabaikan daya geseran.
+- <InlineMath math="2.3\text{ m}" /> menggunakan <InlineMath math="\cos30^\circ" />, iaitu komponen berat yang berserenjang dengan satah, sebagai daya di sepanjang satah.
+- <InlineMath math="4.9\text{ m}" /> mengabaikan geseran dan hanya mengambil komponen berat <InlineMath math="25\text{ N}" />.
+
+# Jawapan
+
+Selepas dilepaskan, blok bergerak **<InlineMath math="3.5\text{ m}" /> ke atas satah** sebelum berhenti seketika.

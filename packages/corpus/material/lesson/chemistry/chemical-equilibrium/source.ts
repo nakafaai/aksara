@@ -11,7 +11,7 @@ const lesson: LessonModule = {
     de: "chemisches-gleichgewicht",
     ms: "keseimbangan-kimia",
   },
-  sections: ["constant-shift"],
+  sections: ["dynamic", "constants", "calculations", "le-chatelier"],
   slug: "chemical-equilibrium",
   translations: {
     en: {

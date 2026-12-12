@@ -1,6 +1,52 @@
+# Diketahui
+
+Benda pejal terdiri atas **kerucut dan setengah bola dengan alas berimpit**, keduanya berjari-jari <InlineMath math="r" />, dan tinggi kerucut juga <InlineMath math="r" />.
+
+Benda itu ditenggelamkan seluruhnya ke dalam **tabung tegak berjari-jari <InlineMath math="2r" />** yang berisi air, tanpa ada air yang tumpah. Kuantitas <InlineMath math="P" /> adalah kenaikan tinggi permukaan air, dan <InlineMath math="Q=\tfrac{r}{4}" />.
+
+# Ditanyakan
+
+Hubungan yang benar antara kenaikan tinggi air <InlineMath math="P" /> dan <InlineMath math="Q=\tfrac{r}{4}" />.
+
+# Penyelesaian
+
+> Kenaikan air hanya bergantung pada volume yang masuk dan luas alas tabung. Karena volume benda sebanding dengan <InlineMath math="r^3" /> dan luas alas sebanding dengan <InlineMath math="r^2" />, hasil baginya pasti kelipatan <InlineMath math="r" /> yang tetap.
+
 Benda yang tenggelam mendorong air naik. **Volume air yang naik sama dengan volume benda**, karena air menempati tempat yang kini dipakai benda. Rencananya, hitung volume benda, lalu bagi dengan luas alas tabung untuk mendapat kenaikan tingginya.
 
-# Volume benda
+## Volume benda
+
+Mulailah dari gambar pada soal. Benda gabungan selebar <InlineMath math="2r" /> berada di dasar tabung yang selebar <InlineMath math="4r" />, dan seluruhnya ada di bawah permukaan air.
+
+<MathVisual
+  title={<>Penampang tabung berisi air dan benda gabungan</>}
+  description={<>Tabung tegak berjari-jari <InlineMath math="2r" /> berisi air. Benda gabungan terdiri atas kerucut setinggi <InlineMath math="r" /> di atas setengah bola berjari-jari <InlineMath math="r" />, dengan alas yang berimpit, dan tenggelam seluruhnya di dalam air.</>}
+  labels={{
+    tube: <InlineMath math="2r" />,
+    radius: <InlineMath math="r" />,
+  }}
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -5, max: 5 }, y: { min: -0.5, max: 8.5 } },
+    view: { kind: "fit", padding: 0.05 },
+    objects: [
+      { id: "wall-left", kind: "segment", appearance: "reference", from: { x: -4, y: 0 }, to: { x: -4, y: 8 } },
+      { id: "wall-right", kind: "segment", appearance: "reference", from: { x: 4, y: 0 }, to: { x: 4, y: 8 } },
+      { id: "floor", kind: "segment", appearance: "reference", from: { x: -4, y: 0 }, to: { x: 4, y: 0 } },
+      { id: "water", kind: "segment", appearance: "secondary", from: { x: -4, y: 6.5 }, to: { x: 4, y: 6.5 } },
+      { id: "cone", kind: "polygon", appearance: "primary", vertices: [{ x: -2, y: 2 }, { x: 2, y: 2 }, { x: 0, y: 4 }] },
+      { id: "bowl", kind: "arc", appearance: "primary", center: { x: 0, y: 2 }, radius: 2, startDegrees: 180, sweepDegrees: 180 },
+      { id: "tube-radius", kind: "segment", appearance: "construction", from: { x: 0, y: 7.5 }, to: { x: 4, y: 7.5 } },
+      { id: "solid-radius", kind: "segment", appearance: "construction", from: { x: 0, y: 2 }, to: { x: 2, y: 2 } },
+    ],
+    labels: [
+      { key: "tube", objectId: "tube-radius", at: { x: 2, y: 7.5 }, placement: "above" },
+      { key: "radius", objectId: "solid-radius", at: { x: 1, y: 2 }, placement: "above" },
+    ],
+  }}
+/>
+
+Dua ukuran pada gambar itu memegang peran berbeda. Jari-jari <InlineMath math="r" /> menentukan volume benda, sedangkan jari-jari <InlineMath math="2r" /> menentukan luas lapisan air yang terangkat, jadi keduanya tidak boleh tertukar.
 
 Benda itu **gabungan kerucut dan setengah bola**. Volume kerucut adalah sepertiga luas alas kali tinggi, dan volume setengah bola adalah setengah dari volume bola <InlineMath math="\tfrac{4}{3}\pi r^3" />.
 
@@ -10,7 +56,7 @@ V_{\text{setengah bola}} &= \tfrac{1}{2}\cdot\tfrac{4}{3}\pi r^3=\tfrac{2}{3}\pi
 V_{\text{benda}} &= \tfrac{1}{3}\pi r^3+\tfrac{2}{3}\pi r^3=\pi r^3
 \end{aligned}" />
 
-# Kenaikan tinggi air
+## Kenaikan tinggi air
 
 Air yang naik membentuk lapisan berbentuk tabung dengan jari-jari <InlineMath math="2r" /> dan tinggi <InlineMath math="h" />, yaitu kenaikan yang dicari. Perhatikan bahwa **jari-jari tabung adalah <InlineMath math="2r" />, bukan <InlineMath math="r" />**, jadi luas alasnya <InlineMath math="4\pi r^2" />.
 
@@ -29,6 +75,7 @@ Penampang tabung berikut memperlihatkan perbandingan itu. Benda bervolume <Inlin
   description={<>Tabung berjari-jari <InlineMath math="2r" />, digambar dengan <InlineMath math="r=2" />. Di dalamnya ada benda berupa kerucut setinggi <InlineMath math="r" /> di atas setengah bola berjari-jari <InlineMath math="r" />. Lapisan air yang naik setebal <InlineMath math="\tfrac{r}{4}" /> ditandai di dekat permukaan.</>}
   labels={{
     tube: <InlineMath math="2r" />,
+    radius: <InlineMath math="r" />,
     rise: <InlineMath math="\tfrac{r}{4}" />,
   }}
   scene={{
@@ -42,20 +89,25 @@ Penampang tabung berikut memperlihatkan perbandingan itu. Benda bervolume <Inlin
       { id: "rise", kind: "polygon", appearance: "answer", vertices: [{ x: -4, y: 6 }, { x: 4, y: 6 }, { x: 4, y: 6.5 }, { x: -4, y: 6.5 }] },
       { id: "cone", kind: "polygon", appearance: "primary", vertices: [{ x: -2, y: 2 }, { x: 2, y: 2 }, { x: 0, y: 4 }] },
       { id: "bowl", kind: "arc", appearance: "primary", center: { x: 0, y: 2 }, radius: 2, startDegrees: 180, sweepDegrees: 180 },
-      { id: "radius", kind: "segment", appearance: "construction", from: { x: 0, y: 7.5 }, to: { x: 4, y: 7.5 } },
+      { id: "water", kind: "segment", appearance: "secondary", from: { x: -4, y: 6.5 }, to: { x: 4, y: 6.5 } },
+      { id: "tube-radius", kind: "segment", appearance: "construction", from: { x: 0, y: 7.5 }, to: { x: 4, y: 7.5 } },
+      { id: "solid-radius", kind: "segment", appearance: "construction", from: { x: 0, y: 2 }, to: { x: 2, y: 2 } },
     ],
     labels: [
-      { key: "tube", objectId: "radius", at: { x: 2, y: 7.5 }, placement: "above" },
+      { key: "tube", objectId: "tube-radius", at: { x: 2, y: 7.5 }, placement: "above" },
+      { key: "radius", objectId: "solid-radius", at: { x: 1, y: 2 }, placement: "above" },
       { key: "rise", objectId: "rise", at: { x: 4, y: 6.25 }, placement: "right" },
     ],
   }}
 />
 
-# Pemeriksaan dengan angka
+Lapisan yang ditandai pada gambar membentang di seluruh lebar tabung <InlineMath math="4r" />, sedangkan bendanya hanya selebar <InlineMath math="2r" />. Luas alas yang empat kali luas lingkaran alas benda itulah yang membuat lapisan air hanya setebal seperempat jari-jari.
+
+## Pemeriksaan dengan angka
 
 Ambil <InlineMath math="r=4\text{ cm}" />. Volume benda <InlineMath math="\pi\cdot 64=64\pi\text{ cm}^3" />, dan luas alas tabung <InlineMath math="\pi\cdot 8^2=64\pi\text{ cm}^2" />. Kenaikannya <InlineMath math="\tfrac{64\pi}{64\pi}=1\text{ cm}" />, dan memang <InlineMath math="\tfrac{4}{4}=1" />. Hubungan ini berlaku **untuk setiap <InlineMath math="r" />** karena kedua kuantitas sama-sama sebanding dengan <InlineMath math="r" />.
 
-# Pilihan yang keliru
+## Pilihan yang keliru
 
 Setiap pilihan lain muncul dari **rumus volume atau jari-jari yang tertukar**.
 
@@ -63,4 +115,6 @@ Setiap pilihan lain muncul dari **rumus volume atau jari-jari yang tertukar**.
 - <InlineMath math="Q>P" /> muncul kalau kerucutnya terlupa, sehingga hanya setengah bola yang dihitung dan kenaikannya <InlineMath math="\tfrac{r}{6}" />.
 - Pilihan informasi tidak cukup muncul kalau kamu mengira nilai <InlineMath math="r" /> harus diketahui. Padahal <InlineMath math="P" /> dan <InlineMath math="Q" /> sama-sama <InlineMath math="\tfrac{r}{4}" /> untuk setiap <InlineMath math="r" />.
 
-Jadi, kenaikan tinggi air <InlineMath math="P" /> sama dengan <InlineMath math="Q=\tfrac{r}{4}" />.
+# Jawaban
+
+**Kenaikan tinggi air adalah <InlineMath math="\tfrac{r}{4}" />, jadi kuantitas <InlineMath math="P" /> sama dengan <InlineMath math="Q" />**.

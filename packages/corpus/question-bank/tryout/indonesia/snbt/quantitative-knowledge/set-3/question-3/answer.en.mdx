@@ -1,26 +1,55 @@
+# Given
+
+The symbol <InlineMath math="\lfloor x\rfloor" /> means **the greatest integer not exceeding <InlineMath math="x" />**, for example <InlineMath math="\lfloor -1.2\rfloor=-2" />. Four statements use this symbol.
+
+<BlockMath math="\begin{aligned}
+&(1)\quad x^2-4\lfloor x\rfloor+3=0\ \text{has exactly 3 real solutions}\\
+&(2)\quad \lfloor x\rfloor+\lfloor 2x\rfloor=10\ \text{has no real solution}\\
+&(3)\quad \lfloor x\rfloor+\left\lfloor x+\tfrac12\right\rfloor=\lfloor 2x\rfloor\ \text{for every real } x\\
+&(4)\quad \lfloor x\rfloor^2-\lfloor x\rfloor-6<0 \iff -1\le x<3
+\end{aligned}" />
+
+# Asked
+
+Whether each of the four statements is true or false.
+
+# Solution
+
+> The value of <InlineMath math="\lfloor x\rfloor" /> is always an integer, so solve for the integer <InlineMath math="n" /> first, then check that <InlineMath math="x" /> **really lies from <InlineMath math="n" /> up to just below <InlineMath math="n+1" />** before you accept or reject it.
+
 Each of the four statements needs its own proof or counterexample. The main tool is the same every time: write <InlineMath math="x=n+f" />, with the **integer part** <InlineMath math="n=\lfloor x\rfloor" /> and the **fractional part** <InlineMath math="f" />, where <InlineMath math="0\le f<1" />.
 
-# Statement one
+## Statement one
 
-Let <InlineMath math="n=\lfloor x\rfloor" />. The equation becomes <InlineMath math="x^2=4n-3" />. The left side isn't negative, so <InlineMath math="n\ge 1" />, which gives <InlineMath math="x\ge 1" /> and <InlineMath math="x=\sqrt{4n-3}" />. For <InlineMath math="\lfloor x\rfloor" /> to really equal <InlineMath math="n" />, you need <InlineMath math="n\le x<n+1" />. Every side is positive, so you may square.
+Let <InlineMath math="n=\lfloor x\rfloor" />. The left side <InlineMath math="x^2" /> isn't negative, so <InlineMath math="n\ge 1" /> and <InlineMath math="x\ge 1" />. For the floor of <InlineMath math="x" /> to really equal <InlineMath math="n" />, the value of <InlineMath math="x" /> must also meet the floor condition.
+
+<BlockMath math="x^2=4n-3,\qquad x=\sqrt{4n-3},\qquad n\le x<n+1" />
+
+Every side is positive, so you may square that inequality.
 
 <BlockMath math="\begin{aligned}
 n^2\le 4n-3 &\iff (n-1)(n-3)\le 0 \iff 1\le n\le 3\\
 4n-3<(n+1)^2 &\iff (n-1)^2+3>0
 \end{aligned}" />
 
-The second condition always holds, so <InlineMath math="n=1" />, <InlineMath math="n=2" />, or <InlineMath math="n=3" />, giving <InlineMath math="x=1" />, <InlineMath math="x=\sqrt{5}" />, and <InlineMath math="x=3" />. For <InlineMath math="\sqrt{5}" />, you have <InlineMath math="2<\sqrt{5}<3" />, so <InlineMath math="\lfloor\sqrt{5}\rfloor=2" /> and the equation holds. If you simply replace <InlineMath math="\lfloor x\rfloor" /> with <InlineMath math="x" />, you only get <InlineMath math="1" /> and <InlineMath math="3" /> and **lose the solution <InlineMath math="\sqrt{5}" />**. There are exactly <InlineMath math="3" /> solutions, so statement one is true.
+The second condition always holds, so <InlineMath math="n=1" />, <InlineMath math="n=2" />, or <InlineMath math="n=3" />, giving three values of <InlineMath math="x" />, namely <InlineMath math="1" />, <InlineMath math="\sqrt{5}" />, and <InlineMath math="3" />.
 
-# Statement two
+The value <InlineMath math="\sqrt{5}" /> is about <InlineMath math="2.24" />, between <InlineMath math="2" /> and <InlineMath math="3" />, so its floor is <InlineMath math="2" /> and the equation holds. If you simply replace <InlineMath math="\lfloor x\rfloor" /> with <InlineMath math="x" />, you only get <InlineMath math="1" /> and <InlineMath math="3" /> and **lose the solution <InlineMath math="\sqrt{5}" />**. There are exactly <InlineMath math="3" /> solutions, so statement one is true.
 
-With <InlineMath math="x=n+f" />, you get <InlineMath math="\lfloor 2x\rfloor=2n+\lfloor 2f\rfloor" />. The value of <InlineMath math="\lfloor 2f\rfloor" /> is <InlineMath math="0" /> when <InlineMath math="f<\tfrac{1}{2}" /> and <InlineMath math="1" /> when <InlineMath math="f\ge\tfrac{1}{2}" />. So the left side **can only be <InlineMath math="3n" /> or <InlineMath math="3n+1" />**.
+## Statement two
+
+With <InlineMath math="x=n+f" />, doubling <InlineMath math="x" /> splits into a whole part and a leftover.
+
+<BlockMath math="\lfloor 2x\rfloor=\lfloor 2n+2f\rfloor=2n+\lfloor 2f\rfloor" />
+
+The value of <InlineMath math="\lfloor 2f\rfloor" /> is <InlineMath math="0" /> when <InlineMath math="f<\tfrac{1}{2}" /> and <InlineMath math="1" /> when <InlineMath math="f\ge\tfrac{1}{2}" />. So the left side **can only be <InlineMath math="3n" /> or <InlineMath math="3n+1" />**.
 
 <BlockMath math="\begin{aligned}
 3n=10 &\implies n=\tfrac{10}{3}\ \text{is not an integer}\\
 3n+1=10 &\implies n=3\ \text{and}\ f\ge\tfrac{1}{2}
 \end{aligned}" />
 
-The second case gives <InlineMath math="3.5\le x<4" />. For example, <InlineMath math="x=3.5" /> gives <InlineMath math="\lfloor 3.5\rfloor+\lfloor 7\rfloor=3+7=10" />. The equation does have solutions, so statement two is false. The trap is trying only <InlineMath math="3n=10" />.
+The second case gives <InlineMath math="3.5\le x<4" />. For example, <InlineMath math="x=3.5" /> gives the floors <InlineMath math="3" /> and <InlineMath math="7" />, and <InlineMath math="3+7=10" />. The equation does have solutions, so statement two is false. The trap is trying only <InlineMath math="3n=10" />.
 
 The staircase below shows which values the left side can reach. The steps rise by <InlineMath math="2" /> and then <InlineMath math="1" /> in turn, so **the value <InlineMath math="9" /> gets skipped, but the value <InlineMath math="10" /> is reached** on the whole step <InlineMath math="3.5\le x<4" />.
 
@@ -49,7 +78,9 @@ The staircase below shows which values the left side can reach. The steps rise b
   }}
 />
 
-# Statement three
+The line <InlineMath math="y=10" /> touches the staircase exactly on the marked piece, so the equation has infinitely many solutions. That single step is enough to **break the claim of no solution**.
+
+## Statement three
 
 Split into two cases by the fractional part <InlineMath math="f" />.
 
@@ -60,8 +91,16 @@ Split into two cases by the fractional part <InlineMath math="f" />.
 
 In the first case, <InlineMath math="x+\tfrac{1}{2}" /> is still below <InlineMath math="n+1" />. In the second case, <InlineMath math="x+\tfrac{1}{2}" /> has reached <InlineMath math="n+1" /> but not <InlineMath math="n+2" />. **The two cases cover every real number**, so the identity always holds and statement three is true.
 
-# Statement four
+## Statement four
 
-Let <InlineMath math="m=\lfloor x\rfloor" />. The inequality is <InlineMath math="m^2-m-6=(m-3)(m+2)<0" />, so <InlineMath math="-2<m<3" />. Since <InlineMath math="m" /> is an integer, it's <InlineMath math="-1" />, <InlineMath math="0" />, <InlineMath math="1" />, or <InlineMath math="2" />. Now translate back to <InlineMath math="x" />: <InlineMath math="\lfloor x\rfloor\ge -1" /> means <InlineMath math="x\ge -1" />, and <InlineMath math="\lfloor x\rfloor\le 2" /> means <InlineMath math="x<3" />. The solution set is <InlineMath math="-1\le x<3" />, so statement four is true. The answer <InlineMath math="-2<x<3" /> treats <InlineMath math="\lfloor x\rfloor" /> as if it were <InlineMath math="x" />, but <InlineMath math="x=-1.5" /> gives <InlineMath math="m=-2" />, and **the value <InlineMath math="(-2)^2+2-6=0" /> isn't less than zero**.
+Let <InlineMath math="m=\lfloor x\rfloor" /> and factor the left side.
 
-So statement one is true, statement two is false, statement three is true, and statement four is true.
+<BlockMath math="m^2-m-6=(m-3)(m+2)<0\iff -2<m<3" />
+
+Since <InlineMath math="m" /> is an integer, it's <InlineMath math="-1" />, <InlineMath math="0" />, <InlineMath math="1" />, or <InlineMath math="2" />. Now translate back to <InlineMath math="x" />. The condition <InlineMath math="\lfloor x\rfloor\ge -1" /> means <InlineMath math="x\ge -1" />, and the condition <InlineMath math="\lfloor x\rfloor\le 2" /> means <InlineMath math="x<3" />. The solution set is the interval <InlineMath math="[-1,3)" />, exactly what statement four claims, so it is true.
+
+The interval <InlineMath math="(-2,3)" /> appears if you treat <InlineMath math="\lfloor x\rfloor" /> as if it were <InlineMath math="x" />. But <InlineMath math="x=-1.5" /> gives <InlineMath math="m=-2" />, and **the expression <InlineMath math="m^2-m-6" /> at <InlineMath math="m=-2" /> equals <InlineMath math="0" />**, which isn't less than zero.
+
+# Answer
+
+**The claim of exactly three solutions is true, the claim that the floor sum never reaches <InlineMath math="10" /> is false, the identity with the floor of <InlineMath math="2x" /> is true, and the solution set of the floor quadratic inequality is true**.

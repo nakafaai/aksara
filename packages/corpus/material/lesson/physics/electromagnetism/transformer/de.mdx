@@ -1,0 +1,151 @@
+export const metadata = {
+  title: "Transformator und Energieübertragung",
+  description:
+    "Nutze das Windungsverhältnis, um Spannung herauf oder herab zu setzen, bestimme Wirkungsgrad und Primärstrom und verstehe, warum Fernleitungen Hochspannung führen.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Elektromagnetismus",
+};
+
+## Zwei Spulen auf einem Kern
+
+Ein **Transformator** besteht aus zwei Spulen auf demselben Weicheisenkern. Ein Wechselstrom in der Primärspule erzeugt im Kern einen sich ändernden Fluss, und dieser Fluss induziert in der Sekundärspule eine Wechselspannung. Die Spannungen folgen den Windungszahlen:
+
+<BlockMath math="\frac{U_s}{U_p} = \frac{N_s}{N_p}" />
+
+Dabei gehören <InlineMath math="U_p" /> und <InlineMath math="N_p" /> zur Primärspule, <InlineMath math="U_s" /> und <InlineMath math="N_s" /> zur Sekundärspule. Später zeigen ein Schaubild und das Lampenlabor, wie die Spannung den Windungen folgt und wie unterwegs Leistung verloren geht.
+
+Ein Transformator **funktioniert nur mit Wechselstrom**. Ein konstanter Gleichstrom erzeugt einen konstanten Fluss, und ein konstanter Fluss induziert nichts, also bleibt die Sekundärspule spannungslos. Der Weicheisenkern führt fast den ganzen Fluss von einer Spule durch die andere.
+
+## Windungen und Spannung
+
+Hat die Sekundärspule mehr Windungen als die Primärspule, entsteht ein **Aufwärtstransformator**, mit weniger Windungen ein **Abwärtstransformator**. Wie viele Sekundärwindungen liefern <InlineMath math="12\text{ V}" /> aus <InlineMath math="240\text{ V}" /> bei <InlineMath math="1200" /> Primärwindungen? Verschiebe die Zahl der Sekundärwindungen und lies die Ausgangsspannung ab.
+
+<MathVisual
+  title={<>Sekundärspannung eines Transformators gegen die Windungszahl</>}
+  description={
+    <>
+      Bei <InlineMath math="1200" /> Primärwindungen an{" "}
+      <InlineMath math="240\ \text{V}" /> liefern <InlineMath math="60" />{" "}
+      Sekundärwindungen genau <InlineMath math="12\ \text{V}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 2400 }, y: { min: 0, max: 500 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "n", min: 20, max: 2400, value: 60, step: 20, label: "n" },
+    ],
+    objects: [
+      { id: "secondary", kind: "function", appearance: "primary", formula: "240x/1200", domain: { min: 0, max: 2400 } },
+      { id: "now", kind: "marker", x: "n", y: "240n/1200", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "volt", formula: "240n/1200" },
+    ],
+  }}
+  labels={{
+    n: <>Zahl der Sekundärwindungen <InlineMath math="N_s" /></>,
+    volt: <>Sekundärspannung <InlineMath math="U_s" /> in <InlineMath math="\text{V}" /></>,
+  }}
+/>
+
+Die Ausgangsspannung ist eine Gerade durch den Ursprung, weil jede Sekundärwindung dieselben <InlineMath math="0{,}20\text{ V}" /> beiträgt. Bei <InlineMath math="60" /> Windungen liegen <InlineMath math="12\text{ V}" /> an, und das Windungsverhältnis <InlineMath math="1200 : 60" /> gleicht dem Spannungsverhältnis <InlineMath math="240 : 12" />, beide <InlineMath math="20 : 1" />.
+
+Um <InlineMath math="240\text{ V}" /> mit <InlineMath math="2000" /> Primärwindungen auf <InlineMath math="6\text{ V}" /> herabzusetzen, stellst du nach <InlineMath math="N_s" /> um und prüfst das Verhältnis:
+
+<BlockMath math="N_s = N_p \cdot \frac{U_s}{U_p} = 2000 \cdot \frac{6}{240} = 50" />
+
+Beide Verhältnisse ergeben <InlineMath math="40 : 1" />, also stimmt das Ergebnis. Achte auf diese Falle: Ein Aufwärtstransformator erhöht zwar die Spannung, aber **niemals die Leistung**. Steigt die Spannung, sinkt die Stromstärke.
+
+## Verluste im Eisenkern
+
+Ein idealer Transformator würde die ganze aufgenommene Leistung weitergeben, also <InlineMath math="U_p I_p = U_s I_s" />. Echte Transformatoren werden warm, das heißt, ein Teil der Eingangsleistung erreicht die Sekundärseite nie. Der **Wirkungsgrad** misst den Anteil, der ankommt:
+
+<BlockMath math="\eta = \frac{U_s \cdot I_s}{U_p \cdot I_p} \cdot 100\ \%" />
+
+### Woher die Wärme kommt
+
+Die Kupferspulen haben einen Widerstand, deshalb heizt der Strom sie auf. Der sich ändernde Fluss treibt außerdem Wirbelströme im Eisenkern an, derselbe Effekt, der einen Magneten im Kupferrohr bremst. Deshalb **blecht man den Kern**, also schichtet dünne, isolierte Eisenbleche, sodass die Wirbelströme nur winzige Schleifen haben und viel weniger Energie verschwenden.
+
+Ein Teil des Flusses tritt außerdem aus dem Kern aus und verfehlt die Sekundärspule. Ein gut gebauter Transformator erreicht trotzdem Wirkungsgrade über <InlineMath math="90\ \%" />.
+
+### Primärstrom berechnen
+
+Ein Abwärtstransformator betreibt eine Lampe mit <InlineMath math="12\text{ V}" /> und <InlineMath math="24\text{ W}" /> an <InlineMath math="240\text{ V}" /> mit <InlineMath math="80\ \%" /> Wirkungsgrad. Welcher Strom fließt in der Primärspule? Schätze ihn zuerst und lies ihn dann im Labor ab.
+
+<TransformerLab
+  title={<>Transformator mit realem Wärmeverlust</>}
+  description={
+    <>
+      Eingang <InlineMath math="240\ \text{V}" /> wird auf{" "}
+      <InlineMath math="12\ \text{V}" /> herabgesetzt und speist eine{" "}
+      <InlineMath math="24\ \text{W}" />-Lampe bei <InlineMath math="80\ \%" />{" "}
+      Wirkungsgrad.
+    </>
+  }
+  labels={{
+    input: <>Aufgenommene Leistung</>,
+    lost: <>Wärmeverlust</>,
+    primaryCurrent: <>Primärstrom</>,
+    ratio: <>Windungsverhältnis <InlineMath math="N_p : N_s" /></>,
+    viewLabel: "Ein Transformator versorgt eine Glühlampe",
+  }}
+  efficiency={0.8}
+  outputPower={24}
+  primaryVoltage={240}
+  secondaryVoltage={12}
+/>
+
+Die Primärseite muss **die Lampenleistung und die Wärme zusammen** liefern, also rechnest du über den Wirkungsgrad:
+
+<BlockMath math="P_{\text{auf}} = \frac{24}{0{,}80} = 30\text{ W}, \qquad I_p = \frac{30}{240} = 0{,}125\text{ A}" />
+
+Von diesen <InlineMath math="30\text{ W}" /> werden <InlineMath math="6\text{ W}" /> zu Wärme. Rechnest du mit <InlineMath math="24\text{ W}" /> statt <InlineMath math="30\text{ W}" />, kommt ein zu kleiner Primärstrom heraus.
+
+> Das Spannungsverhältnis legt das Windungsverhältnis fest, während der Primärstrom die ganze aufgenommene Leistung tragen muss, also Lastleistung und Wärmeverlust zusammen.
+
+## Hochspannungsleitungen
+
+Kraftwerke schicken Strom über lange Kabel mit Widerstand, und diese Kabel verschwenden <InlineMath math="I^2 \cdot R" /> als Wärme. Bei fester Leistung senkt eine höhere Spannung die Stromstärke, und der Verlust fällt mit dem **Quadrat der Stromstärke**. Deshalb setzt das Netz die Spannung für den langen Weg herauf und in der Nähe deines Hauses wieder herab.
+
+Übertrage <InlineMath math="100\text{ kW}" /> über ein Kabel mit <InlineMath math="2\ \Omega" />. Wie viel geht bei jeder Übertragungsspannung verloren? Verschiebe die Spannung und sieh, wie der Verlust einbricht.
+
+<MathVisual
+  title={<>Leistungsverlust in der Leitung gegen die Übertragungsspannung</>}
+  description={
+    <>
+      Für <InlineMath math="100\ \text{kW}" /> über{" "}
+      <InlineMath math="2\ \Omega" /> sinkt der Verlust von{" "}
+      <InlineMath math="20\ \text{kW}" /> bei <InlineMath math="1\ \text{kV}" />{" "}
+      auf <InlineMath math="0{,}2\ \text{kW}" /> bei{" "}
+      <InlineMath math="10\ \text{kV}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 1, max: 20 }, y: { min: 0, max: 22 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "k", min: 1, max: 20, value: 1, step: 0.5, label: "k" },
+    ],
+    objects: [
+      { id: "loss", kind: "function", appearance: "primary", formula: "20/x^2", domain: { min: 1, max: 20 } },
+      { id: "now", kind: "marker", x: "k", y: "20/k^2", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "current", formula: "100/k" },
+      { key: "lost", formula: "20/k^2" },
+    ],
+  }}
+  labels={{
+    k: <>Übertragungsspannung in <InlineMath math="\text{kV}" /></>,
+    current: <>Stromstärke in der Leitung in <InlineMath math="\text{A}" /></>,
+    lost: <>Leistungsverlust in <InlineMath math="\text{kW}" /></>,
+  }}
+/>
+
+Bei <InlineMath math="1\text{ kV}" /> führt das Kabel <InlineMath math="100\text{ A}" /> und verschwendet <InlineMath math="20\text{ kW}" />, ein Fünftel der gesamten Leistung. Bei <InlineMath math="10\text{ kV}" /> sind es <InlineMath math="10\text{ A}" /> und nur <InlineMath math="0{,}2\text{ kW}" /> Verlust. Zehnfache Spannung senkt den Verlust **auf ein Hundertstel**.
+
+Noch eine Probe zum Selbstrechnen. Ein Transformator nimmt <InlineMath math="120\text{ W}" /> auf und gibt <InlineMath math="108\text{ W}" /> ab. Sein Wirkungsgrad ist <InlineMath math="108/120" />, also <InlineMath math="90\ \%" />, und die fehlenden <InlineMath math="12\text{ W}" /> wärmen Spulen und Kern.

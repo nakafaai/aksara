@@ -1,24 +1,44 @@
-Each statement asks how often the curve meets a line, that is, how many solutions the equation setting <InlineMath math="2^x" /> equal to the line's formula has. You need three facts about the curve <InlineMath math="y=2^x" />: its values are **always positive**, it **always rises**, and it **bends upward**. Bending upward means the segment joining two points of the curve lies above the curve between those points, while outside those points the curve lies above the line. As a result, a line cuts this curve at most twice.
+# Given
 
-# Statement one
+The curve <InlineMath math="y=2^x" /> is compared with several lines. The four statements are about how often it meets the line <InlineMath math="y=2x" />, **every horizontal line**, the line <InlineMath math="y=-x+k" /> for **every** <InlineMath math="k" />, and the line <InlineMath math="y=x" />.
 
-Try <InlineMath math="x=1" /> and <InlineMath math="x=2" /> in <InlineMath math="2^x=2x" />: <InlineMath math="2^1=2=2\cdot1" /> and <InlineMath math="2^2=4=2\cdot2" />. So the points <InlineMath math="(1,2)" /> and <InlineMath math="(2,4)" /> lie on both the curve and the line. Since a line cuts the curve **at most twice**, there's no other intersection.
+# Asked
+
+Whether each statement about how many times the curve <InlineMath math="y=2^x" /> meets a line is true or false.
+
+# Solution
+
+> A horizontal line below the <InlineMath math="x" />-axis and the line <InlineMath math="y=x" /> both miss the curve entirely, one because <InlineMath math="2^x" /> is always positive and the other because the curve always stays above that line.
+
+Each statement asks how often the curve meets a line, that is, how many solutions the equation setting <InlineMath math="2^x" /> equal to the line's formula has. You need three facts about the curve <InlineMath math="y=2^x" />: its values are **always positive**, it **always rises**, and it **bends upward**.
+
+Bending upward means the segment joining two points of the curve lies above the curve between those points, while outside those points the curve lies above the line. As a result, a line cuts this curve at most twice.
+
+## Statement one
+
+Try <InlineMath math="x=1" /> and <InlineMath math="x=2" /> in <InlineMath math="2^x=2x" />.
+
+<BlockMath math="2^1=2=2\cdot1\qquad 2^2=4=2\cdot2" />
+
+So the points <InlineMath math="(1,2)" /> and <InlineMath math="(2,4)" /> lie on both the curve and the line. Since a line cuts the curve **at most twice**, there's no other intersection.
 
 <BlockMath math="\text{distance}=\sqrt{(2-1)^2+(4-2)^2}=\sqrt{1+4}=\sqrt5" />
 
 This statement is **true**.
 
-# Statement two
+## Statement two
 
 A horizontal line has the form <InlineMath math="y=c" />. If <InlineMath math="c\le0" />, say <InlineMath math="y=-1" />, the equation <InlineMath math="2^x=-1" /> has no solution, because **<InlineMath math="2^x" /> is always positive**. That line never touches the curve. The claim about "every horizontal line" fails with this one example, so the statement is **false**. It only holds for <InlineMath math="c>0" />.
 
-# Statement three
+## Statement three
 
-The line <InlineMath math="y=-x+k" /> always falls, while the curve always rises. The difference <InlineMath math="2^x-(-x+k)=2^x+x-k" /> is a sum of two rising parts, so **the difference always rises** and can be zero at most once.
+The line <InlineMath math="y=-x+k" /> always falls, while the curve always rises. The curve minus the line is <InlineMath math="2^x+x-k" />, a sum of two rising parts and a constant, so **the difference always rises** and can be zero at most once.
 
-The difference also has to change sign. At <InlineMath math="x=k" />, the line is <InlineMath math="0" /> and the curve is <InlineMath math="2^k>0" />, so the curve is above the line. Now take an <InlineMath math="x" /> with both <InlineMath math="x\le-1" /> and <InlineMath math="x\le k-1" />. There the curve is at most <InlineMath math="2^{-1}=\frac{1}{2}" />, while the line is at least <InlineMath math="-(k-1)+k=1" />, so the line is above the curve. They swap places exactly once, so there's exactly one intersection for every <InlineMath math="k" />. This statement is **true**.
+The difference also has to change sign. At <InlineMath math="x=k" />, the line is <InlineMath math="0" /> and the curve is <InlineMath math="2^k>0" />, so the curve is above the line.
 
-# Statement four
+Now take an <InlineMath math="x" /> with both <InlineMath math="x\le-1" /> and <InlineMath math="x\le k-1" />. There the curve is at most <InlineMath math="2^{-1}" />, which is <InlineMath math="\tfrac{1}{2}" />, while the line is at least <InlineMath math="1" />, its value at <InlineMath math="x=k-1" />, so the line is above the curve. They swap places exactly once, so there's exactly one intersection for every <InlineMath math="k" />. This statement is **true**.
+
+## Statement four
 
 Show that <InlineMath math="2^x>x" /> for every <InlineMath math="x" />. The line <InlineMath math="y=x+1" /> cuts the curve at <InlineMath math="(0,1)" /> and <InlineMath math="(1,2)" />. Because the curve bends upward, **outside the interval from <InlineMath math="0" /> to <InlineMath math="1" /> the curve lies above that line**.
 
@@ -29,7 +49,7 @@ x\le0\ \text{or}\ x\ge1&\;\Longrightarrow\;2^x\ge x+1>x\\
 
 The curve always stays above the line <InlineMath math="y=x" />, so they never meet. This statement is **false**.
 
-The graph below draws the curve <InlineMath math="y=2^x" /> with all four kinds of line. The line <InlineMath math="y=2x" /> cuts it at two points, the falling line cuts it exactly once, while the line <InlineMath math="y=x" /> and the line <InlineMath math="y=-1" /> **never touch the curve**.
+The graph below draws the curve <InlineMath math="y=2^x" /> with all four kinds of line.
 
 <MathVisual
   title={<>The curve <InlineMath math="y=2^x" /> and four lines</>}
@@ -64,4 +84,8 @@ The graph below draws the curve <InlineMath math="y=2^x" /> with all four kinds 
   }}
 />
 
-So statements one and three are true, while statements two and four are false.
+The line <InlineMath math="y=2x" /> cuts the curve at two points, the falling line cuts it exactly once, while the line <InlineMath math="y=x" /> and the line <InlineMath math="y=-1" /> **never touch the curve**. The number of crossings in the picture matches the count worked out for each statement.
+
+# Answer
+
+**The statement about the line <InlineMath math="y=2x" /> with distance <InlineMath math="\sqrt5" /> is true, the statement about every horizontal line is false, the statement about the line <InlineMath math="y=-x+k" /> is true, and the statement about the line <InlineMath math="y=x" /> is false**.

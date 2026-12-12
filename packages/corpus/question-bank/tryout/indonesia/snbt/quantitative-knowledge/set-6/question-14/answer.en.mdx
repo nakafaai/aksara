@@ -1,12 +1,31 @@
+# Given
+
+The recorded scores of seven participants are <InlineMath math="2,5,6,7,9,10,10" />. **Exactly one score was recorded wrongly**. After fixing it, **the mean rises by <InlineMath math="1" />**, while **the median and the mode stay the same**.
+
+# Asked
+
+The true value of the wrongly recorded score.
+
+# Solution
+
+> A score at or below the median jumps over the median when it is raised, and a score that forms the mode must not be touched, so only one score can safely be corrected.
+
 You're looking for which score was recorded wrongly and what its true value is. The rise in the mean gives **the size of the correction**, and then the median and mode conditions filter which score it could be. You need both conditions, because either one alone still leaves more than one candidate.
 
-# Finding the size of the correction
+## Finding the size of the correction
 
-The original data add up to <InlineMath math="2+5+6+7+9+10+10=49" />, so the mean is <InlineMath math="\tfrac{49}{7}=7" />. The median is the fourth value in order, which is <InlineMath math="7" />, and the mode is <InlineMath math="10" />. A mean of seven values rising by <InlineMath math="1" /> means **the sum rises by <InlineMath math="7\times1=7" />**.
+First work out the sum and the mean of the original data.
+
+<BlockMath math="\begin{aligned}
+2+5+6+7+9+10+10 &= 49 \\
+\bar{x} &= \tfrac{49}{7}=7
+\end{aligned}" />
+
+The median is the fourth value in order, which is <InlineMath math="7" />, and the mode is <InlineMath math="10" />. A mean of seven values rising by <InlineMath math="1" /> means **the sum rises by <InlineMath math="7\times1=7" />**.
 
 <BlockMath math="\text{true value}=\text{recorded score}+7" />
 
-# Testing the median condition
+## Testing the median condition
 
 The median is still the fourth value. If the corrected score is <InlineMath math="2" />, <InlineMath math="5" />, <InlineMath math="6" />, or <InlineMath math="7" />, it jumps above <InlineMath math="7" />, so **the new fourth value becomes <InlineMath math="9" />**. Here's the example where <InlineMath math="7" /> is corrected to <InlineMath math="14" />.
 
@@ -14,7 +33,7 @@ The median is still the fourth value. If the corrected score is <InlineMath math
 
 So the wrong score has to be one above the median, either <InlineMath math="9" /> or <InlineMath math="10" />.
 
-# Testing the mode condition
+## Testing the mode condition
 
 If one score of <InlineMath math="10" /> is corrected to <InlineMath math="17" />, the value <InlineMath math="10" /> appears only once. Then every value appears once, so **the mode <InlineMath math="10" /> disappears**. That leaves the score <InlineMath math="9" />, corrected to <InlineMath math="16" />.
 
@@ -40,7 +59,9 @@ The chart below compares the data before and after the correction, both sorted. 
   valueLabel="Score"
 />
 
-# Why the other options fail
+In the chart, the first six bars of both data sets pair up at nearly the same heights, and only the last bar jumps to <InlineMath math="16" />. Because that jump happens at the right end, neither the fourth value nor the pair of <InlineMath math="10" /> scores is disturbed.
+
+## Why the other options fail
 
 Each wrong option is a candidate that **passes one condition but fails another**.
 
@@ -48,4 +69,6 @@ Each wrong option is a candidate that **passes one condition but fails another**
 - <InlineMath math="14" /> comes from the score <InlineMath math="7" />, and <InlineMath math="12" /> from the score <InlineMath math="5" />. The mode stays <InlineMath math="10" />, but the median changes to <InlineMath math="9" />.
 - <InlineMath math="9" /> comes from the score <InlineMath math="2" />. The median becomes <InlineMath math="9" />, and there are now two modes, <InlineMath math="9" /> and <InlineMath math="10" />.
 
-So the true value of the wrongly recorded score is <InlineMath math="16" />.
+# Answer
+
+**The wrongly recorded score is <InlineMath math="9" />, and its true value is <InlineMath math="16" />**.

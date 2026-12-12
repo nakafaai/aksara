@@ -1,6 +1,20 @@
-# Compare the work put in with the useful work, then rebuild the push for the longer ramp
+# Given
 
-The push does <InlineMath math="300 \times 4.0 = 1200" /> J, but lifting the crate needs only <InlineMath math="784" /> J. The other <InlineMath math="416" /> J goes against friction over <InlineMath math="4.0" /> m, so the friction is <InlineMath math="104" /> N, even though the speed is **steady**.
+A worker pushes an <InlineMath math="80\text{ kg}" /> crate **at a steady speed** up a ramp <InlineMath math="4.0\text{ m}" /> long onto a platform <InlineMath math="1.0\text{ m}" /> high, with a force of <InlineMath math="300\text{ N}" /> along the ramp. A second ramp to the same platform is <InlineMath math="5.0\text{ m}" /> long, with the same friction force. Take <InlineMath math="g=9.8\text{ N kg}^{-1}" />.
+
+# Asked
+
+The push needed to move the crate steadily up the <InlineMath math="5.0\text{ m}" /> ramp, and the crate's speed at the bottom if it slips from rest at the top of the <InlineMath math="4.0\text{ m}" /> ramp.
+
+# Solution
+
+Think of wheeling a heavy suitcase up a long, gentle path instead of a short, steep one. **The gentle path needs a smaller push**, but the wheels still drag the whole way. The friction part of the push does not shrink with the slope.
+
+> Work put in minus the useful work gives the energy lost to friction, and only the weight share along the slope changes with the length of a ramp.
+
+## Friction from the work done
+
+The push does more work than lifting the crate needs, and **the difference goes into friction**. The flowchart below follows the work in to the push for the longer ramp. Read it from left to right.
 
 <Mermaid
   title={<>Work In, Useful Work Out, the Rest Is Friction</>}
@@ -16,12 +30,30 @@ The push does <InlineMath math="300 \times 4.0 = 1200" /> J, but lifting the cra
   `}
 />
 
-On a <InlineMath math="5.0" /> m ramp, the share of the weight along the slope is <InlineMath math="784 \div 5.0 = 157" /> N. With the same friction the push must be <InlineMath math="157 + 104 = 261" /> N, **less** than before but not in proportion.
+**Friction stays the same while the weight share shrinks**, as the steps below show:
 
-**Slipping back down**: the weight’s share along the ramp, <InlineMath math="784 \div 4.0 = 196" /> N, beats the friction of <InlineMath math="104" /> N, so the crate does slide. Of the <InlineMath math="784" /> J it loses, friction takes <InlineMath math="104 \times 4.0 = 416" /> J, leaving <InlineMath math="368" /> J, so <InlineMath math="v = \sqrt{2 \times 368 \div 80} = 3.0" /> m/s.
+<BlockMath math="\begin{aligned}
+W_{\text{in}}&=300\times4.0=1200\text{ J}\\
+W_{\text{useful}}&=80\times9.8\times1.0=784\text{ J}\\
+f&=\tfrac{1200-784}{4.0}=104\text{ N}\\
+F&=\tfrac{784}{5.0}+104=261\text{ N}
+\end{aligned}" />
 
-# Why the other options are wrong
+## Slipping back down
 
-- <InlineMath math="157\text{ N}" /> and <InlineMath math="4.4\text{ m s}^{-1}" /> confuse a steady speed with no friction, but steady means the forces **balance**.
-- <InlineMath math="457\text{ N}" /> takes the whole push as friction, forgetting the push also **lifts the crate**.
-- <InlineMath math="240\text{ N}" /> scales the whole push by four fifths, but only the **weight share** changes with the ramp’s length.
+The weight share along the <InlineMath math="4.0\text{ m}" /> ramp, <InlineMath math="196\text{ N}" />, beats the friction, so **the crate does slide**, and friction takes part of the energy it loses:
+
+<BlockMath math="\begin{aligned}
+E_k&=784-104\times4.0=368\text{ J}\\
+v&=\sqrt{\tfrac{2\times368}{80}}=3.0\text{ m s}^{-1}
+\end{aligned}" />
+
+## Answers that slip
+
+- <InlineMath math="157\text{ N}" /> and <InlineMath math="4.4\text{ m s}^{-1}" /> leave out friction, though **a steady speed means the forces balance, friction included**.
+- <InlineMath math="457\text{ N}" /> takes the whole push as friction, though part of the push lifts the crate.
+- <InlineMath math="240\text{ N}" /> scales the whole push by four fifths, though only the weight share changes with the ramp's length.
+
+# Answer
+
+**The longer ramp needs a push of about <InlineMath math="261\text{ N}" />, and the slipping crate reaches the bottom at about <InlineMath math="3.0\text{ m s}^{-1}" />**.

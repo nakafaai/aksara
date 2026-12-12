@@ -1,33 +1,32 @@
-# Fest bleibt der Widerstand
+# Gegeben
 
-Die Angabe <InlineMath math="240\text{ V},\ 1000\text{ W}" /> gilt nur bei <InlineMath math="240\text{ V}" />. Bei einer anderen Spannung **bleibt der Widerstand des Heizgeräts gleich**, nicht seine Leistung. Bestimme also den Widerstand aus der Angabe und dann die Leistung bei <InlineMath math="120\text{ V}" />.
+Ein Wassererhitzer **mit der Angabe <InlineMath math="240\text{ V},\ 1000\text{ W}" />** wird versehentlich an eine **<InlineMath math="120\text{ V}" />-Versorgung** angeschlossen und <InlineMath math="2{,}0\text{ Stunden}" /> betrieben. Sein Widerstand bleibt konstant.
 
-Ändere im Labor die Netzspannung. Der Widerstand bleibt gleich, also folgt die Leistung dem Quadrat der Spannung, und die halbe Spannung liefert ein Viertel der Leistung.
+# Gesucht
 
-<HeaterSupplyLab
-  title={<>Der Heizer an halber Spannung</>}
-  description={<>Ein Heizer mit <InlineMath math="240\text{ V},\ 1000\text{ W}" />, <InlineMath math="2{,}0\text{ Stunden}" /> lang an <InlineMath math="120\text{ V}" /> betrieben.</>}
-  labels={{
-    energy: <>Energie in <InlineMath math="2{,}0\text{ Stunden}" /></>,
-    power: <>Leistung</>,
-    resistance: <>Widerstand</>,
-    supply: <>Netzspannung</>,
-    supplyName: "Netzspannung",
-    viewLabel: "Ein Wasserheizer am Netz",
-  }}
-  hours={2}
-  ratedPower={1000}
-  ratedVoltage={240}
-  supplyVoltage={120}
-/>
+Die elektrische Energie, die das Gerät verbraucht, in Kilowattstunden.
 
-<BlockMath math="\begin{aligned}
-R&=\frac{V^2}{P}=\frac{240^2}{1000}=57{,}6\,\Omega\\
-P'&=\frac{120^2}{57{,}6}=250\text{ W}=0{,}25\text{ kW}\\
-E&=P't=(0{,}25)(2{,}0)=0{,}50\text{ kWh}
-\end{aligned}" />
+# Lösung
 
-Trag die Leistung über der Spannung für diesen festen Widerstand ein. Sie wächst mit dem Quadrat der Spannung, also landet die halbe Spannung bei einem Viertel der Leistung.
+Eine Typenangabe ist wie ein Rezept für eine einzige Ofentemperatur, sie stimmt nur bei der angegebenen Spannung. Schließt du das Gerät an die halbe Spannung an, **wird das Wasser viel langsamer warm**, weil sowohl der Antrieb der Ladungen als auch ihr Fluss kleiner sind.
+
+> Ändert sich die Versorgungsspannung, behält ein Heizgerät seinen Widerstand, nicht seine Leistung.
+
+## Der Widerstand aus der Angabe
+
+Die Angabe nennt die Leistung bei <InlineMath math="240\text{ V}" />, also legt sie über **die Leistungsformel mit der Spannung** den Widerstand fest.
+
+<BlockMath math="R=\frac{V^2}{P}=\frac{240^2}{1000}=57{,}6\,\Omega" />
+
+Diese <InlineMath math="57{,}6\,\Omega" /> bleiben an jeder Versorgung gleich.
+
+## Die Leistung an der kleineren Spannung
+
+Setze denselben Widerstand mit der neuen Spannung von <InlineMath math="120\text{ V}" /> ein.
+
+<BlockMath math="P'=\frac{V'^2}{R}=\frac{120^2}{57{,}6}=250\text{ W}=0{,}25\text{ kW}" />
+
+Das Diagramm unten zeigt die Leistung dieses festen Widerstands über der Versorgungsspannung. Such den Punkt bei <InlineMath math="120\text{ V}" /> und vergleiche ihn mit dem Nennpunkt.
 
 <MathVisual
   title={<>Leistung des Heizgeräts bei festem Widerstand</>}
@@ -56,10 +55,41 @@ Trag die Leistung über der Spannung für diesen festen Widerstand ein. Sie wäc
   }}
 />
 
-Die halbe Spannung halbiert auch den Strom, die Leistung sinkt also auf ein Viertel. Das Heizgerät verbraucht also <InlineMath math="0{,}50\text{ kWh}" />.
+Die halbe Spannung landet bei **einem Viertel der Leistung**, weil die halbe Spannung auch den Strom halbiert.
 
-# Warum die anderen Antworten falsch sind
+## Die Energie in zwei Stunden
+
+Die Energie in Kilowattstunden ist die Leistung in Kilowatt mal die Zeit in Stunden.
+
+<BlockMath math="E=P't=0{,}25\times2{,}0=0{,}50\text{ kWh}" />
+
+Ändere im Labor unten die Versorgungsspannung und beobachte die Leistung und die Energie in zwei Stunden.
+
+<HeaterSupplyLab
+  title={<>Der Heizer an halber Spannung</>}
+  description={<>Ein Heizer mit <InlineMath math="240\text{ V},\ 1000\text{ W}" />, <InlineMath math="2{,}0\text{ Stunden}" /> lang an <InlineMath math="120\text{ V}" /> betrieben.</>}
+  labels={{
+    energy: <>Energie in <InlineMath math="2{,}0\text{ Stunden}" /></>,
+    power: <>Leistung</>,
+    resistance: <>Widerstand</>,
+    supply: <>Netzspannung</>,
+    supplyName: "Netzspannung",
+    viewLabel: "Ein Wasserheizer am Netz",
+  }}
+  hours={2}
+  ratedPower={1000}
+  ratedVoltage={240}
+  supplyVoltage={120}
+/>
+
+An <InlineMath math="120\text{ V}" /> verbraucht das Gerät **nur <InlineMath math="0{,}50\text{ kWh}" />**, ein Viertel der <InlineMath math="2{,}0\text{ kWh}" />, die es an <InlineMath math="240\text{ V}" /> verbrauchen würde.
+
+## Die Leistung als fest angenommen
 
 - <InlineMath math="1{,}0\text{ kWh}" /> nimmt an, die Leistung halbiere sich nur, und vergisst, dass **auch der Strom sinkt**, wenn die Spannung sinkt.
-- <InlineMath math="2{,}0\text{ kWh}" /> nimmt an, das Gerät laufe weiter mit <InlineMath math="1000\text{ W}" />.
-- <InlineMath math="8{,}0\text{ kWh}" /> bestimmt den Widerstand mit <InlineMath math="120\text{ V}" /> und rechnet dann mit <InlineMath math="240\text{ V}" />, was die Leistung vervierfacht.
+- <InlineMath math="2{,}0\text{ kWh}" /> nimmt an, das Gerät laufe weiter mit <InlineMath math="1000\text{ W}" />, als gälte die Angabe an jeder Versorgung.
+- <InlineMath math="8{,}0\text{ kWh}" /> bestimmt den Widerstand mit <InlineMath math="120\text{ V}" /> und rechnet dann mit <InlineMath math="240\text{ V}" />, was die Leistung vervierfacht statt viertelt.
+
+# Antwort
+
+An der <InlineMath math="120\text{ V}" />-Versorgung verbraucht das Gerät in <InlineMath math="2{,}0\text{ Stunden}" /> **<InlineMath math="0{,}50\text{ kWh}" /> elektrische Energie**.

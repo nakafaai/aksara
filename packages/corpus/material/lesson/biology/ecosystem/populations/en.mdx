@@ -1,0 +1,254 @@
+export const metadata = {
+  title: "Population Ecology and Sampling Methods",
+  description:
+    "See how a population grows towards its carrying capacity, then estimate its size with quadrat sampling and the capture, mark, release and recapture method.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Ecosystem",
+};
+
+## How Populations Grow
+
+A **population** is all the organisms of one species living in one area at one time, such as the snails in one garden. Ecologists ask two questions about it: how does its size change, and how large is it right now?
+
+The size changes through births, deaths, immigration and emigration, and it is measured by **sampling**, because counting every individual is rarely possible.
+
+> A sample gives a trustworthy population estimate only when every individual had a fair chance of being counted or caught, so the way a sample is taken matters as much as the arithmetic.
+
+Populations are one level inside the community and ecosystem described in [food webs and nutrient cycles](/en/subjects/biology/ecosystem/food-webs-and-nutrient-cycles). Here you follow one species at a time.
+
+### Births and Migration
+
+**Births and immigration add individuals**, while deaths and emigration remove them. Abiotic factors such as temperature, light, pH and water decide where a population can live. Biotic factors such as food, predators, disease and competition decide how large it can grow.
+
+### Carrying Capacity
+
+When resources are plentiful, a population grows fast. As food and space run short, growth slows and the population levels off at the **carrying capacity**, the largest population the environment can support. This logistic model starts with <InlineMath math="10" /> individuals. Change the carrying capacity and the growth rate.
+
+<MathVisual
+  title={<>A Population Grows up to the Carrying Capacity</>}
+  description={
+    <>
+      The logistic model <InlineMath math="N = \dfrac{k}{1 + (k/10 - 1)e^{-rx}}" />{" "}
+      with carrying capacity <InlineMath math="k" />, growth rate{" "}
+      <InlineMath math="r" /> and time <InlineMath math="x" /> in weeks.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 40 }, y: { min: 0, max: 1100 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "k", min: 100, max: 1000, value: 600, step: 50, label: "k" },
+      { name: "r", min: 0.1, max: 1, value: 0.4, step: 0.05, label: "r" },
+      { name: "w", min: 0, max: 40, value: 10, step: 1, label: "w" },
+    ],
+    objects: [
+      { id: "growth", kind: "function", appearance: "primary", formula: "k/(1 + (k/10 - 1)exp(-r x))", domain: { min: 0, max: 40 } },
+      { id: "now", kind: "marker", x: "w", y: "k/(1 + (k/10 - 1)exp(-r w))", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "size", formula: "k/(1 + (k/10 - 1)exp(-r w))" },
+    ],
+  }}
+  labels={{
+    k: <>Carrying capacity <InlineMath math="k" /></>,
+    r: <>Growth rate <InlineMath math="r" /></>,
+    w: <>Week <InlineMath math="w" /></>,
+    size: <>Population size</>,
+  }}
+/>
+
+The curve is S-shaped. The growth rate is highest when the population reaches half the carrying capacity, and then **competition for resources** slows it down.
+
+When does a population grow fastest at the starting settings, with <InlineMath math="k = 600" /> and <InlineMath math="r = 0.4" />? Growth is fastest at half the carrying capacity, <InlineMath math="N = 300" />, so set the model equal to <InlineMath math="300" /> and solve for the time:
+
+<MathContainer>
+<BlockMath math="300 = \frac{600}{1 + 59e^{-0.4x}}" />
+<BlockMath math="59e^{-0.4x} = 1" />
+<BlockMath math="x = \frac{\ln 59}{0.4} \approx 10.2\text{ weeks}" />
+</MathContainer>
+
+Check with the slider. At week <InlineMath math="10" /> the readout shows about <InlineMath math="288" /> individuals, **just under half of** <InlineMath math="600" />, so the steepest part of the S-curve falls a little after week <InlineMath math="10" />.
+
+## Sampling with Quadrats
+
+**The quadrat sampling technique** suits plants and animals that don't move or move slowly. Quadrats are square frames placed at random, and the organisms inside each one are counted or their cover is estimated.
+
+### Three Quadrat Measures
+
+Three numbers come out of one set of quadrats. **Frequency** says how widespread a species is, **density** says how crowded it is, and **percentage cover** says how much ground it hides:
+
+<MathContainer>
+<BlockMath math="\text{Frequency} = \frac{\text{quadrats with the species}}{\text{total quadrats}} \times 100\%" />
+<BlockMath math="\text{Density} = \frac{\text{total individuals in all quadrats}}{\text{number of quadrats} \times \text{area of one quadrat}}" />
+<BlockMath math="\text{Percentage cover} = \frac{\text{total area covered}}{\text{number of quadrats} \times \text{area of one quadrat}} \times 100\%" />
+</MathContainer>
+
+Lay out a field plot to compare random quadrat throws against a belt transect across different ground species, and see how increasing quadrat count stabilizes density and percentage cover estimates.
+
+<QuadratSamplingLab
+  title={<>Field Quadrat and Belt Transect Sampling</>}
+  description={
+    <>
+      Choose a ground plant, switch between random quadrats and a belt
+      transect, and vary the number of quadrats to compare estimated density and
+      percentage ground cover.
+    </>
+  }
+  methods={["random", "beltTransect"]}
+  organisms={["clover", "fern", "moss"]}
+  quadrats={{ min: 2, max: 20, value: 10 }}
+  labels={{
+    method: "Sampling method",
+    organism: "Target organism",
+    quadrats: "Number of quadrats",
+    view: "Field grid with quadrat frames, transect line, and sampled plant patches",
+    density: <>Estimated density</>,
+    coverage: <>Ground cover</>,
+    methods: {
+      random: "Random quadrats",
+      beltTransect: "Belt transect",
+    },
+    parts: {
+      quadratFrame: "Quadrat frame",
+      transectLine: "Transect tape",
+      gridPlot: "Field grid plot",
+      canopy: "Shade canopy",
+      markerFlag: "Plot marker flag",
+    },
+    organisms: {
+      clover: {
+        name: "Clover",
+        habit: (
+          <>
+            Low creeping clusters across open meadow patches, easy to count by
+            individual shoots.
+          </>
+        ),
+      },
+      fern: {
+        name: "Fern",
+        habit: (
+          <>
+            Larger shade-loving fronds spaced unevenly under the canopy along
+            moisture gradients.
+          </>
+        ),
+      },
+      moss: {
+        name: "Moss",
+        habit: (
+          <>
+            Dense continuous mats on damp soil best measured by percentage
+            ground cover.
+          </>
+        ),
+      },
+    },
+  }}
+/>
+
+Increasing the number of quadrats narrows sampling fluctuations so the estimated density and cover settle closer to the true habitat average. Random throws suit uniform meadows, while a belt transect captures gradual changes from sunny ground into shade.
+
+### Ten Quadrats on a Field
+
+Ten <InlineMath math="1\text{ m}^2" /> quadrats are placed at random on a field. The numbers of touch-me-not plants in them are <InlineMath math="3, 0, 5, 2, 0, 4, 6, 0, 1" /> and <InlineMath math="3" />. Grass covers a total of <InlineMath math="3.2\text{ m}^2" /> across the ten quadrats. **Touch-me-not is present** in <InlineMath math="7" /> quadrats, and its total is <InlineMath math="24" /> individuals:
+
+<MathContainer>
+<BlockMath math="\text{Frequency of touch-me-not} = \frac{7}{10} \times 100\% = 70\%" />
+<BlockMath math="\text{Density of touch-me-not} = \frac{24}{10 \times 1\text{ m}^2} = 2.4\text{ individuals m}^{-2}" />
+<BlockMath math="\text{Grass cover} = \frac{3.2\text{ m}^2}{10 \times 1\text{ m}^2} \times 100\% = 32\%" />
+</MathContainer>
+
+Check the total count and the number of occupied quadrats directly:
+
+<MathContainer>
+<BlockMath math="3 + 5 + 2 + 4 + 6 + 1 + 3 = 24" />
+<BlockMath math="10 - 3 = 7" />
+</MathContainer>
+
+Three quadrats hold zero plants, so <InlineMath math="7" /> quadrats contain touch-me-not while all <InlineMath math="10" /> remain in the denominator for density.
+
+## Mark and Recapture
+
+**The capture, mark, release and recapture technique** suits animals that move freely, such as snails, fish and insects. A first catch is marked and released, and a second catch later shows what fraction of the population carries a mark.
+
+### Estimating Snail Numbers
+
+Researchers catch <InlineMath math="40" /> snails, mark them with paint and release them. A week later, they catch <InlineMath math="50" /> snails and <InlineMath math="8" /> of them are marked. The proportion of marked snails in the second sample is taken to equal **their proportion in the whole population**:
+
+<MathContainer>
+<BlockMath math="\frac{8}{50} = \frac{40}{N}" />
+<BlockMath math="N = \frac{40 \times 50}{8} = 250" />
+</MathContainer>
+
+Check: <InlineMath math="40" /> out of <InlineMath math="250" /> is <InlineMath math="16\%" />, and <InlineMath math="8" /> out of <InlineMath math="50" /> is also <InlineMath math="16\%" />. The method assumes the marks don't come off, the marks don't harm the snails, the marked snails mix back into the population, and there are no births, deaths or migration between the two catches.
+
+### When Marks Mislead
+
+This model fixes <InlineMath math="40" /> marked snails and <InlineMath math="50" /> snails in the second catch. Move the number of marked snails recaptured, <InlineMath math="m" />, and read the population estimate.
+
+<MathVisual
+  title={<>The Population Estimate Depends on the Marked Animals Recaptured</>}
+  description={
+    <>
+      The curve <InlineMath math="N = \dfrac{40 \times 50}{m}" /> against the
+      number of marked snails in the second catch, <InlineMath math="m" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 42 }, y: { min: 0, max: 2100 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "m", min: 1, max: 40, value: 8, step: 1, label: "m" },
+    ],
+    objects: [
+      { id: "estimate", kind: "function", appearance: "primary", formula: "2000/x", domain: { min: 1, max: 40 } },
+      { id: "count", kind: "marker", x: "m", y: "2000/m", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "population", formula: "2000/m" },
+    ],
+  }}
+  labels={{
+    m: <>Marked snails recaptured <InlineMath math="m" /></>,
+    population: <>Population estimate <InlineMath math="N" /></>,
+  }}
+/>
+
+If marked snails learn to avoid traps, <InlineMath math="m" /> gets small and the estimate **comes out too large**. At <InlineMath math="m = 4" />, the estimate jumps to <InlineMath math="500" />.
+
+## Checking Population Estimates
+
+Two slips turn a correct sample into a wrong estimate. Look for them in your working before you try the questions below.
+
+| Mistake | Why it's wrong | How to check |
+| :--- | :--- | :--- |
+| Density is divided by the number of quadrats that hold the species. | Density is divided by all the quadrats, empty ones included. | Make sure the denominator is the total area of all quadrats. |
+| In recapture, <InlineMath math="N = \dfrac{n_1 \times m}{n_2}" />. | The marked proportion in the second sample must equal the marked proportion in the population. | Check that <InlineMath math="N" /> is bigger than both catches. |
+
+The first mistake shrinks the denominator, so the density comes out too large. **Empty quadrats are still part of the sample**.
+
+The questions below cover both techniques. **Write the formula before you substitute values**.
+
+1. Eight <InlineMath math="0.5\text{ m}^2" /> quadrats hold <InlineMath math="2, 4, 0, 3, 5, 0, 1" /> and <InlineMath math="1" /> goosegrass plants. Calculate the frequency and density of goosegrass.
+
+2. Researchers mark <InlineMath math="60" /> fish and release them into a pond. Later they catch <InlineMath math="45" /> fish and <InlineMath math="9" /> of them are marked. Estimate the number of fish, then explain what happens if some of the marks fall off.
+
+**Solution 1**: Goosegrass is present in <InlineMath math="6" /> of the <InlineMath math="8" /> quadrats, and adding the counts gives <InlineMath math="16" /> individuals:
+
+<MathContainer>
+<BlockMath math="2 + 4 + 3 + 5 + 1 + 1 = 16" />
+<BlockMath math="\text{Frequency} = \frac{6}{8} \times 100\% = 75\%" />
+<BlockMath math="\text{Density} = \frac{16}{8 \times 0.5\text{ m}^2} = 4\text{ individuals m}^{-2}" />
+</MathContainer>
+
+Check: the sampled area is <InlineMath math="4\text{ m}^2" />, and <InlineMath math="16" /> individuals in <InlineMath math="4\text{ m}^2" /> gives <InlineMath math="4" /> individuals per square metre.
+
+**Solution 2**: Use the proportion of marked fish:
+
+<BlockMath math="N = \frac{60 \times 45}{9} = 300" />
+
+Check: <InlineMath math="9/45 = 20\%" /> and <InlineMath math="60/300 = 20\%" />. If some marks fall off, fewer marked fish are recaptured than there should be. The value of <InlineMath math="m" /> shrinks, so **the population estimate comes out too large**.

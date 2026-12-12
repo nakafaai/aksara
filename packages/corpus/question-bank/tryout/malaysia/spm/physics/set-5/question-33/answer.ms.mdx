@@ -1,6 +1,41 @@
-# Letakkan kabel bersiri dengan lampu, kemudian tentukan sekunder untuk arus kadaran
+# Diberi
 
-Sekunder memberi <InlineMath math="240 \times 60 \div 1200 = 12" /> V. Lampu mempunyai <InlineMath math="6.0\,\Omega" />, jadi dengan kabel **bersiri** arusnya <InlineMath math="12 \div 6.5 = 1.85" /> A dan lampu mengambil <InlineMath math="1.85^2 \times 6.0 = 20" /> W.
+Transformer unggul itu mempunyai <InlineMath math="1200" /> lilitan primer pada bekalan utama <InlineMath math="240\text{ V}" /> dan <InlineMath math="60" /> lilitan sekunder. Lampu taman berkadar <InlineMath math="12\text{ V}" />, <InlineMath math="24\text{ W}" /> dan rintangannya malar.
+
+Lampu itu dibekalkan **melalui kabel panjang yang jumlah rintangannya <InlineMath math="0.50\,\Omega" />**, yang bersiri dengan lampu.
+
+# Ditanya
+
+Kuasa yang diambil oleh lampu, dan bilangan lilitan sekunder yang membuatkan lampu berfungsi pada kadarannya.
+
+# Penyelesaian
+
+Hos taman yang panjang memberi pancutan yang lebih lemah di muncungnya berbanding tolakan air dari paip, kerana hos itu sendiri menentang aliran. **Kabel yang panjang mengambil sebahagian voltan** dengan cara yang sama sebelum voltan itu sampai ke lampu.
+
+> Kabel dan lampu disambung bersiri, jadi kedua-duanya berkongsi voltan sekunder mengikut nisbah rintangan masing-masing, dan lampu sentiasa menerima kurang daripada voltan sekunder.
+
+## Voltan sekunder dan rintangan lampu
+
+Transformer unggul mengubah voltan mengikut **nisbah lilitan**. Kadaran lampu memberi rintangannya.
+
+<BlockMath math="\begin{aligned}
+V_s&=V_p\frac{N_s}{N_p}=240\times\frac{60}{1200}=12\text{ V}\\
+R_{\text{lampu}}&=\frac{V^2}{P}=\frac{12^2}{24}=6.0\,\Omega
+\end{aligned}" />
+
+Voltan sekunder tepat sama dengan voltan kadaran lampu, tetapi **kabel berada di antara keduanya**.
+
+## Kuasa yang diambil oleh lampu
+
+Arus yang sama mengalir melalui kabel dan lampu, jadi **jumlahkan rintangan** sebelum mencari arus.
+
+<BlockMath math="\begin{aligned}
+R_{\text{jumlah}}&=6.0+0.50=6.5\,\Omega\\
+I&=\frac{V_s}{R_{\text{jumlah}}}=\frac{12}{6.5}=1.846\text{ A}\\
+P_{\text{lampu}}&=I^2R_{\text{lampu}}=(1.846)^2(6.0)=20.45\text{ W}\approx20\text{ W}
+\end{aligned}" />
+
+Carta alir di bawah mengikut kedua-dua bahagian masalah daripada rintangan lampu. Satu cabang berakhir pada kuasa lampu, dan satu lagi pada bilangan lilitan untuk kadaran.
 
 <Mermaid
   title={<>Kabel Mengambil Bahagiannya daripada Voltan Sekunder</>}
@@ -15,10 +50,25 @@ Sekunder memberi <InlineMath math="240 \times 60 \div 1200 = 12" /> V. Lampu mem
   `}
 />
 
-Pada kadarannya lampu memerlukan <InlineMath math="2.0" /> A, yang memerlukan <InlineMath math="2.0 \times 6.5 = 13" /> V daripada sekunder. Itu memerlukan <InlineMath math="1200 \times 13 \div 240 = 65" /> lilitan, beberapa lagi untuk **menampung kehilangan dalam kabel**.
+Dengan <InlineMath math="60" /> lilitan, lampu hanya mengambil kira-kira <InlineMath math="20\text{ W}" />, **di bawah kadarannya <InlineMath math="24\text{ W}" />**.
 
-# Mengapa pilihan lain salah
+## Lilitan supaya lampu berfungsi pada kadarannya
 
-- <InlineMath math="24\text{ W}" /> terlupa **rintangan kabel** yang berkongsi voltan sekunder.
-- <InlineMath math="22\text{ W}" /> mendarab arus dengan voltan sekunder, yang termasuk **voltan yang hilang dalam kabel**.
-- <InlineMath math="71" /> lilitan mengubah lilitan berkadar dengan kuasa, tetapi kuasa berkadar dengan **kuasa dua voltan**.
+Pada kadarannya, lampu membawa <InlineMath math="24/12=2.0\text{ A}" />. Arus itu juga mengalir melalui kabel, jadi **sekunder mesti membekalkan kejatuhan voltan dalam kabel juga**.
+
+<BlockMath math="\begin{aligned}
+V_s'&=IR_{\text{jumlah}}=(2.0)(6.5)=13\text{ V}\\
+N_s'&=N_p\frac{V_s'}{V_p}=1200\times\frac{13}{240}=65
+\end{aligned}" />
+
+Lima lilitan tambahan menaikkan voltan sekunder sebanyak <InlineMath math="1.0\text{ V}" />, iaitu **tepat voltan yang hilang dalam kabel** pada <InlineMath math="2.0\text{ A}" />.
+
+## Silap dengan kehilangan dalam kabel
+
+- <InlineMath math="24\text{ W}" /> dengan <InlineMath math="60" /> lilitan terlupa **rintangan kabel** yang bersiri dengan lampu.
+- <InlineMath math="22\text{ W}" /> mendarab arus dengan voltan penuh <InlineMath math="12\text{ V}" />, yang termasuk **voltan yang hilang dalam kabel**.
+- <InlineMath math="71" /> lilitan menskalakan lilitan dengan nisbah kuasa, sedangkan kuasa lampu berkadar dengan **kuasa dua voltannya**, dan kejatuhan voltan dalam kabel perlu ditambah.
+
+# Jawapan
+
+Lampu mengambil **kira-kira <InlineMath math="20\text{ W}" />, dan <InlineMath math="65" /> lilitan sekunder akan membuatkannya berfungsi pada kadarannya**.

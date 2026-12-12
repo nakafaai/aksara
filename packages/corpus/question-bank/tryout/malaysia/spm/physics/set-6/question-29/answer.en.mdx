@@ -1,6 +1,20 @@
-# Current from power over voltage, then divide the energy drawn, not the energy stored
+# Given
 
-The charger draws <InlineMath math="7200 \div 240 = 30" /> A. Going from <InlineMath math="20\%" /> to <InlineMath math="80\%" /> adds <InlineMath math="0.60 \times 60 = 36" /> kWh to the battery.
+An electric car's battery stores <InlineMath math="60\text{ kWh}" /> when full. A home charger draws <InlineMath math="7.2\text{ kW}" /> from the <InlineMath math="240\text{ V}" /> mains and **charges at <InlineMath math="90\%" /> efficiency**. The car uses <InlineMath math="15\text{ kWh}" /> from its battery per <InlineMath math="100\text{ km}" />, and the mains costs RM <InlineMath math="0.50" /> per kilowatt-hour.
+
+# Asked
+
+The time to charge from <InlineMath math="20\%" /> to <InlineMath math="80\%" /> full, and the cost of mains electricity for each <InlineMath math="100\text{ km}" />.
+
+# Solution
+
+Pour water through a leaky funnel into a bottle. **To get nine cups into the bottle, you pour ten**. The charger is that funnel: a tenth of the energy it draws leaks away as heat.
+
+> Every kilowatt-hour that reaches the battery costs more than a kilowatt-hour from the socket, because the charger loses some as heat.
+
+## The charging time
+
+The battery gains <InlineMath math="60\%" /> of its capacity, and **the charger must draw more than that**. The flowchart below runs from the energy the battery gains to the time. Read it from left to right.
 
 <Mermaid
   title={<>From the Socket to the Battery</>}
@@ -12,12 +26,29 @@ The charger draws <InlineMath math="7200 \div 240 = 30" /> A. Going from <Inline
   `}
 />
 
-Only nine tenths reaches the battery, so the charger must draw <InlineMath math="36 \div 0.90 = 40" /> kWh, which takes <InlineMath math="40 \div 7.2 = 5.6" /> h. The losses make charging **slower**, not faster.
+**The losses make charging slower**:
 
-**The cost of driving**: <InlineMath math="15" /> kWh in the battery means <InlineMath math="15 \div 0.90 = 16.7" /> kWh from the mains, because the charger **loses a tenth** on the way in. At RM <InlineMath math="0.50" /> per kilowatt-hour that is RM <InlineMath math="8.33" /> for each <InlineMath math="100" /> km.
+<BlockMath math="\begin{aligned}
+E_{\text{battery}}&=0.60\times60=36\text{ kWh}\\
+E_{\text{mains}}&=\tfrac{36}{0.90}=40\text{ kWh}\\
+t&=\tfrac{40}{7.2}=5.6\text{ h}
+\end{aligned}" />
 
-# Why the other options are wrong
+## The cost per hundred kilometres
 
-- About <InlineMath math="5.0\text{ h}" /> and RM <InlineMath math="7.50" /> ignore the **heat lost** in charging.
-- RM <InlineMath math="7.50" /> with <InlineMath math="5.6\text{ h}" /> remembers the loss for the time but forgets that the mains must also supply it for the **cost**.
-- About <InlineMath math="4.5\text{ h}" /> and RM <InlineMath math="6.75" /> multiply by the efficiency, which would make losses **save** energy.
+The same loss applies to **every kilowatt-hour the car later uses**:
+
+<BlockMath math="\begin{aligned}
+E_{\text{mains}}&=\tfrac{15}{0.90}=16.67\text{ kWh}\\
+\text{cost}&=16.67\times0.50=\text{RM }8.33
+\end{aligned}" />
+
+## Answers that slip
+
+- About <InlineMath math="5.0\text{ h}" /> and RM <InlineMath math="7.50" /> ignore the heat lost in charging, though **the mains must supply that heat too**.
+- About <InlineMath math="5.6\text{ h}" /> with RM <InlineMath math="7.50" /> keeps the loss for the time, though the cost needs it as well.
+- About <InlineMath math="4.5\text{ h}" /> and RM <InlineMath math="6.75" /> multiply by the efficiency, though losses can only raise the energy drawn.
+
+# Answer
+
+**Charging takes about <InlineMath math="5.6\text{ h}" />, and the mains electricity costs about RM <InlineMath math="8.33" /> for each <InlineMath math="100\text{ km}" />**.

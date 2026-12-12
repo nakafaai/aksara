@@ -1,6 +1,22 @@
+# Diketahui
+
+Dua kuantitas berikut dibandingkan. Kuantitas <InlineMath math="P" /> berupa **empat suku yang sama dijumlahkan**, sedangkan <InlineMath math="Q" /> berupa satu hasil kali.
+
+<BlockMath math="P=8^{29}+8^{29}+8^{29}+8^{29},\qquad Q=9\cdot27^{18}" />
+
+Kedua bilangan itu terlalu besar untuk dihitung langsung, dan bilangan pokoknya berbeda, yaitu turunan dari <InlineMath math="2" /> dan dari <InlineMath math="3" />.
+
+# Ditanyakan
+
+Hubungan yang benar antara kuantitas <InlineMath math="P" /> dan <InlineMath math="Q" />.
+
+# Penyelesaian
+
+> Dalam perbandingan pangkat yang ketat, faktor kecil seperti <InlineMath math="2" /> atau <InlineMath math="3" /> di depan pangkat tidak boleh dibuang, karena faktor itulah yang bisa membalik hasilnya.
+
 Kamu membandingkan dua bilangan yang sangat besar tanpa kalkulator. Rencananya: ubah <InlineMath math="P" /> menjadi pangkat dari <InlineMath math="2" /> dan <InlineMath math="Q" /> menjadi pangkat dari <InlineMath math="3" />. Pangkat keduanya ternyata tidak bisa disamakan, jadi kamu perlu **membandingkan lewat dua pangkat kecil yang hampir sama**, lalu menaksir dengan binomial.
 
-# Menyederhanakan kedua bilangan
+## Menyederhanakan kedua bilangan
 
 Empat suku yang sama dijumlahkan berarti suku itu dikali <InlineMath math="4" />. Hati-hati, **menjumlahkan tidak menambah pangkat**.
 
@@ -9,11 +25,15 @@ P&=4\cdot8^{29}=2^2\cdot\left(2^3\right)^{29}=2^2\cdot2^{87}=2^{89}\\
 Q&=9\cdot27^{18}=3^2\cdot\left(3^3\right)^{18}=3^2\cdot3^{54}=3^{56}
 \end{aligned}" />
 
-# Mengapa cara pangkat sama belum cukup
+## Mengapa cara pangkat sama belum cukup
 
-Bilangan <InlineMath math="89" /> prima, jadi <InlineMath math="2^{89}" /> dan <InlineMath math="3^{56}" /> tidak bisa ditulis dengan pangkat yang sama. Jalan pintas yang menggoda adalah membuang satu faktor <InlineMath math="2" />: <InlineMath math="2^{88}=\left(2^{11}\right)^8=2048^8" /> lebih kecil dari <InlineMath math="3^{56}=2187^8" />. Namun itu hanya menunjukkan <InlineMath math="Q" /> lebih besar dari <InlineMath math="\frac P2" />. **Faktor <InlineMath math="2" /> yang dibuang bisa membalik hasilnya**, jadi perbandingan ini belum memutuskan.
+Bilangan <InlineMath math="89" /> prima, jadi <InlineMath math="2^{89}" /> dan <InlineMath math="3^{56}" /> tidak bisa ditulis dengan pangkat yang sama. Jalan pintas yang menggoda adalah membuang satu faktor <InlineMath math="2" />, lalu membandingkan pangkat delapan.
 
-# Memakai dua pangkat yang hampir sama
+<BlockMath math="2^{88}=\left(2^{11}\right)^8=2048^8<2187^8=3^{56}" />
+
+Namun itu hanya menunjukkan <InlineMath math="Q" /> lebih besar dari <InlineMath math="\tfrac{P}{2}" />. **Faktor <InlineMath math="2" /> yang dibuang bisa membalik hasilnya**, jadi perbandingan ini belum memutuskan.
+
+## Memakai dua pangkat yang hampir sama
 
 Perhatikan bahwa <InlineMath math="2^8=256" /> dan <InlineMath math="3^5=243" /> hampir sama. Tulis kedua bilangan dengan pangkat <InlineMath math="11" /> dari keduanya.
 
@@ -23,7 +43,15 @@ Q&=3\cdot3^{55}=3\cdot243^{11}\\
 \frac PQ&=\frac23\left(\frac{256}{243}\right)^{11}=\frac23\left(1+\frac{13}{243}\right)^{11}
 \end{aligned}" />
 
-Jadi <InlineMath math="P>Q" /> tepat jika <InlineMath math="\left(1+\frac{13}{243}\right)^{11}>\frac32" />. Menurut ekspansi binomial, <InlineMath math="(1+x)^{11}=1+11x+\ldots" /> dengan semua suku sisanya positif saat <InlineMath math="x>0" />. Jadi **dua suku pertamanya saja sudah menjadi batas bawah**.
+Jadi <InlineMath math="P>Q" /> tepat jika ketidaksamaan berikut berlaku.
+
+<BlockMath math="\left(1+\frac{13}{243}\right)^{11}>\frac32" />
+
+Ekspansi binomial berikut punya semua suku sisanya positif saat <InlineMath math="x>0" />.
+
+<BlockMath math="(1+x)^{11}=1+11x+\ldots" />
+
+Jadi **dua suku pertamanya saja sudah menjadi batas bawah**.
 
 <BlockMath math="\begin{aligned}
 \left(1+\frac{13}{243}\right)^{11}&>1+11\cdot\frac{13}{243}=1+\frac{143}{243}\\
@@ -31,7 +59,7 @@ Jadi <InlineMath math="P>Q" /> tepat jika <InlineMath math="\left(1+\frac{13}{24
 \frac PQ&>\frac23\cdot\frac32=1
 \end{aligned}" />
 
-Jadi <InlineMath math="P>Q" />. Coba cek kedua batas bersama. Dari bagian sebelumnya, <InlineMath math="Q>\frac P2" />, dan dari bagian ini, <InlineMath math="Q<P" />. Artinya <InlineMath math="Q" /> terletak di antara <InlineMath math="\frac P2" /> dan <InlineMath math="P" />, jadi kedua hasil tidak saling bertentangan.
+Jadi <InlineMath math="P>Q" />. Coba cek kedua batas bersama. Dari bagian sebelumnya, <InlineMath math="Q>\tfrac{P}{2}" />, dan dari bagian ini, <InlineMath math="Q<P" />. Artinya <InlineMath math="Q" /> terletak di antara <InlineMath math="\tfrac{P}{2}" /> dan <InlineMath math="P" />, jadi kedua hasil tidak saling bertentangan.
 
 Diagram berikut merangkum jalur perbandingannya. Jalan pintas di cabang atas **berhenti terlalu cepat** karena membuang faktor <InlineMath math="2" />, sedangkan cabang bawah membawa semua faktor sampai akhir.
 
@@ -46,7 +74,9 @@ Diagram berikut merangkum jalur perbandingannya. Jalan pintas di cabang atas **b
     D --> E["P/Q > (2/3)(3/2) = 1, jadi P > Q"]`}
 />
 
-# Pilihan yang menjebak
+Ujung cabang atas berhenti di kotak yang belum memutuskan, sedangkan ujung cabang bawah memberi perbandingan <InlineMath math="\tfrac PQ" /> lebih dari <InlineMath math="1" />. **Kesimpulan diambil dari cabang bawah**, dan setiap pilihan jawaban dinilai dengan hasil itu.
+
+## Pilihan yang menjebak
 
 Pilihan lain muncul karena **perbandingan dihentikan terlalu cepat**.
 
@@ -54,4 +84,6 @@ Pilihan lain muncul karena **perbandingan dihentikan terlalu cepat**.
 - <InlineMath math="P=Q" /> tidak mungkin, karena <InlineMath math="P=2^{89}" /> genap sedangkan <InlineMath math="Q=3^{56}" /> ganjil.
 - Pilihan informasi tidak cukup muncul jika kamu berhenti setelah melihat <InlineMath math="2^8>3^5" />. Fakta itu hanya memberi <InlineMath math="2^{88}>3^{55}" />, padahal yang dibandingkan <InlineMath math="2\cdot2^{88}" /> dengan <InlineMath math="3\cdot3^{55}" />. Taksiran binomial di atas memutuskannya.
 
-Jadi, kuantitas <InlineMath math="P" /> lebih besar daripada kuantitas <InlineMath math="Q" />, yaitu <InlineMath math="P>Q" />.
+# Jawaban
+
+**<InlineMath math="P=2^{89}" /> lebih besar daripada <InlineMath math="Q=3^{56}" />, jadi <InlineMath math="P>Q" />**.

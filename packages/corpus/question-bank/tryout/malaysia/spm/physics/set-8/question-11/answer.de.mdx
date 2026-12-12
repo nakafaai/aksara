@@ -1,19 +1,44 @@
-# Zähl die Luft, nicht die Stöße
+# Gegeben
 
-Stell dir ein Glas vor, in dem schon ein paar Bonbons liegen. Um es voll zu machen, legst du nur die fehlenden dazu. Bei fester Temperatur zählt das Produkt <InlineMath math="pV" />, wie viel Luft da ist, also startet der Ball mit <InlineMath math="100\times5{,}0=500\text{ kPa L}" /> und muss mit <InlineMath math="160\times5{,}0=800\text{ kPa L}" /> enden. Ein Pumpstoß bringt <InlineMath math="100\times0{,}20=20\text{ kPa L}" /> und hebt den Druck im Ball um <InlineMath math="4\text{ kPa}" />. **Die Pumpe muss <InlineMath math="300\text{ kPa L}" /> liefern, also braucht es <InlineMath math="15" /> Stöße**. Wer die Luft vergisst, die schon drin war, kommt auf <InlineMath math="800/20=40" /> Stöße, als wäre der Ball anfangs leer gewesen.
+Ein **starrer Ball von <InlineMath math="5{,}0\text{ L}" />** enthält anfangs Luft bei <InlineMath math="100\text{ kPa}" /> und <InlineMath math="27\text{ °C}" />. Der Pumpenzylinder ist <InlineMath math="30\text{ cm}" /> lang und fasst <InlineMath math="0{,}20\text{ L}" /> Außenluft, und **das Ventil öffnet erst, wenn die Luft im Zylinder unter höherem Druck steht als im Ball**. Die Luft bleibt beim Pumpen auf Außentemperatur. Auf dem Berg hat die Außenluft <InlineMath math="90\text{ kPa}" /> und <InlineMath math="-3\text{ °C}" />.
 
-# Der letzte Stoß beginnt mit Zusammendrücken
+# Gesucht
 
-Ein Tor mit einer starken Feder bleibt zu, bis du fester drückst, als die Feder zurückdrückt. Das Ventil ist dieses Tor. Nach <InlineMath math="14" /> Stößen hat der Ball <InlineMath math="100+14\times4=156\text{ kPa}" />, also muss die Luft im Pumpenzylinder erst von <InlineMath math="100" /> auf <InlineMath math="156\text{ kPa}" /> zusammengedrückt werden. Nach dem Gesetz von Boyle-Mariotte schrumpft ihre Säule auf <InlineMath math="30\times100/156=19{,}2\text{ cm}" />. **Der Kolben ist schon <InlineMath math="10{,}8\text{ cm}" /> weit gelaufen, bevor die erste Luft in den Ball strömt**. Die <InlineMath math="19{,}2\text{ cm}" /> sind die Luft, die in diesem Moment noch im Zylinder steckt, nicht der Weg des Kolbens.
+Die Zahl der Pumpstöße bis <InlineMath math="160\text{ kPa}" /> am Anfang, der Weg des Kolbens beim letzten dieser Stöße, bevor Luft in den Ball strömt, und die kleinste Zahl der Stöße auf dem Bergplatz.
+
+# Lösung
+
+Denk an ein Glas, in dem schon einige Bonbons liegen. Um es zu füllen, **legst du nur die fehlenden dazu**. Bei fester Temperatur zählt das Produkt <InlineMath math="pV" /> die Luft, also müssen die Pumpstöße nur den fehlenden Teil liefern.
+
+> Bei konstanter Temperatur misst das Produkt aus Druck und Volumen die Luftmenge, und ein Gas mit festem Volumen hat einen Druck proportional zu seiner Kelvin-Temperatur.
+
+## Die Luft zählen
+
+Der Ball muss von <InlineMath math="500" /> auf <InlineMath math="800\text{ kPa L}" />, und **jeder Stoß bringt <InlineMath math="20\text{ kPa L}" />**, was den Ball um <InlineMath math="4\text{ kPa}" /> anhebt.
+
+<BlockMath math="n=\frac{(160-100)\times5{,}0}{100\times0{,}20}=\frac{300}{20}=15" />
+
+## Der letzte Stoß beginnt mit Zusammendrücken
+
+Nach vierzehn Stößen hat der Ball <InlineMath math="156\text{ kPa}" />, also **muss die Luft im Zylinder erst zusammengedrückt werden**, von <InlineMath math="100" /> auf <InlineMath math="156\text{ kPa}" />, bevor das Ventil öffnet.
 
 <BlockMath math="\begin{aligned}
-n&=\frac{(160-100)\times5{,}0}{100\times0{,}20}=\frac{300}{20}=15\\
-\ell&=30\times\frac{100}{156}=19{,}2\text{ cm},\qquad 30-19{,}2=10{,}8\text{ cm}
+p_{14}&=100+14\times4=156\text{ kPa}\\
+\ell&=30\times\frac{100}{156}=19{,}2\text{ cm}\\
+x&=30-19{,}2=10{,}8\text{ cm}
 \end{aligned}" />
 
-# Oben auf dem kalten Platz
+## Oben auf dem kalten Platz
 
-Ein Luftballon, den du aus einem warmen Zimmer in ein kaltes Auto trägst, wird etwas schlaff. Bei festem Volumen folgt der Druck im Ball seiner Temperatur in Kelvin, <InlineMath math="160\times270/300=144\text{ kPa}" />. Mit <InlineMath math="27" /> und <InlineMath math="-3" /> in Grad Celsius käme in diesem Verhältnis sogar ein negativer Druck heraus. Die Pumpe saugt jetzt dünnere Luft an, also bringt jeder Stoß nur <InlineMath math="90\times0{,}20=18\text{ kPa L}" />, ein Anstieg um <InlineMath math="3{,}6\text{ kPa}" />. **Vier Stöße erreichen nur <InlineMath math="158{,}4\text{ kPa}" />, also braucht der Ball <InlineMath math="5" /> Stöße**. Wer für die Pumpenluft bei <InlineMath math="100\text{ kPa}" /> bleibt, erhält genau <InlineMath math="4" /> Stöße, aber die Bergluft füllt den Zylinder nicht so dicht.
+Bei festem Volumen folgt der Druck des Balls seiner **Kelvin-Temperatur**, und die Pumpe saugt jetzt dünnere Luft an.
+
+<BlockMath math="\begin{aligned}
+p&=160\times\frac{270}{300}=144\text{ kPa}\\
+\Delta p&=\frac{90\times0{,}20}{5{,}0}=3{,}6\text{ kPa pro Stoß}\\
+n&=\frac{160-144}{3{,}6}=4{,}4\ \Rightarrow\ 5\text{ Stöße}
+\end{aligned}" />
+
+Das Diagramm unten verfolgt den Druck im Ball Stoß für Stoß auf dem Berg. Suche den ersten Stoß, bei dem jede Linie das Ziel überschreitet.
 
 <Chart
   title={<>Druck im Ball auf dem Bergplatz, Stoß für Stoß</>}
@@ -26,3 +51,15 @@ Ein Luftballon, den du aus einem warmen Zimmer in ein kaltes Auto trägst, wird 
   ]}
   valueLabel="Druck (kPa)"
 />
+
+Die Linie für die Bergluft erreicht nach vier Stößen nur <InlineMath math="158{,}4\text{ kPa}" /> und überschreitet das Ziel beim fünften. **Nur die Linie für Luft mit <InlineMath math="100\text{ kPa}" />** schafft es einen Stoß früher, und diese Luft gibt es auf dem Berg nicht.
+
+## Vorhandene Luft und dünnere Luft
+
+- Die Zahl von <InlineMath math="40" /> Stößen **vergisst die Luft, die schon im Ball ist**, als wäre er anfangs leer.
+- Der Weg <InlineMath math="19{,}2\text{ cm}" /> ist die Luftsäule, die noch im Zylinder steht, nicht der Weg des Kolbens.
+- Nur <InlineMath math="4" /> Stöße auf dem Berg behalten <InlineMath math="100\text{ kPa}" /> für die Pumpenluft bei, obwohl die dünne Bergluft den Zylinder weniger dicht füllt.
+
+# Antwort
+
+Der Ball braucht **<InlineMath math="15" /> Stöße, der Kolben bewegt sich beim letzten Stoß <InlineMath math="10{,}8\text{ cm}" />, bevor Luft einströmt, und auf dem Bergplatz sind mindestens <InlineMath math="5" /> Stöße nötig**.

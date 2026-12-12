@@ -1,31 +1,38 @@
-# Zuerst den Nulleffekt abziehen
+# Gegeben
 
-Der Zähler erfasst auch die Untergrundstrahlung, und die zerfällt nicht. **Nur die Zählrate der Probe halbiert sich in jeder Halbwertszeit**, also ziehst du den Untergrund zuerst von beiden Messwerten ab.
+Ein Geiger-Müller-Zählrohr misst einen **Nulleffekt von <InlineMath math="20" /> Impulsen pro Minute**. Mit der Probe davor misst es <InlineMath math="520" /> Impulse pro Minute und **<InlineMath math="12\text{ Stunden}" /> später <InlineMath math="145" /> Impulse pro Minute**.
 
-Starte das Labor. Zieh zuerst den Nulleffekt von beiden Messwerten ab und zähle dann, wie oft sich die Zählrate der Probe selbst von <InlineMath math="500" /> bis <InlineMath math="125" /> halbiert.
+# Gesucht
 
-<HalfLifeCounterLab
-  title={<>Zählrate nur der Probe</>}
-  description={<>Nulleffekt <InlineMath math="20\text{ Impulse min}^{-1}" />, dann <InlineMath math="520" /> und <InlineMath math="12\text{ Stunden}" /> später <InlineMath math="145\text{ Impulse min}^{-1}" />.</>}
-  labels={{
-    end: <>Zählrate der Probe nach <InlineMath math="12\text{ Stunden}" /></>,
-    halfLife: <>Halbwertszeit</>,
-    start: <>Zählrate der Probe am Anfang</>,
-    viewLabel: "Ein Geiger-Müller-Zählrohr und eine Probe",
-  }}
-  background={20}
-  first={520}
-  later={145}
-  time={12}
-/>
+Die Halbwertszeit der radioaktiven Probe.
+
+# Lösung
+
+Eine Küchenwaage mit einer leeren Schüssel darauf zeigt nicht null, also **tarierst du die Waage**, bevor du das Mehl einfüllst. Ein Zählrohr funktioniert genauso, der Nulleffekt spielt dabei die Rolle der Schüssel.
+
+> Nur die Zählrate der Probe halbiert sich in jeder Halbwertszeit, ziehe den Nulleffekt also von jeder Messung ab, bevor du die Halbierungen zählst.
+
+## Den Nulleffekt abziehen
+
+Zieh von beiden Messungen <InlineMath math="20" /> Impulse pro Minute ab, dann erhältst du **die Zählrate der Probe allein**.
 
 <BlockMath math="\begin{aligned}
 \text{Start: }&520-20=500\text{ Impulse pro Minute}\\
-\text{nach }12\text{ Stunden: }&145-20=125\text{ Impulse pro Minute}\\
-500\to250\to125:\ &2\text{ Halbwertszeiten}\ \Rightarrow\ T_{1/2}=\frac{12}{2}=6{,}0\text{ Stunden}
+\text{nach }12\text{ Stunden: }&145-20=125\text{ Impulse pro Minute}
 \end{aligned}" />
 
-Trag beide Zählraten über der Zeit ein. Die gemessene Kurve flacht zum Nulleffekt von <InlineMath math="20" /> Impulsen pro Minute hin ab, während die korrigierte Kurve sich alle <InlineMath math="6{,}0" /> Stunden halbiert.
+Die Zählrate der Probe allein sinkt von <InlineMath math="500" /> auf <InlineMath math="125" /> Impulse pro Minute.
+
+## Die Halbwertszeiten zählen
+
+Halbiere <InlineMath math="500" />, bis du bei <InlineMath math="125" /> ankommst, und verteile dann die <InlineMath math="12\text{ Stunden}" /> **gleichmäßig auf die Halbierungen**.
+
+<BlockMath math="\begin{aligned}
+500\to250\to125&:\ 2\text{ Halbwertszeiten}\\
+T_{1/2}&=\frac{12}{2}=6{,}0\text{ Stunden}
+\end{aligned}" />
+
+Das Diagramm unten zeigt beide Zählraten über der Zeit. Vergleiche die gemessene Kurve mit der korrigierten.
 
 <MathVisual
   title={<>Zählrate mit und ohne Nulleffekt</>}
@@ -63,10 +70,33 @@ Trag beide Zählraten über der Zeit ein. Die gemessene Kurve flacht zum Nulleff
   }}
 />
 
-Das Verhältnis ist genau <InlineMath math="\tfrac{125}{500}=\tfrac14" />, in <InlineMath math="12" /> Stunden vergehen also zwei Halbwertszeiten. Die Halbwertszeit der Probe beträgt also <InlineMath math="6{,}0" /> Stunden.
+Die gemessene Kurve flacht beim Nulleffekt von <InlineMath math="20" /> Impulsen pro Minute ab, während sich die korrigierte Kurve alle <InlineMath math="6{,}0\text{ Stunden}" /> halbiert.
 
-# Warum die anderen Antworten falsch sind
+Starte das Labor unten und beobachte die Zählrate der Probe, sobald der Nulleffekt abgezogen ist.
 
-- <InlineMath math="6{,}5" /> Stunden nutzt die Rohwerte <InlineMath math="520" /> und <InlineMath math="145" />, die **den Untergrund noch enthalten**, sodass das Verhältnis kein Viertel ist.
-- <InlineMath math="24" /> Stunden multipliziert <InlineMath math="12" /> Stunden mit der Zahl der Halbwertszeiten, statt zu teilen.
-- <InlineMath math="3{,}0" /> Stunden nimmt vier Halbwertszeiten an, als wäre die Rate auf ein Sechzehntel gefallen.
+<HalfLifeCounterLab
+  title={<>Zählrate nur der Probe</>}
+  description={<>Nulleffekt <InlineMath math="20\text{ Impulse min}^{-1}" />, dann <InlineMath math="520" /> und <InlineMath math="12\text{ Stunden}" /> später <InlineMath math="145\text{ Impulse min}^{-1}" />.</>}
+  labels={{
+    end: <>Zählrate der Probe nach <InlineMath math="12\text{ Stunden}" /></>,
+    halfLife: <>Halbwertszeit</>,
+    start: <>Zählrate der Probe am Anfang</>,
+    viewLabel: "Ein Geiger-Müller-Zählrohr und eine Probe",
+  }}
+  background={20}
+  first={520}
+  later={145}
+  time={12}
+/>
+
+Die Zählrate der Probe sinkt in <InlineMath math="12\text{ Stunden}" /> von <InlineMath math="500" /> auf <InlineMath math="125" /> Impulse pro Minute, also um zwei Halbwertszeiten von je <InlineMath math="6{,}0\text{ Stunden}" />.
+
+## Fehler mit den Rohwerten
+
+- <InlineMath math="6{,}5\text{ Stunden}" /> nutzt die Rohwerte <InlineMath math="520" /> und <InlineMath math="145" />, die **den Nulleffekt noch enthalten**, also ist das Verhältnis kein Viertel.
+- <InlineMath math="24\text{ Stunden}" /> multipliziert <InlineMath math="12\text{ Stunden}" /> mit der Zahl der Halbwertszeiten, statt durch sie zu teilen.
+- <InlineMath math="3{,}0\text{ Stunden}" /> nimmt vier Halbwertszeiten an, als wäre die Zählrate auf ein Sechzehntel gefallen.
+
+# Antwort
+
+Die Probe hat **eine Halbwertszeit von <InlineMath math="6{,}0\text{ Stunden}" />**.

@@ -1,0 +1,152 @@
+export const metadata = {
+  title: "Molares Gasvolumen und Konzentration",
+  description:
+    "Nutze das molare Volumen von Gasen bei Norm und Raumbedingungen, vergleiche Gasvolumen in Reaktionen und berechne Konzentration und Verdünnung.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Stoffmenge, chemische Formeln und Reaktionsgleichungen",
+};
+
+## Molares Volumen von Gasen
+
+Gasmoleküle fliegen mit riesigen leeren Abständen umher, sodass die Eigengröße einzelner Moleküle kaum ins Gewicht fällt. Daher füllt bei gleicher Temperatur und gleichem Druck ein Mol **jedes Gases** genau dasselbe Volumen. Diese Konstante heißt **molares Volumen** <InlineMath math="V_m" />: <InlineMath math="22{,}4\ \text{dm}^3\text{ mol}^{-1}" /> bei Normbedingungen (STP) und <InlineMath math="24{,}0\ \text{dm}^3\text{ mol}^{-1}" /> bei Raumbedingungen (RTP).
+
+Das molare Volumen gilt **nur für Gase**, niemals für Feststoffe oder Flüssigkeiten, deren Teilchen dicht gepackt liegen. Wechsel unten im Gaszylinder zwischen STP und RTP und verändere die Stoffmenge, um den Kolben steigen zu sehen.
+
+<AvogadroGasVolumeLab
+  title={<>Molares Gasvolumen im Zylinder mit beweglichem Kolben</>}
+  description={
+    <>
+      Wechsel zwischen STP und RTP und verändere die Stoffmenge des Gases.
+      Beobachte, wie der Kolben gleichmäßig steigt, sobald mehr Gasteilchen im
+      Zylinder sind.
+    </>
+  }
+  conditions={["stp", "rtp"]}
+  moles={{ min: 0.25, max: 4, value: 1 }}
+  labels={{
+    condition: "Gasbedingung wählen",
+    conditions: {
+      stp: {
+        molarVolume: <InlineMath math="22{,}4\ \mathrm{dm^3\,mol^{-1}}" />,
+        name: "STP",
+      },
+      rtp: {
+        molarVolume: <InlineMath math="24{,}0\ \mathrm{dm^3\,mol^{-1}}" />,
+        name: "RTP",
+      },
+    },
+    gasVolume: <>Gasvolumen <InlineMath math="V" /></>,
+    moles: "Stoffmenge",
+    particleCount: <>Teilchenzahl <InlineMath math="N" /></>,
+    parts: {
+      piston: "Beweglicher Kolben",
+      cylinder: "Skalierter Zylinder",
+      gasParticles: "Gasteilchen",
+      volumeScale: "Volumenskala",
+      thermometer: "Thermometer",
+    },
+    view: "Avogadro-Gasvolumenzylinder",
+  }}
+/>
+
+Ob der Zylinder leichten Wasserstoff oder schweres Kohlenstoffdioxid enthält: Bei <InlineMath math="1\ \text{mol}" /> hebt sich der Kolben unter jeder Temperatur genau bis zur selben Marke.
+
+## Volumen und Masse zugleich
+
+Vergleich beide Geraden direkt im Koordinatensystem unten. Beide beginnen im Ursprung, und die wärmere Gerade für Raumbedingungen steigt **etwas steiler** an als die Gerade für Normbedingungen.
+
+<MathVisual
+  title={<>Gasvolumen gegen Stoffmenge</>}
+  description={
+    <>
+      Die obere Gerade zeigt <InlineMath math="V = 24n" /> bei Raumbedingungen
+      und die untere <InlineMath math="V = 22{,}4n" /> bei Normbedingungen, mit{" "}
+      <InlineMath math="V" /> in Litern.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 2.2 }, y: { min: 0, max: 52 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "n", min: 0, max: 2, value: 0.25, step: 0.05, label: "n" },
+    ],
+    objects: [
+      { id: "room", kind: "function", appearance: "primary", formula: "24x", domain: { min: 0, max: 2 } },
+      { id: "standard", kind: "function", appearance: "secondary", formula: "22.4x", domain: { min: 0, max: 2 } },
+      { id: "now", kind: "marker", x: "n", y: "24n", appearance: "warning" },
+    ],
+    labels: [
+      { key: "room", objectId: "room", at: { x: 2, y: 48 }, placement: "left" },
+      { key: "standard", objectId: "standard", at: { x: 2, y: 44.8 }, placement: "below-left" },
+    ],
+    readouts: [
+      { key: "room-volume", formula: "24n" },
+      { key: "standard-volume", formula: "22.4n" },
+    ],
+  }}
+  labels={{
+    n: <>Stoffmenge <InlineMath math="n" /></>,
+    room: <>Raumbedingungen</>,
+    standard: <>Normbedingungen</>,
+    "room-volume": <>Volumen bei Raumbedingungen in L</>,
+    "standard-volume": <>Volumen bei Normbedingungen in L</>,
+  }}
+/>
+
+Prüf einen Punkt auf der Geraden für <InlineMath math="n = 0{,}25\ \text{mol}" /> Kohlenstoffdioxid bei Raumbedingungen. Multipliziere die Stoffmenge mit dem molaren Volumen für den Raumbedarf und mit der molaren Masse für das Gewicht:
+
+<MathContainer>
+<BlockMath math="V = nV_m = 0{,}25 \cdot 24 = 6{,}0\ \text{L}" />
+<BlockMath math="m = nM = 0{,}25 \cdot 44 = 11\ \text{g}" />
+</MathContainer>
+
+Die Anzeige im Modell trifft genau <InlineMath math="6{,}0\ \text{L}" /> und verknüpft Gasvolumen und Masse sauber über die Stoffmenge.
+
+## Gleiche Gasvolumen
+
+Weil ein Mol jedes Gases dasselbe Volumen einnimmt, **reagieren Gasvolumen im selben Verhältnis wie die Stoffmengen**, solange Temperatur und Druck gleich sind. Bei der Ammoniaksynthese gilt:
+
+<BlockMath math="\mathrm{N_2(g)} + 3\mathrm{H_2(g)} \rightarrow 2\mathrm{NH_3(g)}" />
+
+Also brauchen <InlineMath math="10\ \text{mL}" /> Stickstoff <InlineMath math="30\ \text{mL}" /> Wasserstoff und bilden <InlineMath math="20\ \text{mL}" /> Ammoniak. Das molare Volumen kürzt sich heraus, deshalb kannst du die Gasvolumen direkt vergleichen.
+
+Dieselbe Abkürzung gilt für die Verbrennung von Methan:
+
+<BlockMath math="\mathrm{CH_4} + 2\mathrm{O_2} \rightarrow \mathrm{CO_2} + 2\mathrm{H_2O}" />
+
+Bei Raumtemperatur kondensiert das Wasser zu einer Flüssigkeit. Deshalb verbrauchen <InlineMath math="50\ \text{mL}" /> Methan <InlineMath math="100\ \text{mL}" /> Sauerstoff, und übrig bleiben nur <InlineMath math="50\ \text{mL}" /> Kohlenstoffdioxid als Gas.
+
+## Konzentration von Lösungen
+
+Bei gelösten Stoffen kommt die Stoffmenge aus der **Konzentration**, der Stoffmenge des gelösten Stoffs in jedem Liter Lösung. Dabei steht <InlineMath math="c" /> in <InlineMath math="\text{mol/L}" />, und <InlineMath math="V" /> muss in <InlineMath math="\text{L}" /> stehen. Teile ein Volumen in <InlineMath math="\text{mL}" /> also zuerst durch <InlineMath math="1000" />:
+
+<BlockMath math="c = \frac{n}{V}" />
+
+### Eine Lösung ansetzen
+
+Löse <InlineMath math="4{,}0\ \text{g}" /> Natriumhydroxid, <InlineMath math="\mathrm{NaOH}" /> mit <InlineMath math="M = 40\ \text{g/mol}" />, und fülle die Lösung auf <InlineMath math="250\ \text{mL}" /> auf:
+
+<MathContainer>
+<BlockMath math="n = \frac{4{,}0}{40} = 0{,}10\ \text{mol}" />
+<BlockMath math="c = \frac{0{,}10}{0{,}250} = 0{,}40\ \text{mol/L}" />
+</MathContainer>
+
+Multiplizierst du mit der molaren Masse <InlineMath math="40" />, hat dieselbe Lösung eine **Massenkonzentration** von <InlineMath math="16\ \text{g/L}" />.
+
+Setze eine solche Lösung im **Messkolben** an: Löse den Feststoff zuerst in wenig Wasser, gieß ihn in den Kolben und füll dann genau bis zur Markierung auf, damit das Endvolumen exakt bekannt ist.
+
+### Eine Lösung verdünnen
+
+Wasser ändert das Volumen, aber **nicht die Stoffmenge** des gelösten Stoffs. Vor und nach dem Verdünnen ist die Stoffmenge also gleich:
+
+<BlockMath math="c_1 V_1 = c_2 V_2" />
+
+Verdünne <InlineMath math="25{,}0\ \text{mL}" /> Salzsäure mit <InlineMath math="c = 2{,}0\ \text{mol/L}" /> auf <InlineMath math="250\ \text{mL}" />:
+
+<BlockMath math="c_2 = \frac{2{,}0 \cdot 25{,}0}{250} = 0{,}20\ \text{mol/L}" />
+
+Das zehnfache Volumen ergibt ein Zehntel der Konzentration. Eine Stammlösung reicht deshalb für viele Versuche, denn ein abgemessener Teil, im Messkolben verdünnt, liefert jede schwächere Konzentration, die du brauchst.
+
+> Das molare Volumen gilt nur für Gase. Bei gelösten Stoffen bestimmst du die Stoffmenge über Konzentration und Volumen.

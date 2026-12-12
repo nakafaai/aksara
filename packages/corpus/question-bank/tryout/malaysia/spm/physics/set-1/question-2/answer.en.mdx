@@ -1,8 +1,27 @@
-# The true equation of the line
+# Given
 
-The period depends on the effective length to the centre of the bob, which is <InlineMath math="l+r" /> with <InlineMath math="r=0.010\text{ m}" />. So the data really follow
+The student measures the length <InlineMath math="l" /> to the **top of the bob**, so every length is short of the effective length by the radius <InlineMath math="r=1.0\text{ cm}" />, which is <InlineMath math="0.010\text{ m}" />. The graph of <InlineMath math="T^2" /> against <InlineMath math="l" /> is a straight line with a **gradient of <InlineMath math="4.0\text{ s}^2\text{ m}^{-1}" />**.
 
-Switch the lab between measuring to the top and to the centre of the bob. The line only slides along, so its gradient and the value of g stay the same.
+# Asked
+
+Which of the statements I to IV about the value of <InlineMath math="g" />, the gradient and the two intercepts are correct.
+
+# Solution
+
+Picture weighing yourself every week on a scale that always reads one kilogram short. Every single reading is wrong by the same amount, yet the change from one week to the next **stays exactly right**.
+
+> On a straight line graph the gradient carries the physics and the intercept carries any constant error. A length error that is the same for every reading slides the line sideways but never changes its gradient.
+
+## The true straight line
+
+The period depends on the effective length to the centre of the bob, which is <InlineMath math="l+r" />. Put it into the pendulum formula and square both sides.
+
+<BlockMath math="\begin{aligned}
+T &= 2\pi\sqrt{\frac{l+r}{g}}\\
+T^2 &= \frac{4\pi^2}{g}\,l+\frac{4\pi^2}{g}\,r
+\end{aligned}" />
+
+The gradient is the number in front of <InlineMath math="l" />, and **the radius appears only in the constant term**. Switch the lab between measuring to the top and to the centre of the bob, and watch the gradient and both intercepts.
 
 <PendulumGraphLab
   title={<>Where the length is measured to</>}
@@ -19,11 +38,19 @@ Switch the lab between measuring to the top and to the centre of the bob. The li
   radius={0.01}
 />
 
-<BlockMath math="T^2=\frac{4\pi^2}{g}\,l+\frac{4\pi^2}{g}\,r" />
+The line slides sideways by <InlineMath math="0.010\text{ m}" /> when you switch, while its gradient and the value of <InlineMath math="g" /> stay the same. Only the two intercepts change.
 
-This is a straight line with gradient <InlineMath math="\dfrac{4\pi^2}{g}" /> and a positive intercept of <InlineMath math="\dfrac{4\pi^2}{g}r" /> on the <InlineMath math="T^2" /> axis. **The length error only shifts the line**, it does not change the slope.
+## Value of g and the two intercepts
 
-Draw both lines on the same axes. The measured data and the line you would get by measuring to the centre are parallel, one shifted <InlineMath math="1.0\text{ cm}" /> to the left of the other, so you can read every statement off this picture.
+Use the gradient for <InlineMath math="g" /> and the constant term for the cuts on each axis.
+
+<BlockMath math="\begin{aligned}
+g &= \frac{4\pi^2}{4.0} = 9.87\text{ m s}^{-2} \approx 9.9\text{ m s}^{-2}\\
+T^2(l=0) &= 4.0\times0.010 = 0.040\text{ s}^2\\
+T^2=0\ \Rightarrow\ l &= -r = -0.010\text{ m}
+\end{aligned}" />
+
+The graph below draws the measured line beside the line for lengths measured to the centre. Look at where each line meets the two axes.
 
 <MathVisual
   title={<>Two parallel lines of <InlineMath math="T^2" /> against <InlineMath math="l" /></>}
@@ -53,10 +80,21 @@ Draw both lines on the same axes. The measured data and the line you would get b
   }}
 />
 
-Now judge each statement. Statement I is correct because <InlineMath math="g=\dfrac{4\pi^2}{4.0}\approx9.87\text{ m s}^{-2}" /> and the gradient does not contain <InlineMath math="r" />. Statement II is correct because the intercept is <InlineMath math="4.0\times0.010=0.040\text{ s}^2" />. Statement III is wrong: measuring to the centre only shifts the line left by <InlineMath math="r" />, and the gradient stays <InlineMath math="4.0\text{ s}^2\text{ m}^{-1}" />. Statement IV is correct because <InlineMath math="T^2=0" /> when <InlineMath math="l+r=0" />, that is, at <InlineMath math="l=-0.010\text{ m}" />. So I, II and IV are correct.
+The measured line cuts the <InlineMath math="T^2" /> axis **above the origin** at <InlineMath math="0.040\text{ s}^2" /> and the <InlineMath math="l" /> axis at <InlineMath math="-0.010\text{ m}" />. The line for the centre runs parallel to it through the origin, <InlineMath math="0.010\text{ m}" /> to the right.
 
-# Why the other options are wrong
+## Judging the four statements
 
-- I and II only misses statement IV, usually because the intercept on the <InlineMath math="l" /> axis is taken as positive.
-- II, III and IV assumes the length error changes the gradient, but the gradient **depends on <InlineMath math="g" /> alone**.
-- I, II, III and IV also accepts the wrong statement III.
+- Statement I is correct, since <InlineMath math="g\approx9.9\text{ m s}^{-2}" /> and **the gradient contains no <InlineMath math="r" />**.
+- Statement II is correct, since the line cuts the <InlineMath math="T^2" /> axis at <InlineMath math="+0.040\text{ s}^2" />.
+- Statement III is wrong, since measuring to the centre only moves the line <InlineMath math="0.010\text{ m}" /> to the right and the gradient stays <InlineMath math="4.0\text{ s}^2\text{ m}^{-1}" />.
+- Statement IV is correct, since <InlineMath math="T^2=0" /> where <InlineMath math="l+r=0" />, which is at <InlineMath math="l=-0.010\text{ m}" />.
+
+## Choices that misread a shifted line
+
+- I and II only leaves out statement IV, usually because the cut on the <InlineMath math="l" /> axis is taken as positive, but the line meets that axis **at a negative length**.
+- II, III and IV only assumes the length error changes the gradient, yet the gradient depends on <InlineMath math="g" /> alone, so statement I holds.
+- I, II, III and IV also accepts statement III, but a constant length error never tilts the line.
+
+# Answer
+
+The correct statements are **I, II and IV**, because the gradient still gives <InlineMath math="g\approx9.9\text{ m s}^{-2}" /> while the <InlineMath math="1.0\text{ cm}" /> length error only shifts the line.

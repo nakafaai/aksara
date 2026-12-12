@@ -1,33 +1,49 @@
-Soal ini meminta banyak tiket dalam pesanan Fajar. Misalkan pesanan itu berisi <InlineMath math="e" /> tiket *early bird* dan <InlineMath math="r" /> tiket reguler. Kata **memuat kedua jenis tiket** berarti <InlineMath math="e\ge1" /> dan <InlineMath math="r\ge1" />, dan batas pemesanan memberi <InlineMath math="e+r\le9" />.
+# Diketahui
 
-# Persamaan pembayaran
+Tiket *early bird* seharga <InlineMath math="\text{Rp}90{.}000" /> dan tiket reguler seharga <InlineMath math="\text{Rp}150{.}000" />. Setiap kelompok lengkap <InlineMath math="5" /> tiket dalam satu pesanan mendapat potongan <InlineMath math="\text{Rp}90{.}000" />, setiap pesanan dikenai biaya layanan <InlineMath math="\text{Rp}25{.}000" />, dan satu pesanan paling banyak <InlineMath math="9" /> tiket.
 
-Misalkan <InlineMath math="g" /> adalah banyak potongan kelompok. Pembayaran Fajar adalah harga tiket dikurangi potongan, ditambah satu biaya layanan. Supaya angkanya kecil, tulis semua nilai dalam ribuan rupiah.
+Satu pesanan Fajar memuat tiket *early bird* **dan** tiket reguler, dan Fajar membayar <InlineMath math="\text{Rp}745{.}000" /> untuk pesanan itu, sudah termasuk potongan dan biaya layanan.
+
+# Ditanyakan
+
+Banyak tiket dalam pesanan Fajar.
+
+# Penyelesaian
+
+> Kalau banyak potongan bergantung pada banyak tiket, pecah soalnya per kasus potongan dan buang kasus yang hasilnya melanggar syarat kasus itu sendiri.
+
+Pembayaran Fajar bergantung pada tiga bilangan yang belum diketahui, yaitu banyak tiket *early bird*, banyak tiket reguler, dan banyak potongan. **Banyak potongan sendiri ditentukan oleh banyak tiket**, jadi periksa setiap kemungkinan potongan satu per satu.
+
+Misalkan pesanan itu berisi <InlineMath math="e" /> tiket *early bird* dan <InlineMath math="r" /> tiket reguler. Kata **memuat kedua jenis tiket** berarti <InlineMath math="e\ge1" /> dan <InlineMath math="r\ge1" />, dan batas pemesanan memberi <InlineMath math="e+r\le9" />.
+
+## Persamaan pembayaran
+
+Misalkan <InlineMath math="g" /> adalah banyak potongan kelompok. Pembayaran Fajar adalah harga tiket dikurangi potongan, ditambah satu biaya layanan. Dalam rupiah, persamaannya seperti berikut.
 
 <BlockMath math="\begin{aligned}
-90e+150r-90g+25&=745 \\
-90e+150r-90g&=720
+90{.}000e+150{.}000r-90{.}000g+25{.}000&=745{.}000 \\
+90{.}000e+150{.}000r-90{.}000g&=720{.}000
 \end{aligned}" />
 
 Karena <InlineMath math="e+r\le9" />, **pesanan ini paling banyak mendapat satu potongan**. Jadi <InlineMath math="g=0" /> kalau <InlineMath math="e+r\le4" />, dan <InlineMath math="g=1" /> kalau <InlineMath math="5\le e+r\le9" />. Kedua kasus harus dicek.
 
-# Kasus tanpa potongan
+## Kasus tanpa potongan
 
-Kalau <InlineMath math="g=0" />, bagi kedua ruas dengan <InlineMath math="30" />.
+Kalau <InlineMath math="g=0" />, bagi kedua ruas dengan <InlineMath math="30{.}000" />.
 
 <BlockMath math="\begin{aligned}
-90e+150r&=720 \\
+90{.}000e+150{.}000r&=720{.}000 \\
 3e+5r&=24
 \end{aligned}" />
 
 Dengan <InlineMath math="e,r\ge1" />, satu-satunya pasangan bulat adalah <InlineMath math="e=3" /> dan <InlineMath math="r=3" />, sehingga ada <InlineMath math="6" /> tiket. Padahal kasus ini mensyaratkan paling banyak <InlineMath math="4" /> tiket. **Kasus ini bertentangan dengan dirinya sendiri**, jadi dibuang.
 
-# Kasus dengan satu potongan
+## Kasus dengan satu potongan
 
-Kalau <InlineMath math="g=1" />, pindahkan potongannya ke ruas kanan lalu bagi dengan <InlineMath math="30" />.
+Kalau <InlineMath math="g=1" />, pindahkan potongannya ke ruas kanan lalu bagi dengan <InlineMath math="30{.}000" />.
 
 <BlockMath math="\begin{aligned}
-90e+150r&=810 \\
+90{.}000e+150{.}000r&=810{.}000 \\
 3e+5r&=27 \\
 3e&=27-5r
 \end{aligned}" />
@@ -86,11 +102,13 @@ Cek dengan menghitung ulang pembayarannya:
 
 <BlockMath math="4\cdot90{.}000+3\cdot150{.}000-90{.}000+25{.}000=360{.}000+450{.}000-65{.}000=745{.}000" />
 
-# Kenapa pilihan lain salah
+## Jebakan potongan dan jenis tiket
 
 - <InlineMath math="3" /> hanya banyak tiket reguler, belum ditambah tiket *early bird*.
 - <InlineMath math="4" /> hanya banyak tiket *early bird*, belum ditambah tiket reguler.
 - <InlineMath math="6" /> muncul kalau potongan kelompok dilupakan. Pesanan berisi <InlineMath math="6" /> tiket justru **berhak atas satu potongan**, jadi pasangan <InlineMath math="(3,3)" /> sebenarnya membayar <InlineMath math="\text{Rp}655{.}000" />.
 - <InlineMath math="9" /> berasal dari <InlineMath math="9" /> tiket *early bird* saja. Jumlah uangnya cocok, tetapi pesanan itu tidak memuat tiket reguler, padahal soal menyebut kedua jenis tiket ada.
 
-Jadi, banyak tiket dalam pesanan Fajar adalah <InlineMath math="7" />.
+# Jawaban
+
+**Pesanan Fajar berisi <InlineMath math="7" /> tiket**, yaitu <InlineMath math="4" /> tiket *early bird* dan <InlineMath math="3" /> tiket reguler dengan satu potongan kelompok.

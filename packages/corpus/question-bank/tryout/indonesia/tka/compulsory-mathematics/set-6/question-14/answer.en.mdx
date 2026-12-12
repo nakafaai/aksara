@@ -1,6 +1,20 @@
-The question asks for the area of only part of the image: the part above the <InlineMath math="x" />-axis. Knowing the area of the whole image isn't enough, because the axis cuts through it. You need **where the image's vertices really land**.
+# Given
 
-# The image of each vertex
+Trapezoid <InlineMath math="ABCD" /> has vertices <InlineMath math="A(-4,-2)" />, <InlineMath math="B(8,-2)" />, <InlineMath math="C(4,6)" />, and <InlineMath math="D(0,6)" />. **It is dilated about the center <InlineMath math="P(2,2)" /> with scale factor <InlineMath math="-\tfrac{1}{2}" />, and the result is then translated by <InlineMath math="T" />** below.
+
+<BlockMath math="T=\begin{pmatrix}-1\\-3\end{pmatrix}" />
+
+# Asked
+
+The area of the part of the final image above the <InlineMath math="x" />-axis, that is, the part with <InlineMath math="y\ge0" />.
+
+# Solution
+
+> A negative scale factor doesn't just shrink the shape, it also flips it to the other side of the center. So work out where every vertex lands before you cut the area, because the area of the whole image can't tell you which part sits above the axis.
+
+Find the image of each vertex, doing the dilation first and the translation second. **Once the image is in place, cut the trapezoid along the <InlineMath math="x" />-axis** and find the area of the top part.
+
+## The image of each vertex
 
 A dilation with centre <InlineMath math="P" /> and factor <InlineMath math="k" /> sends a point <InlineMath math="X" /> to <InlineMath math="P+k(X-P)" />. In words: take the step from <InlineMath math="P" /> to the point, multiply that step by <InlineMath math="k" />, and start again from <InlineMath math="P" />. A negative factor reverses the step, so the image lands on the far side of <InlineMath math="P" />. **The translation comes after the dilation**, in the order the question gives.
 
@@ -18,7 +32,7 @@ Look at side <InlineMath math="AB" />. The long side started at the bottom, and 
 \text{area of the image}&=\frac{6+2}{2}\cdot4=16=\left(-\tfrac12\right)^2\cdot64
 \end{aligned}" />
 
-# The part above the x-axis
+## The part above the x-axis
 
 The <InlineMath math="x" />-axis lies <InlineMath math="1" /> unit below side <InlineMath math="A''B''" />. Find where the two slanted sides cross it. Side <InlineMath math="B''C''" /> drops <InlineMath math="4" /> units while moving <InlineMath math="2" /> units right, so for every unit it drops it moves <InlineMath math="\frac12" /> to the right. Side <InlineMath math="A''D''" /> moves <InlineMath math="\frac12" /> to the left for every unit it drops.
 
@@ -71,13 +85,21 @@ The part above the <InlineMath math="x" />-axis is a small trapezoid with parall
   }}
 />
 
-Check: the part below the <InlineMath math="x" />-axis has area <InlineMath math="\frac{5+2}{2}\cdot3=10.5" />, and <InlineMath math="5.5+10.5=16" />, **which matches the area of the whole image**.
+**Check with the part below the <InlineMath math="x" />-axis**, a trapezoid with parallel sides <InlineMath math="5" /> and <InlineMath math="2" /> and height <InlineMath math="3" />:
 
-# Why the other options are wrong
+<BlockMath math="\text{area of the lower part}=\frac{5+2}{2}\cdot3=10.5" />
 
-- <InlineMath math="2.5" /> comes from using the factor <InlineMath math="+\frac12" />. Then the image isn't flipped, the long side stays at the bottom, and the part above the axis is only <InlineMath math="\frac{3+2}{2}\cdot1" />.
+The two parts add up to <InlineMath math="5.5+10.5=16" />, which matches the area of the whole image.
+
+## Traps with the negative factor and the order of transformations
+
+The wrong options come from **ignoring the sign of the scale factor, the order of the transformations, or how the area is cut**.
+
+- <InlineMath math="2.5" /> comes from using the factor <InlineMath math="+\frac12" />. Then the image isn't flipped, the long side stays at the bottom, and the part above the axis is only a trapezoid with parallel sides <InlineMath math="3" /> and <InlineMath math="2" /> and height <InlineMath math="1" />.
 - <InlineMath math="4" /> comes from splitting the area <InlineMath math="16" /> by height alone, <InlineMath math="1" /> out of <InlineMath math="4" />. The trapezoid is widest at the top, so **the top strip holds more than a quarter of the area**.
 - <InlineMath math="10.5" /> comes from cutting the original trapezoid at the <InlineMath math="x" />-axis and multiplying that area by <InlineMath math="\frac14" />. Because the shape flips, the original part above the axis turns into the image's part below the axis.
 - <InlineMath math="16" /> is the area of the whole image, with nothing cut off. You also get it if you translate first, because then the whole image lies above the <InlineMath math="x" />-axis.
 
-So the area of the part of the final image above the <InlineMath math="x" />-axis is <InlineMath math="5.5" /> square units.
+# Answer
+
+**The area of the part of the image above the <InlineMath math="x" />-axis is <InlineMath math="5.5" /> square units**. The final image is a flipped trapezoid with its long side <InlineMath math="6" /> on <InlineMath math="y=1" />, and the axis cuts across it with length <InlineMath math="5" />.

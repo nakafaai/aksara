@@ -1,23 +1,39 @@
+# Diketahui
+
+Barisan geometri <InlineMath math="u_1,u_2,u_3,\ldots" /> terdiri atas **bilangan real**. **Hasil kali empat suku pertamanya <InlineMath math="144" />**, dan jumlah dua suku tengahnya, <InlineMath math="u_2+u_3" />, sama dengan <InlineMath math="1" />.
+
+# Ditanyakan
+
+Nilai jumlah suku pertama dan suku keempat, <InlineMath math="u_1+u_4" />.
+
+# Penyelesaian
+
+> Dalam barisan geometri, suku-suku yang berjarak sama dari tengah punya hasil kali yang sama, bukan jumlah yang sama. Syarat suku real juga penting, karena ia menyingkirkan salah satu tanda hasil kali.
+
 Kamu belum tahu suku pertama maupun rasionya, tetapi kedua data itu bisa diubah menjadi **data tentang suku tengah** <InlineMath math="u_2" /> dan <InlineMath math="u_3" />. Rencananya: ubah hasil kali empat suku menjadi <InlineMath math="u_2u_3" />, periksa tanda yang mungkin, lalu nyatakan <InlineMath math="u_1+u_4" /> dengan <InlineMath math="u_2" /> dan <InlineMath math="u_3" />.
 
-# Hasil kali empat suku
+## Hasil kali empat suku
 
-Dengan suku pertama <InlineMath math="a" /> dan rasio <InlineMath math="r" />, berlaku <InlineMath math="u_1u_4=a\cdot ar^3=a^2r^3" /> dan <InlineMath math="u_2u_3=ar\cdot ar^2=a^2r^3" />. Jadi **suku-suku yang berjarak sama dari tengah punya hasil kali sama**.
+Dengan suku pertama <InlineMath math="a" /> dan rasio <InlineMath math="r" />, hasil kali suku luar dan hasil kali suku tengah ternyata sama.
+
+<BlockMath math="u_1u_4=a\cdot ar^3=a^2r^3,\qquad u_2u_3=ar\cdot ar^2=a^2r^3" />
+
+Jadi **suku-suku yang berjarak sama dari tengah punya hasil kali sama**.
 
 <BlockMath math="\begin{aligned}
 u_1u_2u_3u_4=\left(u_2u_3\right)^2&=144\\
 u_2u_3=12\ \text{atau}\ u_2u_3&=-12
 \end{aligned}" />
 
-# Memeriksa kedua tanda
+## Memeriksa kedua tanda
 
-Bilangan <InlineMath math="u_2" /> dan <InlineMath math="u_3" /> berjumlah <InlineMath math="1" />, jadi keduanya adalah akar <InlineMath math="t^2-t+p=0" /> dengan <InlineMath math="p=u_2u_3" />. Untuk <InlineMath math="p=12" />, diskriminannya <InlineMath math="1-48<0" />, jadi **tidak ada suku real**, dan kemungkinan ini gugur. Untuk <InlineMath math="p=-12" />:
+Bilangan <InlineMath math="u_2" /> dan <InlineMath math="u_3" /> berjumlah <InlineMath math="1" />, jadi keduanya adalah akar persamaan kuadrat dalam <InlineMath math="t" /> dengan jumlah akar <InlineMath math="1" /> dan hasil kali akar <InlineMath math="p=u_2u_3" />. Untuk <InlineMath math="p=12" />, diskriminannya <InlineMath math="1-48<0" />, jadi **tidak ada suku real**, dan kemungkinan ini gugur. Untuk <InlineMath math="p=-12" />:
 
 <BlockMath math="t^2-t-12=(t-4)(t+3)=0" />
 
 Jadi <InlineMath math="\{u_2,u_3\}=\{4,-3\}" />, dalam urutan mana pun. Rasionya negatif.
 
-# Menghitung jumlah suku luar
+## Menghitung jumlah suku luar
 
 Dalam barisan geometri, suku tengah dari tiga suku berurutan adalah rata-rata geometrinya, jadi <InlineMath math="u_1u_3=u_2^2" /> dan <InlineMath math="u_2u_4=u_3^2" />. Dari situ <InlineMath math="u_1=\tfrac{u_2^2}{u_3}" /> dan <InlineMath math="u_4=\tfrac{u_3^2}{u_2}" />. Pakai identitas jumlah pangkat tiga supaya **kedua urutan langsung tercakup**.
 
@@ -26,7 +42,14 @@ u_1+u_4&=\frac{u_2^3+u_3^3}{u_2u_3}=\frac{\left(u_2+u_3\right)^3-3u_2u_3\left(u_
 &=\frac{1^3-3(-12)(1)}{-12}=\frac{37}{-12}=-\frac{37}{12}
 \end{aligned}" />
 
-Cek dengan barisan nyata. Untuk <InlineMath math="u_2=4" /> dan <InlineMath math="u_3=-3" />, rasionya <InlineMath math="-\tfrac34" />, sehingga <InlineMath math="u_1=-\tfrac{16}{3}" /> dan <InlineMath math="u_4=\tfrac94" />. Jumlahnya <InlineMath math="-\tfrac{64}{12}+\tfrac{27}{12}=-\tfrac{37}{12}" />, dan hasil kalinya <InlineMath math="\left(-\tfrac{16}{3}\right)(4)(-3)\left(\tfrac94\right)=144" />. Urutan sebaliknya, <InlineMath math="u_2=-3" /> dan <InlineMath math="u_3=4" />, hanya menukar <InlineMath math="u_1" /> dengan <InlineMath math="u_4" />, jadi jumlahnya sama.
+Cek dengan barisan nyata. Untuk <InlineMath math="u_2=4" /> dan <InlineMath math="u_3=-3" />, rasionya <InlineMath math="-\tfrac34" />, sehingga <InlineMath math="u_1=-\tfrac{16}{3}" /> dan <InlineMath math="u_4=\tfrac94" />. Jumlah suku luar dan hasil kali keempat suku itu cocok dengan perhitungan dan dengan soal.
+
+<BlockMath math="\begin{aligned}
+u_1+u_4&=-\frac{64}{12}+\frac{27}{12}=-\frac{37}{12}\\
+u_1u_2u_3u_4&=\left(-\frac{16}{3}\right)(4)(-3)\left(\frac94\right)=144
+\end{aligned}" />
+
+Urutan sebaliknya, <InlineMath math="u_2=-3" /> dan <InlineMath math="u_3=4" />, hanya menukar <InlineMath math="u_1" /> dengan <InlineMath math="u_4" />, jadi jumlahnya sama.
 
 Grafik barisan contoh itu memperlihatkan pola tandanya. Rasio negatif membuat tanda suku **berganti-ganti**, jadi suku luar <InlineMath math="u_1" /> dan <InlineMath math="u_4" /> juga berlawanan tanda, dan jumlahnya tidak sama dengan <InlineMath math="u_2+u_3=1" />.
 
@@ -42,11 +65,15 @@ Grafik barisan contoh itu memperlihatkan pola tandanya. Rasio negatif membuat ta
   valueLabel="Nilai suku"
 />
 
-# Jebakan pada pilihan lain
+Batang suku luar pada gambar berlawanan arah dan tidak seimbang, karena <InlineMath math="-\tfrac{16}{3}" /> jauh lebih panjang daripada <InlineMath math="\tfrac94" />. Itulah sebabnya jumlahnya negatif, <InlineMath math="-\tfrac{37}{12}" />, padahal batang suku tengah berjumlah positif.
+
+## Jebakan pada pilihan lain
 
 - <InlineMath math="-\tfrac{35}{12}" /> memakai <InlineMath math="u_2u_3=12" />, padahal kemungkinan itu tidak menghasilkan suku real.
-- <InlineMath math="-\tfrac{1}{12}" /> menganggap <InlineMath math="u_2^3+u_3^3=\left(u_2+u_3\right)^3" />, sehingga suku <InlineMath math="-3u_2u_3\left(u_2+u_3\right)" /> hilang.
-- <InlineMath math="1" /> mengira <InlineMath math="u_1+u_4=u_2+u_3" />. Yang sama hanyalah **hasil kalinya, bukan jumlahnya**.
+- <InlineMath math="-\tfrac{1}{12}" /> menganggap <InlineMath math="u_2^3+u_3^3" /> sama dengan <InlineMath math="\left(u_2+u_3\right)^3" />, sehingga suku <InlineMath math="-3u_2u_3\left(u_2+u_3\right)" /> hilang.
+- <InlineMath math="1" /> mengira jumlah suku luar sama dengan jumlah suku tengah. Yang sama hanyalah **hasil kalinya, bukan jumlahnya**.
 - <InlineMath math="\tfrac{37}{12}" /> lupa bahwa penyebut <InlineMath math="u_2u_3=-12" /> negatif.
 
-Jadi, nilai <InlineMath math="u_1+u_4" /> adalah <InlineMath math="-\tfrac{37}{12}" />.
+# Jawaban
+
+**Jumlah suku pertama dan suku keempat barisan itu adalah <InlineMath math="u_1+u_4=-\tfrac{37}{12}" />**.

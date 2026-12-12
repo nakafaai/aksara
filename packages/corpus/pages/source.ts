@@ -3,6 +3,7 @@ import {
   GitCommitShaSchema,
 } from "@nakafa/aksara-contracts/ids";
 import { Effect, FileSystem, Path, Schema } from "effect";
+import { marketingPageSources } from "#corpus/pages/marketing";
 import type { PageEntry } from "#corpus/pages/registry";
 import type { PageSourceInput } from "#corpus/pages/schema";
 import { definePageSource, PageSourceSchema } from "#corpus/pages/schema";
@@ -86,6 +87,7 @@ const pageSourceInputs: readonly PageSourceInput[] = [
     },
     sourceRoot: "pages/terms",
   },
+  ...marketingPageSources,
 ];
 
 /** An injected public page source catalog failed strict decoding. */

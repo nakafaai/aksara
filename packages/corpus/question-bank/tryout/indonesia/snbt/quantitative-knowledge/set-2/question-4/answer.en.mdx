@@ -1,6 +1,22 @@
-The expression <InlineMath math="S(x)=|x-2|+|x+7|" /> is **the sum of the distances** from <InlineMath math="x" /> to <InlineMath math="2" /> and to <InlineMath math="-7" /> on the number line. The plan: write <InlineMath math="S(x)" /> without absolute values, find the solution set for each <InlineMath math="k" />, count its integers, and then find the <InlineMath math="k" /> that give exactly <InlineMath math="20" />.
+# Given
 
-# The shape of the distance function
+The parameter <InlineMath math="k" /> is an integer, and the inequality below is applied to integers <InlineMath math="x" />.
+
+<BlockMath math="|x-2|+|x+7|\le k" />
+
+The condition is that **exactly <InlineMath math="20" /> integers <InlineMath math="x" />** satisfy the inequality, no more and no fewer.
+
+# Asked
+
+The sum of all values of <InlineMath math="k" /> for which exactly <InlineMath math="20" /> integers satisfy the inequality.
+
+# Solution
+
+> How many integers an interval of length <InlineMath math="k" /> holds depends on whether its endpoints are integers. That's why two consecutive values of <InlineMath math="k" /> can produce the same count.
+
+The left side, called <InlineMath math="S(x)" /> from now on, is **the sum of the distances** from <InlineMath math="x" /> to <InlineMath math="2" /> and to <InlineMath math="-7" /> on the number line. The plan: write <InlineMath math="S(x)" /> without absolute values, find the solution set for each <InlineMath math="k" />, count its integers, and then find the <InlineMath math="k" /> that give exactly <InlineMath math="20" />.
+
+## The shape of the distance function
 
 The absolute values change form at <InlineMath math="x=-7" /> and <InlineMath math="x=2" />, so there are three regions.
 
@@ -12,15 +28,15 @@ x\ge2&:\quad S(x)=(x-2)+(x+7)=2x+5
 
 Between <InlineMath math="-7" /> and <InlineMath math="2" />, **the value of <InlineMath math="S(x)" /> stays at <InlineMath math="9" />**, because the two distances always add up to the length of that segment. So <InlineMath math="S(x)\ge9" /> for every <InlineMath math="x" />, and for <InlineMath math="k<9" /> there's no solution.
 
-# The solution set
+## The solution set
 
-For <InlineMath math="k\ge9" />, the whole middle region satisfies the inequality. On the right, <InlineMath math="2x+5\le k" /> gives <InlineMath math="x\le\tfrac{k-5}{2}" />. On the left, <InlineMath math="-2x-5\le k" /> gives <InlineMath math="x\ge-\tfrac{k+5}{2}" />. Together:
+For <InlineMath math="k\ge9" />, the whole middle region satisfies the inequality. On the right, <InlineMath math="2x+5\le k" /> gives <InlineMath math="x\le\tfrac{k-5}{2}" />. On the left, <InlineMath math="-2x-5\le k" /> gives <InlineMath math="-\tfrac{k+5}{2}\le x" />. Together:
 
 <BlockMath math="-\frac{k+5}{2}\le x\le\frac{k-5}{2}" />
 
 This interval is centered at <InlineMath math="-\tfrac52" /> and has length <InlineMath math="k" />. The integers in the middle region, <InlineMath math="-6" /> to <InlineMath math="1" />, **count as solutions too**.
 
-# Counting by parity
+## Counting by parity
 
 How many integers the interval holds depends on **whether its endpoints are integers**, and that's decided by the parity of <InlineMath math="k" />.
 
@@ -62,15 +78,19 @@ The graph of <InlineMath math="S(x)" /> is a bowl with a flat bottom at height <
   }}
 />
 
-# Checking the result
+Both horizontal segments in the picture cover the same integers, <InlineMath math="-12" /> through <InlineMath math="7" />. Going from <InlineMath math="k=19" /> to <InlineMath math="k=20" /> only stretches each end by half a unit, so no new integer enters and the count stays at <InlineMath math="20" />.
 
-For <InlineMath math="k=19" />, the solutions are <InlineMath math="-12\le x\le7" />, which holds <InlineMath math="7-(-12)+1=20" /> integers. For <InlineMath math="k=20" />, the solutions are <InlineMath math="-12.5\le x\le7.5" />, which holds the integers <InlineMath math="-12" /> to <InlineMath math="7" />, again <InlineMath math="20" />. For <InlineMath math="k=21" />, the interval becomes <InlineMath math="-13\le x\le8" /> and holds <InlineMath math="22" /> integers, so **the count jumps from twenty straight to twenty-two**.
+## Checking the result
 
-# Traps in the other options
+For <InlineMath math="k=19" />, the solutions are <InlineMath math="-12\le x\le7" />, which holds the <InlineMath math="20" /> integers from <InlineMath math="-12" /> to <InlineMath math="7" />. For <InlineMath math="k=20" />, the solutions are <InlineMath math="-12.5\le x\le7.5" />, which holds the integers <InlineMath math="-12" /> to <InlineMath math="7" />, again <InlineMath math="20" />. For <InlineMath math="k=21" />, the interval becomes <InlineMath math="-13\le x\le8" /> and holds <InlineMath math="22" /> integers, so **the count jumps from twenty straight to twenty-two**.
+
+## Traps in the other options
 
 - <InlineMath math="19" /> assumes the count is always <InlineMath math="k+1" />, so it misses the even case.
 - <InlineMath math="20" /> assumes the count is always <InlineMath math="k" />, so it misses the odd case.
 - <InlineMath math="55" /> only counts solutions from the two outer regions and **forgets the eight integers in the middle region**. Then exactly <InlineMath math="20" /> integers happen at <InlineMath math="k=27" /> and <InlineMath math="k=28" />.
 - <InlineMath math="60" /> takes <InlineMath math="19\le k\le21" />, but at <InlineMath math="k=21" /> the count is already <InlineMath math="22" />.
 
-So the sum of all possible values of <InlineMath math="k" /> is <InlineMath math="39" />.
+# Answer
+
+**The possible values of <InlineMath math="k" /> are <InlineMath math="19" /> and <InlineMath math="20" />, so their sum is <InlineMath math="39" />**.

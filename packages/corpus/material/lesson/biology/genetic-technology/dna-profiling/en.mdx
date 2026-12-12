@@ -1,0 +1,193 @@
+export const metadata = {
+  title: "PCR and DNA Profiling",
+  description:
+    "Copy a trace of DNA millions of times with PCR, sort fragments by length in a gel, match a crime scene sample to a suspect, and see other uses of DNA profiles.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Genetic Technology",
+};
+
+## Why Every Profile Differs
+
+A drop of blood at a crime scene, one hair on a jacket or a cheek swab from a parent can each be traced back to **one person**. The method is called DNA profiling, and it rests on a simple fact about human DNA.
+
+About <InlineMath math="99.9\%" /> of human DNA is shared by everyone, so **DNA profiling** focuses on short repeating regions whose lengths vary between individuals. Only identical twins share the exact same pattern, which labs separate by pulling fragments through a porous gel.
+
+The tools that cut, join and copy genes for medicine and farming come in [genetic engineering and biotechnology](/en/subjects/biology/genetic-technology/genetic-engineering-and-biotechnology).
+
+## Copying DNA with PCR
+
+A single hair or dried drop of blood holds far too little DNA to analyse directly. Think of the **polymerase chain reaction (PCR)** as a molecular photocopier that turns one faint page into millions of clear copies inside a few hours.
+
+Every PCR cycle repeats three temperature steps. Heating to about <InlineMath math="95^\circ\text{C}" /> unzips both DNA strands, cooling lets short primers lock onto the target start, and warming to <InlineMath math="72^\circ\text{C}" /> lets heat-stable DNA polymerase build each new strand. Drag the slider below to watch one copying round.
+
+<DnaHelixLab
+  title={<>One PCR Cycle Copies Both Strands</>}
+  description={
+    <>
+      A stretch of <InlineMath math="20" /> base pairs opens from one end, and
+      new nucleotides pair with each old strand: A with T, and C with G.
+    </>
+  }
+  sequence="GATTACACGTGCATGCAATG"
+  copy
+  labels={{
+    copy: "Copying",
+    copied: <>Base pairs copied</>,
+    length: <>Base pairs</>,
+    span: <>Length</>,
+    turns: <>Turns</>,
+    viewLabel: "A DNA double helix being copied strand by strand",
+  }}
+/>
+
+Because each original strand builds a matching partner (A pairing with T, and C with G), one double helix becomes two identical copies every cycle. Do not make the linear mistake of adding a fixed number per cycle: PCR **doubles what is already there**, giving <InlineMath math="2^n" /> copies from one starter stretch after <InlineMath math="n" /> cycles.
+
+<FunctionChart
+  a={2}
+  p={1}
+  mode="discrete"
+  n={11}
+  title={<>Copies of One DNA Stretch after Each PCR Cycle</>}
+  description={
+    <>
+      The model <InlineMath math="f(x) = 1 \cdot 2^x" />, where{" "}
+      <InlineMath math="x" /> is the number of cycles. After{" "}
+      <InlineMath math="10" /> cycles one copy has become{" "}
+      <InlineMath math="1{,}024" />.
+    </>
+  }
+/>
+
+Adding <InlineMath math="2" /> each cycle would give only <InlineMath math="21" /> copies after ten rounds instead of <InlineMath math="1{,}024" />. Suppose a swab starts with <InlineMath math="10" /> copies and runs <InlineMath math="25" /> cycles:
+
+<MathContainer>
+<BlockMath math="N = 10 \times 2^{25} = 10 \times 33{,}554{,}432 = 335{,}544{,}320 \approx 3.4 \times 10^8" />
+<BlockMath math="2^{25} = 2^5 \times 2^{10} \times 2^{10} \approx 32 \times 10^6" />
+</MathContainer>
+
+Multiplying that quick estimate by <InlineMath math="10" /> gives about <InlineMath math="3.2 \times 10^8" />, confirming our exact value. To turn a single starting copy into more than one million copies requires <InlineMath math="20" /> cycles, because <InlineMath math="2^{19} = 524{,}288" /> falls short while <InlineMath math="2^{20} = 1{,}048{,}576" /> crosses the mark.
+
+## Comparing DNA by Gel Bands
+
+Once PCR has copied the repeat regions, a gel sorts the copied fragments by length. **Matching band patterns** then show whose DNA a sample holds, because each person's repeats give fragments of their own lengths.
+
+### Length and Gel Distance
+
+Picture a dense jungle of tangled vines. Small runners slip through tiny gaps quickly, while tall giants keep snagging and move slowly. In gel electrophoresis, an electric field pulls negatively charged DNA toward the positive end, so **shorter fragments travel farther** than longer ones.
+
+In our gel model, the distance <InlineMath math="d" /> in centimetres that a fragment of <InlineMath math="L" /> base pairs moves during <InlineMath math="h" /> hours follows a logarithmic law:
+
+<BlockMath math="d = h(7 - 2\log L)" />
+
+Slide the fragment length <InlineMath math="L" /> below to see how smoothly travel distance shrinks as DNA pieces grow longer.
+
+<MathVisual
+  title={<>How Fragment Length Controls Gel Distance</>}
+  description={
+    <>
+      Distance <InlineMath math="7 - 2\log L" /> in cm after{" "}
+      <InlineMath math="1" /> hour for fragments from <InlineMath math="100" />{" "}
+      to <InlineMath math="600" /> base pairs.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 80, max: 620 }, y: { min: 0, max: 3.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "b", min: 100, max: 600, value: 250, step: 50, label: "b" },
+    ],
+    objects: [
+      { id: "gel-curve", kind: "function", appearance: "primary", formula: "7 - 2 log(x)", domain: { min: 100, max: 600 } },
+      { id: "frag-dot", kind: "marker", x: "b", y: "7 - 2 log(b)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "one-hour", formula: "7 - 2 log(b)" },
+      { key: "two-hour", formula: "2(7 - 2 log(b))" },
+    ],
+  }}
+  labels={{
+    b: <>Fragment length <InlineMath math="L" /> (bp)</>,
+    "one-hour": <>Distance in <InlineMath math="1" /> h (cm)</>,
+    "two-hour": <>Distance in <InlineMath math="2" /> h (cm)</>,
+  }}
+/>
+
+Compare a <InlineMath math="250" /> base pair band against a <InlineMath math="500" /> base pair band after <InlineMath math="1" /> hour:
+
+<MathContainer>
+<BlockMath math="d_{250} = 7 - 2\log 250 = 2.204\text{ cm}" />
+<BlockMath math="d_{500} = 7 - 2\log 500 = 1.602\text{ cm}" />
+<BlockMath math="d_{250} - d_{500} = 2\log 2 = 0.602\text{ cm}" />
+</MathContainer>
+
+The shorter <InlineMath math="250" /> base pair fragment sits about <InlineMath math="0.60\text{ cm}" /> farther down the gel, reinforcing the rule that **smallest fragments land farthest from the well**.
+
+### Crime Scene Band Match
+
+Now apply the same gel separation to three lanes loaded side by side: DNA from a crime scene (<InlineMath math="150" /> and <InlineMath math="320" /> base pairs), Suspect P (<InlineMath math="150" /> and <InlineMath math="320" />), and Suspect Q (<InlineMath math="210" /> and <InlineMath math="400" />). Adjust the running time <InlineMath math="h" /> below and watch the matching bands stay aligned.
+
+<MathVisual
+  title={<>A Gel Separates DNA Fragments by Length</>}
+  description={
+    <>
+      Three lanes: DNA from a crime scene and from two suspects. Each band
+      moves down <InlineMath math="d = h(7 - 2\log L)" /> cm, so the{" "}
+      <InlineMath math="150" /> base pair band moves farthest.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 4 }, y: { min: -6, max: 1 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "h", min: 0.5, max: 2, value: 1.5, step: 0.1, label: "h" },
+    ],
+    objects: [
+      { id: "well-scene", kind: "segment", appearance: "reference", from: { x: 0.6, y: 0 }, to: { x: 1.4, y: 0 } },
+      { id: "well-p", kind: "segment", appearance: "reference", from: { x: 1.6, y: 0 }, to: { x: 2.4, y: 0 } },
+      { id: "well-q", kind: "segment", appearance: "reference", from: { x: 2.6, y: 0 }, to: { x: 3.4, y: 0 } },
+      { id: "scene-150", kind: "path", appearance: "primary", points: [{ x: "0.6", y: "-h(7 - 2 log(150))" }, { x: "1.4", y: "-h(7 - 2 log(150))" }] },
+      { id: "scene-320", kind: "path", appearance: "primary", points: [{ x: "0.6", y: "-h(7 - 2 log(320))" }, { x: "1.4", y: "-h(7 - 2 log(320))" }] },
+      { id: "p-150", kind: "path", appearance: "secondary", points: [{ x: "1.6", y: "-h(7 - 2 log(150))" }, { x: "2.4", y: "-h(7 - 2 log(150))" }] },
+      { id: "p-320", kind: "path", appearance: "secondary", points: [{ x: "1.6", y: "-h(7 - 2 log(320))" }, { x: "2.4", y: "-h(7 - 2 log(320))" }] },
+      { id: "q-210", kind: "path", appearance: "warning", points: [{ x: "2.6", y: "-h(7 - 2 log(210))" }, { x: "3.4", y: "-h(7 - 2 log(210))" }] },
+      { id: "q-400", kind: "path", appearance: "warning", points: [{ x: "2.6", y: "-h(7 - 2 log(400))" }, { x: "3.4", y: "-h(7 - 2 log(400))" }] },
+    ],
+    labels: [
+      { key: "scene", objectId: "well-scene", at: { x: 1, y: 0 }, placement: "above" },
+      { key: "suspect-p", objectId: "well-p", at: { x: 2, y: 0 }, placement: "above" },
+      { key: "suspect-q", objectId: "well-q", at: { x: 3, y: 0 }, placement: "above" },
+    ],
+    readouts: [
+      { key: "short", formula: "h(7 - 2 log(150))" },
+      { key: "long", formula: "h(7 - 2 log(400))" },
+    ],
+  }}
+  labels={{
+    h: <>Running time <InlineMath math="h" /> (h)</>,
+    scene: <>Crime scene</>,
+    "suspect-p": <>Suspect P</>,
+    "suspect-q": <>Suspect Q</>,
+    short: <><InlineMath math="150" /> bp band (cm)</>,
+    long: <><InlineMath math="400" /> bp band (cm)</>,
+  }}
+/>
+
+Check the exact positions after <InlineMath math="1.5" /> hours:
+
+<MathContainer>
+<BlockMath math="d_{150} = 1.5(7 - 2\log 150) = 3.97\text{ cm}, \qquad d_{320} = 1.5(7 - 2\log 320) = 2.98\text{ cm}" />
+<BlockMath math="d_{210} = 3.53\text{ cm}, \qquad d_{400} = 2.69\text{ cm}" />
+</MathContainer>
+
+Suspect P's bands line up exactly with the crime scene at <InlineMath math="3.97\text{ cm}" /> and <InlineMath math="2.98\text{ cm}" />, so **Suspect P matches** while Suspect Q is excluded. Real forensic labs test many repeat regions at once so an accidental match becomes practically impossible.
+
+## Uses of DNA Profiling
+
+DNA profiling answers more than crime questions. It confirms **who a child's biological parents are**, identifies disaster victims by comparing remains with relatives' DNA, and frees people who were wrongly convicted when old evidence is tested again.
+
+Because a profile also reveals family links, laboratories must store it securely and use it only with consent or a court order.
+
+> A DNA match shows that two samples could come from the same person. It does not show how or when the DNA got there, so other evidence is still needed.

@@ -1,8 +1,67 @@
-# Hambatan total berubah sehingga pembagian tegangan berubah
+# Diketahui
 
-Kecerahan lampu mengikuti dayanya, <InlineMath math="P=\dfrac{V^2}{R}" />. Saat <InlineMath math="L_3" /> putus, cabang paralel hanya tinggal <InlineMath math="L_2" />, sehingga **hambatan total naik dan arus dari baterai turun**. Bandingkan tegangan tiap lampu sebelum dan sesudahnya.
+Baterai <InlineMath math="6{,}0\text{ V}" /> dengan hambatan dalam yang dapat diabaikan menyalakan **lampu <InlineMath math="L_1" /> berhambatan <InlineMath math="4{,}0\,\Omega" /> yang dirangkai seri dengan sepasang lampu paralel**, yaitu <InlineMath math="L_2" /> berhambatan <InlineMath math="6{,}0\,\Omega" /> dan <InlineMath math="L_3" /> berhambatan <InlineMath math="12\,\Omega" />. Hambatan tetap, lalu **filamen <InlineMath math="L_3" /> putus**.
 
-Putuskan <InlineMath math="L_3" /> di lab. Bagian paralel kehilangan satu jalur, jadi hambatannya naik, arus total turun, dan bagian tegangan bergeser ke <InlineMath math="L_2" />.
+# Ditanyakan
+
+Perubahan nyala lampu <InlineMath math="L_1" /> dan <InlineMath math="L_2" /> setelah filamen <InlineMath math="L_3" /> putus.
+
+# Penyelesaian
+
+Bayangkan jalan yang melewati gerbang tol, lalu bercabang menjadi dua lajur. Tutup satu lajur, maka **lebih sedikit mobil melewati gerbang tol** tiap menit, tetapi lajur yang masih terbuka membawa lebih banyak mobil daripada sebelumnya. Lampu <InlineMath math="L_1" /> adalah gerbang tolnya, dan <InlineMath math="L_2" /> adalah lajur yang tetap terbuka.
+
+> Nyala lampu mengikuti dayanya, jadi bandingkan beda potensial tiap lampu sebelum dan sesudah, bukan hanya arus totalnya.
+
+## Sebelum filamen putus
+
+Gabungkan pasangan paralel dulu, lalu tambahkan <InlineMath math="L_1" /> dan bagi <InlineMath math="6{,}0\text{ V}" /> dengan **hukum Ohm**.
+
+<BlockMath math="\begin{aligned}
+R_{\parallel}&=\frac{6{,}0\times12}{6{,}0+12}=4{,}0\,\Omega\\
+I&=\frac{6{,}0}{4{,}0+4{,}0}=0{,}75\text{ A}\\
+V_1&=0{,}75\times4{,}0=3{,}0\text{ V},\quad V_2=6{,}0-3{,}0=3{,}0\text{ V}
+\end{aligned}" />
+
+Tegangan <InlineMath math="6{,}0\text{ V}" /> terbagi sama besar, karena <InlineMath math="L_1" /> dan pasangan paralel sama-sama berhambatan <InlineMath math="4{,}0\,\Omega" />.
+
+## Setelah filamen putus
+
+Saat <InlineMath math="L_3" /> putus, cabang itu hanya tinggal <InlineMath math="L_2" />, sehingga rangkaian menjadi **dua lampu yang tersusun seri**.
+
+<BlockMath math="\begin{aligned}
+R&=4{,}0+6{,}0=10\,\Omega\\
+I&=\frac{6{,}0}{10}=0{,}60\text{ A}\\
+V_1&=0{,}60\times4{,}0=2{,}4\text{ V},\quad V_2=0{,}60\times6{,}0=3{,}6\text{ V}
+\end{aligned}" />
+
+Cabang itu kini berhambatan lebih besar, jadi cabang itu mendapat bagian yang lebih besar dari <InlineMath math="6{,}0\text{ V}" />.
+
+## Membandingkan daya tiap lampu
+
+Nyala lampu mengikuti daya, jadi hitung daya tiap lampu dari beda potensialnya sebelum dan sesudah filamen putus.
+
+<BlockMath math="\begin{aligned}
+P_1&=\frac{3{,}0^2}{4{,}0}=2{,}25\text{ W}\ \rightarrow\ \frac{2{,}4^2}{4{,}0}=1{,}44\text{ W}\\
+P_2&=\frac{3{,}0^2}{6{,}0}=1{,}5\text{ W}\ \rightarrow\ \frac{3{,}6^2}{6{,}0}=2{,}16\text{ W}
+\end{aligned}" />
+
+Diagram di bawah menjajarkan daya-daya itu. Bandingkan dua batang untuk tiap lampu.
+
+<Chart
+  title={<>Daya lampu sebelum dan sesudah putus</>}
+  description={<>Diagram batang daya. Lampu <InlineMath math="L_1" /> turun dari <InlineMath math="2{,}25" /> menjadi <InlineMath math="1{,}44\text{ W}" /> dan lampu <InlineMath math="L_2" /> naik dari <InlineMath math="1{,}5" /> menjadi <InlineMath math="2{,}16\text{ W}" /> saat filamen <InlineMath math="L_3" /> putus.</>}
+  bars="apart"
+  categories={["Lampu L1", "Lampu L2"]}
+  series={[
+    { label: "Sebelum putus", mark: "bar", values: [2.25, 1.5] },
+    { label: "Sesudah putus", mark: "bar", values: [1.44, 2.16] },
+  ]}
+  valueLabel="Daya (W)"
+/>
+
+Batang <InlineMath math="L_1" /> turun sementara **batang <InlineMath math="L_2" /> naik**, jadi kedua lampu berubah ke arah yang berlawanan.
+
+Putuskan <InlineMath math="L_3" /> di lab berikut dan perhatikan nyala dua lampu lainnya.
 
 <BulbNetworkLab
   title={<>Saat filamen L3 putus</>}
@@ -18,29 +77,14 @@ Putuskan <InlineMath math="L_3" /> di lab. Bagian paralel kehilangan satu jalur,
   series={4}
 />
 
-<BlockMath math="\begin{aligned}
-\text{sebelum: }&R_{\parallel}=\frac{6\times12}{6+12}=4{,}0\,\Omega,\ I=\frac{6{,}0}{8{,}0}=0{,}75\text{ A},\ V_1=3{,}0\text{ V},\ V_2=3{,}0\text{ V}\\
-\text{sesudah: }&R=4{,}0+6{,}0=10\,\Omega,\ I=\frac{6{,}0}{10}=0{,}60\text{ A},\ V_1=2{,}4\text{ V},\ V_2=3{,}6\text{ V}
-\end{aligned}" />
+Lampu <InlineMath math="L_1" /> meredup sementara <InlineMath math="L_2" /> menyala lebih terang, persis seperti yang diramalkan dayanya.
 
-Bandingkan daya tiap lampu sebelum dan sesudah filamen putus. Batang <InlineMath math="L_1" /> turun dan batang <InlineMath math="L_2" /> naik, karena bagian yang lebih besar dari <InlineMath math="6{,}0\text{ V}" /> itu sekarang jatuh pada cabang yang berisi <InlineMath math="L_2" />.
+## Menilai dari arus total saja
 
-<Chart
-  title={<>Daya lampu sebelum dan sesudah putus</>}
-  description={<>Diagram batang daya. Lampu <InlineMath math="L_1" /> turun dari <InlineMath math="2{,}25" /> menjadi <InlineMath math="1{,}44\text{ W}" /> dan lampu <InlineMath math="L_2" /> naik dari <InlineMath math="1{,}5" /> menjadi <InlineMath math="2{,}16\text{ W}" /> saat filamen <InlineMath math="L_3" /> putus.</>}
-  bars="apart"
-  categories={["Lampu L1", "Lampu L2"]}
-  series={[
-    { label: "Sebelum putus", mark: "bar", values: [2.25, 1.5] },
-    { label: "Sesudah putus", mark: "bar", values: [1.44, 2.16] },
-  ]}
-  valueLabel="Daya (W)"
-/>
+- Keduanya redup hanya melihat arus total yang turun, padahal **beda potensial <InlineMath math="L_2" /> justru naik** karena <InlineMath math="L_1" /> kini mendapat bagian yang lebih kecil.
+- Keduanya terang mengira hilangnya satu lampu mengirim arus lebih banyak ke setiap lampu lain, padahal arus total turun dari <InlineMath math="0{,}75\text{ A}" /> menjadi <InlineMath math="0{,}60\text{ A}" />.
+- Tidak berubah menganggap cabang paralel terhubung langsung ke baterai, padahal cabang itu tersusun seri dengan <InlineMath math="L_1" />.
 
-Tegangan <InlineMath math="L_1" /> turun dari <InlineMath math="3{,}0" /> ke <InlineMath math="2{,}4\text{ V}" />, jadi dayanya turun dari <InlineMath math="2{,}25" /> ke <InlineMath math="1{,}44\text{ W}" />. Tegangan <InlineMath math="L_2" /> naik dari <InlineMath math="3{,}0" /> ke <InlineMath math="3{,}6\text{ V}" />, jadi dayanya naik dari <InlineMath math="1{,}5" /> ke <InlineMath math="2{,}16\text{ W}" />. Jadi, <InlineMath math="L_1" /> menjadi lebih redup dan <InlineMath math="L_2" /> menjadi lebih terang.
+# Jawaban
 
-# Mengapa pilihan lain salah
-
-- Keduanya redup hanya melihat arus total yang turun, padahal **tegangan <InlineMath math="L_2" /> justru naik** karena <InlineMath math="L_1" /> mengambil bagian tegangan yang lebih kecil.
-- Keduanya terang mengira hilangnya satu lampu membuat lampu lain mendapat arus lebih banyak, padahal arus total turun.
-- Tidak berubah menganggap cabang paralel saling bebas, padahal cabang itu bersusun seri dengan <InlineMath math="L_1" />.
+Setelah filamen <InlineMath math="L_3" /> putus, **<InlineMath math="L_1" /> menjadi lebih redup karena dayanya turun menjadi <InlineMath math="1{,}44\text{ W}" />, dan <InlineMath math="L_2" /> menjadi lebih terang karena dayanya naik menjadi <InlineMath math="2{,}16\text{ W}" />**.

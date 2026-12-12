@@ -1,0 +1,118 @@
+export const metadata = {
+  title: "Kalor Jenis Zat",
+  description:
+    "Kalor jenis dan energi dalam, perbandingan bahan sehari-hari, cara mengukur kalor jenis dengan kalorimeter listrik, dan suhu akhir campuran air panas dan dingin.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Kalor",
+};
+
+## Menyimpan Energi Termal
+
+Kalor yang diberikan pada suatu zat menaikkan **energi dalamnya** dengan salah satu dari dua cara. Kalor dapat mempercepat partikel sehingga suhu naik, atau memutus gaya antarpartikel sehingga wujud zat berubah. Kalor jenis menggambarkan cara pertama, saat suhu naik dengan teratur.
+
+Letakkan panci berisi air dan panci berisi minyak goreng bermassa sama di atas dua kompor yang identik. Minyak jauh lebih cepat panas, jadi zat yang berbeda jelas memerlukan energi yang berbeda untuk kenaikan suhu yang sama.
+
+## Kalor Jenis
+
+**Kalor jenis** <InlineMath math="c" /> adalah energi yang diperlukan untuk menaikkan suhu <InlineMath math="1\text{ kg}" /> zat sebesar <InlineMath math="1^\circ\text{C}" />.
+
+<BlockMath math="Q = mc\Delta\theta" />
+
+Di sini <InlineMath math="Q" /> adalah kalor dalam joule, <InlineMath math="m" /> adalah massa dalam kilogram, dan <InlineMath math="\Delta\theta" /> adalah perubahan suhu dalam derajat Celsius.
+
+Mengalikan <InlineMath math="c" /> dengan massa menghasilkan **kapasitas kalor** sebuah benda utuh, yaitu energi yang diperlukan untuk setiap derajat. Ketel berisi <InlineMath math="1{,}5\text{ kg}" /> air memiliki kapasitas kalor <InlineMath math="6{.}300\text{ J }^\circ\text{C}^{-1}" />, jadi setiap kenaikan satu derajat memerlukan <InlineMath math="6{,}3\text{ kJ}" />.
+
+### Enam Bahan Dibandingkan
+
+Zat dengan <InlineMath math="c" /> besar menyerap banyak kalor tetapi suhunya naik perlahan. Bandingkan **enam bahan sehari-hari** berikut.
+
+<Chart
+  title={<>Kalor Jenis Enam Bahan Umum</>}
+  bars="apart"
+  categories={["Air", "Es", "Aluminium", "Besi", "Tembaga", "Timbal"]}
+  series={[
+    { label: "Kalor jenis (J/kg °C)", mark: "bar", values: [4200, 2100, 900, 450, 390, 130] },
+  ]}
+  valueLabel="Kalor jenis (J/kg °C)"
+  description={
+    <>
+      Nilai kalor jenis dibulatkan dari air sebesar{" "}
+      <InlineMath math="4{.}200" /> hingga timbal sebesar{" "}
+      <InlineMath math="130\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" />.
+    </>
+  }
+/>
+
+Air memerlukan energi lebih dari tiga puluh kali energi timbal per kilogram untuk kenaikan suhu yang sama. Karena itu, memanaskan <InlineMath math="2{,}0\text{ kg}" /> air dari <InlineMath math="25^\circ\text{C}" /> hingga <InlineMath math="100^\circ\text{C}" /> memerlukan energi yang besar.
+
+<BlockMath math="Q = (2{,}0)(4{.}200)(75) = 6{,}3 \times 10^{5}\text{ J}" />
+
+### Air sebagai Pendingin
+
+Karena kalor jenis air sangat tinggi, air dapat membawa banyak kalor sambil hanya sedikit menghangat. Sifat ini menjadikan air **pendingin mesin** yang ideal dan membuat kota pesisir lebih sejuk daripada gurun di pedalaman, karena laut menghangat dan mendingin jauh lebih lambat daripada daratan.
+
+## Mengukur dengan Kalorimeter
+
+Di laboratorium, **kalorimeter** listrik yang terisolasi memberikan energi <InlineMath math="Pt" /> yang diketahui langsung ke sampel, sementara pengaduk menjaga suhu tetap merata. Ganti bahan lalu atur massa, daya pemanas, dan lama pemanasan di bawah.
+
+<SpecificHeatCalorimeterLab
+  title={<>Kalorimeter Listrik untuk Kalor Jenis</>}
+  description={
+    <>
+      Bandingkan air, aluminium, tembaga, besi, dan minyak di dalam kalorimeter
+      berinsulasi sambil mengubah massa, daya pemanas, dan durasi pemanasan.
+    </>
+  }
+  materials={["water", "aluminium", "copper", "iron", "oil"]}
+  mass={{ min: 0.2, max: 2, value: 0.5 }}
+  power={{ min: 50, max: 500, value: 200 }}
+  minutes={{ min: 1, max: 15, value: 5 }}
+  labels={{
+    material: "Bahan sampel",
+    materials: {
+      water: "Air",
+      aluminium: "Aluminium",
+      copper: "Tembaga",
+      iron: "Besi",
+      oil: "Minyak goreng",
+    },
+    mass: "Massa sampel",
+    power: "Daya pemanas",
+    time: "Waktu pemanasan",
+    energy: <>Energi listrik disuplai</>,
+    specificHeat: <>Kalor jenis</>,
+    temperatureRise: <>Kenaikan suhu</>,
+    parts: {
+      heater: "Pemanas celup",
+      thermometer: "Termometer",
+      stirrer: "Pengaduk",
+      insulation: "Jaket isolasi",
+      sample: "Sampel uji",
+    },
+    view: "Kalorimeter listrik berinsulasi 3D dengan pemanas celup, termometer, pengaduk, dan sampel pilihan",
+  }}
+/>
+
+Menggandakan massa sampel membagi dua kenaikan suhu untuk energi pemanas yang sama, sedangkan mengganti air dengan tembaga melipatgandakan kenaikan suhu lebih dari sepuluh kali.
+
+Pemanas <InlineMath math="50\text{ W}" /> menyala selama <InlineMath math="600\text{ s}" /> di dalam balok aluminium <InlineMath math="1{,}0\text{ kg}" />, dan suhunya naik <InlineMath math="33^\circ\text{C}" />.
+
+<BlockMath math="c = \frac{Pt}{m\Delta\theta} = \frac{(50)(600)}{(1{,}0)(33)} = 909\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" />
+
+Hasilnya sedikit di atas nilai tabel <InlineMath math="900" /> karena sebagian kalor lolos, sehingga **kenaikan suhu terukur lebih kecil** daripada seharusnya.
+
+Membungkus balok dengan isolasi yang lebih tebal dan menutup kalorimeter mengurangi kehilangan ini. Mengulang percobaan lalu merata-ratakan hasilnya juga menghasilkan nilai akhir yang lebih andal.
+
+## Mencampur Air Panas dan Dingin
+
+Saat air panas dan air dingin dicampur dalam cangkir terisolasi, kalor yang dilepas air panas sama dengan **kalor yang diterima air dingin**. Campurkan <InlineMath math="0{,}4\text{ kg}" /> air bersuhu <InlineMath math="90^\circ\text{C}" /> dengan <InlineMath math="0{,}1\text{ kg}" /> air bersuhu <InlineMath math="15^\circ\text{C}" />, lalu cari suhu akhir <InlineMath math="\theta" />.
+
+<MathContainer>
+<BlockMath math="(0{,}4)(4{.}200)(90 - \theta) = (0{,}1)(4{.}200)(\theta - 15)" />
+<BlockMath math="36 - 0{,}4\theta = 0{,}1\theta - 1{,}5 \implies \theta = 75^\circ\text{C}" />
+</MathContainer>
+
+> Dalam soal pencampuran, tuliskan kalor lepas sama dengan kalor terima dan jaga setiap selisih suhu tetap positif.
+
+Suhu akhir jauh lebih dekat ke <InlineMath math="90^\circ\text{C}" /> karena air panas yang dituangkan empat kali lebih banyak. Jika kedua massa sama, suhu akhir tepat berada di tengah, yaitu <InlineMath math="52{,}5^\circ\text{C}" />.

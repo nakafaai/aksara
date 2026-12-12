@@ -1,0 +1,147 @@
+export const metadata = {
+  title: "Tindakan Pencucian Sabun dan Detergen",
+  description:
+    "Lihat cara misel sabun mengangkat gris, sebab air liat membazirkan sabun sebagai kekat, cara detergen dihasilkan daripada petroleum, dan bila memilih sabun atau detergen.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Kimia Konsumer dan Industri",
+};
+
+## Cara Sabun Membersihkan
+
+Setiap anion sabun mempunyai **kepala hidrofilik** bercas negatif yang larut dalam air serta **ekor hidrofobik** hidrokarbon panjang yang larut dalam gris. Semasa mencuci, ekor menembusi kotoran berminyak manakala kepala menghadap air, mengangkat gris menjadi titisan terampai yang dinamai **misel**. Oleh sebab setiap misel membawa cas negatif di luar, titisan saling menolak lalu dibilas bersih.
+
+Tukar antara air lembut dengan air liat merentasi empat peringkat pencucian di bawah untuk membandingkan pembentukan misel dengan pemendakan kekat tak larut.
+
+<SoapMicelleEmulsionLab
+  title={<>Tindakan Misel Sabun dalam Air Lembut dan Air Liat</>}
+  description={
+    <>
+      Ikuti empat peringkat pencucian dan tukar antara air lembut dengan air
+      liat yang mengandungi ion kalsium serta magnesium terlarut.
+    </>
+  }
+  stages={["greaseOnFabric", "tailInsertion", "micelleLift", "rinseAway"]}
+  waterTypes={["soft", "hard"]}
+  labels={{
+    stage: "Pilih peringkat pencucian",
+    waterType: "Pilih jenis air",
+    mechanism: <>Mekanisme pencucian</>,
+    outcome: <>Kesan keliatan air</>,
+    view: "Pencucian misel sabun dan ujian air liat",
+    stages: {
+      greaseOnFabric: {
+        name: "Gris pada kain",
+        mechanism: <>Air sahaja gagal membasahi gris tak berkutub yang melekat pada gentian.</>,
+      },
+      tailInsertion: {
+        name: "Penembusan ekor",
+        mechanism: <>Ekor hidrofobik hidrokarbon larut masuk ke dalam titisan gris.</>,
+      },
+      micelleLift: {
+        name: "Pengangkatan misel",
+        mechanism: <>Gosokan mengangkat gris menjadi misel berkepala negatif di luar.</>,
+      },
+      rinseAway: {
+        name: "Pembilasan",
+        mechanism: <>Misel bercas sama saling menolak dan dihanyutkan air bilasan.</>,
+      },
+    },
+    waterTypes: {
+      soft: {
+        name: "Air lembut",
+        outcome: <>Ion sabun kekal bebas dalam larutan dan terus menghasilkan buih.</>,
+      },
+      hard: {
+        name: "Air liat",
+        outcome: <>Ion <InlineMath math="\mathrm{Ca^{2+}}" /> dan <InlineMath math="\mathrm{Mg^{2+}}" /> memendakkan sabun sebagai kekat putih tak larut.</>,
+      },
+    },
+    parts: {
+      fabric: "Gentian kain",
+      greaseDrop: "Titisan gris",
+      hydrophilicHead: "Kepala hidrofilik",
+      hydrophobicTail: "Ekor hidrofobik",
+      waterFlow: "Aliran air bilasan",
+    },
+  }}
+/>
+
+Perhatikan ekor yang menghala ke dalam pada setiap misel. **Gris akhirnya terperangkap di bahagian tengah**, dikelilingi kepala bercas yang memastikan setiap titisan kekal tersebar dalam air bilasan.
+
+## Air Liat dan Kekat
+
+Jangan anggap sabun dan detergen sintetik sama berkesan dalam air liat. Dalam **air liat**, ion kalsium dan magnesium mengikat anion sabun menjadi **kekat** tak larut sehingga sabun terbazir sebelum sempat mencuci. **Detergen** kekal berkesan kerana garam kalsium dan magnesiumnya larut dalam air. Gerakkan gelangsar <InlineMath math="c" /> di bawah untuk melihat jisim sabun terbazir apabila keliatan meningkat.
+
+<MathVisual
+  title={<>Sabun yang Terbazir melawan Kepekatan Ion Kalsium</>}
+  description={
+    <>
+      Setiap ion <InlineMath math="\mathrm{Ca^{2+}}" /> memendakkan dua ion
+      stearat, membazirkan <InlineMath math="2 \times 306 \times c" /> miligram
+      natrium stearat setiap liter bagi <InlineMath math="c" /> dalam{" "}
+      <InlineMath math="\text{mmol dm}^{-3}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 5 }, y: { min: 0, max: 3.2 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "c", min: 0, max: 5, value: 2, step: 0.1, label: "c" },
+    ],
+    objects: [
+      { id: "wasted", kind: "function", appearance: "primary", formula: "0.612x", domain: { min: 0, max: 5 } },
+      { id: "now", kind: "marker", x: "c", y: "0.612c", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "soap-lost", formula: "0.612c" },
+    ],
+  }}
+  labels={{
+    c: <><InlineMath math="\mathrm{Ca^{2+}}" /> (<InlineMath math="\text{mmol dm}^{-3}" />)</>,
+    "soap-lost": <>Sabun terbazir (<InlineMath math="\text{g dm}^{-3}" />)</>,
+  }}
+/>
+
+Pada <InlineMath math="2.0\text{ mmol dm}^{-3}" /> ion kalsium, setiap liter air membazirkan <InlineMath math="1.22\text{ g}" /> sabun sebelum buih mula terbentuk:
+
+<BlockMath math="m(\text{sabun terbazir}) = 2 \times 2.0 \times 306 = 1224\text{ mg} = 1.22\text{ g}" />
+
+Pelembut air menyingkirkan ion itu sebelum mencuci, sama ada dengan menambah natrium karbonat yang **memendakkan kalsium sebagai kalsium karbonat**, atau dengan mengalirkan air melalui turus penukar ion.
+
+## Detergen
+
+**Detergen** sintetik meniru bentuk anion sabun, iaitu ekor hidrokarbon yang panjang dengan kepala bercas, tetapi dihasilkan daripada petroleum dan bukan daripada lemak. Detergen dibangunkan semasa lemak untuk sabun berkurangan, dan kini detergen membersihkan kebanyakan pakaian dan pinggan mangkuk kita.
+
+### Membuat Detergen
+
+Alkilbenzena rantai panjang daripada petroleum bertindak balas dengan asid sulfurik pekat, kemudian asid sulfonik yang terhasil dineutralkan dengan natrium hidroksida:
+
+<BlockMath math="\mathrm{R{-}C_6H_4{-}SO_3H} + \mathrm{NaOH} \rightarrow \mathrm{R{-}C_6H_4{-}SO_3Na} + \mathrm{H_2O}" />
+
+**Kepala sulfonat** tidak membentuk mendakan dengan ion kalsium atau magnesium, sebab itulah detergen masih berbuih dalam air liat.
+
+### Bahan Tambah Detergen
+
+Detergen pencuci mengandungi **bahan tambah** untuk tugas tertentu:
+
+| Bahan tambah | Fungsi |
+| :--- | :--- |
+| Enzim biologi | Menguraikan kotoran protein seperti darah dan telur |
+| Peluntur | Menanggalkan kotoran berwarna dengan mengoksidakannya |
+| Pencerah optik | Menjadikan kain kelihatan lebih putih di bawah cahaya matahari |
+| Pewangi | Memberikan bau yang harum kepada pakaian |
+
+## Sabun atau Detergen
+
+Pilih berdasarkan **jenis air dan kotoran**. Sabun lembut dan cepat terurai dalam alam sekitar, manakala detergen terus berkesan dalam air liat atau air berasid. Banyak syampu dan cecair pencuci pinggan ialah detergen, manakala kebanyakan sabun buku untuk mencuci tangan masih sabun.
+
+| Sifat | Sabun | Detergen |
+| :--- | :--- | :--- |
+| Bahan mentah | Lemak dan minyak | Petroleum |
+| Dalam air liat | Membentuk kekat | Tiada kekat |
+| Dalam air berasid | Bertukar menjadi asid lemak tak larut | Masih membersihkan |
+| Penguraian oleh bakteria | Cepat | Selalunya lebih perlahan |
+
+> Sabun dan detergen membersihkan dengan cara yang sama, iaitu kepala yang suka air dan ekor yang suka minyak. Kedua-duanya berbeza apabila ion kalsium atau magnesium hadir.

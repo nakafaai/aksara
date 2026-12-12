@@ -1,24 +1,22 @@
+# Given
+
+Points <InlineMath math="A" />, <InlineMath math="B" />, and <InlineMath math="C" /> lie on a circle with center <InlineMath math="O" />. The line <InlineMath math="\ell" /> is tangent at <InlineMath math="A" /> and makes an **acute angle of <InlineMath math="70^\circ" /> with the chord <InlineMath math="AB" />**.
+
+Point <InlineMath math="C" /> is different from <InlineMath math="B" />, yet **its chord is just as long**, that is <InlineMath math="AC=AB" />.
+
+# Asked
+
+The size of angle <InlineMath math="OBC" />.
+
+# Solution
+
+> Equal chords from <InlineMath math="A" /> use up two equal arcs, so the arc <InlineMath math="BC" /> is what's left of the circle after two arcs of <InlineMath math="140^\circ" />.
+
 Angle <InlineMath math="OBC" /> sits in triangle <InlineMath math="OBC" />, whose two sides are radii. So you only need **the central angle <InlineMath math="BOC" />**. The plan: turn the tangent angle into an arc measure, use <InlineMath math="AC=AB" /> to find arc <InlineMath math="BC" />, then finish triangle <InlineMath math="OBC" />.
 
-# The arc from the tangent angle
+## The arc from the tangent angle
 
-The angle between a tangent and a chord **is half the arc it encloses**. The acute angle <InlineMath math="70^\circ" /> encloses the minor arc <InlineMath math="AB" />.
-
-<BlockMath math="\text{arc }AB=2\cdot70^\circ=140^\circ" />
-
-# The arc from equal chords
-
-Equal chords cut off equal arcs. Since <InlineMath math="AC=AB" />, the minor arc <InlineMath math="AC" /> is also <InlineMath math="140^\circ" />. Point <InlineMath math="C" /> isn't <InlineMath math="B" />, so **arc <InlineMath math="AC" /> lies on the other side of <InlineMath math="A" />**. The arc <InlineMath math="BC" /> that doesn't contain <InlineMath math="A" /> is what's left of the circle.
-
-<BlockMath math="\text{arc }BC=360^\circ-140^\circ-140^\circ=80^\circ" />
-
-# The central angle and triangle OBC
-
-A central angle equals the arc it faces, so <InlineMath math="\angle BOC=80^\circ" />. The sides <InlineMath math="OB" /> and <InlineMath math="OC" /> are both radii, so triangle <InlineMath math="OBC" /> is isosceles and **its two base angles are equal**.
-
-<BlockMath math="\angle OBC=\frac{180^\circ-80^\circ}{2}=50^\circ" />
-
-The circle below shows how the arcs fit together. Arcs <InlineMath math="AB" /> and <InlineMath math="AC" /> are each <InlineMath math="140^\circ" />, so **the arc <InlineMath math="BC" /> at the bottom is only <InlineMath math="80^\circ" />**, and triangle <InlineMath math="OBC" /> is isosceles with a top angle of <InlineMath math="80^\circ" />.
+Start from the figure in the question. The figure below keeps the circle, the tangent, and both equal chords, and marks triangle <InlineMath math="OBC" />, whose angle you need.
 
 <MathVisual
   title={<>The tangent at <InlineMath math="A" /> and triangle <InlineMath math="OBC" /></>}
@@ -29,6 +27,7 @@ The circle below shows how the arcs fit together. Arcs <InlineMath math="AB" /> 
     c: <InlineMath math="C" />,
     o: <InlineMath math="O" />,
     tangent: <InlineMath math="\ell" />,
+    angle: <InlineMath math="70^\circ" />,
   }}
   scene={{
     space: "plane",
@@ -47,23 +46,51 @@ The circle below shows how the arcs fit together. Arcs <InlineMath math="AB" /> 
       { key: "c", objectId: "obc", at: { x: -5 * Math.cos((5 * Math.PI) / 18), y: -5 * Math.sin((5 * Math.PI) / 18) }, placement: "below-left" },
       { key: "o", objectId: "obc", at: { x: 0, y: 0 }, placement: "above" },
       { key: "tangent", objectId: "tangent", at: { x: 6, y: 5 }, placement: "above" },
+      { key: "angle", objectId: "chord-ab", at: { x: 1, y: 5 }, placement: "below-right" },
     ],
   }}
 />
 
-# Checking another way
+The <InlineMath math="70^\circ" /> angle at <InlineMath math="A" /> lies between the line <InlineMath math="\ell" /> and the chord <InlineMath math="AB" />, so it encloses the minor arc <InlineMath math="AB" /> on the right. The chord <InlineMath math="AC" /> mirrors it on the left, so **the arc <InlineMath math="BC" /> at the bottom is what's left of the circle**, and that arc sets the central angle <InlineMath math="BOC" />.
 
-The inscribed angle <InlineMath math="BAC" /> faces arc <InlineMath math="BC" />, so it's <InlineMath math="40^\circ" />. Triangle <InlineMath math="ABC" /> is isosceles with <InlineMath math="AB=AC" />, so <InlineMath math="\angle ABC=\frac{180^\circ-40^\circ}{2}=70^\circ" />. In triangle <InlineMath math="OAB" />, the central angle <InlineMath math="AOB" /> is <InlineMath math="140^\circ" />, so <InlineMath math="\angle OBA=\frac{180^\circ-140^\circ}{2}=20^\circ" />. All three angles of triangle <InlineMath math="ABC" /> are acute, so **<InlineMath math="O" /> lies inside it** and the ray <InlineMath math="BO" /> splits angle <InlineMath math="ABC" />.
+The angle between a tangent and a chord **is half the arc it encloses**.
+
+<BlockMath math="\text{arc }AB=2\cdot70^\circ=140^\circ" />
+
+## The arc from equal chords
+
+Equal chords cut off equal arcs. Since <InlineMath math="AC=AB" />, the minor arc <InlineMath math="AC" /> is also <InlineMath math="140^\circ" />. Point <InlineMath math="C" /> isn't <InlineMath math="B" />, so **arc <InlineMath math="AC" /> lies on the other side of <InlineMath math="A" />**. The arc <InlineMath math="BC" /> that doesn't contain <InlineMath math="A" /> is what's left of the circle.
+
+<BlockMath math="\text{arc }BC=360^\circ-140^\circ-140^\circ=80^\circ" />
+
+## The central angle and triangle OBC
+
+A central angle equals the arc it faces, so <InlineMath math="\angle BOC=80^\circ" />. The sides <InlineMath math="OB" /> and <InlineMath math="OC" /> are both radii, so triangle <InlineMath math="OBC" /> is isosceles and **its two base angles are equal**.
+
+<BlockMath math="\angle OBC=\frac{180^\circ-80^\circ}{2}=50^\circ" />
+
+## Checking another way
+
+The inscribed angle <InlineMath math="BAC" /> faces arc <InlineMath math="BC" />, so it's <InlineMath math="40^\circ" />. Triangle <InlineMath math="ABC" /> is isosceles with <InlineMath math="AB=AC" />, and in triangle <InlineMath math="OAB" /> the central angle <InlineMath math="AOB" /> is <InlineMath math="140^\circ" />. These two isosceles triangles give the base angles below.
+
+<BlockMath math="\begin{aligned}
+\angle ABC&=\frac{180^\circ-40^\circ}{2}=70^\circ\\
+\angle OBA&=\frac{180^\circ-140^\circ}{2}=20^\circ
+\end{aligned}" />
+
+All three angles of triangle <InlineMath math="ABC" /> are acute, so **<InlineMath math="O" /> lies inside it** and the ray <InlineMath math="BO" /> splits angle <InlineMath math="ABC" />.
 
 <BlockMath math="\angle OBC=\angle ABC-\angle OBA=70^\circ-20^\circ=50^\circ" />
 
 The result matches.
 
-# The tempting wrong options
+## The tempting wrong options
 
 - <InlineMath math="20^\circ" /> is <InlineMath math="\angle OBA" />, **the angle toward <InlineMath math="A" />**, not toward <InlineMath math="C" />.
 - <InlineMath math="40^\circ" /> is the inscribed angle <InlineMath math="BAC" />, whose vertex is <InlineMath math="A" />.
 - <InlineMath math="70^\circ" /> is the whole angle <InlineMath math="ABC" />, without taking away the part <InlineMath math="\angle OBA" />.
 - <InlineMath math="80^\circ" /> is the central angle <InlineMath math="BOC" />, which stops before using the isosceles triangle <InlineMath math="OBC" />.
 
-So angle <InlineMath math="OBC" /> measures <InlineMath math="50^\circ" />.
+# Answer
+
+**Angle <InlineMath math="OBC" /> measures <InlineMath math="50^\circ" />**.

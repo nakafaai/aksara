@@ -1,6 +1,20 @@
+# Diketahui
+
+Kertas persegi panjang <InlineMath math="ABCD" /> berukuran <InlineMath math="AB=16\text{ cm}" /> dan <InlineMath math="BC=6\text{ cm}" />, dan <InlineMath math="M" /> adalah titik tengah sisi <InlineMath math="CD" />.
+
+Kertas dilipat sepanjang satu garis lurus sehingga **titik <InlineMath math="A" /> tepat menempel di <InlineMath math="M" />**. Bagian yang terlipat menumpuk di atas sisa kertas, dan **hanya bagian yang benar-benar menumpuk** yang terhitung dua lapis.
+
+# Ditanyakan
+
+Luas daerah kertas yang terdiri atas dua lapis setelah dilipat.
+
+# Penyelesaian
+
+> Lipatan bisa menjorok keluar dari tepi kertas, dan bagian yang menggantung di luar tepi hanya satu lapis, jadi luas lipatan belum tentu sama dengan luas daerah dua lapis.
+
 Daerah dua lapis adalah tempat lipatan kertas menumpuk di atas sisa kertas. Rencananya: cari garis lipatan, cari bagian yang terlipat, lihat ke mana bagian itu jatuh setelah dilipat, lalu **ambil hanya bagian yang masih berada di atas kertas**.
 
-# Persamaan garis lipatan
+## Persamaan garis lipatan
 
 Setiap titik pada garis lipatan tidak bergerak saat kertas dilipat, jadi jaraknya ke <InlineMath math="A" /> sama dengan jaraknya ke <InlineMath math="M" />. Pasang koordinat <InlineMath math="A(0,0)" />, <InlineMath math="B(16,0)" />, <InlineMath math="C(16,6)" />, dan <InlineMath math="D(0,6)" />, sehingga <InlineMath math="M(8,6)" />. Garis lipatan adalah **garis sumbu ruas <InlineMath math="AM" />**.
 
@@ -10,15 +24,15 @@ x^2+y^2&=(x-8)^2+(y-6)^2\\
 4x+3y&=25
 \end{aligned}" />
 
-Garis ini memotong sisi <InlineMath math="AB" /> di <InlineMath math="P\left(\tfrac{25}{4},0\right)" /> dan sisi <InlineMath math="CD" /> di <InlineMath math="Q\left(\tfrac{7}{4},6\right)" />. Pada sisi <InlineMath math="AD" />, garis itu butuh <InlineMath math="y=\tfrac{25}{3}>6" />, jadi titiknya di luar kertas.
+Garis ini memotong sisi <InlineMath math="AB" /> di <InlineMath math="P\left(\tfrac{25}{4},0\right)" /> dan sisi <InlineMath math="CD" /> di <InlineMath math="Q\left(\tfrac{7}{4},6\right)" />. Pada sisi <InlineMath math="AD" />, garis itu butuh <InlineMath math="y=\tfrac{25}{3}" />, lebih tinggi dari <InlineMath math="6" />, jadi titiknya di luar kertas.
 
-# Bagian yang terlipat
+## Bagian yang terlipat
 
 Bagian yang terlipat adalah **bagian yang sepihak dengan <InlineMath math="A" /> terhadap garis lipatan**, yaitu segi empat <InlineMath math="APQD" />. Bentuknya trapesium dengan sisi sejajar <InlineMath math="AP=\tfrac{25}{4}" /> dan <InlineMath math="DQ=\tfrac{7}{4}" />, serta tinggi <InlineMath math="6" />.
 
 <BlockMath math="L_{APQD}=\tfrac{1}{2}\left(\tfrac{25}{4}+\tfrac{7}{4}\right)\cdot 6=24" />
 
-# Tempat jatuhnya lipatan
+## Tempat jatuhnya lipatan
 
 Melipat sama dengan mencerminkan bagian itu terhadap garis lipatan. Titik <InlineMath math="P" /> dan <InlineMath math="Q" /> tetap di tempat, <InlineMath math="A" /> jatuh di <InlineMath math="M" />, dan <InlineMath math="D" /> jatuh di bayangannya <InlineMath math="D'" />.
 
@@ -26,7 +40,7 @@ Melipat sama dengan mencerminkan bagian itu terhadap garis lipatan. Titik <Inlin
 
 Jadi **sudut <InlineMath math="D'" /> menjorok keluar melewati sisi <InlineMath math="CD" />**. Lipatan yang jatuh berbentuk segi empat <InlineMath math="MPQD'" />, dan sisi <InlineMath math="QM" /> tepat berada di tepi <InlineMath math="CD" />. Bagian lipatan yang masih berada di atas kertas adalah segitiga <InlineMath math="PQM" />, sedangkan segitiga <InlineMath math="QD'M" /> menggantung di luar tepi.
 
-Gambar berikut memperlihatkan kertas setelah dilipat. Lipatan <InlineMath math="PQ" /> membawa trapesium <InlineMath math="APQD" /> ke seberang. Bagian yang mendarat di atas kertas hanya **segitiga <InlineMath math="PQM" />**, sedangkan segitiga kecil <InlineMath math="QD'M" /> menggantung di luar sisi <InlineMath math="CD" />.
+Gambar berikut adalah kertas dari soal yang sama setelah dilipat. Lipatan <InlineMath math="PQ" /> membawa trapesium <InlineMath math="APQD" /> ke seberang. Bagian yang mendarat di atas kertas hanya **segitiga <InlineMath math="PQM" />**, sedangkan segitiga kecil <InlineMath math="QD'M" /> menggantung di luar sisi <InlineMath math="CD" />.
 
 <MathVisual
   title={<>Lipatan yang membawa <InlineMath math="A" /> ke <InlineMath math="M" /></>}
@@ -40,6 +54,8 @@ Gambar berikut memperlihatkan kertas setelah dilipat. Lipatan <InlineMath math="
     p: <InlineMath math="P" />,
     q: <InlineMath math="Q" />,
     dd: <InlineMath math="D'" />,
+    ab: <InlineMath math="16\text{ cm}" />,
+    bc: <InlineMath math="6\text{ cm}" />,
   }}
   scene={{
     space: "plane",
@@ -51,13 +67,16 @@ Gambar berikut memperlihatkan kertas setelah dilipat. Lipatan <InlineMath math="
       { id: "double", kind: "polygon", appearance: "answer", vertices: [{ x: 25 / 4, y: 0 }, { x: 8, y: 6 }, { x: 7 / 4, y: 6 }] },
       { id: "overhang", kind: "polygon", appearance: "warning", vertices: [{ x: 7 / 4, y: 6 }, { x: 8, y: 6 }, { x: 56 / 25, y: 192 / 25 }] },
       { id: "crease", kind: "segment", appearance: "secondary", from: { x: 25 / 4, y: 0 }, to: { x: 7 / 4, y: 6 } },
+      { id: "point-m", kind: "point", appearance: "secondary", at: { x: 8, y: 6 } },
     ],
     labels: [
       { key: "a", objectId: "paper", at: { x: 0, y: 0 }, placement: "below-left" },
       { key: "b", objectId: "paper", at: { x: 16, y: 0 }, placement: "below-right" },
       { key: "c", objectId: "paper", at: { x: 16, y: 6 }, placement: "above-right" },
       { key: "d", objectId: "paper", at: { x: 0, y: 6 }, placement: "above-left" },
-      { key: "m", objectId: "double", at: { x: 8, y: 6 }, placement: "above-right" },
+      { key: "m", objectId: "point-m", at: { x: 8, y: 6 }, placement: "above-right" },
+      { key: "ab", objectId: "paper", at: { x: 11, y: 0 }, placement: "below" },
+      { key: "bc", objectId: "paper", at: { x: 16, y: 3 }, placement: "right" },
       { key: "p", objectId: "crease", at: { x: 25 / 4, y: 0 }, placement: "below" },
       { key: "q", objectId: "crease", at: { x: 7 / 4, y: 6 }, placement: "above-left" },
       { key: "dd", objectId: "overhang", at: { x: 56 / 25, y: 192 / 25 }, placement: "above" },
@@ -65,7 +84,9 @@ Gambar berikut memperlihatkan kertas setelah dilipat. Lipatan <InlineMath math="
   }}
 />
 
-# Luas daerah dua lapis
+Perhatikan bahwa sisi <InlineMath math="QM" /> tepat menempel di tepi atas kertas. Garis tepi itulah yang memotong lipatan menjadi dua bagian, yaitu **segitiga yang tetap di atas kertas** dan segitiga kecil yang keluar dari kertas.
+
+## Luas daerah dua lapis
 
 Segitiga <InlineMath math="PQM" /> beralas <InlineMath math="QM" /> pada sisi <InlineMath math="CD" />, dan tingginya adalah jarak <InlineMath math="P" /> ke sisi itu.
 
@@ -76,8 +97,15 @@ L_{PQM}&=\tfrac{1}{2}\cdot\tfrac{25}{4}\cdot 6=\tfrac{75}{4}
 
 Cek: segitiga <InlineMath math="QD'M" /> yang menggantung beralas <InlineMath math="\tfrac{25}{4}" /> dan bertinggi <InlineMath math="\tfrac{192}{25}-6=\tfrac{42}{25}" />, jadi luasnya <InlineMath math="\tfrac{21}{4}" />. Lalu <InlineMath math="\tfrac{75}{4}+\tfrac{21}{4}=24" />, **tepat seluas seluruh lipatan**.
 
-# Memeriksa pilihan lain
+## Memeriksa pilihan lain
 
-Pilihan <InlineMath math="24\text{ cm}^2" /> menghitung seluruh lipatan dan **lupa bahwa satu sudutnya menjorok keluar tepi**. Pilihan <InlineMath math="\tfrac{21}{4}\text{ cm}^2" /> adalah bagian yang menggantung, bukan bagian di atas kertas. Pilihan <InlineMath math="\tfrac{75}{2}\text{ cm}^2" /> lupa faktor <InlineMath math="\tfrac{1}{2}" /> pada luas segitiga. Pilihan <InlineMath math="\tfrac{15}{2}\text{ cm}^2" /> memakai panjang lipatan <InlineMath math="PQ=\tfrac{15}{2}" /> seolah-olah itu luas.
+Keempat pilihan lain memakai potongan yang salah dari gambar lipatan atau rumus luas yang keliru.
 
-Jadi, luas daerah kertas yang terdiri atas dua lapis adalah <InlineMath math="\tfrac{75}{4}\text{ cm}^2" />.
+- Pilihan <InlineMath math="24\text{ cm}^2" /> menghitung seluruh lipatan dan **lupa bahwa satu sudutnya menjorok keluar tepi**.
+- Pilihan <InlineMath math="\tfrac{21}{4}\text{ cm}^2" /> adalah bagian yang menggantung, bukan bagian di atas kertas.
+- Pilihan <InlineMath math="\tfrac{75}{2}\text{ cm}^2" /> lupa faktor <InlineMath math="\tfrac{1}{2}" /> pada luas segitiga.
+- Pilihan <InlineMath math="\tfrac{15}{2}\text{ cm}^2" /> memakai panjang lipatan <InlineMath math="PQ=\tfrac{15}{2}" /> seolah-olah itu luas.
+
+# Jawaban
+
+**Luas daerah kertas yang terdiri atas dua lapis adalah <InlineMath math="\tfrac{75}{4}\text{ cm}^2" />, yaitu luas segitiga <InlineMath math="PQM" />**.

@@ -1,0 +1,170 @@
+export const metadata = {
+  title: "Gleichgewichtsrechnungen mit K und Q",
+  description:
+    "Füll eine Tabelle mit Anfang, Änderung und Gleichgewicht aus, berechne die Konzentrationen, prüf sie mit Kc und vergleiche Q mit K, um die Richtung vorherzusagen.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Chemisches Gleichgewicht",
+};
+
+## Die Gleichgewichtstabelle
+
+Mit dem Wert von <InlineMath math="K_c" /> löst du zwei zentrale Aufgaben im chemischen Gleichgewicht. Du kannst aus bekannten Anfangsmengen **die Endkonzentrationen im Gleichgewicht berechnen** oder bei einem beliebigen Gemisch **die genaue Reaktionsrichtung vorhersagen**.
+
+Um genau zu verfolgen, wie viel Stoff verbraucht und gebildet wird, nutzt du eine **Tabelle aus Anfang, Änderung und Gleichgewicht**. Sie arbeitet wie ein einfaches Kassenbuch: Startbestand plus oder minus Umsatz ergibt den Endbestand.
+
+Angenommen, du gibst <InlineMath math="1\text{ mol}" /> <InlineMath math="\mathrm{H_2}" /> und <InlineMath math="1\text{ mol}" /> <InlineMath math="\mathrm{I_2}" /> in einen Behälter mit <InlineMath math="1\text{ L}" /> Volumen bei <InlineMath math="K_c = 64" /> für die folgende Reaktion.
+
+<BlockMath math="\mathrm{H_2}(g) + \mathrm{I_2}(g) \rightleftharpoons 2\mathrm{HI}(g)" />
+
+Bei <InlineMath math="1\text{ L}" /> Volumen starten <InlineMath math="\mathrm{H_2}" /> und <InlineMath math="\mathrm{I_2}" /> jeweils mit <InlineMath math="1\text{ M}" />. Reagiert die Menge <InlineMath math="x" />, entsteht gemäß Koeffizient genau <InlineMath math="2x" /> an <InlineMath math="\mathrm{HI}" />.
+
+| Stoff | <InlineMath math="\mathrm{H_2}" /> | <InlineMath math="\mathrm{I_2}" /> | <InlineMath math="\mathrm{HI}" /> |
+| :--- | :--- | :--- | :--- |
+| Anfang | <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="0" /> |
+| Änderung | <InlineMath math="-x" /> | <InlineMath math="-x" /> | <InlineMath math="+2x" /> |
+| Gleichgewicht | <InlineMath math="1 - x" /> | <InlineMath math="1 - x" /> | <InlineMath math="2x" /> |
+
+## Nach x auflösen
+
+Sobald die Tabelle steht, **bleibt nur eine Unbekannte**, und der Ausdruck für <InlineMath math="K_c" /> legt sie fest.
+
+Setze die Gleichgewichtszeile in <InlineMath math="K_c" /> ein. Beide Seiten sind Quadratzahlen und <InlineMath math="x" /> liegt zwischen <InlineMath math="0" /> und <InlineMath math="1" />, also ziehst du direkt die positive Wurzel.
+
+<MathContainer>
+<BlockMath math="\frac{(2x)^2}{(1 - x)^2} = 64 \implies \frac{2x}{1 - x} = 8" />
+<BlockMath math="2x = 8 - 8x \implies x = 0{,}8" />
+</MathContainer>
+
+Im Gleichgewicht liegen <InlineMath math="[\mathrm{H_2}]" /> und <InlineMath math="[\mathrm{I_2}]" /> jeweils bei <InlineMath math="0{,}2\text{ M}" />, während **<InlineMath math="[\mathrm{HI}] = 1{,}6\text{ M}" />** beträgt. Eine kurze Probe im ursprünglichen Bruch schließt Rechenfehler aus.
+
+<BlockMath math="K_c = \frac{1{,}6^2}{0{,}2 \times 0{,}2} = \frac{2{,}56}{0{,}04} = 64" />
+
+Vergleiche die Balken vor und nach der Reaktion im Diagramm unten, um das Stoffmengenverhältnis direkt zu erkennen.
+
+<Chart
+  title={<>Anfangs- und Gleichgewichtskonzentrationen</>}
+  bars="apart"
+  categories={["Wasserstoff", "Iod", "Iodwasserstoff"]}
+  series={[
+    { label: "Anfang (M)", mark: "bar", values: [1, 1, 0] },
+    { label: "Gleichgewicht (M)", mark: "bar", values: [0.2, 0.2, 1.6] },
+  ]}
+  valueLabel="Konzentration (M)"
+  valueRange={{ min: 0, max: 1.8 }}
+  description={
+    <>
+      Je <InlineMath math="0{,}8\text{ M}" /> verbrauchter Wasserstoff und Iod
+      liefern <InlineMath math="1{,}6\text{ M}" /> Iodwasserstoff, passend zum
+      Koeffizientenverhältnis <InlineMath math="1 : 1 : 2" />.
+    </>
+  }
+/>
+
+Man sieht sofort: Der Verlust von <InlineMath math="0{,}8\text{ M}" /> bei jedem Edukt erzeugt genau den doppelten Zuwachs von <InlineMath math="1{,}6\text{ M}" /> beim Produkt.
+
+## Koeffizienten eins zu eins
+
+Sind alle Koeffizienten eins, **klappt derselbe Weg über die Quadratwurzel** noch schneller.
+
+Teste dasselbe Schema an einer <InlineMath math="1 : 1" /> Reaktion mit <InlineMath math="1\text{ mol}" /> <InlineMath math="\mathrm{A}" /> und <InlineMath math="1\text{ mol}" /> <InlineMath math="\mathrm{B}" /> in <InlineMath math="1\text{ L}" /> bei <InlineMath math="K_c = 4" />.
+
+<MathContainer>
+<BlockMath math="\mathrm{A}(g) + \mathrm{B}(g) \rightleftharpoons \mathrm{C}(g) + \mathrm{D}(g)" />
+<BlockMath math="\frac{x^2}{(1 - x)^2} = 4 \implies \frac{x}{1 - x} = 2 \implies x = \frac{2}{3} \approx 0{,}67" />
+</MathContainer>
+
+Daraus folgen jeweils <InlineMath math="0{,}67\text{ M}" /> für <InlineMath math="[\mathrm{C}]" /> und <InlineMath math="[\mathrm{D}]" /> sowie jeweils <InlineMath math="0{,}33\text{ M}" /> für <InlineMath math="[\mathrm{A}]" /> und <InlineMath math="[\mathrm{B}]" />. Die Probe <InlineMath math="(2/3)^2 / (1/3)^2" /> ergibt exakt <InlineMath math="4" />.
+
+## Der Reaktionsquotient
+
+Was tust du bei einem beliebigen Gemisch, das noch nicht im Gleichgewicht ist? Berechne den **Reaktionsquotienten <InlineMath math="Q" />** nach derselben Formel wie <InlineMath math="K_c" /> und vergleiche ihn mit <InlineMath math="K_c" />.
+
+| Lage | Bedeutung | Richtung der Verschiebung |
+| :--- | :--- | :--- |
+| <InlineMath math="Q < K" /> | noch zu wenig Produkt | nach rechts zu den Produkten |
+| <InlineMath math="Q = K" /> | Gemisch im Gleichgewicht | keine Verschiebung |
+| <InlineMath math="Q > K" /> | zu viel Produkt vorhanden | nach links zu den Edukten |
+
+> Q verwendet die Konzentrationen, die gerade vorliegen, K dagegen die Konzentrationen im Gleichgewicht. Der Vergleich zeigt, in welche Richtung die Reaktion noch laufen muss.
+
+### Die Waage kippt
+
+Stell dir <InlineMath math="Q" /> und <InlineMath math="K" /> als die beiden Schalen einer Waage vor. Die Reaktion läuft immer in die Richtung, die **den Balken wieder waagrecht stellt**.
+
+Prüfe den Vergleich von <InlineMath math="Q_c" /> und <InlineMath math="K_c" /> direkt im 3D-Reaktionsgefäß unten. Verschiebe Edukt- und Produktkonzentration, um die Richtung der spontanen Verschiebung an der Waage abzulesen.
+
+<EquilibriumQuotientLab
+  title={<>Waage des Reaktionsquotienten gegen Kc</>}
+  description={
+    <>
+      Ändere die Anfangskonzentrationen für{" "}
+      <InlineMath math="\mathrm{N_2O_4} \rightleftharpoons 2\mathrm{NO_2}" /> bei{" "}
+      <InlineMath math="K_c = 4" />, um die Verschiebung bis{" "}
+      <InlineMath math="Q_c = K_c" /> zu verfolgen.
+    </>
+  }
+  kc={4}
+  stoichiometry="oneToTwo"
+  reactant={{ min: 0.1, max: 4, value: 1 }}
+  product={{ min: 0, max: 4, value: 1 }}
+  labels={{
+    direction: <>Verschiebungsrichtung</>,
+    directions: {
+      equilibrium: <>Im Gleichgewicht</>,
+      forward: <>Nach rechts</>,
+      reverse: <>Nach links</>,
+    },
+    equation: <><InlineMath math="\mathrm{N_2O_4}(g) \rightleftharpoons 2\mathrm{NO_2}(g)" /></>,
+    kc: <>Konstante <InlineMath math="K_c" /></>,
+    product: "Produktkonzentration",
+    quotient: <>Quotient <InlineMath math="Q_c" /></>,
+    reactant: "Eduktkonzentration",
+    view: "3D-Reaktionsgefäß und Quotientenwaage",
+  }}
+/>
+
+Sobald du die Produktkonzentration über <InlineMath math="Q_c = 4" /> anhebst, treibt das Gefäß die Rückreaktion an, bis der Balken wieder waagerecht steht. Nimm nun das System <InlineMath math="\mathrm{H_2} + \mathrm{I_2} \rightleftharpoons 2\mathrm{HI}" /> mit <InlineMath math="K_c = 64" />, wobei <InlineMath math="[\mathrm{H_2}]" /> und <InlineMath math="[\mathrm{I_2}]" /> jeweils <InlineMath math="0{,}5\text{ M}" /> betragen. Verschiebe <InlineMath math="[\mathrm{HI}]" /> unten und finde den Punkt, an dem <InlineMath math="Q" /> die waagerechte Linie <InlineMath math="K_c = 64" /> schneidet.
+
+<MathVisual
+  title={<>Reaktionsquotient gegen die Konzentration von Iodwasserstoff</>}
+  description={
+    <>
+      Bei <InlineMath math="[\mathrm{H_2}] = [\mathrm{I_2}] = 0{,}5\text{ M}" />{" "}
+      gilt <InlineMath math="Q = 4[\mathrm{HI}]^2" />. Für{" "}
+      <InlineMath math="[\mathrm{HI}] = 2\text{ M}" /> liegt{" "}
+      <InlineMath math="Q = 16" /> unter <InlineMath math="64" />, die Reaktion
+      läuft also nach rechts.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 6 }, y: { min: 0, max: 150 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "d", min: 0, max: 6, value: 2, step: 0.1, label: "d" },
+    ],
+    objects: [
+      { id: "quotient", kind: "function", appearance: "primary", formula: "4*x^2", domain: { min: 0, max: 6 } },
+      { id: "constant", kind: "function", appearance: "reference", formula: "64", domain: { min: 0, max: 6 } },
+      { id: "now", kind: "marker", x: "d", y: "4*d^2", appearance: "answer" },
+    ],
+    readouts: [
+      { key: "quotient-value", formula: "4*d^2" },
+    ],
+  }}
+  labels={{
+    d: <>Konzentration <InlineMath math="[\mathrm{HI}]" /> in <InlineMath math="\text{M}" /></>,
+    "quotient-value": <>Reaktionsquotient <InlineMath math="Q" /></>,
+  }}
+/>
+
+Bei exakt <InlineMath math="[\mathrm{HI}] = 4\text{ M}" /> trifft <InlineMath math="Q" /> die Linie <InlineMath math="64" /> und die Verschiebung endet. Über <InlineMath math="4\text{ M}" /> steigt der Punkt über die Referenzlinie, sodass sich die Reaktion nach links umkehrt.
+
+### Probe mit Ammoniak
+
+Wende denselben Test auf die Ammoniaksynthese mit <InlineMath math="K_c = 0{,}5" /> an, wenn alle drei Gase mit <InlineMath math="1\text{ M}" /> starten.
+
+<BlockMath math="Q = \frac{[\mathrm{NH_3}]^2}{[\mathrm{N_2}][\mathrm{H_2}]^3} = \frac{1^2}{1 \times 1^3} = 1" />
+
+Weil <InlineMath math="Q = 1" /> größer ist als <InlineMath math="K_c = 0{,}5" />, liegt zu viel Ammoniak vor, und **die Reaktion verschiebt sich nach links**.

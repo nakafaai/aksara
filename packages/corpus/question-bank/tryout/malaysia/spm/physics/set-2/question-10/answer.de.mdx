@@ -1,11 +1,34 @@
-# Prüfen, ob der ganze Dampf kondensieren kann
+# Gegeben
 
-Wasser und Dose können nur so lange Wärme aufnehmen, bis sie <InlineMath math="100^\circ\text{C}" /> erreichen.
+Dampf von <InlineMath math="100^\circ\text{C}" /> wird in <InlineMath math="300\text{ g}" /> Wasser von <InlineMath math="20^\circ\text{C}" /> in einer Aluminiumdose von <InlineMath math="200\text{ g}" /> geleitet, **bis <InlineMath math="60\text{ g}" /> Dampf eingeströmt sind**. **Dampf, der nicht kondensiert, perlt aus der Dose**, und an die Umgebung geht keine Wärme verloren. Die spezifischen Wärmekapazitäten sind <InlineMath math="4200\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" /> für Wasser und <InlineMath math="900\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" /> für Aluminium, die spezifische Verdampfungswärme ist <InlineMath math="2{,}26\times10^6\text{ J kg}^{-1}" />.
+
+# Gesucht
+
+Die Endtemperatur und die Masse des Dampfs, der kondensiert.
+
+# Lösung
+
+Gieß kochendes Wasser in einen kalten Topf, und es kann den Topf nur bis zum Siedepunkt erwärmen, nie darüber. Dampf verhält sich genauso: **Dampf von <InlineMath math="100^\circ\text{C}" /> kann nichts über <InlineMath math="100^\circ\text{C}" /> erhitzen**, also perlt Dampf, der nicht gebraucht wird, einfach hinaus.
+
+> Bevor du eine Wärmebilanz mit Phasenübergang aufstellst, vergleich die größte Wärme, die die kalte Seite aufnehmen kann, mit der Wärme, die die heiße Seite abgeben könnte, denn der Phasenübergang deckelt die Temperatur.
+
+## Wärmeaufnahme von Wasser und Dose
+
+Wasser und Dose nehmen nur Wärme auf, bis sie <InlineMath math="100^\circ\text{C}" /> erreichen, also **ist ihre Aufnahme durch einen Anstieg um <InlineMath math="80^\circ\text{C}" /> begrenzt**.
 
 <BlockMath math="\begin{aligned}
-Q_{\text{max}}&=\left(0{,}30\times4200+0{,}20\times900\right)(100-20)=1440\times80=115\,200\text{ J}\\
-mL&=0{,}060\times2{,}26\times10^6=135\,600\text{ J}
+Q_{\text{Wasser}}&=0{,}300\times4200\times(100-20)=100\,800\text{ J}\\
+Q_{\text{Dose}}&=0{,}200\times900\times(100-20)=14\,400\text{ J}\\
+Q_{\text{max}}&=100\,800+14\,400=115\,200\text{ J}
 \end{aligned}" />
+
+## Wärmeabgabe des ganzen Dampfs
+
+Würden alle <InlineMath math="60\text{ g}" /> kondensieren, gäbe der Dampf seine Verdampfungswärme ab, und **das ist mehr, als Wasser und Dose aufnehmen können**.
+
+<BlockMath math="mL=0{,}060\times2{,}26\times10^6=135\,600\text{ J}" />
+
+Das Diagramm unten vergleicht die Wärme, die Wasser und Dose bis <InlineMath math="100^\circ\text{C}" /> brauchen, mit der Verdampfungswärme, die der ganze Dampf abgeben könnte. Schau, welcher Balken höher ist.
 
 <Chart
   title={<>Benötigte und verfügbare Wärme</>}
@@ -18,14 +41,22 @@ mL&=0{,}060\times2{,}26\times10^6=135\,600\text{ J}
   valueLabel="Wärme (kJ)"
 />
 
-**Der Dampf könnte mehr Wärme abgeben, als Wasser und Dose aufnehmen können**, also kondensiert nicht alles, und die Mischung bleibt bei <InlineMath math="100^\circ\text{C}" />.
+Der Balken der Verdampfungswärme ist höher, also **trägt der Dampf mehr Wärme, als Wasser und Dose aufnehmen können**. Nur ein Teil des Dampfs kondensiert, und die Mischung bleibt bei <InlineMath math="100^\circ\text{C}" /> stehen.
 
-# Kondensierte Masse
+## Masse des kondensierten Dampfs
 
-<BlockMath math="m=\frac{115\,200}{2{,}26\times10^6}=0{,}051\text{ kg}=51\text{ g}" />
+Der kondensierende Dampf gibt genau die Wärme ab, die Wasser und Dose aufnehmen, also **teil diese Wärme durch die spezifische Verdampfungswärme**.
 
-# Warum die anderen Antworten falsch sind
+<BlockMath math="m=\frac{Q_{\text{max}}}{L}=\frac{115\,200}{2{,}26\times10^6}=0{,}05097\text{ kg}\approx51\text{ g}" />
 
-- <InlineMath math="112^\circ\text{C}" /> **löst die übliche Wärmebilanz blind, doch Wasser in einer offenen Dose kommt nicht über <InlineMath math="100^\circ\text{C}" />**.
-- <InlineMath math="60\text{ g}" /> nimmt an, aller Dampf kondensiere, was mehr Wärme freisetzte, als aufgenommen werden kann.
-- <InlineMath math="45\text{ g}" /> lässt die Wärme weg, die die Aluminiumdose aufnimmt.
+Die übrigen <InlineMath math="9\text{ g}" /> verlassen die Dose weiter als Dampf.
+
+## Wie die Wärmebilanz falsch angewendet wird
+
+- <InlineMath math="112^\circ\text{C}" /> mit <InlineMath math="60\text{ g}" /> **löst die übliche Wärmebilanz blind**, doch Dampf von <InlineMath math="100^\circ\text{C}" /> kann Wasser in einer offenen Dose nicht über <InlineMath math="100^\circ\text{C}" /> erhitzen.
+- <InlineMath math="100^\circ\text{C}" /> mit <InlineMath math="60\text{ g}" /> nimmt an, dass der ganze Dampf kondensiert, was <InlineMath math="20\,400\text{ J}" /> mehr freisetzen würde, als Wasser und Dose aufnehmen können.
+- <InlineMath math="100^\circ\text{C}" /> mit <InlineMath math="45\text{ g}" /> lässt die <InlineMath math="14\,400\text{ J}" /> weg, die die Aluminiumdose aufnimmt.
+
+# Antwort
+
+Die Mischung endet bei **einer Endtemperatur von <InlineMath math="100^\circ\text{C}" />**, und **<InlineMath math="51\text{ g}" /> des Dampfs kondensieren**.

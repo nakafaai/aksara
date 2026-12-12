@@ -1,0 +1,124 @@
+export const metadata = {
+  title: "Superposisi Interferens dan Rentak",
+  description:
+    "Tambahkan gelombang yang bertindih dengan prinsip superposisi, cari jarak pinggir bagi cahaya dan bunyi daripada dua sumber koheren, dan kira rentak antara dua nada.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Gelombang",
+};
+
+## Prinsip Superposisi
+
+Apabila dua gelombang bertemu, sesaran jumlah pada setiap titik ialah **hasil tambah** kedua-dua sesaran. Puncak bertemu puncak membina puncak yang lebih besar, iaitu **interferens membina**. Puncak bertemu lembangan saling membatalkan, iaitu **interferens memusnah**. Selepas bertembung, setiap gelombang terus bergerak tanpa berubah. Riak daripada dua batu yang dibaling ke dalam kolam menunjukkan kesan ini dengan jelas.
+
+Corak yang tetap hanya terbentuk daripada **sumber koheren**, iaitu sumber dengan frekuensi yang sama dan beza fasa yang tetap. Dua pencelup yang digerakkan oleh satu motor dalam tangki riak membentuk corak seperti itu, dengan garis tenang di antara garis berombak. Dua mentol berasingan tidak pernah membentuknya, kerana fasanya berubah secara rawak berjuta kali sesaat.
+
+## Jarak antara Pinggir
+
+Apabila beza lintasan dari kedua-dua sumber ialah gandaan bulat panjang gelombang, gelombang tiba sefasa dan saling menguatkan. Apabila bezanya gandaan ganjil separuh panjang gelombang, gelombang saling membatalkan. Bagi sumber berjarak <InlineMath math="a" /> dan skrin pada jarak <InlineMath math="D" />, jarak antara dua pinggir cerah yang bersebelahan ialah:
+
+<BlockMath math="x = \frac{\lambda D}{a}" />
+
+Graf di bawah menunjukkan keamatan merentasi skrin bagi cahaya yang melalui dua celah. Jarak ini sama di seluruh corak selagi skrin jauh berbanding jarak antara celah. Ubah panjang gelombang dan perhatikan jaraknya.
+
+<MathVisual
+  title={<>Corak Interferens Dwicelah Young</>}
+  description={
+    <>
+      Keamatan relatif melawan kedudukan skrin <InlineMath math="y" /> dengan{" "}
+      <InlineMath math="a = 0.5\text{ mm}" /> dan{" "}
+      <InlineMath math="D = 2\text{ m}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -6, max: 6 }, y: { min: 0, max: 1.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "w", min: 400, max: 700, value: 600, step: 10, label: "w" },
+    ],
+    objects: [
+      { id: "intensity", kind: "function", appearance: "primary", formula: "cos(pi x / (4w/1000))^2", domain: { min: -6, max: 6 } },
+    ],
+    readouts: [
+      { key: "spacing", formula: "4w/1000" },
+    ],
+  }}
+  labels={{
+    w: <>Panjang gelombang dalam nm</>,
+    spacing: <>Jarak pinggir <InlineMath math="x" /> dalam mm</>,
+  }}
+/>
+
+Pada <InlineMath math="600\text{ nm}" />, jarak pinggirnya <InlineMath math="2.4\text{ mm}" />. Cahaya merah sentiasa menghasilkan **pinggir yang lebih lebar** daripada cahaya biru, kerana panjang gelombangnya lebih panjang.
+
+## Dua Sumber Koheren
+
+Peraturan jarak yang sama berlaku bagi **setiap pasangan koheren**, sama ada gelombang cahaya atau bunyi. Hanya skalanya yang berubah, daripada milimeter bagi cahaya kepada meter bagi bunyi, kerana panjang gelombangnya berbeza kira-kira sejuta kali.
+
+### Dwicelah Optik
+
+Dalam eksperimen Young, satu laser menyinari dua celah sempit, jadi kedua-dua celah bertindak sebagai sumber koheren. Merapatkan celah melebarkan pinggir, manakala mendekatkan skrin **merapatkan pinggir**.
+
+> Jarak pinggir bertambah dengan panjang gelombang dan jarak skrin, dan berkurang apabila jarak antara celah bertambah.
+
+<DoubleSlitLab
+  title={<>Dwicelah Young pada Bangku Optik</>}
+  description={
+    <>
+      Cahaya laser <InlineMath math="600\text{ nm}" /> melalui dwicelah
+      berjarak <InlineMath math="0.20\text{ mm}" /> ke skrin sejauh{" "}
+      <InlineMath math="1.5\text{ m}" />.
+    </>
+  }
+  labels={{
+    count: <>Pinggir terang dari P ke Q</>,
+    distance: <>Jarak celah ke skrin <InlineMath math="D" /></>,
+    distanceName: "Jarak ke skrin",
+    separation: <>Pemisahan celah <InlineMath math="a" /></>,
+    separationName: "Pemisahan celah",
+    spacing: <>Jarak pinggir</>,
+    viewLabel: "Dwicelah dan corak pinggir pada skrin",
+  }}
+  distance={1.5}
+  separation={0.2}
+  span={27}
+  wavelength={600}
+/>
+
+Merentasi rentang <InlineMath math="27\text{ mm}" /> dengan jarak pinggir <InlineMath math="4.5\text{ mm}" />, enam ruang memberikan **tujuh pinggir cerah**. Kira pinggir itu sendiri, bukan hanya ruang di antaranya.
+
+### Dua Pembesar Suara
+
+Berjalan merentasi bilik di hadapan dua pembesar suara yang dipacu oleh **satu penjana isyarat**, dan kamu melalui titik kuat dan perlahan secara berselang-seli yang mengikut peraturan yang sama.
+
+<SpeakerInterferenceLab
+  title={<>Titik Bunyi Kuat dan Lemah Antara Dua Pembesar Suara</>}
+  description={
+    <>
+      Dua pembesar suara berjarak <InlineMath math="1.5\text{ m}" /> didengar
+      sepanjang garis sejauh <InlineMath math="6.0\text{ m}" /> di hadapannya.
+    </>
+  }
+  labels={{
+    frequency: <>Frekuensi</>,
+    frequencyName: "Frekuensi",
+    spacing: <>Jarak antara titik kuat</>,
+    viewLabel: "Dua pembesar suara dilihat dari atas",
+    wavelength: <>Panjang gelombang</>,
+  }}
+  distance={6}
+  frequency={1100}
+  separation={1.5}
+  speed={330}
+/>
+
+Pada <InlineMath math="1100\text{ Hz}" /> dengan laju bunyi <InlineMath math="330\text{ m s}^{-1}" />, panjang gelombangnya <InlineMath math="0.30\text{ m}" />, jadi **titik-titik kuat** berjarak <InlineMath math="1.2\text{ m}" />.
+
+## Rentak
+
+Dua nada dengan frekuensi yang sedikit berbeza bergilir antara sefasa dan berlawanan fasa. Bunyinya menguat dan melemah secara tetap, dan setiap kali menguat dipanggil satu **rentak**. Frekuensi rentak ialah beza kedua-dua frekuensi:
+
+<BlockMath math="f_{\text{rentak}} = |f_1 - f_2|" />
+
+Tala bunyi <InlineMath math="440\text{ Hz}" /> dan tali gitar <InlineMath math="444\text{ Hz}" /> menghasilkan <InlineMath math="4" /> rentak sesaat. Semakin laju rentaknya, semakin jauh kedua-dua nada itu. Pemuzik menala tali sehingga rentaknya menjadi perlahan dan hilang. Fon kepala pembatal hingar menggunakan superposisi yang sama dengan menambah gelombang yang betul-betul bertentangan dengan hingar dari luar.

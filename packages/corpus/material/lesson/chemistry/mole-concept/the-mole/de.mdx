@@ -1,0 +1,127 @@
+export const metadata = {
+  title: "Stoffmenge und Avogadrokonstante",
+  description:
+    "Zähle Teilchen mit dem Mol, rechne mit der molaren Masse zwischen Gramm, Mol, Molekülen und Atomen um und zähle die Ionen in Ionenverbindungen.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Stoffmenge, chemische Formeln und Reaktionsgleichungen",
+};
+
+## Zählen mit dem Mol
+
+Wenn du auf dem Markt Eier kaufst, zählt niemand sie einzeln in deinen Korb. Du verlangst ein Dutzend und bekommst zwölf auf einmal. Chemiker stehen vor einer noch viel feineren Aufgabe, weil Atome und Moleküle unvorstellbar winzig sind, und bündeln Teilchen deshalb in einer riesigen Zähleinheit namens **Mol**.
+
+Ein Mol eines jeden Stoffs enthält **<InlineMath math="6{,}02 \cdot 10^{23}" /> Teilchen**, die **Avogadro-Konstante** <InlineMath math="N_A" />. Diese Teilchen können Atome, Moleküle oder Ionen sein. Da Laborwaagen Massen messen und Kolbenprober Gasvolumina ablesen, verknüpfen drei kurze Formeln unsichtbare Teilchenzahlen direkt mit handfesten Messwerten:
+
+<MathContainer>
+<BlockMath math="n = \frac{N}{N_A}" />
+<BlockMath math="n = \frac{m}{M}" />
+<BlockMath math="n = \frac{V}{V_m}" />
+</MathContainer>
+
+Dabei ist <InlineMath math="n" /> die Stoffmenge, <InlineMath math="N" /> die Teilchenzahl, <InlineMath math="m" /> die Masse in Gramm, <InlineMath math="M" /> die molare Masse in <InlineMath math="\text{g/mol}" /> und <InlineMath math="V_m" /> das molare Volumen eines Gases.
+
+> Ein Mol enthält immer genau dieselbe Zahl an Teilchen, selbst wenn zwei verschiedene Stoffe auf der Waage ganz unterschiedlich schwer sind.
+
+Behalt dieses Grundbild bei jeder Umrechnung im Kopf. Das Rechnen in Mol macht aus jeder Laborwaage einen Teilchenzähler.
+
+## Molare Masse
+
+Die **molare Masse** <InlineMath math="M" /> ist die Masse eines Mols eines Stoffs in Gramm und stimmt zahlenmäßig mit <InlineMath math="A_r" /> oder <InlineMath math="M_r" /> überein. Ein Mol Kohlenstoff wiegt <InlineMath math="12\ \text{g}" />, ein Mol Wasser <InlineMath math="18\ \text{g}" /> und ein Mol Kohlenstoffdioxid <InlineMath math="44\ \text{g}" />. Ein häufiger Denkfehler setzt gleiche Stoffmengen mit gleichen Massen gleich, doch alle drei Proben tragen dieselbe Teilchenzahl bei völlig verschiedenem Gewicht.
+
+Verschieb den Stoffmengenregler unten, um die Massen von Kohlenstoff, Wasser und Kohlenstoffdioxid direkt zu vergleichen. Die Steigung jeder Geraden entspricht ihrer molaren Masse.
+
+<MathVisual
+  title={<>Masse gegen Stoffmenge</>}
+  description={
+    <>
+      Die Geraden für Kohlenstoff (<InlineMath math="M = 12" />), Wasser (
+      <InlineMath math="M = 18" />) und Kohlenstoffdioxid (
+      <InlineMath math="M = 44" />). Waagerecht liegt die Stoffmenge, senkrecht
+      die Masse in Gramm.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 2.2 }, y: { min: 0, max: 92 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "n", min: 0, max: 2, value: 0.5, step: 0.05, label: "n" },
+    ],
+    objects: [
+      { id: "carbon", kind: "function", appearance: "secondary", formula: "12x", domain: { min: 0, max: 2 } },
+      { id: "water", kind: "function", appearance: "primary", formula: "18x", domain: { min: 0, max: 2 } },
+      { id: "carbon-dioxide", kind: "function", appearance: "warning", formula: "44x", domain: { min: 0, max: 2 } },
+      { id: "now", kind: "path", appearance: "reference", points: [{ x: "n", y: "0" }, { x: "n", y: "44n" }] },
+    ],
+    labels: [
+      { key: "carbon", objectId: "carbon", at: { x: 2, y: 24 }, placement: "below-left" },
+      { key: "water", objectId: "water", at: { x: 2, y: 36 }, placement: "left" },
+      { key: "carbon-dioxide", objectId: "carbon-dioxide", at: { x: 2, y: 88 }, placement: "left" },
+    ],
+    readouts: [
+      { key: "carbon-mass", formula: "12n" },
+      { key: "water-mass", formula: "18n" },
+      { key: "dioxide-mass", formula: "44n" },
+      { key: "particles", formula: "6.02n" },
+    ],
+  }}
+  labels={{
+    n: <>Stoffmenge <InlineMath math="n" /></>,
+    carbon: <InlineMath math="\mathrm{C}" />,
+    water: <InlineMath math="\mathrm{H_2O}" />,
+    "carbon-dioxide": <InlineMath math="\mathrm{CO_2}" />,
+    "carbon-mass": <>Masse Kohlenstoff in g</>,
+    "water-mass": <>Masse Wasser in g</>,
+    "dioxide-mass": <>Masse Kohlenstoffdioxid in g</>,
+    particles: <>Teilchenzahl in <InlineMath math="10^{23}" /></>,
+  }}
+/>
+
+An jeder Stellung des Reglers gilt dieselbe Teilchenzahl für alle drei Stoffe, während die Massendifferenz rasch wächst, weil ein Molekül Kohlenstoffdioxid fast viermal so schwer ist wie ein Kohlenstoffatom.
+
+## Zwischen Größen umrechnen
+
+Jede Umrechnung läuft hier über **die Stoffmenge**. Rechne die gegebene Größe zuerst in Mol um und dann von Mol in die gesuchte Größe, ob Masse, Zahl der Moleküle oder Zahl der Atome.
+
+### Atome im Wasser
+
+Angenommen, du suchst **Stoffmenge, Molekülzahl und Atomzahl** in <InlineMath math="9{,}0\ \text{g}" /> Wasser. Rechne zuerst die Masse in Stoffmenge um und multipliziere dann mit der Avogadro-Konstante für die Moleküle:
+
+<MathContainer>
+<BlockMath math="n = \frac{m}{M} = \frac{9{,}0}{18} = 0{,}50\ \text{mol}" />
+<BlockMath math="N(\mathrm{H_2O}) = 0{,}50 \cdot 6{,}02 \cdot 10^{23} = 3{,}01 \cdot 10^{23}" />
+</MathContainer>
+
+Achte auf die Verwechslungsfalle zwischen Molekülen und Atomen. Jedes Wassermolekül besteht aus drei Atomen (zwei Wasserstoffatome und ein Sauerstoffatom), also beträgt die gesamte **Atomzahl** das Dreifache der Molekülzahl:
+
+<BlockMath math="N(\text{Atome}) = 3 \cdot 3{,}01 \cdot 10^{23} = 9{,}03 \cdot 10^{23}" />
+
+Wende dieselbe Regel auf <InlineMath math="0{,}20\ \text{mol}" /> Ammoniak, <InlineMath math="\mathrm{NH_3}" />, an. Weil jedes Ammoniakmolekül vier Atome enthält, liefert die Multiplikation mit vier sofort die gesamte Atomzahl:
+
+<BlockMath math="N(\text{Atome}) = 0{,}20 \cdot 4 \cdot 6{,}02 \cdot 10^{23} = 4{,}82 \cdot 10^{23}" />
+
+Prüf vor dem letzten Schritt immer genau, ob nach Molekülen oder nach einzelnen Atomen gefragt ist.
+
+### Masse von Magnesium
+
+Dreh den Weg jetzt um. Welche Masse haben <InlineMath math="1{,}204 \cdot 10^{24}" /> Magnesiumatome bei <InlineMath math="A_r(\mathrm{Mg}) = 24" />? Rechne erst die Teilchenzahl in Stoffmenge um und danach **die Stoffmenge in Masse**:
+
+<MathContainer>
+<BlockMath math="n = \frac{1{,}204 \cdot 10^{24}}{6{,}02 \cdot 10^{23}} = 2{,}0\ \text{mol}" />
+<BlockMath math="m = nM = 2{,}0 \cdot 24 = 48\ \text{g}" />
+</MathContainer>
+
+Mach die kurze Probe: <InlineMath math="48\ \text{g}" /> sind exakt das Doppelte der molaren Masse von Magnesium und passen genau zu zwei Mol Atomen.
+
+## Ionen zählen
+
+In einer Ionenverbindung **liefert jede Formeleinheit mehrere Ionen**. Ein Mol Calciumchlorid, <InlineMath math="\mathrm{CaCl_2}" />, enthält ein Mol Calciumionen und zwei Mol Chloridionen. Für <InlineMath math="0{,}10\ \text{mol}" /> Calciumchlorid gilt:
+
+<MathContainer>
+<BlockMath math="n(\mathrm{Cl^-}) = 2 \cdot 0{,}10 = 0{,}20\ \text{mol}" />
+<BlockMath math="n(\text{Ionen}) = 0{,}10 + 0{,}20 = 0{,}30\ \text{mol}" />
+<BlockMath math="N(\text{Ionen}) = 0{,}30 \cdot 6{,}02 \cdot 10^{23} = 1{,}81 \cdot 10^{23}" />
+</MathContainer>
+
+Lies die Formel, bevor du multiplizierst, denn ihre Indizes zeigen, wie viele Ionen jeder Sorte eine Formeleinheit liefert.

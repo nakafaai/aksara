@@ -1,8 +1,20 @@
-Gefragt ist ein sicheres Ja oder ein sicheres Nein. Eine Aussage reicht aus, wenn **jede Gruppe, die sie erfüllt, dieselbe Antwort liefert**. Ordne die Alter als <InlineMath math="a_1\le a_2\le\dots\le a_6" />. Ein Mittelwert über <InlineMath math="25" /> bedeutet, dass die Summe der Alter größer als <InlineMath math="6\times25=150" /> ist.
+# Gegeben
 
-# Erste Aussage allein
+Eine Gruppe besteht aus **<InlineMath math="6" /> Personen**, ihr Alter ist in Jahren angegeben. Aussage (1) nennt **einen Mittelwert von <InlineMath math="20\text{ Jahren}" /> für die drei Jüngsten**, Aussage (2) **einen Median von <InlineMath math="30\text{ Jahren}" /> für alle sechs Alter**.
 
-Aussage (1) bedeutet <InlineMath math="a_1+a_2+a_3=60" />, aber die anderen drei Alter sind **frei, solange sie nicht jünger als <InlineMath math="a_3" /> sind**.
+# Gesucht
+
+Ob Aussage (1), Aussage (2) oder beide genügen, um sicher zu entscheiden, ob das mittlere Alter der sechs Personen über <InlineMath math="25\text{ Jahren}" /> liegt.
+
+# Lösung
+
+> Beide Aussagen zusammen garantieren nur eine Altersumme von mindestens <InlineMath math="150" />. Diese Schranke kann genau erreicht werden, gefragt ist aber mehr als und nicht mindestens.
+
+Gefragt ist ein sicheres Ja oder ein sicheres Nein. Eine Aussage reicht aus, wenn **jede Gruppe, die sie erfüllt, dieselbe Antwort liefert**. Ordne die Alter vom jüngsten zum ältesten als <InlineMath math="a_1" /> bis <InlineMath math="a_6" />. Ein Mittelwert über <InlineMath math="25" /> bedeutet, dass die Summe der Alter größer als <InlineMath math="6\times25=150" /> ist.
+
+## Erste Aussage allein
+
+Aussage (1) bedeutet, dass die drei jüngsten Alter zusammen <InlineMath math="60" /> ergeben, aber die anderen drei Alter sind **frei, solange sie nicht jünger als <InlineMath math="a_3" /> sind**.
 
 <BlockMath math="\begin{aligned}
 20,20,20,40,40,40:\quad \text{Summe} &= 180>150 \\
@@ -11,7 +23,7 @@ Aussage (1) bedeutet <InlineMath math="a_1+a_2+a_3=60" />, aber die anderen drei
 
 Die erste Gruppe liefert Ja, die zweite Nein. Aussage (1) allein reicht nicht aus.
 
-# Zweite Aussage allein
+## Zweite Aussage allein
 
 Bei sechs Werten ist der Median der Mittelwert des dritten und vierten Werts, Aussage (2) bedeutet also <InlineMath math="a_3+a_4=60" />. **Die jüngsten Alter können sehr klein sein**.
 
@@ -22,9 +34,9 @@ Bei sechs Werten ist der Median der Mittelwert des dritten und vierten Werts, Au
 
 Es gibt ein Ja und ein Nein. Aussage (2) allein reicht nicht aus.
 
-# Beide Aussagen zusammen
+## Beide Aussagen zusammen
 
-Jetzt gilt <InlineMath math="a_1+a_2+a_3=60" /> und <InlineMath math="a_4=60-a_3" />. Das Alter <InlineMath math="a_4" /> darf nicht kleiner als <InlineMath math="a_3" /> sein, also <InlineMath math="60-a_3\ge a_3" />, das heißt <InlineMath math="a_3\le30" />. Die Alter <InlineMath math="a_5" /> und <InlineMath math="a_6" /> sind mindestens <InlineMath math="a_4" />. Daraus folgt eine untere Schranke für die Summe.
+Jetzt ergeben die drei Jüngsten zusammen <InlineMath math="60" />, und es gilt <InlineMath math="a_4=60-a_3" />. Das Alter <InlineMath math="a_4" /> darf nicht kleiner als <InlineMath math="a_3" /> sein, also <InlineMath math="60-a_3\ge a_3" />, das heißt <InlineMath math="a_3\le30" />. Die Alter <InlineMath math="a_5" /> und <InlineMath math="a_6" /> sind mindestens <InlineMath math="a_4" />. Daraus folgt eine untere Schranke für die Summe.
 
 <BlockMath math="\begin{aligned}
 \text{Summe} &= 60+a_4+a_5+a_6 \\
@@ -32,7 +44,7 @@ Jetzt gilt <InlineMath math="a_1+a_2+a_3=60" /> und <InlineMath math="a_4=60-a_3
 &= 240-3a_3\ge240-90=150
 \end{aligned}" />
 
-Der Mittelwert ist also **mindestens <InlineMath math="25" />**, gefragt ist aber **mehr als <InlineMath math="25" />**. Die Schranke <InlineMath math="150" /> wird tatsächlich erreicht, nämlich bei <InlineMath math="a_3=30" /> und <InlineMath math="a_4=a_5=a_6=30" />.
+Der Mittelwert ist also **mindestens <InlineMath math="25" />**, gefragt ist aber **mehr als <InlineMath math="25" />**. Die Schranke <InlineMath math="150" /> wird tatsächlich erreicht, nämlich bei <InlineMath math="a_3=30" />, wenn auch die drei ältesten Alter <InlineMath math="30" /> sind.
 
 <BlockMath math="\begin{aligned}
 15,15,30,30,30,30:\quad \text{Summe} &= 150,\ \text{Mittelwert }25 \\
@@ -54,6 +66,19 @@ Das Diagramm stellt beide Gruppen nebeneinander. Bei beiden ergeben die drei jü
   valueLabel="Alter (Jahre)"
 />
 
-Die erste Gruppe erfüllt beide Aussagen: Die drei Jüngsten ergeben <InlineMath math="15+15+30=60" />, und der Median ist <InlineMath math="\tfrac{30+30}{2}=30" />, doch der Mittelwert ist genau <InlineMath math="25" />, die Antwort also Nein. Die zweite Gruppe erfüllt ebenfalls beide, mit dem Median <InlineMath math="\tfrac{20+40}{2}=30" />, und liefert Ja. Selbst beide Aussagen zusammen reichen nicht aus. Die Falle ist, die Schranke mindestens <InlineMath math="25" /> als mehr als <InlineMath math="25" /> zu lesen.
+Die mittlere Balkenhöhe der ersten Gruppe trifft genau die Linie bei <InlineMath math="25" />, die der zweiten Gruppe liegt deutlich darüber.
 
-Aussage (1) und Aussage (2) reichen also nicht aus, um die Frage zu beantworten.
+Die erste Gruppe erfüllt beide Aussagen: Die drei Jüngsten <InlineMath math="15" />, <InlineMath math="15" /> und <InlineMath math="30" /> ergeben zusammen <InlineMath math="60" />, und der Median ist <InlineMath math="\tfrac{30+30}{2}=30" />, doch der Mittelwert ist genau <InlineMath math="25" />, die Antwort also Nein. Die zweite Gruppe erfüllt ebenfalls beide, mit dem Median <InlineMath math="\tfrac{20+40}{2}=30" />, und liefert Ja.
+
+Selbst beide Aussagen zusammen reichen nicht aus. Die Falle ist, die Schranke mindestens <InlineMath math="25" /> als mehr als <InlineMath math="25" /> zu lesen.
+
+## Die verlockenden Antworten
+
+- Die Antwort, Aussage (1) allein reiche, entsteht, wenn du die drei Ältesten ebenfalls um <InlineMath math="20" /> vermutest, obwohl sie beliebig alt sein dürfen, wie in der Gruppe <InlineMath math="20,20,20,40,40,40" />.
+- Die Antwort, Aussage (2) allein reiche, entsteht, wenn du den Median <InlineMath math="30" /> für den Mittelwert hältst, obwohl die zwei Jüngsten sehr jung sein können.
+- Die Antwort, beide Aussagen zusammen reichten, entsteht, wenn du **die Schranke <InlineMath math="\ge150" /> als <InlineMath math=">150" /> liest** und so die Gruppe mit Mittelwert genau <InlineMath math="25" /> übersiehst.
+- Die Antwort, jede Aussage reiche allein, verlangt, dass beide einzeln genügen, doch jede scheitert schon an ihrem eigenen Gegenbeispiel.
+
+# Antwort
+
+**Aussage (1) und Aussage (2) reichen weder einzeln noch zusammen aus, denn die Gruppe <InlineMath math="15,15,30,30,30,30" /> erfüllt beide mit einem Mittelwert von genau <InlineMath math="25\text{ Jahren}" />**.

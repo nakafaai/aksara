@@ -1,0 +1,124 @@
+export const metadata = {
+  title: "Electromotive Force and Internal Resistance",
+  description:
+    "Explain why a cell's terminal voltage falls when current flows, and find its e.m.f. and internal resistance from a graph or from two voltmeter readings.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Electricity",
+};
+
+## Energy a Cell Supplies
+
+The **electromotive force**, or e.m.f. <InlineMath math="E" />, is the energy a cell gives each coulomb of charge that passes through it. Real cells also have an **internal resistance** <InlineMath math="r" /> inside them, so part of that energy is spent before the charge even leaves the cell:
+
+<BlockMath math="V = E - Ir, \qquad I = \frac{E}{R + r}" />
+
+Here <InlineMath math="V" /> is the **terminal potential difference** across the cell's terminals and <InlineMath math="R" /> is the external resistance. The graph and the cell lab further down show how the terminal voltage drops as the current grows, and how two readings reveal both <InlineMath math="E" /> and <InlineMath math="r" />.
+
+E.m.f. and potential difference share a unit, the volt, but they describe opposite jobs. E.m.f. is energy **given to** each coulomb by the cell. Potential difference is energy **given up** by each coulomb in a component.
+
+## Lost Volts Inside a Cell
+
+The chemicals and electrodes inside a cell resist the current like a small resistor hidden in the case. Each coulomb spends <InlineMath math="Ir" /> joules crossing it, energy that heats the cell instead of reaching your circuit. Those are the **lost volts**.
+
+With the switch open, no current flows, so nothing is lost and a voltmeter across the terminals reads the full e.m.f. Once current flows, the reading drops below <InlineMath math="E" />. Change the current, the e.m.f. and the internal resistance, and follow the terminal voltage.
+
+<MathVisual
+  title={<>Terminal Potential Difference against Current</>}
+  description={
+    <>
+      For a cell with <InlineMath math="E = 3.0\text{ V}" /> and{" "}
+      <InlineMath math="r = 0.5\ \Omega" />, a current of{" "}
+      <InlineMath math="0.5\text{ A}" /> leaves{" "}
+      <InlineMath math="2.75\text{ V}" /> at the terminals.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 4 }, y: { min: 0, max: 4.5 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "a", min: 1.5, max: 4.5, value: 3, step: 0.1, label: "a" },
+      { name: "b", min: 0.1, max: 2, value: 0.5, step: 0.1, label: "b" },
+      { name: "c", min: 0, max: 4, value: 0.5, step: 0.05, label: "c" },
+    ],
+    objects: [
+      { id: "terminal", kind: "function", appearance: "primary", formula: "a - b*x", domain: { min: 0, max: 4 } },
+      { id: "now", kind: "marker", x: "c", y: "a - b*c", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "voltage", formula: "a - b*c" },
+      { key: "lost", formula: "b*c" },
+    ],
+  }}
+  labels={{
+    a: <>E.m.f. <InlineMath math="E" /> in <InlineMath math="\text{V}" /></>,
+    b: <>Internal resistance <InlineMath math="r" /> in <InlineMath math="\Omega" /></>,
+    c: <>Current <InlineMath math="I" /> in <InlineMath math="\text{A}" /></>,
+    voltage: <>Terminal potential difference in <InlineMath math="\text{V}" /></>,
+    lost: <>Lost volts <InlineMath math="Ir" /> in <InlineMath math="\text{V}" /></>,
+  }}
+/>
+
+The line is <InlineMath math="V = E - Ir" /> written as a graph. Its intercept on the voltage axis is **the e.m.f. of the cell**, and its gradient is <InlineMath math="-r" />. At <InlineMath math="0.5\text{ A}" /> the cell loses <InlineMath math="0.25\text{ V}" />, leaving <InlineMath math="2.75\text{ V}" />.
+
+## Two Loads Reveal the Cell
+
+You can't open a cell and measure <InlineMath math="r" /> with a meter, but **two voltmeter readings with different external resistors** are enough. Each reading gives one equation in the two unknowns <InlineMath math="E" /> and <InlineMath math="r" />.
+
+### Voltmeter Read Twice
+
+In the lab the voltmeter reads <InlineMath math="2.5\text{ V}" /> across a <InlineMath math="5.0\ \Omega" /> resistor and <InlineMath math="2.0\text{ V}" /> across a <InlineMath math="2.0\ \Omega" /> resistor. Switch between the two loads and watch the current and terminal voltage change together.
+
+<InternalResistanceLab
+  title={<>Finding EMF and Internal Resistance from Two Loads</>}
+  description={
+    <>
+      The voltmeter displays <InlineMath math="2.5\text{ V}" /> across{" "}
+      <InlineMath math="5.0\ \Omega" /> and <InlineMath math="2.0\text{ V}" />{" "}
+      across <InlineMath math="2.0\ \Omega" />.
+    </>
+  }
+  labels={{
+    current: <>Current</>,
+    emf: <>e.m.f. <InlineMath math="E" /></>,
+    internal: <>Internal resistance <InlineMath math="r" /></>,
+    resistor: "External resistor",
+    terminal: <>Terminal voltage</>,
+    viewLabel: "A cell with a resistor and a voltmeter",
+  }}
+  readings={[
+    { resistance: 5, voltage: 2.5 },
+    { resistance: 2, voltage: 2 },
+  ]}
+  trial={1}
+/>
+
+The smaller resistor draws **more current and more lost volts**, so its terminal reading is lower. That difference in readings is what carries the information about <InlineMath math="r" />.
+
+### Solving Both Unknowns
+
+First find each current from Ohm's law on the external resistor, <InlineMath math="I = V/R" />:
+
+<BlockMath math="I_1 = \frac{2.5}{5.0} = 0.50\text{ A}, \qquad I_2 = \frac{2.0}{2.0} = 1.0\text{ A}" />
+
+Extra current of <InlineMath math="0.50\text{ A}" /> cost an extra <InlineMath math="0.50\text{ V}" /> of lost volts, so the internal resistance and then the e.m.f. follow:
+
+<MathContainer>
+<BlockMath math="r = \frac{2.5 - 2.0}{1.0 - 0.50} = 1.0\ \Omega" />
+<BlockMath math="E = V_1 + I_1 r = 2.5 + 0.50 \times 1.0 = 3.0\text{ V}" />
+</MathContainer>
+
+Check with the second reading: <InlineMath math="2.0 + 1.0 \times 1.0" /> also gives <InlineMath math="3.0\text{ V}" />. Both loads agree, so **the e.m.f. is <InlineMath math="3.0\text{ V}" /> and the internal resistance is <InlineMath math="1.0\ \Omega" />**.
+
+> Dividing the drop in terminal voltage by the rise in current gives the internal resistance, and adding the lost volts back to either reading recovers the e.m.f.
+
+## Short Circuits and Hot Cells
+
+What's the largest current this cell can ever give? Join its terminals with a thick wire of almost zero resistance. Then <InlineMath math="R = 0" />, and only the internal resistance limits the current:
+
+<BlockMath math="I_{\text{max}} = \frac{E}{r} = \frac{3.0}{1.0} = 3.0\text{ A}" />
+
+All the energy now turns into heat **inside the cell**, which is why a shorted battery gets hot fast. A car battery needs a very small internal resistance, because the starter motor draws hundreds of amperes for a moment.
+
+Try one more pair on your own. A cell reads <InlineMath math="1.4\text{ V}" /> at <InlineMath math="0.2\text{ A}" /> and <InlineMath math="1.2\text{ V}" /> at <InlineMath math="0.6\text{ A}" />. The drop of <InlineMath math="0.2\text{ V}" /> over a rise of <InlineMath math="0.4\text{ A}" /> gives <InlineMath math="r = 0.5\ \Omega" />, and adding back <InlineMath math="0.1\text{ V}" /> of lost volts gives <InlineMath math="E = 1.5\text{ V}" />.

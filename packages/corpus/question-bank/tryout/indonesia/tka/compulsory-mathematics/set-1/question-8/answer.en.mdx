@@ -1,10 +1,26 @@
-# The middle term from the first condition
+# Given
+
+An arithmetic sequence whose **terms are all whole numbers** satisfies two conditions.
+
+<BlockMath math="u_3+u_7=34\qquad u_2\cdot u_4=112" />
+
+# Asked
+
+The sum of the first <InlineMath math="10" /> terms of the sequence.
+
+# Solution
+
+> The whole-number condition is not decoration, because the quadratic equation for the common difference gives two candidates and only that condition picks one of them.
+
+Picture a staircase whose steps rise by the same amount. Step <InlineMath math="3" /> and step <InlineMath math="7" /> are equally far from step <InlineMath math="5" />, so their average height is exactly the height of step <InlineMath math="5" />. **Start from that middle term, then let the product condition decide the common difference**.
+
+## The middle term from the first condition
 
 The terms <InlineMath math="u_3" /> and <InlineMath math="u_7" /> are equally far from <InlineMath math="u_5" />. In an arithmetic sequence, **two terms equally far from a term average to that term**:
 
 <BlockMath math="u_3+u_7=2u_5=34\quad\Rightarrow\quad u_5=17" />
 
-# Finding the common difference from the second condition
+## Finding the common difference from the second condition
 
 Write the other terms with the common difference <InlineMath math="b" />: <InlineMath math="u_2=17-3b" /> and <InlineMath math="u_4=17-b" />.
 
@@ -15,11 +31,19 @@ Write the other terms with the common difference <InlineMath math="b" />: <Inlin
 (b-3)(3b-59)&=0
 \end{aligned}" />
 
-So <InlineMath math="b=3" /> or <InlineMath math="b=\frac{59}{3}" />. The problem says **every term is a whole number**, so <InlineMath math="b=\frac{59}{3}" /> is out and <InlineMath math="b=3" />.
+This quadratic equation gives two candidates for the common difference.
 
-# Adding ten terms
+<BlockMath math="b=3\qquad\text{or}\qquad b=\tfrac{59}{3}" />
 
-The first term is <InlineMath math="a=u_5-4b=17-12=5" />. The sequence is <InlineMath math="5,8,11,14,17,20,23,26,29,32" />.
+The problem says **every term is a whole number**. A difference of <InlineMath math="\frac{59}{3}" /> makes the fourth term equal to <InlineMath math="-\frac{8}{3}" />, so that candidate is out and the difference is <InlineMath math="b=3" />.
+
+## Adding ten terms
+
+The first term comes from stepping back four places from the fifth term.
+
+<BlockMath math="a=u_5-4b=17-12=5" />
+
+The sequence is <InlineMath math="5,8,11,14,17,20,23,26,29,32" />.
 
 <BlockMath math="S_{10}=\frac{10}{2}\,(2\cdot5+9\cdot3)=5\cdot37=185" />
 
@@ -37,13 +61,24 @@ The bars below are the ten terms. Pair the first bar with the last, the second w
   valueLabel="Term value"
 />
 
-Check the conditions: <InlineMath math="u_3+u_7=11+23=34" /> and <InlineMath math="u_2\cdot u_4=8\cdot14=112" />. **Both fit**.
+The average line splits every pair of bars fairly, so **the sum of the ten bars equals ten times the height of that line**. Check both conditions of the problem on this sequence as well.
 
-So the sum of the first <InlineMath math="10" /> terms is <InlineMath math="185" />.
+<BlockMath math="\begin{aligned}
+u_3+u_7&=11+23=34 \\
+u_2\cdot u_4&=8\cdot14=112
+\end{aligned}" />
 
-# Why the other options are wrong
+**Both fit**.
 
-- <InlineMath math="\frac{805}{3}" /> comes from <InlineMath math="b=\frac{59}{3}" />, whose **terms aren't whole numbers**.
+## Traps with a fractional difference and the sum formula
+
+The wrong options use the rejected candidate, miscount the steps of the difference, or stop before adding the terms.
+
+- <InlineMath math="\frac{805}{3}" /> comes from the difference <InlineMath math="\frac{59}{3}" />, which **makes some terms fractions**.
 - <InlineMath math="200" /> uses <InlineMath math="10b" /> in the sum formula. The term <InlineMath math="u_{10}" /> is <InlineMath math="a+9b" />, so it should be <InlineMath math="9b" />.
 - <InlineMath math="153" /> is the sum of the first <InlineMath math="9" /> terms.
 - <InlineMath math="32" /> is the term <InlineMath math="u_{10}" />, not the sum.
+
+# Answer
+
+**The sum of the first <InlineMath math="10" /> terms of the sequence is <InlineMath math="185" />**, the total of the terms from <InlineMath math="5" /> up to <InlineMath math="32" /> with difference <InlineMath math="3" />.

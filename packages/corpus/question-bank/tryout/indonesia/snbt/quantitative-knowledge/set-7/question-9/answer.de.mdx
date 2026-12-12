@@ -1,6 +1,20 @@
+# Gegeben
+
+Die folgende Funktion ist für jedes <InlineMath math="x" /> definiert, bei dem **der Nenner nicht null wird**, also fallen <InlineMath math="x=1" /> und <InlineMath math="x=-1" /> aus dem Definitionsbereich.
+
+<BlockMath math="f(x)=\frac{2x^2+x-3}{x^2-1}" />
+
+# Gesucht
+
+Die Menge aller reellen Zahlen <InlineMath math="k" />, für die die Gleichung <InlineMath math="f(x)=k" /> keine Lösung hat.
+
+# Lösung
+
+> Ein gekürzter Faktor hinterlässt trotzdem ein Loch im Graphen. Der Funktionswert an diesem Loch fehlt in der Wertemenge, genau wie der Wert der waagerechten Asymptote.
+
 Die Gleichung <InlineMath math="f(x)=k" /> hat genau dann keine Lösung, wenn <InlineMath math="k" /> **nicht zur Wertemenge von <InlineMath math="f" /> gehört**. Der Plan: Vereinfache <InlineMath math="f" />, ohne die verbotenen Werte von <InlineMath math="x" /> zu verlieren, finde den Wert, den die vereinfachte Form nie erreicht, und prüf dann, welcher Wert wegen des verbotenen Punkts verschwindet.
 
-# Die Funktion vereinfachen
+## Die Funktion vereinfachen
 
 Faktorisiere Zähler und Nenner. Die Definitionsmenge besteht aus allen <InlineMath math="x" /> außer <InlineMath math="1" /> und <InlineMath math="-1" />.
 
@@ -9,16 +23,23 @@ f(x)&=\frac{(2x+3)(x-1)}{(x-1)(x+1)}\\
 &=\frac{2x+3}{x+1}=2+\frac{1}{x+1},\quad x\ne1,\ x\ne-1
 \end{aligned}" />
 
-Den Faktor <InlineMath math="x-1" /> darfst du kürzen, weil <InlineMath math="x\ne1" /> ist, aber **das Kürzen hebt die Einschränkung <InlineMath math="x\ne1" /> nicht auf**. Der Graph von <InlineMath math="f" /> ist der Graph von <InlineMath math="2+\frac{1}{x+1}" /> mit einem Loch bei <InlineMath math="x=1" />.
+Den Faktor <InlineMath math="x-1" /> darfst du kürzen, weil <InlineMath math="x\ne1" /> ist, aber **das Kürzen hebt die Einschränkung <InlineMath math="x\ne1" /> nicht auf**. Der Graph von <InlineMath math="f" /> ist der Graph von <InlineMath math="2+\tfrac{1}{x+1}" /> mit einem Loch bei <InlineMath math="x=1" />.
 
-# Werte, die nie erreicht werden
+## Nie erreichte Werte
 
-Löse <InlineMath math="2+\frac{1}{x+1}=k" />, also <InlineMath math="\frac{1}{x+1}=k-2" />.
+Löse <InlineMath math="f(x)=k" /> mit der vereinfachten Form.
 
-- Für <InlineMath math="k=2" /> wird daraus <InlineMath math="\frac{1}{x+1}=0" />. Ein Bruch mit Zähler <InlineMath math="1" /> ist nie null, also **wird <InlineMath math="k=2" /> nie erreicht**.
-- Für <InlineMath math="k\ne2" /> ist der einzige Kandidat <InlineMath math="x=\frac{1}{k-2}-1=\frac{3-k}{k-2}" />. Er ist gültig, solange er weder <InlineMath math="1" /> noch <InlineMath math="-1" /> ist.
+<BlockMath math="\begin{aligned}
+2+\frac{1}{x+1}&=k\\
+\frac{1}{x+1}&=k-2
+\end{aligned}" />
 
-Der Kandidat kann nicht <InlineMath math="-1" /> sein, weil <InlineMath math="\frac{1}{k-2}" /> nie null ist. Er ist gleich <InlineMath math="1" />, wenn <InlineMath math="\frac{1}{k-2}=2" /> gilt, also für <InlineMath math="k=\frac52" />. Für <InlineMath math="k=\frac52" /> ist der einzige Kandidat das verbotene <InlineMath math="x=1" />, also **wird auch <InlineMath math="k=\frac52" /> nie erreicht**. Das ist der Wert der vereinfachten Form am Loch <InlineMath math="x=1" />, nämlich <InlineMath math="2+\frac12=\frac52" />.
+- Für <InlineMath math="k=2" /> wird daraus <InlineMath math="\tfrac{1}{x+1}=0" />. Ein Bruch mit Zähler <InlineMath math="1" /> ist nie null, also **wird <InlineMath math="k=2" /> nie erreicht**.
+- Für <InlineMath math="k\ne2" /> gibt es genau einen Kandidaten <InlineMath math="x" />, der in der Formel unter dieser Liste ausgerechnet wird. Er ist gültig, solange er weder <InlineMath math="1" /> noch <InlineMath math="-1" /> ist.
+
+<BlockMath math="x=\frac{1}{k-2}-1=\frac{3-k}{k-2}" />
+
+Der Kandidat kann nicht <InlineMath math="-1" /> sein, weil <InlineMath math="\tfrac{1}{k-2}" /> nie null ist. Er ist gleich <InlineMath math="1" />, wenn <InlineMath math="\tfrac{1}{k-2}=2" /> gilt, also für <InlineMath math="k=\frac52" />. Für <InlineMath math="k=\frac52" /> ist der einzige Kandidat das verbotene <InlineMath math="x=1" />, also **wird auch <InlineMath math="k=\frac52" /> nie erreicht**. Das ist der Wert der vereinfachten Form am Loch <InlineMath math="x=1" />, nämlich <InlineMath math="2+\frac12=\frac52" />.
 
 Der Graph von <InlineMath math="f" /> zeigt beide fehlenden Werte. Die gestrichelte Gerade <InlineMath math="y=2" /> ist eine Asymptote, die der Graph nie berührt, und **das Loch bei <InlineMath math="\left(1,\tfrac52\right)" />** sorgt dafür, dass auch der Wert <InlineMath math="\tfrac52" /> nicht angenommen wird.
 
@@ -48,7 +69,9 @@ Der Graph von <InlineMath math="f" /> zeigt beide fehlenden Werte. Die gestriche
   }}
 />
 
-# Probe mit einer quadratischen Gleichung
+Stell dir eine waagerechte Gerade in beliebiger Höhe vor. Fast jede solche Gerade trifft einen der Äste genau einmal, außer **der Geraden <InlineMath math="y=2" />, die nie berührt wird, und der Geraden <InlineMath math="y=\tfrac52" />, die nur das Loch trifft**. Diese beiden Höhen sind die gesuchten Werte von <InlineMath math="k" />.
+
+## Probe mit einer quadratischen Gleichung
 
 Multipliziere über Kreuz, ohne vorher zu kürzen. Für <InlineMath math="x\ne\pm1" /> ist <InlineMath math="f(x)=k" /> gleichwertig mit der folgenden Gleichung.
 
@@ -57,13 +80,22 @@ Multipliziere über Kreuz, ohne vorher zu kürzen. Für <InlineMath math="x\ne\p
 (2-k)x^2+x+(k-3)&=0
 \end{aligned}" />
 
-Ihre Diskriminante ist <InlineMath math="1-4(2-k)(k-3)=(2k-5)^2\ge0" />, also hat diese Gleichung immer eine reelle Lösung. Aber **<InlineMath math="x=1" /> ist immer eine ihrer Lösungen**, denn <InlineMath math="(2-k)+1+(k-3)=0" />, und diese Lösung ist verboten. Übrig bleibt nur die andere Lösung <InlineMath math="\frac{3-k}{k-2}" />. Diese andere Lösung gibt es für <InlineMath math="k=2" /> nicht (die Gleichung wird zur linearen Gleichung <InlineMath math="x-1=0" />), und für <InlineMath math="k=\frac52" /> ist sie gleich <InlineMath math="1" /> (die Gleichung wird zu <InlineMath math="-\frac12(x-1)^2=0" />). Dasselbe Ergebnis.
+Ihre Diskriminante ist <InlineMath math="D=(2k-5)^2" />, also hat diese Gleichung immer eine reelle Lösung. Aber **<InlineMath math="x=1" /> ist immer eine ihrer Lösungen**, denn ihre Koeffizienten ergeben zusammen null, und diese Lösung ist verboten.
 
-# Die falschen Antworten
+<BlockMath math="\begin{aligned}
+D&=1-4(2-k)(k-3)=(2k-5)^2\ge0\\
+(2-k)+1+(k-3)&=0
+\end{aligned}" />
+
+Übrig bleibt nur die andere Lösung <InlineMath math="\tfrac{3-k}{k-2}" />. Diese andere Lösung gibt es für <InlineMath math="k=2" /> nicht (die Gleichung wird zur linearen Gleichung <InlineMath math="x-1=0" />), und für <InlineMath math="k=\frac52" /> ist sie gleich <InlineMath math="1" /> (die Gleichung wird zu <InlineMath math="-\frac12(x-1)^2=0" />). Dasselbe Ergebnis.
+
+## Die falschen Antworten
 
 - <InlineMath math="\{-1,1\}" /> sind die verbotenen Werte von <InlineMath math="x" /> in der Definitionsmenge, nicht die Werte von <InlineMath math="k" />, die in der Wertemenge fehlen.
 - <InlineMath math="\varnothing" /> entsteht, wenn du nur auf die Diskriminante <InlineMath math="(2k-5)^2\ge0" /> schaust und **vergisst zu prüfen, ob die Lösung verboten ist**.
 - <InlineMath math="\{2\}" /> berücksichtigt nur die waagerechte Asymptote und vergisst das Loch bei <InlineMath math="x=1" />.
 - <InlineMath math="\left\{\frac52\right\}" /> entsteht, wenn du die doppelte Lösung bei <InlineMath math="k=\frac52" /> prüfst, aber übersiehst, dass für <InlineMath math="k=2" /> die einzige Lösung ebenfalls <InlineMath math="x=1" /> ist.
 
-Die Menge aller <InlineMath math="k" />, für die <InlineMath math="f(x)=k" /> keine Lösung hat, ist also <InlineMath math="\left\{2,\frac52\right\}" />.
+# Antwort
+
+**Die Gleichung <InlineMath math="f(x)=k" /> hat genau für <InlineMath math="k" /> aus der Menge <InlineMath math="\left\{2,\frac52\right\}" /> keine Lösung, also für den Wert der waagerechten Asymptote und den Wert am Loch <InlineMath math="x=1" />**.

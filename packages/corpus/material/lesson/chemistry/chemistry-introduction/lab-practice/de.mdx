@@ -1,0 +1,95 @@
+export const metadata = {
+  title: "Messen und Sicherheit im Labor",
+  description:
+    "Unterscheide Richtigkeit und Präzision, vermeide Parallaxenfehler, mittle zufällige Fehler heraus, lies Gefahrenpiktogramme und geh sicher mit Chemikalien um.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Einführung in die Chemie",
+};
+
+## Richtigkeit und Präzision
+
+Eine **richtige** Messung liegt nahe am wahren Wert, **präzise** Messungen liegen nahe beieinander. Beide Begriffe sind unabhängig, daher kann eine Messreihe präzise und trotzdem falsch sein.
+
+Angenommen, das wahre Volumen in einem Kolben beträgt <InlineMath math="25{,}0\ \text{mL}" />. Eine Person liest <InlineMath math="24{,}9" />, <InlineMath math="25{,}0" /> und <InlineMath math="25{,}1\ \text{mL}" /> ab, also präzise und richtig. Eine andere liest <InlineMath math="26{,}0" />, <InlineMath math="26{,}1" /> und <InlineMath math="25{,}9\ \text{mL}" /> ab. Diese Werte stimmen gut überein, doch ihr Mittelwert verfehlt den wahren Wert:
+
+<BlockMath math="\frac{26{,}0 + 26{,}1 + 25{,}9}{3} = 26{,}0\ \text{mL}" />
+
+Eine enge Gruppe an der falschen Stelle deutet auf einen systematischen Fehler hin, etwa das Ablesen der Skala aus dem falschen Winkel.
+
+> Mitteln gleicht zufällige Fehler aus, aber nie systematische. Verbessere zuerst die Methode und wiederhole dann die Messung.
+
+## Zwei Arten von Fehlern
+
+Verlässliche Ergebnisse beginnen mit **sauberer Ablesetechnik**, noch bevor ein einziger Messwert in der Tabelle steht. Zwei Fehlerarten prägen Messungen: Systematische Fehler verschieben jeden Wert in dieselbe Richtung, während zufällige Fehler leicht um den wahren Wert streuen.
+
+### Parallaxenfehler
+
+Beim Ablesen eines Messzylinders muss dein Auge **auf Höhe des unteren Meniskusrands** liegen. Blickst du von oben oder unten, verschiebt sich jeder Messwert in dieselbe Richtung und erzeugt einen **Parallaxenfehler**. Verschieb unten die Augenhöhe und vergleiche den abgelesenen Wert mit dem wahren Volumen.
+
+<ParallaxReadingLab
+  title={<>Parallaxenfehler am Messzylinder</>}
+  description={
+    <>
+      Beweg das Auge nach oben und unten. Die Ablesung stimmt nur dann mit dem
+      wahren Volumen überein, wenn das Auge auf Höhe des unteren
+      Meniskusrands ist.
+    </>
+  }
+  labels={{
+    error: <>Ablesefehler</>,
+    eye: "Augenhöhe",
+    reading: <>Abgelesener Wert</>,
+    trueVolume: <>Wahres Volumen</>,
+    viewLabel: "Ein Auge liest Wasser in einem Messzylinder ab",
+  }}
+/>
+
+Da der Parallaxenfehler ein **systematischer Fehler** ist, verschwindet er auch nach fünf wiederholten Ablesungen nicht. Nur die richtige Augenhöhe beseitigt ihn, nicht das Mitteln verzerrter Werte.
+
+### Zufällige Fehler
+
+Selbst bei perfekter Augenhöhe sorgt die menschliche Reaktionszeit dafür, dass Handmessungen mit der Stoppuhr leicht schwanken. Solche Abweichungen heißen **zufällige Fehler**, und du verringerst sie, indem du **die Messung wiederholst** und den Mittelwert berechnest.
+
+<StopwatchSpreadLab
+  title={<>Wiederholte Messungen mit der Stoppuhr</>}
+  description={
+    <>
+      Dieselbe Zeit wird immer wieder von Hand gemessen. Beobachte die
+      Streuung der Messwerte und den Mittelwert, während die Zahl der Versuche
+      wächst.
+    </>
+  }
+  labels={{
+    mean: <>Mittelwert</>,
+    spread: <>Streuung der Messwerte</>,
+    trials: "Anzahl der Versuche",
+    uncertainty: <>Messunsicherheit</>,
+    viewLabel: "Wiederholte Zeitmessungen mit einer Stoppuhr",
+  }}
+/>
+
+Erhöhe die Anzahl der Versuche und sieh zu, wie der Mittelwert sich stabilisiert und die Unsicherheit schrumpft. Beim zufälligen Fehler hilft der Durchschnitt, weil zu hohe und zu niedrige Abweichungen einander ausgleichen.
+
+## Gefahrenpiktogramme
+
+Jede Chemikalienflasche trägt **genormte Gefahrenpiktogramme**, damit du schon vor dem Öffnen die passende Schutzausrüstung wählst.
+
+| Gefahrenpiktogramm | Bedeutung | Beispielstoffe |
+| :--- | :--- | :--- |
+| Entzündbar | Fängt nahe einer Flamme oder Hitze leicht Feuer | Ethanol, Benzin |
+| Giftig | Kann beim Verschlucken, Einatmen oder über die Haut schaden oder töten | Quecksilber, Chlor |
+| Ätzend | Zerstört Haut und Metalle | Konzentrierte Schwefelsäure, Natriumhydroxid |
+| Reizend | Lässt Haut oder Augen jucken und brennen | Verdünntes Ammoniakwasser |
+| Brandfördernd | Lässt andere Stoffe heftiger brennen | Kaliumpermanganat |
+
+## Sicher mit Chemikalien
+
+Trag beim Umgang mit Chemikalien **Laborkittel, Schutzbrille und Handschuhe** und arbeite mit flüchtigen oder stechend riechenden Stoffen im **Abzug**. Verschüttete Säure neutralisierst du vor dem Aufwischen mit Natriumhydrogencarbonat, verschüttetes Quecksilber bestreust du mit Schwefelpulver. Chemikalienreste gehören stets in beschriftete Abfallbehälter und niemals in den Ausguss.
+
+Vier weitere Gewohnheiten verhindern **die meisten Laborunfälle**:
+
+- Richte ein erhitztes Reagenzglas immer von dir und anderen weg.
+- Fächle dir ein Gas mit der Hand zu, statt direkt daran zu riechen.
+- Gib konzentrierte Säure langsam in Wasser, niemals Wasser in konzentrierte Säure.
+- Gieß nicht verbrauchtes Reagenz nie in die Vorratsflasche zurück.

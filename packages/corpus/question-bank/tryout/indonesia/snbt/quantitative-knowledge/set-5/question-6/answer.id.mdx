@@ -1,12 +1,24 @@
+# Diketahui
+
+Tujuh orang duduk mengelilingi meja bundar dengan tujuh kursi. Dua susunan dianggap sama jika **setiap orang punya tetangga kiri dan kanan yang sama**, jadi memutar semua orang tidak membuat susunan baru. Ada dua larangan, yaitu **Ani tidak bersebelahan dengan Budi** dan **Citra tidak bersebelahan dengan Dodi**.
+
+# Ditanyakan
+
+Banyak susunan duduk melingkar yang mematuhi kedua larangan itu.
+
+# Penyelesaian
+
+> Susunan yang melanggar dua larangan sekaligus ikut terbuang di kedua kelompok pelanggar, jadi susunan itu harus dikembalikan sekali agar tidak terbuang dua kali.
+
 Kamu menghitung susunan melingkar yang menghindari dua pasangan terlarang sekaligus. Menghitung langsung susunan yang memenuhi kedua larangan itu rumit, jadi rencananya hitung semua susunan, kurangi susunan yang melanggar, dan pakai **prinsip inklusi eksklusi** supaya tidak ada susunan yang terkurangi dua kali.
 
-# Semua susunan melingkar
+## Semua susunan melingkar
 
 Dua susunan dianggap sama kalau tetangga kiri dan kanan setiap orang sama, artinya **memutar semua orang bersama-sama tidak menghasilkan susunan baru**. Karena itu, tempatkan Ani di satu kursi sebagai patokan, lalu atur <InlineMath math="6" /> orang lainnya di <InlineMath math="6" /> kursi sisanya.
 
 <BlockMath math="(7-1)!=6!=720" />
 
-# Susunan yang melanggar
+## Susunan yang melanggar
 
 Kalau Ani dan Budi bersebelahan, **gabungkan mereka menjadi satu blok**. Ada <InlineMath math="6" /> unit yang duduk melingkar, dan di dalam blok ada <InlineMath math="2" /> urutan (Ani di kiri atau di kanan Budi). Hal yang sama berlaku untuk Citra dan Dodi. Kalau kedua pasangan sama-sama bersebelahan, ada dua blok dan <InlineMath math="3" /> orang lain, jadi <InlineMath math="5" /> unit.
 
@@ -16,7 +28,7 @@ Kalau Ani dan Budi bersebelahan, **gabungkan mereka menjadi satu blok**. Ada <In
 \text{keduanya bersebelahan}&=(5-1)!\times2\times2=96
 \end{aligned}" />
 
-# Inklusi dan eksklusi
+## Inklusi dan eksklusi
 
 Susunan yang membuat kedua pasangan bersebelahan ikut terhitung di kelompok pertama dan juga di kelompok kedua. Jadi **susunan dengan dua pelanggaran harus ditambahkan kembali satu kali**.
 
@@ -36,7 +48,9 @@ Grafik berikut menaruh semua angka inklusi-eksklusi berdampingan. Dua batang ten
   valueLabel="Banyak susunan"
 />
 
-# Pemeriksaan dengan jalan lain
+Bandingkan batang pertama dengan batang terakhir. Selisihnya <InlineMath math="384" />, bukan <InlineMath math="480" />, karena <InlineMath math="96" /> susunan di batang keempat hanya boleh dibuang sekali. **Penambahan kembali batang keempat** itulah yang membuat sisanya <InlineMath math="336" />, bukan <InlineMath math="240" />.
+
+## Pemeriksaan dengan jalan lain
 
 Hitung bertahap. Susunan dengan Ani dan Budi tidak bersebelahan ada <InlineMath math="720-240=480" />. Dari <InlineMath math="240" /> susunan dengan Citra dan Dodi bersebelahan, sebanyak <InlineMath math="96" /> juga membuat Ani dan Budi bersebelahan, jadi yang membuat Ani dan Budi tidak bersebelahan ada <InlineMath math="240-96=144" />. Buang susunan itu dari <InlineMath math="480" />.
 
@@ -44,4 +58,6 @@ Hitung bertahap. Susunan dengan Ani dan Budi tidak bersebelahan ada <InlineMath 
 
 Hasilnya sama. **Kesalahan yang sering muncul** adalah lupa menambahkan kembali <InlineMath math="96" /> sehingga mendapat <InlineMath math="720-480=240" />, memakai <InlineMath math="7!" /> padahal putaran dianggap sama, atau lupa mengalikan <InlineMath math="2" /> untuk urutan di dalam blok.
 
-Jadi, banyak susunan duduk yang memenuhi syarat adalah <InlineMath math="336" /> cara.
+# Jawaban
+
+**Ada <InlineMath math="336" /> cara duduk di meja bundar itu tanpa Ani di sebelah Budi dan tanpa Citra di sebelah Dodi**.

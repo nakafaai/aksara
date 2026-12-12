@@ -1,27 +1,59 @@
-# Ein Nebenwiderstand parallel nimmt den zusätzlichen Strom, ein Vorwiderstand in Reihe die zusätzliche Spannung
+# Gegeben
 
-Bei Vollausschlag liegen an der Spule <InlineMath math="2{,}0 \times 10^{-3} \times 50 = 0{,}10" /> V. Für <InlineMath math="1{,}0" /> A muss ein Widerstand **parallel** die übrigen <InlineMath math="0{,}998" /> A bei derselben Spannung führen: <InlineMath math="0{,}10 \div 0{,}998 = 0{,}10\,\Omega" />.
+Ein Galvanometer hat eine Spule mit <InlineMath math="50\,\Omega" /> und zeigt bei <InlineMath math="2{,}0\text{ mA}" /> Vollausschlag. Mit einem Vorwiderstand wird es **ein Spannungsmesser bis <InlineMath math="10\text{ V}" />**. Dieser wird an einen von zwei Widerständen mit <InlineMath math="5{,}0\text{ k}\Omega" /> gelegt, die in Reihe an einer Quelle von <InlineMath math="10\text{ V}" /> liegen.
+
+# Gesucht
+
+Die Anzeige dieses Spannungsmessers, und der Vollausschlagstrom eines Galvanometers, dessen Spannungsmesser bis <InlineMath math="10\text{ V}" /> dort <InlineMath math="4{,}95\text{ V}" /> anzeigen würde.
+
+# Lösung
+
+Tauch ein kaltes Thermometer in eine kleine Tasse heißen Tee, und der Tee kühlt etwas ab. **Das Messgerät verändert, was es misst**. Ein Spannungsmesser tut dasselbe, wenn sein Widerstand nicht viel größer ist als der gemessene Widerstand.
+
+> Ein Spannungsmesser liegt parallel im Kreis, also zeigt er nur dann richtig an, wenn sein Widerstand den gemessenen weit übertrifft.
+
+## Die Anzeige mit dem ersten Messgerät
+
+Das ganze Gerät muss bei Vollausschlag <InlineMath math="10\text{ V}" /> aufnehmen, und **es liegt dann parallel zu einem Widerstand**:
+
+<BlockMath math="\begin{aligned}
+R_V&=\tfrac{10}{2{,}0\times10^{-3}}=5000\,\Omega\\
+R_p&=\tfrac{5000\times5000}{5000+5000}=2500\,\Omega\\
+U&=10\times\tfrac{2500}{5000+2500}=3{,}3\text{ V}
+\end{aligned}" />
+
+Das Flussdiagramm unten hat zwei Zeilen. **Oben steht dieses Gerät, unten das bessere**. Lies jede Zeile von links nach rechts.
 
 <Mermaid
-  title={<>Ein Umweg für den Strom, eine Bremse für die Spannung</>}
-  description={<>Beim Strommesser trägt ein kleiner Widerstand neben der Spule fast den ganzen Strom. Beim Spannungsmesser nimmt ein großer Widerstand in Reihe mit der Spule fast die ganze Spannung.</>}
+  title={<>Warum das Messgerät zu wenig anzeigt</>}
+  description={<>Der eigene Widerstand des Spannungsmessers verbindet sich mit dem gemessenen Widerstand und senkt ihren Anteil an der Quellenspannung. Ein Gerät mit viel größerem Widerstand stört den Kreis kaum.</>}
   chart={`
     flowchart LR
-      N0["Vollausschlag: 2,0 mA × 50 Ω = 0,10 V an der Spule"] --> N1["Strommesser: Nebenwiderstand führt 1,0 − 0,002 = 0,998 A"]
-      N1 --> N2["Nebenwiderstand = 0,10 ÷ 0,998 = 0,10 Ω, parallel"]
-      N0 --> N3["Spannungsmesser: gesamt = 10 ÷ 0,002 = 5000 Ω"]
-      N3 --> N4["Vorwiderstand = 5000 − 50 = 4950 Ω"]
+      N0["Gerät = 10 ÷ 0,0020 = 5000 Ω"] --> N1["Gerät mit Widerstand = 2500 Ω"]
+      N1 --> N2["Anzeige = 10 × 2500 ÷ 7500 = 3,3 V"]
+      N3["Anzeige 4,95 V braucht ein Paar mit 4901 Ω"] --> N4["Gerät = 2,48 × 10⁵ Ω"]
+      N4 --> N5["Vollausschlag = 10 ÷ 2,48 × 10⁵ = 40 μA"]
   `}
 />
 
-Für <InlineMath math="10" /> V braucht das ganze Messgerät <InlineMath math="10 \div 2{,}0 \times 10^{-3} = 5000\,\Omega" />, ein Widerstand von <InlineMath math="5000 - 50 = 4950\,\Omega" /> kommt also **in Reihe**, weil die Spule den Rest stellt.
+**Das erste Gerät drückt die Anzeige von <InlineMath math="5{,}0\text{ V}" /> auf <InlineMath math="3{,}3\text{ V}" />**.
 
-**Der Spannungsmesser im Einsatz**: Das ganze Gerät hat <InlineMath math="5000\,\Omega" />, an einem <InlineMath math="5{,}0\text{ k}\Omega" />-Widerstand wird das Paar also <InlineMath math="2{,}5\text{ k}\Omega" />. Die Spannung teilt sich dann zu <InlineMath math="10 \times 2{,}5 \div 7{,}5 = 3{,}3" /> V, nicht zu den <InlineMath math="5{,}0" /> V ohne Messgerät, weil das Gerät **selbst Strom zieht**.
+## Das Gerät mit größerem Widerstand
 
-**Ein besseres Voltmeter**: Um <InlineMath math="4{,}95" /> V anzuzeigen, müssen Messgerät und Widerstand zusammen <InlineMath math="4{,}95" /> der <InlineMath math="10" /> V bekommen, ihr Gesamtwiderstand <InlineMath math="R_p" /> erfüllt also <InlineMath math="R_p \div (5000 + R_p) = 0{,}495" />, das gibt <InlineMath math="R_p = 4901\,\Omega" />. Dann ist <InlineMath math="1 \div R_V = 1 \div 4901 - 1 \div 5000" />, also <InlineMath math="R_V = 2{,}5 \times 10^5\,\Omega" />, und Vollausschlag bei <InlineMath math="10" /> V verlangt <InlineMath math="10 \div 2{,}5 \times 10^5 = 40\ \mu\text{A}" />.
+Das Paar muss <InlineMath math="4{,}95" /> der <InlineMath math="10\text{ V}" /> aufnehmen, und das legt **den nötigen Widerstand des neuen Geräts fest**:
 
-# Warum die anderen Antworten falsch sind
+<BlockMath math="\begin{aligned}
+\tfrac{R_p}{5000+R_p}&=0{,}495\;\Rightarrow\;R_p=\tfrac{0{,}495\times5000}{0{,}505}=4901\,\Omega\\
+\tfrac{1}{R_V}&=\tfrac{1}{4901}-\tfrac{1}{5000}\;\Rightarrow\;R_V=2{,}48\times10^5\,\Omega\\
+I&=\tfrac{10}{2{,}48\times10^5}=4{,}0\times10^{-5}\text{ A}=40\ \mu\text{A}
+\end{aligned}" />
 
-- <InlineMath math="5{,}0\text{ V}" /> und <InlineMath math="2{,}0\text{ mA}" /> lassen das Voltmeter keinen Strom ziehen, doch bei <InlineMath math="5000\,\Omega" /> **teilt es den Strom** mit dem Widerstand.
-- <InlineMath math="20\ \mu\text{A}" /> macht das Messgerät hundertmal so groß wie den Widerstand, **mehr** als eine Anzeige von <InlineMath math="4{,}95" /> V verlangt.
-- <InlineMath math="2{,}5\text{ V}" /> teilt die Spannung durch die ganzen <InlineMath math="10\text{ k}\Omega" /> statt durch die **neue Summe** von <InlineMath math="7{,}5\text{ k}\Omega" />.
+## Antworten mit Fehlern
+
+- <InlineMath math="5{,}0\text{ V}" /> und <InlineMath math="2{,}0\text{ mA}" /> tun so, als zöge das Gerät keinen Strom, doch **mit <InlineMath math="5000\,\Omega" /> zieht es so viel wie der Widerstand**.
+- <InlineMath math="20\ \mu\text{A}" /> ergeben ein doppelt so großes Gerät wie nötig, das etwa <InlineMath math="4{,}98\text{ V}" /> anzeigen würde, obwohl die Aufgabe <InlineMath math="4{,}95\text{ V}" /> festlegt.
+- <InlineMath math="2{,}5\text{ V}" /> teilen durch die alte Summe von <InlineMath math="10\text{ k}\Omega" />, obwohl der Kreis jetzt <InlineMath math="7{,}5\text{ k}\Omega" /> hat.
+
+# Antwort
+
+**Der Spannungsmesser zeigt etwa <InlineMath math="3{,}3\text{ V}" />, und das bessere Galvanometer braucht einen Vollausschlagstrom von etwa <InlineMath math="40\ \mu\text{A}" />**.

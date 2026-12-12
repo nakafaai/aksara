@@ -1,0 +1,93 @@
+export const metadata = {
+  title: "Relative Atommasse und Molekülmasse",
+  description:
+    "Vergleiche Atome mit Kohlenstoff 12, mittle Isotopenmassen aus Massenspektren und addiere relative Molekülmassen und Formelmassen, auch von Hydraten.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Stoffmenge, chemische Formeln und Reaktionsgleichungen",
+};
+
+## Zu leicht für jede Waage
+
+Ein einzelnes Kohlenstoff-12-Atom hat nur eine Masse von <InlineMath math="1{,}99 \cdot 10^{-23}\ \text{g}" />. Selbst die empfindlichste Waage kann **ein einzelnes Atom** nicht wiegen.
+
+Da ein einzelnes Atom für jede Waage viel zu leicht ist, vergleichen Chemiker Atommassen mit einem festen Bezugsmaß. Die **relative Atommasse** <InlineMath math="A_r" /> ist die mittlere Masse eines Atoms eines Elements im Vergleich zu <InlineMath math="\tfrac{1}{12}" /> der Masse eines Kohlenstoff-12-Atoms.
+
+Weil fast alle Elemente in der Natur als Isotopengemisch vorkommen, ist <InlineMath math="A_r" /> ein gewichteter Mittelwert. Chlor besteht zum Beispiel zu etwa <InlineMath math="75\ \%" /> aus Chlor-35 und zu <InlineMath math="25\ \%" /> aus Chlor-37:
+
+<BlockMath math="A_r(\mathrm{Cl}) = \frac{75 \cdot 35 + 25 \cdot 37}{100} = 35{,}5" />
+
+Chlorgas besteht aus <InlineMath math="\mathrm{Cl_2}" />-Molekülen, seine relative Molekülmasse ist also <InlineMath math="71" />, **das Doppelte des Atomwerts**.
+
+## Massenspektrometrie
+
+Isotopenhäufigkeiten werden gemessen, nicht geschätzt. Ein **Massenspektrometer** macht aus Atomen Ionen, trennt sie nach ihrer Masse und zählt, wie viele bei jeder Masse ankommen. So entstehen die Daten hinter jedem gewichteten Mittelwert.
+
+### Peaks ablesen
+
+Ein Massenspektrometer misst diese Isotopenmassen direkt. Schwerere Ionen werden im Magnetfeld schwächer abgelenkt, und **die Höhe jedes Peaks** zeigt die Häufigkeit seines Isotops an. Wähle unten ein Element und vergleich den Mittelwert mit der Masse jedes einzelnen Isotops.
+
+<MassSpectrometerLab
+  title={<>Ein Massenspektrometer wiegt Isotope</>}
+  description={
+    <>
+      Wähle ein Element. Jedes Isotop wird auf seiner eigenen Bahn abgelenkt,
+      und der nach Häufigkeit gewichtete Mittelwert ergibt die relative
+      Atommasse.
+    </>
+  }
+  samples={["chlorine", "magnesium", "boron", "copper"]}
+  labels={{
+    average: <>Mittlere relative Atommasse</>,
+    choose: "Wähle ein Element",
+    isotopes: <>Isotope und ihre Häufigkeit</>,
+    north: "N",
+    radius: <>Bahnradius</>,
+    ratio: <>Radienverhältnis</>,
+    south: "S",
+    view: "Massenspektrometer",
+  }}
+/>
+
+Achte darauf, dass <InlineMath math="A_r" /> immer am nächsten beim häufigsten Isotop liegt, weshalb der Wert für Chlor bei <InlineMath math="35{,}5" /> landet und nicht in der Mitte bei <InlineMath math="36" />.
+
+### Isotope des Bors
+
+Natürliches Bor besteht zu etwa <InlineMath math="20\ \%" /> aus Bor-10 und zu <InlineMath math="80\ \%" /> aus Bor-11. Bilde **denselben gewichteten Mittelwert**:
+
+<BlockMath math="A_r(\mathrm{B}) = \frac{20 \cdot 10 + 80 \cdot 11}{100} = 10{,}8" />
+
+Das Ergebnis liegt nahe bei <InlineMath math="11" />, weil Bor-11 in einer natürlichen Probe viermal so häufig ist wie Bor-10.
+
+## Relative Molekülmasse
+
+Kennst du die Atommassen, ist die Masse eines ganzen Moleküls bloßes Zusammenzählen. Die **relative Molekülmasse** <InlineMath math="M_r" /> ist die Summe der relativen Atommassen aller Atome in einem Molekül. Für Wasser ergibt die Summe aus zwei Wasserstoffatomen und einem Sauerstoffatom:
+
+<BlockMath math="M_r(\mathrm{H_2O}) = 2(1) + 16 = 18" />
+
+Größere Moleküle folgen derselben Addition. Schwefelsäure, <InlineMath math="\mathrm{H_2SO_4}" />, enthält **sieben Atome** aus drei Elementen:
+
+<BlockMath math="M_r(\mathrm{H_2SO_4}) = 2(1) + 32 + 4(16) = 98" />
+
+Ein Mol Schwefelsäure hat deshalb eine Masse von <InlineMath math="98\ \text{g}" />. Diese Verbindung macht aus den Verhältniszahlen Massen, die du auf einer Waage abwiegen kannst.
+
+## Relative Formelmasse
+
+Bei Ionenverbindungen wie Calciumcarbonat, <InlineMath math="\mathrm{CaCO_3}" />, heißt dieselbe Summe **relative Formelmasse**. Wiegst du <InlineMath math="25\ \text{g}" /> Calciumcarbonat ab und nutzt <InlineMath math="A_r" /> gleich <InlineMath math="40" /> für Calcium, <InlineMath math="12" /> für Kohlenstoff und <InlineMath math="16" /> für Sauerstoff, summierst du zuerst die Formelmasse und teilst dann für die Stoffmenge:
+
+<MathContainer>
+<BlockMath math="M_r(\mathrm{CaCO_3}) = 40 + 12 + 3(16) = 100" />
+<BlockMath math="n = \frac{25}{100} = 0{,}25\ \text{mol}" />
+</MathContainer>
+
+Wer die Formel Atom für Atom aufschlüsselt, übersieht nie einen Index wie die drei Sauerstoffatome im Carbonat.
+
+Auch Kristallwasser zählt mit. Kupfer(II)-sulfat-Pentahydrat, <InlineMath math="\mathrm{CuSO_4 \cdot 5H_2O}" />, trägt **fünf Wassermoleküle** in jeder Formeleinheit:
+
+<BlockMath math="M_r = 64 + 32 + 4(16) + 5(18) = 250" />
+
+Das Wasser macht <InlineMath math="90" /> dieser <InlineMath math="250" /> Masseneinheiten aus. Erhitzt du die blauen Kristalle, bis sie weiß werden, verlieren sie diesen Anteil ihrer Masse:
+
+<BlockMath math="\frac{90}{250} \cdot 100\ \% = 36\ \%" />
+
+> Relative Massen vergleichen Atome mit Kohlenstoff-12. Sie haben keine Einheit, bis du sie in Gramm pro Mol umrechnest.

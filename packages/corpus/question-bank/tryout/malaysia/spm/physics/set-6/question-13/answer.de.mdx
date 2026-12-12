@@ -1,6 +1,43 @@
-# Die Echozeit für die Entfernung halbieren, dann nacheinander zwei Flächenanteile nehmen
+# Gegeben
 
-Der Puls läuft hin und zurück, der Mond ist also <InlineMath math="3{,}0 \times 10^8 \times 2{,}56 \div 2 = 3{,}84 \times 10^8" /> m entfernt. Am Mond bedeckt der Strahl <InlineMath math="\pi \times 3500^2 = 3{,}85 \times 10^7" /> Quadratmeter, der Reflektor fängt also <InlineMath math="1{,}3 \times 10^{11}" /> Photonen.
+Ein Laserpuls aus <InlineMath math="1{,}0 \times 10^{19}" /> Photonen wird auf einen Reflektor auf dem Mond geschossen und **kehrt <InlineMath math="2{,}56\text{ s}" /> später zurück**. Am Mond ist der Strahl gleichmäßig auf einen Kreis von <InlineMath math="7{,}0\text{ km}" /> Durchmesser verteilt, und der Reflektor hat die Fläche <InlineMath math="0{,}50\text{ m}^2" />. **Das reflektierte Licht verteilt sich auf der Erde gleichmäßig auf einen Kreis von <InlineMath math="15\text{ km}" /> Durchmesser**, wo ein Teleskopspiegel mit <InlineMath math="1{,}0\text{ m}" /> Durchmesser es auffängt. Die Lichtgeschwindigkeit beträgt <InlineMath math="3{,}0 \times 10^8\text{ m s}^{-1}" />.
+
+# Gesucht
+
+Wie weit der Mond entfernt ist und etwa wie viele Photonen des Pulses das Teleskop auffängt.
+
+# Lösung
+
+Ein Rasensprenger verteilt sein Wasser gleichmäßig über den Rasen, und ein Becher im Gras fängt nur seinen kleinen Anteil auf. Hier **behält jede Aufweitung nur die Photonen, die auf die Fläche des Ziels fallen**, einmal am Mond und einmal auf der Erde.
+
+> Verteilt sich Licht gleichmäßig auf einen Kreis, fängt ein Ziel den Anteil der Photonen auf, der seiner Fläche geteilt durch die Kreisfläche entspricht. Die Kreise sind hier über ihren Durchmesser angegeben, also halbiere jeden vor dem Quadrieren.
+
+## Entfernung aus der Echozeit
+
+Die <InlineMath math="2{,}56\text{ s}" /> umfassen den Weg **zum Mond und zurück**, also nutzt die einfache Strecke die halbe Zeit.
+
+<BlockMath math="d = \frac{ct}{2} = \frac{(3{,}0\times 10^8)(2{,}56)}{2} = 3{,}84\times 10^8\text{ m}" />
+
+## Photonen am Reflektor
+
+Am Mond hat der Lichtfleck den Radius <InlineMath math="3500\text{ m}" />. Der Reflektor fängt **seine Fläche als Anteil am Fleck** auf.
+
+<BlockMath math="\begin{aligned}
+A_\text{M} &= \pi(3500)^2 = 3{,}848\times 10^7\text{ m}^2\\
+N_1 &= (1{,}0\times 10^{19})\times\frac{0{,}50}{3{,}848\times 10^7} = 1{,}299\times 10^{11}
+\end{aligned}" />
+
+## Vom Teleskop aufgefangene Photonen
+
+Das zurückkehrende Licht verteilt sich auf einen Fleck mit dem Radius <InlineMath math="7500\text{ m}" />, und der Spiegel hat den Radius <InlineMath math="0{,}50\text{ m}" />. Dieselbe Flächenregel gilt **ein zweites Mal**.
+
+<BlockMath math="\begin{aligned}
+A_\text{E} &= \pi(7500)^2 = 1{,}767\times 10^8\text{ m}^2\\
+A_\text{T} &= \pi(0{,}50)^2 = 0{,}7854\text{ m}^2\\
+N_2 &= (1{,}299\times 10^{11})\times\frac{0{,}7854}{1{,}767\times 10^8} = 577
+\end{aligned}" />
+
+Das Flussdiagramm zeigt, wie beide Aufweitungen in die Endzahl eingehen. Achte auf die zwei Divisionen durch eine Fleckfläche.
 
 <Mermaid
   title={<>Zwei Aufweitungen, zwei winzige Anteile</>}
@@ -14,10 +51,14 @@ Der Puls läuft hin und zurück, der Mond ist also <InlineMath math="3{,}0 \time
   `}
 />
 
-Diese verteilen sich auf dem Rückweg über <InlineMath math="1{,}77 \times 10^8" /> Quadratmeter, und der <InlineMath math="0{,}79" /> Quadratmeter große Spiegel fängt etwa <InlineMath math="600" /> davon, rund **ein Photon von zwanzig Billiarden**.
+Nur etwa <InlineMath math="600" /> der <InlineMath math="10^{19}" /> Photonen kommen zurück, ungefähr eines von <InlineMath math="10^{16}" />, also verringern **beide Aufweitungen** die Zahl gewaltig.
 
-# Warum die anderen Antworten falsch sind
+## Antworten mit fehlendem Schritt oder falscher Größe
 
-- <InlineMath math="7{,}68 \times 10^8\text{ m}" /> vergisst, dass der Puls **hin und zurück** läuft.
-- <InlineMath math="1{,}3 \times 10^{11}" /> hört am Reflektor auf und vergisst die **Aufweitung auf dem Rückweg**.
-- Etwa <InlineMath math="2300" /> nimmt den **Durchmesser des Spiegels als Radius** und macht seine Fläche viermal zu groß.
+- <InlineMath math="7{,}68 \times 10^8\text{ m}" /> mit etwa <InlineMath math="600" /> nimmt die **ganze Echozeit** für die einfache Strecke.
+- <InlineMath math="3{,}84 \times 10^8\text{ m}" /> mit etwa <InlineMath math="1{,}3 \times 10^{11}" /> hört am Reflektor auf und vergisst die **Aufweitung auf dem Rückweg**.
+- <InlineMath math="3{,}84 \times 10^8\text{ m}" /> mit etwa <InlineMath math="2300" /> nimmt den **Durchmesser des Spiegels als Radius** und macht seine Fläche viermal zu groß.
+
+# Antwort
+
+Der Mond ist **<InlineMath math="3{,}84 \times 10^8\text{ m}" /> entfernt**, und das Teleskop fängt **etwa <InlineMath math="600" /> Photonen** des Pulses auf.

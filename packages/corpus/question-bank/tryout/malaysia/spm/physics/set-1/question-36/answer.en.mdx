@@ -1,8 +1,53 @@
-# Base voltage from the potential divider
+# Given
 
-The transistor switches on when the base voltage reaches a threshold. The LDR is in the lower arm of the divider, so the base voltage is
+An <InlineMath math="npn" /> transistor works as a switch for a bulb in its collector circuit. **A fixed resistor <InlineMath math="R" /> joins the positive terminal to the base**, and **an LDR joins the base to the negative terminal**. The LDR resistance rises as the light fades, and the bulb now switches on only when it is already too dark.
 
-Dim the light in the lab, then change the fixed resistor. A smaller <InlineMath math="R" /> gives the LDR a bigger share of the voltage, so the base reaches the switching voltage while it is still brighter.
+# Asked
+
+Which change makes the bulb switch on earlier, while the surroundings are still brighter.
+
+# Solution
+
+Picture <InlineMath math="R" /> and the LDR in a tug of war over the supply voltage. The base gets the share the LDR wins, and the bulb lights once that share **crosses a fixed mark**. Weaken <InlineMath math="R" /> and the LDR wins enough sooner.
+
+> The transistor switches on at a fixed base voltage, so changing <InlineMath math="R" /> moves the light level at which that voltage is reached.
+
+## The base voltage from the divider
+
+The LDR sits in the lower arm of the potential divider, so the base voltage is its share of the supply.
+
+<BlockMath math="V_B=\frac{R_{\text{LDR}}}{R+R_{\text{LDR}}}\,V" />
+
+As the light fades, <InlineMath math="R_{\text{LDR}}" /> grows and **the base voltage rises** until it reaches the switching value.
+
+## Making the switch happen sooner
+
+Set the base voltage equal to the switching value <InlineMath math="V_{\text{th}}" /> and solve for the LDR resistance at that moment.
+
+<BlockMath math="\begin{aligned}
+\frac{R_{\text{LDR}}}{R+R_{\text{LDR}}}\,V&=V_{\text{th}}\\
+R_{\text{LDR}}&=\frac{V_{\text{th}}}{V-V_{\text{th}}}\,R
+\end{aligned}" />
+
+The LDR resistance at switching is proportional to <InlineMath math="R" />. A **smaller <InlineMath math="R" /> means the switch happens at a smaller LDR resistance**, and a smaller LDR resistance means brighter surroundings.
+
+Follow the same chain from the resistor to the bulb in the chart below.
+
+<Mermaid
+  title={<>How a smaller resistor switches the lamp on earlier</>}
+  description={<>Flow chart: a smaller <InlineMath math="R" /> gives the LDR a larger share of the supply voltage, so the base voltage reaches the switching value at a smaller LDR resistance. A smaller LDR resistance means brighter surroundings, so the bulb switches on earlier.</>}
+  chart={`
+flowchart TD
+  A["Replace R with a smaller resistor"] --> B["The LDR gets a larger share of the supply voltage"]
+  B --> C["The base voltage reaches the switching value at a smaller LDR resistance"]
+  C --> D["A smaller LDR resistance means brighter surroundings"]
+  D --> E["The bulb switches on earlier"]
+`}
+/>
+
+Each link points the same way, so a smaller <InlineMath math="R" /> brings the switching point forward.
+
+Dim the light in the lab below, then change the fixed resistor and watch the light level at which the lamp switches on.
 
 <TransistorSwitchLab
   title={<>The automatic lamp</>}
@@ -22,26 +67,14 @@ Dim the light in the lab, then change the fixed resistor. A smaller <InlineMath 
   threshold={0.7}
 />
 
-<BlockMath math="V_B=\frac{R_{\text{LDR}}}{R+R_{\text{LDR}}}\,V" />
+With a smaller <InlineMath math="R" />, the lamp switches on while the light is still brighter.
 
-Follow the chain from the resistor to the bulb. Each link is one step of the potential divider and the transistor switch.
+## Changes that miss the base voltage
 
-<Mermaid
-  title={<>How a smaller resistor switches the lamp on earlier</>}
-  description={<>Flow chart: a smaller <InlineMath math="R" /> gives the LDR a larger share of the supply voltage, so the base voltage reaches the switching value at a smaller LDR resistance. A smaller LDR resistance means brighter surroundings, so the bulb switches on earlier.</>}
-  chart={`
-flowchart TD
-  A["Replace R with a smaller resistor"] --> B["The LDR gets a larger share of the supply voltage"]
-  B --> C["The base voltage reaches the switching value at a smaller LDR resistance"]
-  C --> D["A smaller LDR resistance means brighter surroundings"]
-  D --> E["The bulb switches on earlier"]
-`}
-/>
-
-While it is still fairly bright, <InlineMath math="R_{\text{LDR}}" /> is smaller, so <InlineMath math="V_B" /> has not reached the threshold. For the threshold to be reached at that smaller <InlineMath math="R_{\text{LDR}}" />, **<InlineMath math="R" /> must be made smaller**, because a smaller <InlineMath math="R" /> gives the LDR a larger share of the voltage. So replace <InlineMath math="R" /> with a resistor of smaller resistance.
-
-# Why the other options are wrong
-
-- A larger <InlineMath math="R" /> lowers <InlineMath math="V_B" />, so the bulb **switches on later**, when it is darker.
-- Swapping <InlineMath math="R" /> and the LDR makes <InlineMath math="V_B" /> rise in bright light, so the bulb comes on in daylight and goes off in the dark.
+- A larger <InlineMath math="R" /> lowers the base voltage, so the bulb **switches on later**, when it is even darker.
+- Swapping <InlineMath math="R" /> and the LDR makes the base voltage rise in bright light, so the bulb would light in daylight and go off in the dark.
 - A higher-power bulb sits in the collector circuit and does not change the base voltage that decides when the transistor switches on.
+
+# Answer
+
+Replace <InlineMath math="R" /> with **a resistor of smaller resistance**, so the base voltage reaches the switching value while the surroundings are still brighter.

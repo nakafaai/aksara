@@ -1,6 +1,18 @@
+# Given
+
+Six integer values are <InlineMath math="3" />, <InlineMath math="5" />, <InlineMath math="9" />, <InlineMath math="12" />, <InlineMath math="16" />, and <InlineMath math="x" />, with **median <InlineMath math="10.5" />**. The value of <InlineMath math="x" /> isn't given. The quantity <InlineMath math="P" /> is the mean of the six values, and <InlineMath math="Q" /> is their median.
+
+# Asked
+
+The relationship between the mean <InlineMath math="P" /> and the median <InlineMath math="Q" /> that must hold.
+
+# Solution
+
+> The median of six values only looks at the two middle ones, so a value drifting far to the right leaves it alone, while the mean moves with every increase.
+
 The value of <InlineMath math="Q" /> is already known: the median is <InlineMath math="10.5" />. What isn't fixed is <InlineMath math="x" />, so you need **every value of <InlineMath math="x" /> that makes the median <InlineMath math="10.5" />**, and then you compare the mean with <InlineMath math="10.5" /> for each of them.
 
-# The possible values of x
+## The possible values of x
 
 The median of six data values is the mean of the two middle values once the data is sorted. The known values in order are <InlineMath math="3" />, <InlineMath math="5" />, <InlineMath math="9" />, <InlineMath math="12" />, <InlineMath math="16" />, and where <InlineMath math="x" /> sits decides the two middle values.
 
@@ -13,9 +25,13 @@ The median of six data values is the mean of the two middle values once the data
 
 The median only reaches <InlineMath math="10.5" /> when <InlineMath math="x\ge12" />, and after that it stays put, because the two middle values remain <InlineMath math="9" /> and <InlineMath math="12" />. So **the median condition only tells you <InlineMath math="x\ge12" />**, not the single value <InlineMath math="x=12" />.
 
-# Comparing the mean with the median
+## Comparing the mean with the median
 
-The mean of the six values is <InlineMath math="P=\tfrac{3+5+9+12+16+x}{6}=\tfrac{45+x}{6}" />, and <InlineMath math="Q=10.5=\tfrac{63}{6}" />. So the comparison only depends on <InlineMath math="45+x" /> against <InlineMath math="63" />, which means <InlineMath math="x" /> against <InlineMath math="18" />. Try three allowed values of <InlineMath math="x" />.
+Write the mean of the six values and the known median over the same denominator.
+
+<BlockMath math="P=\frac{3+5+9+12+16+x}{6}=\frac{45+x}{6},\qquad Q=10.5=\frac{63}{6}" />
+
+So the comparison only depends on <InlineMath math="45+x" /> against <InlineMath math="63" />, which means <InlineMath math="x" /> against <InlineMath math="18" />. Try three allowed values of <InlineMath math="x" />.
 
 <BlockMath math="\begin{aligned}
 x=12:&\quad P=\tfrac{57}{6}=9.5<10.5\\
@@ -38,10 +54,14 @@ The chart below plots <InlineMath math="P" /> and <InlineMath math="Q" /> for ev
   valueLabel="Value"
 />
 
-# Why the other options are wrong
+The crossing at <InlineMath math="x=18" /> splits the allowed values into three situations. To its left the mean line sits below the median, at the crossing they're equal, and to its right the mean sits above the median. So **no single relationship holds for every <InlineMath math="x\ge12" />**.
+
+## Why the other options are wrong
 
 - <InlineMath math="Q>P" /> comes from solving <InlineMath math="\tfrac{9+x}{2}=10.5" /> to get only <InlineMath math="x=12" /> and **forgetting that the median stays <InlineMath math="10.5" /> for larger <InlineMath math="x" />**.
 - <InlineMath math="P>Q" /> is only true for <InlineMath math="x>18" />, such as <InlineMath math="x=24" />, but not for <InlineMath math="x=12" />.
 - <InlineMath math="P=Q" /> only happens for one value, <InlineMath math="x=18" />.
 
-So the information given isn't enough to decide how the mean and the median of the six values compare.
+# Answer
+
+**The information isn't enough, because for <InlineMath math="x\ge12" /> the mean can be smaller than, equal to, or larger than the median <InlineMath math="10.5" />**.

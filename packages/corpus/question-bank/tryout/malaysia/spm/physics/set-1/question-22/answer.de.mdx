@@ -1,26 +1,20 @@
-# Die Richtung der Reibung beim Hinaufgleiten
+# Gegeben
 
-Solange der Block nach oben gleitet, zeigen der Gewichtsanteil entlang der Ebene und **die Reibung beide die Ebene hinunter**, denn Reibung wirkt immer gegen die Bewegung. Beide bremsen den Block.
+Ein Klotz der Masse <InlineMath math="5{,}0\text{ kg}" /> gleitet **eine um <InlineMath math="30^\circ" /> geneigte Ebene hinauf** und wird bei <InlineMath math="7{,}0\text{ m s}^{-1}" /> losgelassen. Die **Reibungskraft beträgt <InlineMath math="10\text{ N}" />** und <InlineMath math="g=10\text{ m s}^{-2}" />.
 
-Starte das Labor. Beim Hinaufgleiten zeigen die Hangabtriebskraft und die Reibung beide hangabwärts, also addieren sie sich und bremsen den Klotz.
+# Gesucht
 
-<InclineSlideLab
-  title={<>Der Klotz gleitet die Rampe hinauf</>}
-  description={<>Ein Klotz von <InlineMath math="5{,}0\text{ kg}" /> startet mit <InlineMath math="7{,}0\text{ m s}^{-1}" /> eine <InlineMath math="30^\circ" />-Rampe hinauf, mit <InlineMath math="10\text{ N}" /> Reibung.</>}
-  labels={{
-    along: <>Hangabtriebskraft</>,
-    deceleration: <>Verzögerung</>,
-    distance: <>Weg die Rampe hinauf</>,
-    viewLabel: "Ein Klotz gleitet eine schiefe Ebene hinauf",
-  }}
-  angle={30}
-  friction={10}
-  gravity={10}
-  mass={5}
-  speed={7}
-/>
+Die Strecke, die der Klotz nach dem Loslassen die Ebene hinaufgleitet, bis er kurz stehen bleibt.
 
-Trag die Kräfte entlang der Ebene maßstabsgetreu ins Bild ein. Die beiden hangabwärts zeigenden Pfeile ergeben zusammen <InlineMath math="35\text{ N}" />, und diese Summe bestimmt die Verzögerung.
+# Lösung
+
+Schieb eine schwere Kiste eine Laderampe hinauf und lass los. Sie rutscht noch ein Stück weiter und bleibt dann stehen, weil **die Neigung und die reibende Fläche** gemeinsam gegen sie arbeiten. Je stärker beide zusammen sind, desto früher steht sie.
+
+> Reibung wirkt immer gegen die Bewegungsrichtung, beim Hinaufgleiten also hangabwärts, zusammen mit der Hangabtriebskraft.
+
+## Die Kräfte entlang der Ebene
+
+Die Zeichnung unten trägt die Kräfte entlang der Ebene maßstabsgetreu ein. Achte darauf, wohin jeder Pfeil zeigt, solange der Klotz noch steigt.
 
 <MathVisual
   title={<>Kräfte entlang der Ebene, während der Block steigt</>}
@@ -52,16 +46,53 @@ Trag die Kräfte entlang der Ebene maßstabsgetreu ins Bild ein. Die beiden hang
   }}
 />
 
+Beide Pfeile zeigen hangabwärts, also **addieren sie sich, statt sich aufzuheben**. Der Anteil der Gewichtskraft senkrecht zur Ebene wird von der Normalkraft ausgeglichen und ändert die Bewegung entlang der Ebene nicht. Addiere beide Kräfte und teile durch die Masse.
+
 <BlockMath math="\begin{aligned}
-mg\sin30^\circ&=(5{,}0)(10)(0{,}5)=25\text{ N}\\
-a&=\frac{25+10}{5{,}0}=7{,}0\text{ m s}^{-2}\ \text{(Verzögerung)}\\
-s&=\frac{u^2}{2a}=\frac{7{,}0^2}{2(7{,}0)}=3{,}5\text{ m}
+F&=mg\sin30^\circ+f\\
+&=(5{,}0)(10)(0{,}50)+10\\
+&=35\text{ N}\\
+a&=\frac{F}{m}=\frac{35}{5{,}0}=7{,}0\text{ m s}^{-2}
 \end{aligned}" />
 
-Der Anteil senkrecht zur Ebene wird von der Normalkraft ausgeglichen und spielt keine Rolle. Der Block gleitet also <InlineMath math="3{,}5\text{ m}" /> hinauf, bevor er kurz stehen bleibt.
+Der Klotz verliert jede Sekunde <InlineMath math="7{,}0\text{ m s}^{-1}" /> an Geschwindigkeit, er kommt also nicht weit.
 
-# Warum die anderen Antworten falsch sind
+## Die Strecke bis zum Stillstand
 
-- <InlineMath math="8{,}2\text{ m}" /> zieht die Reibung vom Gewichtsanteil ab, als hälfe sie beim Hinaufgleiten, doch **Reibung wirkt gegen die Bewegung**.
-- <InlineMath math="2{,}3\text{ m}" /> nimmt <InlineMath math="\cos30^\circ" />, also den Anteil senkrecht zur Ebene.
-- <InlineMath math="4{,}9\text{ m}" /> übergeht die Reibung.
+Der Klotz bleibt stehen, wenn seine Geschwindigkeit null wird. Wähle hangaufwärts als positive Richtung, dann ist die Beschleunigung negativ, und nutze **die Bewegungsgleichung ohne Zeit**.
+
+<BlockMath math="\begin{aligned}
+v^2&=u^2+2as\\
+0&=7{,}0^2+2(-7{,}0)s\\
+s&=\frac{49}{14}=3{,}5\text{ m}
+\end{aligned}" />
+
+Starte das Labor unten und beobachte die Strecke hangaufwärts, während die Verzögerung den Klotz zum Stehen bringt.
+
+<InclineSlideLab
+  title={<>Der Klotz gleitet die Rampe hinauf</>}
+  description={<>Ein Klotz von <InlineMath math="5{,}0\text{ kg}" /> startet mit <InlineMath math="7{,}0\text{ m s}^{-1}" /> eine <InlineMath math="30^\circ" />-Rampe hinauf, mit <InlineMath math="10\text{ N}" /> Reibung.</>}
+  labels={{
+    along: <>Hangabtriebskraft</>,
+    deceleration: <>Verzögerung</>,
+    distance: <>Weg die Rampe hinauf</>,
+    viewLabel: "Ein Klotz gleitet eine schiefe Ebene hinauf",
+  }}
+  angle={30}
+  friction={10}
+  gravity={10}
+  mass={5}
+  speed={7}
+/>
+
+Der Klotz kommt **<InlineMath math="3{,}5\text{ m}" /> weiter oben** zur Ruhe, genau wie in der Rechnung.
+
+## Fehler bei den Kräften entlang der Ebene
+
+- <InlineMath math="8{,}2\text{ m}" /> zieht die Reibung von der Hangabtriebskraft ab, als hälfe sie beim Hinaufgleiten, doch **Reibung wirkt gegen die Bewegung**.
+- <InlineMath math="2{,}3\text{ m}" /> nimmt mit <InlineMath math="\cos30^\circ" /> den Anteil senkrecht zur Ebene als Kraft entlang der Ebene.
+- <InlineMath math="4{,}9\text{ m}" /> übergeht die Reibung und rechnet nur mit der Hangabtriebskraft von <InlineMath math="25\text{ N}" />.
+
+# Antwort
+
+Nach dem Loslassen gleitet der Klotz **<InlineMath math="3{,}5\text{ m}" /> die Ebene hinauf**, bevor er kurz stehen bleibt.

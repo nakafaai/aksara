@@ -1,4 +1,20 @@
-# The numbers you need first
+# Given
+
+The table holds <InlineMath math="80" /> calls in classes <InlineMath math="5" /> minutes wide, with frequencies <InlineMath math="6" />, <InlineMath math="22" />, <InlineMath math="14" />, <InlineMath math="18" />, <InlineMath math="12" />, and <InlineMath math="8" />. **The total and the mean are estimated with class midpoints**, while **the mode is estimated with the formula below**.
+
+<BlockMath math="Mo=T_b+\frac{d_1}{d_1+d_2}\cdot p" />
+
+# Asked
+
+Whether each of the four statements about total call time, the mean, and the mode is true or false.
+
+# Solution
+
+> An estimate from grouped data depends on how the data are grouped, so moving the class boundaries can shift the estimate even though the raw data stay the same.
+
+Picture each call as a wooden block as long as the call, with the blocks stacked by class. The total call time is the length of all the blocks laid end to end, and the mode is where the stack is tallest. **Work out those two ingredients once, then use them to judge all four statements**.
+
+## The numbers you need first
 
 All four statements use the same two ingredients: the estimated total call time and the estimated mode. Work both out once and reuse them. **The estimated total is each frequency times its class midpoint, added up**, and the estimated mean is that total divided by <InlineMath math="80" />.
 
@@ -51,7 +67,9 @@ Place both estimates on the histogram. **The mode sits in the tallest class and 
   }}
 />
 
-# Judging each statement
+On the histogram, the mode line stands inside the tallest class, while the mean line sits well to its right. **The tail of long calls on the right of the histogram pulls the mean away from the mode**, and the gap between them is exactly what statement three tests.
+
+## Four statements about time and mode
 
 **First statement.** There are <InlineMath math="12+8=20" /> calls of at least <InlineMath math="20" /> minutes, exactly a quarter of <InlineMath math="80" />. Their estimated total time is <InlineMath math="270+220=490" /> minutes. The <InlineMath math="40\%" /> mark is <InlineMath math="0.4\cdot1{,}160=464" /> minutes, and <InlineMath math="490>464" />. Their share of the time is about <InlineMath math="42\%" />, well above their share of the calls. Long calls are few, but each one takes a lot of time. The statement is **True**.
 
@@ -59,7 +77,11 @@ Place both estimates on the histogram. **The mode sits in the tallest class and 
 
 <BlockMath math="\bar x_{\text{new}}=\frac{28\cdot5+32\cdot15+20\cdot25}{80}=\frac{140+480+500}{80}=\frac{1{,}120}{80}=14" />
 
-The estimate drops from <InlineMath math="14.5" /> to <InlineMath math="14" />. Here's why: every call in the lower half of a merged class is now counted <InlineMath math="2.5" /> minutes longer, and every call in the upper half <InlineMath math="2.5" /> minutes shorter. The lower halves hold <InlineMath math="6+14+12=32" /> calls and the upper halves <InlineMath math="22+18+8=48" />, so the change is <InlineMath math="2.5\cdot\frac{32-48}{80}=-0.5" />. The data are the same, but the estimate depends on the grouping. The statement is **False**.
+The estimate drops from <InlineMath math="14.5" /> to <InlineMath math="14" />. Here's why: every call in the lower half of a merged class is now counted <InlineMath math="2.5" /> minutes longer, and every call in the upper half <InlineMath math="2.5" /> minutes shorter. The lower halves hold <InlineMath math="32" /> calls, namely <InlineMath math="6" />, <InlineMath math="14" />, and <InlineMath math="12" />, while the upper halves hold <InlineMath math="48" /> calls, namely <InlineMath math="22" />, <InlineMath math="18" />, and <InlineMath math="8" />.
+
+<BlockMath math="\Delta\bar x=2.5\cdot\frac{32-48}{80}=-0.5" />
+
+The data are the same, but the estimate depends on the grouping. The statement is **False**.
 
 **Third statement.** The difference is <InlineMath math="14.5-8\tfrac13=6\tfrac16" /> minutes, a little more than <InlineMath math="6" />. So the mode is smaller and the gap is more than <InlineMath math="6" /> minutes. The statement is **True**.
 
@@ -72,4 +94,6 @@ Mo&=5+\frac{16}{17}\cdot5=9\tfrac{12}{17}\approx9.71\text{ minutes}
 
 The mode goes up, but it stays below <InlineMath math="10" /> minutes. The modal class would only move once class <InlineMath math="10\le t<15" /> has more than <InlineMath math="22" /> calls. The statement is **False**.
 
-So the order is True, False, True, False.
+# Answer
+
+**Statement one is True, two is False, three is True, and four is False**. Long calls take about <InlineMath math="42\%" /> of the time, the new grouping lowers the mean to <InlineMath math="14" /> minutes, the mode sits <InlineMath math="6\tfrac16" /> minutes below the mean, and after the move the mode is only about <InlineMath math="9.71" /> minutes.

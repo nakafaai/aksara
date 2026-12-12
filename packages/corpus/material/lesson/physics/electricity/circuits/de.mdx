@@ -1,0 +1,126 @@
+export const metadata = {
+  title: "Reihenschaltung und Parallelschaltung",
+  description:
+    "Kombiniere Widerstände in Reihe und parallel, wende Knotenregel und Maschenregel von Kirchhoff an und sage voraus, was beim Ausfall einer Lampe passiert.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Elektrizität",
+};
+
+## Zwei Arten zu verbinden
+
+Widerstände **in Reihe** liegen hintereinander auf einem einzigen Weg, deshalb fließt durch jeden dieselbe Stromstärke und die Widerstände addieren sich. Widerstände **parallel** liegen auf getrennten Zweigen zwischen denselben zwei Punkten, deshalb liegt an jedem dieselbe Spannung und der Gesamtwiderstand sinkt:
+
+<BlockMath math="R_{\text{Reihe}} = R_1 + R_2, \qquad \frac{1}{R_{\text{parallel}}} = \frac{1}{R_1} + \frac{1}{R_2}" />
+
+Warum senkt ein zusätzlicher Parallelwiderstand den Gesamtwert? Ein neuer Zweig öffnet **einen weiteren Weg für die Ladung**, so wie eine zweite Kasse im Laden. Bei gleichem Antrieb fließt mehr Strom, und mehr Strom bei gleicher Spannung bedeutet einen kleineren Widerstand.
+
+Halte <InlineMath math="R_1 = 6\ \Omega" /> fest und ändere <InlineMath math="R_2" />. Welcher Gesamtwert kann jemals über <InlineMath math="6\ \Omega" /> steigen?
+
+<MathVisual
+  title={<>Gesamtwiderstand in Reihen- und Parallelschaltung</>}
+  description={
+    <>
+      Bei <InlineMath math="R_1 = 6\ \Omega" /> steigt die Reihenschaltung
+      stetig, während die Parallelkurve nie über{" "}
+      <InlineMath math="6\ \Omega" /> hinausgeht.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 20 }, y: { min: 0, max: 28 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "q", min: 1, max: 20, value: 3, step: 1, label: "q" },
+    ],
+    objects: [
+      { id: "series", kind: "function", appearance: "secondary", formula: "6 + x", domain: { min: 0, max: 20 } },
+      { id: "parallel", kind: "function", appearance: "primary", formula: "6x/(6 + x)", domain: { min: 0, max: 20 } },
+      { id: "series-now", kind: "marker", x: "q", y: "6 + q", appearance: "warning" },
+      { id: "parallel-now", kind: "marker", x: "q", y: "6q/(6 + q)", appearance: "answer" },
+    ],
+    readouts: [
+      { key: "series-total", formula: "6 + q" },
+      { key: "parallel-total", formula: "6q/(6 + q)" },
+    ],
+  }}
+  labels={{
+    q: <>Widerstand <InlineMath math="R_2" /> in <InlineMath math="\Omega" /></>,
+    "series-total": <>Gesamtwiderstand in Reihe in <InlineMath math="\Omega" /></>,
+    "parallel-total": <>Gesamtwiderstand parallel in <InlineMath math="\Omega" /></>,
+  }}
+/>
+
+Die Reihengerade steigt immer weiter, die Parallelkurve flacht dagegen unterhalb von <InlineMath math="6\ \Omega" /> ab. Ein Parallelpaar ist **immer kleiner als sein kleinster Zweig**. Kommt bei dir ein Parallelwert heraus, der größer ist als einer der Widerstände, steckt irgendwo ein Fehler.
+
+## Knotenregel und Maschenregel
+
+Gustav Kirchhoff hat zwei Erhaltungssätze in Regeln verwandelt, mit denen sich jede noch so verschachtelte Schaltung lösen lässt. Beide Regeln eignen sich auch, um jedes Ergebnis zu prüfen.
+
+Die **Knotenregel** folgt aus der Ladungserhaltung. Ladung kann sich in einem Knoten nicht stauen, also ist die Summe der zufließenden Ströme gleich der Summe der abfließenden:
+
+<BlockMath math="\sum I_{\text{zu}} = \sum I_{\text{ab}}" />
+
+Die **Maschenregel** folgt aus der Energieerhaltung. Läufst du einmal um eine geschlossene Masche, ist die Energie, die jedes Coulomb von den Quellen erhält, also ihre Quellenspannung <InlineMath math="U_0" />, gleich der Energie, die es an den Widerständen abgibt:
+
+<BlockMath math="\sum U_0 = \sum R \cdot I" />
+
+Genau daher stammen die Formeln für Reihe und parallel. In Reihe teilt die Maschenregel die Quellenspannung auf die Widerstände auf, parallel teilt die Knotenregel den Strom auf die Zweige auf.
+
+## Gemischte Schaltung lösen
+
+Viele echte Schaltungen mischen beide Verbindungsarten. Nimm einen <InlineMath math="6\ \Omega" />- und einen <InlineMath math="3\ \Omega" />-Widerstand parallel und dieses Paar in Reihe mit <InlineMath math="4\ \Omega" /> an einer <InlineMath math="12\text{ V}" />-Quelle. Die Rechnung läuft in zwei Schritten: **Fasse die Schaltung** zu einem Widerstand zusammen und **löse sie dann wieder auf**, um jede Stromstärke zu finden.
+
+### Schaltung zusammenfassen
+
+Ersetze zuerst das Parallelpaar und addiere dann den Reihenwiderstand:
+
+<MathContainer>
+<BlockMath math="\frac{1}{R_{\text{p}}} = \frac{1}{6} + \frac{1}{3} = \frac{1}{2} \quad\Rightarrow\quad R_{\text{p}} = 2\ \Omega" />
+<BlockMath math="R_{\text{ges}} = 2 + 4 = 6\ \Omega, \qquad I = \frac{12}{6} = 2{,}0\text{ A}" />
+</MathContainer>
+
+Die vollen <InlineMath math="2{,}0\text{ A}" /> fließen durch den <InlineMath math="4\ \Omega" />-Widerstand, an dem <InlineMath math="8{,}0\text{ V}" /> abfallen. Übrig bleiben <InlineMath math="4{,}0\text{ V}" />, die an **beiden Parallelzweigen zugleich** anliegen.
+
+### Zweigströme prüfen
+
+Jeder Zweig erhält dieselben <InlineMath math="4{,}0\text{ V}" />, also liefert das ohmsche Gesetz die Zweigströme:
+
+<BlockMath math="I_6 = \frac{4{,}0}{6} = 0{,}67\text{ A}, \qquad I_3 = \frac{4{,}0}{3} = 1{,}33\text{ A}" />
+
+Die Knotenregel prüft die Aufteilung, denn <InlineMath math="0{,}67 + 1{,}33 = 2{,}0\text{ A}" /> stimmt mit dem Quellenstrom überein. Die Maschenregel prüft die Spannungen, denn <InlineMath math="8{,}0\text{ V}" /> plus <InlineMath math="4{,}0\text{ V}" /> ergeben die vollen <InlineMath math="12\text{ V}" />. **Der kleinere Widerstand führt den größeren Strom**, genau wie es das Bild vom zusätzlichen Weg erwarten lässt.
+
+## Wenn eine Lampe ausfällt
+
+Jetzt wendest du dieselben Ideen auf Lampen an. Lampe <InlineMath math="L_1" /> mit <InlineMath math="4{,}0\ \Omega" /> liegt in Reihe mit zwei parallelen Lampen, <InlineMath math="L_2" /> mit <InlineMath math="6{,}0\ \Omega" /> und <InlineMath math="L_3" /> mit <InlineMath math="12\ \Omega" />, an einer <InlineMath math="6{,}0\text{ V}" />-Batterie.
+
+Solange alle drei leuchten, hat das Parallelpaar <InlineMath math="4{,}0\ \Omega" />, der Gesamtwiderstand beträgt <InlineMath math="8{,}0\ \Omega" />, und die Batterie liefert <InlineMath math="0{,}75\text{ A}" />. Also teilen sich <InlineMath math="L_1" /> und das Paar die Quellenspannung gleichmäßig, je <InlineMath math="3{,}0\text{ V}" />.
+
+Sag zuerst voraus: Wenn der Glühfaden von <InlineMath math="L_3" /> reißt, wird <InlineMath math="L_2" /> heller oder dunkler? Unterbrich ihn im Labor und lies die neuen Spannungen ab.
+
+<BulbNetworkLab
+  title={<>Wenn der Glühfaden von Lampe Drei reißt</>}
+  description={
+    <>
+      Lampe <InlineMath math="L_1" /> (<InlineMath math="4{,}0\ \Omega" />)
+      liegt in Reihe mit den parallelen Lampen <InlineMath math="L_2" /> (
+      <InlineMath math="6{,}0\ \Omega" />) und <InlineMath math="L_3" /> (
+      <InlineMath math="12\ \Omega" />) an <InlineMath math="6{,}0\text{ V}" />.
+    </>
+  }
+  labels={{
+    broken: <><InlineMath math="L_3" /> defekt</>,
+    intact: <>Alle Lampen intakt</>,
+    state: "Zustand L3",
+    viewLabel: "Drei Lampen an einer Batterie",
+  }}
+  emf={6}
+  group={[6, 12]}
+  series={4}
+/>
+
+Ohne <InlineMath math="L_3" /> fehlt ein Weg, der Gesamtwiderstand steigt auf <InlineMath math="10\ \Omega" />, und die Stromstärke sinkt auf <InlineMath math="0{,}60\text{ A}" />. An <InlineMath math="L_1" /> fällt die Spannung auf <InlineMath math="2{,}4\text{ V}" />, sie wird dunkler, während <InlineMath math="L_2" /> auf <InlineMath math="3{,}6\text{ V}" /> steigt und **heller leuchtet**.
+
+> Fällt ein Parallelzweig aus, steigt der Gesamtwiderstand, der Batteriestrom sinkt, und ein größerer Teil der Quellenspannung verschiebt sich auf die Lampe, die in dieser Parallelgruppe übrig bleibt.
+
+Prüfe das mit der Leistung. Lampe <InlineMath math="L_2" /> steigt von <InlineMath math="1{,}5\text{ W}" /> auf <InlineMath math="2{,}16\text{ W}" />, während <InlineMath math="L_1" /> von <InlineMath math="2{,}25\text{ W}" /> auf <InlineMath math="1{,}44\text{ W}" /> fällt. Steckdosen im Haus vermeiden dieses Tauziehen, weil sie parallel **direkt an der Netzspannung** hängen, sodass jedes Gerät seine volle Spannung behält, wenn ein anderes ausgeschaltet wird.

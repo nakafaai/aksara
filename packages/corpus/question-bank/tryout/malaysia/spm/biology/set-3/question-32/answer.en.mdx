@@ -1,11 +1,33 @@
-# Count the height alleles, not the genotypes
+# Given
 
-Each <InlineMath math="A" /> or <InlineMath math="B" /> adds the same <InlineMath math="5\text{ cm}" />, so height depends only on **how many** of these alleles a plant has. A plant <InlineMath math="110\text{ cm}" /> tall has exactly two, which three different genotypes provide.
+- Two genes on **different chromosomes** control height, one with alleles <InlineMath math="A" /> and <InlineMath math="a" />, one with <InlineMath math="B" /> and <InlineMath math="b" />.
+- A plant <InlineMath math="aabb" /> is <InlineMath math="100\text{ cm}" /> tall, and **each** <InlineMath math="A" /> **or** <InlineMath math="B" /> **adds** <InlineMath math="5\text{ cm}" />.
+- The cross is <InlineMath math="AaBb\times AaBb" />.
+
+# Asked
+
+What fraction of the offspring is expected to be <InlineMath math="110\text{ cm}" /> tall.
+
+# Solution
+
+Two five sen coins in your pocket make ten sen whether both are from this year or one is old. Height here works the same way, because only **the number of height alleles** counts, not which gene they sit on.
+
+> When several genes each add an equal amount to one trait, the trait varies in small steps across the offspring. This is continuous variation controlled by many genes.
+
+## Finding the genotypes that give the height
+
+Take away the base height and divide the extra by <InlineMath math="5\text{ cm}" />. Then add the chances of every genotype with that many height alleles.
 
 <MathContainer>
 <BlockMath math="110=100+2\times5\ \Rightarrow\ \text{two height alleles}:\quad AAbb,\ aaBB,\ AaBb" />
 <BlockMath math="\tfrac{1}{16}+\tfrac{1}{16}+\tfrac{4}{16}=\tfrac{6}{16}=\tfrac{3}{8}" />
 </MathContainer>
+
+Three genotypes carry exactly **two height alleles**, and together they make up <InlineMath math="\tfrac{3}{8}" /> of the offspring.
+
+## Seeing the full spread of heights
+
+The chart shows every height class from the cross.
 
 <Chart
   title={<>Expected Heights of the Offspring</>}
@@ -18,10 +40,14 @@ Each <InlineMath math="A" /> or <InlineMath math="B" /> adds the same <InlineMat
   description={<>Of the offspring, <InlineMath math="6.25\%" /> are <InlineMath math="100" /> cm, <InlineMath math="25\%" /> are <InlineMath math="105" /> cm, <InlineMath math="37.5\%" /> are <InlineMath math="110" /> cm, <InlineMath math="25\%" /> are <InlineMath math="115" /> cm and <InlineMath math="6.25\%" /> are <InlineMath math="120" /> cm.</>}
 />
 
-Counting height alleles across all <InlineMath math="16" /> combinations gives <InlineMath math="1" />, <InlineMath math="4" />, <InlineMath math="6" />, <InlineMath math="4" /> and <InlineMath math="1" /> offspring with <InlineMath math="0" /> to <InlineMath math="4" /> alleles. The middle class, two alleles, is the most common, which is why additive genes give a spread of heights centred on the average. The answer is <InlineMath math="\tfrac{3}{8}" />.
+The class with two height alleles is **the tallest bar**, since more allele combinations give two than any other count.
 
-# Why the other options are wrong
+## Choices that count the wrong genotypes
 
-- <InlineMath math="\tfrac{9}{16}" /> counts plants with at least one <InlineMath math="A" /> and one <InlineMath math="B" />, the **dominant classes of an ordinary dihybrid cross**, which here range from <InlineMath math="110" /> to <InlineMath math="120\text{ cm}" />.
-- <InlineMath math="\tfrac{1}{4}" /> counts only <InlineMath math="AaBb" /> and **misses** <InlineMath math="AAbb" /> **and** <InlineMath math="aaBB" />, which are just as tall.
+- <InlineMath math="\tfrac{9}{16}" /> counts plants with at least one <InlineMath math="A" /> and one <InlineMath math="B" />, the **dominant class of an ordinary dihybrid cross**, which here spans <InlineMath math="110" /> to <InlineMath math="120\text{ cm}" />.
+- <InlineMath math="\tfrac{1}{4}" /> counts only <InlineMath math="AaBb" /> and **misses the two homozygous genotypes** that are just as tall.
 - <InlineMath math="\tfrac{1}{16}" /> counts a single genotype such as <InlineMath math="AAbb" /> and **misses the other two** with two height alleles.
+
+# Answer
+
+The fraction of offspring that are <InlineMath math="110\text{ cm}" /> tall is **<InlineMath math="\tfrac{3}{8}" />**, from the genotypes <InlineMath math="AAbb" />, <InlineMath math="aaBB" /> and <InlineMath math="AaBb" />.

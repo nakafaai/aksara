@@ -1,6 +1,36 @@
+# Diketahui
+
+Grafik batang memberi banyak siswa kelas A dan kelas B untuk setiap nilai kuis <InlineMath math="5" /> sampai <InlineMath math="9" />. **Kelas A berisi <InlineMath math="15" /> siswa dan kelas B berisi <InlineMath math="20" /> siswa**, dan nilai kuis selalu bilangan bulat dari <InlineMath math="0" /> sampai <InlineMath math="10" />.
+
+Dua pernyataan memakai skenario perubahan, yaitu **seorang siswa bernilai <InlineMath math="7" /> pindah dari B ke A** dan **seorang siswa baru dengan nilai berapa pun masuk ke kelas A**.
+
+# Ditanyakan
+
+Benar atau salahnya empat pernyataan tentang rata-rata, rata-rata gabungan, akibat perpindahan siswa, dan median kelas A setelah siswa baru masuk.
+
+# Penyelesaian
+
+> Rata-rata gabungan dua kelas berbobot menurut banyak siswanya, jadi kelas B yang lebih besar menarik hasilnya lebih kuat. Pernyataan "berapa pun nilainya" baru terbukti setelah semua kemungkinan nilai siswa baru diperiksa.
+
 Keempat pernyataan butuh empat ukuran: banyak siswa, jumlah nilai, rata-rata, dan median setiap kelas. Rencananya, hitung keempat ukuran itu dari grafik, lalu nilai setiap pernyataan dengan **hitungan atau semua kemungkinan kasusnya**, bukan dengan satu contoh.
 
-# Ringkasan data dari grafik
+## Ringkasan data dari grafik
+
+Mulailah dari grafik pada soal. Setiap pasangan batang menunjukkan banyak siswa kelas A dan kelas B yang mendapat satu nilai tertentu.
+
+<Chart
+  title={<>Sebaran Nilai Kuis Kelas A dan Kelas B</>}
+  bars="apart"
+  categories={["5", "6", "7", "8", "9"]}
+  series={[
+    { label: "Kelas A", mark: "bar", values: [3, 3, 5, 2, 2] },
+    { label: "Kelas B", mark: "bar", values: [3, 5, 3, 2, 7] },
+  ]}
+  valueLabel="Banyak siswa"
+  description={<>Di kelas A, nilai <InlineMath math="5" /> diperoleh <InlineMath math="3" /> siswa, nilai <InlineMath math="6" /> diperoleh <InlineMath math="3" /> siswa, nilai <InlineMath math="7" /> diperoleh <InlineMath math="5" /> siswa, nilai <InlineMath math="8" /> diperoleh <InlineMath math="2" /> siswa, dan nilai <InlineMath math="9" /> diperoleh <InlineMath math="2" /> siswa. Di kelas B, nilai <InlineMath math="5" /> diperoleh <InlineMath math="3" /> siswa, nilai <InlineMath math="6" /> diperoleh <InlineMath math="5" /> siswa, nilai <InlineMath math="7" /> diperoleh <InlineMath math="3" /> siswa, nilai <InlineMath math="8" /> diperoleh <InlineMath math="2" /> siswa, dan nilai <InlineMath math="9" /> diperoleh <InlineMath math="7" /> siswa.</>}
+/>
+
+Perhatikan batang kelas B pada nilai <InlineMath math="9" />, setinggi <InlineMath math="7" /> siswa dan jauh di atas batang lain. Batang inilah yang nanti mengangkat rata-rata kelas B, sedangkan tinggi setiap batang menjadi pengali dalam jumlah nilai berikut.
 
 Jumlah nilai sebuah kelas adalah jumlah dari nilai dikali banyak siswa yang mendapatkannya.
 
@@ -9,15 +39,19 @@ n_A &= 3+3+5+2+2=15, & \text{jumlah}_A &= 15+18+35+16+18=102 \\
 n_B &= 3+5+3+2+7=20, & \text{jumlah}_B &= 15+30+21+16+63=145
 \end{aligned}" />
 
-Rata-ratanya <InlineMath math="\bar{x}_A=\tfrac{102}{15}=6{,}8" /> dan <InlineMath math="\bar{x}_B=\tfrac{145}{20}=7{,}25" />.
+Rata-rata setiap kelas adalah jumlah nilai dibagi banyak siswanya.
 
-Median adalah nilai di tengah data yang sudah diurutkan. Kelas A punya <InlineMath math="15" /> siswa, jadi mediannya data ke-<InlineMath math="8" />. Nilai <InlineMath math="5" /> dan <InlineMath math="6" /> menempati urutan <InlineMath math="1" /> sampai <InlineMath math="6" />, dan nilai <InlineMath math="7" /> menempati urutan <InlineMath math="7" /> sampai <InlineMath math="11" />. Jadi median kelas A adalah <InlineMath math="7" />. Kelas B punya <InlineMath math="20" /> siswa, jadi mediannya rata-rata data ke-<InlineMath math="10" /> dan ke-<InlineMath math="11" />. Nilai <InlineMath math="5" /> dan <InlineMath math="6" /> menempati urutan <InlineMath math="1" /> sampai <InlineMath math="8" />, dan nilai <InlineMath math="7" /> menempati urutan <InlineMath math="9" /> sampai <InlineMath math="11" />. Jadi **median kelas B juga <InlineMath math="7" />**.
+<BlockMath math="\bar{x}_A=\frac{102}{15}=6{,}8,\qquad \bar{x}_B=\frac{145}{20}=7{,}25" />
 
-# Pernyataan pertama
+Median adalah nilai di tengah data yang sudah diurutkan. Kelas A punya <InlineMath math="15" /> siswa, jadi mediannya data ke-<InlineMath math="8" />. Nilai <InlineMath math="5" /> dan <InlineMath math="6" /> menempati urutan <InlineMath math="1" /> sampai <InlineMath math="6" />, dan nilai <InlineMath math="7" /> menempati urutan <InlineMath math="7" /> sampai <InlineMath math="11" />. Jadi median kelas A adalah <InlineMath math="7" />.
+
+Kelas B punya <InlineMath math="20" /> siswa, jadi mediannya rata-rata data ke-<InlineMath math="10" /> dan ke-<InlineMath math="11" />. Nilai <InlineMath math="5" /> dan <InlineMath math="6" /> menempati urutan <InlineMath math="1" /> sampai <InlineMath math="8" />, dan nilai <InlineMath math="7" /> menempati urutan <InlineMath math="9" /> sampai <InlineMath math="11" />. Jadi **median kelas B juga <InlineMath math="7" />**.
+
+## Pernyataan pertama
 
 Rata-rata kelas B, <InlineMath math="7{,}25" />, lebih tinggi daripada rata-rata kelas A, <InlineMath math="6{,}8" />. Median keduanya sama, yaitu <InlineMath math="7" />. Rata-rata kelas B terangkat oleh **tujuh siswa yang mendapat nilai <InlineMath math="9" />**, sedangkan median hanya melihat posisi tengah. Pernyataan ini benar.
 
-# Pernyataan kedua
+## Pernyataan kedua
 
 Rata-rata gabungan adalah jumlah semua nilai dibagi banyak semua siswa.
 
@@ -28,7 +62,7 @@ Rata-rata gabungan adalah jumlah semua nilai dibagi banyak semua siswa.
 
 Kedua hasil berbeda karena <InlineMath math="\tfrac{2}{35}\ne\tfrac{1}{40}" />. Rata-rata biasa dari dua rata-rata hanya benar kalau **kedua kelas sama besar**, padahal di sini <InlineMath math="15\ne 20" />. Pernyataan ini salah.
 
-# Pernyataan ketiga
+## Pernyataan ketiga
 
 Siswa bernilai <InlineMath math="7" /> itu meninggalkan kelas B dan masuk ke kelas A.
 
@@ -37,7 +71,9 @@ Siswa bernilai <InlineMath math="7" /> itu meninggalkan kelas B dan masuk ke kel
 \bar{x}_B^{\text{baru}} &= \frac{145-7}{19}=\frac{138}{19}\approx 7{,}26
 \end{aligned}" />
 
-Rata-rata kelas A naik dari <InlineMath math="6{,}8" />, dan rata-rata kelas B naik dari <InlineMath math="7{,}25" />. Ini masuk akal: nilai <InlineMath math="7" /> **lebih tinggi daripada rata-rata kelas A tetapi lebih rendah daripada rata-rata kelas B**. Menambah nilai di atas rata-rata menaikkan rata-rata, dan membuang nilai di bawah rata-rata juga menaikkan rata-rata. Untuk memastikan <InlineMath math="\tfrac{138}{19}>7{,}25" />, bandingkan <InlineMath math="138\cdot 4=552" /> dengan <InlineMath math="29\cdot 19=551" />. Pernyataan ini benar.
+Rata-rata kelas A naik dari <InlineMath math="6{,}8" />, dan rata-rata kelas B naik dari <InlineMath math="7{,}25" />. Ini masuk akal: nilai <InlineMath math="7" /> **lebih tinggi daripada rata-rata kelas A tetapi lebih rendah daripada rata-rata kelas B**.
+
+Menambah nilai di atas rata-rata menaikkan rata-rata, dan membuang nilai di bawah rata-rata juga menaikkan rata-rata. Untuk memastikan <InlineMath math="\tfrac{138}{19}>7{,}25" />, bandingkan <InlineMath math="138\cdot 4=552" /> dengan <InlineMath math="29\cdot 19=551" />. Pernyataan ini benar.
 
 Grafik berikut membandingkan rata-rata kedua kelas sebelum dan sesudah siswa bernilai <InlineMath math="7" /> pindah. **Kedua batang baru sedikit lebih tinggi** daripada batang lamanya, karena nilai <InlineMath math="7" /> ada di atas rata-rata kelas A tetapi di bawah rata-rata kelas B.
 
@@ -54,7 +90,9 @@ Grafik berikut membandingkan rata-rata kedua kelas sebelum dan sesudah siswa ber
   valueLabel="Rata-rata"
 />
 
-# Pernyataan keempat
+Kedua batang baru memang lebih tinggi, walaupun selisihnya kecil sekali, sekitar <InlineMath math="0{,}01" />. Kenaikan sekecil itu mudah tertukar dengan penurunan kalau hanya ditebak, jadi perbandingan <InlineMath math="552" /> dengan <InlineMath math="551" /> tadi tetap diperlukan.
+
+## Pernyataan keempat
 
 Setelah siswa baru masuk, kelas A punya <InlineMath math="16" /> siswa, jadi mediannya rata-rata data ke-<InlineMath math="8" /> dan ke-<InlineMath math="9" />. Periksa **kedua kemungkinan nilai siswa baru**.
 
@@ -63,4 +101,6 @@ Setelah siswa baru masuk, kelas A punya <InlineMath math="16" /> siswa, jadi med
 
 Dalam kedua kasus, data ke-<InlineMath math="8" /> dan ke-<InlineMath math="9" /> sama-sama <InlineMath math="7" />, jadi mediannya tetap <InlineMath math="7" />. Pernyataan ini benar.
 
-Jadi, pernyataan pertama, ketiga, dan keempat benar, sedangkan pernyataan kedua salah.
+# Jawaban
+
+**Pernyataan rata-rata B lebih tinggi dengan median sama benar, pernyataan rata-rata gabungan sama dengan rata-rata dari dua rata-rata salah, pernyataan kedua rata-rata naik setelah perpindahan benar, dan pernyataan median kelas A tetap <InlineMath math="7" /> benar**.

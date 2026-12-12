@@ -1,0 +1,88 @@
+export const metadata = {
+  title: "Rintangan dan Kerintangan Dawai",
+  description:
+    "Lihat bagaimana panjang, ketebalan, bahan dan suhu menentukan rintangan dawai, kira rintangan dengan kerintangan, dan kenali superkonduktor tanpa rintangan.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Elektrik",
+};
+
+## Punca Rintangan Dawai
+
+**Rintangan** menyukat sekuat mana sesuatu komponen menentang arus yang melaluinya, jadi rintangan ialah beza keupayaan yang diperlukan bagi setiap ampere, <InlineMath math="R = V/I" />. Bagi dawai yang seragam, rintangannya bergantung pada empat faktor: **panjang, luas keratan rentas, jenis bahan dan suhu**. Tiga yang pertama bergabung dalam satu rumus:
+
+<BlockMath math="R = \frac{\rho l}{A}" />
+
+Di sini <InlineMath math="l" /> ialah panjang dalam meter, <InlineMath math="A" /> luas keratan rentas dalam meter persegi, dan <InlineMath math="\rho" /> ialah **kerintangan** bahan dalam ohm meter. Makmal dawai nanti memanjangkan dan menebalkan dawai nikrom, jadi kamu boleh melihat rintangan mengikut rumus ini.
+
+Dari mana datangnya rintangan? Elektron bebas yang hanyut dalam logam sentiasa berlanggar dengan atom logam yang bergetar. Setiap perlanggaran menyerahkan sebahagian tenaga elektron kepada atom, sebab itulah dawai yang membawa arus **menjadi panas**.
+
+## Bentuk dan Bahan Dawai
+
+Setiap faktor mengubah bilangan perlanggaran yang dialami elektron sepanjang perjalanannya, atau bilangan laluan yang boleh dilalui serentak. **Panjang dan ketebalan menggambarkan bentuk dawai**, manakala kerintangan dan suhu menggambarkan bahannya.
+
+### Dawai Panjang dan Tebal
+
+Dawai yang lebih panjang seperti koridor yang lebih panjang: setiap elektron bertemu lebih banyak atom di sepanjang jalan, jadi **panjang dua kali ganda menjadikan rintangan dua kali ganda**. Dawai yang lebih tebal seperti koridor yang lebih lebar dengan lebih banyak lorong bersebelahan, jadi lebih banyak cas boleh melaluinya serentak.
+
+Ketebalan bertindak melalui luas keratan rentas. Luas bertambah dengan kuasa dua diameter, <InlineMath math="A = \pi d^2/4" />, jadi diameter dua kali ganda menjadikan luas empat kali ganda dan rintangan tinggal suku.
+
+> Rintangan dawai berkadar terus dengan panjangnya dan berkadar songsang dengan kuasa dua diameternya.
+
+Apakah yang berlaku jika dawai kedua dua kali lebih panjang dan juga dua kali lebih tebal? Ubah kedua-dua nisbah dalam makmal dan bandingkan dua bacaan pada bekalan yang sama.
+
+<WireResistanceLab
+  title={<>Perbandingan Dua Dawai Nikrom pada Voltan Sama</>}
+  description={
+    <>
+      Dawai kedua dua kali lebih panjang dan berdiameter dua kali lebih besar
+      daripada dawai pertama pada beza keupayaan yang sama.
+    </>
+  }
+  labels={{
+    diameter: <>Diameter dawai kedua</>,
+    diameterName: "Diameter dawai kedua",
+    length: <>Panjang dawai kedua</>,
+    lengthName: "Panjang dawai kedua",
+    power: <>Nisbah kuasa</>,
+    resistance: <>Nisbah rintangan</>,
+    viewLabel: "Dua dawai nikrom pada satu bekalan voltan",
+  }}
+  diameterRatio={2}
+  lengthRatio={2}
+/>
+
+Dua kali panjang dibahagi empat kali luas meninggalkan **separuh rintangan**. Pada voltan yang sama, separuh rintangan menarik dua kali arus, jadi dawai kedua melesapkan dua kali kuasa dan menjadi lebih panas.
+
+### Jenis Bahan dan Suhu
+
+Kerintangan ialah sifat bahan, bukan sifat bentuk dawai. Kuprum mempunyai kerintangan <InlineMath math="1.72 \times 10^{-8}\ \Omega\text{ m}" />, manakala nikrom <InlineMath math="1.00 \times 10^{-6}\ \Omega\text{ m}" />, kira-kira <InlineMath math="58" /> kali lebih besar. Sebab itulah **kuprum digunakan untuk membawa arus ke pemanas**, manakala nikrom menjadi unsur panas di dalamnya.
+
+Apabila logam dipanaskan, atomnya bergetar lebih kuat, jadi elektron lebih kerap berlanggar dan **rintangan logam meningkat dengan suhu**. Dalam soalan rintangan, dawai dianggap bersuhu tetap kecuali soalan menyatakan sebaliknya.
+
+## Kerintangan dalam Pengiraan
+
+Guna rumus itu dengan semua kuantiti dalam unit SI. Ralat yang paling kerap ialah membiarkan luas dalam milimeter persegi, sehingga jawapan menjadi sejuta kali terlalu besar.
+
+**Kabel kuprum.** Seutas dawai kuprum panjangnya <InlineMath math="10\text{ m}" /> dengan luas keratan rentas <InlineMath math="1.0 \times 10^{-6}\text{ m}^2" />. Gantikan terus:
+
+<BlockMath math="R = \frac{\rho l}{A} = \frac{(1.72 \times 10^{-8})(10)}{1.0 \times 10^{-6}} = 0.17\ \Omega" />
+
+Nilai sekecil itu ialah sebab pendawaian rumah menggunakan kuprum: kabel hampir tidak membazirkan voltan bekalan.
+
+**Unsur nikrom.** Seutas dawai nikrom panjangnya <InlineMath math="0.50\text{ m}" /> dengan diameter <InlineMath math="0.40\text{ mm}" />. Tukar diameter kepada meter dahulu, cari luas, kemudian rintangan:
+
+<MathContainer>
+<BlockMath math="A = \frac{\pi d^2}{4} = \frac{\pi (0.40 \times 10^{-3})^2}{4} = 1.26 \times 10^{-7}\text{ m}^2" />
+<BlockMath math="R = \frac{(1.00 \times 10^{-6})(0.50)}{1.26 \times 10^{-7}} = 3.98\ \Omega" />
+</MathContainer>
+
+Semak dengan menjalankan rumus ke belakang. Rintangan didarab luas dan dibahagi panjang mesti kembali menjadi **kerintangan nikrom**:
+
+<BlockMath math="\rho = \frac{RA}{l} = \frac{3.98 \times 1.26 \times 10^{-7}}{0.50} = 1.00 \times 10^{-6}\ \Omega\text{ m}" />
+
+## Bahan Tanpa Rintangan
+
+Sejukkan bahan tertentu secukupnya, dan rintangannya bukan sekadar mengecil, tetapi **jatuh secara mendadak kepada sifar** di bawah **suhu genting**. Heike Kamerlingh Onnes mula-mula memerhatikannya pada tahun 1911, apabila merkuri kehilangan semua rintangannya pada kira-kira <InlineMath math="4.2\text{ K}" />, iaitu lebih kurang <InlineMath math="-269^\circ\text{C}" />.
+
+Arus yang dimulakan dalam gelung superkonduktor terus mengalir tanpa bateri, kerana tiada tenaga hilang melalui perlanggaran. Pengimbas MRI di hospital menggunakan gegelung superkonduktor untuk menghasilkan medan magnet yang sangat kuat dan stabil. Cabarannya ialah penyejukan: kebanyakan superkonduktor memerlukan helium cecair atau nitrogen cecair untuk kekal di bawah suhu gentingnya.

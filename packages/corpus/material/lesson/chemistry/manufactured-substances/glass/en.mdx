@@ -1,0 +1,118 @@
+export const metadata = {
+  title: "Types of Glass",
+  description:
+    "Compare fused silica, soda lime, borosilicate, and lead crystal glass, make glass from sand and soda ash, and calculate why some glass cracks when heated suddenly.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Manufactured Substances in Industry",
+};
+
+## Glass Types
+
+Every commercial glass starts with **silica**, <InlineMath math="\mathrm{SiO_2}" />, modified with metal or non-metal oxides to tune melting point, clarity, and thermal stability:
+
+| Type of glass | Composition | Main property | Use |
+| :--- | :--- | :--- | :--- |
+| Fused silica glass | Pure silica | Withstands extreme heat, transparent | Lenses, optical fibres |
+| Soda-lime glass | Silica, sodium carbonate, calcium carbonate | Low cost, easy to mold, cracks on sudden heating | Windows, bottles |
+| Borosilicate glass | Silica, boron oxide, small amounts of sodium and aluminium oxides | Resists thermal shock | Lab glassware, cookware |
+| Lead crystal glass | Silica, lead(II) oxide, sodium oxide | High refractive index, sparkles | Decorative glassware |
+
+Lead crystal sparkles because lead ions bend light more strongly than sodium ions do, so its cut edges **split white light into colours**.
+
+## Making Soda Lime Glass
+
+Pure silica melts above <InlineMath math="1{,}700^\circ\text{C}" />, far too hot for cheap production. Adding soda ash, sodium carbonate, **lowers the melting point**, so sand, soda ash, and limestone melt together at about <InlineMath math="1{,}500^\circ\text{C}" />. Sodium carbonate reacts with silica and releases carbon dioxide:
+
+<BlockMath math="\mathrm{Na_2CO_3} + \mathrm{SiO_2} \rightarrow \mathrm{Na_2SiO_3} + \mathrm{CO_2}" />
+
+Each <InlineMath math="106\text{ g}" /> of sodium carbonate gives off <InlineMath math="44\text{ g}" /> of carbon dioxide, so the furnace loses this share of the soda ash mass as gas:
+
+<BlockMath math="\frac{44}{106} \times 100\% \approx 41.5\%" />
+
+Every tonne of soda ash fed to the furnace therefore releases about <InlineMath math="415\text{ kg}" /> of carbon dioxide.
+
+Limestone, calcium carbonate, adds **calcium ions** that make the glass insoluble. Sodium silicate on its own slowly dissolves in water, which is why it is sold as a solution called water glass.
+
+## Heating Glass Safely
+
+Never heat ordinary soda-lime glass directly over a flame. Sudden heating cracks glass whenever the hot region expands much faster than the cooler region beside it. Using <InlineMath math="\Delta L = \alpha L \Delta T" />, move slider <InlineMath math="d" /> below to compare the expansion of three <InlineMath math="10\text{ cm}" /> glass rods.
+
+<MathVisual
+  title={<>Extension of a Glass Rod <InlineMath math="10\text{ cm}" /> Long</>}
+  description={
+    <>
+      Extension in micrometres against temperature rise in kelvin for soda-lime
+      glass (<InlineMath math="9 \times 10^{-6}\text{ K}^{-1}" />), borosilicate
+      glass (<InlineMath math="3.25 \times 10^{-6}\text{ K}^{-1}" />), and fused
+      silica (<InlineMath math="0.55 \times 10^{-6}\text{ K}^{-1}" />).
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 100 }, y: { min: 0, max: 100 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "d", min: 0, max: 100, value: 60, step: 5, label: "d" },
+    ],
+    objects: [
+      { id: "soda-lime", kind: "function", appearance: "warning", formula: "0.9x", domain: { min: 0, max: 100 } },
+      { id: "borosilicate", kind: "function", appearance: "primary", formula: "0.325x", domain: { min: 0, max: 100 } },
+      { id: "silica", kind: "function", appearance: "secondary", formula: "0.055x", domain: { min: 0, max: 100 } },
+      { id: "now", kind: "path", appearance: "reference", points: [{ x: "d", y: "0" }, { x: "d", y: "0.9d" }] },
+    ],
+    labels: [
+      { key: "soda-lime", objectId: "soda-lime", at: { x: 100, y: 90 }, placement: "left" },
+      { key: "borosilicate", objectId: "borosilicate", at: { x: 100, y: 32.5 }, placement: "above-left" },
+      { key: "silica", objectId: "silica", at: { x: 100, y: 5.5 }, placement: "above-left" },
+    ],
+    readouts: [
+      { key: "soda-reading", formula: "0.9d" },
+      { key: "boro-reading", formula: "0.325d" },
+      { key: "silica-reading", formula: "0.055d" },
+    ],
+  }}
+  labels={{
+    d: <>Temperature rise <InlineMath math="d" /> (<InlineMath math="\text{K}" />)</>,
+    "soda-lime": <>Soda-lime</>,
+    borosilicate: <>Borosilicate</>,
+    silica: <>Fused silica</>,
+    "soda-reading": <>Soda-lime (<InlineMath math="\mu\text{m}" />)</>,
+    "boro-reading": <>Borosilicate (<InlineMath math="\mu\text{m}" />)</>,
+    "silica-reading": <>Fused silica (<InlineMath math="\mu\text{m}" />)</>,
+  }}
+/>
+
+Fused silica barely moves on the slider, which is why **tubes for very hot work** are made from it even though it costs more.
+
+### Borosilicate Rod
+
+The expansion formula turns **the cracking risk into numbers** you can compare.
+
+When a <InlineMath math="10\text{ cm}" /> rod warms by <InlineMath math="80\text{ K}" />, compare soda-lime and borosilicate glass:
+
+<MathContainer>
+<BlockMath math="\Delta L_{\text{soda}} = (9 \times 10^{-6})(100\text{ mm})(80) = 0.072\text{ mm} = 72\ \mu\text{m}" />
+<BlockMath math="\Delta L_{\text{boro}} = (3.25 \times 10^{-6})(100\text{ mm})(80) = 0.026\text{ mm} = 26\ \mu\text{m}" />
+</MathContainer>
+
+Soda-lime glass expands roughly <InlineMath math="2.8" /> times as much, building sharper internal stress that triggers cracks.
+
+### Fused Silica Rod
+
+Now heat a <InlineMath math="10\text{ cm}" /> fused silica rod by <InlineMath math="200\text{ K}" /> and apply **the same expansion formula** with <InlineMath math="L = 100\text{ mm}" />:
+
+<MathContainer>
+<BlockMath math="\Delta L_{\text{silica}} = (0.55 \times 10^{-6})(100)(200) = 0.011\text{ mm} = 11\ \mu\text{m}" />
+<BlockMath math="\Delta L_{\text{soda}} = (9 \times 10^{-6})(100)(200) = 0.18\text{ mm} = 180\ \mu\text{m}" />
+</MathContainer>
+
+Soda-lime glass expands roughly <InlineMath math="16" /> times as much, so fused silica survives sudden heating far better.
+
+## Recycling Glass
+
+Crushed waste glass, called cullet, melts at a lower temperature than fresh sand and soda ash, so adding it to the furnace **saves energy** and cuts the carbon dioxide released by the carbonate.
+
+Glass can be remelted again and again without losing quality, but colours must be sorted first because a little coloured glass tints a whole clear batch. Sorting also removes ceramics and heat resistant glass, whose higher melting points leave solid lumps that weaken new bottles.
+
+> Glass cracks where hot and cold regions meet, because the hot side expands faster than the cold side can follow.

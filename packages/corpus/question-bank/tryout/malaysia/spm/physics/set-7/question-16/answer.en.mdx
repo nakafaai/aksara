@@ -1,14 +1,44 @@
-# Closing speed when boat and waves meet
+# Given
 
-Heading out, the boat and the crests move towards each other, so **their speeds add**. Crests <InlineMath math="12\text{ m}" /> apart met every <InlineMath math="1.2\text{ s}" /> means a closing speed of <InlineMath math="10\text{ m s}^{-1}" />, and the waves supply <InlineMath math="6.0" /> of it, leaving <InlineMath math="4.0\text{ m s}^{-1}" /> for the boat. Calling the whole <InlineMath math="10\text{ m s}^{-1}" /> the boat's speed forgets that the crests were coming to meet it.
+Sea waves with crests <InlineMath math="12\text{ m}" /> apart travel towards the shore at <InlineMath math="6.0\text{ m s}^{-1}" />, and the water is otherwise still. A boat heading straight out to sea **meets a crest every <InlineMath math="1.2\text{ s}" />**. In shallow water the waves slow to <InlineMath math="3.0\text{ m s}^{-1}" /> **with the same period**.
 
-# Running home with the waves
+# Asked
 
-Back towards the shore, the crests catch the boat from behind at only <InlineMath math="6.0-4.0=2.0\text{ m s}^{-1}" />, so **a crest passes every <InlineMath math="12/2.0=6.0\text{ s}" />**. Keeping <InlineMath math="1.2\text{ s}" /> ignores that the boat now runs with the waves.
+The boat's speed, the time between crests when it returns towards the shore, the time between crests when it heads out through the shallow water, and the boat speed that meets a crest every <InlineMath math="1.0\text{ s}" /> there.
 
-# Shallow water keeps the period
+# Solution
 
-The waves still arrive every <InlineMath math="12/6.0=2.0\text{ s}" />, because **the source sets the period and the shallow water only slows the crests**. At <InlineMath math="3.0\text{ m s}^{-1}" /> they are <InlineMath math="3.0\times2.0=6.0\text{ m}" /> apart, so the boat meets one every <InlineMath math="6.0/(3.0+4.0)=0.86\text{ s}" />, and a <InlineMath math="1.0\text{ s}" /> interval needs a closing speed of <InlineMath math="6.0\text{ m s}^{-1}" />, a boat speed of <InlineMath math="3.0\text{ m s}^{-1}" />. Keeping the <InlineMath math="12\text{ m}" /> spacing gives <InlineMath math="1.7\text{ s}" /> and <InlineMath math="9.0\text{ m s}^{-1}" /> instead.
+Walk against a crowd leaving a train and you pass people quickly. Walk the same way as the crowd and **they drift past you slowly**. Wave crests behave like that crowd, so what counts is the boat's speed relative to them.
+
+> The time between crests met is their spacing divided by the relative speed, and waves entering shallow water keep their period while their speed and wavelength shrink together.
+
+## Speed of the boat from the closing speed
+
+Heading out, the boat and the crests move towards each other, so **their speeds add**.
+
+<BlockMath math="\begin{aligned}
+v_{\text{rel}}&=\frac{12}{1.2}=10\text{ m s}^{-1}\\
+v_{\text{b}}&=10-6.0=4.0\text{ m s}^{-1}
+\end{aligned}" />
+
+## Running home with the waves
+
+Back towards the shore the crests catch the boat from behind, so **the speeds subtract**.
+
+<BlockMath math="T_{\text{home}}=\frac{12}{6.0-4.0}=6.0\text{ s}" />
+
+## Shallow water keeps the period
+
+**The source sets the period**, and the shallow water only slows the crests, so they bunch up closer together.
+
+<BlockMath math="\begin{aligned}
+T&=\frac{12}{6.0}=2.0\text{ s}\\
+\lambda'&=(3.0)(2.0)=6.0\text{ m}\\
+T'&=\frac{6.0}{3.0+4.0}=0.857\text{ s}\approx0.86\text{ s}\\
+v'&=\frac{6.0}{1.0}-3.0=3.0\text{ m s}^{-1}
+\end{aligned}" />
+
+The chart below plots the time between crests met against the boat's speed in deep and in shallow water. Look at the boat speed where each curve reaches <InlineMath math="1.0\text{ s}" />.
 
 <Chart
   title={<>Time between crests met heading out to sea</>}
@@ -21,7 +51,14 @@ The waves still arrive every <InlineMath math="12/6.0=2.0\text{ s}" />, because 
   valueLabel="Time between crests (s)"
 />
 
-<BlockMath math="\begin{aligned}
-v_b&=\frac{12}{1.2}-6.0=4.0\text{ m s}^{-1},\quad T_{\leftarrow}=\frac{12}{6.0-4.0}=6.0\text{ s}\\
-\lambda'&=3.0\times2.0=6.0\text{ m},\quad T'=\frac{6.0}{3.0+4.0}=0.86\text{ s},\quad v'=\frac{6.0}{1.0}-3.0=3.0\text{ m s}^{-1}
-\end{aligned}" />
+The shallow-water curve reaches <InlineMath math="1.0\text{ s}" /> at **a boat speed of <InlineMath math="3.0\text{ m s}^{-1}" />**, while the deep-water curve needs <InlineMath math="6\text{ m s}^{-1}" />, because the shallow crests are only <InlineMath math="6.0\text{ m}" /> apart.
+
+## Choices that miss the relative speed or the new spacing
+
+- <InlineMath math="10\text{ m s}^{-1}" /> with <InlineMath math="3.0\text{ s}" /> and <InlineMath math="0.46\text{ s}" /> calls **the whole closing speed** the boat's speed, forgetting that the crests come to meet it.
+- <InlineMath math="1.2\text{ s}" /> for the trip home ignores that the boat now runs with the waves.
+- <InlineMath math="1.7\text{ s}" /> and <InlineMath math="9.0\text{ m s}^{-1}" /> keep the <InlineMath math="12\text{ m}" /> spacing in shallow water, although the crests there are only <InlineMath math="6.0\text{ m}" /> apart.
+
+# Answer
+
+The boat moves at **<InlineMath math="4.0\text{ m s}^{-1}" /> and meets a crest every <InlineMath math="6.0\text{ s}" /> on the way home**, in shallow water it meets one **every <InlineMath math="0.86\text{ s}" />**, and a boat there needs **<InlineMath math="3.0\text{ m s}^{-1}" /> to meet a crest every second**.

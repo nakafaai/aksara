@@ -1,0 +1,190 @@
+export const metadata = {
+  title: "Paduan Logam dan Sifatnya",
+  description:
+    "Jelaskan alasan atom asing menahan lapisan logam, bandingkan perunggu, kuningan, baja, dan duralumin, hitung massa penyusun, dan lihat cara kromium mencegah karat.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Bahan Buatan dalam Industri",
+};
+
+## Bahan Hasil Rekayasa
+
+**Bahan buatan** dirancang industri untuk meraih sifat yang tidak dipunyai bahan bakunya. Empat kelompok utamanya mencakup **paduan logam**, **kaca**, **keramik**, dan **material komposit**, ditopang bahan kimia industri utama seperti asam sulfat.
+
+> Setiap sifat bahan buatan selalu berakar pada ukuran partikel, kekuatan ikatan, dan susunan lapisan.
+
+## Paduan Logam Lebih Keras
+
+**Paduan logam** adalah campuran dua unsur atau lebih dengan unsur utama berupa logam. Dalam logam murni, atom berukuran seragam tersusun dalam bidang teratur yang **mudah bergeser** saat dikenai gaya sehingga logam murni bersifat lunak, mudah ditarik, dan mudah ditempa.
+
+Dalam paduan logam, atom asing berukuran berbeda **mengganggu bidang teratur itu**. Jangan menyebut paduan logam lebih keras semata-mata karena atom asingnya lebih kuat. Kekerasan meningkat karena perbedaan ukuran atom mengganjal bidang agar tidak mudah bergeser. Geser <InlineMath math="s" /> dan perbesar atom asing <InlineMath math="f" /> di bawah ini untuk melihat lapisan atas terdorong naik saat melintasi rintangan.
+
+<MathVisual
+  title={<>Lapisan Atom dalam Logam Murni dan Paduan Logam</>}
+  description={
+    <>
+      Lingkaran mewakili atom logam dengan satu atom asing berjari-jari{" "}
+      <InlineMath math="f" /> di baris bawah. Pada <InlineMath math="f = 0{,}5" />,
+      semua atom seragam seperti logam murni.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 8.5 }, y: { min: -0.75, max: 3.75 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "s", min: 0, max: 1, value: 0, step: 0.05, label: "s" },
+      { name: "f", min: 0.5, max: 0.8, value: 0.5, step: 0.05, label: "f" },
+    ],
+    objects: [
+      { id: "bottom-1", kind: "circle", appearance: "reference", center: { x: 0.5, y: 0.5 }, radius: 0.5 },
+      { id: "bottom-2", kind: "circle", appearance: "reference", center: { x: 1.5, y: 0.5 }, radius: 0.5 },
+      { id: "bottom-3", kind: "circle", appearance: "reference", center: { x: 2.5, y: 0.5 }, radius: 0.5 },
+      { id: "foreign", kind: "parametric", appearance: "warning", x: "3.5 + f cos(t)", y: "0.5 + f sin(t)", parameter: { min: 0, max: 2 * Math.PI } },
+      { id: "bottom-5", kind: "circle", appearance: "reference", center: { x: 4.5, y: 0.5 }, radius: 0.5 },
+      { id: "bottom-6", kind: "circle", appearance: "reference", center: { x: 5.5, y: 0.5 }, radius: 0.5 },
+      { id: "bottom-7", kind: "circle", appearance: "reference", center: { x: 6.5, y: 0.5 }, radius: 0.5 },
+      { id: "bottom-8", kind: "circle", appearance: "reference", center: { x: 7.5, y: 0.5 }, radius: 0.5 },
+      { id: "top-1", kind: "parametric", appearance: "primary", x: "0.5 + s + 0.5cos(t)", y: "1.5 + 2max(0, f - 0.5)exp(-(s - 3)^2/0.3) + 0.5sin(t)", parameter: { min: 0, max: 2 * Math.PI } },
+      { id: "top-2", kind: "parametric", appearance: "primary", x: "1.5 + s + 0.5cos(t)", y: "1.5 + 2max(0, f - 0.5)exp(-(s - 2)^2/0.3) + 0.5sin(t)", parameter: { min: 0, max: 2 * Math.PI } },
+      { id: "top-3", kind: "parametric", appearance: "primary", x: "2.5 + s + 0.5cos(t)", y: "1.5 + 2max(0, f - 0.5)exp(-(s - 1)^2/0.3) + 0.5sin(t)", parameter: { min: 0, max: 2 * Math.PI } },
+      { id: "top-4", kind: "parametric", appearance: "primary", x: "3.5 + s + 0.5cos(t)", y: "1.5 + 2max(0, f - 0.5)exp(-s^2/0.3) + 0.5sin(t)", parameter: { min: 0, max: 2 * Math.PI } },
+      { id: "top-5", kind: "parametric", appearance: "primary", x: "4.5 + s + 0.5cos(t)", y: "1.5 + 2max(0, f - 0.5)exp(-(s + 1)^2/0.3) + 0.5sin(t)", parameter: { min: 0, max: 2 * Math.PI } },
+      { id: "top-6", kind: "parametric", appearance: "primary", x: "5.5 + s + 0.5cos(t)", y: "1.5 + 2max(0, f - 0.5)exp(-(s + 2)^2/0.3) + 0.5sin(t)", parameter: { min: 0, max: 2 * Math.PI } },
+      { id: "top-7", kind: "parametric", appearance: "primary", x: "6.5 + s + 0.5cos(t)", y: "1.5 + 2max(0, f - 0.5)exp(-(s + 3)^2/0.3) + 0.5sin(t)", parameter: { min: 0, max: 2 * Math.PI } },
+    ],
+    readouts: [
+      { key: "lift", formula: "2max(0, f - 0.5)" },
+    ],
+  }}
+  labels={{
+    s: <>Pergeseran atas <InlineMath math="s" /></>,
+    f: <>Jari-jari atom asing <InlineMath math="f" /></>,
+    lift: <>Tinggi angkat lapisan</>,
+  }}
+/>
+
+Sekarang bandingkan besi murni dengan baja, perunggu, dan kuningan dalam tiga dimensi dengan menerapkan gaya geser pada bidang gelincir kristal di bawah ini.
+
+<AlloySlipPlaneLab
+  title={<>Bidang Gelincir Tiga Dimensi pada Logam Murni dan Paduan</>}
+  description={
+    <>
+      Pilih besi murni atau paduan logam lalu naikkan gaya geser untuk melihat
+      atom karbon selipan atau atom timah dan seng mengunci bidang atom.
+    </>
+  }
+  metals={["pureIron", "steel", "bronze", "brass"]}
+  shearForce={{ min: 0, max: 100, value: 45 }}
+  labels={{
+    metal: "Pilih logam atau paduan",
+    shearForce: "Gaya geser (%)",
+    structureNote: <>Susunan kisi</>,
+    hardnessNote: <>Kekerasan mekanis</>,
+    view: "Model bidang gelincir paduan logam tiga dimensi",
+    metals: {
+      pureIron: {
+        name: "Besi murni",
+        structureNote: <>Atom <InlineMath math="\mathrm{Fe}" /> seragam berjajar rapi pada bidang gelincir mulus.</>,
+        hardnessNote: <>Lapisan meluncur pada gaya geser rendah sehingga logam lunak.</>,
+      },
+      steel: {
+        name: "Baja karbon",
+        structureNote: <>Atom karbon kecil menyelinap di celah antar lapisan besi.</>,
+        hardnessNote: <>Bidang besi terdistorsi menahan geseran dan menaikkan kekuatan tarik.</>,
+      },
+      bronze: {
+        name: "Perunggu",
+        structureNote: <>Atom timah lebih besar menggantikan atom tembaga dalam kisi induk.</>,
+        hardnessNote: <>Lapisan terkunci menjadikan perunggu keras dan tahan aus.</>,
+      },
+      brass: {
+        name: "Kuningan",
+        structureNote: <>Atom seng berjari-jari beda mengganggu barisan tembaga.</>,
+        hardnessNote: <>Lebih keras daripada tembaga murni namun tetap mudah dibentuk.</>,
+      },
+    },
+    parts: {
+      hostAtom: "Atom logam induk",
+      foreignAtom: "Atom paduan asing",
+      slipPlane: "Bidang gelincir atom",
+      shearArrow: "Arah gaya geser",
+    },
+  }}
+/>
+
+Penjelasan lengkap tentang kekerasan paduan selalu menyatukan tiga unsur: **atom berbeda ukuran**, **susunan kristal terganggu**, dan **lapisan sulit bergeser**.
+
+## Paduan yang Umum
+
+Paduan logam industri menyetel **kekuatan, massa, dan ketahanan korosi** dengan mengatur porsi logam utama serta unsur tambahannya.
+
+<Chart
+  title={<>Komposisi Enam Paduan Logam</>}
+  bars="apart"
+  categories={["Perunggu", "Kuningan", "Baja", "Baja tahan karat", "Duralumin", "Pewter"]}
+  series={[
+    { label: "Logam utama (%)", mark: "bar", values: [90, 70, 99, 74, 93, 96] },
+    { label: "Unsur lain (%)", mark: "bar", values: [10, 30, 1, 26, 7, 4] },
+  ]}
+  valueLabel="Persen massa (%)"
+  valueRange={{ min: 0, max: 100 }}
+  description={
+    <>
+      Perunggu: <InlineMath math="90\%" /> tembaga dan{" "}
+      <InlineMath math="10\%" /> timah. Kuningan: <InlineMath math="70\%" />{" "}
+      tembaga dan <InlineMath math="30\%" /> seng. Baja:{" "}
+      <InlineMath math="99\%" /> besi dan <InlineMath math="1\%" /> karbon. Baja
+      tahan karat: <InlineMath math="74\%" /> besi, <InlineMath math="18\%" />{" "}
+      kromium, dan <InlineMath math="8\%" /> nikel. Duralumin:{" "}
+      <InlineMath math="93\%" /> aluminium dengan tembaga, magnesium, dan
+      mangan. Pewter: <InlineMath math="96\%" /> timah dengan tembaga dan
+      antimon.
+    </>
+  }
+/>
+
+Cocokkan tiap paduan dengan peningkatan sifat dan kegunaan industrinya:
+
+| Paduan logam | Sifat yang diperbaiki | Kegunaan |
+| :--- | :--- | :--- |
+| Perunggu | Keras, tahan korosi, mengilap | Medali, monumen |
+| Kuningan | Keras, tahan karat | Alat musik, kunci |
+| Baja tahan karat | Antikorosi, kuat | Sendok, alat bedah |
+| Duralumin | Ringan dan kuat | Badan pesawat |
+| Pewter | Mengilap, tahan korosi | Suvenir |
+
+### Massa Medali Perunggu
+
+Medali perunggu menunjukkan cara **komposisi persen** berubah menjadi massa nyata.
+
+Hitung massa tembaga dan timah dalam medali perunggu bermassa <InlineMath math="500\text{ g}" />:
+
+<MathContainer>
+<BlockMath math="m(\mathrm{Cu}) = \frac{90}{100} \times 500 = 450\text{ g}" />
+<BlockMath math="m(\mathrm{Sn}) = \frac{10}{100} \times 500 = 50\text{ g}" />
+</MathContainer>
+
+Cek jumlahnya: <InlineMath math="450 + 50 = 500\text{ g}" />.
+
+Dua langkah yang sama berlaku untuk paduan mana pun di tabel: kalikan massa total dengan setiap fraksi, lalu periksa bahwa **jumlah bagiannya** sama dengan massa total.
+
+### Massa Aluminium
+
+Rangka pesawat mengandung <InlineMath math="2{,}0\text{ kg}" /> duralumin yang <InlineMath math="93\%" /> di antaranya aluminium. Kalikan massa total dengan **fraksi aluminium**:
+
+<BlockMath math="m(\mathrm{Al}) = \frac{93}{100} \times 2{,}0 = 1{,}86\text{ kg}" />
+
+Sisanya sebesar <InlineMath math="0{,}14\text{ kg}" /> (<InlineMath math="7\%" />) terdiri atas tembaga, magnesium, dan mangan.
+
+## Baja Tahan Karat
+
+Baja biasa cepat berkarat saat besi bertemu oksigen dan air. Pada **baja tahan karat**, kromium bereaksi dengan udara membentuk lapisan tipis kromium(III) oksida yang melekat rapat dan **melindungi besi di bawahnya** dari oksigen serta uap air. Pemaduan logam pun meningkatkan ketahanan korosi, bobot, dan kilap di samping kekerasannya.
+
+Jenis baja tahan karat yang umum mengandung sekitar <InlineMath math="18\%" /> kromium dan <InlineMath math="8\%" /> nikel menurut massa. Sendok <InlineMath math="250\text{ g}" /> dari jenis itu mengandung:
+
+<BlockMath math="m(\mathrm{Cr}) = \frac{18}{100} \times 250 = 45\text{ g}, \qquad m(\mathrm{Ni}) = \frac{8}{100} \times 250 = 20\text{ g}" />
+
+Kromium yang dibutuhkan untuk lapisan oksida pelindung **kurang dari seperlima massa sendok**, tetapi mampu menjaga sisa besinya tetap mengilap bertahun-tahun.
+
+Nikel menjaga baja tetap ulet dan mudah dibentuk. Sifat ini diperlukan untuk bak cuci dan panci yang ditekan dari lembaran datar tanpa retak.

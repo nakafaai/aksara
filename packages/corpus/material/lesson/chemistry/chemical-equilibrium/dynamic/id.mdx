@@ -1,0 +1,182 @@
+export const metadata = {
+  title: "Kesetimbangan Dinamis pada Reaksi Reversibel",
+  description:
+    "Amati reaksi reversibel seperti tembaga sulfat hidrat, temukan alasan kesetimbangan butuh sistem tertutup, dan lihat laju maju dan laju balik bertemu di reaktor 3D.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Kesetimbangan Kimia",
+};
+
+## Reaksi Reversibel
+
+Bayangkan sebuah toko buku dengan dua pintu. Setiap menit, <InlineMath math="5" /> orang masuk lewat pintu depan dan <InlineMath math="5" /> orang keluar lewat pintu belakang. Orang terus bergerak tanpa henti, tetapi jumlah pengunjung di dalam ruangan tetap sama.
+
+Begitu pula cara kerja **kesetimbangan dinamis** dalam kimia. Pada reaksi bolak-balik, produk yang terbentuk bisa bereaksi kembali menjadi pereaksi, sehingga kita menuliskannya dengan panah ganda.
+
+<BlockMath math="\mathrm{A} \rightleftharpoons \mathrm{B}" />
+
+### Tembaga Sulfat Hidrat
+
+Tembaga(II) sulfat hidrat memperlihatkan reaksi reversibel yang bisa kamu lihat langsung. Memanaskan **kristal biru** mengusir air dan menyisakan serbuk putih, lalu meneteskan air ke serbuk putih itu membuatnya biru kembali sambil melepas panas.
+
+<BlockMath math="\mathrm{CuSO_4{\cdot}5H_2O} \rightleftharpoons \mathrm{CuSO_4} + 5\mathrm{H_2O}" />
+
+Massanya seimbang di kedua sisi. Satu mol kristal biru bermassa <InlineMath math="250\text{ g}" /> dan terurai menjadi <InlineMath math="160\text{ g}" /> tembaga(II) sulfat anhidrat serta lima mol air:
+
+<BlockMath math="160 + 5 \times 18 = 250" />
+
+### Sistem Tertutup
+
+Kesetimbangan hanya bisa terbentuk dalam **sistem tertutup**, tempat tidak ada zat yang masuk atau keluar. Jika batu kapur dipanaskan dalam cawan terbuka, karbon dioksida lepas ke udara, sehingga reaksi balik tidak pernah sempat berjalan dan padatannya terurai seluruhnya.
+
+<BlockMath math="\mathrm{CaCO_3}(s) \rightleftharpoons \mathrm{CaO}(s) + \mathrm{CO_2}(g)" />
+
+Dalam wadah tertutup, karbon dioksida tetap terkurung. Konsentrasinya naik sampai gas itu bergabung kembali dengan kalsium oksida secepat karbon dioksida baru terbentuk, dan campuran pun mencapai kesetimbangan.
+
+## Menuju Kesetimbangan
+
+Di awal reaksi, wadah hanya berisi <InlineMath math="\mathrm{A}" />, jadi reaksi maju berjalan sangat cepat. Makin banyak <InlineMath math="\mathrm{B}" /> terbentuk, reaksi baliknya ikut bertambah cepat sampai **laju maju sama dengan laju balik**. Pada titik itu, kedua reaksi tetap berlangsung, tetapi konsentrasi <InlineMath math="\mathrm{A}" /> dan <InlineMath math="\mathrm{B}" /> tidak lagi berubah.
+
+> Kesetimbangan kimia bukan berarti reaksi berhenti atau jumlah pereaksi dan produk menjadi sama. Yang sama adalah kecepatan reaksi maju dan reaksi baliknya.
+
+Amati tumbukan partikel dua arah pada reaktor 3D berikut. Ubah laju maju, laju balik, dan konsentrasi awal untuk melihat kedua laju menyatu sambil molekul tetap bergerak.
+
+<DynamicEquilibriumLab
+  title={<>Reaktor Partikel Kesetimbangan Dinamis</>}
+  description={
+    <>
+      Atur tetapan laju maju <InlineMath math="k_f" />, laju balik{" "}
+      <InlineMath math="k_r" />, dan konsentrasi awal pereaksi untuk menyaksikan
+      partikel bereaksi dua arah hingga <InlineMath math="r_f = r_r" />.
+    </>
+  }
+  systems={["generic", "nitrogenDioxide", "hydrogenIodide"]}
+  forwardRate={{ min: 0.1, max: 2, value: 0.6 }}
+  reverseRate={{ min: 0.1, max: 2, value: 0.2 }}
+  initialReactant={{ min: 0.2, max: 2, value: 1 }}
+  labels={{
+    equilibrium: <>Rasio setimbang</>,
+    forwardRate: "Tetapan laju maju",
+    initial: "Konsentrasi awal",
+    rateForward: <>Laju maju <InlineMath math="r_f" /></>,
+    rateReverse: <>Laju balik <InlineMath math="r_r" /></>,
+    reverseRate: "Tetapan laju balik",
+    state: <>Status sistem</>,
+    states: {
+      approaching: "Menuju setimbang",
+      balanced: "Kesetimbangan dinamis",
+    },
+    system: "Sistem reaksi",
+    systems: {
+      generic: {
+        equation: <><InlineMath math="\mathrm{A} \rightleftharpoons \mathrm{B}" /></>,
+        name: "Reversible A and B",
+        product: "Produk B",
+        reactant: "Pereaksi A",
+      },
+      nitrogenDioxide: {
+        equation: <><InlineMath math="\mathrm{N_2O_4} \rightleftharpoons 2\mathrm{NO_2}" /></>,
+        name: "Dinitrogen tetroxide",
+        product: "Gas nitrogen dioksida",
+        reactant: "Gas dinitrogen tetraoksida",
+      },
+      hydrogenIodide: {
+        equation: <><InlineMath math="\mathrm{H_2} + \mathrm{I_2} \rightleftharpoons 2\mathrm{HI}" /></>,
+        name: "Hydrogen and iodine",
+        product: "Gas HI",
+        reactant: "Gas hidrogen dan iodin",
+      },
+    },
+    view: "Reaktor partikel kesetimbangan dinamis 3D",
+  }}
+/>
+
+Perhatikan bahwa jumlah partikel berhenti berubah sementara **reaksi tetap berlangsung ke dua arah**, dan itulah arti kata dinamis.
+
+## Konsentrasi Menjadi Tetap
+
+Di dalam reaktor, tumbukan terus terjadi dua arah walau jumlah partikel biru dan jingga menjadi tetap. Sekarang coba geser tetapan laju maju <InlineMath math="k_1" /> dan laju balik <InlineMath math="k_2" /> pada grafik konsentrasi berikut. Perhatikan apakah garis <InlineMath math="[\mathrm{A}]" /> dan <InlineMath math="[\mathrm{B}]" /> selalu bertemu pada tinggi yang sama.
+
+<MathVisual
+  title={<>Konsentrasi Menuju Kesetimbangan</>}
+  description={
+    <>
+      Reaksi <InlineMath math="\mathrm{A} \rightleftharpoons \mathrm{B}" /> dimulai
+      dari <InlineMath math="[\mathrm{A}] = 1\text{ M}" />. Dengan{" "}
+      <InlineMath math="k_1 = 0{,}6" /> dan <InlineMath math="k_2 = 0{,}2" />,
+      sistem setimbang pada <InlineMath math="[\mathrm{A}] = 0{,}25\text{ M}" /> dan{" "}
+      <InlineMath math="[\mathrm{B}] = 0{,}75\text{ M}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10 }, y: { min: 0, max: 1 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 0.1, max: 1, value: 0.6, step: 0.05, label: "a" },
+      { name: "b", min: 0.1, max: 1, value: 0.2, step: 0.05, label: "b" },
+    ],
+    objects: [
+      { id: "reactant", kind: "function", appearance: "secondary", formula: "b/(a + b) + (a/(a + b))*exp(-(a + b)*x)", domain: { min: 0, max: 10 } },
+      { id: "product", kind: "function", appearance: "primary", formula: "(a/(a + b))*(1 - exp(-(a + b)*x))", domain: { min: 0, max: 10 } },
+    ],
+    readouts: [
+      { key: "reactant-end", formula: "b/(a + b)" },
+      { key: "product-end", formula: "a/(a + b)" },
+      { key: "constant", formula: "a/b" },
+    ],
+  }}
+  labels={{
+    a: <>Tetapan laju maju <InlineMath math="k_1" /></>,
+    b: <>Tetapan laju balik <InlineMath math="k_2" /></>,
+    "reactant-end": <><InlineMath math="[\mathrm{A}]" /> setimbang dalam <InlineMath math="\text{M}" /></>,
+    "product-end": <><InlineMath math="[\mathrm{B}]" /> setimbang dalam <InlineMath math="\text{M}" /></>,
+    constant: <>Tetapan kesetimbangan <InlineMath math="K = \dfrac{k_1}{k_2}" /></>,
+  }}
+/>
+
+Kamu melihat kedua kurva mendatar pada tinggi berbeda. Banyak siswa keliru mengira <InlineMath math="[\mathrm{A}]" /> harus sama dengan <InlineMath math="[\mathrm{B}]" /> saat setimbang, padahal **konsentrasi setimbang hanya berhenti berubah** dan perbandingannya mengikuti rasio <InlineMath math="k_1" /> terhadap <InlineMath math="k_2" />.
+
+## Laju Maju dan Laju Balik
+
+Sekarang bandingkan sisi kecepatannya pada grafik laju berikut. Amati bagaimana laju maju <InlineMath math="k_1[\mathrm{A}]" /> dan laju balik <InlineMath math="k_2[\mathrm{B}]" /> bergerak hingga berimpit.
+
+<MathVisual
+  title={<>Laju Maju dan Laju Balik</>}
+  description={
+    <>
+      Untuk <InlineMath math="k_1 = 0{,}6" /> dan <InlineMath math="k_2 = 0{,}2" />,
+      laju maju turun dan laju balik naik hingga bertemu di{" "}
+      <InlineMath math="0{,}15\text{ M s}^{-1}" /> lalu terus berjalan bersamaan.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10 }, y: { min: 0, max: 1 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 0.1, max: 1, value: 0.6, step: 0.05, label: "a" },
+      { name: "b", min: 0.1, max: 1, value: 0.2, step: 0.05, label: "b" },
+    ],
+    objects: [
+      { id: "forward", kind: "function", appearance: "primary", formula: "a*(b/(a + b) + (a/(a + b))*exp(-(a + b)*x))", domain: { min: 0, max: 10 } },
+      { id: "reverse", kind: "function", appearance: "secondary", formula: "b*(a/(a + b))*(1 - exp(-(a + b)*x))", domain: { min: 0, max: 10 } },
+    ],
+    readouts: [
+      { key: "equal-rate", formula: "a*b/(a + b)" },
+    ],
+  }}
+  labels={{
+    a: <>Tetapan laju maju <InlineMath math="k_1" /></>,
+    b: <>Tetapan laju balik <InlineMath math="k_2" /></>,
+    "equal-rate": <>Laju saat setimbang dalam <InlineMath math="\text{M s}^{-1}" /></>,
+  }}
+/>
+
+Begitu kedua kurva menyatu, **kecepatan pembentukan dan penguraian produk tepat sama**. Itulah alasan reaksi tampak diam dari luar, meski di tingkat molekul tumbukan maju dan balik masih terus terjadi setiap detik.
+
+Laju yang sama juga mengunci **perbandingan kedua konsentrasi**. Menyamakan laju maju dengan laju balik menghasilkan:
+
+<BlockMath math="k_1[\mathrm{A}] = k_2[\mathrm{B}] \implies \frac{[\mathrm{B}]}{[\mathrm{A}]} = \frac{k_1}{k_2}" />
+
+Jika <InlineMath math="k_1" /> dua kali <InlineMath math="k_2" /> dan wadah mula-mula berisi <InlineMath math="0{,}90\text{ M}" /> zat <InlineMath math="\mathrm{A}" />, saat setimbang jumlah <InlineMath math="\mathrm{B}" /> dua kali <InlineMath math="\mathrm{A}" />, sehingga <InlineMath math="[\mathrm{A}] = 0{,}30\text{ M}" /> dan <InlineMath math="[\mathrm{B}] = 0{,}60\text{ M}" />. Perbandingan tetap itulah [tetapan kesetimbangan](/id/materi/kimia/kesetimbangan-kimia/tetapan-kesetimbangan), dan nilainya tidak berubah berapa pun jumlah <InlineMath math="\mathrm{A}" /> di awal.

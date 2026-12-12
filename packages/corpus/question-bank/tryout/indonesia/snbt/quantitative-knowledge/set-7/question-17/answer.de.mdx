@@ -1,6 +1,18 @@
+# Gegeben
+
+Der Preis **steigt um <InlineMath math="a\%" />, danach fällt der neue Preis um <InlineMath math="b\%" />**, mit <InlineMath math="a>0" /> und <InlineMath math="b>0" />. Aussage (1) lautet <InlineMath math="a=b+5" />, Aussage (2) lautet <InlineMath math="ab=500" />.
+
+# Gesucht
+
+Ob Aussage (1), Aussage (2) oder beide ausreichen, um zu entscheiden, ob der Endpreis höher als der Anfangspreis ist.
+
+# Lösung
+
+> Bei einer Ja-oder-Nein-Frage ist ein sicheres "Nein" genauso viel wert wie ein sicheres "Ja". Ein Endpreis, der genau dem Anfangspreis entspricht, beantwortet die Frage trotzdem, denn er ist nicht höher.
+
 Das ist eine Ja-Nein-Frage, also reicht eine Information, wenn die Antwort **sicher "ja" oder sicher "nein"** lautet. Der Plan: Schreib den Endpreis als Vielfaches des Anfangspreises, finde die Bedingung dafür, dass der Endpreis höher ist, und teste dann jede Aussage mit Beispielen.
 
-# Wann der Endpreis höher ist
+## Wann der Endpreis höher ist
 
 Eine Erhöhung um <InlineMath math="a\%" /> multipliziert den Preis mit <InlineMath math="1+\frac{a}{100}" />, und die Senkung um <InlineMath math="b\%" /> bezieht sich auf den neuen Preis, multipliziert also mit <InlineMath math="1-\frac{b}{100}" />. Merk dir, **prozentuale Änderungen werden multipliziert, nicht addiert**.
 
@@ -8,15 +20,15 @@ Eine Erhöhung um <InlineMath math="a\%" /> multipliziert den Preis mit <InlineM
 
 Der Endpreis ist genau dann höher, wenn dieser Faktor größer als <InlineMath math="1" /> ist, also wenn <InlineMath math="100(a-b)>ab" /> gilt.
 
-# Nur die erste Aussage
+## Nur die erste Aussage
 
 Aus <InlineMath math="a=b+5" /> wird die Bedingung <InlineMath math="500>ab" />, und <InlineMath math="ab" /> kennst du noch nicht. Für <InlineMath math="a=15" /> und <InlineMath math="b=10" /> ist der Faktor <InlineMath math="1{,}15\times0{,}9=1{,}035" />, der Preis steigt also. Für <InlineMath math="a=35" /> und <InlineMath math="b=30" /> ist der Faktor <InlineMath math="1{,}35\times0{,}7=0{,}945" />, der Preis sinkt also. **Ein positiver Abstand zwischen den Prozentsätzen garantiert keinen Anstieg**, also reicht Aussage (1) allein nicht.
 
-# Nur die zweite Aussage
+## Nur die zweite Aussage
 
 Aus <InlineMath math="ab=500" /> wird die Bedingung <InlineMath math="100(a-b)>500" />, also <InlineMath math="a-b>5" />, und diesen Abstand kennst du noch nicht. Für <InlineMath math="a=50" /> und <InlineMath math="b=10" /> ist der Faktor <InlineMath math="1{,}5\times0{,}9=1{,}35" />, der Preis steigt also. Für <InlineMath math="a=10" /> und <InlineMath math="b=50" /> ist der Faktor <InlineMath math="1{,}1\times0{,}5=0{,}55" />, der Preis sinkt also. **Auch ein festes Produkt der Prozentsätze legt die Richtung nicht fest**, also reicht Aussage (2) allein nicht.
 
-# Beide Aussagen zusammen
+## Beide Aussagen zusammen
 
 Setz <InlineMath math="a=b+5" /> in <InlineMath math="ab=500" /> ein.
 
@@ -56,8 +68,16 @@ Die Abbildung zeigt die Paare <InlineMath math="(a,b)" />. Der schraffierte Bere
   }}
 />
 
-Wegen <InlineMath math="b>0" /> fällt <InlineMath math="b=-25" /> weg, also ist <InlineMath math="b=20" /> und <InlineMath math="a=25" />. Der Faktor ist <InlineMath math="1{,}25\times0{,}8=1" />, passend zur Formel: <InlineMath math="100(a-b)=500=ab" />. Der Endpreis ist **genau gleich dem Anfangspreis**, also nicht höher. Die Antwort ist sicher "nein", und eine sichere Antwort bedeutet, dass die Angaben reichen.
+Verfolge die Gerade <InlineMath math="a=b+5" /> und die Kurve <InlineMath math="ab=500" /> einzeln. Jede **verläuft von innerhalb des schraffierten Bereichs nach außerhalb**, deshalb reicht eine Aussage allein nicht. Ihr einziger gemeinsamer Punkt liegt auf dem Rand des Bereichs, nicht darin.
+
+Wegen <InlineMath math="b>0" /> fällt <InlineMath math="b=-25" /> weg, also ist <InlineMath math="b=20" /> und <InlineMath math="a=25" />. Der Faktor ist <InlineMath math="1{,}25\times0{,}8=1" />, passend zur Formel: <InlineMath math="100(a-b)=ab" />.
+
+<BlockMath math="100(a-b)=100\times5=500=ab" />
+
+Der Endpreis ist **genau gleich dem Anfangspreis**, also nicht höher. Die Antwort ist sicher "nein", und eine sichere Antwort bedeutet, dass die Angaben reichen.
 
 Hier lauern zwei Fallen. Aus <InlineMath math="a>b" /> auf einen Preisanstieg zu schließen ist falsch, und "der Preis bleibt gleich" als Fall zu sehen, der die Frage nicht beantwortet, ist ebenfalls falsch.
 
-Beide Aussagen zusammen reichen also aus, um die Frage zu beantworten, aber keine Aussage allein reicht.
+# Antwort
+
+**Zusammen erzwingen die Aussagen <InlineMath math="a=25" /> und <InlineMath math="b=20" />, der Endpreis ist also genau gleich dem Anfangspreis, und beide zusammen reichen für die Antwort "Nein", während keine allein ausreicht**.

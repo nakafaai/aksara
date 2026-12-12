@@ -1,6 +1,20 @@
-# Der Widerstand nimmt nur, was die LEDs übrig lassen, beim selben Strom
+# Gegeben
 
-Am Widerstand liegen <InlineMath math="9{,}0 - 2{,}0 = 7{,}0" /> V bei <InlineMath math="0{,}020" /> A, also <InlineMath math="R = 7{,}0 \div 0{,}020 = 350\,\Omega" />. Er setzt <InlineMath math="P = 7{,}0 \times 0{,}020 = 0{,}14" /> W um. Den Strom gibt die LED vor, also bestimmt die **übrige Spannung** den Widerstand.
+Jede rote LED braucht **<InlineMath math="2{,}0\text{ V}" /> und <InlineMath math="20\text{ mA}" />**. Drei LEDs liegen mit einem Vorwiderstand in Reihe an einer Batterie von <InlineMath math="9{,}0\text{ V}" /> mit einem **Innenwiderstand von <InlineMath math="5{,}0\,\Omega" />**. Später sinkt die Quellenspannung auf <InlineMath math="8{,}0\text{ V}" />, während jede LED weiterhin <InlineMath math="2{,}0\text{ V}" /> nimmt.
+
+# Gesucht
+
+Der Vorwiderstand, der den drei LEDs genau <InlineMath math="20\text{ mA}" /> liefert, und der Strom durch die LEDs, wenn die Quellenspannung auf <InlineMath math="8{,}0\text{ V}" /> gefallen ist.
+
+# Lösung
+
+Stell dir die Batteriespannung als Budget vor. Die LEDs nehmen **jede einen festen Anteil**, wie eine Miete, die sich nie ändert, und nur der Rest bezahlt dafür, Strom durch die Widerstände zu treiben. Schrumpft das Budget, bleibt die Miete gleich, also schrumpft der Rest viel schneller.
+
+> Bei LEDs in Reihe ist der Strom die Spannung, die nach den LEDs übrig bleibt, geteilt durch alle Widerstände im Kreis, den Innenwiderstand eingeschlossen. Ein kleiner Abfall der Quellenspannung kann den Strom deshalb stark senken.
+
+## Spannung für die Widerstände
+
+Drei LEDs in Reihe nehmen <InlineMath math="3\times 2{,}0=6{,}0\text{ V}" />. Das Diagramm unten vergleicht, wie sich <InlineMath math="9{,}0\text{ V}" /> mit einer und mit drei LEDs aufteilen. Achte darauf, wie klein der Anteil des Widerstands wird.
 
 <Chart
   title={<>Wie sich die <InlineMath math="9{,}0\text{ V}" /> aufteilen</>}
@@ -14,12 +28,34 @@ Am Widerstand liegen <InlineMath math="9{,}0 - 2{,}0 = 7{,}0" /> V bei <InlineMa
   description={<>Die Batteriespannung teilt sich auf LEDs und Widerstand auf. Durch alle fließen dieselben <InlineMath math="20\text{ mA}" />, der Widerstand nimmt also, was die LEDs übrig lassen.</>}
 />
 
-Drei LEDs in Reihe brauchen <InlineMath math="6{,}0" /> V und lassen <InlineMath math="3{,}0" /> V beim selben Strom von <InlineMath math="0{,}020" /> A, der Widerstand muss also <InlineMath math="3{,}0 \div 0{,}020 = 150\,\Omega" /> haben.
+Mit drei LEDs bleiben nur <InlineMath math="3{,}0\text{ V}" /> für die Widerstände, und der **Innenwiderstand nimmt davon einen Teil**, weil die Batterie nicht ideal ist.
 
-**Innenwiderstand, dann eine schwache Batterie**: Bei <InlineMath math="20" /> mA verliert die Batterie selbst <InlineMath math="0{,}020 \times 5{,}0 = 0{,}10" /> V, am Widerstand liegen also <InlineMath math="9{,}0 - 6{,}0 - 0{,}10 = 2{,}9" /> V, und er muss <InlineMath math="2{,}9 \div 0{,}020 = 145\,\Omega" /> haben. Bei <InlineMath math="8{,}0" /> V nehmen die LEDs weiter <InlineMath math="6{,}0" /> V, es bleiben nur <InlineMath math="2{,}0" /> V an <InlineMath math="145 + 5{,}0 = 150\,\Omega" />: <InlineMath math="I = 2{,}0 \div 150 = 0{,}013" /> A. Ein kleiner Abfall der EMK gibt einen großen Abfall des Stroms, weil die LEDs ihre Spannung behalten.
+## Vorwiderstand für genau zwanzig Milliampere
 
-# Warum die anderen Antworten falsch sind
+Die übrigen <InlineMath math="3{,}0\text{ V}" /> müssen <InlineMath math="0{,}020\text{ A}" /> durch den Vorwiderstand **und den Innenwiderstand zusammen** treiben.
 
-- <InlineMath math="150\,\Omega" /> übersieht den **Innenwiderstand**, der bei <InlineMath math="20" /> mA schon <InlineMath math="0{,}10" /> V nimmt.
-- <InlineMath math="18\text{ mA}" /> skaliert den Strom mit der EMK, doch die LEDs behalten ihre <InlineMath math="6{,}0" /> V, nur die übrigen <InlineMath math="2{,}0" /> V treiben den Strom.
-- <InlineMath math="155\,\Omega" /> addiert den Innenwiderstand zum Widerstand, statt ihn abzuziehen.
+<BlockMath math="\begin{aligned}
+R+r&=\frac{9{,}0-6{,}0}{0{,}020}=150\,\Omega\\
+R&=150-5{,}0=145\,\Omega
+\end{aligned}" />
+
+## Strom aus der schwächeren Batterie
+
+Bei <InlineMath math="8{,}0\text{ V}" /> nehmen die LEDs weiter <InlineMath math="6{,}0\text{ V}" />, also **bleiben nur <InlineMath math="2{,}0\text{ V}" />**, um den Strom durch dieselben <InlineMath math="150\,\Omega" /> zu treiben.
+
+<BlockMath math="\begin{aligned}
+I&=\frac{8{,}0-6{,}0}{145+5{,}0}=\frac{2{,}0}{150}\\
+&=0{,}0133\text{ A}\approx 13\text{ mA}
+\end{aligned}" />
+
+Die Quellenspannung sinkt um etwa ein Neuntel, der Strom aber um ein Drittel, weil die **LEDs ihre vollen <InlineMath math="6{,}0\text{ V}" /> behalten** und der ganze Verlust vom Rest abgeht.
+
+## Antworten ohne Innenwiderstand oder mit skaliertem Strom
+
+- <InlineMath math="150\,\Omega" /> lässt den **Innenwiderstand** weg, der bei <InlineMath math="20\text{ mA}" /> schon <InlineMath math="0{,}10\text{ V}" /> nimmt.
+- Etwa <InlineMath math="18\text{ mA}" /> skaliert den Strom mit der Quellenspannung, obwohl nur die übrigen <InlineMath math="2{,}0\text{ V}" /> den Strom treiben.
+- <InlineMath math="155\,\Omega" /> addiert den Innenwiderstand zum Vorwiderstand, statt ihn abzuziehen.
+
+# Antwort
+
+Die LEDs brauchen einen **Vorwiderstand von <InlineMath math="145\,\Omega" />, und bei einer Quellenspannung von <InlineMath math="8{,}0\text{ V}" /> sinkt der Strom auf etwa <InlineMath math="13\text{ mA}" />**.

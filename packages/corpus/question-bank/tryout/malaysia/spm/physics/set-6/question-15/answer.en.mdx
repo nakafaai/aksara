@@ -1,6 +1,40 @@
-# The delay adds its own phase shift, so the inverted copy is no longer opposite
+# Given
 
-The hum’s period is <InlineMath math="5.0" /> ms, so a <InlineMath math="1.0" /> ms delay is **a fifth of a period**, a phase shift of <InlineMath math="72^\circ" />. Together with the <InlineMath math="180^\circ" /> inversion, the copy is <InlineMath math="108^\circ" /> out of step with the hum.
+Noise-cancelling headphones pick up a steady <InlineMath math="200\text{ Hz}" /> hum and play an inverted copy of it, with the same amplitude, into the ear. **Inverting a wave shifts its phase by <InlineMath math="180^\circ" />**, and **the electronics delay the copy by <InlineMath math="1.0\text{ ms}" />**. Two waves of the same frequency and amplitude <InlineMath math="A" /> with a phase difference <InlineMath math="\phi" /> add to a wave of the amplitude below.
+
+<BlockMath math="A_R = 2A\cos\frac{\phi}{2}" />
+
+# Asked
+
+What the listener hears when the delayed, inverted copy meets the hum.
+
+# Solution
+
+Two children pushing a swing from opposite sides cancel each other only if they push at exactly the same moment. If one pushes a little late, part of each push **helps the swing instead of fighting it**.
+
+> Inversion and delay both shift the phase of the copy. Cancellation needs a total difference of exactly <InlineMath math="180^\circ" />, so any delay that is not tiny compared with the period spoils it.
+
+## Phase shift from the delay
+
+Find the period of the hum first, then the fraction of a period that the delay covers. A whole period is **<InlineMath math="360^\circ" /> of phase**.
+
+<BlockMath math="\begin{aligned}
+T &= \frac{1}{f} = \frac{1}{200} = 5.0\text{ ms}\\
+\frac{1.0\text{ ms}}{5.0\text{ ms}} &= \frac15\\
+\Delta\phi_\text{delay} &= \frac15\times 360^\circ = 72^\circ
+\end{aligned}" />
+
+## Total phase difference and the new amplitude
+
+The inversion moves the copy by <InlineMath math="180^\circ" /> and the delay takes back <InlineMath math="72^\circ" />, so the two waves are **no longer exactly opposite**.
+
+<BlockMath math="\begin{aligned}
+\phi &= 180^\circ - 72^\circ = 108^\circ\\
+A_R &= 2A\cos\frac{108^\circ}{2} = 2A\cos 54^\circ\\
+&= 2(0.588)A = 1.18A
+\end{aligned}" />
+
+The flowchart follows the hum from its period to what reaches the ear. Look at the step that combines the inversion with the delay.
 
 <Mermaid
   title={<>A Small Delay Spoils the Cancellation</>}
@@ -14,10 +48,14 @@ The hum’s period is <InlineMath math="5.0" /> ms, so a <InlineMath math="1.0" 
   `}
 />
 
-The two waves add to <InlineMath math="2A\cos 54^\circ = 1.18A" />, so the hum is **louder than before**, about <InlineMath math="1.2" /> times its amplitude. Cancellation needs the delay to be far shorter than the period.
+The sum is **louder than the hum alone**, so this delay makes the headphones add noise instead of removing it. Cancellation needs a delay far shorter than the <InlineMath math="5.0\text{ ms}" /> period.
 
-# Why the other options are wrong
+## Statements that misjudge the phase
 
-- An exact inverted copy cancels only if it arrives **in step**, and the delay moves it out of step.
-- A fifth of the amplitude treats the delay fraction as the **size** of the result, but the result comes from the phase difference.
-- <InlineMath math="1.6" /> times uses the delay alone and forgets the **inversion**, which adds <InlineMath math="180^\circ" />.
+- The claim that an exact inverted copy cancels whatever the delay forgets that the copy must also arrive **in step**, and <InlineMath math="1.0\text{ ms}" /> moves it by a fifth of a period.
+- The claim that the hum drops to a fifth of its amplitude turns the delay fraction into **the size of the result**, but the size comes from the phase difference.
+- The claim of <InlineMath math="1.6" /> times the amplitude uses the <InlineMath math="72^\circ" /> of the delay alone and forgets **the <InlineMath math="180^\circ" /> inversion**.
+
+# Answer
+
+The listener hears **the hum grow louder, to about <InlineMath math="1.2" /> times its amplitude**, because the delayed, inverted copy is <InlineMath math="108^\circ" /> out of phase with it.

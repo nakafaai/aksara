@@ -1,6 +1,22 @@
-# Die erste Aussage
+# Gegeben
 
-Du kannst <InlineMath math="\sqrt{9-4\sqrt{5}}" /> vereinfachen, wenn <InlineMath math="9-4\sqrt{5}" /> das Quadrat eines Ausdrucks wie <InlineMath math="p-q" /> ist. Probier <InlineMath math="p=\sqrt{5}" /> und <InlineMath math="q=2" />:
+Das Zeichen <InlineMath math="\sqrt{a}" /> bedeutet **die nichtnegative Quadratwurzel** aus <InlineMath math="a" />. Aussage eins handelt von der Zahl <InlineMath math="\sqrt{9-4\sqrt{5}}+\sqrt{5}" />, Aussage drei von der Zahl <InlineMath math="\left(\sqrt{3}+\sqrt{12}\right)^{\frac{2}{3}}" />.
+
+Aussage zwei handelt von Paaren ganzer Zahlen <InlineMath math="(m,n)" />, beide mindestens <InlineMath math="2" />, für die <InlineMath math="\left(2^m\right)^n" /> gleich <InlineMath math="2^{\left(m^n\right)}" /> ist.
+
+# Gesucht
+
+Ob die erste Zahl rational ist, ob es genau ein Paar <InlineMath math="(m,n)" /> gibt und ob die dritte Zahl rational ist.
+
+# Lösung
+
+> Wurzeln und gebrochene Exponenten lassen sich nur über Produkte vereinfachen, also schreibe zuerst den Inhalt der Wurzel oder der Klammer als ein einziges Quadrat oder eine einzige Potenz.
+
+Alle drei Aussagen brauchen dasselbe Werkzeug: einen Ausdruck so umschreiben, dass die Wurzel- oder Potenzgesetze greifen. **Suche in jeder Aussage zuerst das versteckte Quadrat oder die versteckte einzelne Potenz**, und entscheide erst dann, ob die Zahl rational ist.
+
+## Die erste Aussage
+
+Du kannst <InlineMath math="\sqrt{9-4\sqrt{5}}" /> vereinfachen, wenn <InlineMath math="9-4\sqrt{5}" /> das Quadrat einer Differenz zweier Zahlen ist. Probier die Differenz <InlineMath math="\sqrt{5}-2" />.
 
 <BlockMath math="\left(\sqrt{5}-2\right)^2=5-4\sqrt{5}+4=9-4\sqrt{5}" />
 
@@ -10,7 +26,7 @@ Vorsicht: Auch <InlineMath math="\left(2-\sqrt{5}\right)^2" /> ergibt <InlineMat
 
 **Falsch**. Das Ergebnis ist <InlineMath math="2\sqrt{5}-2" />, und <InlineMath math="2\sqrt{5}" /> ist irrational, also ist das Ergebnis irrational. Wenn du <InlineMath math="2-\sqrt{5}" /> nimmst, das in Wahrheit negativ ist, erhältst du <InlineMath math="2" /> und hältst die Aussage für richtig.
 
-# Die zweite Aussage
+## Die zweite Aussage
 
 Die Regel für die Potenz einer Potenz liefert <InlineMath math="\left(2^m\right)^n=2^{mn}" />. Rechts steht <InlineMath math="2^{\left(m^n\right)}" />, also <InlineMath math="2" /> hoch die Zahl <InlineMath math="m^n" />. Zwei Potenzen von <InlineMath math="2" /> sind nur gleich, wenn ihre Exponenten gleich sind. Die Bedingung lautet also:
 
@@ -50,21 +66,34 @@ Zeichne beide Seiten der Bedingung <InlineMath math="n=m^{n-1}" /> für <InlineM
   }}
 />
 
-Prüfe jetzt jeden Wert von <InlineMath math="n" />. Für <InlineMath math="n=2" /> heißt die Bedingung <InlineMath math="2=m" />, also passt das Paar <InlineMath math="(2,2)" />. Probe: <InlineMath math="\left(2^2\right)^2=16" /> und <InlineMath math="2^{\left(2^2\right)}=2^4=16" />.
+Prüfe jetzt jeden Wert von <InlineMath math="n" />. Für <InlineMath math="n=2" /> heißt die Bedingung <InlineMath math="2=m" />, also passt das Paar <InlineMath math="(2,2)" />, und **beide Seiten ergeben tatsächlich <InlineMath math="16" />**.
 
-Für <InlineMath math="n\ge3" /> ist die rechte Seite bei <InlineMath math="m=2" /> am kleinsten, nämlich <InlineMath math="2^{n-1}" />. Aber <InlineMath math="2^{n-1}" /> ist schon größer als <InlineMath math="n" />: <InlineMath math="2^2=4>3" />, <InlineMath math="2^3=8>4" />, und jedes Mal, wenn <InlineMath math="n" /> um eins wächst, wächst die linke Seite nur um <InlineMath math="1" />, während sich <InlineMath math="2^{n-1}" /> verdoppelt. Für <InlineMath math="n\ge3" /> gibt es also **kein weiteres Paar**.
+<BlockMath math="\left(2^2\right)^2=16,\qquad 2^{\left(2^2\right)}=2^4=16" />
+
+Für <InlineMath math="n\ge3" /> ist die rechte Seite bei <InlineMath math="m=2" /> am kleinsten, nämlich <InlineMath math="2^{n-1}" />. Aber ab <InlineMath math="n=3" /> ist <InlineMath math="2^{n-1}" /> schon größer als <InlineMath math="n" />.
+
+<BlockMath math="2^2=4>3,\qquad 2^3=8>4,\qquad 2^4=16>5" />
+
+Jedes Mal, wenn <InlineMath math="n" /> um eins wächst, wächst die linke Seite nur um <InlineMath math="1" />, während sich <InlineMath math="2^{n-1}" /> verdoppelt. Für <InlineMath math="n\ge3" /> gibt es also **kein weiteres Paar**.
 
 **Richtig**. Nur <InlineMath math="(m,n)=(2,2)" /> erfüllt die Gleichung. Die Annahme, die beiden Ausdrücke seien nie gleich oder für viele Paare gleich, ist in beiden Fällen falsch.
 
-# Die dritte Aussage
+## Die dritte Aussage
 
-Vereinfache zuerst den Inhalt der Klammer. Es gilt <InlineMath math="\sqrt{12}=\sqrt{4\cdot3}=2\sqrt{3}" />, also lässt sich der Inhalt als eine einzige Potenz von <InlineMath math="3" /> schreiben:
+Vereinfache zuerst den Inhalt der Klammer, indem du den Quadratfaktor <InlineMath math="4" /> aus <InlineMath math="12" /> herausziehst. **Danach lässt sich der Inhalt als eine einzige Potenz von <InlineMath math="3" /> schreiben**.
 
 <BlockMath math="\begin{aligned}
+\sqrt{12}&=\sqrt{4\cdot3}=2\sqrt{3} \\
 \sqrt{3}+\sqrt{12}&=\sqrt{3}+2\sqrt{3}=3\sqrt{3}=3^{\frac{3}{2}} \\
 \left(3^{\frac{3}{2}}\right)^{\frac{2}{3}}&=3^{\frac{3}{2}\cdot\frac{2}{3}}=3^1=3
 \end{aligned}" />
 
-**Richtig**. Das Ergebnis ist <InlineMath math="3" />, eine rationale Zahl. Die Falle ist, **den Exponenten auf jeden Summanden zu verteilen**, als ob <InlineMath math="(a+b)^{\frac{2}{3}}=a^{\frac{2}{3}}+b^{\frac{2}{3}}" /> wäre. So erhältst du <InlineMath math="\sqrt[3]{3}+\sqrt[3]{12}" />, das irrational ist, aber die Potenzgesetze gelten nicht für Summen.
+**Richtig**. Das Ergebnis ist <InlineMath math="3" />, eine rationale Zahl. Die Falle ist, **den Exponenten auf jeden Summanden zu verteilen**, obwohl die beiden Seiten unten im Allgemeinen nicht gleich sind.
 
-Also ist die erste Aussage falsch, die zweite richtig und die dritte richtig.
+<BlockMath math="(a+b)^{\frac{2}{3}}\ne a^{\frac{2}{3}}+b^{\frac{2}{3}}" />
+
+Auf diesem falschen Weg erhältst du <InlineMath math="\sqrt[3]{3}+\sqrt[3]{12}" />, das irrational ist, aber die Potenzgesetze gelten nicht für Summen.
+
+# Antwort
+
+**Aussage eins ist Falsch, zwei Richtig und drei Richtig**. Die erste Zahl ist <InlineMath math="2\sqrt{5}-2" /> und damit irrational, das einzige Paar ist <InlineMath math="(2,2)" />, und die dritte Zahl ist <InlineMath math="3" />.

@@ -1,10 +1,24 @@
+# Given
+
+For every integer <InlineMath math="n\ge2" />, the value <InlineMath math="P_n" /> is the product of the factors <InlineMath math="1-\tfrac{1}{k^2}" /> for <InlineMath math="k=2" /> up to <InlineMath math="k=n" />.
+
+Each <InlineMath math="P_n" /> is **written in lowest terms**, and only <InlineMath math="P_2" /> through <InlineMath math="P_{100}" /> are examined, which is <InlineMath math="99" /> fractions.
+
+# Asked
+
+How many of the values <InlineMath math="P_2,P_3,\ldots,P_{100}" /> have an even numerator.
+
+# Solution
+
+> An even numerator <InlineMath math="n+1" /> does not necessarily survive, because the factor <InlineMath math="2" /> in the denominator cancels part of it. The new numerator stays even only when <InlineMath math="n+1" /> contains two factors of <InlineMath math="2" />.
+
 You need the numerator of <InlineMath math="P_n" /> **after the fraction is simplified**, for every <InlineMath math="n" /> from <InlineMath math="2" /> to <InlineMath math="100" />. The plan is to turn the long product into one short fraction, simplify that fraction according to the type of <InlineMath math="n" />, and then count.
 
-# A short form of the product
+## A short form of the product
 
-Each factor splits into two fractions, using the difference of squares <InlineMath math="k^2-1=(k-1)(k+1)" />.
+Each factor splits into two fractions, because the numerator <InlineMath math="k^2-1" /> is a difference of squares.
 
-<BlockMath math="1-\frac{1}{k^2}=\frac{k^2-1}{k^2}=\frac{k-1}{k}\cdot\frac{k+1}{k}" />
+<BlockMath math="1-\frac{1}{k^2}=\frac{k^2-1}{k^2}=\frac{(k-1)(k+1)}{k^2}=\frac{k-1}{k}\cdot\frac{k+1}{k}" />
 
 Collect all fractions of the first kind and all fractions of the second kind. In each group, **the denominator of one fraction cancels with the numerator of the next one**, so only the ends survive.
 
@@ -14,14 +28,14 @@ Collect all fractions of the first kind and all fractions of the second kind. In
 P_n &= \frac{1}{n}\cdot\frac{n+1}{2}=\frac{n+1}{2n}
 \end{aligned}" />
 
-# Simplifying the fraction
+## Simplifying the fraction
 
 The numbers <InlineMath math="n" /> and <InlineMath math="n+1" /> are consecutive, so their greatest common divisor is <InlineMath math="1" />. That means the only factor that can cancel in <InlineMath math="\tfrac{n+1}{2n}" /> is a factor <InlineMath math="2" />. So **whether <InlineMath math="n" /> is even or odd decides the simplest form**.
 
 - If <InlineMath math="n" /> is even, <InlineMath math="n+1" /> is odd, so nothing cancels. The numerator is <InlineMath math="n+1" />, which is odd.
-- If <InlineMath math="n" /> is odd, <InlineMath math="n+1" /> is even, so you divide the top and the bottom by <InlineMath math="2" />. You get <InlineMath math="P_n=\dfrac{(n+1)/2}{n}" />, with numerator <InlineMath math="\tfrac{n+1}{2}" />.
+- If <InlineMath math="n" /> is odd, <InlineMath math="n+1" /> is even, so you divide the top and the bottom by <InlineMath math="2" />. You get a fraction with numerator <InlineMath math="\tfrac{n+1}{2}" /> and denominator <InlineMath math="n" />.
 
-# When the numerator is even
+## When the numerator is even
 
 Only odd <InlineMath math="n" /> can work, and the numerator <InlineMath math="\tfrac{n+1}{2}" /> has to be even. That means **<InlineMath math="n+1" /> is a multiple of <InlineMath math="4" />**, so <InlineMath math="n=3,7,11,\ldots,99" />.
 
@@ -41,7 +55,9 @@ The chart below shows the numerator of <InlineMath math="P_n" /> in simplest for
   valueLabel="Numerator"
 />
 
-# Checking a few values
+Even bars appear only at <InlineMath math="n=3" />, <InlineMath math="7" />, and <InlineMath math="11" />, one out of every four values of <InlineMath math="n" />. This step-of-four pattern is what gets counted from <InlineMath math="3" /> to <InlineMath math="99" />, giving <InlineMath math="25" />.
+
+## Checking a few values
 
 Work out the first few values directly.
 
@@ -52,7 +68,7 @@ P_5 &= \tfrac{3}{5}, & P_6 &= \tfrac{7}{12}, & P_7 &= \tfrac{4}{7}
 
 Even numerators show up exactly at <InlineMath math="n=3" /> and <InlineMath math="n=7" />, which fits the pattern **<InlineMath math="n" /> leaves remainder <InlineMath math="3" /> when divided by <InlineMath math="4" />**.
 
-# The wrong options
+## The wrong options
 
 Each other option comes from **a case that was read the wrong way**.
 
@@ -61,4 +77,6 @@ Each other option comes from **a case that was read the wrong way**.
 - <InlineMath math="50" /> is the number of <InlineMath math="P_n" /> with an even denominator, which is every even <InlineMath math="n" />. Here the numerator and the denominator got swapped.
 - <InlineMath math="74" /> is the number of <InlineMath math="P_n" /> whose numerator is odd, <InlineMath math="99-25" />.
 
-So <InlineMath math="25" /> of the values <InlineMath math="P_n" /> have an even numerator.
+# Answer
+
+**From <InlineMath math="P_2" /> to <InlineMath math="P_{100}" />, exactly <InlineMath math="25" /> values have an even numerator, namely those with <InlineMath math="n=3,7,11,\ldots,99" />**.

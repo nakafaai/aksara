@@ -1,6 +1,23 @@
-# Mit jedem Antibiotikum eine Frage beantworten
+# Gegeben
 
-Die Ampicillinplatte fragt: **Hat dieses Bakterium überhaupt ein Plasmid**? Die Tetracyclinplatte fragt: **Ist das Tetracyclingen noch intakt**? Das Insulingen unterbricht dieses Gen, ein rekombinantes Plasmid fällt also beim zweiten Test durch.
+- Das Plasmid trägt Gene für **Ampicillinresistenz** und **Tetracyclinresistenz**.
+- Das Insulingen wird mitten in das Tetracyclinresistenzgen eingesetzt, das danach nicht mehr funktioniert.
+- Bakterien ohne Resistenz gegen beide Antibiotika nehmen die Plasmide auf, und <InlineMath math="120" /> Kolonien wachsen auf Ampicillin.
+- Auf Tetracyclin an dieselben Stellen übertragen, wachsen <InlineMath math="90" /> Kolonien.
+
+# Gesucht
+
+Wie viele Kolonien das Plasmid mit dem Insulingen tragen und woran man sie erkennt.
+
+# Lösung
+
+Ein Sicherheitsdienst, der zuerst nach einem Ticket fragt und dann prüft, ob das Ticket eingerissen ist, sortiert Menschen in zwei Schritten. Die zwei Platten funktionieren genauso, denn Ampicillin fragt, **ob ein Bakterium überhaupt ein Plasmid hat**, und Tetracyclin fragt, **ob das Tetracyclingen noch intakt ist**.
+
+> Ein Markergen, das durch das eingesetzte Gen unterbrochen wird, lässt Forschende rekombinante Bakterien auswählen. Die Bakterien, die die Resistenz dieses Markers verlieren, haben das neue Gen aufgenommen.
+
+## Die Kolonien sortieren
+
+Das Diagramm verfolgt die Kolonien über beide Platten.
 
 <Mermaid
   title={<>Rekombinante Bakterien erkennen</>}
@@ -8,11 +25,15 @@ Die Ampicillinplatte fragt: **Hat dieses Bakterium überhaupt ein Plasmid**? Die
   chart={"flowchart LR\n  A[120 Kolonien wachsen auf Ampicillin: alle haben ein Plasmid] --> B[90 wachsen auch auf Tetracyclin: tetR intakt, kein Insulingen]\n  A --> C[30 wachsen nicht auf Tetracyclin: tetR durch das Insulingen unterbrochen]"}
 />
 
-- Bakterien ohne Plasmid sterben auf Ampicillin, also tragen alle <InlineMath math="120" /> Kolonien ein Plasmid.
-- Ein Plasmid, das sich ohne Insulingen wieder geschlossen hat, behält ein funktionierendes Tetracyclingen, seine <InlineMath math="90" /> Kolonien wachsen also auch auf Tetracyclin.
-- Ein rekombinantes Plasmid hat ein unterbrochenes Tetracyclingen, seine Kolonien wachsen also auf Ampicillin, aber nicht auf Tetracyclin.
+Jede Kolonie auf Ampicillin hat ein Plasmid, und die Kolonien, die **auf Tetracyclin nicht wachsen**, tragen das Insulingen.
+
+## Die rekombinanten Kolonien zählen
+
+Zieh die Kolonien, die noch gegen Tetracyclin resistent sind, von allen Kolonien auf Ampicillin ab.
 
 <BlockMath math="120-90=30" />
+
+Das Diagramm stellt die drei Zahlen nebeneinander.
 
 <Chart
   title={<>Kolonien auf jeder Platte</>}
@@ -25,10 +46,14 @@ Die Ampicillinplatte fragt: **Hat dieses Bakterium überhaupt ein Plasmid**? Die
   description={<><InlineMath math="120" /> Kolonien wachsen auf Ampicillin, <InlineMath math="90" /> davon auch auf Tetracyclin, es bleiben <InlineMath math="30" /> rekombinante Kolonien.</>}
 />
 
-<InlineMath math="30" /> Kolonien tragen also das Insulingen, und zwar die, die auf Ampicillin wachsen, aber nicht auf Tetracyclin.
+**Dreißig Kolonien** wachsen auf Ampicillin, aber nicht auf Tetracyclin, und tragen daher das rekombinante Plasmid.
 
-# Warum die anderen Antworten falsch sind
+## Antworten mit falsch gelesenen Platten
 
-- <InlineMath math="90" /> Kolonien, die auf beiden Platten wachsen, haben ein **intaktes Tetracyclingen** und tragen das Plasmid ohne Insulingen.
+- <InlineMath math="90" /> Kolonien, die auf beiden Platten wachsen, haben noch ein **intaktes Tetracyclingen**, tragen also das Plasmid ohne Insulingen.
 - <InlineMath math="120" /> Kolonien zählt jedes Bakterium mit irgendeinem Plasmid, **ob rekombinant oder nicht**.
-- <InlineMath math="30" /> Kolonien, die auf Tetracyclin, aber nicht auf Ampicillin wachsen, kann es hier nicht geben, **weil nur Kolonien von der Ampicillinplatte kopiert wurden**.
+- <InlineMath math="30" /> Kolonien, die auf Tetracyclin, aber nicht auf Ampicillin wachsen, kann es hier nicht geben, denn **nur Kolonien von der Ampicillinplatte wurden übertragen**.
+
+# Antwort
+
+Das Insulingen steckt in **<InlineMath math="30" /> Kolonien**, die man daran erkennt, dass sie auf Ampicillin, aber nicht auf Tetracyclin wachsen.

@@ -1,14 +1,44 @@
-# Cahaya mengenai panel secara miring
+# Diketahui
 
-Sorotkan senter tegak lurus ke selembar kertas, lalu miringkan kertasnya. Berkas cahaya yang sama kini tersebar di kertas yang lebih luas, jadi tiap bagian kebagian cahaya lebih sedikit. **Cahaya yang datang dengan sudut <InlineMath math="37^\circ" /> terhadap garis normal mengenai panel seolah luasnya hanya <InlineMath math="1{,}2\cos37^\circ=0{,}96\text{ m}^2" />**, jadi panel menangkap <InlineMath math="800\times0{,}96=767\text{ W}" /> cahaya dan menghasilkan <InlineMath math="0{,}18\times767=138\text{ W}" />. Melupakan kemiringan itu menghasilkan <InlineMath math="173\text{ W}" />, daya panel yang menghadap lurus ke Matahari.
+Panel surya **seluas <InlineMath math="1{,}2\text{ m}^2" />** mengubah <InlineMath math="18\%" /> energi cahaya yang jatuh padanya menjadi energi listrik. Sinar matahari <InlineMath math="800\text{ W m}^{-2}" />, diukur pada permukaan yang menghadap Matahari, mengenai panel **dengan sudut <InlineMath math="37^\circ" /> terhadap normalnya**. Baterai <InlineMath math="12\text{ V}" />, <InlineMath math="100\text{ Ah}" /> **hanya menyimpan <InlineMath math="75\%" />** energi yang sampai kepadanya.
 
-# Mengisi setengah bagian atas baterai
+Sinar matahari tetap selama <InlineMath math="6{,}0" /> jam, dan baterai mulai dari setengah penuh serta **tidak boleh turun di bawah setengah**.
 
-Mengisi baterai ini seperti mengisi ember bocor. Hanya sebagian dari yang kamu tuang yang tertinggal. Baterai itu menampung <InlineMath math="12\text{ V}\times100\text{ Ah}=1200\text{ Wh}" /> dan mulai dari setengah penuh, jadi butuh <InlineMath math="600\text{ Wh}" /> lagi untuk penuh. **Hanya tiga perempat daya panel yang tersimpan, <InlineMath math="0{,}75\times138=104\text{ W}" />, jadi waktu sampai penuh <InlineMath math="600/104=5{,}8\text{ jam}" />**, sedikit sebelum <InlineMath math="6{,}0\text{ jam}" /> sinar matahari berakhir. Memakai seluruh <InlineMath math="138\text{ W}" /> menghasilkan <InlineMath math="4{,}3\text{ jam}" />, seolah tidak ada yang bocor saat masuk.
+# Ditanyakan
 
-# Energi yang boleh dipakai malam itu
+Daya listrik panel, berapa lama setelah pengisian dimulai baterai menjadi penuh, dan berapa lama malam itu baterai sanggup menjalankan kulkas <InlineMath math="60\text{ W}" />.
 
-Bayangkan ponsel yang tidak boleh dibiarkan turun di bawah setengah. Hanya setengah bagian atas muatannya yang boleh kamu pakai. **Kulkas hanya boleh memakai <InlineMath math="600\text{ Wh}" /> bagian atas, yang cukup untuk <InlineMath math="600/60=10\text{ jam}" />**. Sinar matahari <InlineMath math="0{,}2\text{ jam}" /> terakhir mendapati baterai sudah penuh, jadi energinya terbuang. Menghitung seluruh <InlineMath math="6{,}0\text{ jam}" /> pengisian sebagai energi tersimpan menghasilkan <InlineMath math="621\text{ Wh}" /> dan <InlineMath math="10{,}4\text{ jam}" />, lebih dari yang bisa ditampung baterai penuh.
+# Penyelesaian
+
+Sorotkan senter tegak lurus ke selembar kertas, lalu miringkan kertasnya. Berkas cahaya yang sama kini **tersebar pada kertas yang lebih luas**, jadi panel yang miring menangkap lebih sedikit cahaya daripada yang diduga dari luas penuhnya.
+
+> Setiap kehilangan berlipat sepanjang rantai, jadi ikuti urutannya: cahaya yang ditangkap, daya listrik yang dihasilkan, energi yang tersimpan, dan baru kemudian energi yang boleh dipakai malam hari.
+
+## Daya listrik panel
+
+Cahaya datang dengan sudut <InlineMath math="37^\circ" /> terhadap normal, jadi panel menangkapnya **seolah luasnya hanya <InlineMath math="1{,}2\cos37^\circ" />**:
+
+<BlockMath math="\begin{aligned}
+A_{\text{efektif}}&=1{,}2\cos37^\circ=0{,}958\text{ m}^2\\
+P_{\text{cahaya}}&=800\times0{,}958=767\text{ W}\\
+P&=0{,}18\times767=138\text{ W}
+\end{aligned}" />
+
+## Mengisi separuh atas baterai
+
+Baterai itu menampung <InlineMath math="1200\text{ Wh}" /> dan mulai dari setengah penuh. Hanya **tiga perempat daya panel yang tersimpan**, jadi separuh atas terisi dengan laju yang lebih lambat:
+
+<BlockMath math="\begin{aligned}
+E_{\text{perlu}}&=\tfrac12\times12\times100=600\text{ Wh}\\
+P_{\text{simpan}}&=0{,}75\times138=103{,}5\text{ W}\\
+t&=\frac{600}{103{,}5}=5{,}8\text{ jam}
+\end{aligned}" />
+
+Waktu itu masih pas di dalam <InlineMath math="6{,}0\text{ jam}" /> sinar matahari.
+
+## Energi yang boleh dipakai malam hari
+
+Grafik di bawah mengikuti muatan baterai sepanjang siang dan malam, dengan batas terendah yang diizinkan sebagai garis datar. Lihat di mana muatan mendatar dan di mana muatan bertemu lagi dengan garis setengah.
 
 <Chart
   title={<>Muatan baterai sepanjang siang dan malam</>}
@@ -21,8 +51,16 @@ Bayangkan ponsel yang tidak boleh dibiarkan turun di bawah setengah. Hanya seten
   valueLabel="Muatan (% dari penuh)"
 />
 
-<BlockMath math="\begin{aligned}
-P&=0{,}18\times800\times1{,}2\cos37^\circ=138\text{ W}\\
-t&=\frac{600\text{ Wh}}{0{,}75\times138\text{ W}}=5{,}8\text{ jam}<6{,}0\text{ jam}\\
-t'&=\frac{600\text{ Wh}}{60\text{ W}}=10\text{ jam}
-\end{aligned}" />
+Muatan **mendatar di posisi penuh mulai <InlineMath math="5{,}8\text{ jam}" />**, jadi <InlineMath math="0{,}2\text{ jam}" /> terakhir sinar matahari terbuang. Malam hari kulkas hanya boleh memakai separuh atas:
+
+<BlockMath math="t'=\frac{600\text{ Wh}}{60\text{ W}}=10\text{ jam}" />
+
+## Jawaban yang melewatkan satu langkah rantai energi
+
+- Daya <InlineMath math="173\text{ W}" />, beserta <InlineMath math="4{,}6\text{ jam}" /> yang mengikutinya, melupakan **kemiringan panel** dan menganggap panel menghadap Matahari.
+- Waktu pengisian <InlineMath math="4{,}3\text{ jam}" /> menyimpan seluruh <InlineMath math="138\text{ W}" />, seolah tidak ada energi yang hilang saat masuk ke baterai.
+- Malam <InlineMath math="10{,}4\text{ jam}" /> menghitung seluruh <InlineMath math="6{,}0\text{ jam}" /> pengisian sebagai tersimpan, <InlineMath math="621\text{ Wh}" />, lebih dari yang muat di separuh atas baterai.
+
+# Jawaban
+
+Panel menghasilkan **<InlineMath math="138\text{ W}" />, baterai penuh <InlineMath math="5{,}8\text{ jam}" /> setelah pengisian dimulai, dan baterai menjalankan kulkas selama <InlineMath math="10\text{ jam}" />** malam itu.

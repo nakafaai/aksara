@@ -1,6 +1,44 @@
-# Cari arus gegelung pada setiap aras cahaya, kemudian ubah dengan perintang selari
+# Diberi
 
-Pada waktu senja arusnya <InlineMath math="6.0 \div (50 + 30) = 0.075" /> A, di bawah <InlineMath math="0.10" /> A. Angker **dilepaskan**, jadi sesentuh yang biasanya tertutup sudah menyalakan lampu.
+Gegelung geganti <InlineMath math="50\,\Omega" /> disambung bersiri dengan PPC merentasi bekalan <InlineMath math="6.0\text{ V}" />. Geganti **menarik angkernya apabila arus sekurang-kurangnya <InlineMath math="0.10\text{ A}" />**, dan lampu disambung melalui sesentuh yang biasanya tertutup, jadi lampu **menyala hanya semasa angker dilepaskan**. Rintangan PPC ialah <InlineMath math="5\,\Omega" /> dalam cahaya siang, <InlineMath math="30\,\Omega" /> pada waktu senja dan <InlineMath math="200\,\Omega" /> dalam gelap sepenuhnya.
+
+# Ditanya
+
+Apa yang berlaku kepada lampu pada waktu senja, dan perubahan yang menjadikan lampu menyala hanya dalam gelap sepenuhnya.
+
+# Penyelesaian
+
+Geganti itu seperti penjaga pintu yang menahan pintu tertutup hanya selagi dia **ditolak cukup kuat**. Arus gegelung ialah tolakan itu, dan PPC melemahkannya apabila cahaya semakin malap. Supaya lampu padam pada waktu senja, tolakan mesti kekal kuat pada waktu senja tetapi tetap gagal dalam gelap sepenuhnya.
+
+> Arus gegelung yang lebih besar menahan angker dan memastikan lampu pada sesentuh biasanya tertutup kekal padam. Perintang selari merendahkan rintangan cabang PPC, manakala perintang bersiri menaikkannya.
+
+## Arus gegelung pada waktu senja
+
+Pada waktu senja, gegelung dan PPC bersama-sama mempunyai <InlineMath math="80\,\Omega" />. Bandingkan arusnya dengan **nilai tarikan <InlineMath math="0.10\text{ A}" />**.
+
+<BlockMath math="\begin{aligned}
+I_{\text{senja}}&=\frac{6.0}{50+30}=0.075\text{ A}<0.10\text{ A}
+\end{aligned}" />
+
+Angker dilepaskan, jadi sesentuh yang biasanya tertutup **sudah menyalakan lampu pada waktu senja**.
+
+## Cabang PPC terbesar yang masih menahan angker
+
+Untuk arus sekurang-kurangnya <InlineMath math="0.10\text{ A}" />, seluruh litar boleh mempunyai paling banyak <InlineMath math="60\,\Omega" />. Gegelung mengambil <InlineMath math="50\,\Omega" />, jadi **cabang PPC paling banyak <InlineMath math="10\,\Omega" />** pada waktu senja.
+
+<BlockMath math="\begin{aligned}
+R_{\text{jumlah}}&\le\frac{6.0}{0.10}=60\,\Omega\\
+R_{\text{cabang PPC}}&\le 60-50=10\,\Omega
+\end{aligned}" />
+
+Perintang <InlineMath math="12\,\Omega" /> yang selari dengan PPC membawa cabang itu di bawah had ini pada waktu senja tetapi **tidak dalam gelap**.
+
+<BlockMath math="\begin{aligned}
+\text{senja: }R&=\frac{12\times 30}{12+30}=8.6\,\Omega,\quad I=\frac{6.0}{58.6}=0.102\text{ A}\\
+\text{gelap: }R&=\frac{12\times 200}{12+200}=11.3\,\Omega,\quad I=\frac{6.0}{61.3}=0.098\text{ A}
+\end{aligned}" />
+
+Carta di bawah membandingkan arus gegelung pada setiap aras cahaya, dengan dan tanpa perintang selari. Cari bar yang berada di atas <InlineMath math="0.10\text{ A}" />.
 
 <Chart
   title={<>Arus Gegelung pada Setiap Aras Cahaya</>}
@@ -8,16 +46,20 @@ Pada waktu senja arusnya <InlineMath math="6.0 \div (50 + 30) = 0.075" /> A, di 
   categories={["Terang", "Senja", "Gelap"]}
   series={[
     { label: "Litar asal", mark: "bar", values: [0.109, 0.075, 0.024] },
-    { label: "Dengan 12 Ω selari", mark: "bar", values: [0.113, 0.102, 0.098] },
+    { label: "Dengan 12 Ω selari", mark: "bar", values: [0.112, 0.102, 0.098] },
   ]}
   valueLabel="Arus gegelung (A)"
   description={<>Angker ditahan hanya pada atau melebihi <InlineMath math="0.10\text{ A}" />. Litar asal sudah melepaskannya pada waktu senja. Dengan <InlineMath math="12\,\Omega" /> merentasi PPC, angker ditahan pada waktu senja dan dilepaskan hanya dalam gelap.</>}
 />
 
-Untuk menahan angker pada waktu senja, cabang PPC mesti paling banyak <InlineMath math="60 - 50 = 10\,\Omega" />. Perintang <InlineMath math="12\,\Omega" /> selari dengan <InlineMath math="30\,\Omega" /> memberi <InlineMath math="8.6\,\Omega" />, arusnya <InlineMath math="0.102" /> A dan lampu kekal padam. Dalam gelap pasangan itu <InlineMath math="12 \parallel 200 = 11.3\,\Omega" />, arus turun kepada <InlineMath math="0.098" /> A, angker jatuh dan lampu menyala.
+Dengan perintang <InlineMath math="12\,\Omega" />, arus **kekal di atas <InlineMath math="0.10\text{ A}" /> pada waktu senja** dan jatuh sedikit di bawahnya dalam gelap sepenuhnya. Angker kini hanya dilepaskan, dan lampu menyala, apabila rintangan PPC melebihi <InlineMath math="60\,\Omega" />.
 
-# Mengapa pilihan lain salah
+## Pilihan yang salah membaca geganti atau perintang
 
-- Arus waktu senja hanya <InlineMath math="0.075" /> A, jadi angker sudah dilepaskan dan lampu **sudah menyala**.
-- Perintang bersiri dengan PPC menambah rintangan dan mengurangkan lagi arus, jadi lampu akan menyala lebih awal.
-- <InlineMath math="60\,\Omega" /> selari dengan <InlineMath math="30\,\Omega" /> ialah <InlineMath math="20\,\Omega" />, memberi <InlineMath math="0.086" /> A pada waktu senja, masih terlalu kecil untuk menahan angker.
+- Mengatakan lampu masih padam pada waktu senja terlepas pandang bahawa <InlineMath math="0.075\text{ A}" /> **di bawah arus tarikan**, jadi angker sudah dilepaskan.
+- Perintang <InlineMath math="12\,\Omega" /> secara bersiri menaikkan rintangan dan mengurangkan lagi arus, jadi lampu akan menyala walaupun pada siang hari.
+- <InlineMath math="60\,\Omega" /> selari dengan <InlineMath math="30\,\Omega" /> memberi <InlineMath math="20\,\Omega" />, dan <InlineMath math="0.086\text{ A}" /> pada waktu senja masih terlalu kecil untuk menahan angker.
+
+# Jawapan
+
+Pada waktu senja **lampu sudah menyala, dan perintang <InlineMath math="12\,\Omega" /> yang selari dengan PPC memastikan lampu padam hingga gelap sepenuhnya**.

@@ -1,8 +1,24 @@
-# Interpolate by a factor, not by a difference
+# Given
 
-Between the <InlineMath math="2000" /> and <InlineMath math="1000" /> base pair markers the gel covers <InlineMath math="9\text{ mm}" /> and the size **halves**. Fragment X is <InlineMath math="4.5\text{ mm}" /> past the <InlineMath math="2000" /> marker, half of that step, so its size has been divided by **the square root of <InlineMath math="2" />**, not reduced by half of <InlineMath math="1000" />.
+A DNA fragment X runs on a gel beside a marker whose fragments of <InlineMath math="10\,000" />, <InlineMath math="5000" />, <InlineMath math="2000" />, <InlineMath math="1000" /> and <InlineMath math="500" /> base pairs move <InlineMath math="10" />, <InlineMath math="19" />, <InlineMath math="31" />, <InlineMath math="40" /> and <InlineMath math="49\text{ mm}" />. Fragment X moves <InlineMath math="35.5\text{ mm}" />, and **sizes halve for every <InlineMath math="9\text{ mm}" /> moved** over this part of the gel.
+
+# Asked
+
+The approximate size of fragment X in base pairs.
+
+# Solution
+
+Folding a sheet of paper in half twice makes it four times smaller, so half a fold would shrink it by **the square root of two**, not by a quarter. Fragment size on a gel shrinks by a factor in the same way.
+
+> Interpolate between two markers by a factor, not by a difference, because each equal step in distance divides the size by the same factor.
+
+## Where X lies between the markers
+
+Fragment X is <InlineMath math="4.5\text{ mm}" /> past the <InlineMath math="2000" /> marker, so **its size has gone through half a halving**:
 
 <BlockMath math="\frac{35.5-31}{40-31}=\frac{4.5}{9}=\frac{1}{2}\text{ of a halving},\qquad 2000\div2^{1/2}=\frac{2000}{1.41}\approx1400\text{ base pairs}" />
+
+The chart below plots the marker sizes against the distance moved, with fragment X between them. Find X between the <InlineMath math="2000" /> and <InlineMath math="1000" /> markers.
 
 <Chart
   title={<>Fragment Size Against Distance Moved</>}
@@ -15,10 +31,14 @@ Between the <InlineMath math="2000" /> and <InlineMath math="1000" /> base pair 
   description={<>Marker sizes halve for every <InlineMath math="9" /> mm moved below <InlineMath math="19" /> mm. Fragment X, at <InlineMath math="35.5" /> mm, sits halfway between the <InlineMath math="2000" /> and <InlineMath math="1000" /> base pair markers and is about <InlineMath math="1400" /> base pairs.</>}
 />
 
-Smaller fragments slip through the pores of the gel more easily and move further, so a fragment between two markers has a size between theirs. Fragment X is about <InlineMath math="1400" /> base pairs.
+**Smaller fragments slip through the gel more easily and move further**, so X lies between the two markers in size as well as in distance.
 
-# Why the other options are wrong
+## Options that interpolate wrongly
 
-- About <InlineMath math="1500" /> base pairs takes the **midpoint of 2000 and <InlineMath math="1000" />**, treating size as falling evenly with distance.
-- About <InlineMath math="2800" /> base pairs multiplies <InlineMath math="2000" /> by <InlineMath math="1.41" />, as if fragments that move **further were larger**.
-- About <InlineMath math="700" /> base pairs halves <InlineMath math="1400" /> once more, as if X had moved a **full extra step** of <InlineMath math="9\text{ mm}" />.
+- About <InlineMath math="1500" /> base pairs takes the midpoint of the two marker sizes, **treating size as falling evenly with distance**.
+- About <InlineMath math="2800" /> base pairs multiplies <InlineMath math="2000" /> by <InlineMath math="1.41" />, as if fragments that move further were larger.
+- About <InlineMath math="700" /> base pairs halves once more, as if X had moved a full extra step of <InlineMath math="9\text{ mm}" />.
+
+# Answer
+
+Fragment X is about **<InlineMath math="1400" /> base pairs** long.

@@ -1,6 +1,18 @@
+# Gegeben
+
+Das Viereck <InlineMath math="ABCD" /> liegt auf einem Kreis, und **die Diagonalen <InlineMath math="AC" /> und <InlineMath math="BD" /> stehen in <InlineMath math="P" /> senkrecht aufeinander**. Bekannt sind <InlineMath math="AC=11\text{ cm}" />, <InlineMath math="AP=3\text{ cm}" /> und <InlineMath math="BP=4\text{ cm}" />, während **<InlineMath math="PD" /> noch fehlt**.
+
+# Gesucht
+
+Der Radius des Kreises durch alle vier Ecken.
+
+# Lösung
+
+> Eine Diagonale von <InlineMath math="11\text{ cm}" /> ist nicht automatisch ein Durchmesser. Den Mittelpunkt legt erst der Schnitt der Mittelsenkrechten zweier Sehnen fest.
+
 Den Radius kannst du erst berechnen, wenn du weißt, wo der Mittelpunkt liegt, und der Mittelpunkt hängt von allen vier Diagonalabschnitten ab. Der Plan: **Ergänze die Diagonalabschnitte mit dem Sehnensatz**, finde den Mittelpunkt über die Mittelsenkrechten der Sehnen und miss dann seinen Abstand zu einer Ecke.
 
-# Die Diagonalabschnitte ergänzen
+## Die Diagonalabschnitte ergänzen
 
 Aus <InlineMath math="AC=11\text{ cm}" /> und <InlineMath math="AP=3\text{ cm}" /> folgt <InlineMath math="PC=8\text{ cm}" />. Für <InlineMath math="PD" /> nimmst du den **Sehnensatz**: Das Produkt der beiden Abschnitte einer Sehne ist gleich dem Produkt der beiden Abschnitte der anderen Sehne. Er gilt, weil die Dreiecke <InlineMath math="APB" /> und <InlineMath math="DPC" /> ähnlich sind, denn Umfangswinkel über demselben Bogen sind gleich groß.
 
@@ -10,9 +22,9 @@ AP\cdot PC&=BP\cdot PD\\
 PD&=6\text{ cm}
 \end{aligned}" />
 
-Also ist <InlineMath math="BD=4+6=10\text{ cm}" />.
+Also ist <InlineMath math="BD=10\text{ cm}" />.
 
-# Den Mittelpunkt finden
+## Den Mittelpunkt finden
 
 Leg ein Koordinatensystem mit <InlineMath math="P" /> im Ursprung, <InlineMath math="AC" /> auf der <InlineMath math="x" />-Achse und <InlineMath math="BD" /> auf der <InlineMath math="y" />-Achse an. Das geht, weil die Diagonalen senkrecht aufeinander stehen. Die Punkte sind dann <InlineMath math="A(-3,0)" />, <InlineMath math="C(8,0)" />, <InlineMath math="B(0,4)" /> und <InlineMath math="D(0,-6)" />.
 
@@ -44,9 +56,10 @@ Die Abbildung zeigt, wo der Mittelpunkt liegt. Die beiden gestrichelten Linien s
     view: { kind: "fit", padding: 0.04 },
     objects: [
       { id: "circle", kind: "circle", appearance: "reference", center: { x: 5 / 2, y: -1 }, radius: Math.sqrt(125) / 2 },
+      { id: "quad", kind: "polygon", appearance: "primary", vertices: [{ x: -3, y: 0 }, { x: 0, y: 4 }, { x: 8, y: 0 }, { x: 0, y: -6 }] },
       { id: "bisector-ac", kind: "line", appearance: "construction", through: [{ x: 5 / 2, y: 0 }, { x: 5 / 2, y: 1 }] },
       { id: "bisector-bd", kind: "line", appearance: "construction", through: [{ x: 0, y: -1 }, { x: 1, y: -1 }] },
-      { id: "diagonal-ac", kind: "segment", appearance: "primary", from: { x: -3, y: 0 }, to: { x: 8, y: 0 } },
+      { id: "diagonal-ac", kind: "segment", appearance: "secondary", from: { x: -3, y: 0 }, to: { x: 8, y: 0 } },
       { id: "diagonal-bd", kind: "segment", appearance: "secondary", from: { x: 0, y: 4 }, to: { x: 0, y: -6 } },
       { id: "radius", kind: "segment", appearance: "answer", from: { x: 5 / 2, y: -1 }, to: { x: -3, y: 0 } },
       { id: "point-p", kind: "point", appearance: "reference", at: { x: 0, y: 0 } },
@@ -63,7 +76,9 @@ Die Abbildung zeigt, wo der Mittelpunkt liegt. Die beiden gestrichelten Linien s
   }}
 />
 
-# Den Radius berechnen
+Die Zeichnung beginnt mit dem Viereck aus der Aufgabe und ergänzt die beiden Mittelsenkrechten. **Die Strecke in Antwortfarbe von <InlineMath math="O" /> nach <InlineMath math="A" /> ist der gesuchte Radius**, und sie verläuft schräg, weil <InlineMath math="O" /> nicht auf <InlineMath math="AC" /> liegt.
+
+## Den Radius berechnen
 
 Der Radius ist **der Abstand vom Mittelpunkt zu einer beliebigen Ecke**, weil alle Ecken auf dem Kreis liegen. Nimm den Satz des Pythagoras für <InlineMath math="OA" />.
 
@@ -72,13 +87,20 @@ R^2&=\left(\tfrac52+3\right)^2+(-1-0)^2=\tfrac{121}{4}+\tfrac44=\tfrac{125}{4}\\
 R&=\frac{\sqrt{125}}{2}=\frac{5\sqrt5}{2}
 \end{aligned}" />
 
-Probe: Der Abstand zu <InlineMath math="B" /> ist gleich, denn <InlineMath math="OB^2=\left(\tfrac52\right)^2+(-1-4)^2=\tfrac{25}{4}+25=\tfrac{125}{4}" />. Auch die besondere Regel für senkrechte Diagonalen passt: <InlineMath math="AP^2+BP^2+CP^2+DP^2=9+16+64+36=125=4R^2" />.
+Probe: Der Abstand zu <InlineMath math="B" /> ist gleich, und auch die besondere Regel für senkrechte Diagonalen passt.
 
-# Die falschen Antworten
+<BlockMath math="\begin{aligned}
+OB^2&=\left(\tfrac52\right)^2+(-1-4)^2=\tfrac{25}{4}+25=\tfrac{125}{4}\\
+AP^2+BP^2+CP^2+DP^2&=9+16+64+36=125=4R^2
+\end{aligned}" />
+
+## Die falschen Antworten
 
 - <InlineMath math="\frac{11}{2}\text{ cm}" /> entsteht, wenn du **die Diagonale <InlineMath math="AC" /> für einen Durchmesser hältst**, obwohl der Mittelpunkt <InlineMath math="1\text{ cm}" /> von der Geraden <InlineMath math="AC" /> entfernt liegt.
-- <InlineMath math="\frac{\sqrt{221}}{2}\text{ cm}" /> entsteht, wenn du die beiden Diagonalen als Katheten eines rechtwinkligen Dreiecks mit einem Durchmesser als Hypotenuse behandelst, also <InlineMath math="(2R)^2=11^2+10^2" />.
-- <InlineMath math="\frac{5\sqrt{10}}{2}\text{ cm}" /> entsteht, wenn du die Summe der vier quadrierten Abschnitte gleich <InlineMath math="2R^2" /> statt <InlineMath math="4R^2" /> setzt.
+- <InlineMath math="\tfrac{\sqrt{221}}{2}\text{ cm}" /> entsteht, wenn du die beiden Diagonalen als Katheten eines rechtwinkligen Dreiecks mit einem Durchmesser als Hypotenuse behandelst, also <InlineMath math="(2R)^2=11^2+10^2" />.
+- <InlineMath math="\tfrac{5\sqrt{10}}{2}\text{ cm}" /> entsteht, wenn du die Summe der vier quadrierten Abschnitte gleich <InlineMath math="2R^2" /> statt <InlineMath math="4R^2" /> setzt.
 - <InlineMath math="5\sqrt5\text{ cm}" /> entsteht, wenn du die Summe der vier quadrierten Abschnitte, <InlineMath math="125" />, direkt als <InlineMath math="R^2" /> nimmst.
 
-Der Radius des Kreises ist also <InlineMath math="\frac{5\sqrt5}{2}\text{ cm}" />.
+# Antwort
+
+**Der Radius des Umkreises von <InlineMath math="ABCD" /> ist <InlineMath math="\tfrac{5\sqrt5}{2}\text{ cm}" />**.

@@ -1,6 +1,20 @@
+# Given
+
+Rectangular paper <InlineMath math="ABCD" /> has <InlineMath math="AB=16\text{ cm}" /> and <InlineMath math="BC=6\text{ cm}" />, and <InlineMath math="M" /> is the midpoint of side <InlineMath math="CD" />.
+
+The paper is folded along one straight line so that **corner <InlineMath math="A" /> lands exactly on <InlineMath math="M" />**. The folded part lies on top of the rest, and **only the part that really overlaps** counts as a double layer.
+
+# Asked
+
+The area of the part of the paper that is two layers thick after folding.
+
+# Solution
+
+> A flap can stick out past the edge of the paper, and the part hanging past the edge is only one layer thick, so the flap's area need not equal the double layer area.
+
 The double layer is where the folded flap lies on top of the rest of the paper. The plan: find the crease, find the flap, see where the flap lands after folding, and **keep only the part that still lies on the paper**.
 
-# The equation of the crease
+## The equation of the crease
 
 Every point on the crease stays still when you fold, so its distance to <InlineMath math="A" /> equals its distance to <InlineMath math="M" />. Set up coordinates <InlineMath math="A(0,0)" />, <InlineMath math="B(16,0)" />, <InlineMath math="C(16,6)" />, and <InlineMath math="D(0,6)" />, so <InlineMath math="M(8,6)" />. The crease is **the perpendicular bisector of <InlineMath math="AM" />**.
 
@@ -10,15 +24,15 @@ x^2+y^2&=(x-8)^2+(y-6)^2\\
 4x+3y&=25
 \end{aligned}" />
 
-This line meets side <InlineMath math="AB" /> at <InlineMath math="P\left(\tfrac{25}{4},0\right)" /> and side <InlineMath math="CD" /> at <InlineMath math="Q\left(\tfrac{7}{4},6\right)" />. On side <InlineMath math="AD" /> it would need <InlineMath math="y=\tfrac{25}{3}>6" />, which is off the paper.
+This line meets side <InlineMath math="AB" /> at <InlineMath math="P\left(\tfrac{25}{4},0\right)" /> and side <InlineMath math="CD" /> at <InlineMath math="Q\left(\tfrac{7}{4},6\right)" />. On side <InlineMath math="AD" /> it would need <InlineMath math="y=\tfrac{25}{3}" />, which is more than <InlineMath math="6" /> and off the paper.
 
-# The flap that gets folded
+## The flap that gets folded
 
 The flap is **the part on the same side of the crease as <InlineMath math="A" />**, the quadrilateral <InlineMath math="APQD" />. It's a trapezoid with parallel sides <InlineMath math="AP=\tfrac{25}{4}" /> and <InlineMath math="DQ=\tfrac{7}{4}" /> and height <InlineMath math="6" />.
 
 <BlockMath math="\text{area}(APQD)=\tfrac{1}{2}\left(\tfrac{25}{4}+\tfrac{7}{4}\right)\cdot 6=24" />
 
-# Where the flap lands
+## Where the flap lands
 
 Folding reflects the flap across the crease. The points <InlineMath math="P" /> and <InlineMath math="Q" /> stay put, <InlineMath math="A" /> lands on <InlineMath math="M" />, and <InlineMath math="D" /> lands on its mirror image <InlineMath math="D'" />.
 
@@ -26,7 +40,7 @@ Folding reflects the flap across the crease. The points <InlineMath math="P" /> 
 
 So **corner <InlineMath math="D'" /> sticks out past side <InlineMath math="CD" />**. The folded flap is the quadrilateral <InlineMath math="MPQD'" />, and the side <InlineMath math="QM" /> lies right on the edge <InlineMath math="CD" />. The part of the flap that still lies on the paper is the triangle <InlineMath math="PQM" />, and the triangle <InlineMath math="QD'M" /> hangs over the edge.
 
-The figure below shows the paper after folding. The crease <InlineMath math="PQ" /> carries the trapezoid <InlineMath math="APQD" /> across. Only **triangle <InlineMath math="PQM" />** lands on top of the paper, while the small triangle <InlineMath math="QD'M" /> hangs past side <InlineMath math="CD" />.
+The figure below is the same paper from the problem after folding. The crease <InlineMath math="PQ" /> carries the trapezoid <InlineMath math="APQD" /> across. Only **triangle <InlineMath math="PQM" />** lands on top of the paper, while the small triangle <InlineMath math="QD'M" /> hangs past side <InlineMath math="CD" />.
 
 <MathVisual
   title={<>The fold that brings <InlineMath math="A" /> to <InlineMath math="M" /></>}
@@ -40,6 +54,8 @@ The figure below shows the paper after folding. The crease <InlineMath math="PQ"
     p: <InlineMath math="P" />,
     q: <InlineMath math="Q" />,
     dd: <InlineMath math="D'" />,
+    ab: <InlineMath math="16\text{ cm}" />,
+    bc: <InlineMath math="6\text{ cm}" />,
   }}
   scene={{
     space: "plane",
@@ -51,13 +67,16 @@ The figure below shows the paper after folding. The crease <InlineMath math="PQ"
       { id: "double", kind: "polygon", appearance: "answer", vertices: [{ x: 25 / 4, y: 0 }, { x: 8, y: 6 }, { x: 7 / 4, y: 6 }] },
       { id: "overhang", kind: "polygon", appearance: "warning", vertices: [{ x: 7 / 4, y: 6 }, { x: 8, y: 6 }, { x: 56 / 25, y: 192 / 25 }] },
       { id: "crease", kind: "segment", appearance: "secondary", from: { x: 25 / 4, y: 0 }, to: { x: 7 / 4, y: 6 } },
+      { id: "point-m", kind: "point", appearance: "secondary", at: { x: 8, y: 6 } },
     ],
     labels: [
       { key: "a", objectId: "paper", at: { x: 0, y: 0 }, placement: "below-left" },
       { key: "b", objectId: "paper", at: { x: 16, y: 0 }, placement: "below-right" },
       { key: "c", objectId: "paper", at: { x: 16, y: 6 }, placement: "above-right" },
       { key: "d", objectId: "paper", at: { x: 0, y: 6 }, placement: "above-left" },
-      { key: "m", objectId: "double", at: { x: 8, y: 6 }, placement: "above-right" },
+      { key: "m", objectId: "point-m", at: { x: 8, y: 6 }, placement: "above-right" },
+      { key: "ab", objectId: "paper", at: { x: 11, y: 0 }, placement: "below" },
+      { key: "bc", objectId: "paper", at: { x: 16, y: 3 }, placement: "right" },
       { key: "p", objectId: "crease", at: { x: 25 / 4, y: 0 }, placement: "below" },
       { key: "q", objectId: "crease", at: { x: 7 / 4, y: 6 }, placement: "above-left" },
       { key: "dd", objectId: "overhang", at: { x: 56 / 25, y: 192 / 25 }, placement: "above" },
@@ -65,7 +84,9 @@ The figure below shows the paper after folding. The crease <InlineMath math="PQ"
   }}
 />
 
-# The double layer area
+Notice that side <InlineMath math="QM" /> lies right on the top edge of the paper. That edge cuts the flap into two pieces, **a triangle that stays on the paper** and a small triangle that leaves it.
+
+## The double layer area
 
 The triangle <InlineMath math="PQM" /> has its base <InlineMath math="QM" /> on side <InlineMath math="CD" />, and its height is the distance from <InlineMath math="P" /> to that side.
 
@@ -76,8 +97,15 @@ QM&=8-\tfrac{7}{4}=\tfrac{25}{4}\\
 
 Check: the overhanging triangle <InlineMath math="QD'M" /> has base <InlineMath math="\tfrac{25}{4}" /> and height <InlineMath math="\tfrac{192}{25}-6=\tfrac{42}{25}" />, so its area is <InlineMath math="\tfrac{21}{4}" />. Then <InlineMath math="\tfrac{75}{4}+\tfrac{21}{4}=24" />, **exactly the whole flap**.
 
-# Checking the other options
+## Checking the other options
 
-The option <InlineMath math="24\text{ cm}^2" /> counts the whole flap and **forgets that a corner sticks out past the edge**. The option <InlineMath math="\tfrac{21}{4}\text{ cm}^2" /> is the overhanging part, not the part on the paper. The option <InlineMath math="\tfrac{75}{2}\text{ cm}^2" /> drops the <InlineMath math="\tfrac{1}{2}" /> in the triangle area. The option <InlineMath math="\tfrac{15}{2}\text{ cm}^2" /> uses the crease length <InlineMath math="PQ=\tfrac{15}{2}" /> as if it were an area.
+The other four options use the wrong piece of the folded figure or a faulty area formula.
 
-So the double layer area is <InlineMath math="\tfrac{75}{4}\text{ cm}^2" />.
+- The option <InlineMath math="24\text{ cm}^2" /> counts the whole flap and **forgets that a corner sticks out past the edge**.
+- The option <InlineMath math="\tfrac{21}{4}\text{ cm}^2" /> is the overhanging part, not the part on the paper.
+- The option <InlineMath math="\tfrac{75}{2}\text{ cm}^2" /> drops the <InlineMath math="\tfrac{1}{2}" /> in the triangle area.
+- The option <InlineMath math="\tfrac{15}{2}\text{ cm}^2" /> uses the crease length <InlineMath math="PQ=\tfrac{15}{2}" /> as if it were an area.
+
+# Answer
+
+**The double layer area is <InlineMath math="\tfrac{75}{4}\text{ cm}^2" />, the area of triangle <InlineMath math="PQM" />**.

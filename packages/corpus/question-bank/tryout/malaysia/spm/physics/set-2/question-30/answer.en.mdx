@@ -1,15 +1,29 @@
-# Read one cell
+# Given
 
-**The <InlineMath math="V" /> intercept is the e.m.f., <InlineMath math="1.5\text{ V}" />, and the <InlineMath math="I" /> intercept is the short-circuit current, so <InlineMath math="r=1.5/3.0=0.50\,\Omega" />**.
+The <InlineMath math="V" /> against <InlineMath math="I" /> graph of one cell is a straight line that **cuts the <InlineMath math="V" /> axis at <InlineMath math="1.5\text{ V}" /> and the <InlineMath math="I" /> axis at <InlineMath math="3.0\text{ A}" />**. Three such cells are joined in series to a <InlineMath math="2.0\,\Omega" /> resistor, with **one cell connected backwards**.
 
-# A reversed cell subtracts its e.m.f. but still adds its resistance
+# Asked
 
-**The backwards cell opposes one of the others**, so the net e.m.f. is <InlineMath math="1.5+1.5-1.5=1.5\text{ V}" />. Its internal resistance is still in the path of the current, so all three resistances add.
+The current in the resistor and the potential difference across it.
+
+# Solution
+
+Picture three friends pushing a stalled car while one of them pushes from the front by mistake. **His push cancels one helper's push**, yet his body still stands in the way. A reversed cell is like that friend: its e.m.f. works against the others, but the current still has to pass through it.
+
+> A reversed cell takes away its e.m.f. but never its internal resistance, because the current still flows through it.
+
+## Reading one cell from its graph
+
+The line follows <InlineMath math="V=E-Ir" />. The <InlineMath math="V" /> intercept is **the e.m.f. of the cell**, where no current flows, and the <InlineMath math="I" /> intercept is the short-circuit current, where the terminal voltage is zero:
 
 <BlockMath math="\begin{aligned}
-I&=\frac{1.5}{2.0+3(0.50)}=0.43\text{ A}\\
-V&=0.43\times2.0=0.86\text{ V}
+E&=1.5\text{ V}\\
+r&=\frac{E}{I_{\text{short}}}=\frac{1.5}{3.0}=0.50\,\Omega
 \end{aligned}" />
+
+## Three cells with one reversed
+
+The chart below compares the three cells when all face the right way and when one is reversed. Look at which bars change and which stay the same.
 
 <Chart
   title={<>The three cells in series</>}
@@ -23,8 +37,20 @@ V&=0.43\times2.0=0.86\text{ V}
   valueLabel="Value"
 />
 
-# Why the other options are wrong
+The e.m.f. drops from <InlineMath math="4.5\text{ V}" /> to <InlineMath math="1.5\text{ V}" /> because **the reversed cell cancels one of the others**, while the internal resistance stays at <InlineMath math="1.5\,\Omega" />. Use both values in the circuit:
 
-- <InlineMath math="1.29\text{ A}" /> **ignores the reversed cell and uses <InlineMath math="4.5\text{ V}" />**.
-- <InlineMath math="0.50\text{ A}" /> leaves out the internal resistance of the reversed cell.
-- <InlineMath math="0.75\text{ A}" /> ignores every internal resistance.
+<BlockMath math="\begin{aligned}
+E_{\text{net}}&=1.5+1.5-1.5=1.5\text{ V}\\
+I&=\frac{E_{\text{net}}}{R+3r}=\frac{1.5}{2.0+3(0.50)}=0.4286\text{ A}\approx0.43\text{ A}\\
+V&=IR=0.4286\times2.0=0.857\text{ V}\approx0.86\text{ V}
+\end{aligned}" />
+
+## Cells and resistances miscounted
+
+- <InlineMath math="1.29\text{ A}" /> with <InlineMath math="2.57\text{ V}" /> **ignores the reversed cell** and uses <InlineMath math="4.5\text{ V}" />.
+- <InlineMath math="0.50\text{ A}" /> with <InlineMath math="1.00\text{ V}" /> leaves out the internal resistance of the reversed cell, as if turning it round also removed its resistance.
+- <InlineMath math="0.75\text{ A}" /> with <InlineMath math="1.50\text{ V}" /> ignores every internal resistance.
+
+# Answer
+
+The resistor carries a current of **<InlineMath math="0.43\text{ A}" />** and has a potential difference of **<InlineMath math="0.86\text{ V}" />** across it.

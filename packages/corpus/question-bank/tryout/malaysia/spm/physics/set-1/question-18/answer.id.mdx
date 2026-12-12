@@ -1,28 +1,30 @@
-# Sudut di permukaan kedua
+# Diketahui
 
-Ada dua langkah. Pertama, cari sudut bias di permukaan atas dengan hukum Snell. Kedua, karena permukaan sisi tegak lurus permukaan atas, **garis normal kedua permukaan juga saling tegak lurus**, sehingga sudut datang di sisi adalah <InlineMath math="90^\circ-r" />. Bandingkan sudut itu dengan sudut kritis kaca.
+Seberkas sinar di udara mengenai permukaan atas balok kaca persegi panjang dengan **sudut datang <InlineMath math="60^\circ" />**. Sinar itu dibiaskan ke dalam kaca dan sampai di permukaan sisi tegak balok, yang **tegak lurus permukaan atas**. Indeks bias kaca <InlineMath math="1{,}50" />.
 
-Ubah sudut datang di lab dan perhatikan sisi tegak. Pada setiap sudut, sinar tiba di sana melebihi sudut kritis, jadi sinar dipantulkan kembali ke dalam kaca.
+# Ditanyakan
 
-<GlassBlockLab
-  title={<>Sinar menembus balok kaca</>}
-  description={<>Seberkas sinar mengenai sisi atas balok kaca berindeks bias <InlineMath math="1{,}50" />.</>}
-  labels={{
-    critical: <>Sudut kritis <InlineMath math="c" /></>,
-    incidence: <>Sudut datang <InlineMath math="i" /></>,
-    incidenceName: "Sudut datang",
-    next: <>Sudut di sisi tegak</>,
-    outcome: <>Di sisi tegak</>,
-    reflected: <>Pemantulan sempurna</>,
-    refracted: <>Keluar dari kaca</>,
-    refraction: <>Sudut bias <InlineMath math="r" /></>,
-    viewLabel: "Sinar menembus balok kaca",
-  }}
-  incidence={60}
-  index={1.5}
-/>
+Apa yang terjadi pada sinar saat sampai di permukaan sisi balok.
 
-Ikuti sinar itu melewati balok. Kedua garis normal saling tegak lurus, jadi sudut di sisi samping adalah sisa <InlineMath math="90^\circ" /> setelah dikurangi sudut bias.
+# Penyelesaian
+
+Bayangkan cahaya senter yang masuk ke kolam renang lewat permukaan air lalu merambat ke dinding tegak kolam. Apakah cahaya itu bisa keluar lewat dinding bergantung pada **seberapa miring cahaya mengenai dinding itu**, diukur dari garis normal dinding sendiri, bukan dari permukaan air.
+
+> Setiap permukaan punya garis normalnya sendiri, dan sudut yang menentukan adalah sudut terhadap garis normal permukaan yang sedang dikenai sinar. Pemantulan internal total terjadi saat sinar dari kaca ke udara mengenai permukaan dengan sudut yang melebihi sudut kritis.
+
+## Pembiasan di permukaan atas
+
+Pakai hukum Snell di permukaan atas untuk mencari **sudut bias di dalam kaca**.
+
+<BlockMath math="\begin{aligned}
+n &= \frac{\sin i}{\sin r}\\
+\sin r &= \frac{\sin60^\circ}{1{,}50} = 0{,}5774\\
+r &= 35{,}26^\circ
+\end{aligned}" />
+
+## Sudut di permukaan sisi
+
+Ikuti sinar melewati balok berikut. Perhatikan kedua garis normal dan sudut siku-siku di antaranya.
 
 <MathVisual
   title={<>Sinar di dalam balok kaca</>}
@@ -61,16 +63,46 @@ Ikuti sinar itu melewati balok. Kedua garis normal saling tegak lurus, jadi sudu
   }}
 />
 
+Permukaan sisi tegak lurus permukaan atas, jadi **kedua garis normal juga saling tegak lurus**. Sudut datang di permukaan sisi adalah sisa <InlineMath math="90^\circ" /> setelah dikurangi sudut bias.
+
 <BlockMath math="\begin{aligned}
-\sin r&=\frac{\sin60^\circ}{1{,}50}=0{,}577\ \Rightarrow\ r\approx35{,}3^\circ\\
-i_2&=90^\circ-35{,}3^\circ\approx54{,}7^\circ\\
-\sin c&=\frac1{1{,}50}\ \Rightarrow\ c\approx41{,}8^\circ
+i_2 &= 90^\circ-35{,}26^\circ = 54{,}74^\circ\approx55^\circ\\
+\sin c &= \frac1{1{,}50} = 0{,}6667\\
+c &= 41{,}81^\circ
 \end{aligned}" />
 
-Sinar datang dari kaca menuju udara dengan <InlineMath math="i_2\approx55^\circ" />, lebih besar dari sudut kritis <InlineMath math="41{,}8^\circ" />. Jadi, terjadi pemantulan internal total di permukaan sisi.
+Sinar bergerak dari kaca ke udara dengan sudut sekitar <InlineMath math="55^\circ" />, yang **lebih besar dari sudut kritis** sekitar <InlineMath math="42^\circ" />, jadi terjadi pemantulan internal total.
 
-# Mengapa pilihan lain salah
+## Setiap sudut datang di lab
 
-- <InlineMath math="35^\circ" /> adalah sudut bias di permukaan atas, bukan sudut datang di permukaan sisi, karena **normal kedua permukaan saling tegak lurus**.
-- Sinar tidak keluar dengan sudut <InlineMath math="60^\circ" />, karena sisi blok tidak sejajar dengan sinar mula-mula dan sudut datangnya melewati sudut kritis.
-- <InlineMath math="30^\circ" /> lebih kecil dari sudut kritis, jadi kalau sudutnya memang <InlineMath math="30^\circ" />, sinar justru akan keluar.
+Ubah sudut datang di lab dan perhatikan apa yang terjadi di permukaan sisi setiap kali.
+
+<GlassBlockLab
+  title={<>Sinar menembus balok kaca</>}
+  description={<>Seberkas sinar mengenai sisi atas balok kaca berindeks bias <InlineMath math="1{,}50" />.</>}
+  labels={{
+    critical: <>Sudut kritis <InlineMath math="c" /></>,
+    incidence: <>Sudut datang <InlineMath math="i" /></>,
+    incidenceName: "Sudut datang",
+    next: <>Sudut di sisi tegak</>,
+    outcome: <>Di sisi tegak</>,
+    reflected: <>Pemantulan sempurna</>,
+    refracted: <>Keluar dari kaca</>,
+    refraction: <>Sudut bias <InlineMath math="r" /></>,
+    viewLabel: "Sinar menembus balok kaca",
+  }}
+  incidence={60}
+  index={1.5}
+/>
+
+Bahkan saat sinar hampir menyusur permukaan atas, sudut biasnya tidak bisa melebihi <InlineMath math="41{,}8^\circ" />, jadi permukaan sisi selalu dikenai dengan sudut lebih dari <InlineMath math="48^\circ" />. **Sinar dipantulkan kembali ke dalam kaca untuk setiap sudut datang**, bukan hanya untuk <InlineMath math="60^\circ" />.
+
+## Pilihan yang memakai garis normal yang salah
+
+- Sudut sekitar <InlineMath math="35^\circ" /> adalah sudut bias di permukaan atas, bukan sudut datang di permukaan sisi, karena **garis normal kedua permukaan saling tegak lurus**.
+- Keluar dengan sudut <InlineMath math="60^\circ" /> menganggap permukaan sisi sejajar dengan permukaan atas, seperti sinar yang menembus balok lurus, padahal di sini kedua permukaan bertemu pada sudut siku-siku.
+- Sudut sekitar <InlineMath math="30^\circ" /> mengurangkan sudut di udara dari <InlineMath math="90^\circ" />, dan sudut sekecil itu justru membiarkan sinar keluar, bukan terpantul.
+
+# Jawaban
+
+Di permukaan sisi, sinar datang dengan sudut sekitar <InlineMath math="55^\circ" /> terhadap garis normal, melebihi sudut kritis, jadi **terjadi pemantulan internal total**.

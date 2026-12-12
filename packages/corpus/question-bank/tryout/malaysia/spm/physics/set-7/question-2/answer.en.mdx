@@ -1,14 +1,68 @@
-# The gradient of the log graph is the power
+# Given
 
-Taking lg of <InlineMath math="t=kd^{\,n}" /> gives <InlineMath math="\lg t=\lg k+n\lg d" />, a straight line whose **gradient is the power <InlineMath math="n" />**. The end points give <InlineMath math="(1.000-2.505)\div(0.903-0.301)=-2.50" />. Dividing the other way round, <InlineMath math="\Delta\lg d\div\Delta\lg t" />, gives <InlineMath math="-0.40" />, and that slip then sends the <InlineMath math="5.0\text{ mm}" /> time out to about <InlineMath math="220\text{ s}" />.
+The emptying time follows the rule below, where <InlineMath math="k" /> and <InlineMath math="n" /> are constants.
 
-# Scaling to the wider hole
+<BlockMath math="t=kd^{\,n}" />
 
-The first point is the <InlineMath math="2.0\text{ mm}" /> hole, <InlineMath math="10^{2.505}=320\text{ s}" />. A <InlineMath math="5.0\text{ mm}" /> hole is <InlineMath math="2.5" /> times as wide, so its time is <InlineMath math="320" /> divided by <InlineMath math="2.5^{2.5}=9.88" />, **about <InlineMath math="32\text{ s}" />**.
+The graph of lg <InlineMath math="(t/\text{s})" /> against lg <InlineMath math="(d/\text{mm})" /> is **a straight line** through these three points.
 
-# Two small holes against one bigger hole
+| lg (d/mm) | <InlineMath math="0.301" /> | <InlineMath math="0.602" /> | <InlineMath math="0.903" /> |
+| --- | --- | --- | --- |
+| lg (t/s) | <InlineMath math="2.505" /> | <InlineMath math="1.753" /> | <InlineMath math="1.000" /> |
 
-With two <InlineMath math="4.0\text{ mm}" /> holes, **the flow rates add, the times do not**. Each hole alone needs <InlineMath math="56.6\text{ s}" />, so together they pour twice as fast and empty the funnel in <InlineMath math="28.3\text{ s}" />. One hole does that only if its time is halved, so its diameter must grow by <InlineMath math="2^{1/2.5}=1.32" />, to <InlineMath math="5.3\text{ mm}" />.
+The funnel holds <InlineMath math="0.40\text{ kg}" /> of sand, and with two holes **each hole passes sand at its own single-hole rate**.
+
+# Asked
+
+The power <InlineMath math="n" />, the emptying time through one <InlineMath math="5.0\text{ mm}" /> hole, the diameter of one hole that matches two <InlineMath math="4.0\text{ mm}" /> holes, and the mass flow rate through it.
+
+# Solution
+
+Open a second checkout lane in a busy shop and the queue clears in half the time. Each lane keeps its own pace, so **the rates add** while the times do not. Two holes in a funnel work the same way.
+
+> Taking lg of a power law turns it into a straight line whose gradient is the power, so read the gradient as the change in lg t over the change in lg d.
+
+## The gradient gives the power
+
+Taking lg of both sides turns the rule into a straight line in lg <InlineMath math="t" /> and lg <InlineMath math="d" />.
+
+<BlockMath math="\lg t=\lg k+n\lg d" />
+
+Its **gradient is the power <InlineMath math="n" />**, so use the two end points of the line.
+
+<BlockMath math="\begin{aligned}
+n&=\frac{1.000-2.505}{0.903-0.301}\\
+&=\frac{-1.505}{0.602}=-2.50
+\end{aligned}" />
+
+## Time through the wider hole
+
+The first point, lg <InlineMath math="d=0.301" />, is the **<InlineMath math="2.0\text{ mm}" /> hole**. A <InlineMath math="5.0\text{ mm}" /> hole is <InlineMath math="2.5" /> times as wide, and the time scales with the diameter to the power <InlineMath math="-2.5" />.
+
+<BlockMath math="\begin{aligned}
+t_{2.0}&=10^{2.505}=320\text{ s}\\
+t_{5.0}&=320\times2.5^{-2.5}=\frac{320}{9.88}\\
+&=32.4\text{ s}\approx32\text{ s}
+\end{aligned}" />
+
+## Two small holes against one bigger hole
+
+With two <InlineMath math="4.0\text{ mm}" /> holes, **the flow rates add, the times do not**. One <InlineMath math="4.0\text{ mm}" /> hole alone sits at lg <InlineMath math="t=1.753" />, and two of them pour twice as fast.
+
+<BlockMath math="\begin{aligned}
+t_{4.0}&=10^{1.753}=56.6\text{ s}\\
+t_{\text{two holes}}&=\tfrac12(56.6)=28.3\text{ s}
+\end{aligned}" />
+
+A single hole must halve the time of one <InlineMath math="4.0\text{ mm}" /> hole, so its diameter to the power <InlineMath math="2.5" /> must double.
+
+<BlockMath math="\begin{aligned}
+\left(\frac{d}{4.0}\right)^{2.5}&=2\\
+d&=4.0\times2^{1/2.5}=4.0\times1.320\\
+&=5.28\text{ mm}\approx5.3\text{ mm}
+\end{aligned}" />
+
+The chart below compares the emptying times of four hole set-ups. Look for the two bars of equal height.
 
 <Chart
   title={<>Time to empty the funnel for each set of holes</>}
@@ -21,15 +75,23 @@ With two <InlineMath math="4.0\text{ mm}" /> holes, **the flow rates add, the ti
   valueLabel="Time (s)"
 />
 
-Doubling the area instead, a factor <InlineMath math="\sqrt2" /> to <InlineMath math="5.7\text{ mm}" />, assumes the flow grows with the area. The graph says the time falls as <InlineMath math="d^{2.5}" />, faster than <InlineMath math="d^{2}" />, so a smaller step in diameter is enough.
+Two <InlineMath math="4.0\text{ mm}" /> holes and one <InlineMath math="5.3\text{ mm}" /> hole give bars of the same height, **<InlineMath math="28.3\text{ s}" /> each**, while one <InlineMath math="5.0\text{ mm}" /> hole still takes a little longer.
 
-# How fast the sand pours through it
+## The mass flow rate through that hole
 
-That hole lets <InlineMath math="0.40\text{ kg}" /> through in <InlineMath math="28.3\text{ s}" />, **twice the rate of one small hole**.
+That hole lets the whole <InlineMath math="0.40\text{ kg}" /> through in <InlineMath math="28.3\text{ s}" />, **twice the rate of one small hole**.
 
 <BlockMath math="\begin{aligned}
-n&=\frac{1.000-2.505}{0.903-0.301}=-2.50,\qquad t_{5.0}=320\times2.5^{-2.5}=32\text{ s}\\
-t_{2\times4.0}&=\tfrac12\times56.6=28.3\text{ s},\quad d=4.0\times2^{1/2.5}=5.3\text{ mm},\quad \frac{0.40\text{ kg}}{28.3\text{ s}}=14\text{ g s}^{-1}
+\text{rate}&=\frac{0.40\text{ kg}}{28.3\text{ s}}=0.0141\text{ kg s}^{-1}\\
+&\approx14\text{ g s}^{-1}
 \end{aligned}" />
 
-Quoting <InlineMath math="7.1\text{ g s}^{-1}" /> gives the rate of just one of the two small holes.
+## Choices built on a flipped gradient or a doubled area
+
+- <InlineMath math="n=-0.40" /> with <InlineMath math="220\text{ s}" />, <InlineMath math="23\text{ mm}" /> and <InlineMath math="3.3\text{ g s}^{-1}" /> **divides the change in lg d by the change in lg t**, and every later value inherits that slip.
+- <InlineMath math="5.7\text{ mm}" /> doubles the hole area as if the flow grew with the area, although the graph shows the time falls faster, as the diameter to the power <InlineMath math="2.5" />.
+- <InlineMath math="7.1\text{ g s}^{-1}" /> is the rate of only one of the two <InlineMath math="4.0\text{ mm}" /> holes, not of the single hole that matches both.
+
+# Answer
+
+The graph gives **<InlineMath math="n=-2.5" /> and <InlineMath math="32\text{ s}" /> through one <InlineMath math="5.0\text{ mm}" /> hole**, and two <InlineMath math="4.0\text{ mm}" /> holes are matched by **one <InlineMath math="5.3\text{ mm}" /> hole passing <InlineMath math="14\text{ g s}^{-1}" />**.

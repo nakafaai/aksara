@@ -1,0 +1,180 @@
+export const metadata = {
+  title: "Neuron dan Sinaps",
+  description:
+    "Ikuti isyarat dari reseptor ke efektor, bandingkan tiga jenis neuron, kira masa perjalanan impuls dalam akson, dan uji empat bahan kimia di sinaps.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Koordinasi dan Gerak Balas dalam Manusia",
+};
+
+## Dari Rangsangan ke Gerak Balas
+
+Sentuh periuk panas dan tanganmu tersentak menjauh sebelum rasa sakit terasa. Setiap gerak balas seperti ini mengikut satu rantai: **rangsangan, reseptor, pusat koordinasi, efektor, gerak balas**. Reseptor mengesan perubahan, otak atau saraf tunjang memutuskan tindakan, dan efektor seperti otot atau kelenjar melaksanakannya.
+
+Dua sistem membawa mesej ini. **Sistem saraf** menghantar impuls elektrik di sepanjang saraf dalam beberapa milisaat. Pusat kawalannya, **sistem saraf pusat**, terdiri daripada otak dan saraf tunjang. **Sistem saraf periferi** terdiri daripada saraf kranium dan saraf spina yang menghubungkannya dengan setiap reseptor dan efektor.
+
+Sistem kedua, hormon dalam darah, bertindak lebih perlahan tetapi lebih lama. Sistem itu dibincangkan dalam [hormon dan kelenjar endokrin](/ms/subjek/biologi/koordinasi/hormon-dan-kelenjar-endokrin), manakala jalan pintas yang menarik tanganmu dari periuk dibincangkan dalam [refleks dan masa tindak balas](/ms/subjek/biologi/koordinasi/refleks-dan-masa-tindak-balas).
+
+## Tiga Jenis Neuron
+
+**Neuron** ialah sel saraf yang membawa impuls. Tiga jenisnya berbeza dari segi arah impuls yang dibawa:
+
+| Neuron | Arah impuls | Lokasi |
+| :--- | :--- | :--- |
+| Neuron aferen | Dari reseptor ke sistem saraf pusat | Badan sel di luar saraf tunjang |
+| Neuron perantaraan | Di dalam sistem saraf pusat | Otak dan saraf tunjang |
+| Neuron eferen | Dari sistem saraf pusat ke efektor | Badan sel di dalam saraf tunjang |
+
+Setiap neuron mempunyai **dendrit** yang menerima isyarat, **badan sel** yang mengandungi nukleus, dan **akson** panjang yang membawa impuls keluar. Banyak akson diselaputi **salut mielin** berlemak dengan celah kecil yang dipanggil nodus Ranvier. Salut ini menebat akson, dan ini mengubah kelajuan impuls.
+
+## Kelajuan Impuls Saraf
+
+Impuls ialah gelombang perubahan elektrik yang bergerak di sepanjang membran akson. Kelajuannya bergantung pada **dua ciri akson**, iaitu salut mielin dan lebar akson, dan kedua-duanya paling penting dalam saraf panjang seperti saraf di kakimu.
+
+> Mielin tidak menjadikan impuls lebih kuat. Mielin menjadikannya lebih laju, kerana impuls melompat antara nodus Ranvier dan tidak perlu melalui setiap bahagian membran.
+
+### Mielin dan Nodus
+
+Dalam model berikut, impuls bergerak satu meter di sepanjang dua gentian yang sama lebar, satu dengan **salut mielin** dan satu tanpanya. Mulakan kedua-duanya dan lihat impuls mana yang tiba dahulu.
+
+<NeuronImpulseLab
+  title={<>Perbandingan Impuls dalam Akson Bermielin dan Tanpa Mielin</>}
+  description={
+    <>
+      Impuls bergerak <InlineMath math="1.0\text{ m}" /> melalui dua gentian
+      berdiameter <InlineMath math="10\ \mu\text{m}" />, satu bermielin dan satu
+      tanpa mielin.
+    </>
+  }
+  fibres={[
+    { diameter: 10, myelinated: true, name: "Bermielin" },
+    { diameter: 10, myelinated: false, name: "Tanpa mielin" },
+  ]}
+  labels={{
+    fibre: "Gentian saraf",
+    parts: {
+      axon: "Akson",
+      dendrite: "Dendrit",
+      myelin: "Salut mielin",
+      node: "Nodus Ranvier",
+      soma: "Badan sel",
+      terminal: "Hujung akson",
+    },
+    potential: <>Keupayaan membran</>,
+    speed: <>Kelajuan impuls</>,
+    time: <>Masa merentas satu meter</>,
+    view: "Neuron motor dengan dendrit, badan sel, salut mielin, dan hujung akson",
+  }}
+  length={1}
+/>
+
+Kedua-dua gentian selebar <InlineMath math="10\ \mu\text{m}" />, tetapi gentian bermielin membawa impuls sejauh <InlineMath math="1.0\text{ m}" /> dalam <InlineMath math="0.017\text{ s}" />, manakala gentian tanpa mielin memerlukan <InlineMath math="0.29\text{ s}" />. **Mielin menjadikan impuls kira-kira tujuh belas kali lebih laju** pada lebar yang sama.
+
+### Akson Lebar Lebih Laju
+
+**Lebar akson** juga penting. Graf berikut menunjukkan kelajuan impuls melawan diameter akson bagi kedua-dua jenis gentian. Gerakkan penanda dan bandingkan kedua-dua kelajuan pada setiap lebar.
+
+<MathVisual
+  title={<>Kelajuan Impuls dalam Akson Bermielin dan Tanpa Mielin</>}
+  description={
+    <>
+      Kelajuan dalam unit <InlineMath math="10\text{ m s}^{-1}" /> terhadap
+      diameter <InlineMath math="d" /> dalam mikrometer:{" "}
+      <InlineMath math="0.6d" /> bermielin dan{" "}
+      <InlineMath math="0.11\sqrt{d}" /> tanpa mielin.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 20 }, y: { min: 0, max: 12.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "d", min: 1, max: 20, value: 10, step: 0.5, label: "d" },
+    ],
+    objects: [
+      { id: "myelinated", kind: "function", appearance: "primary", formula: "0.6x", domain: { min: 0, max: 20 } },
+      { id: "unmyelinated", kind: "function", appearance: "secondary", formula: "0.11sqrt(x)", domain: { min: 0, max: 20 } },
+      { id: "now", kind: "marker", x: "d", y: "0.6d", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "myelinated", formula: "6d" },
+      { key: "unmyelinated", formula: "1.1sqrt(d)" },
+    ],
+  }}
+  labels={{
+    d: <>Diameter akson <InlineMath math="d" /> dalam mikrometer</>,
+    myelinated: <>Kelajuan dalam akson bermielin dalam m/s</>,
+    unmyelinated: <>Kelajuan dalam akson tanpa mielin dalam m/s</>,
+  }}
+/>
+
+Garis akson bermielin naik dengan curam, manakala lengkung akson tanpa mielin kekal rendah. Akson motor bermielin yang tebal menghantar impuls pada kira-kira <InlineMath math="80\text{ m s}^{-1}" />, jadi isyarat dari saraf tunjang ke otot kaki sejauh <InlineMath math="0.80\text{ m}" /> hanya memerlukan:
+
+<BlockMath math="t = \frac{d}{v} = \frac{0.80\text{ m}}{80\text{ m s}^{-1}} = 0.010\text{ s} = 10\text{ ms}" />
+
+Tanpa mielin, perjalanan yang sama mengambil lebih daripada satu persepuluh saat. Itulah sebabnya saraf panjang ke anggota badan **tebal dan bermielin**, kerana setiap milisaat penting untuk keseimbangan dan mengelak bahaya.
+
+## Merentas Sinaps
+
+Neuron tidak bersentuhan antara satu sama lain. **Sinaps** ialah simpang antara dua neuron yang dipisahkan oleh celah sempit yang dipanggil celah sinaps. Impuls elektrik tidak dapat merentas celah ini, jadi isyarat merentasinya dalam bentuk bahan kimia:
+
+1. Impuls tiba di bintil prasinaps dan membuka saluran kalsium.
+2. Ion kalsium menyebabkan **vesikel** bergabung dengan membran dan membebaskan asetilkolina ke dalam celah.
+3. Asetilkolina meresap merentas celah dan terikat pada reseptor neuron seterusnya.
+4. Ikatan ini mencetuskan impuls baharu dalam neuron pascasinaps.
+5. Enzim asetilkolinesterase menguraikan asetilkolina supaya isyarat berhenti dengan kemas.
+
+Neurotransmiter hanya dibebaskan di sebelah prasinaps, manakala reseptornya hanya terdapat di sebelah pascasinaps. Jadi **impuls merentas sinaps dalam satu arah sahaja**, supaya isyarat sentiasa mengalir ke arah yang betul dalam sistem saraf.
+
+## Bahan Kimia di Sinaps
+
+Banyak dadah dan racun bertindak di sinaps dengan mengubah salah satu daripada lima langkah tadi. Dalam model berikut, tetapkan kadar impuls, kemudian tambah setiap **bahan kimia** secara bergilir dan perhatikan asetilkolina dalam celah serta gerak balas neuron seterusnya.
+
+<SynapseLab
+  title={<>Penghantaran Sinaps Kolinergik dan Kesan Bahan Kimia</>}
+  description={
+    <>
+      Ubah kadar impuls dan tambah nikotina, kurare, organofosfat, atau toksin
+      botulinum untuk melihat kesannya terhadap isyarat asetilkolina dan gerak
+      balas neuron seterusnya.
+    </>
+  }
+  drugs={["nicotine", "curare", "organophosphate", "botulinum"]}
+  labels={{
+    drug: "Bahan kimia",
+    drugs: {
+      botulinum: "Toksin botulinum",
+      curare: "Kurare",
+      nicotine: "Nikotina",
+      organophosphate: "Organofosfat",
+    },
+    fires: <>Mencetus impuls baharu</>,
+    none: "Tiada bahan",
+    parts: {
+      channel: <>Saluran kalsium</>,
+      cleft: <>Celah sinaps</>,
+      enzyme: <>Asetilkolinesterase</>,
+      mitochondrion: <>Mitokondrion</>,
+      receptor: <>Reseptor asetilkolina</>,
+      transporter: <>Pengangkut kolina</>,
+      vesicle: <>Vesikel sinaps</>,
+    },
+    potential: <>Keupayaan pascasinaps</>,
+    rate: "Impuls sesaat",
+    response: <>Gerak balas pascasinaps</>,
+    rests: <>Kekal rehat</>,
+    transmitter: <>Asetilkolina di celah</>,
+    view: "Sinaps kolinergik antara bintil prasinaps dengan membran pascasinaps",
+  }}
+/>
+
+Setiap bahan kimia **menyasarkan langkah yang berbeza**:
+
+| Bahan kimia | Langkah yang diubah | Kesan |
+| :--- | :--- | :--- |
+| Nikotina | Terikat pada reseptor asetilkolina menggantikan neurotransmiter | Neuron seterusnya lebih mudah mencetuskan impuls |
+| Kurare | Menyekat reseptor asetilkolina | Tiada impuls baharu, jadi otot menjadi lembik |
+| Organofosfat | Menghentikan tindakan asetilkolinesterase | Asetilkolina terkumpul dan otot terus mengecut |
+| Toksin botulinum | Menghalang vesikel membebaskan asetilkolina | Tiada apa yang merentas celah, jadi otot lumpuh |
+
+Sesetengah racun perosak mengandungi organofosfat, sebab itu pekerja ladang memakai sarung tangan dan pelitup muka semasa menyemburnya. Dos yang kecil pun sudah boleh mengganggu sinaps pada otot pernafasan.

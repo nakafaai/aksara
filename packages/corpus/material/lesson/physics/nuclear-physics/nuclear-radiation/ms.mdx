@@ -1,0 +1,94 @@
+export const metadata = {
+  title: "Sinaran Radioaktif dan Persamaan Reputan",
+  description:
+    "Bandingkan sinaran alfa, beta dan gama, seimbangkan persamaan reputan, ukur sinaran latar, dan kendalikan sumber radioaktif dengan selamat.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Fizik Nuklear",
+};
+
+## Spontan dan Rawak
+
+Nukleus yang tidak stabil boleh berubah menjadi nukleus yang lebih stabil dengan memancarkan sinaran. **Reputan radioaktif** ini berlaku secara spontan dan rawak. Tiada sesiapa boleh meramal nukleus mana yang mereput seterusnya, dan pemanasan, tekanan atau tindak balas kimia tidak dapat mempercepatkannya. Sinaran juga keluar dari nukleus ke arah yang rawak.
+
+Henri Becquerel menemui fenomena ini pada tahun <InlineMath math="1896" />, apabila garam uranium menghitamkan plat foto yang dibalut rapat.
+
+Nukleus biasanya tidak stabil kerana mempunyai **terlalu banyak neutron** atau memang terlalu berat. Setiap reputan menggerakkan nukleus ke arah gabungan proton dan neutron yang lebih stabil.
+
+## Tiga Jenis Pancaran
+
+Nukleus radioaktif memancarkan tiga jenis sinaran utama. Ketiga-tiganya berbeza dari segi binaannya, sekuat mana ia mengionkan atom yang dilalui, dan sejauh mana ia menembusi jirim:
+
+- **Zarah alfa** ialah nukleus helium bercas <InlineMath math="+2" />. Kuasa pengionannya kuat dan ia dihentikan oleh kertas atau beberapa sentimeter udara.
+- **Zarah beta** ialah elektron laju bercas <InlineMath math="-1" />. Kuasa pengionannya sederhana dan ia dihentikan oleh aluminium setebal beberapa milimeter.
+- **Sinar gama** ialah gelombang elektromagnet tanpa cas. Kuasa pengionannya lemah dan ia hanya dikurangkan oleh plumbum atau konkrit yang tebal.
+
+### Mengion dan Menembusi
+
+Zarah alfa membawa cas dan tenaga kinetik yang besar, jadi ia menanggalkan elektron daripada banyak atom dan cepat kehilangan tenaganya. Sinar gama jarang berinteraksi, jadi **kuasa penembusannya jauh**. Kepingan plumbum mengurangkan keamatan gama kepada separuh bagi setiap ketebalan separuh nilai, seperti yang ditunjukkan oleh graf di bawah.
+
+<MathVisual
+  title={<>Sinar Gama Menembusi Plumbum</>}
+  description={
+    <>
+      Peratusan sinar gama yang menembusi kepingan plumbum setebal{" "}
+      <InlineMath math="x" /> cm bagi ketebalan separuh nilai yang dipilih.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 6.5 }, y: { min: 0, max: 105 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "d", min: 0.5, max: 2, value: 1.2, step: 0.1, label: "d" },
+      { name: "s", min: 0, max: 6, value: 3.6, step: 0.2, label: "s" },
+    ],
+    objects: [
+      { id: "curve", kind: "function", appearance: "primary", formula: "100*0.5^(x/d)", domain: { min: 0, max: 6 } },
+      { id: "now", kind: "marker", x: "s", y: "100*0.5^(s/d)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "passing", formula: "100*0.5^(s/d)" },
+      { key: "halvings", formula: "s/d" },
+    ],
+  }}
+  labels={{
+    d: <>Ketebalan separuh nilai dalam cm</>,
+    s: <>Ketebalan plumbum dalam cm</>,
+    passing: <>Peratusan yang menembusi</>,
+    halvings: <>Bilangan pengurangan separuh</>,
+  }}
+/>
+
+Dengan ketebalan separuh nilai <InlineMath math="1.2\text{ cm}" />, plumbum setebal <InlineMath math="3.6\text{ cm}" /> hanya membenarkan <InlineMath math="12.5\%" /> sinar gama melaluinya. Keamatannya **tidak pernah mencapai sifar**, sebab itu sumber gama memerlukan perisai yang tebal.
+
+### Terpesong dalam Medan
+
+Medan elektrik dan medan magnet menolak zarah bercas ke sisi. Zarah alfa dan beta terpesong ke **arah bertentangan** kerana tanda casnya bertentangan. Zarah beta terpesong dengan lebih tajam kerana ribuan kali lebih ringan. Sinar gama tidak bercas dan melalui secara lurus. Arah dan magnitud pesongan ini membantu saintis mengenal pasti jenis sinaran daripada suatu sumber.
+
+## Menulis Persamaan Reputan
+
+Setiap persamaan reputan mengekalkan **nombor nukleon** pada baris atas dan **nombor proton** pada baris bawah.
+
+Dalam reputan alfa, nombor nukleon berkurang <InlineMath math="4" /> dan nombor proton berkurang <InlineMath math="2" />. Dalam reputan beta, satu neutron berubah menjadi proton dan elektron, jadi nombor proton bertambah <InlineMath math="1" />:
+
+<MathContainer>
+<BlockMath math="{}^{226}_{88}\mathrm{Ra} \rightarrow {}^{222}_{86}\mathrm{Rn} + {}^{4}_{2}\mathrm{He}" />
+<BlockMath math="{}^{14}_{6}\mathrm{C} \rightarrow {}^{14}_{7}\mathrm{N} + {}^{0}_{-1}e" />
+</MathContainer>
+
+Reputan alfa dan beta kedua-duanya menukar nukleus menjadi **unsur lain**. Pancaran gama hanya membebaskan tenaga lebihan daripada nukleus yang teruja, jadi kedua-dua nombor tidak berubah.
+
+## Mengesan Sinaran
+
+**Tiub Geiger-Muller** yang disambung kepada pembilang mengesan sinaran mengion dan memaparkan kadar bilangan dalam bilangan per saat atau per minit.
+
+Walaupun tiada sumber berhampiran, pembilang tetap berbunyi kerana **sinaran latar**. Sumber utamanya ialah gas radon di udara, batuan dan bangunan, makanan dan minuman, serta sinar kosmik dari angkasa lepas. Untuk mendapatkan kadar bilangan sumber sahaja, ukur sinaran latar dahulu dan tolakkannya.
+
+## Kekal Selamat
+
+Sinaran mengion boleh membunuh sel, menyebabkan **mutasi** dan mencetuskan kanser. Pekerja mengendalikan sumber dengan penyepit panjang, menyimpannya dalam kotak berlapik plumbum, dan tidak pernah menghalakannya kepada orang.
+
+Pendedahan berkurang apabila kamu **memendekkan masa** berhampiran sumber, **menambah jarak** daripadanya, dan meletakkan **perisai** antara sumber dengan badan. Sumber alfa paling berbahaya apabila masuk ke dalam badan, contohnya apabila gas radon tersedut, kerana pengionannya yang kuat merosakkan sel di sekitarnya.
+
+> Masa yang singkat, jarak yang jauh dan perisai yang sesuai ialah tiga cara mengurangkan dos daripada sebarang sumber radioaktif.

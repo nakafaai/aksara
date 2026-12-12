@@ -1,0 +1,135 @@
+export const metadata = {
+  title: "pH und Säurestärke von Lösungen",
+  description:
+    "Berechne pH und pOH aus Ionenkonzentrationen, versteh, warum eine pH-Einheit einen Faktor zehn bedeutet, und unterscheide starke von konzentrierten Säuren und Laugen.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Säuren, Basen und Salze",
+};
+
+## Wasserstoffionen als Zahl
+
+Der pH-Wert einer Lösung ist eine Zahl, die ihre Wasserstoff-Ionen zählt. Je mehr <InlineMath math="\mathrm{H^+}" />-Ionen in jedem Liter stecken, desto **niedriger** ist der pH-Wert. Bei <InlineMath math="25\ {}^\circ\text{C}" /> folgt der genaue Wert direkt aus der Konzentration der Wasserstoff-Ionen:
+
+<BlockMath math="\mathrm{pH} = -\lg c(\mathrm{H^+})" />
+
+Bei einer Lauge berechnest du zuerst den **pOH-Wert** aus der Hydroxid-Konzentration. Wasser hält das Produkt seiner beiden Ionenkonzentrationen bei <InlineMath math="25\ {}^\circ\text{C}" /> auf <InlineMath math="1{,}0 \cdot 10^{-14}" /> fest, deshalb ergeben pH und pOH zusammen immer <InlineMath math="14" />:
+
+<MathContainer>
+<BlockMath math="\mathrm{pOH} = -\lg c(\mathrm{OH^-})" />
+<BlockMath math="\mathrm{pH} + \mathrm{pOH} = 14" />
+</MathContainer>
+
+## Zehnfache Änderung pro Stufe
+
+Weil die pH-Skala **logarithmisch** aufgebaut ist, steckt hinter jedem einzelnen Schritt eine große Änderung der Ionenzahl. Sinkt die <InlineMath math="\mathrm{H^+}" />-Konzentration auf **ein Zehntel**, steigt der pH-Wert nur um **eine Einheit**.
+
+Was passiert also mit dem pH-Wert, wenn du Salzsäure mit <InlineMath math="0{,}1\ \text{mol/L}" /> immer weiter verdünnst? Beweg den Regler für den Verdünnungsfaktor und beobachte, wie rasch die Kurve abflacht.
+
+<MathVisual
+  title={<>pH-Wert von Salzsäure beim Verdünnen</>}
+  description={
+    <>
+      Salzsäure mit <InlineMath math="0{,}1\ \text{mol/L}" /> wird{" "}
+      <InlineMath math="d" />-fach verdünnt und folgt der logarithmischen Kurve,
+      sodass zehnfaches Verdünnen den pH-Wert von <InlineMath math="1" /> auf{" "}
+      <InlineMath math="2" /> hebt.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10.5 }, y: { min: 0, max: 3 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "d", min: 1, max: 10, value: 4, step: 0.5, label: "d" },
+    ],
+    objects: [
+      { id: "curve", kind: "function", appearance: "primary", formula: "1 + log_10(x)", domain: { min: 1, max: 10 } },
+      { id: "start", kind: "point", appearance: "secondary", at: { x: 1, y: 1 } },
+      { id: "tenfold", kind: "point", appearance: "answer", at: { x: 10, y: 2 } },
+      { id: "now", kind: "marker", x: "d", y: "1 + log_10(d)", appearance: "warning" },
+    ],
+    labels: [
+      { key: "start", objectId: "start", at: { x: 1, y: 1 }, placement: "below-right" },
+      { key: "tenfold", objectId: "tenfold", at: { x: 10, y: 2 }, placement: "above-left" },
+    ],
+    readouts: [
+      { key: "concentration", formula: "0.1 / d" },
+      { key: "ph", formula: "1 + log_10(d)" },
+    ],
+  }}
+  labels={{
+    d: <>Verdünnungsfaktor <InlineMath math="d" /></>,
+    start: <InlineMath math="\mathrm{pH}\ 1" />,
+    tenfold: <InlineMath math="\mathrm{pH}\ 2" />,
+    concentration: <><InlineMath math="c(\mathrm{H^+})" /> in <InlineMath math="\text{mol/L}" /></>,
+    ph: <>pH-Wert</>,
+  }}
+/>
+
+Schau zu, wie der Punkt am Anfang steil klettert und sich gegen <InlineMath math="d = 10" /> kaum noch bewegt. Deshalb ist eine Lösung bei <InlineMath math="\mathrm{pH}\ 2" /> **nicht** doppelt so sauer wie eine bei <InlineMath math="\mathrm{pH}\ 4" />. Zwei pH-Einheiten bedeuten die **hundertfache** Konzentration an Wasserstoff-Ionen:
+
+<BlockMath math="\frac{10^{-2}}{10^{-4}} = 100" />
+
+Prüf diese Regel kurz an Salzsäure mit <InlineMath math="0{,}01\ \text{mol/L}" />. Da Salzsäure eine starke einprotonige Säure ist, beträgt <InlineMath math="c(\mathrm{H^+})" /> genau <InlineMath math="0{,}01\ \text{mol/L}" />, zehnmal verdünnter als <InlineMath math="0{,}1\ \text{mol/L}" />:
+
+<BlockMath math="\mathrm{pH} = -\lg(0{,}01) = -\lg(10^{-2}) = 2" />
+
+Die Verdünnungsregel passt sofort. Zehnmal weniger Konzentration hebt den pH-Wert genau um eine Einheit von <InlineMath math="1" /> auf <InlineMath math="2" />.
+
+## Stark heißt nicht konzentriert
+
+Zwei Wörter werden in der Chemie besonders oft verwechselt, **stark** und **konzentriert**. Die **Stärke** beschreibt, wie vollständig eine Säure oder Lauge in Wasser **protolysiert**, während die **Konzentration** angibt, wie viel gelöster Stoff in einem Liter steckt.
+
+> Stark oder schwach sagt, wie vollständig ein Stoff protolysiert, konzentriert oder verdünnt sagt, wie viel davon gelöst ist. Selbst hochkonzentrierte Essigsäure bleibt eine schwache Säure.
+
+### Der Protolysegrad
+
+Eine **starke Säure** wie Salzsäure zerfällt vollständig in Ionen, sodass jedes gelöste Molekül ein <InlineMath math="\mathrm{H^+}" />-Ion liefert. Eine **schwache Säure** wie Essigsäure protolysiert nur teilweise, und die meisten Moleküle bleiben im Gleichgewicht unzerlegt:
+
+<BlockMath math="\mathrm{CH_3COOH} \rightleftharpoons \mathrm{CH_3COO^-} + \mathrm{H^+}" />
+
+In Essigsäure mit <InlineMath math="0{,}1\ \text{mol/L}" /> hat zu jedem Zeitpunkt nur etwa eines von <InlineMath math="75" /> Molekülen sein Proton abgegeben. Ebenso ist Natronlauge eine **starke Lauge**, während Ammoniakwasser eine **schwache Lauge** bildet.
+
+### Vier Lösungen verglichen
+
+Haben vier Lösungen exakt dieselbe Konzentration von <InlineMath math="0{,}1\ \text{mol/L}" /> bei <InlineMath math="25\ {}^\circ\text{C}" />, stimmen dann auch ihre pH-Werte überein? Vergleich sie unten.
+
+<Chart
+  title={<>pH-Werte starker und schwacher Säuren und Laugen</>}
+  bars="apart"
+  categories={["Salzsäure", "Essigsäure", "Ammoniakwasser", "Natronlauge"]}
+  series={[
+    {
+      label: "pH-Wert",
+      mark: "bar",
+      values: [1, -Math.log10(Math.sqrt(1.8e-5 * 0.1)), 14 + Math.log10(Math.sqrt(1.8e-5 * 0.1)), 13],
+    },
+  ]}
+  valueLabel="pH"
+  valueRange={{ min: 0, max: 14 }}
+  description={
+    <>
+      Vier Lösungen mit gleicher Konzentration <InlineMath math="0{,}1\ \text{mol/L}" />{" "}
+      erreichen ganz verschiedene pH-Werte, weil sie unterschiedlich stark
+      protolysieren.
+    </>
+  }
+/>
+
+Trotz gleicher Konzentration liegt Salzsäure bei <InlineMath math="\mathrm{pH}\ 1{,}0" /> und Essigsäure bei <InlineMath math="\mathrm{pH}\ 2{,}9" />. Natronlauge erreicht <InlineMath math="\mathrm{pH}\ 13{,}0" />, während Ammoniakwasser bei <InlineMath math="\mathrm{pH}\ 11{,}1" /> stehen bleibt, weil sich **nur der Protolysegrad unterscheidet**.
+
+## Der pH einer Lauge
+
+Laugen brauchen **einen Schritt mehr**, weil du zuerst die Hydroxid-Ionen kennst. Nimm Natronlauge mit <InlineMath math="0{,}010\ \text{mol/L}" />. Sie ist eine starke Lauge, also gilt <InlineMath math="c(\mathrm{OH^-}) = 0{,}010\ \text{mol/L}" />, und der pOH-Wert führt zum pH-Wert:
+
+<MathContainer>
+<BlockMath math="\mathrm{pOH} = -\lg(0{,}010) = 2" />
+<BlockMath math="\mathrm{pH} = 14 - 2 = 12" />
+</MathContainer>
+
+Prüf das Ergebnis, indem du das Ionenprodukt wieder aufbaust. Ein pH-Wert von <InlineMath math="12" /> bedeutet <InlineMath math="c(\mathrm{H^+}) = 10^{-12}\ \text{mol/L}" />, und multipliziert mit der Hydroxid-Konzentration ergibt sich der Wert, den Wasser bei <InlineMath math="25\ {}^\circ\text{C}" /> immer einhält:
+
+<BlockMath math="10^{-12} \cdot 10^{-2} = 10^{-14}" />
+
+Ein häufiger Fehler ist, beim pOH-Wert stehen zu bleiben und Natronlauge den pH-Wert <InlineMath math="2" /> zu geben. Eine Lauge liegt immer über <InlineMath math="7" />, also zeigt ein pH-Wert unter <InlineMath math="7" /> bei einer Lauge, dass der letzte Schritt fehlt.

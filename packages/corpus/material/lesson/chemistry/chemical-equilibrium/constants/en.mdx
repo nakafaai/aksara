@@ -1,0 +1,83 @@
+export const metadata = {
+  title: "Equilibrium Constants Kc and Kp",
+  description:
+    "Write Kc expressions from balanced equations, leave out solids and pure liquids, convert Kc to Kp, and read what the size of K says about an equilibrium mixture.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Chemical Equilibrium",
+};
+
+## Writing Kc
+
+At any fixed temperature, every reversible reaction carries one constant score showing whether the equilibrium mixture favors products or reactants. You can express that score through the **concentration constant <InlineMath math="K_c" />** for solutions and gases, or the **pressure constant <InlineMath math="K_p" />** for gas mixtures.
+
+Think of <InlineMath math="K_c" /> as a scoreboard with products on top and reactants on the bottom. A large <InlineMath math="K_c" /> means products dominate at equilibrium. For a balanced reaction, raise every concentration to its stoichiometric coefficient.
+
+<MathContainer>
+<BlockMath math="a\mathrm{A} + b\mathrm{B} \rightleftharpoons c\mathrm{C} + d\mathrm{D}" />
+<BlockMath math="K_c = \frac{[\mathrm{C}]^c\,[\mathrm{D}]^d}{[\mathrm{A}]^a\,[\mathrm{B}]^b}" />
+</MathContainer>
+
+Try a quick check on sulfur dioxide oxidation below. Every substance is a gas, so the powers in <InlineMath math="K_c" /> follow the coefficients <InlineMath math="2" />, <InlineMath math="1" />, and <InlineMath math="2" /> directly.
+
+<BlockMath math="2\mathrm{SO_2}(g) + \mathrm{O_2}(g) \rightleftharpoons 2\mathrm{SO_3}(g) \implies K_c = \frac{[\mathrm{SO_3}]^2}{[\mathrm{SO_2}]^2[\mathrm{O_2}]}" />
+
+> K depends only on temperature. Different starting amounts change where the mixture ends up, never the value of K itself.
+
+## Solids and Pure Liquids
+
+A common slip is putting solids or pure liquids into the fraction. Their density doesn't change as the reaction proceeds, so **only <InlineMath math="(g)" /> and <InlineMath math="(aq)" /> species belong in <InlineMath math="K_c" />**. Always balance the equation first so every exponent matches its coefficient.
+
+Compare ammonia synthesis with limestone decomposition below. Every substance in ammonia synthesis is a gas, whereas limestone decomposition leaves only <InlineMath math="\mathrm{CO_2}" /> in the gas phase.
+
+<MathContainer>
+<BlockMath math="\mathrm{N_2}(g) + 3\mathrm{H_2}(g) \rightleftharpoons 2\mathrm{NH_3}(g) \implies K_c = \frac{[\mathrm{NH_3}]^2}{[\mathrm{N_2}][\mathrm{H_2}]^3}" />
+<BlockMath math="\mathrm{CaCO_3}(s) \rightleftharpoons \mathrm{CaO}(s) + \mathrm{CO_2}(g) \implies K_c = [\mathrm{CO_2}]" />
+</MathContainer>
+
+## The Pressure Constant Kp
+
+For gas reactions, measuring partial pressures is often simpler than measuring molarities. Because ideal gas pressure scales with concentration through <InlineMath math="RT" />, we connect **<InlineMath math="K_p" /> and <InlineMath math="K_c" /> using the change in gas moles <InlineMath math="\Delta n" />**.
+
+<BlockMath math="K_p = K_c\,(RT)^{\Delta n}, \qquad R = 0.0821\ \text{L atm mol}^{-1}\,\text{K}^{-1}" />
+
+Find <InlineMath math="\Delta n" /> by subtracting the moles of gaseous reactants from the moles of gaseous products, and keep temperature <InlineMath math="T" /> in Kelvin.
+
+Take <InlineMath math="\mathrm{N_2O_4}" /> dissociation with <InlineMath math="K_c = 4.0 \times 10^{-3}" /> at <InlineMath math="298\text{ K}" />. The right side has <InlineMath math="2\text{ mol}" /> of gas and the left has <InlineMath math="1\text{ mol}" />, giving a difference of positive one.
+
+<MathContainer>
+<BlockMath math="\mathrm{N_2O_4}(g) \rightleftharpoons 2\mathrm{NO_2}(g), \qquad \Delta n = 2 - 1 = 1" />
+<BlockMath math="K_p = 4.0 \times 10^{-3} \times (0.0821 \times 298)^1 \approx 0.098" />
+</MathContainer>
+
+Check the calculation backward by dividing <InlineMath math="0.098" /> by <InlineMath math="24.47" />, which lands right back at <InlineMath math="4.0 \times 10^{-3}" />.
+
+## Reading the Size of K
+
+The value of K tells you **where the equilibrium lies** before you calculate a single concentration:
+
+| Value of K | Equilibrium mixture |
+| :--- | :--- |
+| Greater than about <InlineMath math="10^3" /> | Mostly products |
+| Between about <InlineMath math="10^{-3}" /> and <InlineMath math="10^3" /> | Noticeable amounts of both |
+| Smaller than about <InlineMath math="10^{-3}" /> | Mostly reactants |
+
+The <InlineMath math="\mathrm{N_2O_4}" /> example above has <InlineMath math="K_c = 4.0 \times 10^{-3}" />, close to the lower boundary, so at ordinary concentrations the flask holds mostly colourless <InlineMath math="\mathrm{N_2O_4}" /> and only a little brown <InlineMath math="\mathrm{NO_2}" />.
+
+### Reversing an Equation
+
+Writing the reaction backwards turns the fraction upside down, so **the new constant is the reciprocal** of the old one. Hydrogen iodide formation has <InlineMath math="K_c = 64" />, so its decomposition has:
+
+<BlockMath math="2\mathrm{HI}(g) \rightleftharpoons \mathrm{H_2}(g) + \mathrm{I_2}(g), \qquad K_c = \frac{1}{64} \approx 0.016" />
+
+A large constant in one direction always means a small constant in the other, because both describe the same equilibrium mixture.
+
+### Halving the Equation
+
+Dividing every coefficient by two halves every exponent, so **the new constant is the square root** of the old one:
+
+<BlockMath math="\tfrac{1}{2}\mathrm{H_2}(g) + \tfrac{1}{2}\mathrm{I_2}(g) \rightleftharpoons \mathrm{HI}(g), \qquad K_c = \sqrt{64} = 8" />
+
+Check it with a real equilibrium mixture of this reaction, where <InlineMath math="[\mathrm{HI}] = 1.6\text{ M}" /> and both <InlineMath math="[\mathrm{H_2}]" /> and <InlineMath math="[\mathrm{I_2}]" /> equal <InlineMath math="0.2\text{ M}" />:
+
+<BlockMath math="\frac{1.6}{\sqrt{0.2}\,\sqrt{0.2}} = \frac{1.6}{0.2} = 8" />

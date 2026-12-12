@@ -1,0 +1,94 @@
+export const metadata = {
+  title: "Pantulan dan Cermin",
+  description:
+    "Hukum pantulan, imej dalam cermin satah, cermin cekung dan cembung serta kegunaannya dalam kehidupan harian, dan formula cermin bagi imej nyata dan maya.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Cahaya dan Optik",
+};
+
+## Hukum Pantulan
+
+Apabila cahaya mengenai permukaan yang licin, cahaya dipantulkan dengan cara yang boleh diramal. **Hukum pantulan** menyatakan bahawa sudut tuju sama dengan sudut pantulan, kedua-duanya diukur dari garis normal.
+
+<BlockMath math="i = r" />
+
+Sinar tuju, sinar pantulan dan garis normal juga terletak pada satah yang sama. Permukaan kasar tetap mematuhi hukum ini pada setiap titik, tetapi garis normalnya menghala ke pelbagai arah, jadi permukaan itu menyerakkan cahaya dan tidak membentuk imej.
+
+Permukaan licin menghasilkan **pantulan sekata** yang membentuk imej jelas, manakala permukaan kasar menghasilkan pantulan resap, jadi halaman buku tetap kelihatan dari sebarang sudut.
+
+## Imej Cermin Satah
+
+Cermin satah membentuk imej yang **maya, tegak dan sama saiz** dengan objek. Imej berada sejauh objek di belakang cermin, dan imej itu tersongsang sisi, jadi tangan kananmu kelihatan seperti tangan kiri.
+
+Periskop ringkas menggunakan dua cermin satah yang dipasang pada <InlineMath math="45^\circ" /> untuk membelokkan cahaya dua kali.
+
+Jika kamu berdiri <InlineMath math="1.5\text{ m}" /> di hadapan cermin, imejmu kelihatan <InlineMath math="1.5\text{ m}" /> di belakangnya, jadi jaraknya <InlineMath math="3.0\text{ m}" /> darimu. Undur sejauh <InlineMath math="1.0\text{ m}" />, dan jarak antara kamu dengan imejmu bertambah <InlineMath math="2.0\text{ m}" />.
+
+> Imej dalam cermin satah sentiasa terletak pada garis normal dari objek, sejauh objek itu berada di hadapan cermin.
+
+## Cermin Melengkung
+
+**Cermin sfera** ialah sebahagian daripada sfera yang memantulkan cahaya. Panjang fokusnya separuh daripada jejari kelengkungan, dan bentuk permukaannya menentukan sama ada cermin itu menumpukan atau menyebarkan cahaya. **Pusat kelengkungan** terletak sejauh dua kali panjang fokus dari cermin, pada paksi utama yang melalui tengah cermin.
+
+### Cermin Cekung
+
+**Cermin cekung** melengkung ke dalam seperti bahagian dalam sudu. Cermin ini memantulkan sinar selari ke titik fokus nyata di hadapan cermin. Objek yang jauh menghasilkan imej nyata dan songsang, manakala objek di dalam panjang fokus menghasilkan imej maya, tegak dan dibesarkan, seperti cermin solek.
+
+Lampu suluh dan lampu hadapan kereta meletakkan mentol di titik fokus untuk memancarkan alur selari.
+
+### Cermin Cembung
+
+**Cermin cembung** membonjol ke luar seperti bahagian belakang sudu. Cermin ini menyebarkan sinar pantulan, jadi sentiasa membentuk imej maya, tegak dan dikecilkan. Sebagai gantinya, cermin ini memberikan medan penglihatan yang jauh lebih luas, dan sebab itulah cermin cembung digunakan sebagai cermin sisi kereta dan di selekoh jalan yang tersembunyi.
+
+Cermin keselamatan di kedai menggunakan pandangan luas yang sama untuk menunjukkan seluruh lorong sekali gus.
+
+## Formula Cermin
+
+Cermin melengkung mematuhi formula yang sama dengan kanta nipis, dengan jarak nyata di hadapan cermin bernilai positif.
+
+<BlockMath math="\frac{1}{f} = \frac{1}{u} + \frac{1}{v}" />
+
+Gerakkan objek di sepanjang paksi cermin cekung dengan panjang fokus <InlineMath math="10\text{ cm}" /> dan perhatikan **imej nyata** bergerak.
+
+<MathVisual
+  title={<>Jarak Imej bagi Cermin Cekung</>}
+  description={
+    <>
+      Jarak imej <InlineMath math="v" /> melawan jarak objek{" "}
+      <InlineMath math="u" /> bagi cermin cekung dengan{" "}
+      <InlineMath math="f = 10\text{ cm}" />, untuk objek di luar titik fokus.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 62 }, y: { min: 0, max: 65 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "d", min: 12, max: 60, value: 30, step: 1, label: "d" },
+    ],
+    objects: [
+      { id: "image", kind: "function", appearance: "primary", formula: "10*x/(x-10)", domain: { min: 12, max: 60 } },
+      { id: "equal", kind: "function", appearance: "reference", formula: "x", domain: { min: 12, max: 60 } },
+      { id: "drop", kind: "path", appearance: "construction", points: [{ x: "d", y: "0" }, { x: "d", y: "10*d/(d-10)" }] },
+      { id: "now", kind: "marker", x: "d", y: "10*d/(d-10)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "image-distance", formula: "10*d/(d-10)" },
+      { key: "magnification", formula: "10/(d-10)" },
+    ],
+  }}
+  labels={{
+    d: <>Jarak objek <InlineMath math="u" /> (cm)</>,
+    "image-distance": <>Jarak imej <InlineMath math="v" /> (cm)</>,
+    magnification: <>Pembesaran <InlineMath math="m" /></>,
+  }}
+/>
+
+Objek pada jarak <InlineMath math="30\text{ cm}" /> dari cermin menghasilkan imej pada <InlineMath math="15\text{ cm}" /> dengan pembesaran <InlineMath math="0.5" />, jadi imej itu nyata, songsang dan separuh saiz objek.
+
+<BlockMath math="\frac{1}{v} = \frac{1}{10} - \frac{1}{30} = \frac{1}{15}, \qquad m = \frac{15}{30} = 0.5" />
+
+Formula itu sepadan dengan lengkung. Di titik lengkung bersilang dengan garis rujukan, iaitu <InlineMath math="u = 20\text{ cm}" />, objek dan imej sama-sama berada di **pusat kelengkungan** dan sama saiz.
+
+Gerakkan objek ke dalam jarak <InlineMath math="10\text{ cm}" />, maka imej menjadi maya, dan sebab itulah lengkung berhenti di titik fokus.

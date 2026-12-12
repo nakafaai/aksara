@@ -1,6 +1,18 @@
+# Given
+
+The word MAMALIA has **three letters A and two letters M**, plus one L and one I. Swapping two equal letters does not make a new arrangement, and MAMALIA itself counts. The arrangements being counted **must not have two equal letters side by side**.
+
+# Asked
+
+The number of arrangements of those seven letters with no two equal letters side by side, written as an integer.
+
+# Solution
+
+> Equal letters can't be told apart, so the arrangements of M, M, L, I are divided by <InlineMath math="2!" />, and the three A's only need their gaps chosen, not ordered.
+
 The word MAMALIA has <InlineMath math="3" /> letters A, <InlineMath math="2" /> letters M, and one each of L and I. Two conditions hold at once: **no two A's side by side and no two M's side by side**. The plan: meet the A condition first with the gap method, then throw out the arrangements where the two M's still touch.
 
-# Meeting the A condition
+## Meeting the A condition
 
 First arrange the four letters that aren't A, namely M, M, L, and I. The two M's are identical, so the number of arrangements is
 
@@ -10,7 +22,7 @@ These four letters make <InlineMath math="5" /> gaps, counting both ends. Put ea
 
 <BlockMath math="12\cdot\binom{5}{3}=12\cdot10=120" />
 
-# Throwing out arrangements where the M's touch
+## Throwing out arrangements with the two M letters together
 
 Out of those <InlineMath math="120" /> arrangements, count the ones where the two M's are next to each other. That happens when the two M's are adjacent among the four letters **and** no A goes between them.
 
@@ -33,12 +45,18 @@ The diagram below sums up the count. The top path meets the A condition, and the
     C["Block MM, L, I: 3! = 6, A's in 4 gaps: 6 x 4 = 24"] -->|"removed"| D`}
 />
 
-# Checking the result
+The lower branch takes <InlineMath math="24" /> away from <InlineMath math="120" />, the arrangements that pass the A condition but still hold an MM block. So **the <InlineMath math="96" /> at the far right is what passes both conditions**.
+
+## Checking the result
 
 The word MAMALIA itself qualifies, because the order M, A, M, A, L, I, A has no two equal letters side by side. Listing all <InlineMath math="420" /> arrangements one by one also gives **exactly <InlineMath math="96" /> arrangements** that pass.
 
-# Common mistakes
+## Common mistakes
 
-The answer <InlineMath math="120" /> comes from **forgetting the M condition**. The answer <InlineMath math="192" /> comes from treating the two M's as different letters, which counts every arrangement twice. The answer <InlineMath math="420" /> is the number of all arrangements with no condition at all.
+- The answer <InlineMath math="120" /> comes from **forgetting the M condition**.
+- The answer <InlineMath math="192" /> comes from treating the two M's as different letters, which counts every arrangement twice.
+- The answer <InlineMath math="420" /> is the number of all arrangements with no condition at all.
 
-So the number of arrangements with no two equal letters side by side is <InlineMath math="96" />.
+# Answer
+
+**The number of arrangements of MAMALIA with no two equal letters side by side is <InlineMath math="96" />**.

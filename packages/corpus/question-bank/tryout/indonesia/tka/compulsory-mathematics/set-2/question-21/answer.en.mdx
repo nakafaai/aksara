@@ -1,6 +1,22 @@
-The question asks for every whole number <InlineMath math="x" /> that meets two conditions at once: **an outlier for class B, but not an outlier for class A**. Each class has its own outlier limits, worked out from that class's interquartile range <InlineMath math="Q_3-Q_1" />. Watch the inequality signs too: an outlier has to be **less than** the lower limit or **greater than** the upper limit, so a value sitting exactly on a limit isn't an outlier.
+# Given
 
-# Outlier limits for both classes
+A value is an outlier for a class if it lies outside the limits below, with a strict **less than** and **greater than**.
+
+<BlockMath math="x<Q_1-1.5\,(Q_3-Q_1)\quad\text{or}\quad x>Q_3+1.5\,(Q_3-Q_1)" />
+
+Class A has <InlineMath math="Q_1=56" /> and <InlineMath math="Q_3=82" />, while class B has <InlineMath math="Q_1=62" /> and <InlineMath math="Q_3=76" />. The whole number <InlineMath math="x" /> from <InlineMath math="0" /> to <InlineMath math="100" /> must be an outlier for class B but not for class A.
+
+# Asked
+
+All the possible values of <InlineMath math="x" />.
+
+# Solution
+
+> A strict less than means a value sitting exactly on a limit is not an outlier, so check the ends of every range one by one.
+
+Each class has its own outlier limits, worked out from that class's interquartile range. **Find the limits for both classes, then intersect the outlier region of class B with the non-outlier region of class A**. Keep in mind that a value exactly on a limit isn't an outlier.
+
+## Outlier limits for both classes
 
 Find each class's interquartile range, **multiply it by <InlineMath math="1.5" />**, then subtract that from <InlineMath math="Q_1" /> and add it to <InlineMath math="Q_3" />.
 
@@ -11,7 +27,7 @@ Find each class's interquartile range, **multiply it by <InlineMath math="1.5" /
 &\quad\ \text{lower limit }62-21=41,\quad\text{upper limit }76+21=97
 \end{aligned}" />
 
-# Values that meet both conditions
+## Values that meet both conditions
 
 For class B, <InlineMath math="x" /> is an outlier if <InlineMath math="x<41" /> or <InlineMath math="x>97" />. With <InlineMath math="x" /> a whole number from <InlineMath math="0" /> to <InlineMath math="100" />, that means <InlineMath math="0\le x\le40" /> or <InlineMath math="98\le x\le100" />.
 
@@ -65,11 +81,13 @@ Mark the scores <InlineMath math="0" /> to <InlineMath math="100" /> on three ro
 
 Check the edges: <InlineMath math="x=17" /> isn't less than <InlineMath math="17" />, so it's not an outlier for A, while <InlineMath math="17<41" /> makes it an outlier for B. The values <InlineMath math="x=41" /> and <InlineMath math="x=97" /> sit exactly on class B's limits, so they're not outliers for B.
 
-# Why the other options are wrong
+## Traps with the limit signs and the roles of the classes
 
 - <InlineMath math="18\le x\le41" /> or <InlineMath math="97\le x\le100" /> treats values exactly on a limit as outliers. The definition says **less than** and **greater than**, not "less than or equal to".
 - <InlineMath math="0\le x\le40" /> or <InlineMath math="98\le x\le100" /> only checks class B. The values <InlineMath math="0" /> to <InlineMath math="16" /> are outliers for class A as well, so they have to go.
 - <InlineMath math="30\le x\le47" /> or <InlineMath math="91\le x\le100" /> forgets to multiply the interquartile range by <InlineMath math="1.5" />.
 - "No value fits" comes from swapping the classes, that is, looking for outliers for A that aren't outliers for B. Every value below <InlineMath math="17" /> is also below <InlineMath math="41" />, so that set really is empty, but it's not what the question asks.
 
-So the possible values are <InlineMath math="17\le x\le40" /> or <InlineMath math="98\le x\le100" />.
+# Answer
+
+**The possible values are <InlineMath math="17\le x\le40" /> or <InlineMath math="98\le x\le100" />**, the values outside the limits of class B that still lie inside the limits of class A.

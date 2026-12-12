@@ -1,6 +1,18 @@
+# Diketahui
+
+Dua dadu bersisi enam yang seimbang dilempar sekali, jadi ada <InlineMath math="36" /> pasangan berurutan yang sama peluangnya. Informasi tambahannya, **hasil kali kedua mata dadu habis dibagi <InlineMath math="4" />**.
+
+# Ditanyakan
+
+Peluang jumlah kedua mata dadu berupa bilangan prima, dengan memakai informasi hasil kali tadi.
+
+# Penyelesaian
+
+> Jumlah prima di sini harus ganjil, dan jumlah ganjil memaksa satu dadu ganjil, sehingga seluruh faktor <InlineMath math="4" /> harus datang dari dadu satunya yang bermata <InlineMath math="4" />.
+
 Ini peluang bersyarat. Informasi bahwa hasil kalinya habis dibagi <InlineMath math="4" /> **mengecilkan ruang sampel**: kamu hanya menghitung hasil lemparan yang memenuhi syarat itu, lalu melihat berapa yang jumlahnya prima. Dadunya dua dan bisa dibedakan, jadi hasil <InlineMath math="(1,4)" /> dan <InlineMath math="(4,1)" /> dihitung terpisah, dan semua <InlineMath math="36" /> pasangan berurutan sama peluangnya.
 
-# Menyusun ruang sampel baru
+## Menyusun ruang sampel baru
 
 Hasil kali habis dibagi <InlineMath math="4" /> kalau faktor <InlineMath math="2" /> di dalamnya paling sedikit dua. Mata <InlineMath math="2" /> dan <InlineMath math="6" /> masing-masing memuat satu faktor <InlineMath math="2" />, mata <InlineMath math="4" /> memuat dua, dan mata ganjil tidak memuat sama sekali. Jadi syaratnya terpenuhi **kalau salah satu dadu bermata <InlineMath math="4" />, atau kedua dadu bermata <InlineMath math="2" /> atau <InlineMath math="6" />**.
 
@@ -13,11 +25,13 @@ Hasil kali habis dibagi <InlineMath math="4" /> kalau faktor <InlineMath math="2
 | <InlineMath math="5" /> | <InlineMath math="4" /> | <InlineMath math="1" /> |
 | <InlineMath math="6" /> | <InlineMath math="2,4,6" /> | <InlineMath math="3" /> |
 
-Ruang sampel barunya berisi <InlineMath math="1+3+1+6+1+3=15" /> hasil.
+Jumlahkan kolom terakhir tabel, jadi ruang sampel barunya berisi <InlineMath math="15" /> hasil.
 
-# Mencari jumlah yang prima
+## Mencari jumlah yang prima
 
-Jumlah <InlineMath math="2" /> hanya dari <InlineMath math="(1,1)" />, yang hasil kalinya <InlineMath math="1" />, jadi tidak mungkin. Bilangan prima lainnya ganjil. Jumlah dua mata dadu ganjil tepat ketika **satu dadu genap dan satu dadu ganjil**. Dadu ganjil tidak menyumbang faktor <InlineMath math="2" />, jadi dadu genapnya harus menyumbang dua faktor sendirian, yaitu **dadu genapnya harus <InlineMath math="4" />**.
+Jumlah <InlineMath math="2" /> hanya dari <InlineMath math="(1,1)" />, yang hasil kalinya <InlineMath math="1" />, jadi tidak mungkin. Bilangan prima lainnya ganjil.
+
+Jumlah dua mata dadu ganjil tepat ketika **satu dadu genap dan satu dadu ganjil**. Dadu ganjil tidak menyumbang faktor <InlineMath math="2" />, jadi dadu genapnya harus menyumbang dua faktor sendirian, yaitu **dadu genapnya harus <InlineMath math="4" />**.
 
 <BlockMath math="\begin{aligned}
 4+1 &= 5\ \text{(prima)} \\
@@ -62,9 +76,9 @@ Gambar berikut menandai kelima belas hasil yang memenuhi syarat sebagai titik <I
   }}
 />
 
-Setiap pasangan bisa muncul dalam dua urutan, jadi hasil yang cocok adalah <InlineMath math="(4,1)" />, <InlineMath math="(1,4)" />, <InlineMath math="(4,3)" />, dan <InlineMath math="(3,4)" />. Ada <InlineMath math="4" /> hasil.
+Keempat titik yang ditandai saling berpasangan terhadap diagonal, karena setiap pasangan mata dadu bisa muncul dalam dua urutan. Jadi hasil yang cocok adalah <InlineMath math="(4,1)" />, <InlineMath math="(1,4)" />, <InlineMath math="(4,3)" />, dan <InlineMath math="(3,4)" />. Ada <InlineMath math="4" /> hasil.
 
-# Menghitung peluangnya
+## Menghitung peluangnya
 
 Peluang bersyarat adalah **banyak hasil yang cocok dibagi banyak hasil di ruang sampel baru**.
 
@@ -72,7 +86,7 @@ Peluang bersyarat adalah **banyak hasil yang cocok dibagi banyak hasil di ruang 
 
 Cek kewajarannya: nilai ini lebih besar dari <InlineMath math="\tfrac{4}{36}" /> tanpa syarat, karena syarat itu membuang <InlineMath math="21" /> hasil yang tidak memenuhi, sementara keempat hasil yang cocok tetap ada.
 
-# Mengapa pilihan lain keliru
+## Mengapa pilihan lain keliru
 
 Setiap pilihan yang salah **memakai ruang sampel yang keliru** atau salah menghitung urutan.
 
@@ -81,4 +95,6 @@ Setiap pilihan yang salah **memakai ruang sampel yang keliru** atau salah menghi
 - <InlineMath math="\tfrac29" /> menghitung pasangan tanpa urutan, yaitu <InlineMath math="2" /> dari <InlineMath math="9" /> pasangan. Pasangan tanpa urutan tidak sama peluangnya, karena <InlineMath math="\{4,4\}" /> hanya muncul dengan satu cara.
 - <InlineMath math="\tfrac14=\tfrac{4}{16}" /> muncul kalau <InlineMath math="(4,4)" /> terhitung dua kali, sekali sebagai dadu pertama bermata <InlineMath math="4" /> dan sekali sebagai dadu kedua bermata <InlineMath math="4" />.
 
-Jadi, peluang jumlah kedua mata dadu merupakan bilangan prima adalah <InlineMath math="\tfrac{4}{15}" />.
+# Jawaban
+
+**Peluang jumlah kedua mata dadu prima, jika hasil kalinya habis dibagi <InlineMath math="4" />, adalah <InlineMath math="\tfrac{4}{15}" />**.

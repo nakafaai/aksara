@@ -1,8 +1,28 @@
+# Given
+
+The equation below holds for real <InlineMath math="x" />.
+
+<BlockMath math="(x-4)^{x^2-11x+28}=1" />
+
+The problem states that **the form <InlineMath math="0^0" /> is undefined**, so a value of <InlineMath math="x" /> that makes both the base and the exponent zero can't be used.
+
+# Asked
+
+The sum of all values of <InlineMath math="x" /> that satisfy the equation.
+
+# Solution
+
+> A negative base can also give <InlineMath math="1" />. Always check a base of <InlineMath math="-1" /> with an even exponent, because that route is the one most often missed.
+
 You're looking for every <InlineMath math="x" /> that makes a power equal <InlineMath math="1" />. A power like this has **three routes to the value <InlineMath math="1" />**, and each route has its own condition. Here's the plan: check the three routes one by one, test every candidate, then add up the ones that survive.
 
-# Three routes to one
+## Three routes to one
 
-Call the base <InlineMath math="h(x)=x-4" /> and the exponent <InlineMath math="g(x)=x^2-11x+28=(x-4)(x-7)" />. The power <InlineMath math="h^g" /> equals <InlineMath math="1" /> only in these three situations.
+Call the base <InlineMath math="h(x)" /> and the exponent <InlineMath math="g(x)" />, then factor the exponent.
+
+<BlockMath math="h(x)=x-4,\qquad g(x)=x^2-11x+28=(x-4)(x-7)" />
+
+The power <InlineMath math="h^g" /> equals <InlineMath math="1" /> only in these three situations.
 
 - The base is <InlineMath math="1" />, because <InlineMath math="1" /> to any power is still <InlineMath math="1" />.
 - The base is <InlineMath math="-1" /> and the exponent is even, because <InlineMath math="(-1)" /> to an even power is <InlineMath math="1" />.
@@ -10,7 +30,7 @@ Call the base <InlineMath math="h(x)=x-4" /> and the exponent <InlineMath math="
 
 There's no other route. A base other than <InlineMath math="0" />, <InlineMath math="1" />, and <InlineMath math="-1" /> only gives <InlineMath math="1" /> with exponent <InlineMath math="0" />.
 
-# Testing each route
+## Testing each route
 
 Test each route together with its condition.
 
@@ -39,11 +59,18 @@ The diagram below sums up the three routes and their filters. Each route gives c
     D --> D2["x = 7: 3 to the power 0 = 1, survives"]`}
 />
 
-# Adding the solutions
+Of the four candidates at the end of the diagram, only the <InlineMath math="x=4" /> box ends up thrown out. It does pass the zero-exponent test, but **it fails the requirement that the base is nonzero**, so only the three surviving boxes go into the sum.
 
-**The three values that survive** are <InlineMath math="x=3" />, <InlineMath math="x=5" />, and <InlineMath math="x=7" />. Their sum is <InlineMath math="3+5+7=15" />. Check <InlineMath math="x=3" /> once more straight in the equation: <InlineMath math="(3-4)^{9-33+28}=(-1)^4=1" />.
+## Adding the solutions
 
-# The tempting wrong options
+**The three values that survive** are <InlineMath math="x=3" />, <InlineMath math="x=5" />, and <InlineMath math="x=7" />. Add them up, then check <InlineMath math="x=3" /> once more straight in the equation.
+
+<BlockMath math="\begin{aligned}
+3+5+7&=15\\
+(3-4)^{9-33+28}&=(-1)^4=1
+\end{aligned}" />
+
+## The tempting wrong options
 
 Each other option shows up when **one route is skipped or one candidate isn't tested**.
 
@@ -52,4 +79,6 @@ Each other option shows up when **one route is skipped or one candidate isn't te
 - <InlineMath math="10" /> comes from skipping the base <InlineMath math="1" /> route, which loses <InlineMath math="x=5" />.
 - <InlineMath math="8" /> comes from skipping the exponent <InlineMath math="0" /> route, which loses <InlineMath math="x=7" />.
 
-So the sum of all values of <InlineMath math="x" /> that satisfy the equation is <InlineMath math="15" />.
+# Answer
+
+**The values of <InlineMath math="x" /> that work are <InlineMath math="3" />, <InlineMath math="5" />, and <InlineMath math="7" />, so their sum is <InlineMath math="15" />**.

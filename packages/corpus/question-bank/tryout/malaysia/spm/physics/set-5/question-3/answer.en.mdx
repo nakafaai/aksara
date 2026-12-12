@@ -1,6 +1,23 @@
-# The sandbag leaves with the balloon's upward speed, so solve the whole flight at once
+# Given
 
-At release the sandbag moves **upwards** at <InlineMath math="5.0" /> m/s. Taking up as positive, it reaches the ground when <InlineMath math="-30 = 5.0t - 5t^2" />, which is <InlineMath math="t^2 - t - 6 = 0" />, so <InlineMath math="t = 3.0" /> s.
+- The balloon rises at a **steady <InlineMath math="5.0\text{ m s}^{-1}" />** and keeps that speed after each release.
+- The first sandbag is let go when the balloon is <InlineMath math="30\text{ m}" /> above the ground.
+- The second sandbag is let go <InlineMath math="1.0\text{ s}" /> after the first.
+- Take <InlineMath math="g=10\text{ m s}^{-2}" /> and ignore air resistance on the sandbags.
+
+# Asked
+
+The speed of the first sandbag relative to the balloon just before it lands, and the height of the second sandbag above the ground at that moment.
+
+# Solution
+
+Let go of a phone while you ride up an escalator, and for a moment it keeps rising with you before it falls. The sandbag does the same, because it leaves the balloon **already moving upwards** at <InlineMath math="5.0\text{ m s}^{-1}" />.
+
+> An object released from a moving carrier keeps the carrier's velocity at the instant of release. From then on, only gravity changes its motion.
+
+## Flight time of the first sandbag
+
+Take upwards as positive. The bag starts at <InlineMath math="+5.0\text{ m s}^{-1}" />, and landing means a displacement of <InlineMath math="-30\text{ m}" />. Follow the flowchart from the release to the landing velocity.
 
 <Mermaid
   title={<>The Sandbag Starts by Rising</>}
@@ -10,20 +27,50 @@ At release the sandbag moves **upwards** at <InlineMath math="5.0" /> m/s. Takin
       N0["Starts at +5.0 m s⁻¹, 30 m up"] --> N1["−30 = 5.0t − 5t²"]
       N1 --> N2["t² − t − 6 = 0: t = 3.0 s"]
       N2 --> N3["v = 5.0 − 10 × 3.0 = −25 m s⁻¹"]
-      N2 --> N4["Balloon 30 + 5.0 × 3.0 = 45 m"]
   `}
 />
 
-Its velocity then is <InlineMath math="5.0 - 10 \times 3.0 = -25" /> m/s, so it hits the ground at <InlineMath math="25" /> m/s. Meanwhile the balloon has risen <InlineMath math="5.0 \times 3.0 = 15" /> m more, to <InlineMath math="45" /> m.
+The bag climbs briefly, stops, then falls past its release point, so one equation covers the **whole flight**. Solve it for the time.
 
-**Seen from the balloon**: the bag moves down at <InlineMath math="25" /> m/s while the balloon still rises at <InlineMath math="5.0" /> m/s, so they separate at <InlineMath math="25 + 5.0 = 30" /> m/s. From the balloon the bag simply starts at rest and falls with <InlineMath math="g" /> for <InlineMath math="3.0" /> s.
+<BlockMath math="\begin{aligned}
+s &= ut+\tfrac12at^2\\
+-30 &= 5.0t-5t^2\\
+t^2-t-6 &= 0\\
+(t-3)(t+2) &= 0
+\end{aligned}" />
 
-**The gap at landing**: in the <InlineMath math="3.0" /> s the balloon rises <InlineMath math="15" /> m to <InlineMath math="45" /> m, so the bag lands **<InlineMath math="45" /> metres below** it. From the balloon this is just <InlineMath math="\tfrac{1}{2} \times 10 \times 3.0^2 = 45" /> m of free fall from rest.
+The root <InlineMath math="t=-2\text{ s}" /> lies before the release, so the bag lands after <InlineMath math="3.0\text{ s}" />.
 
-**The second sandbag**: it leaves the balloon at <InlineMath math="35" /> m, also moving up at <InlineMath math="5.0" /> m/s. Two seconds later it is at <InlineMath math="35 + 5.0 \times 2.0 - 5 \times 2.0^2 = 25" /> m, because it **starts like the first bag**, only one second later.
+## Speed relative to the balloon
 
-# Why the other options are wrong
+The velocity of the bag at landing comes from its starting velocity and the time of flight. Subtract the balloon's velocity to see the bag **from the balloon**.
 
-- <InlineMath math="25\text{ m s}^{-1}" /> is the speed **relative to the ground**, not to the rising balloon.
-- <InlineMath math="20\text{ m s}^{-1}" /> subtracts the balloon’s speed, but the two move in **opposite directions**.
-- <InlineMath math="15\text{ m}" /> drops the second bag from rest, forgetting it also starts with the balloon’s **upward speed**.
+<BlockMath math="\begin{aligned}
+v &= u+at=5.0-10(3.0)=-25\text{ m s}^{-1}\\
+v_{\text{rel}} &= v-v_{\text{balloon}}=-25-(+5.0)=-30\text{ m s}^{-1}
+\end{aligned}" />
+
+The bag moves down at <InlineMath math="25\text{ m s}^{-1}" /> while the balloon rises at <InlineMath math="5.0\text{ m s}^{-1}" />, so the two speeds add to <InlineMath math="30\text{ m s}^{-1}" />. Seen from the balloon, the bag starts at rest and gains <InlineMath math="10\text{ m s}^{-1}" /> every second for <InlineMath math="3.0\text{ s}" />, which gives the **same <InlineMath math="30\text{ m s}^{-1}" />**.
+
+## Height of the second sandbag
+
+The second bag leaves one second later, from a higher point, and it also starts **upwards at <InlineMath math="5.0\text{ m s}^{-1}" />**. When the first bag lands at <InlineMath math="t=3.0\text{ s}" />, the second bag has been in flight for <InlineMath math="2.0\text{ s}" />.
+
+<BlockMath math="\begin{aligned}
+h_0 &= 30+5.0(1.0)=35\text{ m}\\
+h &= h_0+ut-\tfrac12gt^2\\
+&= 35+5.0(2.0)-\tfrac12(10)(2.0)^2\\
+&= 35+10-20=25\text{ m}
+\end{aligned}" />
+
+At that moment the second bag is <InlineMath math="25\text{ m}" /> above the ground.
+
+## Choices that lose the motion of the balloon
+
+- <InlineMath math="25\text{ m s}^{-1}" /> is the speed of the bag **relative to the ground**, not to the rising balloon.
+- <InlineMath math="20\text{ m s}^{-1}" /> subtracts the speed of the balloon, although the bag and the balloon move in **opposite directions**.
+- <InlineMath math="15\text{ m}" /> drops the second bag from rest and forgets its **upward starting speed**.
+
+# Answer
+
+Just before landing the sandbag moves at **<InlineMath math="30\text{ m s}^{-1}" /> relative to the balloon**, and the second sandbag is then **<InlineMath math="25\text{ m}" /> above the ground**.

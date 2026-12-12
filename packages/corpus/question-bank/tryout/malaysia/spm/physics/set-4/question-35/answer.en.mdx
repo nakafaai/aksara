@@ -1,6 +1,33 @@
-# Decide where the voltage must rise, then size the resistor for the switching point
+# Given
 
-As the room warms, the thermistor's resistance falls and its share of the <InlineMath math="5.0" /> V falls. The input must **rise**, so it must be taken across the fixed resistor, with the thermistor at the top.
+A thermistor and a fixed resistor in series across <InlineMath math="5.0\text{ V}" /> form a potential divider, and **the voltage across the lower component** feeds a logic circuit that sounds the alarm once it **rises to <InlineMath math="2.5\text{ V}" />**. The thermistor is <InlineMath math="10\text{ k}\Omega" /> at <InlineMath math="25^\circ\text{C}" />, <InlineMath math="8.0\text{ k}\Omega" /> at <InlineMath math="30^\circ\text{C}" />, <InlineMath math="4.0\text{ k}\Omega" /> at <InlineMath math="45^\circ\text{C}" /> and <InlineMath math="2.0\text{ k}\Omega" /> at <InlineMath math="60^\circ\text{C}" />. The alarm must start at <InlineMath math="45^\circ\text{C}" />.
+
+# Asked
+
+The fixed resistor and the thermistor's position, the switching temperature with a resistor twice as large, and the threshold that would restore <InlineMath math="45^\circ\text{C}" />.
+
+# Solution
+
+Two friends share a bag of sweets in proportion to their size. If one of them shrinks, **the other's share grows**. In a potential divider the two resistances share the supply the same way, so as the warm thermistor's resistance shrinks, the fixed resistor gets a bigger share of the voltage.
+
+> In a potential divider each component takes a share of the supply voltage in proportion to its resistance. The output must be taken across the component whose share grows when the alarm should sound.
+
+## Where the thermistor goes
+
+The thermistor's resistance falls as it warms, so its share of the voltage falls. The input must **rise with temperature**, so it is taken across the fixed resistor at the bottom, with the thermistor at the top. The output across the fixed resistor <InlineMath math="R" /> is
+
+<BlockMath math="V_{\text{out}}=5.0\times\frac{R}{R+R_T}" />
+
+## Sizing the fixed resistor
+
+The input is <InlineMath math="2.5\text{ V}" />, half the supply, when **the two resistances are equal**, so the fixed resistor must match the thermistor at <InlineMath math="45^\circ\text{C}" />:
+
+<BlockMath math="\begin{aligned}
+2.5 &= 5.0\times\frac{R}{R+4.0}\\
+R &= 4.0\text{ k}\Omega
+\end{aligned}" />
+
+The flowchart below runs this design from the thermistor's behaviour to the resistor value. Its last box checks the input at room temperature.
 
 <Mermaid
   title={<>Designing the Potential Divider</>}
@@ -14,12 +41,23 @@ As the room warms, the thermistor's resistance falls and its share of the <Inlin
   `}
 />
 
-The input reaches <InlineMath math="2.5" /> V when the two resistances are equal, so the fixed resistor must match the thermistor at <InlineMath math="45^\circ\text{C}" />: <InlineMath math="4.0\text{ k}\Omega" />. At <InlineMath math="25^\circ\text{C}" /> the input is <InlineMath math="5.0 \times 4.0 \div (10 + 4.0) = 1.4" /> V, well below the trigger.
+At <InlineMath math="25^\circ\text{C}" /> the input is only <InlineMath math="1.4\text{ V}" />, so **the alarm stays quiet** in a normal room.
 
-**A larger resistor, then a new threshold**: with <InlineMath math="8.0\text{ k}\Omega" /> fixed, the input reaches <InlineMath math="2.5" /> V when the thermistor is also <InlineMath math="8.0\text{ k}\Omega" />, at <InlineMath math="30^\circ\text{C}" />, too early. At <InlineMath math="45^\circ\text{C}" /> the input would now be <InlineMath math="5.0 \times 8.0 \div (4.0 + 8.0) = 3.3" /> V, so the threshold must be raised to <InlineMath math="3.3" /> V.
+## A resistor twice as large
 
-# Why the other options are wrong
+With <InlineMath math="8.0\text{ k}\Omega" /> fixed, the halves are equal when the thermistor is also <InlineMath math="8.0\text{ k}\Omega" />, which happens at <InlineMath math="30^\circ\text{C}" />. The alarm now sounds **too early**. To make it start at <InlineMath math="45^\circ\text{C}" /> again, the threshold must equal the input at that temperature:
 
-- With the thermistor at the bottom the input **falls** as the room warms, so the alarm would sound only when it is cold.
-- A larger fixed resistor takes a larger share of the voltage, so the trigger is reached sooner, at a lower temperature, and <InlineMath math="1.7\text{ V}" /> is the thermistor's share, not the input's.
+<BlockMath math="\begin{aligned}
+V_{\text{out}} &= 5.0\times\frac{8.0}{8.0+4.0}\\
+&= 3.3\text{ V}
+\end{aligned}" />
+
+## Answers that swap the divider
+
+- With the thermistor at the bottom, the input **falls as the room warms**, so the alarm would sound only when it is cold.
+- <InlineMath math="60^\circ\text{C}" /> with <InlineMath math="1.7\text{ V}" /> forgets that a larger fixed resistor takes a larger share and switches sooner, and <InlineMath math="1.7\text{ V}" /> is the thermistor's share, not the input.
 - <InlineMath math="10\text{ k}\Omega" /> matches the thermistor at <InlineMath math="25^\circ\text{C}" />, so the alarm would sound at room temperature.
+
+# Answer
+
+The circuit needs **a <InlineMath math="4.0\text{ k}\Omega" /> fixed resistor with the thermistor at the top, a doubled resistor would trigger at <InlineMath math="30^\circ\text{C}" />, and the threshold would then need <InlineMath math="3.3\text{ V}" />**.

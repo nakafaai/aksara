@@ -1,18 +1,32 @@
+# Gegeben
+
+Die ganze Zahl <InlineMath math="n" /> liegt zwischen <InlineMath math="10" /> und <InlineMath math="10{.}000" />, beide Grenzen eingeschlossen. Eine Quadratzahl hat die Form <InlineMath math="k^2" />, eine Kubikzahl die Form <InlineMath math="k^3" />, jeweils mit ganzzahligem <InlineMath math="k" />.
+
+Gezählt werden Zahlen, die **eine Quadratzahl oder eine Kubikzahl sind, aber nicht beides**.
+
+# Gesucht
+
+Die Anzahl der ganzen Zahlen in diesem Bereich, die genau eine der beiden Eigenschaften haben.
+
+# Lösung
+
+> Die Wendung „aber nicht beides“ verändert die Vereinigungsformel. Die Schnittmenge einmal abzuziehen reicht nicht, denn die sechsten Potenzen müssen aus beiden Gruppen verschwinden, also wird die Schnittmenge zweimal abgezogen.
+
 Die Worte „aber nicht beides“ bedeuten, dass du Zahlen suchst, die **genau eine Bedingung erfüllen**. Sei <InlineMath math="A" /> die Menge der Quadratzahlen und <InlineMath math="B" /> die Menge der Kubikzahlen in diesem Bereich. Der Plan: Zähle <InlineMath math="|A|" />, <InlineMath math="|B|" /> und <InlineMath math="|A\cap B|" /> und setze sie dann richtig zusammen.
 
-# Quadratzahlen im Bereich
+## Quadratzahlen im Bereich
 
-Gesucht sind die positiven ganzen Zahlen <InlineMath math="k" /> mit <InlineMath math="10\le k^2\le10{.}000" />. Wegen <InlineMath math="3^2=9<10" /> und <InlineMath math="4^2=16" /> **beginnt <InlineMath math="k" /> bei <InlineMath math="4" />**, nicht bei <InlineMath math="1" />. Die obere Grenze ist <InlineMath math="100^2=10{.}000" />. Also ist <InlineMath math="k=4,\ 5,\ \ldots,\ 100" /> und <InlineMath math="|A|=97" />.
+Gesucht sind die positiven ganzen Zahlen <InlineMath math="k" /> mit <InlineMath math="10\le k^2\le10{.}000" />. Weil <InlineMath math="3^2=9" /> noch unter <InlineMath math="10" /> liegt und <InlineMath math="4^2=16" /> schon darüber, **beginnt <InlineMath math="k" /> bei <InlineMath math="4" />**, nicht bei <InlineMath math="1" />. Die obere Grenze ist <InlineMath math="100^2=10{.}000" />. Also ist <InlineMath math="k=4,\ 5,\ \ldots,\ 100" /> und <InlineMath math="|A|=97" />.
 
-# Kubikzahlen im Bereich
+## Kubikzahlen im Bereich
 
-Gesucht sind <InlineMath math="k" /> mit <InlineMath math="10\le k^3\le10{.}000" />. Wegen <InlineMath math="2^3=8<10" /> beginnt <InlineMath math="k" /> bei <InlineMath math="3" />. Oben gilt <InlineMath math="21^3=9{.}261\le10{.}000" />, aber <InlineMath math="22^3=10{.}648" /> ist **schon zu groß**. Also ist <InlineMath math="k=3,\ 4,\ \ldots,\ 21" /> und <InlineMath math="|B|=19" />.
+Gesucht sind <InlineMath math="k" /> mit <InlineMath math="10\le k^3\le10{.}000" />. Weil <InlineMath math="2^3=8" /> noch unter <InlineMath math="10" /> liegt, beginnt <InlineMath math="k" /> bei <InlineMath math="3" />. Oben gilt <InlineMath math="21^3=9{.}261\le10{.}000" />, aber <InlineMath math="22^3=10{.}648" /> ist **schon zu groß**. Also ist <InlineMath math="k=3,\ 4,\ \ldots,\ 21" /> und <InlineMath math="|B|=19" />.
 
-# Zahlen, die beides sind
+## Zahlen mit beiden Eigenschaften
 
 Eine Zahl, die zugleich Quadrat- und Kubikzahl ist, ist **eine sechste Potenz**. Denn jeder Primfaktor braucht einen Exponenten, der ein Vielfaches von <InlineMath math="2" /> und von <InlineMath math="3" /> ist, also ein Vielfaches von <InlineMath math="6" />. Im Bereich liegen <InlineMath math="2^6=64" />, <InlineMath math="3^6=729" /> und <InlineMath math="4^6=4{.}096" />, während <InlineMath math="5^6=15{.}625" /> zu groß ist und <InlineMath math="1^6=1" /> unter <InlineMath math="10" /> liegt. Also ist <InlineMath math="|A\cap B|=3" />.
 
-# Genau eine Bedingung zählen
+## Genau eine Bedingung zählen
 
 Die drei sechsten Potenzen stecken in <InlineMath math="|A|" /> und noch einmal in <InlineMath math="|B|" />, sollen aber gar nicht gezählt werden. Darum werden sie **zweimal abgezogen**.
 
@@ -37,9 +51,13 @@ Das Diagramm teilt jede Gruppe in zwei Teile. Gesucht sind nur **die Balken, die
   valueLabel="Anzahl"
 />
 
-# Häufige Fehler
+Addiert wird nur der erste Balken jeder Gruppe, also <InlineMath math="94" /> und <InlineMath math="16" />. Die beiden gleich hohen zweiten Balken enthalten dieselben drei Zahlen, wer sie mitzählt, nimmt diese Zahlen sogar doppelt auf.
+
+## Häufige Fehler
 
 - Das Ergebnis <InlineMath math="113" /> zieht die Schnittmenge **nur einmal** ab. Das ist die Anzahl der Zahlen, die Quadrat- oder Kubikzahl sind, einschließlich derer, die beides sind.
 - Das Ergebnis <InlineMath math="116" /> zieht die Schnittmenge gar nicht ab, sodass <InlineMath math="64" />, <InlineMath math="729" /> und <InlineMath math="4{.}096" /> doppelt gezählt werden.
 
-Es gibt also <InlineMath math="110" /> solche Zahlen.
+# Antwort
+
+**Von <InlineMath math="10" /> bis <InlineMath math="10{.}000" /> gibt es <InlineMath math="110" /> ganze Zahlen, die eine Quadratzahl oder eine Kubikzahl sind, aber nicht beides**.

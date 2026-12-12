@@ -1,0 +1,123 @@
+export const metadata = {
+  title: "Hukum Kepler tentang Gerak Planet",
+  description:
+    "Tiga hukum Kepler tentang gerak planet, orbit elips dengan sapuan luas yang sama, hubungan periode dan jari-jari orbit, serta perhitungan massa Matahari.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Gravitasi",
+};
+
+## Tiga Aturan Orbit
+
+Jauh sebelum Newton menjelaskan gravitasi, Johannes Kepler mempelajari data pengamatan planet selama bertahun-tahun dan menemukan tiga aturan geometri yang berlaku untuk **setiap orbit planet dan satelit**:
+
+1. Setiap planet bergerak pada lintasan **elips** dengan Matahari di salah satu titik fokusnya.
+2. Garis yang menghubungkan planet dan Matahari menyapu **luas yang sama dalam selang waktu yang sama**.
+3. Kuadrat periode orbit sebanding dengan pangkat tiga jari-jari orbit rata-rata.
+
+Aturan ini menggambarkan cara planet bergerak tanpa menjelaskan penyebabnya. Newton kemudian menunjukkan bahwa ketiganya berasal dari satu sebab, yaitu gaya tarik yang melemah sebanding dengan kuadrat jarak.
+
+## Elips dan Luas yang Sama
+
+Sebuah **elips** memiliki dua titik fokus. Matahari berada di salah satunya dan fokus lainnya kosong, jadi jarak planet ke Matahari terus berubah sepanjang satu putaran.
+
+### Perihelion dan Aphelion
+
+Titik terdekat ke Matahari disebut **perihelion** dan titik terjauh disebut **aphelion**. Bumi mencapai perihelion pada awal Januari di jarak sekitar <InlineMath math="1{,}47 \times 10^{11}\text{ m}" /> dan aphelion pada awal Juli di jarak sekitar <InlineMath math="1{,}52 \times 10^{11}\text{ m}" />.
+
+> Planet melaju paling cepat di perihelion dan paling lambat di aphelion karena gravitasi mempercepatnya saat mendekat lalu menahannya saat menjauh.
+
+### Menyapu Luas Sama
+
+Di dekat perihelion, garis ke Matahari pendek, jadi planet harus bergerak lebih cepat agar menyapu luas yang sama setiap hari. Ganti planet atau atur **eksentrisitas orbit** di bawah untuk melihat pergeseran fokus, sapuan luas yang sama, dan rasio yang menghubungkan periode dengan jari-jari.
+
+<KeplerOrbitPeriodLab
+  title={<>Orbit Elips dan Tiga Hukum Kepler</>}
+  description={
+    <>
+      Pilih planet atau komet lalu ubah eksentrisitas orbit untuk mengamati
+      laju di perihelion dan aphelion, juring luas sama, serta rasio Kepler.
+    </>
+  }
+  bodies={["mercury", "earth", "mars", "jupiter", "comet"]}
+  eccentricity={{ min: 0, max: 0.75, value: 0.25 }}
+  labels={{
+    body: "Benda pengorbit",
+    bodies: {
+      mercury: "Merkurius",
+      earth: "Bumi",
+      mars: "Mars",
+      jupiter: "Jupiter",
+      comet: "Komet",
+    },
+    eccentricity: "Eksentrisitas",
+    radius: <>Jari-jari orbit rata-rata</>,
+    ratio: <>Rasio Kepler</>,
+    period: <>Periode orbit</>,
+    speed: <>Kelajuan orbit saat ini</>,
+    parts: {
+      sun: "Matahari",
+      planet: "Benda pengorbit",
+      perihelion: "Perihelion",
+      aphelion: "Aphelion",
+      focus: "Fokus kosong",
+      areaSector: "Juring luas sama",
+    },
+    view: "Orbit elips heliosentris 3D menampilkan Matahari di satu fokus, perihelion, aphelion, dan juring luas sama",
+  }}
+/>
+
+Menaikkan eksentrisitas meregangkan elips dan memperbesar perbedaan kelajuan antara perihelion dan aphelion, tetapi **rasio kuadrat periode terhadap pangkat tiga jari-jari rata-rata** tetap terikat pada massa Matahari.
+
+## Periode dan Jari-jari Orbit
+
+Untuk orbit yang hampir melingkar, gravitasi menyediakan **gaya sentripetal**. Menyamakan <InlineMath math="GMm/r^2" /> dengan <InlineMath math="m(2\pi/T)^2 r" /> lalu menghapus massa planet <InlineMath math="m" /> menghasilkan hukum ketiga Kepler dalam bentuk Newton.
+
+<BlockMath math="T^2 = \frac{4\pi^2}{GM} r^3" />
+
+Konstanta di ruas kanan hanya bergantung pada massa pusat <InlineMath math="M" />. Semua planet Matahari berbagi satu nilai <InlineMath math="T^2/r^3" />, dan semua satelit Bumi berbagi nilai lain.
+
+Data nyata lima planet menguatkan **hubungan pangkat yang curam** itu ketika jarak diukur dalam satuan astronomi dan periode dalam tahun Bumi.
+
+<ScatterDiagram
+  title={<>Periode Orbit Lima Planet</>}
+  description={
+    <>
+      Jarak rata-rata dari Matahari dalam satuan astronomi terhadap periode
+      orbit dalam tahun Bumi, dari Merkurius hingga Jupiter.
+    </>
+  }
+  xAxisLabel="Jarak dari Matahari (SA)"
+  yAxisLabel="Periode orbit (tahun)"
+  datasets={[
+    {
+      name: "Planet",
+      color: "var(--chart-1)",
+      points: [
+        { x: 0.387, y: 0.241 },
+        { x: 0.723, y: 0.615 },
+        { x: 1, y: 1 },
+        { x: 1.524, y: 1.881 },
+        { x: 5.203, y: 11.86 },
+      ],
+    },
+  ]}
+/>
+
+Dalam satuan ini konstanta Matahari bernilai satu, jadi <InlineMath math="T^2 = r^3" /> berlaku langsung. Titik-titiknya melengkung ke atas karena periode tumbuh lebih cepat daripada jarak.
+
+## Memakai Hukum Ketiga
+
+Dua hitungan singkat berikut menunjukkan cara hukum ketiga meramalkan periode dan cara hukum itu mengukur massa yang tidak mungkin ditimbang.
+
+Mars mengorbit pada jarak rata-rata <InlineMath math="1{,}524\text{ SA}" />. Dalam satuan astronomi dan tahun Bumi, hukum ketiga langsung memberi **periode orbitnya**.
+
+<BlockMath math="T = \sqrt{1{,}524^3} = 1{,}88\text{ tahun}" />
+
+Hasil ini cocok dengan titik Mars pada diagram, yaitu <InlineMath math="1{,}881" /> tahun.
+
+Bumi mengorbit pada <InlineMath math="r = 1{,}496 \times 10^{11}\text{ m}" /> dengan periode <InlineMath math="T = 3{,}156 \times 10^{7}\text{ s}" />. Menyusun ulang hukum ketiga mengubah orbit itu menjadi **massa Matahari**.
+
+<BlockMath math="M = \frac{4\pi^2 (1{,}496 \times 10^{11})^3}{(6{,}67 \times 10^{-11})(3{,}156 \times 10^{7})^2} = 1{,}99 \times 10^{30}\text{ kg}" />
+
+Cara yang sama memakai orbit sebuah bulan untuk **menimbang planet apa pun**, dan dengan cara inilah Newton pertama kali memperkirakan massa Jupiter dari bulan-bulannya.

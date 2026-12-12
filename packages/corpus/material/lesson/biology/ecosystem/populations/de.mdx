@@ -1,0 +1,253 @@
+export const metadata = {
+  title: "Populationsökologie und Stichprobenverfahren",
+  description: "Verfolge, wie eine Population bis zur Umweltkapazität wächst, und schätze ihre Größe mit der Probeflächenmethode und der Fang-Markierung-Wiederfang-Methode.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Ökosystem",
+};
+
+## Wie Populationen wachsen
+
+Eine **Population** umfasst alle Lebewesen einer Art, die zur selben Zeit im selben Gebiet leben, etwa alle Schnecken in einem Garten. Ökologen stellen dazu zwei Fragen: Wie ändert sich ihre Größe, und wie groß ist sie gerade?
+
+Die Größe ändert sich durch Geburten, Todesfälle, Zuwanderung und Abwanderung, und gemessen wird sie mit **Stichproben**, weil sich selten jedes Individuum zählen lässt.
+
+> Eine Stichprobe liefert nur dann eine verlässliche Schätzung, wenn jedes Individuum eine faire Chance hatte, gezählt oder gefangen zu werden, deshalb zählt die Art der Probenahme so viel wie die Rechnung.
+
+Populationen sind eine Ebene innerhalb der Lebensgemeinschaft und des Ökosystems aus [Nahrungsnetzen und Stoffkreisläufen](/de/faecher/biologie/oekosystem/nahrungsnetze-und-stoffkreislaeufe). Hier verfolgst du jeweils eine einzige Art.
+
+### Geburten und Wanderung
+
+**Geburten und Zuwanderung fügen Individuen hinzu**, Todesfälle und Abwanderung nehmen welche weg. Abiotische Faktoren wie Temperatur, Licht, pH-Wert und Wasser entscheiden, wo eine Population leben kann. Biotische Faktoren wie Nahrung, Fressfeinde, Krankheiten und Konkurrenz entscheiden, wie groß sie werden kann.
+
+### Umweltkapazität
+
+Bei reichlich Ressourcen wächst eine Population schnell. Werden Nahrung und Raum knapp, verlangsamt sich das Wachstum, und die Population pendelt sich bei der **Umweltkapazität** ein, der größten Population, die die Umwelt tragen kann. Dieses logistische Modell startet mit <InlineMath math="10" /> Individuen. Verändere die Umweltkapazität und die Wachstumsrate.
+
+<MathVisual
+  title={<>Eine Population wächst bis zur Umweltkapazität</>}
+  description={
+    <>
+      Das logistische Modell <InlineMath math="N = \dfrac{k}{1 + (k/10 - 1)e^{-rx}}" />{" "}
+      mit Umweltkapazität <InlineMath math="k" />, Wachstumsrate{" "}
+      <InlineMath math="r" /> und Zeit <InlineMath math="x" /> in Wochen.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 40 }, y: { min: 0, max: 1100 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "k", min: 100, max: 1000, value: 600, step: 50, label: "k" },
+      { name: "r", min: 0.1, max: 1, value: 0.4, step: 0.05, label: "r" },
+      { name: "w", min: 0, max: 40, value: 10, step: 1, label: "w" },
+    ],
+    objects: [
+      { id: "growth", kind: "function", appearance: "primary", formula: "k/(1 + (k/10 - 1)exp(-r x))", domain: { min: 0, max: 40 } },
+      { id: "now", kind: "marker", x: "w", y: "k/(1 + (k/10 - 1)exp(-r w))", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "size", formula: "k/(1 + (k/10 - 1)exp(-r w))" },
+    ],
+  }}
+  labels={{
+    k: <>Umweltkapazität <InlineMath math="k" /></>,
+    r: <>Wachstumsrate <InlineMath math="r" /></>,
+    w: <>Woche <InlineMath math="w" /></>,
+    size: <>Populationsgröße</>,
+  }}
+/>
+
+Die Kurve ist S-förmig. Die Population wächst am schnellsten, wenn sie die halbe Umweltkapazität erreicht, danach bremst **die Konkurrenz um Ressourcen** das Wachstum.
+
+Wann wächst die Population bei den Starteinstellungen <InlineMath math="k = 600" /> und <InlineMath math="r = 0{,}4" /> am schnellsten? Das Wachstum ist bei der halben Umweltkapazität am schnellsten, also bei <InlineMath math="N = 300" />. Setz das Modell gleich <InlineMath math="300" /> und löse nach der Zeit auf:
+
+<MathContainer>
+<BlockMath math="300 = \frac{600}{1 + 59e^{-0{,}4x}}" />
+<BlockMath math="59e^{-0{,}4x} = 1" />
+<BlockMath math="x = \frac{\ln 59}{0{,}4} \approx 10{,}2\text{ Wochen}" />
+</MathContainer>
+
+Prüf das mit dem Schieberegler. In Woche zehn zeigt die Anzeige etwa <InlineMath math="288" /> Individuen, **knapp unter der Hälfte von** <InlineMath math="600" />, also liegt der steilste Teil der S-Kurve kurz nach Woche zehn.
+
+## Probeflächen mit Quadraten
+
+**Die Probeflächenmethode mit Quadraten** eignet sich für Pflanzen und für Tiere, die sich nicht oder nur langsam bewegen. Die Quadrate sind Rahmen, die zufällig ausgelegt werden, und die Lebewesen in jedem Rahmen werden gezählt oder ihre Deckung wird geschätzt.
+
+### Drei Maße pro Quadrat
+
+Ein Satz Quadrate liefert drei Zahlen. Die **Frequenz** sagt, wie weit eine Art verbreitet ist, die **Dichte**, wie gedrängt sie lebt, und der **Deckungsgrad**, wie viel Boden sie bedeckt:
+
+<MathContainer>
+<BlockMath math="\text{Frequenz} = \frac{\text{Quadrate mit der Art}}{\text{alle Quadrate}} \times 100\%" />
+<BlockMath math="\text{Dichte} = \frac{\text{Individuen in allen Quadraten}}{\text{Zahl der Quadrate} \times \text{Fläche eines Quadrats}}" />
+<BlockMath math="\text{Deckungsgrad} = \frac{\text{bedeckte Gesamtfläche}}{\text{Zahl der Quadrate} \times \text{Fläche eines Quadrats}} \times 100\%" />
+</MathContainer>
+
+Vergleiche zufällig ausgelegte Quadrate mit einem Gürteltransekt für drei Bodenpflanzen und beobachte, wie sich Dichte- und Deckungsschätzung mit mehr Probeflächen stabilisieren.
+
+<QuadratSamplingLab
+  title={<>Probeflächen- und Gürteltransekt-Erhebung im Gelände</>}
+  description={
+    <>
+      Wähle eine Bodenpflanze, wechsle zwischen zufälligen Quadraten und einem
+      Gürteltransekt und variiere die Zahl der Quadrate, um geschätzte Dichte
+      und Deckungsgrad zu vergleichen.
+    </>
+  }
+  methods={["random", "beltTransect"]}
+  organisms={["clover", "fern", "moss"]}
+  quadrats={{ min: 2, max: 20, value: 10 }}
+  labels={{
+    method: "Stichprobenverfahren",
+    organism: "Zielorganismus",
+    quadrats: "Zahl der Quadrate",
+    view: "Geländeraster mit Quadratrahmen, Transektlinie und beprobten Pflanzenbeständen",
+    density: <>Geschätzte Dichte</>,
+    coverage: <>Deckungsgrad</>,
+    methods: {
+      random: "Zufallsquadrate",
+      beltTransect: "Gürteltransekt",
+    },
+    parts: {
+      quadratFrame: "Quadratrahmen",
+      transectLine: "Transektband",
+      gridPlot: "Geländeraster",
+      canopy: "Schattenkronendach",
+      markerFlag: "Markierungsfahne",
+    },
+    organisms: {
+      clover: {
+        name: "Klee",
+        habit: (
+          <>
+            Niedrige kriechende Horste auf offenen Wiesen, deren einzelne Triebe
+            gut zählbar sind.
+          </>
+        ),
+      },
+      fern: {
+        name: "Farn",
+        habit: (
+          <>
+            Größere schattenliebende Wedel, die ungleichmäßig entlang von
+            Feuchtegradienten stehen.
+          </>
+        ),
+      },
+      moss: {
+        name: "Moos",
+        habit: (
+          <>
+            Dichte zusammenhängende Polster auf feuchtem Boden, die man am
+            besten über den Deckungsgrad erfasst.
+          </>
+        ),
+      },
+    },
+  }}
+/>
+
+Mehr Probeflächen verkleinern Zufallsschwankungen, sodass sich Dichte und Deckungsgrad dem echten Mittelwert des Lebensraums nähern. Zufallsquadrate passen zu gleichförmigen Wiesen, während ein Gürteltransekt Übergänge von Sonne zu Schatten abbildet.
+
+### Zehn Quadrate im Feld
+
+Zehn Quadrate von <InlineMath math="1\text{ m}^2" /> werden zufällig auf einer Wiese ausgelegt. Darin stehen <InlineMath math="3, 0, 5, 2, 0, 4, 6, 0, 1" /> und <InlineMath math="3" /> Mimosen. Gras bedeckt in den zehn Quadraten insgesamt <InlineMath math="3{,}2\text{ m}^2" />. **Mimosen kommen** in <InlineMath math="7" /> Quadraten vor, insgesamt <InlineMath math="24" /> Individuen:
+
+<MathContainer>
+<BlockMath math="\text{Frequenz der Mimose} = \frac{7}{10} \times 100\% = 70\%" />
+<BlockMath math="\text{Dichte der Mimose} = \frac{24}{10 \times 1\text{ m}^2} = 2{,}4\text{ Individuen m}^{-2}" />
+<BlockMath math="\text{Deckungsgrad des Grases} = \frac{3{,}2\text{ m}^2}{10 \times 1\text{ m}^2} \times 100\% = 32\%" />
+</MathContainer>
+
+Prüf die Gesamtzahl der Individuen und die besetzten Quadrate direkt:
+
+<MathContainer>
+<BlockMath math="3 + 5 + 2 + 4 + 6 + 1 + 3 = 24" />
+<BlockMath math="10 - 3 = 7" />
+</MathContainer>
+
+Drei Quadrate bleiben leer, also enthalten <InlineMath math="7" /> Quadrate Mimosen, während alle <InlineMath math="10" /> Quadrate im Nenner der Dichte bleiben.
+
+## Fang und Wiederfang
+
+**Die Fang-Markierung-Wiederfang-Methode** eignet sich für frei bewegliche Tiere wie Schnecken, Fische und Insekten. Ein erster Fang wird markiert und freigelassen, und ein zweiter Fang später zeigt, welcher Anteil der Population eine Markierung trägt.
+
+### Schnecken schätzen
+
+Man fängt <InlineMath math="40" /> Schnecken, markiert sie mit Farbe und lässt sie frei. Eine Woche später fängt man <InlineMath math="50" /> Schnecken, von denen <InlineMath math="8" /> markiert sind. Der Anteil markierter Schnecken in der zweiten Stichprobe gilt als gleich **ihrem Anteil in der ganzen Population**:
+
+<MathContainer>
+<BlockMath math="\frac{8}{50} = \frac{40}{N}" />
+<BlockMath math="N = \frac{40 \times 50}{8} = 250" />
+</MathContainer>
+
+Probe: <InlineMath math="40" /> von <InlineMath math="250" /> sind <InlineMath math="16\%" />, und <InlineMath math="8" /> von <InlineMath math="50" /> sind ebenfalls <InlineMath math="16\%" />. Die Methode setzt voraus, dass Markierungen nicht verloren gehen, den Schnecken nicht schaden, die markierten Schnecken sich wieder unter die Population mischen und zwischen den beiden Fängen niemand geboren wird, stirbt oder wandert.
+
+### Wenn Marken täuschen
+
+Das Modell legt <InlineMath math="40" /> markierte Schnecken und <InlineMath math="50" /> Schnecken im zweiten Fang fest. Verändere die Zahl der wiedergefangenen markierten Schnecken, <InlineMath math="m" />, und lies die geschätzte Population ab.
+
+<MathVisual
+  title={<>Die Schätzung hängt von den wiedergefangenen markierten Tieren ab</>}
+  description={
+    <>
+      Die Kurve <InlineMath math="N = \dfrac{40 \times 50}{m}" /> gegen die Zahl
+      der markierten Schnecken im zweiten Fang, <InlineMath math="m" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 42 }, y: { min: 0, max: 2100 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "m", min: 1, max: 40, value: 8, step: 1, label: "m" },
+    ],
+    objects: [
+      { id: "estimate", kind: "function", appearance: "primary", formula: "2000/x", domain: { min: 1, max: 40 } },
+      { id: "count", kind: "marker", x: "m", y: "2000/m", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "population", formula: "2000/m" },
+    ],
+  }}
+  labels={{
+    m: <>Wiedergefangene markierte Schnecken <InlineMath math="m" /></>,
+    population: <>Geschätzte Population <InlineMath math="N" /></>,
+  }}
+/>
+
+Wenn markierte Schnecken lernen, Fallen zu meiden, wird <InlineMath math="m" /> klein und die Schätzung **fällt zu groß aus**. Bei <InlineMath math="m = 4" /> springt sie auf <InlineMath math="500" />.
+
+## Schätzungen prüfen
+
+Zwei Fehler machen aus einer richtigen Stichprobe eine falsche Schätzung. Such sie in deinem Rechenweg, bevor du die Aufgaben unten löst.
+
+| Fehler | Warum er falsch ist | So prüfst du es |
+| :--- | :--- | :--- |
+| Die Dichte wird durch die Zahl der Quadrate mit der Art geteilt. | Die Dichte wird durch alle Quadrate geteilt, leere eingeschlossen. | Achte darauf, dass im Nenner die Fläche aller Quadrate steht. |
+| Beim Wiederfang gilt <InlineMath math="N = \dfrac{n_1 \times m}{n_2}" />. | Der markierte Anteil in der zweiten Stichprobe muss dem markierten Anteil in der Population entsprechen. | Prüf, ob <InlineMath math="N" /> größer ist als beide Fänge. |
+
+Der erste Fehler verkleinert den Nenner, also fällt die Dichte zu groß aus. **Leere Quadrate gehören zur Stichprobe**.
+
+Die beiden Aufgaben unten nutzen beide Verfahren. **Schreib die Formel auf, bevor du Werte einsetzt**.
+
+1. Acht Quadrate von <InlineMath math="0{,}5\text{ m}^2" /> enthalten <InlineMath math="2, 4, 0, 3, 5, 0, 1" /> und <InlineMath math="1" /> Pflanzen der Indischen Eleusine. Berechne Frequenz und Dichte dieser Grasart.
+
+2. Man markiert <InlineMath math="60" /> Fische und setzt sie in einen Teich zurück. Später fängt man <InlineMath math="45" /> Fische, von denen <InlineMath math="9" /> markiert sind. Schätze die Zahl der Fische und erkläre dann, was passiert, wenn sich einige Markierungen lösen.
+
+**Lösung 1**: Die Indische Eleusine kommt in <InlineMath math="6" /> von <InlineMath math="8" /> Quadraten vor, insgesamt <InlineMath math="16" /> Individuen:
+
+<MathContainer>
+<BlockMath math="2 + 4 + 3 + 5 + 1 + 1 = 16" />
+<BlockMath math="\text{Frequenz} = \frac{6}{8} \times 100\% = 75\%" />
+<BlockMath math="\text{Dichte} = \frac{16}{8 \times 0{,}5\text{ m}^2} = 4\text{ Individuen m}^{-2}" />
+</MathContainer>
+
+Probe: Die Stichprobenfläche ist <InlineMath math="4\text{ m}^2" />, und <InlineMath math="16" /> Individuen auf <InlineMath math="4\text{ m}^2" /> ergeben <InlineMath math="4" /> Individuen pro Quadratmeter.
+
+**Lösung 2**: Nutze den Anteil markierter Fische:
+
+<BlockMath math="N = \frac{60 \times 45}{9} = 300" />
+
+Probe: <InlineMath math="9/45 = 20\%" /> und <InlineMath math="60/300 = 20\%" />. Lösen sich einige Markierungen, werden weniger markierte Fische wiedergefangen als eigentlich vorhanden. Der Wert <InlineMath math="m" /> sinkt, also **fällt die Populationsschätzung zu groß aus**.

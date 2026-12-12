@@ -1,17 +1,40 @@
-# Zwei Ablesungen, also doppelter Fehler
+# Gegeben
 
-Der Messzylinder misst nie direkt das Volumen des Metalls. Er misst zwei Wasserstände, und **das Volumen ist ihre Differenz, also addieren sich die Unsicherheiten beider Ablesungen**. In Messung I sind das <InlineMath math="6{,}0\pm1{,}0\text{ cm}^3" />, eine Unsicherheit von <InlineMath math="16{,}7\%" />, während die <InlineMath math="\pm0{,}01\text{ g}" /> bei der Masse kaum ins Gewicht fallen. Die Dichte <InlineMath math="9{,}05\text{ g cm}^{-3}" /> kann also irgendwo zwischen <InlineMath math="7{,}54" /> und <InlineMath math="10{,}56\text{ g cm}^{-3}" /> liegen, breit genug für Eisen, Nickel, Kupfer und Silber.
+Die Dichte eines Metallblocks wird zweimal durch Verdrängung bestimmt, und **jede Ablesung am Messzylinder ist auf <InlineMath math="\pm0{,}5\text{ cm}^3" /> unsicher**.
 
-# Warum sich das zweite Stück trotz gröberer Waage lohnt
+- Messung I: <InlineMath math="54{,}32\pm0{,}01\text{ g}" />, Wasserstand von <InlineMath math="25{,}0" /> auf <InlineMath math="31{,}0\text{ cm}^3" />.
+- Messung II: **<InlineMath math="135{,}8\pm0{,}5\text{ g}" /> auf einer Küchenwaage**, Wasserstand von <InlineMath math="50{,}0" /> auf <InlineMath math="65{,}0\text{ cm}^3" />.
 
-Messung II nimmt eine gröbere Waage und gewinnt trotzdem. Das Volumen wächst auf <InlineMath math="15{,}0\pm1{,}0\text{ cm}^3" />, nur <InlineMath math="6{,}7\%" />, und die <InlineMath math="\pm0{,}5\text{ g}" /> auf <InlineMath math="135{,}8\text{ g}" /> bringen bloß <InlineMath math="0{,}37\%" /> dazu. Bei einem Quotienten wie Masse durch Volumen **addieren sich die prozentualen Unsicherheiten**, das ergibt <InlineMath math="7{,}0\%" />. Wer nur eine Wasserablesung ansetzt, als wäre der Anfangsstand exakt, halbiert den Volumenanteil und landet bei <InlineMath math="3{,}7\%" />.
+Das Diagramm nennt Zink <InlineMath math="7{,}14" />, Eisen <InlineMath math="7{,}87" />, Nickel <InlineMath math="8{,}91" />, Kupfer <InlineMath math="8{,}96" />, Silber <InlineMath math="10{,}5" /> und Blei <InlineMath math="11{,}3\text{ g cm}^{-3}" />.
+
+# Gesucht
+
+Die prozentuale Unsicherheit der Dichte aus Messung II und die Metalle im Diagramm, aus denen der Block noch bestehen kann.
+
+# Lösung
+
+Stell dir vor, du prüfst mit zwei Bleistiftstrichen am Türrahmen, wie viel ein Kind gewachsen ist. Jeder Strich kann etwas danebenliegen, und **beide Fehler landen im Abstand zwischen den Strichen**. Beim Messzylinder ist es genauso, denn das Volumen des Metalls ist der Abstand zwischen zwei Wasserständen.
+
+> Wird durch eine Größe geteilt, addieren sich die prozentualen Unsicherheiten, und der Block muss in jedes gemessene Fenster passen, also entscheidet das engste Fenster.
+
+## Das kleine Stück liefert ein breites Fenster
+
+In Messung I beträgt das Volumen nur <InlineMath math="6{,}0\pm1{,}0\text{ cm}^3" />, also **trägt das kleine Volumen eine Unsicherheit von <InlineMath math="16{,}7\%" />**, während die <InlineMath math="\pm0{,}01\text{ g}" /> bei der Masse kaum zählen. Die Dichte <InlineMath math="9{,}05\text{ g cm}^{-3}" /> kann irgendwo zwischen <InlineMath math="7{,}54" /> und <InlineMath math="10{,}56\text{ g cm}^{-3}" /> liegen, breit genug für Eisen, Nickel, Kupfer und Silber.
+
+## Das große Stück gewinnt trotz gröberer Waage
+
+Messung II nimmt eine gröbere Waage, doch ihr Volumen wächst auf <InlineMath math="15{,}0\pm1{,}0\text{ cm}^3" />, nur <InlineMath math="6{,}7\%" />. Die <InlineMath math="\pm0{,}5\text{ g}" /> auf <InlineMath math="135{,}8\text{ g}" /> bringen bloß <InlineMath math="0{,}37\%" /> dazu, also **bleibt der Volumenanteil der größte**. Addiere beide Prozentwerte und wende sie auf die Dichte an:
 
 <BlockMath math="\begin{aligned}
 \rho&=\tfrac{135{,}8}{65{,}0-50{,}0}=9{,}05\text{ g cm}^{-3},\quad \tfrac{1{,}0}{15{,}0}\times100+\tfrac{0{,}5}{135{,}8}\times100=6{,}67\%+0{,}37\%=7{,}0\%\\
 \rho&=9{,}05\pm0{,}64\text{ g cm}^{-3}:\quad 8{,}42\le\rho\le9{,}69
 \end{aligned}" />
 
-# Welche Balken ins Fenster fallen
+Das neue Fenster von <InlineMath math="8{,}42" /> bis <InlineMath math="9{,}69\text{ g cm}^{-3}" /> ist weniger als halb so breit wie das erste.
+
+## Welche Metalle ins enge Fenster passen
+
+Das Diagramm unten zeigt die Dichte jedes Metalls auf einer Linie und die kleinste und größte erlaubte Dichte als zwei waagrechte Linien. Such die Metalle, deren Punkte zwischen den waagrechten Linien liegen.
 
 <Chart
   title={<>Metalldichten im Vergleich zum zweiten Fenster</>}
@@ -25,4 +48,14 @@ Messung II nimmt eine gröbere Waage und gewinnt trotzdem. Das Volumen wächst a
   valueLabel="Dichte (g cm⁻³)"
 />
 
-Nur zwei Balken liegen zwischen <InlineMath math="8{,}42" /> und <InlineMath math="9{,}69\text{ g cm}^{-3}" />: Nickel mit <InlineMath math="8{,}91" /> und Kupfer mit <InlineMath math="8{,}96" />. **Ihre Dichten unterscheiden sich um weniger als ein Zehntel der Unsicherheit**, also kann diese Methode sie nicht trennen. Kupfer zu wählen, nur weil <InlineMath math="9{,}05" /> am nächsten daran liegt, liest mehr aus der Zahl heraus, als die Messung hergibt. Die vier Metalle aus Messung I zu behalten, wirft die bessere Messung weg, denn der Block muss in beide Fenster zugleich passen.
+Nur Nickel mit <InlineMath math="8{,}91" /> und Kupfer mit <InlineMath math="8{,}96\text{ g cm}^{-3}" /> liegen darin. **Ihre Dichten unterscheiden sich um weniger als ein Zehntel der Unsicherheit**, also kann diese Methode die beiden Metalle nicht trennen.
+
+## Ablesungen mit falschem Fenster
+
+- <InlineMath math="3{,}7\%" /> rechnet nur eine Wasserablesung ein, als wäre der Anfangsstand exakt, und **halbiert so die Volumenunsicherheit**.
+- Nur Kupfer vertraut dem Mittelwert <InlineMath math="9{,}05" /> mehr, als ein Fenster von <InlineMath math="\pm0{,}64\text{ g cm}^{-3}" /> erlaubt.
+- Eisen, Nickel, Kupfer oder Silber behält das breite Fenster aus Messung I, doch **der Block muss in beide Fenster zugleich passen**.
+
+# Antwort
+
+Die Dichte aus Messung II hat eine prozentuale Unsicherheit von **<InlineMath math="7{,}0\%" />**, also kann der Block nur aus **Nickel oder Kupfer** bestehen.

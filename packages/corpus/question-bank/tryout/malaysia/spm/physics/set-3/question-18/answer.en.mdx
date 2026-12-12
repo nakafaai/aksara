@@ -1,6 +1,36 @@
-# Work back from the side of the core to the end of the fibre
+# Given
 
-At the core-cladding boundary, <InlineMath math="\sin c = 1.40 \div 1.50 = 0.933" />, so <InlineMath math="c = 69^\circ" />. The cladding, **not air**, is the second medium here.
+The glass core has a refractive index of <InlineMath math="1.50" />, and it is **surrounded by cladding** of refractive index <InlineMath math="1.40" />. Light enters the **flat end of the fibre from air**, and the question gives the critical angle at the boundary as the ratio of the two refractive indices.
+
+# Asked
+
+The critical angle at the core-cladding boundary, and the largest angle of incidence at the end of the fibre for which light is still totally internally reflected along the core.
+
+# Solution
+
+Think of skimming a flat stone across a pond. It only bounces when it meets the water **at a shallow, glancing angle**, and if it comes in too steeply it plunges in. Light in the core bounces off the cladding in the same way.
+
+> Total internal reflection needs an angle of incidence at the side larger than the critical angle. A larger angle at the end of the fibre makes the ray strike the side more steeply, so the critical angle sets the largest angle of entry.
+
+## Critical angle between core and cladding
+
+The light travels in the core and meets the cladding, so the second medium is the cladding, **not air**.
+
+<BlockMath math="\sin c = \frac{n_{\text{cladding}}}{n_{\text{core}}} = \frac{1.40}{1.50} = 0.9333 \quad\Rightarrow\quad c = 68.96^\circ \approx 69^\circ" />
+
+The critical angle is **about <InlineMath math="69^\circ" />**, much larger than the <InlineMath math="42^\circ" /> of glass against air, because the two refractive indices are close.
+
+## Largest angle at the end of the fibre
+
+The ray must hit the side at <InlineMath math="c" /> or more to the normal, so inside the core it makes **at most <InlineMath math="90^\circ-c" />** with the axis. Snell's law at the flat end then gives the angle in air.
+
+<BlockMath math="\begin{aligned}
+r &= 90^\circ-68.96^\circ = 21.04^\circ\\
+1.00\sin\theta &= 1.50\sin21.04^\circ\\
+\sin\theta &= 1.50\times0.3590 = 0.5385 \quad\Rightarrow\quad \theta = 32.6^\circ \approx 33^\circ
+\end{aligned}" />
+
+The flowchart below runs back from the boundary to the entry. Follow its middle box, where the critical angle turns into the angle inside the end.
 
 <Mermaid
   title={<>From the Boundary Back to the Entry</>}
@@ -14,10 +44,14 @@ At the core-cladding boundary, <InlineMath math="\sin c = 1.40 \div 1.50 = 0.933
   `}
 />
 
-For total internal reflection the ray must hit the side at <InlineMath math="69^\circ" /> or more to the normal, so inside the core it makes at most <InlineMath math="90 - 69 = 21^\circ" /> with the axis. At the flat end, refraction from air: <InlineMath math="\sin \theta = 1.50 \sin 21^\circ = 0.54" />, so <InlineMath math="\theta = 33^\circ" />.
+Any ray entering at **more than <InlineMath math="33^\circ" />** strikes the side below the critical angle and leaks into the cladding.
 
-# Why the other options are wrong
+## Choices that use the wrong boundary or skip refraction
 
-- <InlineMath math="42^\circ" /> is the critical angle for glass against **air**, but the core is surrounded by cladding.
-- <InlineMath math="21^\circ" /> is the angle inside the core, before refraction at the end bends it out to <InlineMath math="33^\circ" /> in air.
-- <InlineMath math="21^\circ" /> is the complement of the critical angle, not the critical angle itself.
+- <InlineMath math="42^\circ" /> and <InlineMath math="48^\circ" /> use the critical angle of glass against **air**, but the core is surrounded by cladding.
+- <InlineMath math="69^\circ" /> and <InlineMath math="21^\circ" /> give the angle inside the core and forget that refraction at the flat end bends it out to <InlineMath math="33^\circ" /> in air.
+- <InlineMath math="21^\circ" /> and <InlineMath math="33^\circ" /> call the complement of the critical angle the critical angle itself.
+
+# Answer
+
+The critical angle is **<InlineMath math="69^\circ" />**, and the largest angle of incidence at the end of the fibre is **<InlineMath math="33^\circ" />**.

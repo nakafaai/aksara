@@ -1,15 +1,31 @@
+# Gegeben
+
+Das Brett besteht aus Einheitsfeldern in **<InlineMath math="4" /> Zeilen und <InlineMath math="6" /> Spalten**. Schraffiert sind das Feld in **Zeile <InlineMath math="1" />, Spalte <InlineMath math="2" />** und das Feld in **Zeile <InlineMath math="3" />, Spalte <InlineMath math="5" />**. Zeilen zählen von oben, Spalten von links.
+
+Ein Rechteck besteht hier aus einem oder mehreren Feldern, seine Seiten liegen auf den Linien des Bretts, und Quadrate zählen mit.
+
+# Gesucht
+
+Die Anzahl der Rechtecke auf dem Brett, die kein schraffiertes Feld enthalten.
+
+# Lösung
+
+> Rechtecke mit beiden schraffierten Feldern stecken in zwei Gruppen zugleich. Zählst du sie nicht einmal zurück, fällt das Ergebnis um <InlineMath math="8" /> zu klein aus.
+
 Die Rechtecke, die beide Felder meiden, direkt zu zählen ist mühsam, weil es so viele Formen gibt. Leichter geht es über das **Gegenereignis**: Zähle alle Rechtecke und ziehe die ab, die mindestens ein schraffiertes Feld enthalten. Diesen letzten Teil zählst du mit dem **Prinzip von Inklusion und Exklusion**, damit Rechtecke mit beiden Feldern nicht doppelt abgezogen werden.
 
-# Alle Rechtecke zählen
+## Alle Rechtecke zählen
 
-Nummeriere die waagrechten Linien von oben mit <InlineMath math="0" /> bis <InlineMath math="4" />, sodass Zeile <InlineMath math="i" /> zwischen Linie <InlineMath math="i-1" /> und Linie <InlineMath math="i" /> liegt. Nummeriere die senkrechten Linien genauso von links mit <InlineMath math="0" /> bis <InlineMath math="6" />. **Jedes Rechteck ist durch genau zwei waagrechte und zwei senkrechte Linien festgelegt**, du wählst also zwei der <InlineMath math="5" /> waagrechten und zwei der <InlineMath math="7" /> senkrechten Linien.
+Nummeriere die waagrechten Linien von oben mit <InlineMath math="0" /> bis <InlineMath math="4" />, sodass Zeile <InlineMath math="i" /> zwischen Linie <InlineMath math="i-1" /> und Linie <InlineMath math="i" /> liegt. Nummeriere die senkrechten Linien genauso von links mit <InlineMath math="0" /> bis <InlineMath math="6" />.
+
+**Jedes Rechteck ist durch genau zwei waagrechte und zwei senkrechte Linien festgelegt**, du wählst also zwei der <InlineMath math="5" /> waagrechten und zwei der <InlineMath math="7" /> senkrechten Linien.
 
 <BlockMath math="\begin{aligned}
 \binom{5}{2}\times\binom{7}{2} &= 10\times21 \\
 &= 210
 \end{aligned}" />
 
-# Rechtecke mit dem ersten Feld
+## Rechtecke mit dem ersten Feld
 
 Das Feld in Zeile <InlineMath math="1" />, Spalte <InlineMath math="2" /> liegt zwischen den waagrechten Linien <InlineMath math="0" /> und <InlineMath math="1" /> und zwischen den senkrechten Linien <InlineMath math="1" /> und <InlineMath math="2" />. Ein Rechteck enthält es genau dann, wenn **seine obere Linie nicht unter dem Feld und seine untere Linie nicht über dem Feld liegt**, und genauso für links und rechts.
 
@@ -19,7 +35,7 @@ Das Feld in Zeile <InlineMath math="1" />, Spalte <InlineMath math="2" /> liegt 
 \text{Anzahl} &= 1\times4\times2\times5=40
 \end{aligned}" />
 
-# Rechtecke mit dem zweiten Feld
+## Rechtecke mit dem zweiten Feld
 
 Das Feld in Zeile <InlineMath math="3" />, Spalte <InlineMath math="5" /> liegt zwischen den waagrechten Linien <InlineMath math="2" /> und <InlineMath math="3" /> und zwischen den senkrechten Linien <InlineMath math="4" /> und <InlineMath math="5" />. Hier gilt **dieselbe Regel für die Wahl der Linien**.
 
@@ -29,7 +45,7 @@ Das Feld in Zeile <InlineMath math="3" />, Spalte <InlineMath math="5" /> liegt 
 \text{Anzahl} &= 3\times2\times5\times2=60
 \end{aligned}" />
 
-# Rechtecke mit beiden Feldern
+## Rechtecke mit beiden Feldern
 
 Jetzt muss die obere Linie über beiden Feldern liegen, die untere unter beiden und so weiter. **Jede Linie muss also die strengere der beiden Bedingungen erfüllen**.
 
@@ -49,8 +65,8 @@ Das Brett zeigt diese strengere Bedingung. Jedes Rechteck, das beide Felder enth
     objects: [
       { id: "board", kind: "polygon", appearance: "reference", vertices: [{ x: 0, y: 0 }, { x: 6, y: 0 }, { x: 6, y: 4 }, { x: 0, y: 4 }] },
       { id: "smallest", kind: "polygon", appearance: "highlight", vertices: [{ x: 1, y: 1 }, { x: 5, y: 1 }, { x: 5, y: 4 }, { x: 1, y: 4 }] },
-      { id: "first", kind: "polygon", appearance: "warning", vertices: [{ x: 1, y: 3 }, { x: 2, y: 3 }, { x: 2, y: 4 }, { x: 1, y: 4 }] },
-      { id: "second", kind: "polygon", appearance: "warning", vertices: [{ x: 4, y: 1 }, { x: 5, y: 1 }, { x: 5, y: 2 }, { x: 4, y: 2 }] },
+      { id: "first", kind: "polygon", appearance: "primary", vertices: [{ x: 1, y: 3 }, { x: 2, y: 3 }, { x: 2, y: 4 }, { x: 1, y: 4 }] },
+      { id: "second", kind: "polygon", appearance: "primary", vertices: [{ x: 4, y: 1 }, { x: 5, y: 1 }, { x: 5, y: 2 }, { x: 4, y: 2 }] },
     ],
     labels: [
       { key: "first", objectId: "first", at: { x: 1.5, y: 3.5 }, placement: "center" },
@@ -59,13 +75,15 @@ Das Brett zeigt diese strengere Bedingung. Jedes Rechteck, das beide Felder enth
   }}
 />
 
+Das markierte Rechteck berührt schon den oberen Rand des Bretts, also hat die obere Linie nur eine Wahl, die Linie <InlineMath math="0" />. Die untere, linke und rechte Linie haben jeweils noch zwei Möglichkeiten, und diese Anzahlen werden multipliziert.
+
 <BlockMath math="\begin{aligned}
 \text{oben} &\in\{0\}, & \text{unten} &\in\{3,4\} \\
 \text{links} &\in\{0,1\}, & \text{rechts} &\in\{5,6\} \\
 \text{Anzahl} &= 1\times2\times2\times2=8
 \end{aligned}" />
 
-# Mit Inklusion und Exklusion zusammensetzen
+## Mit Inklusion und Exklusion zusammensetzen
 
 Die Rechtecke mit beiden Feldern stecken sowohl in den <InlineMath math="40" /> als auch in den <InlineMath math="60" />, also **ziehst du diese Doppelzählung einmal ab**.
 
@@ -74,6 +92,8 @@ Die Rechtecke mit beiden Feldern stecken sowohl in den <InlineMath math="40" /> 
 \text{ohne schraffiertes Feld} &= 210-92=118
 \end{aligned}" />
 
-Zur Plausibilität: <InlineMath math="92" /> ist kleiner als <InlineMath math="40+60=100" />, und der Unterschied sind genau die <InlineMath math="8" /> Rechtecke mit beiden Feldern. Ein häufiger Fehler ist, bei <InlineMath math="210-40-60=110" /> stehen zu bleiben, denn dann werden diese acht Rechtecke doppelt abgezogen.
+Zur Plausibilität: <InlineMath math="92" /> ist kleiner als <InlineMath math="40+60=100" />, und der Unterschied sind genau die <InlineMath math="8" /> Rechtecke mit beiden Feldern. Ein häufiger Fehler ist, bei <InlineMath math="110" /> stehen zu bleiben, also <InlineMath math="210" /> minus <InlineMath math="40" /> und <InlineMath math="60" />. Dann werden diese acht Rechtecke doppelt abgezogen.
 
-Die Anzahl der Rechtecke ohne schraffiertes Feld ist also <InlineMath math="118" />.
+# Antwort
+
+**Auf dem <InlineMath math="4\times6" />-Brett gibt es <InlineMath math="118" /> Rechtecke ohne schraffiertes Feld**.

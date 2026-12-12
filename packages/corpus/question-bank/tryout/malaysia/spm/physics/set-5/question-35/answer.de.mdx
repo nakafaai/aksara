@@ -1,6 +1,43 @@
-# Strom fließt nur, solange die Quelle Batterie und Diode zusammen übertrifft
+# Gegeben
 
-Der Scheitelwert ist <InlineMath math="12\sqrt{2} = 17{,}0" /> V. Strom fließt nur, solange die Quelle <InlineMath math="12{,}0 + 0{,}7 = 12{,}7" /> V übersteigt, was bei <InlineMath math="17{,}0 \sin\theta = 12{,}7" /> beginnt, also bei <InlineMath math="\theta = 48{,}5^\circ" />.
+Die Batterie wird aus einer Wechselspannungsquelle mit dem Effektivwert <InlineMath math="12\text{ V}" /> **über eine einzelne Siliziumdiode** geladen, die erst bei einer Durchlassspannung von <InlineMath math="0{,}7\text{ V}" /> leitet.
+
+Die Batterie hat konstant <InlineMath math="12{,}0\text{ V}" />, und **Leitungen und Batterie haben zusammen einen Widerstand von <InlineMath math="0{,}50\,\Omega" />**.
+
+# Gesucht
+
+Der Anteil jeder vollen Periode, in dem Ladestrom fließt, und der Spitzenwert des Ladestroms.
+
+# Lösung
+
+Wasser fließt nur dann über einen Damm, wenn der Fluss über die Mauerkrone steigt. **Batterie und Diode bilden zusammen eine Mauer von <InlineMath math="12{,}7\text{ V}" />**, also treibt die Quelle nur nahe der Spitze jeder positiven Schwingung Strom hindurch.
+
+> Eine Diode in einem Ladekreis leitet nur, solange die Quelle die Batteriespannung plus die Durchlassspannung der Diode übersteigt, und nie während der negativen Halbwelle.
+
+## Scheitelspannung und zu überwindende Spannung
+
+Der Effektivwert ist um den Faktor <InlineMath math="\sqrt{2}" /> kleiner als der Scheitelwert. **Vergleiche den Scheitelwert mit Batterie und Diode zusammen**.
+
+<BlockMath math="\begin{aligned}
+V_0&=\sqrt{2}\times12=16{,}97\text{ V}\\
+V_{\text{ein}}&=12{,}0+0{,}7=12{,}7\text{ V}
+\end{aligned}" />
+
+Der Scheitelwert von <InlineMath math="16{,}97\text{ V}" /> liegt über <InlineMath math="12{,}7\text{ V}" />, also **fließt tatsächlich Strom**, aber nur nahe der Spitze jeder positiven Halbwelle.
+
+## Anteil der Periode mit Strom
+
+Der Strom setzt ein, wenn <InlineMath math="V_0\sin\theta" /> die <InlineMath math="12{,}7\text{ V}" /> erreicht, und endet aus Symmetrie auf derselben Höhe beim Abfallen. **Vergleiche den Leitwinkel mit einer ganzen Periode** von <InlineMath math="360^\circ" />.
+
+<BlockMath math="\begin{aligned}
+\sin\theta_1&=\frac{12{,}7}{16{,}97}=0{,}7484\\
+\theta_1&=48{,}5^\circ\\
+\theta_2&=180^\circ-48{,}5^\circ=131{,}5^\circ\\
+\Delta\theta&=131{,}5^\circ-48{,}5^\circ=83{,}0^\circ\\
+\text{Anteil}&=\frac{83{,}0}{360}=0{,}231\approx23\%
+\end{aligned}" />
+
+Das Diagramm unten zeigt die Quellspannung über die positive Halbwelle zusammen mit der Linie bei <InlineMath math="12{,}7\text{ V}" />. Such den Teil der Kurve, der über der Linie liegt.
 
 <Chart
   title={<>Strom fließt nur oberhalb der Linie</>}
@@ -13,12 +50,22 @@ Der Scheitelwert ist <InlineMath math="12\sqrt{2} = 17{,}0" /> V. Strom fließt 
   description={<>In der positiven Halbwelle liegt die Netzspannung nur zwischen etwa achtundvierzig und hundertzweiunddreißig Grad über Batterie und Diode zusammen, in der negativen Halbwelle sperrt die Diode.</>}
 />
 
-Aus Symmetrie endet er bei <InlineMath math="131{,}5^\circ" />, er fließt also <InlineMath math="83^\circ" /> der <InlineMath math="360^\circ" /> einer Periode, etwa <InlineMath math="23\%" />. Die Diode **sperrt die ganze negative Halbwelle**.
+Die Kurve liegt nur zwischen etwa <InlineMath math="48^\circ" /> und <InlineMath math="132^\circ" /> über der Linie, und **die Diode sperrt die ganze negative Halbwelle**, also wird in weniger als einem Viertel jeder Periode geladen.
 
-**Der Spitzenstrom**: Der Widerstand ändert nicht, wann der Strom einsetzt, denn in diesem Moment fließt noch keiner. Am Scheitel übersteigt die Quelle <InlineMath math="12{,}7" /> V um <InlineMath math="17{,}0 - 12{,}7 = 4{,}3" /> V, die <InlineMath math="4{,}3 \div 0{,}50 = 8{,}5" /> A durch den **Gesamtwiderstand** treiben.
+## Spitzenwert des Ladestroms
 
-# Warum die anderen Antworten falsch sind
+Am Scheitel übersteigt die Quelle die <InlineMath math="12{,}7\text{ V}" /> am stärksten, und **dieser Überschuss treibt den Strom** durch den Gesamtwiderstand.
+
+<BlockMath math="I_{\text{Spitze}}=\frac{V_0-V_{\text{ein}}}{R}=\frac{16{,}97-12{,}7}{0{,}50}=8{,}54\text{ A}\approx8{,}5\text{ A}" />
+
+Der Widerstand bestimmt die Größe des Stroms, aber nicht den Zeitpunkt, an dem er einsetzt, denn **in diesem Moment fließt noch kein Strom**.
+
+## Fehler bei Diode und Scheitelspannung
 
 - <InlineMath math="46\%" /> vergleicht den Leitwinkel mit **einer halben Periode** statt mit einer ganzen.
-- Nie laden verwechselt den **Effektivwert** mit dem Scheitelwert, der um den Faktor Wurzel zwei größer ist.
-- <InlineMath math="25\%" /> und <InlineMath math="9{,}9\text{ A}" /> übersehen die **Durchlassspannung der Diode**.
+- Nie laden vergleicht den Effektivwert <InlineMath math="12\text{ V}" /> mit <InlineMath math="12{,}7\text{ V}" />, doch **der Scheitelwert liegt bei etwa <InlineMath math="17\text{ V}" />**.
+- <InlineMath math="25\%" /> mit <InlineMath math="9{,}9\text{ A}" /> übersieht **die Durchlassspannung der Diode** von <InlineMath math="0{,}7\text{ V}" />.
+
+# Antwort
+
+Ladestrom fließt **in etwa <InlineMath math="23\%" /> jeder Periode, mit einem Spitzenwert von <InlineMath math="8{,}5\text{ A}" />**.

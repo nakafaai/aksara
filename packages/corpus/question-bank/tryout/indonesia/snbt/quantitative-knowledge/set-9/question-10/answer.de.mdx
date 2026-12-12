@@ -1,12 +1,24 @@
+# Gegeben
+
+Ani, Budi und Cici steigen jeweils in einem der Stockwerke <InlineMath math="1" /> bis <InlineMath math="8" /> aus, und zwar **zufällig, unabhängig und mit gleichen Chancen**. Der Aufzug fährt nur nach oben, also **steigt die Person im niedrigsten Stockwerk zuerst aus**.
+
+# Gesucht
+
+Die Wahrscheinlichkeit, dass die drei in drei verschiedenen Stockwerken aussteigen und Ani zuerst aussteigt.
+
+# Lösung
+
+> Sobald die drei Stockwerke verschieden sind, hat jede Person dieselbe Chance auf das niedrigste, also lässt die Bedingung, dass Ani zuerst aussteigt, genau ein Drittel dieser Ergebnisse übrig.
+
 Das gefragte Ereignis hat zwei Bedingungen zugleich: **drei verschiedene Stockwerke** und **Ani steigt als Erste aus**. Der Plan: Wähle einen Ergebnisraum, dessen Ergebnisse gleich wahrscheinlich sind, zähle die Ergebnisse, die beide Bedingungen erfüllen, und prüf das dann auf einem zweiten Weg.
 
-# Der Ergebnisraum
+## Der Ergebnisraum
 
 Jede Person wählt eines von <InlineMath math="8" /> Stockwerken, und die Wahlen sind unabhängig. Notiere das Ergebnis geordnet: Anis Stockwerk, Budis Stockwerk, Cicis Stockwerk. **Genau diese geordneten Ergebnisse sind gleich wahrscheinlich**. Ungeordnete Mengen von Stockwerken sind es nicht, weil eine Menge aus vielen verschiedenen Zuordnungen der Personen entstehen kann.
 
 <BlockMath math="n(S)=8\cdot8\cdot8=512" />
 
-# Die günstigen Ergebnisse
+## Die günstigen Ergebnisse
 
 Wähle zuerst drei verschiedene Stockwerke, das geht auf <InlineMath math="\binom{8}{3}=56" /> Arten. Der Aufzug fährt nur nach oben, also steigt die Person im niedrigsten Stockwerk zuerst aus. Damit Ani zuerst aussteigt, **muss Ani das niedrigste der drei Stockwerke bekommen**, dafür gibt es eine Möglichkeit. Budi und Cici verteilen sich auf <InlineMath math="2" /> Arten auf die beiden anderen.
 
@@ -15,7 +27,7 @@ n(A)&=56\cdot1\cdot2=112\\
 P(A)&=\frac{112}{512}=\frac{7}{32}
 \end{aligned}" />
 
-Das Diagramm siebt die Ergebnisse schrittweise. Von den <InlineMath math="512" /> Ergebnissen haben <InlineMath math="336" /> drei verschiedene Stockwerke, und **genau ein Drittel davon** gibt Ani das niedrigste Stockwerk.
+Das Diagramm siebt die Ergebnisse schrittweise.
 
 <Chart
   title={<>Die Stockwerkwahl aussieben</>}
@@ -26,19 +38,23 @@ Das Diagramm siebt die Ergebnisse schrittweise. Von den <InlineMath math="512" /
   valueLabel="Anzahl der Ergebnisse"
 />
 
-# Probe auf einem zweiten Weg
+Der zweite Balken behält <InlineMath math="336" /> der <InlineMath math="512" /> Ergebnisse mit drei verschiedenen Stockwerken, und der dritte Balken ist **genau ein Drittel davon**, die <InlineMath math="112" /> Ergebnisse mit Ani im niedrigsten Stockwerk. Dieses Drittel nutzt die Probe unten noch einmal.
 
-Die Wahrscheinlichkeit für drei verschiedene Stockwerke ist <InlineMath math="\frac{8\cdot7\cdot6}{512}=\frac{21}{32}" />. Sind die drei Stockwerke verschieden, hat **jede Person dieselbe Chance** auf das niedrigste, also ist die Chance für Ani <InlineMath math="\frac{1}{3}" />.
+## Probe auf einem zweiten Weg
+
+Die Wahrscheinlichkeit für drei verschiedene Stockwerke ist <InlineMath math="\tfrac{21}{32}" />, denn <InlineMath math="8\cdot7\cdot6=336" /> der <InlineMath math="512" /> Ergebnisse nutzen drei verschiedene Stockwerke. Sind die drei Stockwerke verschieden, hat **jede Person dieselbe Chance** auf das niedrigste, also ist die Chance für Ani <InlineMath math="\frac{1}{3}" />.
 
 <BlockMath math="\frac{21}{32}\cdot\frac{1}{3}=\frac{7}{32}" />
 
 Das Ergebnis stimmt überein.
 
-# Die verlockenden falschen Antworten
+## Die verlockenden falschen Antworten
 
 - <InlineMath math="\frac{21}{32}" /> verwendet nur die Bedingung der drei verschiedenen Stockwerke und **vergisst, dass Ani zuerst aussteigen muss**.
 - <InlineMath math="\frac{1}{3}" /> ist die Chance, dass Ani zuerst aussteigt, wenn drei verschiedene Stockwerke schon sicher sind. Die drei verschiedenen Stockwerke gehören aber zum Ereignis und haben die Wahrscheinlichkeit <InlineMath math="\frac{21}{32}" />.
-- <InlineMath math="\frac{35}{128}" /> erlaubt, dass Budi und Cici im selben Stockwerk aussteigen, und zählt <InlineMath math="7^2+6^2+\dots+1^2=140" /> Ergebnisse, in denen Ani am niedrigsten ist. Das verletzt die Bedingung der drei verschiedenen Stockwerke.
-- <InlineMath math="\frac{1}{4}" /> rechnet die Wahrscheinlichkeit für drei verschiedene Stockwerke als <InlineMath math="\frac{7}{8}\cdot\frac{6}{7}=\frac{3}{4}" />, als könnte ein gewähltes Stockwerk nicht noch einmal gewählt werden. Cici wählt weiterhin aus <InlineMath math="8" /> Stockwerken, der zweite Faktor ist also <InlineMath math="\frac{6}{8}" />.
+- <InlineMath math="\frac{35}{128}" /> erlaubt, dass Budi und Cici im selben Stockwerk aussteigen, und zählt <InlineMath math="140" /> Ergebnisse, also die Summe der Quadrate <InlineMath math="1^2" /> bis <InlineMath math="7^2" />, Ergebnisse, in denen Ani am niedrigsten ist. Das verletzt die Bedingung der drei verschiedenen Stockwerke.
+- <InlineMath math="\frac{1}{4}" /> rechnet die Wahrscheinlichkeit für drei verschiedene Stockwerke als <InlineMath math="\tfrac{3}{4}" />, also als Produkt von <InlineMath math="\tfrac{7}{8}" /> und <InlineMath math="\tfrac{6}{7}" />,, als könnte ein gewähltes Stockwerk nicht noch einmal gewählt werden. Cici wählt weiterhin aus <InlineMath math="8" /> Stockwerken, der zweite Faktor ist also <InlineMath math="\frac{6}{8}" />.
 
-Die Wahrscheinlichkeit, dass die drei in drei verschiedenen Stockwerken aussteigen und Ani als Erste aussteigt, ist also <InlineMath math="\frac{7}{32}" />.
+# Antwort
+
+**Die Wahrscheinlichkeit, dass die drei in drei verschiedenen Stockwerken aussteigen und Ani zuerst aussteigt, ist <InlineMath math="\frac{7}{32}" />**.

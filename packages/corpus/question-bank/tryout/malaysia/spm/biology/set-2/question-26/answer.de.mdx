@@ -1,6 +1,20 @@
-# Ein Schlauch pro Samenanlage, dann die triploiden Kerne zählen
+# Gegeben
 
-Jeder Pollenschlauch wächst in **eine** Samenanlage, <InlineMath math="30" /> Samenanlagen brauchen also mindestens <InlineMath math="30" /> Pollenkörner. In jeder verschmilzt ein Gamet mit der Eizelle, der andere mit den zwei Polkernen.
+Eine Blütenpflanze hat <InlineMath math="2n=24" />, und ein Fruchtknoten enthält <InlineMath math="30" /> Samenanlagen, die alle zu Samen werden. **Jedes Pollenkorn bildet einen Schlauch**, und dieser wächst mit zwei männlichen Gameten in eine Samenanlage.
+
+# Gesucht
+
+Wie viele Pollenkörner mindestens nötig sind und wie viele Chromosomen die <InlineMath math="30" /> Endospermkerne zusammen enthalten.
+
+# Lösung
+
+Stell dir einen Lieferwagen vor, der zwei Pakete trägt, aber nur an einem Haus halten darf. Dreißig Häuser brauchen dreißig Wagen, obwohl jeder Wagen Platz für zwei Pakete hat. **Ein Wagen, ein Haus, zwei Pakete** ist genau die Arbeitsweise eines Pollenschlauchs.
+
+> Bei der doppelten Befruchtung verschmilzt ein männlicher Gamet mit der Eizelle zur diploiden Zygote und der andere mit den zwei Polkernen zum triploiden Endospermkern.
+
+## Ein Schlauch pro Samenanlage
+
+Das Flussdiagramm unten verfolgt ein Pollenkorn in eine Samenanlage und zählt die Chromosomen in jedem neuen Kern.
 
 <Mermaid
   title={<>Doppelte Befruchtung in einer Samenanlage</>}
@@ -8,7 +22,11 @@ Jeder Pollenschlauch wächst in **eine** Samenanlage, <InlineMath math="30" /> S
   chart={"flowchart LR\n  P[1 Pollenkorn] --> T[1 Schlauch in 1 Samenanlage]\n  T --> G1[Gamet n = 12 + Eizelle n = 12: Zygote 2n = 24]\n  T --> G2[Gamet n = 12 + 2 Polkerne n = 12: Endosperm 3n = 36]\n  G2 --> S[30 Samenanlagen × 36 = 1080 Chromosomen]"}
 />
 
-Lass einen Pollenschlauch in seine Samenanlage wachsen und zähl die Sätze in jedem Kern.
+Beide Gameten eines Schlauchs werden in derselben Samenanlage verbraucht, also **braucht jede Samenanlage ihr eigenes Pollenkorn**. Dreißig Samenanlagen brauchen daher mindestens <InlineMath math="30" /> Pollenkörner.
+
+## Die Chromosomen im Endosperm zählen
+
+Lass einen Pollenschlauch in seine Samenanlage wachsen und achte darauf, wohin jeder Gamet geht.
 
 <FertilisationLab
   title={<>Ein Pollenschlauch, eine Samenanlage</>}
@@ -28,14 +46,18 @@ Lass einen Pollenschlauch in seine Samenanlage wachsen und zähl die Sätze in j
   ovules={30}
 />
 
-Gameten und Polkerne sind haploid, <InlineMath math="n=12" />, jeder Endospermkern ist also triploid:
+Der zweite Gamet verschmilzt mit **zwei Polkernen**, also trägt der Endospermkern drei haploide Sätze. Die Rechnung unten bestimmt <InlineMath math="n" />, dann einen Endospermkern und schließlich alle dreißig.
 
-<BlockMath math="3n=12+12+12=36,\qquad 30\times36=1080\text{ Chromosomen}." />
+<BlockMath math="\begin{aligned} n &= \frac{24}{2} = 12 \\ 3n &= 3\times12 = 36 \\ 30\times36 &= 1080 \end{aligned}" />
 
-Nötig sind also mindestens <InlineMath math="30" /> Pollenkörner, und die <InlineMath math="30" /> Endospermkerne enthalten zusammen <InlineMath math="1080" /> Chromosomen.
+Die dreißig triploiden Kerne enthalten zusammen **<InlineMath math="1080" /> Chromosomen**.
 
-# Warum die anderen Antworten falsch sind
+## Fehler bei der doppelten Befruchtung
 
-- <InlineMath math="15" /> Pollenkörner schickt die zwei Gameten eines Schlauchs in **zwei verschiedene Samenanlagen**, was auch die Endospermzahl halbiert.
-- <InlineMath math="720" /> hält das Endosperm für diploid, <InlineMath math="30\times24" />, und vergisst den zweiten Polkern.
-- <InlineMath math="60" /> Pollenkörner zählt ein Korn pro Gamet, doch jedes Korn bringt zwei mit.
+- <InlineMath math="15" /> Pollenkörner und <InlineMath math="540" /> Chromosomen schickt die zwei Gameten eines Schlauchs in **zwei verschiedene Samenanlagen**, was ein einzelner Schlauch nicht kann.
+- <InlineMath math="30" /> Pollenkörner und <InlineMath math="720" /> Chromosomen hält das Endosperm für diploid und **vergisst den zweiten Polkern**.
+- <InlineMath math="60" /> Pollenkörner und <InlineMath math="1080" /> Chromosomen zählt ein Korn pro Gamet, obwohl **jedes Korn zwei Gameten mitbringt**.
+
+# Antwort
+
+Nötig sind mindestens **<InlineMath math="30" /> Pollenkörner**, und die <InlineMath math="30" /> Endospermkerne enthalten zusammen **<InlineMath math="1080" /> Chromosomen**.

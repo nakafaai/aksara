@@ -1,0 +1,169 @@
+export const metadata = {
+  title: "Gizi Seimbang dan Tenaga Makanan",
+  description:
+    "Padankan tujuh kelas makanan dengan fungsinya, jumlahkan tenaga dalam satu hidangan, ukur tenaga makanan dengan kalorimeter, dan hitung indeks jisim badan.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Nutrisi dan Sistem Pencernaan Manusia",
+};
+
+## Tujuh Kelas Makanan
+
+Sepinggan nasi lemak memberimu nasi, telur, kacang, ikan bilis dan timun dalam satu hidangan. **Gizi seimbang** mengandungi ketujuh-tujuh kelas makanan dalam jumlah yang betul, dan setiap kelas mempunyai fungsi tersendiri dalam badan:
+
+| Kelas | Fungsi utama | Contoh sumber |
+| :--- | :--- | :--- |
+| Karbohidrat | Sumber tenaga utama | Nasi, roti, kentang |
+| Protein | Pertumbuhan dan pembaikan sel, enzim | Telur, ikan, kekacang |
+| Lipid | Simpanan tenaga, penebat haba, membran sel | Minyak masak, mentega, kacang |
+| Vitamin | Membantu tindak balas badan, contohnya vitamin C untuk gusi sihat | Buah, sayur |
+| Garam mineral | Ferum untuk hemoglobin, kalsium untuk tulang dan gigi | Bayam, susu, ikan bilis |
+| Pelawas | Menambah pukal supaya makanan bergerak di usus | Sayur, bijirin penuh |
+| Air | Pelarut, pengangkutan dan penyejukan | Minuman, buah, sup |
+
+Karbohidrat, protein dan lipid ialah molekul besar yang tidak dapat merentas dinding usus. **Pencernaan** menguraikannya kepada molekul kecil yang larut, seperti glukosa, asid amino, asid lemak dan gliserol, yang boleh diserap oleh badan.
+
+Cara makanan diuraikan dan diserap ada dalam [pencernaan dan penyerapan](/ms/subjek/biologi/sistem-pencernaan/pencernaan-dan-penyerapan), manakala enzim di sebaliknya ada dalam [cara enzim bertindak](/ms/subjek/biologi/sistem-pencernaan/cara-enzim-bertindak).
+
+## Tenaga dalam Setiap Gram
+
+Karbohidrat, protein dan lipid semuanya membebaskan tenaga semasa respirasi, tetapi **jumlahnya bagi setiap gram tidak sama**. Carta berikut membandingkan satu gram setiap satunya.
+
+<BarChart
+  title={<>Nilai Tenaga bagi Setiap Gram Nutrien</>}
+  description={
+    <>
+      Tenaga yang dibebaskan oleh satu gram karbohidrat, protein, dan lipid
+      dalam kilojoule.
+    </>
+  }
+  yAxisLabel="Nilai tenaga (kJ g⁻¹)"
+  data={[
+    { name: "Karbohidrat", value: 17 },
+    { name: "Protein", value: 17 },
+    { name: "Lipid", value: 37 },
+  ]}
+  chartConfig={{ value: { label: "Nilai tenaga", colors: { light: ["var(--chart-2)"], dark: ["var(--chart-2)"] } } }}
+/>
+
+Lipid memberi kira-kira <InlineMath math="37\text{ kJ}" /> bagi setiap gram, lebih daripada dua kali ganda <InlineMath math="17\text{ kJ}" /> daripada karbohidrat atau protein. Untuk mengira tenaga dalam satu hidangan, darabkan setiap jisim dengan nilai tenaganya dan jumlahkan. Hidangan dengan <InlineMath math="60\text{ g}" /> karbohidrat, <InlineMath math="20\text{ g}" /> protein dan <InlineMath math="15\text{ g}" /> lipid memberi:
+
+<BlockMath math="E = 60 \times 17 + 20 \times 17 + 15 \times 37 = 1915\text{ kJ}" />
+
+Lipid hanya satu perenam daripada jisimnya, tetapi membekalkan **hampir satu pertiga tenaganya**.
+
+> Lipid menyimpan lebih daripada dua kali ganda tenaga bagi setiap gram berbanding karbohidrat atau protein, jadi sedikit lemak sudah menambah banyak tenaga kepada makanan.
+
+## Mengukur Tenaga Makanan
+
+Tenaga dalam makanan boleh diukur dengan membakarnya di bawah air. **Kalorimeter** ringkas ialah tabung didih berisi air yang dipegang di atas sampel makanan yang terbakar, dengan termometer untuk merekod kenaikan suhu air.
+
+### Makanan Memanaskan Air
+
+Haba yang diserap oleh air dan **nilai tenaga** makanan ialah:
+
+<BlockMath math="Q = mc\Delta\theta, \qquad \text{Nilai tenaga} = \frac{Q}{m_{\text{makanan}}}" />
+
+Di sini <InlineMath math="m" /> ialah jisim air, <InlineMath math="c" /> ialah muatan haba tentu air iaitu <InlineMath math="4.2\text{ J g}^{-1}\,{}^\circ\text{C}^{-1}" />, dan <InlineMath math="\Delta\theta" /> ialah kenaikan suhu. Pembakaran <InlineMath math="1.0\text{ g}" /> kacang menaikkan suhu <InlineMath math="20\text{ g}" /> air sebanyak <InlineMath math="30^\circ\text{C}" />:
+
+<BlockMath math="Q = 20 \times 4.2 \times 30 = 2520\text{ J} = 2.52\text{ kJ}" />
+
+Jadi, kacang itu memberi kira-kira <InlineMath math="2.52\text{ kJ}" /> bagi setiap gram. **Ulang pembakaran** dengan jisim berbeza untuk menyemak sama ada hasilnya konsisten.
+
+### Mengapa Hasilnya Rendah
+
+Gambar rajah serakan berikut menunjukkan kenaikan suhu melawan jisim kacang bagi lima pembakaran di bawah isi padu air yang sama. Bandingkan polanya dengan tenaga sebenar dalam kacang.
+
+<ScatterDiagram
+  title={<>Kenaikan Suhu Air melawan Jisim Kacang yang Dibakar</>}
+  description={
+    <>
+      Setiap titik ialah satu pembakaran di bawah{" "}
+      <InlineMath math="20\text{ cm}^3" /> air. Haba yang terlepas ke udara
+      menjadikan bacaan kalorimeter ringkas lebih rendah daripada nilai sebenar.
+    </>
+  }
+  xAxisLabel="Jisim kacang (g)"
+  yAxisLabel="Kenaikan suhu (°C)"
+  calculateRegressionLine
+  datasets={[
+    {
+      name: "Kacang tanah",
+      color: "var(--chart-1)",
+      points: [
+        { x: 0.2, y: 6.1 },
+        { x: 0.4, y: 11.8 },
+        { x: 0.6, y: 18.2 },
+        { x: 0.8, y: 23.9 },
+        { x: 1.0, y: 30.0 },
+      ],
+    },
+  ]}
+/>
+
+Titik-titiknya naik hampir berkadar terus dengan jisim, jadi kaedahnya konsisten. Namun, kacang sebenarnya mengandungi kira-kira <InlineMath math="24\text{ kJ}" /> bagi setiap gram, hampir sepuluh kali ganda. Kebanyakan haba **terbebas ke udara dan kaca**, dan sebahagian kacang tidak terbakar sepenuhnya.
+
+## Indeks Jisim Badan
+
+**Indeks jisim badan**, atau IJB, menyemak sama ada jisim seseorang sesuai dengan ketinggiannya. Bahagikan jisim dalam kilogram dengan kuasa dua ketinggian dalam meter:
+
+<BlockMath math="\text{IJB} = \frac{\text{jisim dalam kg}}{(\text{tinggi dalam m})^2}" />
+
+Bagi orang dewasa, IJB dari <InlineMath math="18.5" /> hingga <InlineMath math="25" /> ialah julat sihat. Dalam graf berikut, tetapkan ketinggian dan IJB, kemudian bandingkan jisim yang sepadan dengan dua garis rujukan.
+
+<MathVisual
+  title={<>Jisim Badan bagi Setiap Ketinggian pada IJB Tertentu</>}
+  description={
+    <>
+      Ketinggian melebihi <InlineMath math="140\text{ cm}" /> terhadap jisim
+      badan pada IJB <InlineMath math="b" /> antara sempadan{" "}
+      <InlineMath math="18.5" /> dan <InlineMath math="25" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 6.8 }, y: { min: 0, max: 7.2 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "b", min: 15, max: 35, value: 22, step: 0.5, label: "b" },
+      { name: "h", min: 14, max: 20, value: 16, step: 0.1, label: "h" },
+    ],
+    objects: [
+      { id: "chosen", kind: "function", appearance: "primary", formula: "b (x + 14)^2/2000", domain: { min: 0, max: 6 } },
+      { id: "under", kind: "function", appearance: "reference", formula: "18.5(x + 14)^2/2000", domain: { min: 0, max: 6 } },
+      { id: "over", kind: "function", appearance: "reference", formula: "25(x + 14)^2/2000", domain: { min: 0, max: 6 } },
+      { id: "now", kind: "marker", x: "h - 14", y: "b h^2/2000", appearance: "warning" },
+    ],
+    labels: [
+      { key: "tag-under", objectId: "under", at: { x: 6, y: 3.7 }, placement: "right" },
+      { key: "tag-over", objectId: "over", at: { x: 6, y: 5 }, placement: "right" },
+    ],
+    readouts: [
+      { key: "mass", formula: "b h^2/100" },
+    ],
+  }}
+  labels={{
+    "tag-under": <InlineMath math="18.5" />,
+    "tag-over": <InlineMath math="25" />,
+    b: <>Indeks jisim badan <InlineMath math="b" /></>,
+    h: <>Ketinggian <InlineMath math="h" /> dalam desimeter</>,
+    mass: <>Jisim badan dalam kilogram</>,
+  }}
+/>
+
+Murid setinggi <InlineMath math="1.60\text{ m}" /> dengan jisim <InlineMath math="72\text{ kg}" /> mempunyai IJB:
+
+<BlockMath math="\text{IJB} = \frac{72}{1.60^2} = \frac{72}{2.56} \approx 28.1" />
+
+Nilai itu melebihi julat sihat, jadi murid itu **berlebihan berat badan**. Bagi remaja, doktor membandingkan IJB dengan carta pertumbuhan bagi umur dan jantina yang sama, jadi anggap julat dewasa sebagai panduan kasar.
+
+## Malnutrisi dan Kesihatan
+
+**Malnutrisi** bermaksud makan terlalu banyak atau terlalu sedikit satu atau lebih nutrien, bukan sekadar kelaparan. Setiap ketidakseimbangan mempunyai kesan tersendiri:
+
+- Tenaga berlebihan selama berbulan-bulan disimpan sebagai lemak dan membawa kepada **obesiti**, yang meningkatkan risiko penyakit jantung dan diabetes.
+- Kekurangan protein dalam kalangan kanak-kanak kecil menyebabkan **kwasyiorkor**, dengan perut membuncit dan tumbesaran perlahan.
+- Kekurangan pelawas melambatkan makanan dalam usus dan menyebabkan **sembelit**.
+- Kekurangan vitamin C menyebabkan skurvi, dan kekurangan vitamin D atau kalsium menyebabkan riket.
+
+Makan tidak menentu juga boleh menyumbang kepada **gastritis**, iaitu radang pada lapisan perut, kerana perut terus merembeskan asid walaupun tiada makanan di dalamnya.

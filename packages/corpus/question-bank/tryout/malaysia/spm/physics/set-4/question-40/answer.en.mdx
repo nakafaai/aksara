@@ -1,6 +1,37 @@
-# The photon energy sets the speed, the photon count sets the current
+# Given
 
-Each photon gives one electron <InlineMath math="3.0" /> eV, and <InlineMath math="2.0" /> eV is spent escaping, so the fastest electrons leave with <InlineMath math="1.0" /> eV.
+Photons of <InlineMath math="3.0\text{ eV}" /> fall on a metal of work function <InlineMath math="2.0\text{ eV}" />, delivering <InlineMath math="0.10\text{ W}" /> to its surface. **Only <InlineMath math="10\%" /> of the photons** each free one electron, and every freed electron is collected. Take <InlineMath math="1\text{ eV}=1.6\times10^{-19}\text{ J}" /> and an electron charge of <InlineMath math="1.6\times10^{-19}\text{ C}" />. The light is then changed to photons of <InlineMath math="6.0\text{ eV}" /> with **the same power and the same yield**.
+
+# Asked
+
+The greatest kinetic energy of the photoelectrons and the current, first with <InlineMath math="3.0\text{ eV}" /> photons and then with <InlineMath math="6.0\text{ eV}" /> photons.
+
+# Solution
+
+Pay for sweets with a fixed budget. Dearer sweets each give **more pleasure, but you get fewer of them**. Photons work the same way: at fixed power, more energetic photons make faster electrons, but fewer photons arrive each second, so fewer electrons flow.
+
+> The energy of one photon sets the greatest kinetic energy of an electron, while the number of photons each second sets the current. At fixed power, those two pull in opposite directions.
+
+## The fastest electrons
+
+By Einstein's photoelectric equation, each photon pays **the work function in full** first, and the rest is the greatest kinetic energy:
+
+<BlockMath math="\begin{aligned}
+K_{\max} &= hf-W\\
+&= 3.0-2.0=1.0\text{ eV}
+\end{aligned}" />
+
+## The current
+
+The power fixes how many photons arrive each second, and **only one in ten frees an electron**:
+
+<BlockMath math="\begin{aligned}
+E_{\text{photon}} &= 3.0\times1.6\times10^{-19}=4.8\times10^{-19}\text{ J}\\
+n &= \frac{0.10}{4.8\times10^{-19}}=2.08\times10^{17}\text{ s}^{-1}\\
+I &= 0.10\times2.08\times10^{17}\times1.6\times10^{-19}=3.33\times10^{-3}\text{ A}
+\end{aligned}" />
+
+The flowchart below follows the same chain from the photon energy to the current. Follow how the photon count, not the photon energy, ends in the current.
 
 <Mermaid
   title={<>Energy per Electron, Then Electrons per Second</>}
@@ -13,12 +44,26 @@ Each photon gives one electron <InlineMath math="3.0" /> eV, and <InlineMath mat
   `}
 />
 
-Each photon carries <InlineMath math="4.8 \times 10^{-19}" /> J, so <InlineMath math="0.10" /> W is <InlineMath math="2.1 \times 10^{17}" /> photons each second. Only **one in ten** frees an electron, so <InlineMath math="2.1 \times 10^{16}" /> electrons leave each second, a current of <InlineMath math="2.1 \times 10^{16} \times 1.6 \times 10^{-19} = 3.3 \times 10^{-3}" /> A.
+The chain shows that the current comes from **counting photons per second**, so anything that changes that count changes the current.
 
-**Photons of twice the energy**: each electron now leaves with up to <InlineMath math="6.0 - 2.0 = 4.0" /> eV. But the same <InlineMath math="0.10" /> W now buys only half as many photons, <InlineMath math="1.0 \times 10^{17}" /> each second, so the current **halves** to about <InlineMath math="1.7" /> mA.
+## Photons of twice the energy
 
-# Why the other options are wrong
+Each photon now leaves more energy after the work function, but **the same power buys only half as many photons**:
 
-- <InlineMath math="33\text{ mA}" /> lets every photon free an electron, but only <InlineMath math="10\%" /> do.
-- An unchanged current forgets that at the same power, photons of twice the energy come only **half as often**.
-- <InlineMath math="2.0\text{ eV}" /> doubles the kinetic energy, but the work function is paid in full before any energy is left over.
+<BlockMath math="\begin{aligned}
+K_{\max}' &= 6.0-2.0=4.0\text{ eV}\\
+n' &= \frac{0.10}{6.0\times1.6\times10^{-19}}=1.04\times10^{17}\text{ s}^{-1}\\
+I' &= 0.10\times1.04\times10^{17}\times1.6\times10^{-19}=1.66\times10^{-3}\text{ A}
+\end{aligned}" />
+
+The greatest kinetic energy rises fourfold while the current halves to about <InlineMath math="1.7\text{ mA}" />.
+
+## Answers that mix up energy and count
+
+- <InlineMath math="33\text{ mA}" /> and <InlineMath math="17\text{ mA}" /> let every photon free an electron, but **only <InlineMath math="10\%" /> do**.
+- An unchanged <InlineMath math="3.3\text{ mA}" /> forgets that at the same power, photons of twice the energy arrive only half as often.
+- <InlineMath math="2.0\text{ eV}" /> with <InlineMath math="6.7\text{ mA}" /> doubles the kinetic energy and the current, but the work function is paid in full and the photon count halves.
+
+# Answer
+
+The greatest kinetic energy is **<InlineMath math="1.0\text{ eV}" /> with a current of <InlineMath math="3.3\text{ mA}" />, and with <InlineMath math="6.0\text{ eV}" /> photons it becomes <InlineMath math="4.0\text{ eV}" /> with about <InlineMath math="1.7\text{ mA}" />**.

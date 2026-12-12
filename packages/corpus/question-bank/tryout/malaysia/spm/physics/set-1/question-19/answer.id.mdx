@@ -1,27 +1,36 @@
-# Posisi bayangan diukur dari dasar
+# Diketahui
 
-Kedalaman semu diukur dari permukaan teratas, padahal permukaan teratas ikut naik saat minyak dituang. Jadi, **ubah kedalaman semu menjadi tinggi bayangan di atas dasar**, sebelum dan sesudahnya.
+Sebuah koin terletak di dasar air sedalam <InlineMath math="12\text{ cm}" /> dan dilihat tegak dari atas. Lalu **lapisan minyak setebal <InlineMath math="6{,}0\text{ cm}" />** dituang di atas air. Indeks bias air <InlineMath math="\tfrac43" /> dan indeks bias minyak <InlineMath math="1{,}5" />. Pergeseran bayangan **diukur dari dasar wadah**.
 
-Ganti lapisan atas di lab. Tiap lapisan menambah kedalaman semunya sendiri, yaitu tebal dibagi indeks bias, dan bayangan naik sebesar selisihnya.
+# Ditanyakan
 
-<ApparentDepthLab
-  title={<>Koin dilihat melalui minyak dan air</>}
-  description={<><InlineMath math="6{,}0\text{ cm}" /> minyak di atas <InlineMath math="12\text{ cm}" /> air di atas koin.</>}
-  labels={{
-    apparent: <>Kedalaman semu</>,
-    image: <>Bayangan di atas dasar</>,
-    liquids: { alcohol: <>Alkohol</>, glycerine: <>Gliserin</>, oil: <>Minyak</>, water: <>Air</> },
-    real: <>Kedalaman sebenarnya</>,
-    top: "Lapisan atas",
-    viewLabel: "Koin dilihat melalui lapisan cairan",
-  }}
-  layers={[
-    { index: 1.5, liquid: "oil", thickness: 6 },
-    { index: 4 / 3, liquid: "water", thickness: 12 },
-  ]}
-/>
+Seberapa jauh dan ke arah mana bayangan koin bergeser setelah minyak dituang.
 
-Gambar kedua keadaan dengan tiap ketinggian diukur dari dasar, tempat koin itu tetap berada. Jadi pergeseran bayangan adalah selisih dua ketinggian, bukan selisih dua kedalaman semu.
+# Penyelesaian
+
+Bayangkan koin di dasar kolam dangkal yang tampak terangkat saat kamu melihat tegak ke bawah. Tuang selapis cairan bening di atasnya, dan koin tampak lebih dalam dari permukaan baru, padahal permukaan itu sendiri sudah naik lebih tinggi. Untuk tahu apakah bayangan naik atau turun, **ukur semuanya dari dasar**, yang tidak pernah bergerak.
+
+> Kedalaman semu diukur ke bawah dari permukaan teratas, dan setiap lapisan menyumbang tebalnya dibagi indeks biasnya. Saat permukaan atas naik, ubah setiap kedalaman semu menjadi tinggi di atas dasar sebelum membandingkannya.
+
+## Tinggi bayangan sebelum minyak dituang
+
+Koin dilihat lewat air saja, jadi kedalaman semunya adalah kedalaman sebenarnya dibagi indeks bias. Kurangkan nilai itu dari kedalaman air untuk mendapatkan **tinggi bayangan di atas dasar**.
+
+<BlockMath math="\begin{aligned}
+d_1 &= \frac{12}{4/3} = 9{,}0\text{ cm}\\
+h_1 &= 12-9{,}0 = 3{,}0\text{ cm}
+\end{aligned}" />
+
+## Tinggi bayangan setelah minyak dituang
+
+Sekarang permukaan teratas berada <InlineMath math="18\text{ cm}" /> di atas dasar, dan **kedua lapisan menyumbang kedalaman semunya masing-masing**.
+
+<BlockMath math="\begin{aligned}
+d_2 &= \frac{6{,}0}{1{,}5}+\frac{12}{4/3} = 4{,}0+9{,}0 = 13\text{ cm}\\
+h_2 &= 18-13 = 5{,}0\text{ cm}
+\end{aligned}" />
+
+Gambar berikut menunjukkan kedua keadaan dengan setiap ketinggian diukur dari dasar. Bandingkan letak bayangan pada setiap keadaan.
 
 <MathVisual
   title={<>Bayangan koin sebelum dan sesudah minyak</>}
@@ -66,15 +75,42 @@ Gambar kedua keadaan dengan tiap ketinggian diukur dari dasar, tempat koin itu t
   }}
 />
 
+Kedalaman semu bertambah dari <InlineMath math="9{,}0" /> ke <InlineMath math="13\text{ cm}" />, tetapi permukaan teratas naik <InlineMath math="6{,}0\text{ cm}" />, **lebih banyak dari pertambahan itu**. Jadi, bayangan naik dari <InlineMath math="3{,}0" /> ke <InlineMath math="5{,}0\text{ cm}" /> di atas dasar.
+
+## Besar pergeseran bayangan
+
+Ganti lapisan atas di lab dan perhatikan tinggi bayangan di atas dasar wadah.
+
+<ApparentDepthLab
+  title={<>Koin dilihat melalui minyak dan air</>}
+  description={<><InlineMath math="6{,}0\text{ cm}" /> minyak di atas <InlineMath math="12\text{ cm}" /> air di atas koin.</>}
+  labels={{
+    apparent: <>Kedalaman semu</>,
+    image: <>Bayangan di atas dasar</>,
+    liquids: { alcohol: <>Alkohol</>, glycerine: <>Gliserin</>, oil: <>Minyak</>, water: <>Air</> },
+    real: <>Kedalaman sebenarnya</>,
+    top: "Lapisan atas",
+    viewLabel: "Koin dilihat melalui lapisan cairan",
+  }}
+  layers={[
+    { index: 1.5, liquid: "oil", thickness: 6 },
+    { index: 4 / 3, liquid: "water", thickness: 12 },
+  ]}
+/>
+
+Lapisan minyak itu sendiri yang menentukan pergeseran, karena permukaan naik setebal lapisan sebenarnya tetapi kedalaman semu hanya bertambah setebal tebal semunya. **Bayangan naik sebesar selisih itu**, sama dengan selisih kedua ketinggian tadi.
+
 <BlockMath math="\begin{aligned}
-\text{sebelum: }&d=\frac{12}{4/3}=9{,}0\text{ cm},\ h=12-9{,}0=3{,}0\text{ cm}\\
-\text{sesudah: }&d=\frac{6{,}0}{1{,}5}+\frac{12}{4/3}=13\text{ cm},\ h=18-13=5{,}0\text{ cm}
+h_2-h_1 &= 5{,}0-3{,}0 = 2{,}0\text{ cm}\\
+t\left(1-\frac1n\right) &= 6{,}0\left(1-\frac1{1{,}5}\right) = 2{,}0\text{ cm}
 \end{aligned}" />
 
-Kedalaman semu memang bertambah dari <InlineMath math="9{,}0" /> ke <InlineMath math="13\text{ cm}" />, tetapi permukaan teratas naik <InlineMath math="6{,}0\text{ cm}" />, lebih banyak dari pertambahan itu. Jadi, bayangan uang logam naik <InlineMath math="2{,}0\text{ cm}" /> dari dasar wadah.
+## Pilihan yang mengukur dari permukaan yang salah
 
-# Mengapa pilihan lain salah
+- Naik <InlineMath math="4{,}0\text{ cm}" /> memakai tebal semu lapisan minyak sebagai pergeseran, padahal permukaan juga naik setebal lapisan sebenarnya.
+- Turun <InlineMath math="4{,}0\text{ cm}" /> membaca pertambahan kedalaman semu sebagai penurunan, padahal **permukaan acuannya ikut naik**.
+- Turun <InlineMath math="2{,}0\text{ cm}" /> memakai besar yang benar tetapi menganggap lapisan tambahan menekan bayangan ke bawah, padahal bayangan justru naik.
 
-- Naik <InlineMath math="4{,}0\text{ cm}" /> menganggap bayangan bergeser sebesar tebal semu lapisan minyak, <InlineMath math="6{,}0/1{,}5" />.
-- Turun <InlineMath math="4{,}0\text{ cm}" /> membaca pertambahan kedalaman semu dari <InlineMath math="9" /> ke <InlineMath math="13\text{ cm}" /> sebagai penurunan, padahal **permukaan acuannya ikut naik**.
-- Turun <InlineMath math="2{,}0\text{ cm}" /> memakai besar yang benar dengan arah yang terbalik.
+# Jawaban
+
+Setelah minyak dituang, bayangan koin **naik sejauh <InlineMath math="2{,}0\text{ cm}" />**, dari <InlineMath math="3{,}0" /> ke <InlineMath math="5{,}0\text{ cm}" /> di atas dasar wadah.

@@ -1,6 +1,22 @@
-Du suchst alle ganzen Zahlen <InlineMath math="m" />, für die <InlineMath math="f(x)=x^2-2mx+m+6" /> positiv bleibt, aber **nur für <InlineMath math="x\ge0" /> und nicht für alle reellen Zahlen**. Eine negative Diskriminante ist also nicht der einzige Weg. Der Plan: Bestimm die Lage des Scheitels, trenn zwei Fälle und prüf dann die Ränder.
+# Gegeben
 
-# Die Lage des Scheitels
+Die Zahl <InlineMath math="m" /> muss **ganzzahlig** sein, und die folgende Ungleichung muss für **jedes <InlineMath math="x\ge0" />** gelten, für negative <InlineMath math="x" /> aber nicht unbedingt.
+
+<BlockMath math="f(x)=x^2-2mx+m+6>0" />
+
+Die Ungleichung ist **streng**, ein Wert null in diesem Bereich ist also nicht erlaubt.
+
+# Gesucht
+
+Die Summe aller ganzen Zahlen <InlineMath math="m" />, die diese Bedingung erfüllen.
+
+# Lösung
+
+> Die Parabel darf die <InlineMath math="x" />-Achse schneiden, solange alle Schnittpunkte links von <InlineMath math="x=0" /> liegen. Du prüfst deshalb den kleinsten Wert der Parabel im Bereich <InlineMath math="x\ge0" />, nicht ihren kleinsten Wert auf der ganzen Zahlengeraden.
+
+Du suchst alle ganzen Zahlen <InlineMath math="m" />, für die <InlineMath math="f(x)" /> positiv bleibt, aber **nur für <InlineMath math="x\ge0" /> und nicht für alle reellen Zahlen**. Eine negative Diskriminante ist also nicht der einzige Weg. Der Plan: Bestimm die Lage des Scheitels, trenn zwei Fälle und prüf dann die Ränder.
+
+## Die Lage des Scheitels
 
 Ergänz quadratisch, damit der Scheitel sichtbar wird.
 
@@ -8,7 +24,7 @@ Ergänz quadratisch, damit der Scheitel sichtbar wird.
 
 Die Parabel ist nach oben geöffnet, und **ihr tiefster Punkt liegt bei <InlineMath math="x=m" />**. Der kleinste Wert von <InlineMath math="f" /> im Bereich <InlineMath math="x\ge0" /> hängt davon ab, ob <InlineMath math="x=m" /> in diesem Bereich liegt.
 
-# Scheitel links
+## Scheitel links
 
 Für <InlineMath math="m\le0" /> liegt der Scheitel links vom Bereich oder genau bei <InlineMath math="x=0" />. Für <InlineMath math="x\ge0" /> steigt die Parabel nur noch, also **ist ihr kleinster Wert <InlineMath math="f(0)" />**.
 
@@ -19,7 +35,7 @@ m&>-6
 
 Die ganzen Zahlen mit <InlineMath math="-6<m\le0" /> sind <InlineMath math="-5, -4, -3, -2, -1, 0" />. Der Wert <InlineMath math="m=-6" /> zählt nicht, denn dann ist <InlineMath math="f(0)=0" />, und die Ungleichung ist streng.
 
-# Scheitel rechts
+## Scheitel rechts
 
 Für <InlineMath math="m>0" /> liegt der Scheitel im Bereich, also **ist der kleinste Wert der Wert im Scheitel**.
 
@@ -30,12 +46,12 @@ m^2-m-6&<0\\
 -2<m&<3
 \end{aligned}" />
 
-Zusammen mit <InlineMath math="m>0" /> bleiben die ganzen Zahlen <InlineMath math="1" /> und <InlineMath math="2" />. Der Wert <InlineMath math="m=3" /> zählt nicht, denn <InlineMath math="f(3)=9-18+9=0" />.
+Zusammen mit <InlineMath math="m>0" /> bleiben die ganzen Zahlen <InlineMath math="1" /> und <InlineMath math="2" />. Der Wert <InlineMath math="m=3" /> zählt nicht, denn <InlineMath math="f(3)=0" />.
 
 Der Graph zeigt zwei Werte, die passen, und zwei Grenzfälle, die scheitern, auf dem Bereich <InlineMath math="x\ge0" />. Die Parabeln für <InlineMath math="m=-6" /> und <InlineMath math="m=3" /> **berühren die Null in genau einem Punkt**, bei <InlineMath math="x=0" /> und bei <InlineMath math="x=3" />, also wirft das strenge Zeichen beide hinaus.
 
 <MathVisual
-  title={<>Die Parabel <InlineMath math="f(x)=x^2-2mx+m+6" /> auf <InlineMath math="x\ge0" /></>}
+  title={<>Die Parabel <InlineMath math="f(x)" /> auf <InlineMath math="x\ge0" /></>}
   description={<>Für <InlineMath math="m=-5" /> beginnt der Graph bei <InlineMath math="(0,1)" /> und steigt sofort. Für <InlineMath math="m=2" /> liegt der Tiefpunkt bei <InlineMath math="(2,4)" />, über der Achse. Für <InlineMath math="m=-6" /> beginnt der Graph genau bei <InlineMath math="(0,0)" />. Für <InlineMath math="m=3" /> liegt der Tiefpunkt genau bei <InlineMath math="(3,0)" />.</>}
   labels={{
     m5: <InlineMath math="m=-5" />,
@@ -65,21 +81,32 @@ Der Graph zeigt zwei Werte, die passen, und zwei Grenzfälle, die scheitern, auf
   }}
 />
 
-# Alle Werte addieren
+In der Abbildung verlaufen die Kurven für <InlineMath math="m=-5" /> und <InlineMath math="m=2" /> für <InlineMath math="x\ge0" /> ganz oberhalb der <InlineMath math="x" />-Achse, die beiden Grenzkurven berühren sie dagegen. Also **fallen die Grenzen <InlineMath math="-6" /> und <InlineMath math="3" /> weg**, und jede ganze Zahl dazwischen wird addiert.
+
+## Alle Werte addieren
 
 **Beide Fälle zusammen** ergeben <InlineMath math="m=-5, -4, \ldots, 2" />.
 
 <BlockMath math="(-5)+(-4)+(-3)+(-2)+(-1)+0+1+2=-12" />
 
-Prüf je einen Wert aus jedem Fall. Für <InlineMath math="m=-5" /> ist <InlineMath math="f(x)=x^2+10x+1" />, und für <InlineMath math="x\ge0" /> ist jeder Summand positiv. Für <InlineMath math="m=2" /> ist <InlineMath math="f(x)=(x-2)^2+4>0" />.
+Prüf je einen Wert aus jedem Fall.
 
-# Die verlockenden falschen Optionen
+<BlockMath math="\begin{aligned}
+m=-5:&\quad f(x)=x^2+10x+1\\
+m=2:&\quad f(x)=(x-2)^2+4
+\end{aligned}" />
+
+Für <InlineMath math="m=-5" /> ist jeder Summand für <InlineMath math="x\ge0" /> positiv. Für <InlineMath math="m=2" /> ist der kleinste Wert <InlineMath math="4" />, beide bleiben also wirklich positiv.
+
+## Die verlockenden falschen Optionen
 
 Jede andere Option entsteht durch **den falschen Bereich oder einen Rand, der mitgezählt wurde**.
 
-- <InlineMath math="2" /> entsteht aus der Bedingung negative Diskriminante, also <InlineMath math="-2<m<3" />. Diese Bedingung gilt für alle reellen Zahlen und wirft deshalb <InlineMath math="-5" /> bis <InlineMath math="-2" /> weg, obwohl diese Werte passen.
+- <InlineMath math="2" /> entsteht aus der Bedingung negative Diskriminante, also <InlineMath math="m" /> zwischen <InlineMath math="-2" /> und <InlineMath math="3" />. Diese Bedingung gilt für alle reellen Zahlen und wirft deshalb <InlineMath math="-5" /> bis <InlineMath math="-2" /> weg, obwohl diese Werte passen.
 - <InlineMath math="-18" /> entsteht, wenn du <InlineMath math="m=-6" /> mitzählst, obwohl <InlineMath math="f(0)=0" /> ist.
 - <InlineMath math="-9" /> entsteht, wenn du <InlineMath math="m=3" /> mitzählst, obwohl <InlineMath math="f(3)=0" /> ist.
 - <InlineMath math="-15" /> entsteht, wenn du nur den Fall <InlineMath math="m\le0" /> zählst oder beide Ränder <InlineMath math="-6" /> und <InlineMath math="3" /> mitnimmst.
 
-Die Summe aller passenden ganzen Zahlen <InlineMath math="m" /> ist also <InlineMath math="-12" />.
+# Antwort
+
+**Die passenden ganzen Zahlen <InlineMath math="m" /> reichen von <InlineMath math="-5" /> bis <InlineMath math="2" />, und ihre Summe ist <InlineMath math="-12" />**.

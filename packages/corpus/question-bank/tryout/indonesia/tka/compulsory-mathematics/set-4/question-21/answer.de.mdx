@@ -1,8 +1,20 @@
-Gefragt ist, an wie vielen Tagen die Einnahmen nahe am Mittelwert liegen, nämlich **weniger als** eine Standardabweichung entfernt. Plane zwei Schritte: Bestimme Mittelwert und Standardabweichung der neuen Einnahmen und übersetze die Bedingung dann zurück in Becher aus der Tabelle.
+# Gegeben
 
-# Mittelwert und Standardabweichung der Einnahmen
+Der Stand verkauft Eistee für <InlineMath math="\text{Rp}5{.}000" /> pro Glas, mit den Verkaufszahlen von <InlineMath math="10" /> Tagen in der Tabelle, Mittelwert <InlineMath math="40" /> Gläser und Standardabweichung <InlineMath math="6" /> Gläser. Ab nächstem Monat **steigt der Preis um <InlineMath math="20\%" /> und es kommt ein fester Zuschlag von <InlineMath math="\text{Rp}30{.}000" /> pro Tag dazu**, die verkauften Gläser pro Tag bleiben wie in der Tabelle.
 
-Der Preis steigt um <InlineMath math="20\%" />, der neue Preis ist also <InlineMath math="1{,}2\cdot\text{Rp}5{.}000=\text{Rp}6{.}000" />. An einem Tag mit <InlineMath math="x" /> verkauften Bechern sind die Einnahmen <InlineMath math="P=6{.}000x+30{.}000" />.
+# Gesucht
+
+Die Zahl der Tage, an denen die Tageseinnahmen um weniger als eine Standardabweichung vom Mittelwert der Tageseinnahmen abweichen.
+
+# Lösung
+
+> Ein fester Zuschlag verschiebt den Mittelwert, lässt die Standardabweichung aber unverändert, Multiplizieren ändert beides. Achte auch auf das Wort weniger, denn Daten genau auf der Grenze zählen nicht.
+
+Die neuen Einnahmen entstehen, indem du die Zahl der Gläser multiplizierst und einen festen Betrag addierst. **Bestimm Mittelwert und Standardabweichung der neuen Einnahmen** und übersetze die Bedingung dann zurück in Gläser aus der Tabelle.
+
+## Mittelwert und Standardabweichung der Einnahmen
+
+Der Preis steigt um <InlineMath math="20\%" />, der neue Preis ist also <InlineMath math="1{,}2\cdot\text{Rp}5{.}000=\text{Rp}6{.}000" />. An einem Tag mit <InlineMath math="x" /> verkauften Gläsern sind die Einnahmen <InlineMath math="P=6{.}000x+30{.}000" />.
 
 Jeder Wert wird mit <InlineMath math="6{.}000" /> multipliziert und dann um <InlineMath math="30{.}000" /> erhöht. Der Mittelwert macht beides mit. Die Standardabweichung macht nur die Multiplikation mit, denn **dieselbe Zahl zu jedem Wert zu addieren ändert die Streuung nicht**.
 
@@ -11,7 +23,7 @@ Jeder Wert wird mit <InlineMath math="6{.}000" /> multipliziert und dann um <Inl
 S_P&=6{.}000\cdot6=36{.}000
 \end{aligned}" />
 
-# Zurück zu den Bechern
+## Zurück zu den Gläsern
 
 Die Bedingung ist, dass die Einnahmen um weniger als <InlineMath math="36{.}000" /> vom Mittelwert abweichen. Schreib das mit <InlineMath math="x" />:
 
@@ -22,13 +34,13 @@ Die Bedingung ist, dass die Einnahmen um weniger als <InlineMath math="36{.}000"
 34<x&<46
 \end{aligned}" />
 
-Das ist genau die Bedingung **weniger als eine Standardabweichung bei den Becherdaten**, mit Mittelwert <InlineMath math="40" /> und Standardabweichung <InlineMath math="6" />. Mit einer positiven Zahl multiplizieren und einen festen Betrag addieren verschiebt keinen Tag, wenn du seine Lage in Standardabweichungen misst.
+Das ist genau die Bedingung **weniger als eine Standardabweichung bei den Daten der Gläser**, mit Mittelwert <InlineMath math="40" /> und Standardabweichung <InlineMath math="6" />. Mit einer positiven Zahl multiplizieren und einen festen Betrag addieren verschiebt keinen Tag, wenn du seine Lage in Standardabweichungen misst.
 
-# Die Tage zählen
+## Die Tage zählen
 
 Prüfe jeden Tag der Tabelle mit <InlineMath math="34<x<46" />:
 
-| Tag | Becher <InlineMath math="x" /> | <InlineMath math="\lvert x-40\rvert" /> | Zählt |
+| Tag | Gläser <InlineMath math="x" /> | <InlineMath math="\lvert x-40\rvert" /> | Zählt |
 | :---: | :---: | :---: | :---: |
 | <InlineMath math="1" /> | <InlineMath math="41" /> | <InlineMath math="1" /> | ja |
 | <InlineMath math="2" /> | <InlineMath math="33" /> | <InlineMath math="7" /> | nein |
@@ -57,13 +69,17 @@ Zeichne die Tagesverkäufe mit den Grenzen <InlineMath math="34" /> und <InlineM
   valueRange={{ min: 25, max: 50 }}
 />
 
-Die zwei Tage mit <InlineMath math="46" /> Bechern liegen genau eine Standardabweichung entfernt, nicht weniger, also **zählen sie nicht mit**. Es bleiben nur die Tage mit <InlineMath math="41" />, <InlineMath math="38" />, <InlineMath math="45" /> und <InlineMath math="40" /> Bechern.
+Die zwei Tage mit <InlineMath math="46" /> Gläsern liegen genau eine Standardabweichung entfernt, nicht weniger, also **zählen sie nicht mit**. Es bleiben nur die Tage mit <InlineMath math="41" />, <InlineMath math="38" />, <InlineMath math="45" /> und <InlineMath math="40" /> Gläsern.
 
-# Warum die anderen Antworten falsch sind
+## Fallen beim festen Zuschlag und an der Grenze
+
+Jede andere Antwort **behandelt den festen Zuschlag oder die Grenze falsch**.
 
 - <InlineMath math="5" /> Tage entstehen, wenn du den Mittelwert der Einnahmen als <InlineMath math="6{.}000\cdot40=240{.}000" /> ohne den festen Betrag nimmst, obwohl die Einnahmen jedes Tages ihn enthalten. Die Bedingung verschiebt sich dann zu <InlineMath math="29<x<41" />.
-- <InlineMath math="6" /> Tage zählt die beiden Tage mit <InlineMath math="46" /> Bechern mit. Ihr Abstand ist genau eine Standardabweichung, gefragt ist aber **weniger als**.
+- <InlineMath math="6" /> Tage zählt die beiden Tage mit <InlineMath math="46" /> Gläsern mit. Ihr Abstand ist genau eine Standardabweichung, gefragt ist aber **weniger als**.
 - <InlineMath math="7" /> Tage rechnet mit der Standardabweichung <InlineMath math="1{,}2^2\cdot30{.}000=43{.}200" />, als würde der Faktor <InlineMath math="1{,}2" /> zweimal angewendet. Die Bedingung wird dann <InlineMath math="|x-40|<7{,}2" />.
 - <InlineMath math="10" /> Tage addiert <InlineMath math="30{.}000" /> zur Standardabweichung, also <InlineMath math="S_P=66{.}000" /> und <InlineMath math="|x-40|<11" />. Derselbe Zusatzbetrag an jedem Tag vergrößert die Streuung nicht.
 
-An <InlineMath math="4" /> Tagen weichen die Einnahmen also um weniger als eine Standardabweichung vom Mittelwert ab.
+# Antwort
+
+**An <InlineMath math="4" /> Tagen weichen die Einnahmen um weniger als eine Standardabweichung vom Mittelwert ab**, nämlich an den Tagen <InlineMath math="1" />, <InlineMath math="4" />, <InlineMath math="6" /> und <InlineMath math="7" />. Die Bedingung bedeutet mehr als <InlineMath math="34" /> und weniger als <InlineMath math="46" /> Gläser, und die zwei Tage mit <InlineMath math="46" /> Gläsern liegen genau auf der Grenze und zählen deshalb nicht.

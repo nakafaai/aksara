@@ -1,0 +1,108 @@
+export const metadata = {
+  title: "Hukum Pascal dan Hidrolik",
+  description:
+    "Nyatakan hukum Pascal, lipat gandakan gaya dengan dongkrak hidrolik, buktikan usaha tetap pada kedua pengisap, dan ikuti rem hidrolik dari pedal ke roda.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Tekanan",
+};
+
+## Tekanan yang Diteruskan
+
+Remas botol plastik tertutup berisi air yang dilubangi kecil di sekelilingnya. Air memancar dari semua lubang sekaligus. **Hukum Pascal** menyatakan bahwa tekanan yang diberikan pada fluida dalam ruang tertutup diteruskan **sama besar ke segala arah** ke seluruh bagian fluida dan dinding wadahnya.
+
+Hukum ini paling baik berlaku pada zat cair, karena zat cair hampir **tidak dapat dimampatkan**. Gas akan menyusut ke volume lebih kecil, sehingga dorongan yang sampai ke sisi lain berkurang.
+
+Dua alat suntik yang dihubungkan selang berisi air menunjukkan hukum ini di atas meja. Mendorong penghisap yang kecil membuat penghisap yang besar bergerak keluar dengan **gaya lebih besar** tetapi pergeseran lebih kecil.
+
+## Melipatgandakan Gaya
+
+**Sistem hidrolik** menghubungkan pengisap kecil dan pengisap besar dengan pipa berisi oli. Gaya kecil pada pengisap kecil menimbulkan tekanan di dalam oli, dan tekanan yang sama bekerja pada pengisap besar:
+
+<BlockMath math="\frac{F_1}{A_1} = \frac{F_2}{A_2}" />
+
+Gaya keluaran bertambah sebanding dengan luas pengisap besar. Ubah luas itu di bawah dan ikuti gaya keluarannya.
+
+<MathVisual
+  title={<>Gaya Keluaran Dongkrak Hidrolik terhadap Luas Pengisap Besar</>}
+  description={
+    <>
+      Dengan masukan <InlineMath math="50\ \text{N}" /> pada pengisap kecil{" "}
+      <InlineMath math="20\ \text{cm}^2" />, pengisap besar{" "}
+      <InlineMath math="1000\ \text{cm}^2" /> menghasilkan{" "}
+      <InlineMath math="2500\ \text{N}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 1000 }, y: { min: 0, max: 2700 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "q", min: 20, max: 1000, value: 1000, step: 20, label: "q" },
+    ],
+    objects: [
+      { id: "output", kind: "function", appearance: "primary", formula: "50x/20", domain: { min: 0, max: 1000 } },
+      { id: "now", kind: "marker", x: "q", y: "50q/20", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "force", formula: "50q/20" },
+    ],
+  }}
+  labels={{
+    q: <>Luas pengisap besar <InlineMath math="A_2" /> dalam <InlineMath math="\text{cm}^2" /></>,
+    force: <>Gaya keluaran <InlineMath math="F_2" /> dalam <InlineMath math="\text{N}" /></>,
+  }}
+/>
+
+Dengan <InlineMath math="50\ \text{N}" /> pada pengisap <InlineMath math="20\ \text{cm}^2" />, pengisap <InlineMath math="1000\ \text{cm}^2" /> mendorong dengan <InlineMath math="2500\ \text{N}" />. **Perbandingan luas** sebesar lima puluh juga menjadi perbandingan gayanya.
+
+## Usaha Tetap Kekal
+
+Dongkrak hidrolik **melipatgandakan gaya, bukan energi**. Oli yang terdorong keluar dari silinder kecil mengisi silinder besar, sehingga volumenya sama:
+
+<BlockMath math="A_1 d_1 = A_2 d_2" />
+
+Kamu harus menekan pengisap kecil jauh ke bawah, sementara pengisap besar hanya naik sedikit.
+
+> Tekanan oli yang sama di kedua silinder melipatgandakan gaya sesuai perbandingan luas dan membagi jarak geraknya dengan faktor yang sama.
+
+<HydraulicJackLab
+  title={<>Mengangkat Beban dengan Dongkrak Hidrolik</>}
+  description={
+    <>
+      Pengisap kecil <InlineMath math="0{,}0020\ \text{m}^2" /> dan pengisap
+      besar <InlineMath math="0{,}10\ \text{m}^2" /> dengan gaya{" "}
+      <InlineMath math="150\ \text{N}" /> menekan sejauh{" "}
+      <InlineMath math="20\ \text{cm}" />.
+    </>
+  }
+  labels={{
+    force: <>Gaya pada pengisap kecil</>,
+    forceName: "Gaya pada pengisap kecil",
+    lifted: <>Gaya pada pengisap besar</>,
+    mass: <>Massa yang diangkat</>,
+    pressure: <>Tekanan di dalam minyak</>,
+    rise: <>Pengisap besar naik</>,
+    viewLabel: "Dongkrak hidrolik dengan dua silinder minyak",
+  }}
+  force={150}
+  largeArea={0.1}
+  smallArea={0.002}
+  stroke={20}
+/>
+
+Karena luas pengisap besar <InlineMath math="50" /> kali lipat, gaya <InlineMath math="150\ \text{N}" /> menjadi <InlineMath math="7500\ \text{N}" />. Langkah <InlineMath math="20\ \text{cm}" /> hanya mengangkat beban <InlineMath math="0{,}40\ \text{cm}" />, sehingga **usaha** pada kedua pengisap sama besar. Tekanan di dalam oli sekitar <InlineMath math="75{.}000\ \text{Pa}" />, sama di bawah kedua pengisap.
+
+## Hidrolik dalam Kehidupan
+
+**Mesin hidrolik** ada di mana-mana. Prinsip yang sama menggerakkan pengangkat mobil, lengan ekskavator, kursi dokter gigi, dan kemudi pesawat. Pengangkat bengkel dengan pengisap kecil <InlineMath math="4\ \text{cm}^2" /> dan pengisap besar <InlineMath math="200\ \text{cm}^2" /> mengangkat mobil <InlineMath math="12{.}000\ \text{N}" /> hanya dengan <InlineMath math="240\ \text{N}" />.
+
+Oli dipakai sebagai pengganti air karena tidak membuat silinder berkarat dan sekaligus melumasi pengisap. Mesin pres hidrolik memakai prinsip yang sama untuk memipihkan bangkai mobil atau memadatkan kapas menjadi bal.
+
+### Rem Hidrolik
+
+Menginjak pedal rem mendorong pengisap ke dalam **silinder master**. Minyak rem meneruskan tekanan ke pengisap yang lebih lebar di setiap roda, lalu pengisap itu menekan kampas rem ke cakram dengan gaya jauh lebih besar. Setiap roda menerima tekanan yang sama, sehingga mobil berhenti dengan seimbang. Kaki pengemudi cukup menekan ringan untuk menghentikan mobil yang berat.
+
+### Udara di Saluran Rem
+
+Jika ada gelembung udara di pipa rem, pedal terasa lembek. Udara **termampatkan** alih-alih meneruskan tekanan, sehingga montir membuang angin rem untuk mengeluarkan setiap gelembung. Minyak rem juga perlu diganti berkala, karena minyak lama menyerap air yang bisa mendidih menjadi gelembung uap saat rem panas.

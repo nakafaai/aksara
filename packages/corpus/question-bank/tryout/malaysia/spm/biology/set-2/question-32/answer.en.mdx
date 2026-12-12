@@ -1,6 +1,24 @@
-# Let the first child reveal the parents' genotypes
+# Given
 
-Group O is <InlineMath math="I^{O}I^{O}" /> (also written <InlineMath math="ii" />), so the first child received <InlineMath math="I^{O}" /> from **each** parent. A group A father carrying <InlineMath math="I^{O}" /> must be <InlineMath math="I^{A}I^{O}" />, and the mother must be <InlineMath math="I^{B}I^{O}" />.
+A father with blood group A and a mother with blood group B have **a first child with blood group O**.
+
+# Asked
+
+What the probability is that their next child is a girl with blood group AB.
+
+# Solution
+
+Picture two bags, each holding one red and one white marble, and a detective who sees a child holding two white marbles. **Each bag must contain a white marble**, and that single clue tells you what is in both bags before any new draw is made.
+
+> Blood group O is only possible as <InlineMath math="I^{O}I^{O}" />, so an O child proves that both parents carry the recessive allele <InlineMath math="I^{O}" />.
+
+## Working out the parents
+
+The first child is <InlineMath math="I^{O}I^{O}" /> (also written <InlineMath math="ii" />), so it received <InlineMath math="I^{O}" /> from **each parent**. A group A father carrying <InlineMath math="I^{O}" /> must be <InlineMath math="I^{A}I^{O}" />, and a group B mother carrying it must be <InlineMath math="I^{B}I^{O}" />.
+
+## Crossing the two genotypes
+
+The flowchart below crosses <InlineMath math="I^{A}I^{O}" /> with <InlineMath math="I^{B}I^{O}" /> and shows the four children with equal chances.
 
 <Mermaid
   title={<>The Cross <InlineMath math="I^{A}I^{O}\times I^{B}I^{O}" /></>}
@@ -8,14 +26,22 @@ Group O is <InlineMath math="I^{O}I^{O}" /> (also written <InlineMath math="ii" 
   chart={"flowchart TD\n  F[Father A: IA IO] --> AB[IA IB: AB, 1/4]\n  F --> AO[IA IO: A, 1/4]\n  M[Mother B: IB IO] --> AB\n  M --> BO[IB IO: B, 1/4]\n  F --> OO[IO IO: O, 1/4]\n  M --> AO\n  M --> OO\n  F --> BO"}
 />
 
-Each parent passes either allele with a chance of one half, so <InlineMath math="P(I^{A}I^{B})=\frac{1}{2}\times\frac{1}{2}=\frac{1}{4}" />. Sex is decided independently, with <InlineMath math="P(\text{girl})=\frac{1}{2}" />:
+Only one of the four equally likely children is <InlineMath math="I^{A}I^{B}" />, so **the chance of group AB is one in four**.
 
-<BlockMath math="P(\text{girl with AB})=\frac{1}{4}\times\frac{1}{2}=\frac{1}{8}." />
+## Adding the chance of a girl
 
-The first child does not change the next one's chances. It only proved the genotypes. So the probability is <InlineMath math="\frac{1}{8}" />.
+Sex is decided independently of blood group, so the two chances are multiplied.
 
-# Why the other options are wrong
+<BlockMath math="\begin{aligned} P(I^{A}I^{B}) &= \tfrac{1}{2}\times\tfrac{1}{2} = \tfrac{1}{4} \\ P(\text{girl}) &= \tfrac{1}{2} \\ P(\text{girl with AB}) &= \tfrac{1}{4}\times\tfrac{1}{2} = \tfrac{1}{8} \end{aligned}" />
+
+The first child does not change the chances for the next one, it only **proved the parents' genotypes**.
+
+## Slips with blood group crosses
 
 - <InlineMath math="\frac{1}{4}" /> is the chance of group AB alone and **forgets the chance of a girl**.
-- <InlineMath math="\frac{1}{2}" /> is only the chance of a girl.
-- <InlineMath math="\frac{1}{32}" /> ignores what the first child proves and treats each parent as heterozygous with a chance of one half.
+- <InlineMath math="\frac{1}{2}" /> is **only the chance of a girl** and ignores the blood group.
+- <InlineMath math="\frac{1}{32}" /> ignores what the first child proves and **treats each parent as heterozygous** with a chance of only one half.
+
+# Answer
+
+The probability that the next child is a girl with blood group AB is **<InlineMath math="\frac{1}{8}" />**.

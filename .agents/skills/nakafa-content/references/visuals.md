@@ -346,7 +346,10 @@ graph teaches the wrong mathematics on an education platform.
   tuples counts. `interactive-visuals-fell` means a file has fewer interactive
   visuals than the same file at its merge base with `--base` (default
   `origin/main`), counted wherever the element is written, and a renamed file
-  is compared with the path Git pairs it with. Text, notation, code, emphasis,
+  is compared with the path Git pairs it with. A changed lesson section is
+  compared as its whole lesson in that locale: every section the lesson had
+  at the base against every section it has now, so a split or a visual moved
+  to a sibling section keeps its count. Text, notation, code, emphasis,
   layout, `Mermaid`, and video components never count, and a new file has
   nothing to compare with. The gate skips `ScatterDiagram`, because
   observations are data. It reads coordinates and typed lists, so a printed

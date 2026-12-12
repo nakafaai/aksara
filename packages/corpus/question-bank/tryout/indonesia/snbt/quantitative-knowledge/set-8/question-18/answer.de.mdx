@@ -1,6 +1,18 @@
+# Gegeben
+
+Drei Zahlen werden **nacheinander ohne Zurücklegen** aus den ganzen Zahlen <InlineMath math="1" /> bis <InlineMath math="20" /> gezogen. Sie werden **in der Reihenfolge des Ziehens notiert**, die Reihenfolge gehört also zum Ergebnis.
+
+# Gesucht
+
+Die Wahrscheinlichkeit, dass die drei Zahlen in der Reihenfolge des Ziehens eine arithmetische Folge bilden.
+
+# Lösung
+
+> Ergebnisraum und Ereignis müssen mit derselben Regel zur Reihenfolge gezählt werden. Stehen geordnete Ziehungen im Nenner, gehören steigende und fallende Folgen beide in den Zähler.
+
 Gesucht ist die Wahrscheinlichkeit, dass die erste, zweite und dritte gezogene Zahl **in der Reihenfolge des Ziehens** eine arithmetische Folge bilden. Du gehst so vor: Zähle den geordneten Ergebnisraum, zähle die steigenden arithmetischen Folgen, nimm die fallenden dazu und teile.
 
-# Der geordnete Ergebnisraum
+## Der geordnete Ergebnisraum
 
 Die Reihenfolge wird notiert, also **zählt die Reihenfolge mit**, und jedes Ergebnis ist eine geordnete Liste von <InlineMath math="3" /> verschiedenen Zahlen. Der erste Zug hat <InlineMath math="20" /> Möglichkeiten, der zweite <InlineMath math="19" /> und der dritte <InlineMath math="18" />.
 
@@ -8,22 +20,13 @@ Die Reihenfolge wird notiert, also **zählt die Reihenfolge mit**, und jedes Erg
 
 Jede geordnete Liste ist gleich wahrscheinlich, weil jeder Zug zufällig ist.
 
-# Die steigenden Folgen zählen
+## Die steigenden Folgen zählen
 
 Eine steigende Folge hat die Form <InlineMath math="(a,\,a+d,\,a+2d)" /> mit Differenz <InlineMath math="d\ge1" />. Die Differenz kann nicht null sein, weil die drei Zahlen verschieden sind. Das letzte Glied ist höchstens <InlineMath math="20" />, also kann <InlineMath math="a" /> von <InlineMath math="1" /> bis <InlineMath math="20-2d" /> gehen, das sind <InlineMath math="20-2d" /> Möglichkeiten, und <InlineMath math="d" /> ist höchstens <InlineMath math="9" />.
 
 <BlockMath math="\sum_{d=1}^{9}(20-2d)=18+16+14+\dots+2=90" />
 
 Prüfe auf einem zweiten Weg. Das mittlere Glied ist der Mittelwert aus erstem und drittem, also **müssen erstes und drittes Glied dieselbe Parität haben**, beide ungerade oder beide gerade. Es gibt <InlineMath math="10" /> ungerade und <InlineMath math="10" /> gerade Zahlen, also <InlineMath math="2\binom{10}{2}=90" /> Endpaare. Das Ergebnis stimmt überein.
-
-# Die fallenden Folgen dazunehmen
-
-Kehrst du eine steigende Folge um, erhältst du eine arithmetische Folge mit negativer Differenz, und **auch eine fallende Folge ist arithmetisch**. Es kommen also noch <InlineMath math="90" /> fallende Folgen hinzu.
-
-<BlockMath math="\begin{aligned}
-n(A)&=90+90=180\\
-P(A)&=\frac{180}{6840}=\frac{1}{38}
-\end{aligned}" />
 
 Das Diagramm zeigt, wie viele steigende Folgen jede Differenz <InlineMath math="d" /> zulässt. Jede größere Differenz **kostet zwei Möglichkeiten für das erste Glied**, also fallen die Balken gleichmäßig von <InlineMath math="18" /> auf <InlineMath math="2" />, zusammen <InlineMath math="90" />.
 
@@ -36,11 +39,24 @@ Das Diagramm zeigt, wie viele steigende Folgen jede Differenz <InlineMath math="
   valueLabel="Anzahl der Folgen"
 />
 
-# Die falschen Antworten
+Die Balken bilden eine gleichmäßig abfallende Treppe, ihre Summe ist also neunmal der Mittelwert aus erstem und letztem Balken, nämlich <InlineMath math="9\cdot10=90" />. Diese Zahl erfasst bisher nur die steigenden Folgen.
+
+## Die fallenden Folgen dazunehmen
+
+Kehrst du eine steigende Folge um, erhältst du eine arithmetische Folge mit negativer Differenz, und **auch eine fallende Folge ist arithmetisch**. Es kommen also noch <InlineMath math="90" /> fallende Folgen hinzu.
+
+<BlockMath math="\begin{aligned}
+n(A)&=90+90=180\\
+P(A)&=\frac{180}{6840}=\frac{1}{38}
+\end{aligned}" />
+
+## Die falschen Antworten
 
 - <InlineMath math="\tfrac{1}{76}" /> entsteht, wenn **die fallenden Folgen vergessen werden**: <InlineMath math="\tfrac{90}{6840}" />.
 - <InlineMath math="\tfrac{11}{380}" /> entsteht, wenn für <InlineMath math="a" /> eine Möglichkeit zu viel gezählt wird, also <InlineMath math="21-2d" />, sodass jede Richtung <InlineMath math="99" /> liefert: <InlineMath math="\tfrac{198}{6840}" />.
 - <InlineMath math="\tfrac{3}{38}" /> ist die Wahrscheinlichkeit, dass sich die drei Zahlen ohne Rücksicht auf die Reihenfolge zu einer arithmetischen Folge ordnen lassen: <InlineMath math="\tfrac{90}{1140}" /> mit <InlineMath math="\binom{20}{3}=1140" />.
 - <InlineMath math="\tfrac{3}{19}" /> entsteht, wenn ein geordneter Zähler über einem ungeordneten Nenner steht: <InlineMath math="\tfrac{180}{1140}" />.
 
-Die Wahrscheinlichkeit, dass die drei Zahlen in der Reihenfolge des Ziehens eine arithmetische Folge bilden, beträgt also <InlineMath math="\tfrac{1}{38}" />.
+# Antwort
+
+**Die Wahrscheinlichkeit, dass die drei Zahlen in der Reihenfolge des Ziehens eine arithmetische Folge bilden, beträgt <InlineMath math="\tfrac{1}{38}" />**.

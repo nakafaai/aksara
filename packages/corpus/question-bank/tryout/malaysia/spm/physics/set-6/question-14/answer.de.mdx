@@ -1,6 +1,40 @@
-# Ein Bauch ist eine halbe Wellenlänge, die Wellengeschwindigkeit der Saite bleibt, und die Luft behält die Frequenz
+# Gegeben
 
-Ein Bauch zwischen zwei Knoten ist **eine halbe Wellenlänge**, die leere Saite trägt also Wellen von <InlineMath math="1{,}30" /> m mit <InlineMath math="110 \times 1{,}30 = 143" /> m/s. Gegriffen ist die Wellenlänge <InlineMath math="0{,}98" /> m und die Frequenz <InlineMath math="143 \div 0{,}98 = 146" /> Hz.
+Eine Gitarrensaite von <InlineMath math="0{,}65\text{ m}" /> zwischen ihren festen Enden schwingt im einfachsten Muster, mit einem Knoten an jedem Ende und einem Bauch dazwischen, mit <InlineMath math="110\text{ Hz}" />.
+
+Die Gitarristin drückt sie auf einen Bund, sodass **nur <InlineMath math="0{,}49\text{ m}" /> schwingen**, im selben Muster und bei unveränderter Spannung, sodass **die Wellen mit derselben Geschwindigkeit über die Saite laufen**. Schall läuft in Luft mit <InlineMath math="340\text{ m s}^{-1}" />. Die Wellengeschwindigkeit auf einer Saite hängt so von der Spannung ab.
+
+<BlockMath math="v \propto \sqrt{T}" />
+
+# Gesucht
+
+Die Frequenz der verkürzten Saite und der Faktor, um den sich die Spannung der ganzen offenen Saite ändern müsste, damit sie dieselbe Frequenz gibt.
+
+# Lösung
+
+Halte ein Lineal flach auf den Tisch, ein Ende über die Kante, und lass es schnarren. Schiebst du mehr davon auf den Tisch, steigt der Ton, denn **eine kürzere schwingende Länge gibt einen höheren Ton**, solange die Wellengeschwindigkeit gleich bleibt.
+
+> Im einfachsten Muster ist die schwingende Länge eine halbe Wellenlänge, also ist die Frequenz gleich der Wellengeschwindigkeit geteilt durch die doppelte Länge. Die Schallgeschwindigkeit in Luft bestimmt die Frequenz der Saite nicht.
+
+## Wellengeschwindigkeit auf der offenen Saite
+
+Ein Bauch zwischen zwei Knoten ist **eine halbe Wellenlänge**, also ist die Wellenlänge auf der offenen Saite doppelt so lang wie die Saite.
+
+<BlockMath math="\begin{aligned}
+\lambda &= 2L = 2(0{,}65) = 1{,}30\text{ m}\\
+v &= f\lambda = 110\times 1{,}30 = 143\text{ m s}^{-1}
+\end{aligned}" />
+
+## Frequenz der gegriffenen Saite
+
+Die Spannung bleibt, also laufen die Wellen weiter mit <InlineMath math="143\text{ m s}^{-1}" />, während **die schwingende Länge jetzt <InlineMath math="0{,}49\text{ m}" /> beträgt**.
+
+<BlockMath math="\begin{aligned}
+\lambda' &= 2(0{,}49) = 0{,}98\text{ m}\\
+f' &= \frac{v}{\lambda'} = \frac{143}{0{,}98} = 145{,}9\text{ Hz}
+\end{aligned}" />
+
+Das Flussdiagramm verfolgt die Saite vom offenen zum gegriffenen Ton. Achte darauf, dass die Wellengeschwindigkeit vom zweiten Kasten bis zum Ende unverändert bleibt.
 
 <Mermaid
   title={<>Die Saite legt die Frequenz fest, die Luft die Wellenlänge</>}
@@ -10,16 +44,28 @@ Ein Bauch zwischen zwei Knoten ist **eine halbe Wellenlänge**, die leere Saite 
       N0["Ein Bauch: λ = 2 × 0,65 = 1,30 m"] --> N1["Auf der Saite: v = 110 × 1,30 = 143 m s⁻¹"]
       N1 --> N2["Gegriffen: λ = 2 × 0,49 = 0,98 m"]
       N2 --> N3["f = 143 ÷ 0,98 = 146 Hz"]
-      N3 --> N4["In Luft: λ = 340 ÷ 146 = 2,3 m"]
   `}
 />
 
-Der Schall in der Luft hat **dieselbe Frequenz** wie die Saite, läuft aber mit <InlineMath math="340" /> m/s, seine Wellenlänge ist also <InlineMath math="340 \div 146 = 2{,}3" /> m.
+Die Schallgeschwindigkeit in Luft kommt nie vor, weil **die Saite allein die Frequenz festlegt**, die die Luft dann weiterträgt.
 
-**Stattdessen höher stimmen**: Die vollen <InlineMath math="0{,}65" /> m behalten heißt die <InlineMath math="1{,}30" /> m Wellenlänge behalten, die Wellengeschwindigkeit muss also um <InlineMath math="146 \div 110 = 1{,}33" /> steigen. Sie geht mit der Wurzel der Spannung, die Spannung muss also um <InlineMath math="1{,}33^2 = 1{,}8" /> steigen, **das Quadrat des Frequenzverhältnisses**.
+## Spannung für denselben Ton auf der offenen Saite
 
-# Warum die anderen Antworten falsch sind
+Bleiben die ganzen <InlineMath math="0{,}65\text{ m}" />, bleibt auch die Wellenlänge bei <InlineMath math="1{,}30\text{ m}" />, also muss die Wellengeschwindigkeit **um denselben Faktor steigen wie die Frequenz**. Die Spannung ändert sich dann um das Quadrat dieses Faktors.
 
-- <InlineMath math="73\text{ Hz}" /> nimmt die ganze Saitenlänge als Wellenlänge, doch ein Bauch ist nur eine **halbe** Wellenlänge.
-- <InlineMath math="83\text{ Hz}" /> skaliert die Frequenz verkehrt herum, doch eine kürzere Saite schwingt **schneller**.
-- <InlineMath math="1{,}3" />-mal skaliert die Spannung mit der Frequenz, doch sie geht mit dem **Quadrat** der Wellengeschwindigkeit.
+<BlockMath math="\begin{aligned}
+\frac{v'}{v} &= \frac{f'}{f} = \frac{145{,}9}{110} = 1{,}326\\
+\frac{T'}{T} &= \left(\frac{v'}{v}\right)^2 = 1{,}326^2 = 1{,}76
+\end{aligned}" />
+
+Die Spannung muss auf etwa das <InlineMath math="1{,}8" />-Fache steigen, **das Quadrat des Frequenzverhältnisses**.
+
+## Antworten mit falschem Muster oder ohne Quadrat
+
+- <InlineMath math="73\text{ Hz}" /> mit dem <InlineMath math="0{,}44" />-Fachen nimmt die gegriffene Länge als **Viertel einer Wellenlänge**, doch auch der Bund ist ein Knoten, also bleibt die Länge eine halbe Wellenlänge.
+- <InlineMath math="83\text{ Hz}" /> mit dem <InlineMath math="0{,}57" />-Fachen ändert die Frequenz **im gleichen Sinn wie die Länge**, doch bei gleicher Wellengeschwindigkeit schwingt eine kürzere Saite schneller.
+- <InlineMath math="146\text{ Hz}" /> mit dem <InlineMath math="1{,}3" />-Fachen skaliert die Spannung mit der Frequenz, doch die Spannung geht mit dem **Quadrat** der Wellengeschwindigkeit.
+
+# Antwort
+
+Die verkürzte Saite schwingt mit **etwa <InlineMath math="146\text{ Hz}" />**, und die Spannung der ganzen offenen Saite müsste auf **etwa das <InlineMath math="1{,}8" />-Fache** steigen.

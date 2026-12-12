@@ -1,0 +1,143 @@
+export const metadata = {
+  title: "Pembiasan Cahaya",
+  description:
+    "Hukum Snell dan indeks biasan, laju cahaya dalam medium, contoh sudut biasan, dalam ketara bagi cecair berlapis, serta penyebaran cahaya oleh prisma.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Cahaya dan Optik",
+};
+
+## Membengkok di Sempadan
+
+**Pembiasan cahaya** ialah perubahan arah perambatan cahaya apabila cahaya memasuki medium dengan ketumpatan optik yang berbeza. **Hukum Snell** menyatakan bahawa nisbah sinus sudut tuju kepada sinus sudut biasan adalah malar, dan nilai malar itu ialah **indeks biasan**:
+
+<BlockMath math="n = \frac{\sin i}{\sin r}" />
+
+Di sini <InlineMath math="i" /> ialah sudut tuju dan <InlineMath math="r" /> ialah sudut biasan, kedua-duanya sentiasa **diukur dari garis normal**, bukan dari permukaan. Ubah sudut dan indeks biasan dalam model di bawah.
+
+<MathVisual
+  title={<>Sinar Cahaya dari Udara ke Kaca</>}
+  description={
+    <>
+      Sinar tuju datang dari atas pada sudut <InlineMath math="i" /> dan
+      terbias ke dalam medium berindeks <InlineMath math="n" />. Garis tegak
+      ialah normal.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -4.5, max: 4.5 }, y: { min: -4.5, max: 4.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "i", min: 0, max: 80, value: 40, step: 1, label: "i" },
+      { name: "n", min: 1, max: 2.5, value: 1.5, step: 0.05, label: "n" },
+    ],
+    objects: [
+      { id: "boundary", kind: "segment", appearance: "reference", from: { x: -4.5, y: 0 }, to: { x: 4.5, y: 0 } },
+      { id: "normal", kind: "segment", appearance: "construction", from: { x: 0, y: -4.5 }, to: { x: 0, y: 4.5 } },
+      { id: "incident", kind: "path", appearance: "warning", points: [{ x: "-4sin(i pi/180)", y: "4cos(i pi/180)" }, { x: "0", y: "0" }] },
+      { id: "refracted", kind: "path", appearance: "primary", points: [{ x: "0", y: "0" }, { x: "4sin(i pi/180)/n", y: "-4sqrt(1 - (sin(i pi/180)/n)^2)" }] },
+    ],
+    labels: [
+      { key: "air", objectId: "boundary", at: { x: -3.5, y: 0 }, placement: "above" },
+      { key: "glass", objectId: "boundary", at: { x: 3.5, y: 0 }, placement: "below" },
+    ],
+    readouts: [
+      { key: "angle", formula: "asin(sin(i pi/180)/n) 180/pi" },
+      { key: "speed", formula: "3/n" },
+    ],
+  }}
+  labels={{
+    i: <>Sudut tuju <InlineMath math="i" /> dalam darjah</>,
+    n: <>Indeks biasan <InlineMath math="n" /></>,
+    air: <>Udara</>,
+    glass: <>Medium tumpat</>,
+    angle: <>Sudut biasan <InlineMath math="r" /> dalam darjah</>,
+    speed: <>Laju cahaya dalam <InlineMath math="10^{8}\text{ m s}^{-1}" /></>,
+  }}
+/>
+
+Naikkan indeks biasan <InlineMath math="n" /> dalam model dan perhatikan sudut biasan serta laju gelombang menurun bersama. Sentiasa lukis garis normal dahulu supaya kamu tidak tersilap mengukur sudut dari permukaan.
+
+> Sinar membengkok ke arah normal apabila menjadi perlahan dan menjauhi normal apabila menjadi laju.
+
+## Indeks Biasan dan Laju
+
+Cahaya membengkok kerana lajunya berubah. Dalam vakum cahaya bergerak pada <InlineMath math="c = 3.0 \times 10^{8}\text{ m s}^{-1}" />, dan dalam medium cahaya menjadi perlahan kepada laju <InlineMath math="v" />. Indeks biasan ialah nisbah kedua-dua **laju cahaya** itu.
+
+<BlockMath math="n = \frac{c}{v}" />
+
+Cahaya bergerak pada <InlineMath math="2.0 \times 10^{8}\text{ m s}^{-1}" /> dalam sejenis plastik, jadi indeks biasannya ialah <InlineMath math="1.5" />. Air mempunyai indeks biasan <InlineMath math="1.33" />, kaca biasa kira-kira <InlineMath math="1.5" />, dan berlian <InlineMath math="2.42" />, jadi cahaya dalam berlian bergerak kurang daripada separuh lajunya di udara.
+
+Frekuensi cahaya tidak berubah apabila melintasi sempadan, jadi **panjang gelombangnya memendek** mengikut kadar lajunya. Cahaya dengan panjang gelombang <InlineMath math="600\text{ nm}" /> di udara mempunyai panjang gelombang <InlineMath math="400\text{ nm}" /> dalam kaca berindeks biasan <InlineMath math="1.5" />.
+
+## Menggunakan Hukum Snell
+
+Setiap masalah pembiasan mengikut langkah yang sama. Lukis garis normal, tandakan kedua-dua sudut dari garis itu, dan tentukan sama ada sinar memasuki medium yang **lebih tumpat atau kurang tumpat** sebelum menggantikan nilai.
+
+### Mengira Sudut Biasan
+
+Satu sinar cahaya memasuki kaca berindeks biasan <InlineMath math="1.5" /> dengan sudut tuju <InlineMath math="40^\circ" />. Hukum Snell terus memberikan **sudut biasannya**.
+
+<MathContainer>
+<BlockMath math="\sin r = \frac{\sin 40^\circ}{1.5} = \frac{0.643}{1.5} = 0.429" />
+<BlockMath math="r = 25.4^\circ" />
+</MathContainer>
+
+Jawapannya lebih kecil daripada sudut tuju kerana sinar membengkok ke arah normal apabila menjadi perlahan.
+
+### Cahaya Keluar dari Kaca
+
+Sekarang terbalikkan arahnya. Sinar dalam kaca yang sama tiba di permukaan pada <InlineMath math="20^\circ" /> dari normal lalu keluar ke udara. Sinus **sudut di udara** kini <InlineMath math="1.5" /> kali lebih besar.
+
+<MathContainer>
+<BlockMath math="\sin r = 1.5 \sin 20^\circ = 1.5 \times 0.342 = 0.513" />
+<BlockMath math="r = 30.9^\circ" />
+</MathContainer>
+
+Sinar membengkok menjauhi normal kerana lajunya bertambah apabila meninggalkan kaca.
+
+## Dalam Ketara
+
+Bayangkan kamu menjatuhkan syiling ke dalam gelas berisi air lalu menuang lapisan minyak di atasnya. Apabila sinar keluar ke udara, sinar **membengkok menjauhi normal**, jadi syiling kelihatan terangkat lebih dekat ke permukaan.
+
+<BlockMath math="n = \frac{\text{dalam nyata}}{\text{dalam ketara}}" />
+
+Kolam air sedalam <InlineMath math="2.0\text{ m}" /> hanya kelihatan sedalam <InlineMath math="1.5\text{ m}" />, sebab itulah kolam renang kelihatan lebih cetek daripada sebenarnya. Sekarang susun dua lapisan cecair dalam makmal 3D di bawah.
+
+<ApparentDepthLab
+  title={<>Syiling Dilihat Melalui Minyak dan Air</>}
+  description={
+    <>
+      Lapisan minyak setebal <InlineMath math="6.0\text{ cm}" /> berada di atas{" "}
+      <InlineMath math="12\text{ cm}" /> air dengan syiling di dasar bekas.
+    </>
+  }
+  labels={{
+    apparent: <>Dalam ketara</>,
+    image: <>Tinggi imej dari dasar</>,
+    liquids: {
+      alcohol: <>Alkohol</>,
+      glycerine: <>Gliserin</>,
+      oil: <>Minyak</>,
+      water: <>Air</>,
+    },
+    real: <>Dalam nyata</>,
+    top: "Lapisan atas",
+    viewLabel: "Syiling dilihat melalui beberapa lapisan cecair",
+  }}
+  layers={[
+    { index: 1.5, liquid: "oil", thickness: 6 },
+    { index: 4 / 3, liquid: "water", thickness: 12 },
+  ]}
+/>
+
+Minyak setebal <InlineMath math="6.0\text{ cm}" /> di atas <InlineMath math="12\text{ cm}" /> air memberikan dalam ketara <InlineMath math="13\text{ cm}" /> di bawah permukaan setinggi <InlineMath math="18\text{ cm}" />, jadi syiling kelihatan **terangkat lima sentimeter**. Cecair atas yang berindeks biasan lebih tinggi mengangkat imej lebih jauh lagi.
+
+## Menyebarkan Cahaya Putih
+
+Cahaya putih ialah campuran pelbagai warna, dan kaca membiaskan setiap warna dengan sedikit berbeza. Oleh itu prisma kaca menyebarkan cahaya putih menjadi **spektrum**, iaitu fenomena **penyebaran cahaya**.
+
+Tujuh warna tradisionalnya ialah merah, jingga, kuning, hijau, biru, indigo dan ungu. Cahaya ungu mempunyai frekuensi tertinggi dan panjang gelombang terpendek lalu paling banyak dibiaskan, manakala merah paling sedikit. Cahaya dengan satu frekuensi sahaja, seperti sinar laser, dipanggil **monokromatik** dan tidak tersebar.
+
+Pelangi terbentuk dengan cara yang sama. Cahaya Matahari dibiaskan dan disebarkan apabila memasuki setiap titisan hujan, dipantulkan oleh bahagian belakang titisan, lalu dibiaskan sekali lagi apabila keluar, jadi setiap warna sampai ke matamu dari sudut yang sedikit berbeza.

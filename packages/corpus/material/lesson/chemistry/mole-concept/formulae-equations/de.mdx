@@ -1,0 +1,137 @@
+export const metadata = {
+  title: "Formeln und Stoffmengen in Reaktionen",
+  description:
+    "Bestimme Verhältnisformeln und Molekülformeln, berechne Massen und Gasvolumen über Stoffmengenverhältnisse und finde den Unterschuss und die Ausbeute.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Stoffmenge, chemische Formeln und Reaktionsgleichungen",
+};
+
+## Verhältnis und Molekülformel
+
+Die **Verhältnisformel** nennt das einfachste ganzzahlige Atomverhältnis einer Verbindung, während die **Molekülformel** die tatsächliche Atomzahl in einem Molekül angibt. Glucose trägt die Molekülformel <InlineMath math="\mathrm{C_6H_{12}O_6}" /> und die gekürzte Verhältnisformel <InlineMath math="\mathrm{CH_2O}" />.
+
+Um eine Verhältnisformel aus Messwerten zu bestimmen, rechnest du jede Elementmasse in Stoffmenge um und teilst durch den kleinsten Wert. In einem klassischen Tiegelversuch verbrennen <InlineMath math="2{,}4\ \text{g}" /> Magnesiumband an der Luft zu <InlineMath math="4{,}0\ \text{g}" /> Magnesiumoxid. Zieht man die Bandmasse ab, haben sich genau <InlineMath math="1{,}6\ \text{g}" /> Sauerstoff mit dem Magnesium verbunden:
+
+| Element | Magnesium | Sauerstoff |
+| :--- | :--- | :--- |
+| Masse (g) | <InlineMath math="2{,}4" /> | <InlineMath math="1{,}6" /> |
+| Stoffmenge | <InlineMath math="2{,}4 : 24 = 0{,}10" /> | <InlineMath math="1{,}6 : 16 = 0{,}10" /> |
+| Einfachstes Verhältnis | <InlineMath math="1" /> | <InlineMath math="1" /> |
+
+Das Eins-zu-eins-Verhältnis liefert die Verhältnisformel <InlineMath math="\mathrm{MgO}" />. Mit der Formelmasse <InlineMath math="40" /> ergeben <InlineMath math="0{,}10\ \text{mol}" /> exakt die abgewogenen <InlineMath math="4{,}0\ \text{g}" /> Oxid.
+
+Dieselbe Tabelle löst Aufgaben mit Massenprozenten. Enthält eine unbekannte Verbindung nach Masse <InlineMath math="40{,}0\ \%" /> Kohlenstoff, <InlineMath math="6{,}7\ \%" /> Wasserstoff und <InlineMath math="53{,}3\ \%" /> Sauerstoff bei einer relativen Molekülmasse von <InlineMath math="180" />, nimm einfach <InlineMath math="100\ \text{g}" /> Probe an, sodass aus Prozent sofort Gramm werden:
+
+| Element | C | H | O |
+| :--- | :--- | :--- | :--- |
+| Stoffmenge | <InlineMath math="40{,}0 : 12 = 3{,}33" /> | <InlineMath math="6{,}7 : 1 = 6{,}7" /> | <InlineMath math="53{,}3 : 16 = 3{,}33" /> |
+| Einfachstes Verhältnis | <InlineMath math="1" /> | <InlineMath math="2" /> | <InlineMath math="1" /> |
+
+Daraus folgt die Verhältnisformel <InlineMath math="\mathrm{CH_2O}" /> mit der Einheitsmasse <InlineMath math="30" />. Teilst du die Molekülmasse durch diese Einheitsmasse, findest du den Faktor:
+
+<BlockMath math="\frac{180}{30} = 6" />
+
+Multiplizierst du jeden Index in <InlineMath math="\mathrm{CH_2O}" /> mit <InlineMath math="6" />, erhältst du die wahre Molekülformel <InlineMath math="\mathrm{C_6H_{12}O_6}" />, also Glucose.
+
+## Koeffizienten als Verhältnis
+
+Eine ausgeglichene Reaktionsgleichung funktioniert wie ein Kochrezept in Mol statt in Gramm. Die Koeffizienten vor den Formeln geben das **Stoffmengenverhältnis** zwischen Edukten und Produkten an.
+
+Der häufigste Fehler in der Stöchiometrie besteht darin, diese Koeffizienten direkt als Massenverhältnis einzusetzen. **Geh immer über die Stoffmenge**: Rechne die gegebene Größe in Mol um, nutze das Stoffmengenverhältnis der Gleichung und rechne am Ende in die gesuchte Einheit um.
+
+Wähle unten eine Reaktion und starte die Animation, um zu beobachten, wie sich Atome neu anordnen, während die Molekülzahlen den Koeffizienten folgen.
+
+<ReactionBalanceLab
+  title={<>Moleküle auf beiden Seiten einer Gleichung</>}
+  description={
+    <>
+      Wähle eine Reaktion und starte die Animation. Jede Atomsorte bleibt links
+      und rechts gleich zahlreich, während die Koeffizienten das
+      Stoffmengenverhältnis angeben.
+    </>
+  }
+  reactions={[
+    { id: "methane-combustion", name: "Verbrennung von Methan", tab: <>Methan</> },
+    { id: "ammonia-synthesis", name: "Ammoniaksynthese", tab: <>Ammoniak</> },
+    { id: "water-synthesis", name: "Bildung von Wasser", tab: <>Wasser</> },
+  ]}
+  reading="molecules"
+  labels={{
+    atoms: <>Atome jedes Elements</>,
+    choose: "Wähle eine Reaktion",
+    equation: <>Ausgeglichene Gleichung</>,
+    mass: <>Gesamtmasse</>,
+    molecules: <>Anzahl der Moleküle</>,
+    products: <>Produkte</>,
+    progress: "Fortschritt der Reaktion",
+    reactants: <>Edukte</>,
+    view: "Moleküle in einer Reaktion",
+  }}
+/>
+
+Die Atomzähler bleiben von Anfang bis Ende unverändert, selbst wenn sich die Gesamtzahl der Moleküle ändert, und bestätigen so die Massenerhaltung in jeder Reaktion.
+
+## Umsatzberechnungen
+
+Jede Umsatzberechnung folgt denselben **drei Schritten**: Rechne die gegebene Größe in Mol um, nutze das Stoffmengenverhältnis der Reaktionsgleichung und rechne dann in die gesuchte Masse oder das gesuchte Volumen um.
+
+### Produktmasse
+
+Berechne **die Masse an Kohlenstoffdioxid**, die entsteht, wenn <InlineMath math="8{,}0\ \text{g}" /> Methan vollständig in Sauerstoff verbrennen. Beginne mit der ausgeglichenen Gleichung:
+
+<BlockMath math="\mathrm{CH_4} + 2\mathrm{O_2} \rightarrow \mathrm{CO_2} + 2\mathrm{H_2O}" />
+
+Führe den Dreischritt über die Stoffmenge sauber aus und schreib in jeder Zeile die Einheit dazu:
+
+<MathContainer>
+<BlockMath math="n(\mathrm{CH_4}) = \frac{8{,}0}{16} = 0{,}50\ \text{mol}" />
+<BlockMath math="n(\mathrm{CO_2}) = n(\mathrm{CH_4}) = 0{,}50\ \text{mol}" />
+<BlockMath math="m(\mathrm{CO_2}) = 0{,}50 \cdot 44 = 22\ \text{g}" />
+</MathContainer>
+
+Prüf das Ergebnis mit der Massenerhaltung. Das Verbrennen von <InlineMath math="0{,}50\ \text{mol}" /> Methan verbraucht <InlineMath math="1{,}0\ \text{mol}" /> Sauerstoff (<InlineMath math="32\ \text{g}" />) und erzeugt <InlineMath math="1{,}0\ \text{mol}" /> Wasser (<InlineMath math="18\ \text{g}" />):
+
+<BlockMath math="8 + 32 = 40\ \text{g} = 22 + 18" />
+
+Eduktmasse und Produktmasse stimmen auf das Gramm genau überein und sichern jeden Rechenschritt ab.
+
+### Gasvolumen
+
+Verknüpfe nun das Stoffmengenverhältnis mit dem Gasvolumen bei Raumbedingungen (<InlineMath math="V_m = 24\ \text{L/mol}" />). Zunächst reagieren <InlineMath math="0{,}10\ \text{mol}" /> Stickstoff vollständig mit Wasserstoff zu **Ammoniakgas**:
+
+<MathContainer>
+<BlockMath math="\mathrm{N_2} + 3\mathrm{H_2} \rightarrow 2\mathrm{NH_3}" />
+<BlockMath math="n(\mathrm{NH_3}) = 2 \cdot 0{,}10 = 0{,}20\ \text{mol}" />
+<BlockMath math="V(\mathrm{NH_3}) = 0{,}20 \cdot 24 = 4{,}8\ \text{L}" />
+</MathContainer>
+
+Das stimmt direkt mit dem Reaktionsmodell überein: Aus einem Stickstoffmolekül gehen zwei Ammoniakmoleküle hervor.
+
+Verbinde als Nächstes eine abgewogene Metallmasse mit einem Gasvolumen. Lösen sich <InlineMath math="6{,}5\ \text{g}" /> Zink (<InlineMath math="A_r = 65" />) vollständig in überschüssiger Salzsäure, bestimme das bei Raumtemperatur und Raumdruck frei werdende Wasserstoffvolumen. Stell die Gleichung auf und folge dem Verhältnis <InlineMath math="1 : 1" /> zwischen Zink und Wasserstoff:
+
+<MathContainer>
+<BlockMath math="\mathrm{Zn} + 2\mathrm{HCl} \rightarrow \mathrm{ZnCl_2} + \mathrm{H_2}" />
+<BlockMath math="n(\mathrm{Zn}) = \frac{6{,}5}{65} = 0{,}10\ \text{mol} = n(\mathrm{H_2})" />
+<BlockMath math="V(\mathrm{H_2}) = 0{,}10 \cdot 24 = 2{,}4\ \text{L}" />
+</MathContainer>
+
+Da Salzsäure im Überschuss vorliegt, **legt die begrenzende Zinkmasse das genaue Volumen des gesammelten Wasserstoffs fest**.
+
+## Unterschuss und Ausbeute
+
+Liegt kein Edukt im Überschuss vor, bestimmt das Edukt, das zuerst verbraucht ist, **der Unterschuss**, wie viel Produkt entsteht. Verbrenne <InlineMath math="4{,}0\ \text{g}" /> Wasserstoff in <InlineMath math="16\ \text{g}" /> Sauerstoff:
+
+<MathContainer>
+<BlockMath math="2\mathrm{H_2} + \mathrm{O_2} \rightarrow 2\mathrm{H_2O}" />
+<BlockMath math="n(\mathrm{H_2}) = \frac{4{,}0}{2} = 2{,}0\ \text{mol}" />
+<BlockMath math="n(\mathrm{O_2}) = \frac{16}{32} = 0{,}50\ \text{mol}" />
+</MathContainer>
+
+Zwei Mol Wasserstoff bräuchten ein Mol Sauerstoff, vorhanden sind aber nur <InlineMath math="0{,}50\ \text{mol}" />. Sauerstoff ist im Unterschuss, also entstehen <InlineMath math="1{,}0\ \text{mol}" /> Wasser, eine theoretische Ausbeute von <InlineMath math="18\ \text{g}" />.
+
+Fängt der Versuch nur <InlineMath math="15{,}3\ \text{g}" /> Wasser auf, beträgt **die prozentuale Ausbeute**:
+
+<BlockMath math="\frac{15{,}3}{18} \cdot 100\ \% = 85\ \%" />
+
+> Die Koeffizienten einer Gleichung vergleichen Stoffmengen, nie Massen. Jede Umsatzberechnung führt deshalb über das Mol.

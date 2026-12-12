@@ -11,23 +11,23 @@ const lesson: LessonModule = {
     id: "ekosistem",
     ms: "ekosistem",
   },
-  sections: ["community-population"],
+  sections: ["food-webs", "succession", "populations"],
   slug: "ecosystem",
   translations: {
     de: {
-      description: "Berechne Energieflüsse und schätze Populationen.",
+      description: "Nahrungsnetze, Sukzession und Populationsökologie.",
       title: "Ökosystem",
     },
     en: {
-      description: "Calculate energy flow and estimate populations.",
+      description: "Food webs, succession, and population ecology.",
       title: "Ecosystem",
     },
     id: {
-      description: "Hitung aliran energi dan taksir ukuran populasi.",
+      description: "Jaring-jaring makanan, suksesi, dan ekologi populasi.",
       title: "Ekosistem",
     },
     ms: {
-      description: "Kira aliran tenaga dan anggar saiz populasi.",
+      description: "Siratan makanan, sesaran dan ekologi populasi.",
       title: "Ekosistem",
     },
   },

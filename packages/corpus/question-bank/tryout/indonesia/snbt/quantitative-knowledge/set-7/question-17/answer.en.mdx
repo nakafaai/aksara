@@ -1,6 +1,18 @@
+# Given
+
+The price **rises by <InlineMath math="a\%" />, then the new price falls by <InlineMath math="b\%" />**, with <InlineMath math="a>0" /> and <InlineMath math="b>0" />. Statement (1) says <InlineMath math="a=b+5" />, and statement (2) says <InlineMath math="ab=500" />.
+
+# Asked
+
+Whether statement (1), statement (2), or both are enough to settle whether the final price is higher than the original price.
+
+# Solution
+
+> In a yes-or-no question, a definite "no" is worth just as much as a definite "yes". A final price exactly equal to the original still answers the question, because it isn't higher.
+
 This is a yes-or-no question, so a piece of information is sufficient when the answer is **definitely "yes" or definitely "no"**. Here's the plan: write the final price as a multiple of the starting price, find the condition for the final price to be higher, then test each statement with examples.
 
-# When the final price is higher
+## When the final price is higher
 
 A rise of <InlineMath math="a\%" /> multiplies the price by <InlineMath math="1+\frac{a}{100}" />, and the drop of <InlineMath math="b\%" /> is taken from the new price, so it multiplies by <InlineMath math="1-\frac{b}{100}" />. Remember, **percentage changes multiply, they don't add**.
 
@@ -8,15 +20,15 @@ A rise of <InlineMath math="a\%" /> multiplies the price by <InlineMath math="1+
 
 The final price is higher exactly when that factor is more than <InlineMath math="1" />, that is when <InlineMath math="100(a-b)>ab" />.
 
-# Statement one alone
+## Statement one alone
 
 If <InlineMath math="a=b+5" />, the condition becomes <InlineMath math="500>ab" />, and you don't know <InlineMath math="ab" /> yet. For <InlineMath math="a=15" /> and <InlineMath math="b=10" />, the factor is <InlineMath math="1.15\times0.9=1.035" />, so the price goes up. For <InlineMath math="a=35" /> and <InlineMath math="b=30" />, the factor is <InlineMath math="1.35\times0.7=0.945" />, so the price goes down. **A positive gap between the percentages doesn't guarantee a rise**, so statement (1) alone isn't sufficient.
 
-# Statement two alone
+## Statement two alone
 
 If <InlineMath math="ab=500" />, the condition becomes <InlineMath math="100(a-b)>500" />, that is <InlineMath math="a-b>5" />, and you don't know that gap yet. For <InlineMath math="a=50" /> and <InlineMath math="b=10" />, the factor is <InlineMath math="1.5\times0.9=1.35" />, so the price goes up. For <InlineMath math="a=10" /> and <InlineMath math="b=50" />, the factor is <InlineMath math="1.1\times0.5=0.55" />, so the price goes down. **A fixed product of the percentages doesn't fix the direction either**, so statement (2) alone isn't sufficient.
 
-# Both statements together
+## Both statements together
 
 Substitute <InlineMath math="a=b+5" /> into <InlineMath math="ab=500" />.
 
@@ -56,8 +68,16 @@ The figure below maps the pairs <InlineMath math="(a,b)" />. The shaded region h
   }}
 />
 
-Since <InlineMath math="b>0" />, the value <InlineMath math="b=-25" /> is rejected, so <InlineMath math="b=20" /> and <InlineMath math="a=25" />. The factor is <InlineMath math="1.25\times0.8=1" />, which matches the formula: <InlineMath math="100(a-b)=500=ab" />. The final price is **exactly equal to the starting price**, so it isn't higher. The answer is definitely "no", and a definite answer means the information is sufficient.
+Follow the line <InlineMath math="a=b+5" /> and the curve <InlineMath math="ab=500" /> separately. Each one **runs from inside the shaded region to outside it**, which is why a single statement isn't enough. Their only shared point sits on the edge of the region, not inside it.
+
+Since <InlineMath math="b>0" />, the value <InlineMath math="b=-25" /> is rejected, so <InlineMath math="b=20" /> and <InlineMath math="a=25" />. The factor is <InlineMath math="1.25\times0.8=1" />, which matches the formula: <InlineMath math="100(a-b)=ab" />.
+
+<BlockMath math="100(a-b)=100\times5=500=ab" />
+
+The final price is **exactly equal to the starting price**, so it isn't higher. The answer is definitely "no", and a definite answer means the information is sufficient.
 
 There are two traps here. Seeing <InlineMath math="a>b" /> and concluding the price went up is wrong, and treating "the price stayed the same" as something that doesn't answer the question is wrong too.
 
-So both statements together are sufficient to answer the question, but neither statement alone is.
+# Answer
+
+**Together the statements force <InlineMath math="a=25" /> and <InlineMath math="b=20" />, so the final price equals the original exactly, and both statements together are enough to answer "no", while neither one alone is enough**.

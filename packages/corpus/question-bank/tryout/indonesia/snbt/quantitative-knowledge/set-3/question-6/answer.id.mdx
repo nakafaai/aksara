@@ -1,16 +1,32 @@
+# Diketahui
+
+Garis <InlineMath math="g" /> memuat <InlineMath math="7" /> titik dan garis <InlineMath math="h" /> memuat <InlineMath math="5" /> titik. Pada masing-masing garis, **titik yang berdekatan berjarak <InlineMath math="1\text{ cm}" />**.
+
+Kedua garis **sejajar dan berjarak <InlineMath math="3\text{ cm}" />**. Tiga titik dari <InlineMath math="12" /> titik itu dipilih sebagai titik sudut segitiga.
+
+# Ditanyakan
+
+Banyak segitiga yang luasnya dalam <InlineMath math="\text{cm}^2" /> berupa bilangan bulat.
+
+# Penyelesaian
+
+> Setiap segitiga di sini setinggi <InlineMath math="3\text{ cm}" />, jadi luasnya bulat atau tidak hanya ditentukan oleh genap atau ganjilnya panjang alas.
+
 Kamu perlu menghitung segitiga menurut letak titik sudutnya, menyatakan luasnya dengan satu jarak saja, lalu menghitung pasangan titik yang cocok. Kuncinya, **luas segitiga hanya bergantung pada panjang alas** di salah satu garis.
 
-# Bentuk segitiga yang mungkin
+## Bentuk segitiga yang mungkin
 
-Tiga titik pada garis yang sama segaris, jadi tidak membentuk segitiga. Karena itu setiap segitiga mempunyai **dua titik sudut pada satu garis dan satu titik sudut pada garis lain**. Banyak semua segitiga adalah <InlineMath math="\binom{7}{2}\cdot 5+\binom{5}{2}\cdot 7=105+70=175" />.
+Tiga titik pada garis yang sama segaris, jadi tidak membentuk segitiga. Karena itu setiap segitiga mempunyai **dua titik sudut pada satu garis dan satu titik sudut pada garis lain**. Banyak semua segitiga dihitung dari dua kemungkinan itu.
 
-# Luas setiap segitiga
+<BlockMath math="\binom{7}{2}\cdot 5+\binom{5}{2}\cdot 7=105+70=175" />
+
+## Luas setiap segitiga
 
 Ambil dua titik sudut yang segaris sebagai alas, dengan panjang <InlineMath math="d\text{ cm}" />. Karena jarak antartitik <InlineMath math="1\text{ cm}" />, nilai <InlineMath math="d" /> adalah bilangan bulat. Titik sudut ketiga ada di garis yang sejajar, jadi tingginya selalu jarak kedua garis, yaitu <InlineMath math="3\text{ cm}" />, bagaimanapun letak titik itu.
 
 <BlockMath math="L=\frac{1}{2}\cdot d\cdot 3=\frac{3d}{2}" />
 
-Gambar berikut memperlihatkan dua segitiga dengan alas yang sama di garis <InlineMath math="g" />. Titik puncaknya berbeda, tetapi **tingginya sama-sama jarak antargaris, <InlineMath math="3\text{ cm}" />**, jadi luasnya sama dan hanya ditentukan oleh <InlineMath math="d" />.
+Gambar berikut adalah gambar soal yang sama, ditambah dua segitiga dengan alas yang sama di garis <InlineMath math="g" />. Titik puncaknya berbeda, tetapi **tingginya sama-sama jarak antargaris, <InlineMath math="3\text{ cm}" />**, jadi luasnya sama dan hanya ditentukan oleh <InlineMath math="d" />.
 
 <MathVisual
   title={<>Dua segitiga beralas sama di antara garis sejajar</>}
@@ -19,7 +35,7 @@ Gambar berikut memperlihatkan dua segitiga dengan alas yang sama di garis <Inlin
     g: <InlineMath math="g" />,
     h: <InlineMath math="h" />,
     base: <InlineMath math="d=2" />,
-    height: <InlineMath math="3" />,
+    gap: <InlineMath math="3\text{ cm}" />,
   }}
   scene={{
     space: "plane",
@@ -28,29 +44,37 @@ Gambar berikut memperlihatkan dua segitiga dengan alas yang sama di garis <Inlin
     objects: [
       { id: "line-g", kind: "line", appearance: "reference", through: [{ x: 0, y: 0 }, { x: 1, y: 0 }] },
       { id: "line-h", kind: "line", appearance: "reference", through: [{ x: 0, y: 3 }, { x: 1, y: 3 }] },
+      { id: "gap", kind: "segment", appearance: "construction", from: { x: -0.5, y: 0 }, to: { x: -0.5, y: 3 } },
       { id: "first", kind: "polygon", appearance: "primary", vertices: [{ x: 0, y: 0 }, { x: 2, y: 0 }, { x: 1, y: 3 }] },
       { id: "second", kind: "polygon", appearance: "secondary", vertices: [{ x: 0, y: 0 }, { x: 2, y: 0 }, { x: 5, y: 3 }] },
       { id: "height", kind: "segment", appearance: "construction", from: { x: 5, y: 3 }, to: { x: 5, y: 0 } },
-      { id: "g3", kind: "point", appearance: "reference", at: { x: 3, y: 0 } },
-      { id: "g4", kind: "point", appearance: "reference", at: { x: 4, y: 0 } },
-      { id: "g5", kind: "point", appearance: "reference", at: { x: 5, y: 0 } },
-      { id: "g6", kind: "point", appearance: "reference", at: { x: 6, y: 0 } },
-      { id: "h2", kind: "point", appearance: "reference", at: { x: 2, y: 3 } },
-      { id: "h3", kind: "point", appearance: "reference", at: { x: 3, y: 3 } },
-      { id: "h4", kind: "point", appearance: "reference", at: { x: 4, y: 3 } },
+      { id: "g0", kind: "point", appearance: "primary", at: { x: 0, y: 0 } },
+      { id: "g1", kind: "point", appearance: "primary", at: { x: 1, y: 0 } },
+      { id: "g2", kind: "point", appearance: "primary", at: { x: 2, y: 0 } },
+      { id: "g3", kind: "point", appearance: "primary", at: { x: 3, y: 0 } },
+      { id: "g4", kind: "point", appearance: "primary", at: { x: 4, y: 0 } },
+      { id: "g5", kind: "point", appearance: "primary", at: { x: 5, y: 0 } },
+      { id: "g6", kind: "point", appearance: "primary", at: { x: 6, y: 0 } },
+      { id: "h1", kind: "point", appearance: "secondary", at: { x: 1, y: 3 } },
+      { id: "h2", kind: "point", appearance: "secondary", at: { x: 2, y: 3 } },
+      { id: "h3", kind: "point", appearance: "secondary", at: { x: 3, y: 3 } },
+      { id: "h4", kind: "point", appearance: "secondary", at: { x: 4, y: 3 } },
+      { id: "h5", kind: "point", appearance: "secondary", at: { x: 5, y: 3 } },
     ],
     labels: [
       { key: "g", objectId: "line-g", at: { x: 6.6, y: 0 }, placement: "above" },
       { key: "h", objectId: "line-h", at: { x: 6.6, y: 3 }, placement: "above" },
+      { key: "gap", objectId: "gap", at: { x: -0.5, y: 1.5 }, placement: "right" },
       { key: "base", objectId: "first", at: { x: 1, y: 0 }, placement: "below" },
-      { key: "height", objectId: "height", at: { x: 5, y: 1.5 }, placement: "right" },
     ],
   }}
 />
 
+Puncak segitiga kedua jauh di kanan, tetapi garis putus dari puncak itu ke garis <InlineMath math="g" /> tetap sepanjang <InlineMath math="3\text{ cm}" />, sama dengan jarak antargaris di kiri. Kedua segitiga beralas <InlineMath math="2" /> itu sama-sama berluas <InlineMath math="3\text{ cm}^2" />.
+
 Bilangan <InlineMath math="3" /> ganjil, jadi <InlineMath math="\tfrac{3d}{2}" /> bulat tepat ketika **panjang alas <InlineMath math="d" /> genap**.
 
-# Menghitung pasangan berjarak genap
+## Menghitung pasangan berjarak genap
 
 Pada garis dengan <InlineMath math="k" /> titik berjarak <InlineMath math="1\text{ cm}" />, banyak pasangan yang berjarak <InlineMath math="d" /> adalah <InlineMath math="k-d" />. Garis <InlineMath math="g" /> punya <InlineMath math="7" /> titik, jadi jarak genapnya <InlineMath math="2" />, <InlineMath math="4" />, dan <InlineMath math="6" />. Garis <InlineMath math="h" /> punya <InlineMath math="5" /> titik, jadi jarak genapnya <InlineMath math="2" /> dan <InlineMath math="4" />. Setiap alas lalu dipasangkan dengan **semua titik di garis seberang**.
 
@@ -60,10 +84,20 @@ Pada garis dengan <InlineMath math="k" /> titik berjarak <InlineMath math="1\tex
 \text{jumlah}&: 45+28=73
 \end{aligned}" />
 
-# Memeriksa lewat pasangan berjarak ganjil
+## Memeriksa lewat pasangan berjarak ganjil
 
-Hitung juga segitiga yang luasnya tidak bulat, yaitu yang alasnya ganjil. Di <InlineMath math="g" /> ada <InlineMath math="6+4+2=12" /> pasangan berjarak <InlineMath math="1" />, <InlineMath math="3" />, atau <InlineMath math="5" />, dan di <InlineMath math="h" /> ada <InlineMath math="4+2=6" /> pasangan berjarak <InlineMath math="1" /> atau <InlineMath math="3" />. Banyaknya <InlineMath math="12\cdot 5+6\cdot 7=102" />, dan **<InlineMath math="73+102=175" /> cocok dengan banyak semua segitiga**.
+Hitung juga segitiga yang luasnya tidak bulat, yaitu yang alasnya ganjil. Di <InlineMath math="g" /> jaraknya <InlineMath math="1" />, <InlineMath math="3" />, atau <InlineMath math="5" />, dan di <InlineMath math="h" /> jaraknya <InlineMath math="1" /> atau <InlineMath math="3" />.
 
-Jebakan yang sering terjadi: lupa faktor <InlineMath math="\tfrac{1}{2}" /> membuat luas <InlineMath math="3d" /> selalu bulat sehingga jawabannya <InlineMath math="175" />, dan lupa segitiga yang alasnya di <InlineMath math="h" /> memberi <InlineMath math="45" />.
+<BlockMath math="\begin{aligned}
+\text{alas di } g&: (6+4+2)\cdot 5=12\cdot 5=60\\
+\text{alas di } h&: (4+2)\cdot 7=6\cdot 7=42\\
+\text{jumlah}&: 60+42=102
+\end{aligned}" />
 
-Jadi, ada <InlineMath math="73" /> segitiga yang luasnya bilangan bulat.
+Ternyata **<InlineMath math="73+102=175" /> cocok dengan banyak semua segitiga**.
+
+Dua kesalahan sering muncul di soal ini. Kalau faktor <InlineMath math="\tfrac{1}{2}" /> terlupa, luas <InlineMath math="3d" /> selalu bulat dan jawabannya menjadi <InlineMath math="175" />. Kalau segitiga yang alasnya di <InlineMath math="h" /> terlupa, jawabannya hanya <InlineMath math="45" />.
+
+# Jawaban
+
+**Ada <InlineMath math="73" /> segitiga yang luasnya bilangan bulat dalam <InlineMath math="\text{cm}^2" />**.

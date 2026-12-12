@@ -1,35 +1,29 @@
-# Beide Gegenstandsweiten getrennt rechnen
+# Gegeben
 
-Nutze für jede Lage die Linsengleichung <InlineMath math="\dfrac1f=\dfrac1u+\dfrac1v" /> mit der Konvention reell ist positiv und vergleiche dann Bildart und Vergrößerung. **Der Gegenstand wandert über den Brennpunkt hinaus**, die Bildart muss sich also ändern.
+Ein Gegenstand steht <InlineMath math="10\text{ cm}" /> vor einer **Sammellinse mit der Brennweite <InlineMath math="15\text{ cm}" />**. Danach wird er von der Linse weggeschoben, bis er <InlineMath math="20\text{ cm}" /> entfernt ist, er **überquert also den Brennpunkt**.
 
-Zieh den Gegenstand im Labor von <InlineMath math="10\text{ cm}" /> auf <InlineMath math="20\text{ cm}" />. Beobachte, wie das Bild auf die andere Seite der Linse springt, sobald der Gegenstand den Brennpunkt überquert.
+# Gesucht
 
-<ConvexLensLab
-  title={<>Der Gegenstand wandert über den Brennpunkt</>}
-  description={<>Ein Gegenstand vor einer Sammellinse mit der Brennweite <InlineMath math="15\text{ cm}" />.</>}
-  labels={{
-    distance: <>Gegenstandsweite <InlineMath math="u" /></>,
-    distanceName: "Gegenstandsweite",
-    image: <>Bildweite</>,
-    magnification: <>Vergrößerung</>,
-    nature: <>Bild</>,
-    noImage: <>Kein Bild</>,
-    presets: "Gegenstandspositionen",
-    real: <>Reell, umgekehrt</>,
-    viewLabel: "Eine Sammellinse auf einer optischen Bank",
-    virtual: <>Virtuell, aufrecht</>,
-  }}
-  focal={15}
-  object={10}
-  presets={[10, 20]}
-/>
+Wie sich Bildart und Vergrößerung zwischen den beiden Lagen des Gegenstands ändern.
+
+# Lösung
+
+Halt eine Lupe dicht über eine Buchseite, und die Wörter erscheinen aufrecht und größer. Zieh die Lupe langsam zurück, und irgendwann **steht das Bild plötzlich kopf**. Dieser Wechsel passiert, wenn die Seite den Brennpunkt der Linse überquert.
+
+> Ein Gegenstand innerhalb der Brennweite einer Sammellinse liefert ein virtuelles, aufrechtes Bild auf derselben Seite. Ein Gegenstand jenseits des Brennpunkts liefert ein reelles, umgekehrtes Bild auf der anderen Seite, also rechne jede Lage für sich.
+
+## Gegenstand innerhalb der Brennweite
+
+Nutze die Linsengleichung mit reellen Weiten positiv und virtuellen Weiten negativ. Setz <InlineMath math="u=10\text{ cm}" /> und <InlineMath math="f=15\text{ cm}" /> ein.
 
 <BlockMath math="\begin{aligned}
-u=10:\ \frac1v&=\frac1{15}-\frac1{10}=-\frac1{30}\ \Rightarrow\ v=-30\text{ cm},\ m=\frac{30}{10}=3\\
-u=20:\ \frac1v&=\frac1{15}-\frac1{20}=\frac1{60}\ \Rightarrow\ v=+60\text{ cm},\ m=\frac{60}{20}=3
+\frac1f &= \frac1u+\frac1v\\
+\frac1v &= \frac1{15}-\frac1{10} = -\frac1{30}\\
+v &= -30\text{ cm}\\
+m &= \frac{30}{10} = 3
 \end{aligned}" />
 
-Strahlendiagramme zeigen dieselbe Änderung. Liegt der Gegenstand innerhalb der Brennweite, laufen die Strahlen hinter der Linse auseinander, und nur ihre Verlängerungen nach hinten treffen sich, auf der Seite des Gegenstands.
+Das Strahlendiagramm unten zeigt diese erste Lage. Achte darauf, wo sich die beiden Strahlen hinter der Linse treffen.
 
 <MathVisual
   title={<>Gegenstand <InlineMath math="10\text{ cm}" /> vor der Linse</>}
@@ -66,7 +60,19 @@ Strahlendiagramme zeigen dieselbe Änderung. Liegt der Gegenstand innerhalb der 
   }}
 />
 
-Schieb den Gegenstand über den Brennpunkt hinaus, dann kreuzen sich die Strahlen wirklich auf der anderen Seite der Linse, kopfüber.
+Die Strahlen laufen hinter der Linse auseinander, also **treffen sich nur ihre Verlängerungen nach hinten**, <InlineMath math="30\text{ cm}" /> vor der Linse. Das Bild ist virtuell, aufrecht und dreimal so hoch.
+
+## Gegenstand jenseits des Brennpunkts
+
+Wiederhole die Rechnung mit <InlineMath math="u=20\text{ cm}" />.
+
+<BlockMath math="\begin{aligned}
+\frac1v &= \frac1{15}-\frac1{20} = \frac1{60}\\
+v &= +60\text{ cm}\\
+m &= \frac{60}{20} = 3
+\end{aligned}" />
+
+Das zweite Strahlendiagramm zeigt den Gegenstand jenseits des Brennpunkts. Achte darauf, auf welcher Seite der Linse sich die Strahlen jetzt kreuzen.
 
 <MathVisual
   title={<>Gegenstand <InlineMath math="20\text{ cm}" /> vor der Linse</>}
@@ -101,10 +107,40 @@ Schieb den Gegenstand über den Brennpunkt hinaus, dann kreuzen sich die Strahle
   }}
 />
 
-In der ersten Lage ist das Bild virtuell und aufrecht, in der zweiten reell und umgekehrt auf der anderen Seite. Die Vergrößerung ist zufällig gleich, weil beide Gegenstandsweiten gleich weit, nämlich <InlineMath math="5\text{ cm}" />, vom Brennpunkt entfernt sind. Das Bild wechselt also von virtuell und aufrecht zu reell und umgekehrt, und die Vergrößerung bleibt <InlineMath math="3" />-fach.
+Die Strahlen **kreuzen sich wirklich auf der anderen Seite**, <InlineMath math="60\text{ cm}" /> von der Linse entfernt, also ist das Bild reell und umgekehrt. Die Vergrößerung ist wieder dreifach.
 
-# Warum die anderen Antworten falsch sind
+## Beide Lagen im Labor
 
-- <InlineMath math="1{,}5" />-fach nimmt an, die Vergrößerung sinke proportional zur Gegenstandsweite, doch **die Vergrößerung ergibt sich aus <InlineMath math="v/u" />** in der neuen Lage.
-- Das Bild bleibt nicht virtuell, denn bei <InlineMath math="20\text{ cm}" /> liegt der Gegenstand außerhalb der Brennweite.
-- <InlineMath math="6" />-fach teilt die neue Bildweite durch die alte Gegenstandsweite, <InlineMath math="60/10" />.
+Zieh den Gegenstand im Labor von <InlineMath math="10\text{ cm}" /> auf <InlineMath math="20\text{ cm}" /> und beobachte, wie das Bild auf die andere Seite der Linse springt.
+
+<ConvexLensLab
+  title={<>Der Gegenstand wandert über den Brennpunkt</>}
+  description={<>Ein Gegenstand vor einer Sammellinse mit der Brennweite <InlineMath math="15\text{ cm}" />.</>}
+  labels={{
+    distance: <>Gegenstandsweite <InlineMath math="u" /></>,
+    distanceName: "Gegenstandsweite",
+    image: <>Bildweite</>,
+    magnification: <>Vergrößerung</>,
+    nature: <>Bild</>,
+    noImage: <>Kein Bild</>,
+    presets: "Gegenstandspositionen",
+    real: <>Reell, umgekehrt</>,
+    viewLabel: "Eine Sammellinse auf einer optischen Bank",
+    virtual: <>Virtuell, aufrecht</>,
+  }}
+  focal={15}
+  object={10}
+  presets={[10, 20]}
+/>
+
+Die Vergrößerung ist in beiden Lagen gleich, weil jeder Gegenstand <InlineMath math="5\text{ cm}" /> vom Brennpunkt entfernt steht. **Die Bildart ändert sich, die Größe aber nicht**, also prüf das mit der Formel, statt zu raten.
+
+## Antworten die die Vergrößerung raten
+
+- Ein Rückgang auf <InlineMath math="1{,}5" />-fach teilt die alte Bildweite von <InlineMath math="30\text{ cm}" /> durch die neue Gegenstandsweite, doch **jede Vergrößerung braucht ihr eigenes <InlineMath math="v" /> und <InlineMath math="u" />**.
+- Ein Bild, das virtuell bleibt, übersieht, dass der Gegenstand bei <InlineMath math="20\text{ cm}" /> jenseits des Brennpunkts liegt.
+- Ein Anstieg auf <InlineMath math="6" />-fach teilt die neue Bildweite von <InlineMath math="60\text{ cm}" /> durch die alte Gegenstandsweite von <InlineMath math="10\text{ cm}" />.
+
+# Antwort
+
+Das Bild wechselt **von virtuell und aufrecht zu reell und umgekehrt, während die Vergrößerung dreifach bleibt**.

@@ -1,27 +1,32 @@
-# Gleicher Volumenstrom, dann Bernoulli
+# Gegeben
 
-Wasser ist inkompressibel, durch beide Abschnitte fließt pro Sekunde also dasselbe Volumen: <InlineMath math="A_1v_1=A_2v_2" />. Die Querschnittsfläche wächst mit dem **Quadrat des Durchmessers**, der halbe Durchmesser ergibt also ein Viertel der Fläche.
+Wasser strömt gleichmäßig durch ein **waagerechtes Rohr**, das sich von <InlineMath math="4{,}0\text{ cm}" /> auf <InlineMath math="2{,}0\text{ cm}" /> Durchmesser verengt. Die **Geschwindigkeit im weiten Abschnitt beträgt <InlineMath math="0{,}50\text{ m s}^{-1}" />**, und über jedem Abschnitt steht ein oben offenes senkrechtes Röhrchen.
 
-Ändere im Labor die Strömungsgeschwindigkeit. Der halbe Durchmesser ergibt ein Viertel der Fläche, also fließt das Wasser dort viermal so schnell und die Säule darüber steht tiefer.
+# Gesucht
 
-<VenturiTubeLab
-  title={<>Wasser durch die enge Stelle</>}
-  description={<>Wasser mit <InlineMath math="0{,}50\text{ m s}^{-1}" /> in einem Rohr von <InlineMath math="4{,}0\text{ cm}" />, das sich auf <InlineMath math="2{,}0\text{ cm}" /> verengt.</>}
-  labels={{
-    drop: <>Säule tiefer um</>,
-    faster: <>Geschwindigkeit an der engen Stelle</>,
-    speed: <>Geschwindigkeit im weiten Teil</>,
-    speedName: "Geschwindigkeit im weiten Teil",
-    viewLabel: "Wasser fließt durch ein Venturirohr",
-  }}
-  narrow={2}
-  speed={0.5}
-  wide={4}
-/>
+Die Geschwindigkeit des Wassers im engen Abschnitt und ob der Wasserstand im Röhrchen darüber höher oder niedriger ist.
 
-<BlockMath math="v_2=v_1\cdot\frac{A_1}{A_2}=0{,}50\times\left(\frac{4{,}0}{2{,}0}\right)^2=0{,}50\times4=2{,}0\text{ m s}^{-1}" />
+# Lösung
 
-Trag beide Schritte ins Rohr ein. Der enge Abschnitt führt denselben Durchfluss mit vierfacher Geschwindigkeit, und das schnellere Wasser hat den kleineren Druck, also steht in seinem Röhrchen die niedrigere Säule.
+Drück den Daumen auf das Ende eines Gartenschlauchs, und das Wasser **schießt schneller heraus**. Dieselbe Wassermenge muss jede Sekunde durch eine kleinere Öffnung, also muss sie sich schneller bewegen.
+
+> Wo sich ein waagerechtes Rohr verengt, wird das Wasser schneller und sein Druck sinkt.
+
+## Die Geschwindigkeit im engen Abschnitt
+
+Durch beide Abschnitte fließt pro Sekunde dasselbe Volumen. Die Fläche hängt vom **Quadrat des Durchmessers** ab, der halbe Durchmesser lässt also ein Viertel der Fläche übrig.
+
+<BlockMath math="\begin{aligned}
+A_1v_1&=A_2v_2\\
+v_2&=v_1\left(\frac{d_1}{d_2}\right)^2\\
+&=0{,}50\times\left(\frac{4{,}0}{2{,}0}\right)^2=2{,}0\text{ m s}^{-1}
+\end{aligned}" />
+
+Im engen Abschnitt fließt das Wasser viermal so schnell, mit <InlineMath math="2{,}0\text{ m s}^{-1}" />.
+
+## Druck und Wassersäulen
+
+Nach Bernoulli hat in einem waagerechten Rohr **schneller fließendes Wasser den kleineren Druck**. Jedes offene Röhrchen füllt sich, bis seine Säule dem Druck darunter das Gleichgewicht hält. Die Zeichnung unten trägt beide Schritte ins Rohr ein, vergleiche also die Höhen der beiden Säulen.
 
 <MathVisual
   title={<>Geschwindigkeit und Druck in beiden Abschnitten</>}
@@ -61,10 +66,33 @@ Trag beide Schritte ins Rohr ein. Der enge Abschnitt führt denselben Durchfluss
   }}
 />
 
-Nach Bernoulli hat schneller fließendes Wasser in einem waagerechten Rohr den kleineren Druck. Im engen Abschnitt ist der Druck kleiner, das Wasser im Röhrchen darüber steigt also weniger hoch. Im engen Abschnitt fließt das Wasser also mit <InlineMath math="2{,}0\text{ m s}^{-1}" />, und der Wasserstand im Röhrchen darüber ist niedriger.
+Im engen Abschnitt fließt das schnellere Wasser mit dem kleineren Druck, also steht in seinem Röhrchen **die niedrigere Säule**.
 
-# Warum die anderen Antworten falsch sind
+Ändere im Labor unten die Strömungsgeschwindigkeit und beobachte, wie weit die Säule über dem engen Abschnitt unter der anderen bleibt.
+
+<VenturiTubeLab
+  title={<>Wasser durch die enge Stelle</>}
+  description={<>Wasser mit <InlineMath math="0{,}50\text{ m s}^{-1}" /> in einem Rohr von <InlineMath math="4{,}0\text{ cm}" />, das sich auf <InlineMath math="2{,}0\text{ cm}" /> verengt.</>}
+  labels={{
+    drop: <>Säule tiefer um</>,
+    faster: <>Geschwindigkeit an der engen Stelle</>,
+    speed: <>Geschwindigkeit im weiten Teil</>,
+    speedName: "Geschwindigkeit im weiten Teil",
+    viewLabel: "Wasser fließt durch ein Venturirohr",
+  }}
+  narrow={2}
+  speed={0.5}
+  wide={4}
+/>
+
+Eine schnellere Strömung vergrößert den Höhenunterschied, doch **die Säule über dem engen Abschnitt ist immer die niedrigere**.
+
+## Fehler bei Fläche und Druck
 
 - <InlineMath math="1{,}0\text{ m s}^{-1}" /> nimmt das Verhältnis der Durchmesser, doch **die Fläche wächst mit dem Quadrat des Durchmessers**.
-- Ein höherer Stand über dem engen Abschnitt kehrt das Bernoulli-Prinzip um.
+- Ein höherer Stand über dem engen Abschnitt kehrt das Bernoulli-Prinzip um, als drücke schnelleres Wasser stärker auf die Wände.
 - <InlineMath math="0{,}13\text{ m s}^{-1}" /> dreht das Flächenverhältnis um, als würde das Wasser im engen Abschnitt langsamer.
+
+# Antwort
+
+Im engen Abschnitt fließt das Wasser mit **<InlineMath math="2{,}0\text{ m s}^{-1}" />, und der Wasserstand im Röhrchen darüber ist niedriger**.

@@ -1,0 +1,145 @@
+export const metadata = {
+  title: "Pemantulan Sempurna",
+  description:
+    "Sudut kritis dan pemantulan sempurna pada kaca, air, dan intan, sinar terperangkap dalam balok kaca, serta serat optik, periskop prisma, dan fatamorgana.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Cahaya dan Optika",
+};
+
+## Dari Rapat ke Kurang Rapat
+
+Saat cahaya bergerak dari medium yang lebih rapat ke medium yang kurang rapat, cahaya menjadi lebih cepat dan membelok menjauhi garis normal, sehingga sudut bias selalu **lebih besar daripada sudut datang**. Makin besar sudut datang, makin dekat sinar bias ke permukaan.
+
+Sebagian cahaya juga selalu dipantulkan kembali di batas medium. Selama sinar bias masih keluar, bagian pantulan ini lemah. Berkas laser yang keluar dari balok kaca dengan sudut curam menunjukkan kedua sinar sekaligus, sinar bias yang terang di luar dan sinar pantul yang redup di dalam.
+
+## Sudut Kritis
+
+Pada **sudut kritis** <InlineMath math="c" />, sinar bias merambat menyusuri permukaan dengan sudut <InlineMath math="90^\circ" />. Lewat dari sudut itu tidak ada cahaya yang keluar dan batas medium memantulkan semua sinar kembali, yaitu **pemantulan sempurna**.
+
+<BlockMath math="\sin c = \frac{1}{n}" />
+
+Pemantulan sempurna hanya terjadi dari indeks bias tinggi ke indeks bias rendah, tidak pernah saat cahaya masuk ke kaca dari udara. Untuk kaca dengan <InlineMath math="n = 1{,}5" />, sudut kritisnya <InlineMath math="41{,}8^\circ" />. Dorong sudutnya melewati nilai itu pada model berikut.
+
+<MathVisual
+  title={<>Dari Kaca ke Udara melewati Sudut Kritis</>}
+  description={
+    <>
+      Sinar datang dari bawah di dalam kaca berindeks bias{" "}
+      <InlineMath math="1{,}5" />. Sinar biru dibiaskan ke udara, sinar hijau
+      toska dipantulkan kembali ke dalam kaca.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -4.5, max: 4.5 }, y: { min: -4.5, max: 4.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "i", min: 0, max: 80, value: 30, step: 1, label: "i" },
+    ],
+    objects: [
+      { id: "surface", kind: "segment", appearance: "reference", from: { x: -4.5, y: 0 }, to: { x: 4.5, y: 0 } },
+      { id: "normal", kind: "segment", appearance: "construction", from: { x: 0, y: -4.5 }, to: { x: 0, y: 4.5 } },
+      { id: "incident", kind: "path", appearance: "warning", points: [{ x: "-4sin(i pi/180)", y: "-4cos(i pi/180)" }, { x: "0", y: "0" }] },
+      { id: "reflected", kind: "path", appearance: "secondary", points: [{ x: "0", y: "0" }, { x: "4sin(i pi/180)", y: "-4cos(i pi/180)" }] },
+      { id: "refracted", kind: "path", appearance: "primary", points: [{ x: "0", y: "0" }, { x: "4min(1, 1.5sin(i pi/180))", y: "4sqrt(1 - min(1, 1.5sin(i pi/180))^2)" }] },
+    ],
+    labels: [
+      { key: "air", objectId: "surface", at: { x: -3.5, y: 0 }, placement: "above" },
+      { key: "glass", objectId: "surface", at: { x: -3.5, y: 0 }, placement: "below" },
+    ],
+    readouts: [
+      { key: "critical", formula: "asin(1/1.5) 180/pi" },
+      { key: "out", formula: "asin(min(1, 1.5sin(i pi/180))) 180/pi" },
+    ],
+  }}
+  labels={{
+    i: <>Sudut datang <InlineMath math="i" /> dalam derajat</>,
+    air: <>Udara</>,
+    glass: <>Kaca</>,
+    critical: <>Sudut kritis <InlineMath math="c" /></>,
+    out: <>Sudut bias di udara</>,
+  }}
+/>
+
+Indeks bias yang tinggi menghasilkan sudut kritis yang kecil, sehingga cahaya mudah terperangkap dan intan tampak **berkilau terang**. Bandingkan tiga bahan berikut.
+
+<Chart
+  title={<>Sudut Kritis Tiga Bahan</>}
+  bars="apart"
+  categories={["Air", "Kaca", "Berlian"]}
+  series={[
+    {
+      label: "Sudut kritis (°)",
+      mark: "bar",
+      values: [(Math.asin(1 / 1.33) * 180) / Math.PI, (Math.asin(1 / 1.5) * 180) / Math.PI, (Math.asin(1 / 2.42) * 180) / Math.PI],
+    },
+  ]}
+  valueLabel="Sudut kritis (°)"
+  description={
+    <>
+      Dihitung dari <InlineMath math="\sin c = 1/n" />: air{" "}
+      <InlineMath math="48{,}8^\circ" />, kaca <InlineMath math="41{,}8^\circ" />,
+      dan berlian <InlineMath math="24{,}4^\circ" />.
+    </>
+  }
+/>
+
+Air memiliki sudut kritis terbesar di antara ketiganya. Sinar di dalam air yang mengenai permukaan dengan sudut <InlineMath math="60^\circ" /> sudah melewati <InlineMath math="48{,}8^\circ" />, sehingga sinar itu dipantulkan sempurna kembali ke dalam air.
+
+## Terperangkap dalam Balok Kaca
+
+Sekarang arahkan laser ke sisi atas balok kaca persegi. Karena sisi atas dan sisi samping saling tegak lurus, berkas yang dibiaskan langsung menuju **dinding samping**.
+
+> Karena sisi atas dan sisi samping balok kaca saling tegak lurus, sudut datang di dinding samping selalu sembilan puluh derajat dikurangi sudut bias pertama.
+
+<GlassBlockLab
+  title={<>Jejak Sinar di Dalam Balok Kaca</>}
+  description={
+    <>
+      Seberkas sinar mengenai permukaan atas balok kaca berindeks bias{" "}
+      <InlineMath math="1{,}50" />, lalu bergerak menuju dinding sampingnya.
+    </>
+  }
+  labels={{
+    critical: <>Sudut kritis <InlineMath math="c" /></>,
+    incidence: <>Sudut datang <InlineMath math="i" /></>,
+    incidenceName: "Sudut datang",
+    next: <>Sudut di dinding samping</>,
+    outcome: <>Peristiwa di dinding samping</>,
+    reflected: <>Pemantulan total</>,
+    refracted: <>Keluar dari kaca</>,
+    refraction: <>Sudut bias <InlineMath math="r" /></>,
+    viewLabel: "Sinar cahaya menembus balok kaca",
+  }}
+  incidence={60}
+  index={1.5}
+/>
+
+Pada <InlineMath math="n = 1{,}50" />, sudut di sisi samping selalu melebihi <InlineMath math="41{,}8^\circ" />, sehingga **berkas dipantulkan sempurna kembali ke dalam kaca**, berapa pun sudut yang kamu pilih di sisi atas.
+
+Periksa pengaturan awalnya. Sinar yang masuk di sisi atas dengan sudut <InlineMath math="60^\circ" /> dibiaskan menjadi <InlineMath math="35{,}3^\circ" />, sehingga sinar mengenai dinding samping dengan sudut <InlineMath math="54{,}7^\circ" />.
+
+<BlockMath math="\sin r = \frac{\sin 60^\circ}{1{,}5} = 0{,}577, \qquad 90^\circ - 35{,}3^\circ = 54{,}7^\circ" />
+
+Sudut samping itu jauh di atas sudut kritis, sehingga sinar tetap terperangkap.
+
+## Memakai Pemantulan Sempurna
+
+Pemantulan sempurna hampir tidak kehilangan cahaya, sehingga sering lebih unggul daripada cermin berlapis perak. Insinyur memakainya di mana pun cahaya perlu **dipandu atau dibelokkan** tanpa meredup.
+
+### Serat Optik
+
+**Serat optik** adalah untaian tipis kaca yang sangat murni. Cahaya yang masuk dari satu ujung mengenai dinding serat dengan sudut melebihi sudut kritis berulang kali, sehingga cahaya berzig-zag di sepanjang serat bahkan di tikungan yang landai.
+
+Setiap serat memiliki inti kaca yang dibungkus selubung berindeks bias lebih rendah, sehingga pemantulan terjadi di batas inti dan goresan di bagian luar tidak membocorkan cahaya. Serat optik membawa data internet melintasi samudra dan membantu dokter melihat bagian dalam tubuh dengan endoskop.
+
+### Periskop Prisma
+
+Prisma kaca siku-siku membelokkan sinar sebesar <InlineMath math="90^\circ" /> karena sinar mengenai sisi miringnya dengan sudut <InlineMath math="45^\circ" />, yang lebih besar daripada sudut kritis kaca. Dua prisma seperti itu di dalam tabung membentuk **periskop prisma**, yang memberi bayangan lebih terang daripada periskop bercermin.
+
+### Fatamorgana
+
+Pada hari yang terik, udara tepat di atas jalan lebih panas dan kurang rapat daripada udara di atasnya. Cahaya dari langit makin membelok saat melewati lapisan-lapisan itu ke bawah hingga **dipantulkan sempurna** ke atas.
+
+Matamu melihat langit di bawah cakrawala, dan otakmu menganggapnya sebagai genangan air di jalan.

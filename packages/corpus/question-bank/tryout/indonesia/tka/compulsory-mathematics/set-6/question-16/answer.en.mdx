@@ -1,6 +1,22 @@
-The question asks how much wall paint two coats need. Only the wall above the tiles gets painted, minus the parts of the door and window that **lie above the tiles**. Two things need care: the perimeter of the L-shaped plan, and the parts of the door and window that already sit in the tiled zone.
+# Given
 
-# The perimeter of the L-shaped plan
+The bedroom floor plan is L-shaped, with a bottom side of <InlineMath math="6\text{ m}" />, a left side of <InlineMath math="5\text{ m}" />, a top side of <InlineMath math="3\text{ m}" /> and a right side of <InlineMath math="3\text{ m}" />, and the top-right corner is a storeroom.
+
+The walls are <InlineMath math="3\text{ m}" /> high and tiled from the floor up to <InlineMath math="1.2\text{ m}" />, and the tiled part isn't painted. **The wall above the tiles gets two coats, and one litre of wall paint covers <InlineMath math="10\text{ m}^2" /> per coat**.
+
+The door is <InlineMath math="1\text{ m}" /> wide and <InlineMath math="2.1\text{ m}" /> high, starting at the floor. The window is <InlineMath math="2\text{ m}" /> wide and <InlineMath math="1.5\text{ m}" /> high, with its lower edge <InlineMath math="0.8\text{ m}" /> above the floor. The door and window aren't painted.
+
+# Asked
+
+How much wall paint is used up painting the bedroom walls as planned, with nothing left over and nothing wasted.
+
+# Solution
+
+> When you work out the painted area, subtract only the parts of the door and window that really sit in the painted zone. The tiled part was never counted in the first place, so taking it off again would remove it twice.
+
+Find the perimeter of the L-shaped plan, then the area of the wall strip above the tiles. **Subtract only the parts of the door and window inside that strip**, and finally turn the area into litres of paint for two coats.
+
+## The perimeter of the L-shaped plan
 
 Two sides of the storeroom have no labels, but you can get them from differences. Its horizontal side is <InlineMath math="6-3=3\text{ m}" /> and its vertical side is <InlineMath math="5-3=2\text{ m}" />. These two sides are also bedroom walls, so they get painted. Walk once around the plan:
 
@@ -11,7 +27,7 @@ P&=6+3+3+2+3+5=22\text{ m} \\
 
 That's the same as the perimeter of the <InlineMath math="6\times5" /> rectangle. **Cutting a corner out of a rectangle doesn't change its perimeter**, because the two storeroom walls replace the two missing pieces of the rectangle's sides.
 
-# The painted wall area
+## The painted wall area
 
 The tiles cover heights from <InlineMath math="0" /> to <InlineMath math="1.2\text{ m}" />, so the painted band is <InlineMath math="3-1.2=1.8\text{ m}" /> tall all the way around. From the door and the window, you subtract **only the part that lies in that band**. Their lower parts are already in the tiled zone, which you never counted.
 
@@ -63,17 +79,21 @@ Look at one stretch of wall that holds the door and the window. **The tile line 
 
 Look closely at the window. Its lower edge is at <InlineMath math="0.8\text{ m}" />, below the top of the tiles at <InlineMath math="1.2\text{ m}" />. So the bottom <InlineMath math="0.4\text{ m}" /> of the window lies in the tiled zone and mustn't be subtracted again.
 
-# Paint for two coats
+## Paint for two coats
 
 Each coat covers <InlineMath math="36.5\text{ m}^2" />, and **one litre covers only one coat of <InlineMath math="10\text{ m}^2" />**:
 
 <BlockMath math="\text{paint}=\frac{2\cdot36.5}{10}=\frac{73}{10}=7.3\text{ litres}" />
 
-# Why the other options are wrong
+## Traps with coats of paint and parts subtracted twice
+
+The wrong options come from **missing the number of coats, the perimeter of the L-shaped plan, or the tile line**.
 
 - <InlineMath math="3.65" /> litres is enough for one coat only. The walls get two coats, so the area counts twice.
 - <InlineMath math="5.5" /> litres uses a perimeter of <InlineMath math="17\text{ m}" />. Either the two storeroom walls were forgotten, or the sides of the cut corner were subtracted from the rectangle's perimeter. **The L-shaped plan still has a perimeter of <InlineMath math="22\text{ m}" />**.
 - <InlineMath math="6.9" /> litres subtracts the whole door and the whole window, <InlineMath math="2.1" /> and <InlineMath math="3" /> square metres. Their lower parts were never counted because they're in the tiled zone, so those parts get subtracted twice.
 - <InlineMath math="7.14" /> litres handles the door correctly but subtracts the whole window. The bottom <InlineMath math="0.4\text{ m}" /> of the window is in the tiled zone.
 
-So the wall paint used up is <InlineMath math="7.3" /> litres.
+# Answer
+
+**The wall paint used up is <InlineMath math="7.3" /> litres**. Each coat covers <InlineMath math="36.5\text{ m}^2" />, so two coats need paint for twice that area.

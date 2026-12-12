@@ -1,0 +1,137 @@
+export const metadata = {
+  title: "Daten auswerten und Schlüsse ziehen",
+  description:
+    "Halte Ergebnisse in Tabellen fest, prüf eine Hypothese am Graphen von Magnesium und Säure, zieh gestützte Schlüsse und lies Kristallmengen aus einer Löslichkeitskurve.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Einführung in die Chemie",
+};
+
+## Ergebnisse festhalten
+
+Messwerte werden erst zu Belegen, wenn du sie **sauber festhältst**. Setz die unabhängige Variable in die erste Spalte einer Tabelle, die abhängige in die nächste, und schreib Größe und Einheit in jeden Spaltenkopf.
+
+| Masse Magnesium (<InlineMath math="\text{mg}" />) | Volumen Wasserstoff (<InlineMath math="\text{mL}" />) |
+| :--- | :--- |
+| <InlineMath math="12" /> | <InlineMath math="12" /> |
+| <InlineMath math="24" /> | <InlineMath math="24" /> |
+| <InlineMath math="36" /> | <InlineMath math="36" /> |
+| <InlineMath math="48" /> | <InlineMath math="48" /> |
+
+Im Diagramm gehört die unabhängige Variable auf die waagrechte Achse und die abhängige auf die senkrechte. Zeichne **eine Ausgleichsgerade** durch die Punkte, statt sie einzeln zu verbinden, denn die Gerade zeigt den Trend, während jeder Punkt einen kleinen zufälligen Fehler trägt.
+
+Markiere jeden **Ausreißer**, der weit neben der Geraden liegt, wiederhole diese Messung nach Möglichkeit und lass ihn beim Mittelwert weg.
+
+## Die Hypothese prüfen
+
+Zurück zum Magnesiumband in überschüssiger Salzsäure, wo die Hypothese lautet: **Mehr Magnesium ergibt mehr Wasserstoff**.
+
+Eine prüfbare Hypothese lautet, dass eine größere Masse an Magnesium ein größeres Volumen an Wasserstoff liefert. Nach der Stöchiometrie ergeben <InlineMath math="24\ \text{mg}" /> Magnesium (<InlineMath math="0{,}001\ \text{mol}" />) genau <InlineMath math="0{,}001\ \text{mol}" /> Wasserstoff, also <InlineMath math="24\ \text{mL}" /> bei Raumbedingungen. Da das Volumen in Millilitern der Masse in Milligramm entspricht, verschieb unten den Regler und prüf die Vorhersage.
+
+<MathVisual
+  title={<>Wasserstoffvolumen gegen Magnesiummasse</>}
+  description={
+    <>
+      Waagerecht ist die Masse an Magnesium in Milligramm aufgetragen,
+      senkrecht das Volumen an Wasserstoff in <InlineMath math="\text{mL}" />{" "}
+      bei Raumbedingungen. Eine Gerade durch den Ursprung bedeutet, dass das
+      Volumen proportional zur Masse ist.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 100 }, y: { min: 0, max: 110 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "m", min: 0, max: 96, value: 24, step: 6, label: "m" },
+    ],
+    objects: [
+      { id: "line", kind: "function", appearance: "primary", formula: "x", domain: { min: 0, max: 96 } },
+      { id: "sample", kind: "marker", x: "m", y: "m", appearance: "answer" },
+      { id: "drop", kind: "path", appearance: "reference", points: [{ x: "m", y: "0" }, { x: "m", y: "m" }] },
+    ],
+    labels: [
+      { key: "sample", objectId: "sample", at: { x: "m", y: "m" }, placement: "above-left" },
+    ],
+    readouts: [
+      { key: "volume", formula: "m" },
+      { key: "moles", formula: "m / 24000" },
+    ],
+  }}
+  labels={{
+    m: <>Masse an Magnesium <InlineMath math="m" /> in mg</>,
+    sample: <>Messwert</>,
+    volume: <>Wasserstoffvolumen in <InlineMath math="\text{mL}" /></>,
+    moles: <>Stoffmenge Wasserstoff in mol</>,
+  }}
+/>
+
+Ziehst du den Marker von <InlineMath math="24\ \text{mg}" /> auf <InlineMath math="48\ \text{mg}" />, springt der Messwert exakt von <InlineMath math="24\ \text{mL}" /> auf <InlineMath math="48\ \text{mL}" />. Jeder Wert bleibt auf derselben Geraden durch den Ursprung.
+
+## Schlussfolgerungen formulieren
+
+Eine Schlussfolgerung nennt allein den Zusammenhang, **den die gemessenen Daten tatsächlich belegen**. Weil der Graph eine Gerade durch den Ursprung bildet, ist das Wasserstoffvolumen **proportional** zur Masse an Magnesium, solange die Säure im Überschuss vorliegt. Diese Bedingung entscheidet: Ist die Säure zuerst verbraucht, wächst das Gasvolumen selbst bei weiterem Magnesium nicht mehr an.
+
+Prüfe diese Proportionalität rechnerisch für <InlineMath math="72\ \text{mg}" /> Magnesium mit überschüssiger Säure bei Raumbedingungen.
+
+<MathContainer>
+<BlockMath math="n(\mathrm{Mg}) = \frac{0{,}072}{24} = 0{,}003\ \text{mol}" />
+<BlockMath math="V(\mathrm{H_2}) = 0{,}003 \cdot 24\,000 = 72\ \text{mL}" />
+</MathContainer>
+
+Stellst du den Regler auf <InlineMath math="m = 72" />, erscheint sofort <InlineMath math="72\ \text{mL}" /> und bestätigt die Rechnung.
+
+> Eine Schlussfolgerung darf nur behaupten, was die Daten zeigen. Geht die Säure aus, endet die Gerade, und mit ihr endet auch die Schlussfolgerung.
+
+## Gekrümmte Löslichkeitskurven
+
+Echte Messreihen verlaufen oft gekrümmt statt auf einer geraden Linie. Das Diagramm zeigt die maximale Masse an Kaliumnitrat, die sich bei verschiedenen Temperaturen in <InlineMath math="100\ \text{g}" /> Wasser löst. Fahr über die Punkte und achte darauf, wie die Kurve mit steigender Temperatur immer steiler wird.
+
+<ScatterDiagram
+  title={<>Löslichkeit von Kaliumnitrat in Wasser</>}
+  description={
+    <>
+      Masse an Kaliumnitrat, die sich in <InlineMath math="100\ \text{g}" />{" "}
+      Wasser löst, von <InlineMath math="13{,}3\ \text{g}" /> bei{" "}
+      <InlineMath math="0\ {}^\circ\text{C}" /> bis{" "}
+      <InlineMath math="246\ \text{g}" /> bei{" "}
+      <InlineMath math="100\ {}^\circ\text{C}" />.
+    </>
+  }
+  xAxisLabel="Temperatur (°C)"
+  yAxisLabel="Gelöste Masse in 100 g Wasser (g)"
+  datasets={[
+    {
+      name: "Kaliumnitrat",
+      color: "var(--chart-1)",
+      points: [
+        { x: 0, y: 13.3 },
+        { x: 20, y: 31.6 },
+        { x: 40, y: 63.9 },
+        { x: 60, y: 110 },
+        { x: 80, y: 169 },
+        { x: 100, y: 246 },
+      ],
+    },
+  ]}
+/>
+
+Hier ist die Temperatur die unabhängige Variable, die gelöste Masse die abhängige Variable und die Wassermasse fest bei <InlineMath math="100\ \text{g}" />. Weil die Kurve bei hohen Temperaturen **immer schneller** ansteigt, fallen beim Abkühlen einer heißen gesättigten Lösung große Mengen fester Kristalle aus.
+
+### Kristallausbeute
+
+Die Masse der entstehenden Kristalle entspricht **dem Rückgang der Löslichkeit** zwischen beiden Temperaturen.
+
+Wird eine gesättigte Lösung in <InlineMath math="100\ \text{g}" /> Wasser von <InlineMath math="60\ {}^\circ\text{C}" /> auf <InlineMath math="20\ {}^\circ\text{C}" /> abgekühlt, subtrahierst du die kleinere Löslichkeit von der größeren.
+
+<BlockMath math="110 - 31{,}6 = 78{,}4\ \text{g}" />
+
+### Eine zweite Probe
+
+Wende **dieselbe Subtraktion** auf einen heißeren Startpunkt an.
+
+Kühlt man dieselben <InlineMath math="100\ \text{g}" /> Wasser von <InlineMath math="80\ {}^\circ\text{C}" /> (<InlineMath math="169\ \text{g}" />) auf <InlineMath math="40\ {}^\circ\text{C}" /> (<InlineMath math="63{,}9\ \text{g}" />) ab, kristallisiert noch mehr Salz aus.
+
+<BlockMath math="169 - 63{,}9 = 105{,}1\ \text{g}" />
+
+Addiert man das gelöst gebliebene Salz wieder dazu, ergibt sich in beiden Fällen genau die ursprüngliche Sättigungsmasse.

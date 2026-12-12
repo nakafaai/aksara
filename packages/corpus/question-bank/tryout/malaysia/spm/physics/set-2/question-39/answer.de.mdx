@@ -1,13 +1,31 @@
-# Energie aus einer Reaktion
+# Gegeben
+
+Eine Fusionsreaktion vereint einen Deuterium- und einen Tritiumkern zu Helium und einem Neutron, mit den Massen <InlineMath math="2{,}01410\text{ u}" />, <InlineMath math="3{,}01605\text{ u}" />, <InlineMath math="4{,}00260\text{ u}" /> und <InlineMath math="1{,}00867\text{ u}" />. **Das Kraftwerk liefert <InlineMath math="1{,}0\text{ GW}" /> elektrische Leistung bei einem Wirkungsgrad von <InlineMath math="35\%" />**, mit <InlineMath math="1\text{ u}=1{,}66\times10^{-27}\text{ kg}" /> und <InlineMath math="c=3{,}0\times10^8\text{ m s}^{-1}" />.
+
+# Gesucht
+
+Die Masse an Deuterium, die das Kraftwerk an einem Tag verbraucht.
+
+# Lösung
+
+Ein Automotor macht nur etwa ein Drittel der Energie seines Treibstoffs zu Bewegung, also **verbraucht eine Fahrt etwa dreimal so viel Treibstoff**, wie die Bewegung allein vermuten ließe. Ein Fusionskraftwerk hat dasselbe Problem: Die Reaktionen müssen die elektrische Leistung geteilt durch den Wirkungsgrad liefern.
+
+> Teil die nutzbare Leistung durch den Wirkungsgrad, um die Energie zu erhalten, die der Brennstoff freisetzen muss, und zähl nur den Deuteriumkern, den jede Reaktion verbraucht, nicht die ganze Brennstoffmasse.
+
+## Energie aus einer Reaktion
+
+Die Produkte sind leichter als die Ausgangsstoffe, und **die fehlende Masse wird zu Energie** nach <InlineMath math="E=mc^2" />:
 
 <BlockMath math="\begin{aligned}
 \Delta m&=(2{,}01410+3{,}01605)-(4{,}00260+1{,}00867)=0{,}01888\text{ u}\\
-E&=0{,}01888\times1{,}66\times10^{-27}\times(3{,}0\times10^8)^2=2{,}82\times10^{-12}\text{ J}
+E&=0{,}01888\times1{,}66\times10^{-27}\times(3{,}0\times10^8)^2=2{,}821\times10^{-12}\text{ J}
 \end{aligned}" />
 
-# Die Reaktionen müssen mehr liefern als die Abgabe
+## Fusionsenergie für einen Tag
 
-**Nur <InlineMath math="35\%" /> der Fusionsenergie werden zu elektrischer Energie**, also müssen die Reaktionen <InlineMath math="1{,}0/0{,}35=2{,}86\text{ GW}" /> freisetzen.
+**Nur <InlineMath math="35\%" /> der Fusionsenergie werden zu elektrischer Energie**, also müssen die Reaktionen mehr freisetzen, als das Kraftwerk abgibt.
+
+Das Diagramm unten vergleicht die elektrische Leistung mit der Fusionsleistung, die die Reaktionen liefern müssen. Vergleich die Höhen der beiden Balken.
 
 <Chart
   title={<>Elektrische Leistung und Fusionsleistung</>}
@@ -20,15 +38,26 @@ E&=0{,}01888\times1{,}66\times10^{-27}\times(3{,}0\times10^8)^2=2{,}82\times10^{
   valueLabel="Leistung (GW)"
 />
 
+Die Reaktionen müssen fast das Dreifache der elektrischen Leistung freisetzen, **etwa <InlineMath math="2{,}86\text{ GW}" />**, den ganzen Tag lang. Über <InlineMath math="86\,400\text{ s}" /> legt das die Energie und die Zahl der Reaktionen fest:
+
 <BlockMath math="\begin{aligned}
-\text{Reaktionen pro Tag}&=\frac{2{,}86\times10^9}{2{,}82\times10^{-12}}\times86\,400=8{,}75\times10^{25}\\
-m_{\text{D}}&=8{,}75\times10^{25}\times2{,}01410\times1{,}66\times10^{-27}=0{,}29\text{ kg}
+P_{\text{Fusion}}&=\frac{1{,}0\times10^9}{0{,}35}=2{,}857\times10^9\text{ W}\\
+E_{\text{Tag}}&=2{,}857\times10^9\times86\,400=2{,}469\times10^{14}\text{ J}\\
+n&=\frac{2{,}469\times10^{14}}{2{,}821\times10^{-12}}=8{,}752\times10^{25}
 \end{aligned}" />
 
-Jede Reaktion verbraucht einen Deuteriumkern, also zählt nur dessen Masse von <InlineMath math="2{,}01410\text{ u}" />.
+## Masse des Deuteriums
 
-# Warum die anderen Antworten falsch sind
+Jede Reaktion verbraucht **einen Deuteriumkern von <InlineMath math="2{,}01410\text{ u}" />**, also zählt nur diese Masse:
 
-- <InlineMath math="0{,}10\text{ kg}" /> **übergeht den Wirkungsgrad, als würde alle Fusionsenergie elektrisch**.
+<BlockMath math="m_{\text{D}}=8{,}752\times10^{25}\times2{,}01410\times1{,}66\times10^{-27}=0{,}2926\text{ kg}\approx0{,}29\text{ kg}" />
+
+## Brennstoffmassen mit fehlendem Schritt
+
+- <InlineMath math="0{,}10\text{ kg}" /> **übergeht den Wirkungsgrad**, als würde alle Fusionsenergie zu elektrischer Energie.
 - <InlineMath math="0{,}73\text{ kg}" /> zählt das Tritium zum Deuterium hinzu.
 - <InlineMath math="0{,}036\text{ kg}" /> multipliziert mit dem Wirkungsgrad, statt durch ihn zu teilen.
+
+# Antwort
+
+Das Kraftwerk verbraucht an einem Tag etwa **<InlineMath math="0{,}29\text{ kg}" />** Deuterium.

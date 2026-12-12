@@ -1,6 +1,18 @@
+# Diketahui
+
+Kuantitas <InlineMath math="P" /> menghitung susunan huruf SEPATU yang **diawali konsonan** dan yang **vokalnya muncul berurutan A, E, U** dari kiri ke kanan, tidak harus berdampingan. Kuantitas <InlineMath math="Q" /> menghitung susunan huruf PERMATA yang **huruf pertama dan terakhirnya sama**. Huruf yang sama tidak dapat dibedakan.
+
+# Ditanyakan
+
+Hubungan yang benar antara banyak susunan <InlineMath math="P" /> dan banyak susunan <InlineMath math="Q" />.
+
+# Penyelesaian
+
+> Mengunci urutan beberapa huruf sama saja dengan memperlakukan huruf-huruf itu sebagai huruf kembar, jadi banyak susunannya terbagi oleh banyak cara mengurutkan huruf yang dikunci.
+
 Kedua kuantitas adalah banyak susunan huruf dengan syarat, jadi hitung masing-masing sampai tuntas, lalu bandingkan. Kuncinya ada di **cara setiap syarat mengubah huruf yang bebas disusun**, dan setiap kuantitas punya satu syarat yang mudah terlewat.
 
-# Menghitung P
+## Menghitung P
 
 Kata SEPATU punya <InlineMath math="6" /> huruf yang semuanya berbeda: vokal A, E, U dan konsonan S, P, T. Huruf pertama harus konsonan, jadi ada <InlineMath math="3" /> pilihan. Di <InlineMath math="5" /> posisi sisanya ada <InlineMath math="2" /> konsonan dan <InlineMath math="3" /> vokal. Pilih <InlineMath math="3" /> posisi untuk vokal, isi dengan urutan A, E, U yang hanya <InlineMath math="1" /> cara, lalu atur <InlineMath math="2" /> konsonan sisanya.
 
@@ -8,13 +20,13 @@ Kata SEPATU punya <InlineMath math="6" /> huruf yang semuanya berbeda: vokal A, 
 
 Cek dengan jalan lain. Tanpa syarat konsonan di depan, **mengunci urutan vokal sama seperti menganggap ketiga vokal kembar**, jadi ada <InlineMath math="\tfrac{6!}{3!}=120" /> susunan. Huruf pertama hanya bisa vokal kalau huruf itu A, karena A harus mendahului E dan U. Susunan yang diawali A ada <InlineMath math="\tfrac{5!}{2!}=60" />, jadi yang diawali konsonan ada <InlineMath math="120-60=60" />.
 
-# Menghitung Q
+## Menghitung Q
 
 Kata PERMATA terdiri atas P, E, R, M, A, T, A. Huruf pertama dan huruf terakhir hanya bisa sama kalau huruf itu muncul paling sedikit <InlineMath math="2" /> kali. **Hanya huruf A yang muncul lebih dari sekali**, jadi kedua ujung harus A. Huruf tengahnya ada <InlineMath math="5" />, yaitu P, E, R, M, T, dan semuanya berbeda.
 
 <BlockMath math="Q=1\times5!\times1=120" />
 
-# Membandingkan
+## Membandingkan
 
 Nilai <InlineMath math="Q=120" /> dan <InlineMath math="P=60" />, jadi **<InlineMath math="Q" /> dua kali <InlineMath math="P" />**, dan hubungan yang benar adalah <InlineMath math="Q>P" />.
 
@@ -34,10 +46,14 @@ Diagram berikut menaruh kedua hitungan berdampingan. Pada <InlineMath math="P" /
     Q2 --> Q3["Q = 120"]`}
 />
 
-# Mengapa pilihan lain salah
+Kedua jalur di diagram berbeda di satu langkah. Jalur <InlineMath math="P" /> punya langkah urutan vokal yang hanya memberi <InlineMath math="1" /> cara, sedangkan jalur <InlineMath math="Q" /> tidak perlu membagi apa pun karena kedua huruf A sudah habis di ujung. **Langkah urutan vokal itulah yang membuat <InlineMath math="P" /> tertinggal**.
+
+## Mengapa pilihan lain salah
 
 - <InlineMath math="P=Q" /> muncul kalau syarat konsonan di depan pada <InlineMath math="P" /> terlupa sehingga <InlineMath math="P=120" />, atau kalau <InlineMath math="Q" /> masih dibagi <InlineMath math="2!" /> sehingga <InlineMath math="Q=60" />, padahal kedua huruf A sudah dipakai di ujung.
-- <InlineMath math="P>Q" /> muncul kalau urutan vokal pada <InlineMath math="P" /> diabaikan, sehingga <InlineMath math="P=3\times5!=360" />.
+- <InlineMath math="P>Q" /> muncul kalau urutan vokal pada <InlineMath math="P" /> diabaikan, sehingga <InlineMath math="P" /> menjadi <InlineMath math="3\times5!=360" />.
 - Pilihan informasi tidak cukup keliru karena kedua kuantitas adalah **bilangan tertentu yang bisa dihitung penuh**.
 
-Jadi, banyak susunan pada kuantitas <InlineMath math="Q" /> lebih besar, yaitu <InlineMath math="Q=120" /> dan <InlineMath math="P=60" />, sehingga <InlineMath math="Q>P" />.
+# Jawaban
+
+**Banyak susunan PERMATA dengan ujung sama, <InlineMath math="Q=120" />, lebih besar daripada banyak susunan SEPATU yang memenuhi syarat, <InlineMath math="P=60" />, jadi <InlineMath math="Q>P" />**.

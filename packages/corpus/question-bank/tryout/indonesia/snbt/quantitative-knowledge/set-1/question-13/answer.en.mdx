@@ -1,6 +1,20 @@
+# Given
+
+Bag A holds **<InlineMath math="5" /> balls, each red or white**, and the probability that two balls drawn from it at once are both red is **<InlineMath math="\frac{3}{10}" />**. Bag B starts with <InlineMath math="2" /> red balls and <InlineMath math="4" /> white balls.
+
+**One ball from A is moved into B without looking at its colour**, and then two balls are drawn at once from B.
+
+# Asked
+
+The probability that both balls drawn from bag B are red.
+
+# Solution
+
+> Drawing two balls at once means drawing without replacement, so pairs from bag B are counted with <InlineMath math="\binom72" />, not by squaring the probability for one ball.
+
 What bag B holds at the second draw **depends on the colour of the ball that was moved**. So the plan: find what bag A holds from the given probability, split into two cases by the colour of the moved ball, compute the probability in each case, and combine them with their weights.
 
-# Finding what bag A holds
+## Finding what bag A holds
 
 Say bag A holds <InlineMath math="r" /> red balls. There are <InlineMath math="\binom52=10" /> ways to take two balls from <InlineMath math="5" />, and <InlineMath math="\binom r2" /> ways to take two red ones.
 
@@ -13,7 +27,7 @@ r^2-r-6&=0\\
 
 A number of balls can't be negative, so <InlineMath math="r=3" />. Bag A holds **<InlineMath math="3" /> red balls and <InlineMath math="2" /> white balls**.
 
-# Computing the probability in each case
+## Computing the probability in each case
 
 The moved ball is red with probability <InlineMath math="\frac35" />. Bag B then holds **<InlineMath math="3" /> red and <InlineMath math="4" /> white**, <InlineMath math="7" /> balls in all. The moved ball is white with probability <InlineMath math="\frac25" />. Bag B then holds <InlineMath math="2" /> red and <InlineMath math="5" /> white. In both cases there are <InlineMath math="\binom72=21" /> ways to take two balls from <InlineMath math="7" />.
 
@@ -22,7 +36,7 @@ P(\text{two red}\mid\text{red moved})&=\frac{\binom32}{21}=\frac{3}{21}=\frac17\
 P(\text{two red}\mid\text{white moved})&=\frac{\binom22}{21}=\frac{1}{21}
 \end{aligned}" />
 
-# Combining the two cases
+## Combining the two cases
 
 Each case is **multiplied by the probability that the case happens**, and then the results are added.
 
@@ -40,17 +54,24 @@ The tree diagram below shows both branches. The probability at each end is **the
     C2 --> T`}
 />
 
+The red branch ends at <InlineMath math="\frac{9}{105}" />, more than four times the white branch, because **a red ball is moved more often and also adds a red ball to bag B**. The sum of the two ends looks like this.
+
 <BlockMath math="\begin{aligned}
 P(\text{two red})&=\frac35\cdot\frac17+\frac25\cdot\frac1{21}\\
 &=\frac{9}{105}+\frac{2}{105}=\frac{11}{105}
 \end{aligned}" />
 
-# Checking the result
+## Checking the result
 
 Count it directly as well. There are <InlineMath math="5" /> choices for the moved ball and <InlineMath math="21" /> choices for the pair from bag B, so there are <InlineMath math="5\cdot21=105" /> equally likely outcomes. The ones that work are <InlineMath math="3\cdot3=9" /> when a red ball is moved and <InlineMath math="2\cdot1=2" /> when a white ball is moved. **The result is the same, <InlineMath math="\frac{11}{105}" />**, and it lies between <InlineMath math="\frac1{21}" /> and <InlineMath math="\frac17" />.
 
-# The wrong options
+## The wrong options
 
-The option <InlineMath math="\frac1{15}" /> ignores the moved ball, so bag B seems to still hold <InlineMath math="6" /> balls. The option <InlineMath math="\frac3{35}" /> counts only the case where a red ball is moved and forgets to add the white case. The option <InlineMath math="\frac2{21}" /> is the plain average <InlineMath math="\frac12\left(\frac17+\frac1{21}\right)" />, which **ignores the weights <InlineMath math="\frac35" /> and <InlineMath math="\frac25" />**. The option <InlineMath math="\frac17" /> comes from drawing one ball at a time with replacement, which gives <InlineMath math="\frac35\left(\frac37\right)^2+\frac25\left(\frac27\right)^2=\frac{35}{245}" />.
+- The option <InlineMath math="\frac1{15}" /> ignores the moved ball, so bag B seems to still hold <InlineMath math="6" /> balls.
+- The option <InlineMath math="\frac3{35}" /> counts only the case where a red ball is moved and forgets to add the white case.
+- The option <InlineMath math="\frac2{21}" /> is the plain average <InlineMath math="\frac12\left(\frac17+\frac1{21}\right)" />, which **ignores the weights <InlineMath math="\frac35" /> and <InlineMath math="\frac25" />**.
+- The option <InlineMath math="\frac17" /> comes from drawing one ball at a time with replacement. The red branch then gives <InlineMath math="\frac35\cdot\frac{9}{49}" /> and the white branch <InlineMath math="\frac25\cdot\frac{4}{49}" />, which add up to <InlineMath math="\frac{35}{245}" />, the same as <InlineMath math="\frac17" />.
 
-So the probability that both balls drawn from bag B are red is <InlineMath math="\frac{11}{105}" />.
+# Answer
+
+**The probability that both balls drawn from bag B are red is <InlineMath math="\frac{11}{105}" />**.

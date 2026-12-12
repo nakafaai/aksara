@@ -1,8 +1,20 @@
+# Gegeben
+
+Es gibt <InlineMath math="10" /> Karten mit den Nummern <InlineMath math="1" /> bis <InlineMath math="10" />, davon <InlineMath math="5" /> ungerade und <InlineMath math="5" /> gerade, die **einzeln ohne Zurücklegen** gezogen werden. Zusätzlich ist bekannt, dass **die Nummern der ersten beiden Karten eine gerade Summe haben**.
+
+# Gesucht
+
+Die Wahrscheinlichkeit, dass die erste gerade Karte genau beim dritten Zug erscheint, unter dieser Bedingung.
+
+# Lösung
+
+> Die Bedingung der geraden Summe lässt zwei gleich wahrscheinliche Zweige übrig, und nur der Zweig ungerade-ungerade wartet noch auf seine erste gerade Karte. Der Zweig gerade-gerade zählt trotzdem im Nenner mit.
+
 Die Aufgabe gibt dir eine Zusatzinformation, gesucht ist also eine **bedingte Wahrscheinlichkeit**: die Wahrscheinlichkeit eines Ereignisses, wenn ein anderes Ereignis sicher eingetreten ist. Nenne <InlineMath math="G" /> das Ereignis "die Nummern der ersten beiden Karten haben eine gerade Summe" und <InlineMath math="E" /> das Ereignis "die erste gerade Karte erscheint beim dritten Zug". Der Plan: Berechne <InlineMath math="P(G)" />, berechne die Wahrscheinlichkeit, dass <InlineMath math="E" /> und <InlineMath math="G" /> gemeinsam eintreten, und teile dann.
 
 <BlockMath math="P(E\mid G)=\frac{P(E\cap G)}{P(G)}" />
 
-# Wann die ersten beiden Karten eine gerade Summe haben
+## Wann die ersten beiden Karten eine gerade Summe haben
 
 Es gibt <InlineMath math="5" /> ungerade und <InlineMath math="5" /> gerade Karten. Die Summe zweier ganzer Zahlen ist **genau dann gerade, wenn beide ungerade oder beide gerade sind**. Ohne Zurücklegen kommt die zweite Karte aus den <InlineMath math="9" /> übrigen Karten.
 
@@ -12,7 +24,7 @@ P(\text{gerade, gerade})&=\tfrac{5}{10}\cdot\tfrac49=\tfrac29\\
 P(G)&=\tfrac29+\tfrac29=\tfrac49
 \end{aligned}" />
 
-# Das gefragte Ereignis
+## Das gefragte Ereignis
 
 Die erste gerade Karte erscheint beim dritten Zug, wenn die Reihenfolge ungerade, ungerade, gerade ist. Zwei ungerade Karten am Anfang ergeben eine gerade Summe, also **liegt das Ereignis <InlineMath math="E" /> schon ganz in <InlineMath math="G" />** und <InlineMath math="E\cap G=E" />. Nach zwei ungeraden Karten sind noch <InlineMath math="8" /> Karten übrig, davon <InlineMath math="5" /> gerade.
 
@@ -32,19 +44,23 @@ Der Wahrscheinlichkeitsbaum zeigt beide Zweige, aus denen die Bedingung <InlineM
     EE --> G`}
 />
 
-# Die bedingte Wahrscheinlichkeit berechnen
+Lies den Baum von links. Beide oberen Zweige wiegen <InlineMath math="\tfrac29" /> und **bilden zusammen den Nenner <InlineMath math="\tfrac49" />**, aber nur der Zweig ungerade-ungerade führt weiter zu <InlineMath math="\tfrac{5}{36}" /> als Zähler.
+
+## Die bedingte Wahrscheinlichkeit berechnen
 
 **Teile die gemeinsame Wahrscheinlichkeit durch die Wahrscheinlichkeit der Bedingung**, weil die Bedingung zum neuen Ergebnisraum wird.
 
 <BlockMath math="P(E\mid G)=\frac{5/36}{4/9}=\frac{5}{36}\cdot\frac94=\frac{45}{144}=\frac{5}{16}" />
 
-Probe auf einem anderen Weg: Wenn <InlineMath math="G" /> eingetreten ist, sind ungerade-ungerade und gerade-gerade gleich wahrscheinlich (je <InlineMath math="\tfrac29" />), also hat jeder Fall die Wahrscheinlichkeit <InlineMath math="\tfrac12" />. Im Fall ungerade-ungerade ist die dritte Karte mit Wahrscheinlichkeit <InlineMath math="\tfrac58" /> gerade, im Fall gerade-gerade ist die erste gerade Karte schon früher erschienen. Das ergibt <InlineMath math="\tfrac12\cdot\tfrac58=\tfrac{5}{16}" />.
+Probe auf einem anderen Weg: Wenn <InlineMath math="G" /> eingetreten ist, sind ungerade-ungerade und gerade-gerade gleich wahrscheinlich (je <InlineMath math="\tfrac29" />), also hat jeder Fall die Wahrscheinlichkeit <InlineMath math="\tfrac12" />. Im Fall ungerade-ungerade ist die dritte Karte mit Wahrscheinlichkeit <InlineMath math="\tfrac58" /> gerade, im Fall gerade-gerade ist die erste gerade Karte schon früher erschienen. Das ergibt <InlineMath math="\tfrac{5}{16}" />.
 
-# Die falschen Antworten
+## Die falschen Antworten
 
-- <InlineMath math="\frac{13}{16}" /> entsteht, wenn du "genau beim dritten Zug" als "spätestens beim dritten Zug" liest und so den Fall gerade-gerade mitzählst: <InlineMath math="\tfrac12+\tfrac{5}{16}=\tfrac{13}{16}" />.
+- <InlineMath math="\frac{13}{16}" /> entsteht, wenn du "genau beim dritten Zug" als "spätestens beim dritten Zug" liest und so den Fall gerade-gerade mitzählst: <InlineMath math="\tfrac12+\tfrac{5}{16}" />.
 - <InlineMath math="\frac58" /> entsteht, wenn du annimmst, dass die ersten beiden Karten ungerade sein müssen, und den Fall gerade-gerade vergisst.
-- <InlineMath math="\frac12" /> ist die Wahrscheinlichkeit, dass die dritte Karte gerade ist, wenn **das Wort "erste" übergangen wird**: <InlineMath math="\tfrac12\cdot\tfrac58+\tfrac12\cdot\tfrac38=\tfrac12" />.
-- <InlineMath math="\frac14" /> entsteht, wenn du so rechnest, als würde zurückgelegt, sodass jeder Zug mit Wahrscheinlichkeit <InlineMath math="\tfrac12" /> gerade ist: <InlineMath math="\frac{(1/2)^3}{1/2}=\frac14" />.
+- <InlineMath math="\frac12" /> ist die Wahrscheinlichkeit, dass die dritte Karte gerade ist, wenn **das Wort "erste" übergangen wird**: <InlineMath math="\tfrac{5}{16}+\tfrac{3}{16}" />.
+- <InlineMath math="\frac14" /> entsteht, wenn du so rechnest, als würde zurückgelegt, sodass jeder Zug mit Wahrscheinlichkeit <InlineMath math="\tfrac12" /> gerade ist: <InlineMath math="\tfrac18\div\tfrac12" />.
 
-Die Wahrscheinlichkeit, dass die erste gerade Karte genau beim dritten Zug erscheint, ist also <InlineMath math="\frac{5}{16}" />.
+# Antwort
+
+**Unter der Bedingung einer geraden Summe der ersten beiden Karten erscheint die erste gerade Karte mit der Wahrscheinlichkeit <InlineMath math="\frac{5}{16}" /> genau beim dritten Zug**.

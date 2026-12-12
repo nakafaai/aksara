@@ -1,6 +1,22 @@
+# Given
+
+The inequality holds for **real <InlineMath math="x" />** and uses **greater than or equal to**, so a point where both sides are equal also counts as a solution.
+
+<BlockMath math="\lvert x-4\rvert\ge\lvert 2x+1\rvert" />
+
+The four statements are about how many integer solutions there are, a link to <InlineMath math="\lvert x+2\rvert<3" />, an upper bound on the difference of the two absolute values, and a general form with parameters <InlineMath math="a" /> and <InlineMath math="b" />.
+
+# Asked
+
+Whether each of the four statements is true or false.
+
+# Solution
+
+> The largest value of a difference of two absolute values sits at a corner of its graph, and that corner can fall on a fraction, so trying only integers is not enough.
+
 All four statements need the exact solution set, endpoints included. So solve the inequality first, then judge each statement with its own proof or counterexample. The key points are **endpoints that do satisfy the inequality** and **a peak value that isn't at an integer**.
 
-# Solving the inequality
+## Solving the inequality
 
 Both sides are non-negative. For two non-negative numbers, the larger one also has the larger square, so **you can square both sides without flipping the sign**. Then factor the difference of two squares.
 
@@ -14,17 +30,25 @@ Both sides are non-negative. For two non-negative numbers, the larger one also h
 
 This product isn't positive exactly when <InlineMath math="x" /> lies between the two roots, roots included. The solution set is <InlineMath math="-5\le x\le1" />.
 
-# Statement one
+## Statement one
 
 The integers from <InlineMath math="-5" /> to <InlineMath math="1" /> are <InlineMath math="-5,-4,-3,-2,-1,0,1" />, so there are <InlineMath math="7" /> of them. Both endpoints count because the sign is **greater than or equal to**. For example, at <InlineMath math="x=-5" /> both sides equal <InlineMath math="9" />. Statement one is **true**.
 
-# Statement two
+## Statement two
 
-The inequality <InlineMath math="\lvert x+2\rvert<3" /> means <InlineMath math="-3<x+2<3" />, that is, <InlineMath math="-5<x<1" />. The endpoints are left out. But <InlineMath math="x=1" /> satisfies the original inequality, since <InlineMath math="\lvert 1-4\rvert=3" /> and <InlineMath math="\lvert 2+1\rvert=3" />, while <InlineMath math="\lvert 1+2\rvert=3" /> is **not less than** <InlineMath math="3" />. One counterexample is enough, so statement two is **false**.
+The inequality <InlineMath math="\lvert x+2\rvert<3" /> means the following range.
 
-# Statement three
+<BlockMath math="-3<x+2<3\iff-5<x<1" />
 
-Write <InlineMath math="g(x)=\lvert x-4\rvert-\lvert 2x+1\rvert" />. The signs inside the absolute values change at <InlineMath math="x=-\tfrac12" /> and <InlineMath math="x=4" />, so work out <InlineMath math="g" /> on each piece.
+The endpoints are left out. But <InlineMath math="x=1" /> satisfies the original inequality, since <InlineMath math="\lvert 1-4\rvert=3" /> and <InlineMath math="\lvert 2+1\rvert=3" />, while <InlineMath math="\lvert 1+2\rvert=3" /> is **not less than** <InlineMath math="3" />. One counterexample is enough, so statement two is **false**.
+
+## Statement three
+
+Call that difference the function <InlineMath math="g" />.
+
+<BlockMath math="g(x)=\lvert x-4\rvert-\lvert 2x+1\rvert" />
+
+The signs inside the absolute values change at <InlineMath math="x=-\tfrac12" /> and <InlineMath math="x=4" />, so work out <InlineMath math="g" /> on each piece.
 
 <BlockMath math="\begin{aligned}
 x\le-\tfrac12:\quad g(x) &= (4-x)+(2x+1)=x+5 \\
@@ -65,9 +89,11 @@ The graph of <InlineMath math="g" /> below sums up two things at once. The part 
   }}
 />
 
-On the left <InlineMath math="g" /> goes up, and in the middle and on the right it goes down. So **the largest value sits at the corner** <InlineMath math="x=-\tfrac12" />, where <InlineMath math="g\left(-\tfrac12\right)=\tfrac92" />. Since <InlineMath math="\tfrac92" /> is more than <InlineMath math="4" />, statement three is **false**. If you only try integers, the largest value really is <InlineMath math="g(-1)=5-1=4" />, and that's the trap.
+On the left <InlineMath math="g" /> goes up, and in the middle and on the right it goes down. So **the largest value sits at the corner** <InlineMath math="x=-\tfrac12" />, where <InlineMath math="g\left(-\tfrac12\right)=\tfrac92" />. Since <InlineMath math="\tfrac92" /> is more than <InlineMath math="4" />, statement three is **false**.
 
-# Statement four
+If you only try integers, the largest value really is <InlineMath math="g(-1)=4" />, and that's the trap.
+
+## Statement four
 
 Try <InlineMath math="x_0=-(a+b)" />. Both sides become the absolute value of the same number.
 
@@ -76,6 +102,10 @@ x_0-a &= -2a-b \\
 2x_0+b &= -2a-2b+b=-2a-b
 \end{aligned}" />
 
-So <InlineMath math="\lvert x_0-a\rvert=\lvert 2x_0+b\rvert" />, and **equality already satisfies greater than or equal to**. Every pair <InlineMath math="a" /> and <InlineMath math="b" /> has at least one solution, namely <InlineMath math="x_0" />. Statement four is **true**. Check it against this question: <InlineMath math="a=4" /> and <InlineMath math="b=1" /> give <InlineMath math="x_0=-5" />, the left endpoint of the solution set above.
+So both sides equal <InlineMath math="\lvert 2a+b\rvert" />, and **equality already satisfies greater than or equal to**. Every pair <InlineMath math="a" /> and <InlineMath math="b" /> has at least one solution, namely <InlineMath math="x_0" />. Statement four is **true**.
 
-So statement one is true, statement two is false, statement three is false, and statement four is true.
+Check it against this question: <InlineMath math="a=4" /> and <InlineMath math="b=1" /> give <InlineMath math="x_0=-5" />, the left endpoint of the solution set above.
+
+# Answer
+
+**The statement about seven integers is true, the claim that every solution satisfies <InlineMath math="\lvert x+2\rvert<3" /> is false, the bound of <InlineMath math="4" /> on the difference is false because the difference reaches <InlineMath math="\tfrac92" />, and the claim that a solution always exists is true**.

@@ -1,6 +1,28 @@
-# Check the speed limit before solving for the meeting
+# Given
 
-Without a limit, <InlineMath math="t^2 = 12t" /> gives <InlineMath math="t = 12" /> s, but by then car A would be doing <InlineMath math="24" /> m/s. It **reaches its limit** after <InlineMath math="20 \div 2.0 = 10" /> s, having covered <InlineMath math="\tfrac{1}{2} \times 2.0 \times 10^2 = 100" /> m, while car B is at <InlineMath math="120" /> m.
+Car B passes a stationary car A at a steady <InlineMath math="12\text{ m s}^{-1}" />. At that instant car A starts after it with a uniform acceleration of <InlineMath math="2.0\text{ m s}^{-2}" />, but **car A's speed is capped at <InlineMath math="20\text{ m s}^{-1}" />**, which it keeps once reached. Car A then has to stop <InlineMath math="150\text{ m}" /> further on.
+
+# Asked
+
+When and where car A draws level with car B, and the uniform deceleration that stops car A exactly <InlineMath math="150\text{ m}" /> further on.
+
+# Solution
+
+Think of chasing a friend on a bike with a speed limit on your path. You pedal hard at first, but once you hit the limit **you can only close the gap at the difference in speeds**. Ignoring the limit puts you level too early.
+
+> Check whether the chaser reaches its top speed before the meeting point, because after that the gap closes at a steady rate.
+
+## Reaching the speed limit
+
+Without a limit, car A would meet car B after <InlineMath math="12\text{ s}" />, already doing <InlineMath math="24\text{ m s}^{-1}" />. **The cap is reached sooner**:
+
+<BlockMath math="\begin{aligned}
+t_1&=\tfrac{20}{2.0}=10\text{ s}\\
+s_A&=\tfrac{1}{2}\times2.0\times10^2=100\text{ m}\\
+s_B&=12\times10=120\text{ m}
+\end{aligned}" />
+
+The chart below plots the distance of each car from the start. Compare the two lines at <InlineMath math="12\text{ s}" /> and at <InlineMath math="14\text{ s}" />.
 
 <Chart
   title={<>Distance of Each Car from the Start</>}
@@ -13,12 +35,30 @@ Without a limit, <InlineMath math="t^2 = 12t" /> gives <InlineMath math="t = 12"
   description={<>Car A curves up until <InlineMath math="10\text{ s}" />, then rises in a straight line at <InlineMath math="20\text{ m s}^{-1}" />. It is still behind at <InlineMath math="12\text{ s}" /> and ahead at <InlineMath math="14\text{ s}" />. Time is in seconds.</>}
 />
 
-From then on car A gains <InlineMath math="20 - 12 = 8" /> m/s, so the <InlineMath math="20" /> m gap closes in <InlineMath math="2.5" /> s. They draw level after <InlineMath math="12.5" /> s, at <InlineMath math="12 \times 12.5 = 150" /> m.
+**Car A is still behind at <InlineMath math="12\text{ s}" />** and already ahead at <InlineMath math="14\text{ s}" />, so the meeting falls between them.
 
-**Braking afterwards**: car A draws level at its capped <InlineMath math="20" /> m/s, not <InlineMath math="24" />. Stopping in <InlineMath math="150" /> m needs <InlineMath math="a = 20^2 \div (2 \times 150) = 1.3\text{ m s}^{-2}" />.
+## Closing the gap
 
-# Why the other options are wrong
+After the cap, car A gains <InlineMath math="8\text{ m s}^{-1}" /> on car B, and **the <InlineMath math="20\text{ m}" /> gap closes** as shown:
 
-- <InlineMath math="12.0\text{ s}" /> and <InlineMath math="1.9\text{ m s}^{-2}" /> keep car A accelerating past its **top speed**, to <InlineMath math="24" /> m/s.
-- <InlineMath math="2.7\text{ m s}^{-2}" /> leaves the <InlineMath math="2" /> out of <InlineMath math="v^2 = 2as" />.
-- <InlineMath math="10.0\text{ s}" /> is when car A reaches its top speed, still <InlineMath math="20" /> m behind.
+<BlockMath math="\begin{aligned}
+t_2&=\tfrac{120-100}{20-12}=2.5\text{ s}\\
+t&=10+2.5=12.5\text{ s}\\
+s&=12\times12.5=150\text{ m}
+\end{aligned}" />
+
+## Braking to a stop
+
+Car A draws level at its capped speed, **<InlineMath math="20\text{ m s}^{-1}" /> rather than <InlineMath math="24\text{ m s}^{-1}" />**:
+
+<BlockMath math="a=\dfrac{v^2}{2s}=\dfrac{20^2}{2\times150}=1.3\text{ m s}^{-2}" />
+
+## Answers that slip
+
+- <InlineMath math="12.0\text{ s}" /> and <InlineMath math="1.9\text{ m s}^{-2}" /> keep car A accelerating past its cap, though **it stops gaining speed at <InlineMath math="20\text{ m s}^{-1}" />**.
+- <InlineMath math="2.7\text{ m s}^{-2}" /> leaves the <InlineMath math="2" /> out of <InlineMath math="v^2=2as" />, though stopping distance needs it.
+- <InlineMath math="10.0\text{ s}" /> is when car A reaches its cap, though it is still <InlineMath math="20\text{ m}" /> behind then.
+
+# Answer
+
+**Car A draws level after <InlineMath math="12.5\text{ s}" /> at <InlineMath math="150\text{ m}" />, and a deceleration of <InlineMath math="1.3\text{ m s}^{-2}" /> stops it <InlineMath math="150\text{ m}" /> further on**.

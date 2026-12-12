@@ -1,6 +1,20 @@
+# Given
+
+For every natural number <InlineMath math="n" />, the sum <InlineMath math="S_n" /> contains **terms of the form <InlineMath math="\tfrac{1}{k(k+1)(k+2)}" />** for <InlineMath math="k=1" /> up to <InlineMath math="k=n" />.
+
+The condition to meet is <InlineMath math="S_n>0.245" />, a **strict inequality**.
+
+# Asked
+
+The smallest natural number <InlineMath math="n" /> that makes <InlineMath math="S_n" /> greater than <InlineMath math="0.245" />.
+
+# Solution
+
+> This sum never reaches <InlineMath math="\tfrac14" />, so the bound <InlineMath math="0.245" /> really demands that the subtracted remainder be smaller than <InlineMath math="0.005" />.
+
 You're looking for the smallest <InlineMath math="n" /> that pushes the sum <InlineMath math="S_n" /> past <InlineMath math="0.245" />. Adding the terms one by one takes too long, so here's the plan: **split every term into a difference of two fractions** so that the sum cancels itself, find a formula for <InlineMath math="S_n" />, then solve the inequality.
 
-# Splitting each term
+## Splitting each term
 
 Try subtracting two fractions whose denominators are neighbors.
 
@@ -10,7 +24,7 @@ That's twice the term we need. So **each term equals half of that difference**.
 
 <BlockMath math="\frac{1}{k(k+1)(k+2)}=\frac12\left(\frac{1}{k(k+1)}-\frac{1}{(k+1)(k+2)}\right)" />
 
-# A formula for the sum
+## A formula for the sum
 
 When you add the terms, the second part of each term **cancels the first part of the next one**. Only the first part of the first term and the second part of the last term are left.
 
@@ -19,7 +33,7 @@ S_n&=\frac12\left(\frac{1}{1\cdot2}-\frac{1}{(n+1)(n+2)}\right)\\
 &=\frac14-\frac{1}{2(n+1)(n+2)}
 \end{aligned}" />
 
-# Solving the inequality
+## Solving the inequality
 
 Since <InlineMath math="0.245=\frac14-0.005" />, the condition becomes **the subtracted remainder has to be less than <InlineMath math="0.005" />**.
 
@@ -29,7 +43,7 @@ Since <InlineMath math="0.245=\frac14-0.005" />, the condition becomes **the sub
 (n+1)(n+2)&>100
 \end{aligned}" />
 
-For <InlineMath math="n=8" />, <InlineMath math="9\cdot10=90" /> isn't enough. For <InlineMath math="n=9" />, <InlineMath math="10\cdot11=110>100" />. So the smallest <InlineMath math="n" /> is <InlineMath math="9" />.
+For <InlineMath math="n=8" />, <InlineMath math="9\cdot10=90" /> isn't enough. For <InlineMath math="n=9" />, <InlineMath math="10\cdot11=110" /> clears <InlineMath math="100" />. So the smallest <InlineMath math="n" /> is <InlineMath math="9" />.
 
 The graph of <InlineMath math="S_n" /> below shows how it grows. The sum keeps rising toward <InlineMath math="\tfrac14" />, more and more slowly, and **it only passes the line at <InlineMath math="0.245" /> when <InlineMath math="n=9" />**.
 
@@ -45,15 +59,24 @@ The graph of <InlineMath math="S_n" /> below shows how it grows. The sum keeps r
   valueLabel="Value of the sum"
 />
 
-Check with ordinary fractions. <InlineMath math="S_8=\frac14-\frac{1}{180}=\frac{11}{45}" /> and <InlineMath math="S_9=\frac14-\frac{1}{220}=\frac{27}{110}" />, while <InlineMath math="0.245=\frac{49}{200}" />. Cross-multiply: <InlineMath math="11\cdot200=2200<2205=49\cdot45" />, so <InlineMath math="S_8" /> hasn't passed it yet. Then <InlineMath math="27\cdot200=5400>5390=49\cdot110" />, so <InlineMath math="S_9" /> has.
+In the chart, the point at <InlineMath math="n=8" /> is still just below the bound line and the point at <InlineMath math="n=9" /> is just above it. **The gap is very thin**, so confirm that reading with ordinary fractions, using <InlineMath math="0.245=\tfrac{49}{200}" /> and cross-multiplication.
 
-# The tempting wrong options
+<BlockMath math="\begin{aligned}
+S_8=\frac14-\frac{1}{180}=\frac{11}{45}&\quad\Rightarrow\quad11\cdot200=2200<2205=49\cdot45\\
+S_9=\frac14-\frac{1}{220}=\frac{27}{110}&\quad\Rightarrow\quad27\cdot200=5400>5390=49\cdot110
+\end{aligned}" />
+
+The cross-multiplication shows that <InlineMath math="S_8" /> hasn't passed the bound yet, while <InlineMath math="S_9" /> has.
+
+## The tempting wrong options
 
 The other options come from **a half factor, an index, or an estimate that slipped** while splitting the terms and solving the inequality.
 
-- <InlineMath math="13" /> comes from writing the remainder as <InlineMath math="\frac{1}{(n+1)(n+2)}" /> without the half, which turns the condition into <InlineMath math="(n+1)(n+2)>200" />.
+- <InlineMath math="13" /> comes from writing the remainder as <InlineMath math="\tfrac{1}{(n+1)(n+2)}" /> without the half, which turns the condition into <InlineMath math="(n+1)(n+2)" /> greater than <InlineMath math="200" />.
 - <InlineMath math="11" /> comes from estimating <InlineMath math="(n+1)(n+2)" /> by <InlineMath math="n^2" />, so the condition becomes <InlineMath math="n^2>100" /> and the smallest <InlineMath math="n" /> looks like <InlineMath math="11" />.
-- <InlineMath math="10" /> comes from shifting the last term one index back, to <InlineMath math="\frac{1}{2n(n+1)}" />, which makes the condition <InlineMath math="n(n+1)>100" />.
-- <InlineMath math="6" /> comes from using the half twice on the remainder, which makes the condition <InlineMath math="(n+1)(n+2)>50" />.
+- <InlineMath math="10" /> comes from shifting the last term one index back, to <InlineMath math="\tfrac{1}{2n(n+1)}" />, which makes the condition <InlineMath math="n(n+1)>100" />.
+- <InlineMath math="6" /> comes from using the half twice on the remainder, which makes the condition <InlineMath math="(n+1)(n+2)" /> greater than <InlineMath math="50" />.
 
-So the smallest natural number <InlineMath math="n" /> with <InlineMath math="S_n>0.245" /> is <InlineMath math="9" />.
+# Answer
+
+**The smallest natural number with <InlineMath math="S_n>0.245" /> is <InlineMath math="n=9" />, where <InlineMath math="S_9=\tfrac{27}{110}" />**.

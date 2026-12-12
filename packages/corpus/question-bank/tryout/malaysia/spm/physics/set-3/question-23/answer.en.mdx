@@ -1,6 +1,35 @@
-# Net force down the slope, then a new friction on the floor
+# Given
 
-Down the slope, the weight's component along it is <InlineMath math="20 \times 0.5 = 10" /> N and friction takes <InlineMath math="4.0" /> N, so the **net force** is <InlineMath math="6.0" /> N and <InlineMath math="a = 3.0\text{ m s}^{-2}" />. After <InlineMath math="6.0" /> m: <InlineMath math="v^2 = 2 \times 3.0 \times 6.0 = 36" />, so <InlineMath math="v = 6.0\text{ m s}^{-1}" />.
+A <InlineMath math="2.0\text{ kg}" /> block starts from rest and slides <InlineMath math="6.0\text{ m}" /> down a slope at <InlineMath math="30^\circ" /> against a **friction force of <InlineMath math="4.0\text{ N}" />**. On the horizontal floor at the bottom, the **friction force is <InlineMath math="8.0\text{ N}" />**. Use <InlineMath math="g=10\text{ m s}^{-2}" /> and <InlineMath math="\sin 30^\circ=0.5" />.
+
+# Asked
+
+How far the block slides along the floor before it stops, and how long it slides on the floor.
+
+# Solution
+
+Think of a sledge run that ends on flat, rougher ground. The slope **builds up the speed**, and the flat ground then spends that speed against its own friction. The two stretches share only one thing, the speed at the bottom of the slope.
+
+> Each stretch has its own forces. Find the speed where the stretches meet, then use only the forces of the next stretch to work out what happens there.
+
+## Speed at the bottom of the slope
+
+Along the slope, the component of the weight pulls the block down and friction holds it back. Their difference is the **net force down the slope**.
+
+<BlockMath math="\begin{aligned}
+mg\sin 30^\circ&=2.0\times 10\times 0.5=10\text{ N}\\
+F_{\text{net}}&=10-4.0=6.0\text{ N}\\
+a&=\frac{6.0}{2.0}=3.0\text{ m s}^{-2}
+\end{aligned}" />
+
+The block starts from rest, so the speed after <InlineMath math="6.0\text{ m}" /> follows from the equation that links speed and distance.
+
+<BlockMath math="\begin{aligned}
+v^2&=u^2+2as=0+2\times 3.0\times 6.0=36\\
+v&=6.0\text{ m s}^{-1}
+\end{aligned}" />
+
+The flowchart below carries the block from the slope onto the floor. Look at the step where the friction changes from <InlineMath math="4.0\text{ N}" /> to <InlineMath math="8.0\text{ N}" />.
 
 <Mermaid
   title={<>Speed at the Bottom Carries onto the Floor</>}
@@ -14,12 +43,26 @@ Down the slope, the weight's component along it is <InlineMath math="20 \times 0
   `}
 />
 
-On the floor only friction acts, now <InlineMath math="8.0" /> N, a deceleration of <InlineMath math="4.0\text{ m s}^{-2}" />. Stopping distance: <InlineMath math="36 \div (2 \times 4.0) = 4.5" /> m.
+The speed of <InlineMath math="6.0\text{ m s}^{-1}" /> is the **only value that crosses** from the slope to the floor. On the floor the weight no longer pushes the block along, so friction alone acts.
 
-**Time on the floor**: the <InlineMath math="36" /> J at the bottom means <InlineMath math="v = \sqrt{2 \times 36 \div 2.0} = 6.0" /> m/s. The floor's <InlineMath math="8.0" /> N decelerates the block at <InlineMath math="4.0\text{ m s}^{-2}" />, so it stops after <InlineMath math="6.0 \div 4.0 = 1.5" /> s.
+## Stopping on the floor
 
-# Why the other options are wrong
+The floor friction of <InlineMath math="8.0\text{ N}" /> gives the block a **steady deceleration**. Use it for both the distance and the time to stop.
 
-- <InlineMath math="3.0\text{ m}" /> brakes at <InlineMath math="6.0\text{ m s}^{-2}" />, which adds the slope's friction to the floor's, <InlineMath math="12" /> N in all.
-- <InlineMath math="9.0\text{ m}" /> keeps the slope's friction of <InlineMath math="4.0" /> N on the floor instead of the floor's **own** <InlineMath math="8.0" /> N.
-- <InlineMath math="0.75\text{ s}" /> divides the distance by the starting speed, but the block slows down, so its average speed is only <InlineMath math="3.0" /> m/s.
+<BlockMath math="\begin{aligned}
+a_{\text{floor}}&=\frac{8.0}{2.0}=4.0\text{ m s}^{-2}\\
+s&=\frac{v^2}{2a_{\text{floor}}}=\frac{36}{2\times 4.0}=4.5\text{ m}\\
+t&=\frac{v}{a_{\text{floor}}}=\frac{6.0}{4.0}=1.5\text{ s}
+\end{aligned}" />
+
+As a check, the block's average speed on the floor is half of <InlineMath math="6.0\text{ m s}^{-1}" />, and **<InlineMath math="3.0\text{ m s}^{-1}" /> for <InlineMath math="1.5\text{ s}" />** covers exactly <InlineMath math="4.5\text{ m}" />.
+
+## Answers that use the wrong friction or speed
+
+- <InlineMath math="3.0\text{ m}" /> with <InlineMath math="1.0\text{ s}" /> adds the slope friction to the floor friction, <InlineMath math="12\text{ N}" /> in all, although **only the floor friction** acts on the floor.
+- <InlineMath math="9.0\text{ m}" /> with <InlineMath math="3.0\text{ s}" /> keeps the slope friction of <InlineMath math="4.0\text{ N}" /> instead of the floor friction of <InlineMath math="8.0\text{ N}" />.
+- <InlineMath math="0.75\text{ s}" /> divides <InlineMath math="4.5\text{ m}" /> by the starting speed, although the block slows down and moves at only <InlineMath math="3.0\text{ m s}^{-1}" /> on average.
+
+# Answer
+
+The block slides **<InlineMath math="4.5\text{ m}" /> along the floor and takes <InlineMath math="1.5\text{ s}" /> to stop**.

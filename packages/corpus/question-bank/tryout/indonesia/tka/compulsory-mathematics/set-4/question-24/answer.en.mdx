@@ -1,10 +1,24 @@
-# How many numbers in all
+# Given
+
+Four-digit numbers are formed from the digits <InlineMath math="0,1,2,3,4,5,6" /> with **all digits different** and a first digit that isn't <InlineMath math="0" />. One number is picked at random, and every number is equally likely to be picked.
+
+# Asked
+
+The probability that the number picked is even and greater than <InlineMath math="4{,}000" />.
+
+# Solution
+
+> When two conditions draw on the same digits, split into cases before you multiply. An even digit used at the front can't be used again at the back.
+
+The probability is the number of suitable numbers divided by the number of all possible numbers. **Count the sample space first**, then count the even numbers above <InlineMath math="4{,}000" /> by splitting into cases by the first digit.
+
+## How many numbers in all
 
 The sample space is **every four-digit number with different digits** whose first digit isn't <InlineMath math="0" />. Fill the slots from the left: the first digit has <InlineMath math="6" /> choices (not <InlineMath math="0" />), then <InlineMath math="6" />, <InlineMath math="5" /> and <InlineMath math="4" /> choices.
 
 <BlockMath math="n(S)=6\cdot6\cdot5\cdot4=720" />
 
-# Even numbers above four thousand
+## Even numbers above four thousand
 
 Two slots have conditions: the first digit must be <InlineMath math="4" />, <InlineMath math="5" /> or <InlineMath math="6" />, and the last digit must be even, that is <InlineMath math="0,2,4,6" />. These conditions **get in each other's way**, because <InlineMath math="4" /> and <InlineMath math="6" /> are even. So split the cases by the first digit.
 
@@ -31,9 +45,17 @@ The case tree below shows why the first digit has to be split off. **If the firs
 
 <BlockMath math="P=\frac{120+80}{720}=\frac{200}{720}=\frac{5}{18}" />
 
-So the probability is <InlineMath math="\tfrac{5}{18}" />.
+The tree shows that **only <InlineMath math="200" /> of the <InlineMath math="720" /> numbers meet both conditions**, so the probability is <InlineMath math="\tfrac{5}{18}" />.
+
+## Traps with an even digit already used
+
+Each other option **miscounts one slot** or the sample space.
 
 - <InlineMath math="\tfrac{1}{4}" /> gives the last digit <InlineMath math="3" /> choices in every case, forgetting that a first digit of <InlineMath math="5" /> doesn't use up an even digit.
 - <InlineMath math="\tfrac{5}{21}" /> lets the first digit be <InlineMath math="0" /> in the sample space, so the denominator becomes <InlineMath math="840" />.
 - <InlineMath math="\tfrac{7}{36}" /> doesn't count <InlineMath math="0" /> as even.
 - <InlineMath math="\tfrac{5}{36}" /> counts the two middle digits as a combination, but their order makes different numbers.
+
+# Answer
+
+**The probability that the number picked is even and greater than four thousand is <InlineMath math="\tfrac{5}{18}" />**. Of the <InlineMath math="720" /> possible numbers, <InlineMath math="200" /> qualify, namely <InlineMath math="120" /> starting with <InlineMath math="4" /> or <InlineMath math="6" /> and <InlineMath math="80" /> starting with <InlineMath math="5" />.

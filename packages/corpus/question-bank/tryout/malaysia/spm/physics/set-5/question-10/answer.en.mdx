@@ -1,6 +1,23 @@
-# Turn the flow into kilograms per second, then share the power among them
+# Given
 
-<InlineMath math="4.0" /> litres a minute is <InlineMath math="4.0 \div 60 = 0.067" /> kg each second. The heater gives that water <InlineMath math="9000" /> J each second, a rise of <InlineMath math="9000 \div (0.067 \times 4200) = 32^\circ\text{C}" />, so it leaves at <InlineMath math="57^\circ\text{C}" />.
+- The heater gives <InlineMath math="9.0\text{ kW}" /> to the water flowing through it, and cold water enters at <InlineMath math="25^\circ\text{C}" /> at <InlineMath math="4.0" /> litres per minute.
+- One litre of water has a mass of <InlineMath math="1.0\text{ kg}" />, its specific heat capacity is <InlineMath math="4200\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" />, and heat losses are ignored.
+- The heated water is **mixed with more cold water** to give a shower at exactly <InlineMath math="40^\circ\text{C}" />.
+- In winter all the cold water is at <InlineMath math="18^\circ\text{C}" />.
+
+# Asked
+
+The total flow from the shower head at <InlineMath math="40^\circ\text{C}" />, and the total flow of <InlineMath math="40^\circ\text{C}" /> water the shower can give in winter.
+
+# Solution
+
+A stove flame heats a small cup quickly and a big pot slowly. The heater is that flame, and the water rushing past it is the pot. Mixing hot and cold water afterwards **only shares the heat around**, and it adds none.
+
+> With no heat lost, all the energy in the shower water comes from the heater. The total flow at a set temperature therefore depends only on the heater power and on how far the cold water must warm.
+
+## Water leaving the heater
+
+The flowchart has two branches. The upper branch warms the heater's own flow, and the lower branch spreads the same power over all the shower water.
 
 <Mermaid
   title={<>Power Shared Over the Flowing Water</>}
@@ -13,14 +30,50 @@
   `}
 />
 
-For <InlineMath math="40^\circ\text{C}" /> the rise must be only <InlineMath math="15^\circ\text{C}" />, so **more water** must share the same power: <InlineMath math="9000 \div (4200 \times 15) = 0.143" /> kg each second, which is <InlineMath math="8.6" /> litres a minute.
+Both branches use one rule, **power equals mass per second times specific heat capacity times the rise**. Work out the upper branch first.
 
-**Mixing down to the shower**: each minute the hot water gives up <InlineMath math="4.0 \times 4200 \times (57.1 - 40)" /> J, and the cold water takes it in by warming <InlineMath math="15" /> degrees, so the cold flow is <InlineMath math="4.0 \times 17.1 \div 15 = 4.6" /> L/min. The shower gives <InlineMath math="4.0 + 4.6 = 8.6" /> L/min, the same as **heating it all directly**.
+<BlockMath math="\begin{aligned}
+\frac{m}{t} &= \frac{4.0\text{ kg}}{60\text{ s}}=0.0667\text{ kg s}^{-1}\\
+\Delta\theta &= \frac{P}{(m/t)\,c}=\frac{9000}{0.0667\times4200}=32.1^\circ\text{C}\\
+\theta_{\text{out}} &= 25+32.1=57.1^\circ\text{C}
+\end{aligned}" />
 
-**In winter**: whatever the mixing, the heater’s <InlineMath math="9.0" /> kW must now raise every kilogram by <InlineMath math="22" /> degrees, so the flow is <InlineMath math="9000 \div (4200 \times 22) = 0.097" /> kg/s, about <InlineMath math="5.8" /> L/min. **Energy, not the mixing**, sets the total.
+## Mixing down to forty degrees
 
-# Why the other options are wrong
+The hot water cools from <InlineMath math="57.1" /> to <InlineMath math="40^\circ\text{C}" /> while the added cold water warms from <InlineMath math="25" /> to <InlineMath math="40^\circ\text{C}" />. **Heat lost equals heat gained**, so compare the flows in litres per minute.
 
-- <InlineMath math="4.6\text{ L min}^{-1}" /> and <InlineMath math="1.8\text{ L min}^{-1}" /> give only the **cold water added**, not the total from the shower head.
+<BlockMath math="\begin{aligned}
+4.0\,c\,(57.1-40) &= m_{\text{cold}}\,c\,(40-25)\\
+m_{\text{cold}} &= \frac{4.0\times17.1}{15}=4.56\text{ L min}^{-1}\\
+\text{total} &= 4.0+4.56=8.56\text{ L min}^{-1}
+\end{aligned}" />
+
+The same total follows straight from the heater power spread over all the water warming by <InlineMath math="15^\circ\text{C}" />.
+
+<BlockMath math="\begin{aligned}
+\frac{m}{t} &= \frac{9000}{4200\times15}=0.1429\text{ kg s}^{-1}\\
+&= 0.1429\times60=8.57\text{ L min}^{-1}
+\end{aligned}" />
+
+The shower head gives about <InlineMath math="8.6\text{ L min}^{-1}" /> at <InlineMath math="40^\circ\text{C}" />.
+
+## Total flow in winter
+
+In winter every kilogram of shower water must warm from <InlineMath math="18" /> to <InlineMath math="40^\circ\text{C}" />, a **larger rise of <InlineMath math="22^\circ\text{C}" />**. The heater power still sets the total.
+
+<BlockMath math="\begin{aligned}
+\frac{m}{t} &= \frac{9000}{4200\times22}=0.0974\text{ kg s}^{-1}\\
+&= 0.0974\times60=5.84\text{ L min}^{-1}
+\end{aligned}" />
+
+Mixing gives the same total. The heater water now leaves at <InlineMath math="50.1^\circ\text{C}" />, and only <InlineMath math="1.84\text{ L min}^{-1}" /> of cold water brings it down to <InlineMath math="40^\circ\text{C}" />.
+
+## Choices that count only part of the flow
+
+- <InlineMath math="4.6\text{ L min}^{-1}" /> then <InlineMath math="1.8\text{ L min}^{-1}" /> give only the **cold water added**, not the total from the shower head.
 - Still <InlineMath math="8.6\text{ L min}^{-1}" /> ignores that colder water needs **more energy** for every litre.
-- <InlineMath math="4.0\text{ L min}^{-1}" /> keeps only the heater’s flow and forgets the **cold water mixed in**.
+- <InlineMath math="4.0\text{ L min}^{-1}" /> in winter keeps only the flow through the heater and forgets the **cold water mixed in**.
+
+# Answer
+
+At <InlineMath math="40^\circ\text{C}" /> the shower head gives a **total of about <InlineMath math="8.6\text{ L min}^{-1}" />**, and in winter it can give only **about <InlineMath math="5.8\text{ L min}^{-1}" />** of <InlineMath math="40^\circ\text{C}" /> water.

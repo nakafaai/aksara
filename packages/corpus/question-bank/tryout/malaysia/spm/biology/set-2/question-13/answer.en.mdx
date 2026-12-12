@@ -1,6 +1,37 @@
-# Compare the glucose filtered with the most that can be reabsorbed
+# Given
 
-The glucose filtered each minute is the filtrate volume times its concentration. Glucose appears in the urine as soon as this load is **more** than the <InlineMath math="375\text{ mg}" /> that the tubules can take back.
+Each minute **<InlineMath math="125\text{ cm}^3" /> of plasma is filtered** into the Bowman's capsules, and the filtrate has the same glucose concentration as the plasma. The renal tubules can reabsorb **at most <InlineMath math="375\text{ mg}" /> of glucose per minute**, and any glucose left over passes into the urine. The second part uses a plasma glucose concentration of <InlineMath math="4.2\text{ mg cm}^{-3}" />.
+
+# Asked
+
+The plasma glucose concentration at which glucose first appears in the urine, and the glucose passing into the urine per minute at <InlineMath math="4.2\text{ mg cm}^{-3}" />.
+
+# Solution
+
+A sponge soaks up spilt water until it is full, and after that every extra drop runs off. **The tubules soak up glucose up to <InlineMath math="375\text{ mg}" /> a minute**, and any glucose beyond that runs into the urine.
+
+> The glucose filtered each minute is the filtrate volume times the plasma concentration. Glucose reaches the urine once this load is more than the most the tubules can reabsorb, and the overflow is the difference.
+
+## The renal threshold
+
+Glucose first appears in the urine when **the filtered load just equals the maximum** the tubules can take back.
+
+<BlockMath math="\begin{aligned}
+125 \times c &= 375\\
+c &= \frac{375}{125}\\
+&= 3.0\text{ mg cm}^{-3}
+\end{aligned}" />
+
+## Glucose in the urine at the higher level
+
+At <InlineMath math="4.2\text{ mg cm}^{-3}" /> the load is above the maximum, so the tubules reabsorb their full <InlineMath math="375\text{ mg}" /> and **the rest passes into the urine**.
+
+<BlockMath math="\begin{aligned}
+\text{filtered} &= 125 \times 4.2 = 525\text{ mg}\\
+\text{in the urine} &= 525 - 375 = 150\text{ mg per minute}
+\end{aligned}" />
+
+The chart shows how much glucose is filtered, reabsorbed and lost at four plasma levels.
 
 <Chart
   title={<>Glucose Handled by the Kidneys Each Minute</>}
@@ -14,7 +45,7 @@ The glucose filtered each minute is the filtrate volume times its concentration.
   description={<>At <InlineMath math="2.0" /> and <InlineMath math="3.0\text{ mg}" /> per cubic centimetre all filtered glucose is reabsorbed. At <InlineMath math="4.2" /> the tubules reabsorb their maximum of <InlineMath math="375\text{ mg}" /> and <InlineMath math="150\text{ mg}" /> passes into the urine, and at <InlineMath math="5.0" /> it is <InlineMath math="250\text{ mg}" />.</>}
 />
 
-Slide the plasma glucose and watch the tubule stop taking every grain back.
+The reabsorbed line flattens at <InlineMath math="375\text{ mg}" /> from <InlineMath math="3.0\text{ mg cm}^{-3}" /> on, so **every extra milligram filtered goes straight to the urine**. Slide the plasma glucose in the nephron below and watch the tubule stop taking every grain back.
 
 <NephronLab
   title={<>Glucose Past the Renal Threshold</>}
@@ -37,18 +68,14 @@ Slide the plasma glucose and watch the tubule stop taking every grain back.
   glucose={{ maximum: 375, plasma: 4.2 }}
 />
 
-The threshold is the concentration at which the filtered load just equals the maximum:
+Past the threshold the grains slip into the duct, which is **glucose the tubule has no capacity left to reabsorb**.
 
-<BlockMath math="125\times c=375\quad\Rightarrow\quad c=\frac{375}{125}=3.0\text{ mg cm}^{-3}." />
+## Answers that ignore the reabsorption limit
 
-At <InlineMath math="4.2\text{ mg cm}^{-3}" />, the filtered load is above the maximum, so the tubules reabsorb their full <InlineMath math="375\text{ mg}" /> and the rest passes into the urine:
+- <InlineMath math="525\text{ mg}" /> is **the glucose filtered**, and it forgets that <InlineMath math="375\text{ mg}" /> of it is still reabsorbed.
+- <InlineMath math="4.2\text{ mg cm}^{-3}" /> and <InlineMath math="0\text{ mg}" /> assumes **the tubules always reabsorb all glucose**, which fails once the load passes their maximum.
+- <InlineMath math="1.2\text{ mg}" /> subtracts the concentrations but **never multiplies by the <InlineMath math="125\text{ cm}^3" />** filtered each minute.
 
-<BlockMath math="125\times4.2=525\text{ mg},\qquad 525-375=150\text{ mg per minute}." />
+# Answer
 
-So glucose first appears in the urine above <InlineMath math="3.0\text{ mg cm}^{-3}" />, and at <InlineMath math="4.2\text{ mg cm}^{-3}" /> the urine receives <InlineMath math="150\text{ mg}" /> of glucose per minute.
-
-# Why the other options are wrong
-
-- <InlineMath math="525\text{ mg}" /> is the glucose **filtered**, and it forgets that <InlineMath math="375\text{ mg}" /> of it is still reabsorbed.
-- <InlineMath math="4.2\text{ mg cm}^{-3}" /> and <InlineMath math="0\text{ mg}" /> assumes the tubules always reabsorb all glucose, which fails once the load passes their maximum.
-- <InlineMath math="1.2\text{ mg}" /> subtracts the concentrations, <InlineMath math="4.2-3.0" />, but never multiplies by the <InlineMath math="125\text{ cm}^3" /> filtered each minute.
+Glucose first appears in the urine above **<InlineMath math="3.0\text{ mg cm}^{-3}" />**, and at <InlineMath math="4.2\text{ mg cm}^{-3}" /> **<InlineMath math="150\text{ mg}" /> of glucose passes into the urine per minute**.

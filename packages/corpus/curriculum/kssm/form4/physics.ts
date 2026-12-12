@@ -234,7 +234,7 @@ export const kssmForm4PhysicsTopicNodes = [
         order: 10,
         outcomes: [
           {
-            code: "Tingkatan 4, Standard Kandungan 6.1 hingga 6.4",
+            code: "Tingkatan 4, Standard Kandungan 6.1 hingga 6.6",
             ...physicsStandards,
           },
         ],

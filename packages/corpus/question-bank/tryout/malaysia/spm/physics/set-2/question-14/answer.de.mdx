@@ -1,16 +1,47 @@
-# Die Energie fällt schneller als die Amplitude
+# Gegeben
 
-Die Energie einer Schwingung wächst mit dem Quadrat der Amplitude. **Jede Schwingung behält <InlineMath math="0{,}9" /> der Amplitude, aber nur <InlineMath math="0{,}9^2=0{,}81" /> der Energie**.
+Ein Fadenpendel schwingt mit kleinen Winkeln, und der Luftwiderstand lässt **seine Amplitude bei jeder vollen Schwingung um <InlineMath math="10\%" /> sinken**. Vier Aussagen über Energie, Periodendauer und Amplitude sind zu beurteilen.
 
-<BlockMath math="0{,}81^3=0{,}53,\qquad 0{,}81^4=0{,}43" />
+# Gesucht
 
-Also liegt die Energie nach <InlineMath math="4" /> Schwingungen unter der Hälfte, und **I** ist richtig. Sie fällt dort zum ersten Mal unter die Hälfte, nicht erst nach <InlineMath math="7" />, also ist **IV** falsch.
+Welche der vier Aussagen über das gedämpfte Pendel richtig sind.
 
-# Amplitude
+# Lösung
 
-<BlockMath math="0{,}9^6=0{,}53,\qquad 0{,}9^7=0{,}48" />
+Lass eine Schaukel auf dem Spielplatz ausschwingen. Jeder Schwung ist etwas schmaler als der vorige, doch **die Energie schwindet schneller als die Breite des Schwungs**, denn ein doppelt so weiter Schwung trägt die vierfache Energie.
 
-Die Amplitude liegt nach <InlineMath math="7" /> Schwingungen unter der Hälfte, also ist **III** richtig.
+> Die Energie einer Schwingung ist proportional zum Quadrat ihrer Amplitude, also muss ein Faktor, der für die Amplitude bleibt, für die Energie quadriert werden.
+
+## Anteile nach jeder Schwingung
+
+Jede Schwingung behält <InlineMath math="0{,}9" /> der Amplitude, also **behält die Energie jedes Mal nur <InlineMath math="0{,}81" />**. Nach <InlineMath math="n" /> Schwingungen bleiben diese Anteile.
+
+<BlockMath math="\begin{aligned}
+\frac{A_n}{A_0}&=0{,}9^n\\
+\frac{E_n}{E_0}&=\left(0{,}9^2\right)^n=0{,}81^n
+\end{aligned}" />
+
+## Energie in den Aussagen I und IV
+
+Such **die Stelle, an der der Energieanteil zum ersten Mal unter die Hälfte fällt**.
+
+<BlockMath math="\begin{aligned}
+0{,}81^3&=0{,}531>0{,}5\\
+0{,}81^4&=0{,}430<0{,}5
+\end{aligned}" />
+
+Nach <InlineMath math="4" /> Schwingungen liegt die Energie unter der Hälfte, also ist Aussage I wahr. Sie fällt nach der vierten Schwingung zum ersten Mal unter die Hälfte, nicht nach der siebten, also ist Aussage IV falsch.
+
+## Amplitude in Aussage III
+
+Die Amplitude schrumpft langsamer als die Energie, also **braucht sie mehr Schwingungen bis zur Hälfte**.
+
+<BlockMath math="\begin{aligned}
+0{,}9^6&=0{,}531>0{,}5\\
+0{,}9^7&=0{,}478<0{,}5
+\end{aligned}" />
+
+Nach <InlineMath math="7" /> Schwingungen liegt die Amplitude unter der Hälfte, also ist Aussage III wahr. Das Diagramm unten stellt die Anteile von Energie und Amplitude rund um die Hälfte nebeneinander. Vergleich, wo jedes Balkenpaar die Hälfte unterschreitet.
 
 <Chart
   title={<>Amplitude und Energie nach jeder Schwingung</>}
@@ -23,11 +54,22 @@ Die Amplitude liegt nach <InlineMath math="7" /> Schwingungen unter der Hälfte,
   valueLabel="Anteil am Anfang"
 />
 
-# Periode
+Die Energie unterschreitet die Hälfte zwischen der dritten und vierten Schwingung, die Amplitude erst zwischen der sechsten und siebten. **Sieben Schwingungen gehören zur Amplitude**, und Aussage IV schreibt diese Zahl fälschlich der Energie zu.
 
-Bei kleinen Ausschlägen hängt die Periode eines Fadenpendels nur von seiner Länge und von <InlineMath math="g" /> ab, nicht von der Amplitude, also ist **II** falsch.
+## Periodendauer in Aussage II
 
-# Warum die anderen Antworten falsch sind
+Bei kleinen Ausschlägen hängt die Periodendauer eines Fadenpendels nur von seiner Länge <InlineMath math="l" /> und von <InlineMath math="g" /> ab, **nicht von der Amplitude**, wie ihre Formel zeigt.
 
-- **Antworten mit IV verwechseln die Energie mit der Amplitude, die sich erst nach <InlineMath math="7" /> halbiert**.
-- Nur I, II und III nimmt an, ein kleinerer Ausschlag sei schneller.
+<BlockMath math="T=2\pi\sqrt{\frac{l}{g}}" />
+
+Die abklingende Schwingung behält dieselbe Periodendauer, also ist Aussage II falsch.
+
+## Wo die Auswahl der Aussagen entgleist
+
+- Nur I, III und IV nimmt IV an und **gibt der Energie die Zahl der Amplitude**, also sieben Schwingungen.
+- Nur III und IV verwirft die wahre Aussage I und nimmt IV an, wieder mit vertauschter Energie und Amplitude.
+- Nur I, II und III nimmt an, ein kleinerer Ausschlag dauere kürzer, obwohl die Periodendauer nicht von der Amplitude abhängt.
+
+# Antwort
+
+Richtig sind **die Aussagen I und III**, denn die Energie fällt nach <InlineMath math="4" /> Schwingungen unter die Hälfte und die Amplitude nach <InlineMath math="7" />.

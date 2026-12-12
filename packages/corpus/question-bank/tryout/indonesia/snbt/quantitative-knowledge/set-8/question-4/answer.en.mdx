@@ -1,17 +1,45 @@
+# Given
+
+The numbers <InlineMath math="x" /> and <InlineMath math="y" /> are **distinct positive real numbers**, so <InlineMath math="x\ne y" />. They satisfy a system that mixes **base <InlineMath math="4" /> and base <InlineMath math="2" />**.
+
+<BlockMath math="\begin{aligned}
+{}^{4}\log x+{}^{2}\log y&=3\\
+{}^{2}\log x\cdot{}^{4}\log y&=2
+\end{aligned}" />
+
+# Asked
+
+The value of <InlineMath math="x+y" /> for the pair that satisfies the system and the condition <InlineMath math="x\ne y" />.
+
+# Solution
+
+> Because <InlineMath math="4=2^2" />, the base <InlineMath math="4" /> logarithm of a number is always half its base <InlineMath math="2" /> logarithm, and that single fact ties the two bases together.
+
 This system mixes base-<InlineMath math="4" /> and base-<InlineMath math="2" /> logarithms. Here's the plan: **rewrite every logarithm in terms of two new letters**, find the sum and product of those letters, convert back to <InlineMath math="x" /> and <InlineMath math="y" />, then use the condition <InlineMath math="x\ne y" />.
 
-# Making both equations look alike
+## Making both equations look alike
 
-Let <InlineMath math="p={}^{4}\log x" /> and <InlineMath math="q={}^{2}\log y" />. That means <InlineMath math="x=4^{p}=2^{2p}" />, so <InlineMath math="{}^{2}\log x=2p" />. In the same way, <InlineMath math="y=2^{q}=4^{q/2}" />, so <InlineMath math="{}^{4}\log y=\tfrac{q}{2}" />. The rule is: **a base-<InlineMath math="4" /> logarithm is half of the base-<InlineMath math="2" /> logarithm**, because <InlineMath math="4=2^2" />.
+Let <InlineMath math="p={}^{4}\log x" /> and <InlineMath math="q={}^{2}\log y" />. Write both numbers as powers so that the logarithm in the other base can be read off directly.
+
+<BlockMath math="\begin{aligned}
+x&=4^{p}=2^{2p}&&\Longrightarrow\quad{}^{2}\log x=2p\\
+y&=2^{q}=4^{q/2}&&\Longrightarrow\quad{}^{4}\log y=\tfrac{q}{2}
+\end{aligned}" />
+
+The rule is: **a base-<InlineMath math="4" /> logarithm is half of the base-<InlineMath math="2" /> logarithm**, because <InlineMath math="4=2^2" />.
 
 <BlockMath math="\begin{aligned}
 p+q&=3\\
 2p\cdot\tfrac{q}{2}&=2\quad\Longrightarrow\quad pq=2
 \end{aligned}" />
 
-# Finding the pairs
+## Finding the pairs
 
-Two numbers with sum <InlineMath math="3" /> and product <InlineMath math="2" /> are the roots of <InlineMath math="t^2-3t+2=0" />, that is, <InlineMath math="(t-1)(t-2)=0" />. So <InlineMath math="(p,q)=(1,2)" /> or <InlineMath math="(p,q)=(2,1)" />. Convert back with <InlineMath math="x=4^{p}" /> and <InlineMath math="y=2^{q}" />, and **notice that <InlineMath math="x" /> and <InlineMath math="y" /> use different bases**.
+Two numbers with sum <InlineMath math="3" /> and product <InlineMath math="2" /> are the roots of the quadratic below.
+
+<BlockMath math="t^2-3t+2=(t-1)(t-2)=0" />
+
+So <InlineMath math="(p,q)=(1,2)" /> or <InlineMath math="(p,q)=(2,1)" />. Convert back with <InlineMath math="x=4^{p}" /> and <InlineMath math="y=2^{q}" />, and **notice that <InlineMath math="x" /> and <InlineMath math="y" /> use different bases**.
 
 <BlockMath math="\begin{aligned}
 (p,q)=(1,2)&:\quad x=4^{1}=4,\quad y=2^{2}=4\\
@@ -32,9 +60,11 @@ The diagram below traces the path from the two new letters back to <InlineMath m
     B1 --> B2["x + y = 18"]`}
 />
 
-# The condition that removes one pair
+Follow both branches of the diagram to their ends. The upper branch stops at <InlineMath math="x=y" />, and only the lower branch reaches a sum, so what remains is to confirm why the upper branch may be dropped.
 
-The pair <InlineMath math="x=y=4" /> satisfies both equations: <InlineMath math="1+2=3" /> and <InlineMath math="2\cdot1=2" />. So it only drops out because of **the condition <InlineMath math="x\ne y" /> in the question**. What's left is <InlineMath math="x=16" /> and <InlineMath math="y=2" />.
+## The condition that removes one pair
+
+The pair in which <InlineMath math="x" /> and <InlineMath math="y" /> are both <InlineMath math="4" /> satisfies both equations: <InlineMath math="1+2=3" /> and <InlineMath math="2\cdot1=2" />. So it only drops out because of **the condition <InlineMath math="x\ne y" /> in the question**. What's left is <InlineMath math="x=16" /> and <InlineMath math="y=2" />.
 
 Check this pair in the original system.
 
@@ -43,13 +73,15 @@ Check this pair in the original system.
 {}^{2}\log16\cdot{}^{4}\log2&=4\cdot\tfrac12=2
 \end{aligned}" />
 
-Both numbers are positive and different, so <InlineMath math="x+y=16+2=18" />.
+Both numbers are positive and different, so their sum is <InlineMath math="16+2=18" />.
 
-# The wrong options
+## The wrong options
 
 - <InlineMath math="6" /> comes from **treating every logarithm as base <InlineMath math="2" />**: sum <InlineMath math="3" /> and product <InlineMath math="2" /> then give <InlineMath math="\{x,y\}=\{2,4\}" />.
-- <InlineMath math="8" /> comes from not removing the pair <InlineMath math="x=y=4" />.
-- <InlineMath math="20" /> comes from converting <InlineMath math="y" /> back with base <InlineMath math="4" />, so <InlineMath math="y=4^{1}=4" /> and <InlineMath math="16+4=20" />.
+- <InlineMath math="8" /> comes from not removing the twin pair <InlineMath math="(4,4)" />, which gives the sum <InlineMath math="4+4" />.
+- <InlineMath math="20" /> comes from converting <InlineMath math="y" /> back with base <InlineMath math="4" />, so <InlineMath math="y" /> becomes <InlineMath math="4^{1}=4" /> and the sum becomes <InlineMath math="16+4=20" />.
 - <InlineMath math="26" /> comes from adding the results of both pairs: <InlineMath math="8+18=26" />.
 
-So the value of <InlineMath math="x+y" /> is <InlineMath math="18" />.
+# Answer
+
+**The pair that satisfies the system with <InlineMath math="x\ne y" /> is <InlineMath math="x=16" /> and <InlineMath math="y=2" />, so <InlineMath math="x+y=18" />**.

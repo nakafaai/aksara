@@ -1,12 +1,35 @@
-# Das Höhenverhältnis in ein Geschwindigkeitsverhältnis umrechnen
+# Gegeben
 
-Die Steigung ist ein Verhältnis von Höhen. Die Höhe wächst mit dem Quadrat der Geschwindigkeit, also **behält jeder Aufprall <InlineMath math="\sqrt{0{,}64}=0{,}8" /> der Geschwindigkeit**, und ein Flug hinauf und hinunter dauert <InlineMath math="2v/g" />, also ist jeder Flug <InlineMath math="0{,}8" />-mal so lang wie der vorige.
+Der Graph der Sprunghöhe <InlineMath math="h'" /> gegen die Fallhöhe <InlineMath math="h" /> ist eine Ursprungsgerade mit **der Steigung <InlineMath math="0{,}64" />**, also erreicht jeder Sprung <InlineMath math="0{,}64" /> der Höhe davor. Der Ball wird **aus der Ruhe <InlineMath math="2{,}00\text{ m}" /> über dem Boden losgelassen**, ohne Luftwiderstand und ohne Kontaktzeit. Nimm <InlineMath math="g=10\text{ m s}^{-2}" />.
+
+# Gesucht
+
+Die Zeit vom Loslassen bis zum dritten Aufprall des Balls auf dem Boden.
+
+# Lösung
+
+Zähl die Aufpralle wie Schritte. Der erste kommt am Ende des Falls, der zweite am Ende des ersten Sprungs und **der dritte am Ende des zweiten Sprungs**. Die Uhr läuft also durch einen Fall und zwei ganze Flüge hinauf und hinunter.
+
+> Die Höhe wächst mit dem Quadrat der Geschwindigkeit, also entspricht ein Höhenverhältnis von <InlineMath math="0{,}64" /> nur einem Geschwindigkeitsverhältnis von <InlineMath math="0{,}8" />, und die Flugzeit folgt der Geschwindigkeit, nicht der Höhe.
+
+## Vom Höhenverhältnis zum Geschwindigkeitsverhältnis
+
+Ein Ball, der den Boden mit der Geschwindigkeit <InlineMath math="v" /> verlässt, steigt auf die Höhe <InlineMath math="v^2/2g" />, also ist **das Geschwindigkeitsverhältnis die Wurzel aus dem Höhenverhältnis**.
+
+<BlockMath math="\frac{v_\text{nach}}{v_\text{vor}}=\sqrt{\frac{h'}{h}}=\sqrt{0{,}64}=0{,}8" />
+
+## Die Zeiten von Fall und beiden Flügen
+
+Der Fall beginnt aus der Ruhe. Jeder Flug hinauf und hinunter dauert <InlineMath math="2v/g" />, also ist **jeder Flug <InlineMath math="0{,}8" />-mal so lang wie der vorige**.
 
 <BlockMath math="\begin{aligned}
-t_0&=\sqrt{\frac{2(2{,}00)}{10}}=0{,}632\text{ s},\quad v_0=g\,t_0=6{,}32\text{ m s}^{-1}\\
-\text{Flug 1}&=\frac{2(0{,}8\,v_0)}{g}=1{,}6\,t_0=1{,}01\text{ s}\\
-\text{Flug 2}&=0{,}8\times1{,}01=0{,}81\text{ s}
+t_0&=\sqrt{\frac{2h}{g}}=\sqrt{\frac{2(2{,}00)}{10}}=0{,}6325\text{ s},\quad v_0=g\,t_0=6{,}325\text{ m s}^{-1}\\
+t_1&=\frac{2(0{,}8\,v_0)}{g}=\frac{2(5{,}060)}{10}=1{,}012\text{ s}\\
+t_2&=0{,}8\,t_1=0{,}8(1{,}012)=0{,}8096\text{ s}\\
+t&=t_0+t_1+t_2=0{,}6325+1{,}012+0{,}8096=2{,}454\approx2{,}45\text{ s}
 \end{aligned}" />
+
+Das Diagramm unten stellt die drei Abschnitte nebeneinander. Vergleich, wie stark der zweite Flug gegenüber dem ersten schrumpft, und addier dann die drei Balken.
 
 <Chart
   title={<>Dauer jedes Abschnitts der Bewegung</>}
@@ -19,10 +42,14 @@ t_0&=\sqrt{\frac{2(2{,}00)}{10}}=0{,}632\text{ s},\quad v_0=g\,t_0=6{,}32\text{ 
   valueLabel="Dauer (s)"
 />
 
-Der dritte Aufprall beendet den zweiten Flug: <InlineMath math="0{,}63+1{,}01+0{,}81=2{,}45\text{ s}" />.
+Der zweite Flug ist um den Faktor <InlineMath math="0{,}8" /> kürzer als der erste, nicht um <InlineMath math="0{,}64" />. Der dritte Aufprall beendet diesen zweiten Flug, also **bleibt die Uhr bei der Summe aller drei Balken stehen**.
 
-# Warum die anderen Antworten falsch sind
+## Wo das Zählen der Aufpralle entgleist
 
-- <InlineMath math="1{,}96\text{ s}" /> **verkürzt jede Flugzeit um den Faktor <InlineMath math="0{,}64" />, als folgte die Zeit der Höhe**.
-- <InlineMath math="1{,}64\text{ s}" /> hört beim zweiten Aufprall auf.
+- <InlineMath math="1{,}96\text{ s}" /> verkürzt jeden Flug um den Faktor <InlineMath math="0{,}64" /> und **überträgt das Höhenverhältnis auf die Zeit**.
+- <InlineMath math="1{,}64\text{ s}" /> hört beim zweiten Aufprall auf, nach nur einem Flug.
 - <InlineMath math="1{,}54\text{ s}" /> zählt jeden Flug nur in eine Richtung, hinauf, aber nicht wieder hinunter.
+
+# Antwort
+
+Der Ball trifft **<InlineMath math="2{,}45\text{ s}" /> nach dem Loslassen** zum dritten Mal auf den Boden.

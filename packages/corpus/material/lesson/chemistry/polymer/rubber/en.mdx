@@ -1,0 +1,92 @@
+export const metadata = {
+  title: "Natural and Synthetic Rubber",
+  description:
+    "Trace natural rubber from latex and isoprene, control coagulation with acid and ammonia, harden rubber by vulcanisation, and compare synthetic rubbers.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Polymer",
+};
+
+## Latex from Rubber Trees
+
+Tapped straight from the bark of *Hevea brasiliensis*, **natural rubber** arrives as milky **latex**, a polymer of isoprene (<InlineMath math="\mathrm{C_5H_8}" />). Raw rubber turns soft and sticky in tropical heat, yet a controlled sequence of acid coagulation and sulfur heating converts it into tough car tyres.
+
+Natural rubber is **an addition polymer** of isoprene, 2-methylbuta-1,3-diene. One of its two double bonds opens to join the chain, and the other stays inside every repeating unit:
+
+<BlockMath math="n\,\mathrm{CH_2{=}C(CH_3){-}CH{=}CH_2} \rightarrow \mathrm{-[CH_2{-}C(CH_3){=}CH{-}CH_2]_n-}" />
+
+Those remaining double bonds are where sulfur attacks later during vulcanisation.
+
+## Coagulation of Latex
+
+Whether latex stays liquid or turns solid depends on **the charge on its rubber particles**, so the two chemicals added on a plantation push the latex in opposite directions.
+
+### Acid Coagulates Latex
+
+Fresh latex stays liquid because every microscopic rubber particle is wrapped in a **negatively charged protein membrane**. Like charges repel, keeping the rubber particles suspended apart in water.
+
+Adding an acid such as ethanoic acid introduces <InlineMath math="\mathrm{H^+}" /> ions that neutralise those negative membranes, letting particles collide, rupture, and clump together as **coagulated rubber**. Left standing in warm air, bacteria naturally digest sugars in latex into lactic acid, causing slow spontaneous coagulation.
+
+### Ammonia Keeps It Liquid
+
+To keep freshly tapped latex liquid during transport, farmers stir in **ammonia solution**. Many learners accidentally swap the roles of acid and ammonia, so anchor the chemistry through ions: ammonia is an alkali whose <InlineMath math="\mathrm{OH^-}" /> ions neutralise bacterial acid before it can touch the protein membranes.
+
+> Acid neutralises the negative protein membranes so rubber particles collide and coagulate, whereas ammonia neutralises acid to keep latex liquid.
+
+## Vulcanisation
+
+Even after coagulation, unvulcanised rubber remains weak because its long polyisoprene chains easily slide past one another under tension and fail to snap back. Heating natural rubber with sulfur triggers **vulcanisation**: sulfur atoms react across carbon double bonds to build strong **sulfur cross-links** between adjacent chains.
+
+| Property | Unvulcanised rubber | Vulcanised rubber |
+| :--- | :--- | :--- |
+| Elasticity | Less elastic, stays stretched | More elastic, returns to its shape |
+| Strength | Weak and soft | Stronger and harder |
+| Heat resistance | Turns sticky when hot | Resists heat |
+| Resistance to oxidation | Oxidises easily | More resistant |
+
+Toggle between unvulcanised latex and vulcanised rubber below, then drag the stretch slider to observe how sulfur bridges control chain movement.
+
+<RubberVulcanizationLab
+  title={<>Sulfur Crosslinks and Rubber Elasticity</>}
+  description={
+    <>
+      Compare uncrosslinked polyisoprene chains in natural latex with
+      sulfur-bridged chains in vulcanised rubber under increasing tension.
+    </>
+  }
+  states={["naturalLatex", "vulcanisedRubber"]}
+  stretch={{ min: 0, max: 100, value: 40 }}
+  labels={{
+    state: "Rubber state",
+    states: {
+      naturalLatex: {
+        name: "Unvulcanised rubber",
+        elasticityNote: <>Chains slip permanently past each other under tension.</>,
+        heatNote: <>Softens and turns sticky when warmed.</>,
+      },
+      vulcanisedRubber: {
+        name: "Vulcanised rubber",
+        elasticityNote: <>Sulfur cross-links snap chains back when tension ends.</>,
+        heatNote: <>Stays tough and resists softening at high heat.</>,
+      },
+    },
+    parts: {
+      isopreneChain: "Polyisoprene chain",
+      sulfurCrosslink: "Sulfur cross-link (-S-S-)",
+      doubleBond: "Carbon double bond",
+      tensionArrow: "Applied stretch",
+    },
+    stretch: "Applied stretch (%)",
+    elasticityNote: <>Elastic behaviour</>,
+    heatNote: <>Heat resistance</>,
+    view: "3D rubber vulcanisation chain bundle",
+  }}
+/>
+
+Watch how the sulfur bridges act like microscopic springs: rather than softening the rubber, vulcanisation locks chains against permanent slipping while giving tyres the strength and heat resistance needed on hot roads.
+
+## Synthetic Rubber
+
+**Synthetic rubbers** such as neoprene push durability further by resisting oil in fuel hoses and wetsuits.
+
+Neoprene is made from chloroprene, and styrene butadiene rubber, the main rubber in car tyres, is a **copolymer** of two different monomers. Both are made from crude oil, so their properties can be tuned, but neither comes from a renewable source like latex.

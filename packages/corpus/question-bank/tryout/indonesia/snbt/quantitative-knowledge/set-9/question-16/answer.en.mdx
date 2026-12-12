@@ -1,6 +1,22 @@
+# Given
+
+The function <InlineMath math="f" /> is **linear** and satisfies the composition below for **every** real number <InlineMath math="x" />.
+
+<BlockMath math="f\big(f(x)\big)=4x+9" />
+
+The formula for <InlineMath math="f" /> itself is not given.
+
+# Asked
+
+The sum of all possible values of <InlineMath math="f(3)" />.
+
+# Solution
+
+> The coefficient <InlineMath math="a" /> comes from <InlineMath math="a^2=4" />, and its negative root often gets dropped even though it also gives a valid function.
+
 The words "all possible values" signal that **more than one function** might satisfy the condition. The plan: write <InlineMath math="f(x)=ax+b" />, build the composition, match coefficients, find every possible function, then add up the values of <InlineMath math="f(3)" /> from all of them.
 
-# Building the composition
+## Building the composition
 
 This composition means **feeding the output <InlineMath math="f(x)" /> back into <InlineMath math="f" />**.
 
@@ -9,16 +25,22 @@ f\big(f(x)\big)&=a(ax+b)+b\\
 &=a^2x+ab+b
 \end{aligned}" />
 
-# Matching coefficients
+## Matching coefficients
 
-Two linear expressions are equal for every <InlineMath math="x" /> **only if their <InlineMath math="x" /> coefficients and their constants match**. So <InlineMath math="a^2=4" /> and <InlineMath math="ab+b=b(a+1)=9" />. The equation <InlineMath math="a^2=4" /> has two solutions, <InlineMath math="a=2" /> and <InlineMath math="a=-2" />, and **you have to check both**.
+Two linear expressions are equal for every <InlineMath math="x" /> **only if their <InlineMath math="x" /> coefficients and their constants match**. So both of these conditions must hold.
+
+<BlockMath math="a^2=4\qquad b(a+1)=9" />
+
+The equation <InlineMath math="a^2=4" /> has two solutions, <InlineMath math="a=2" /> and <InlineMath math="a=-2" />, and **you have to check both**.
 
 <BlockMath math="\begin{aligned}
 a=2&\;\Longrightarrow\;3b=9,\ b=3,\ f(x)=2x+3\\
 a=-2&\;\Longrightarrow\;-b=9,\ b=-9,\ f(x)=-2x-9
 \end{aligned}" />
 
-# Checking both functions
+## Checking both functions
+
+Plug each function into itself and make sure the result comes back as <InlineMath math="4x+9" />.
 
 <BlockMath math="\begin{aligned}
 2(2x+3)+3&=4x+9\\
@@ -27,14 +49,16 @@ a=-2&\;\Longrightarrow\;-b=9,\ b=-9,\ f(x)=-2x-9
 
 **Both work**, so both count.
 
-# Adding the values of f at three
+## Adding the values of f at three
+
+Put <InlineMath math="x=3" /> into both functions and add the two results.
 
 <BlockMath math="\begin{aligned}
 f(3)&=2\cdot3+3=9\quad\text{or}\quad f(3)=-2\cdot3-9=-15\\
 9+(-15)&=-6
 \end{aligned}" />
 
-Graphing both functions shows the two values. Both lines satisfy <InlineMath math="f\big(f(x)\big)=4x+9" />, and **the vertical line <InlineMath math="x=3" />** cuts them at two different heights, <InlineMath math="9" /> and <InlineMath math="-15" />.
+Graphing both functions shows the two values.
 
 <MathVisual
   title={<>Two linear functions that satisfy <InlineMath math="f\big(f(x)\big)=4x+9" /></>}
@@ -65,11 +89,15 @@ Graphing both functions shows the two values. Both lines satisfy <InlineMath mat
   }}
 />
 
-# The tempting wrong options
+Both lines satisfy <InlineMath math="f\big(f(x)\big)=4x+9" />, and **the vertical line <InlineMath math="x=3" />** cuts them at two different heights, <InlineMath math="9" /> and <InlineMath math="-15" />. Those two crossing points are the values you add.
+
+## The tempting wrong options
 
 - <InlineMath math="9" /> uses only <InlineMath math="a=2" /> and **loses the case <InlineMath math="a=-2" />**.
-- <InlineMath math="6" /> reuses <InlineMath math="b=3" /> for <InlineMath math="a=-2" />, so <InlineMath math="f(3)=-3" />. But <InlineMath math="-2(-2x+3)+3=4x-3" />, not <InlineMath math="4x+9" />.
-- <InlineMath math="12" /> has a sign error in <InlineMath math="b" /> and uses <InlineMath math="f(x)=-2x+9" /> with <InlineMath math="f(3)=3" />. That function gives <InlineMath math="-2(-2x+9)+9=4x-9" />.
-- <InlineMath math="21" /> computes <InlineMath math="f\big(f(3)\big)=4\cdot3+9" />, not <InlineMath math="f(3)" />.
+- <InlineMath math="6" /> reuses <InlineMath math="b=3" /> for <InlineMath math="a=-2" />, so <InlineMath math="f(3)=-3" />. But the function <InlineMath math="-2x+3" /> composes to <InlineMath math="4x-3" />, not <InlineMath math="4x+9" />.
+- <InlineMath math="12" /> has a sign error in <InlineMath math="b" /> and uses <InlineMath math="f(x)=-2x+9" /> with <InlineMath math="f(3)=3" />. That function composes to <InlineMath math="4x-9" />.
+- <InlineMath math="21" /> computes <InlineMath math="f\big(f(3)\big)" />, which is <InlineMath math="4\cdot3+9=21" />, not <InlineMath math="f(3)" />.
 
-So the sum of all possible values of <InlineMath math="f(3)" /> is <InlineMath math="-6" />.
+# Answer
+
+**The two possible functions give <InlineMath math="f(3)=9" /> and <InlineMath math="f(3)=-15" />, so the sum of all possible values of <InlineMath math="f(3)" /> is <InlineMath math="-6" />**.

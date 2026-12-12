@@ -1,0 +1,169 @@
+export const metadata = {
+  title: "Ausgewogene Ernährung und Energie",
+  description:
+    "Ordne sieben Nährstoffgruppen ihren Aufgaben zu, addiere die Energie einer Mahlzeit, miss den Energiegehalt im Kalorimeter und berechne den Körpermasseindex.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Ernährung und menschliches Verdauungssystem",
+};
+
+## Sieben Nährstoffgruppen
+
+Ein Teller mit Reis, Ei, Erdnüssen, Fisch und Gurke liefert vieles auf einmal. Eine **ausgewogene Ernährung** enthält alle sieben Nährstoffgruppen in der richtigen Menge, und jede Gruppe hat im Körper ihre eigene Aufgabe:
+
+| Gruppe | Hauptaufgabe | Beispiele |
+| :--- | :--- | :--- |
+| Kohlenhydrate | Wichtigste Energiequelle | Reis, Brot, Kartoffeln |
+| Proteine | Wachstum und Reparatur von Zellen, Enzyme | Eier, Fisch, Bohnen |
+| Fette | Energiespeicher, Wärmeschutz, Zellmembranen | Speiseöl, Butter, Nüsse |
+| Vitamine | Unterstützen Reaktionen, etwa Vitamin C für gesundes Zahnfleisch | Obst, Gemüse |
+| Mineralstoffe | Eisen für Hämoglobin, Calcium für Knochen und Zähne | Spinat, Milch, kleine Fische |
+| Ballaststoffe | Geben Volumen, damit Nahrung durch den Darm wandert | Gemüse, Vollkorn |
+| Wasser | Lösungsmittel, Transport und Kühlung | Getränke, Obst, Suppe |
+
+Kohlenhydrate, Proteine und Fette sind große Moleküle, die die Darmwand nicht passieren können. Die **Verdauung** zerlegt sie in kleine lösliche Moleküle wie Glucose, Aminosäuren, Fettsäuren und Glycerin, die der Körper aufnehmen kann.
+
+Wie Nahrung zerlegt und aufgenommen wird, steht bei [Verdauung und Aufnahme](/de/faecher/biologie/verdauungssystem/verdauung-und-aufnahme), die Enzyme dahinter bei [wie Enzyme arbeiten](/de/faecher/biologie/verdauungssystem/wie-enzyme-arbeiten).
+
+## Energie pro Gramm
+
+Kohlenhydrate, Proteine und Fette setzen bei der Zellatmung Energie frei, aber **nicht gleich viel pro Gramm**. Das Diagramm unten vergleicht je ein Gramm.
+
+<BarChart
+  title={<>Energiegehalt je Gramm Nährstoff</>}
+  description={
+    <>
+      Freigesetzte Energie von einem Gramm Kohlenhydrat, Protein und Fett in
+      Kilojoule.
+    </>
+  }
+  yAxisLabel="Energiegehalt (kJ g⁻¹)"
+  data={[
+    { name: "Kohlenhydrat", value: 17 },
+    { name: "Protein", value: 17 },
+    { name: "Fett", value: 37 },
+  ]}
+  chartConfig={{ value: { label: "Energiegehalt", colors: { light: ["var(--chart-2)"], dark: ["var(--chart-2)"] } } }}
+/>
+
+Fett liefert etwa <InlineMath math="37\ \text{kJ}" /> pro Gramm, mehr als doppelt so viel wie die <InlineMath math="17\ \text{kJ}" /> aus Kohlenhydrat oder Protein. Für die Energie einer Mahlzeit multiplizierst du jede Masse mit ihrem Energiewert und addierst. Eine Mahlzeit mit <InlineMath math="60\ \text{g}" /> Kohlenhydrat, <InlineMath math="20\ \text{g}" /> Protein und <InlineMath math="15\ \text{g}" /> Fett liefert:
+
+<BlockMath math="E = 60 \times 17 + 20 \times 17 + 15 \times 37 = 1915\ \text{kJ}" />
+
+Das Fett macht nur ein Sechstel der Masse aus, liefert aber **fast ein Drittel der Energie**.
+
+> Fett speichert pro Gramm mehr als doppelt so viel Energie wie Kohlenhydrate oder Proteine, deshalb bringt schon wenig Fett viel Energie in eine Mahlzeit.
+
+## Energie im Kalorimeter
+
+Den Energiegehalt von Nahrung misst du, indem du sie unter Wasser verbrennst. Ein einfaches **Kalorimeter** ist ein Reagenzglas mit Wasser über einer brennenden Probe, dazu ein Thermometer, das die Erwärmung des Wassers anzeigt.
+
+### Nahrung erwärmt Wasser
+
+Die vom Wasser aufgenommene Wärme und der **Energiegehalt** der Nahrung sind:
+
+<BlockMath math="Q = m c \Delta\theta, \qquad \text{Energiegehalt} = \frac{Q}{m_{\text{Nahrung}}}" />
+
+Dabei ist <InlineMath math="m" /> die Masse des Wassers, <InlineMath math="c" /> seine spezifische Wärmekapazität von <InlineMath math="4{,}2\ \text{J g}^{-1}\,{}^\circ\text{C}^{-1}" /> und <InlineMath math="\Delta\theta" /> die Erwärmung. Verbrennt <InlineMath math="1{,}0\ \text{g}" /> Erdnuss, erwärmen sich <InlineMath math="20\ \text{g}" /> Wasser um <InlineMath math="30^\circ\text{C}" />:
+
+<BlockMath math="Q = 20 \times 4{,}2 \times 30 = 2520\ \text{J} = 2{,}52\ \text{kJ}" />
+
+Die Erdnuss liefert also etwa <InlineMath math="2{,}52\ \text{kJ}" /> pro Gramm. **Wiederhole die Messung** mit anderen Massen, um zu prüfen, ob das Ergebnis stabil bleibt.
+
+### Wärmeverluste
+
+Das Streudiagramm unten zeigt die Erwärmung gegen die Masse der Erdnuss für fünf Messungen mit gleich viel Wasser. Vergleiche den Verlauf mit dem wahren Energiegehalt von Erdnüssen.
+
+<ScatterDiagram
+  title={<>Temperaturanstieg des Wassers gegen die Masse der Erdnuss</>}
+  description={
+    <>
+      Jeder Punkt ist eine Verbrennung unter <InlineMath math="20\ \text{cm}^3" />{" "}
+      Wasser. Wärmeverluste an Luft und Glas lassen einfache Kalorimeter zu
+      niedrige Werte liefern.
+    </>
+  }
+  xAxisLabel="Masse der Erdnuss (g)"
+  yAxisLabel="Temperaturanstieg (°C)"
+  calculateRegressionLine
+  datasets={[
+    {
+      name: "Erdnuss",
+      color: "var(--chart-1)",
+      points: [
+        { x: 0.2, y: 6.1 },
+        { x: 0.4, y: 11.8 },
+        { x: 0.6, y: 18.2 },
+        { x: 0.8, y: 23.9 },
+        { x: 1.0, y: 30.0 },
+      ],
+    },
+  ]}
+/>
+
+Die Punkte steigen fast proportional zur Masse, die Methode ist also stimmig. Doch Erdnüsse enthalten tatsächlich etwa <InlineMath math="24\ \text{kJ}" /> pro Gramm, fast zehnmal so viel. Der Großteil der Wärme **entweicht an Luft und Glas**, und ein Teil der Erdnuss verbrennt nicht vollständig.
+
+## Körpermasseindex
+
+Der **Körpermasseindex**, kurz BMI, prüft, ob die Masse eines Menschen zu seiner Größe passt. Teile die Masse in Kilogramm durch das Quadrat der Größe in Metern:
+
+<BlockMath math="\text{BMI} = \frac{\text{Masse in kg}}{(\text{Größe in m})^2}" />
+
+Für Erwachsene gilt ein BMI von <InlineMath math="18{,}5" /> bis <InlineMath math="25" /> als gesund. Stelle im Diagramm unten eine Größe und einen BMI ein und vergleiche die passende Masse mit den beiden Bezugslinien.
+
+<MathVisual
+  title={<>Körpermasse für jede Größe bei einem bestimmten BMI</>}
+  description={
+    <>
+      Größe über <InlineMath math="140\ \text{cm}" /> gegen Körpermasse beim BMI{" "}
+      <InlineMath math="b" /> zwischen den Richtwerten{" "}
+      <InlineMath math="18{,}5" /> und <InlineMath math="25" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 6.8 }, y: { min: 0, max: 7.2 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "b", min: 15, max: 35, value: 22, step: 0.5, label: "b" },
+      { name: "h", min: 14, max: 20, value: 16, step: 0.1, label: "h" },
+    ],
+    objects: [
+      { id: "chosen", kind: "function", appearance: "primary", formula: "b (x + 14)^2/2000", domain: { min: 0, max: 6 } },
+      { id: "under", kind: "function", appearance: "reference", formula: "18.5(x + 14)^2/2000", domain: { min: 0, max: 6 } },
+      { id: "over", kind: "function", appearance: "reference", formula: "25(x + 14)^2/2000", domain: { min: 0, max: 6 } },
+      { id: "now", kind: "marker", x: "h - 14", y: "b h^2/2000", appearance: "warning" },
+    ],
+    labels: [
+      { key: "tag-under", objectId: "under", at: { x: 6, y: 3.7 }, placement: "right" },
+      { key: "tag-over", objectId: "over", at: { x: 6, y: 5 }, placement: "right" },
+    ],
+    readouts: [
+      { key: "mass", formula: "b h^2/100" },
+    ],
+  }}
+  labels={{
+    "tag-under": <InlineMath math="18{,}5" />,
+    "tag-over": <InlineMath math="25" />,
+    b: <>Körpermasseindex <InlineMath math="b" /></>,
+    h: <>Größe <InlineMath math="h" /> in Dezimetern</>,
+    mass: <>Körpermasse in Kilogramm</>,
+  }}
+/>
+
+Ein <InlineMath math="1{,}60\ \text{m}" /> großer Schüler mit <InlineMath math="72\ \text{kg}" /> hat einen BMI von:
+
+<BlockMath math="\text{BMI} = \frac{72}{1{,}60^2} = \frac{72}{2{,}56} \approx 28{,}1" />
+
+Das liegt über dem gesunden Bereich, der Schüler ist also **übergewichtig**. Bei Jugendlichen vergleichen Ärzte den BMI mit Wachstumskurven für Alter und Geschlecht, nimm den Bereich für Erwachsene also nur als grobe Orientierung.
+
+## Fehlernährung und Gesundheit
+
+**Fehlernährung** bedeutet, zu viel oder zu wenig von einem oder mehreren Nährstoffen zu essen, nicht nur zu hungern. Jedes Ungleichgewicht hat eigene Folgen:
+
+- Zu viel Energie über viele Monate wird als Fett gespeichert und führt zu **Adipositas**, die das Risiko für Herzkrankheiten und Diabetes erhöht.
+- Zu wenig Protein verursacht bei kleinen Kindern **Kwashiorkor** mit geschwollenem Bauch und langsamem Wachstum.
+- Zu wenig Ballaststoffe bremsen die Nahrung im Darm und führen zu **Verstopfung**.
+- Zu wenig Vitamin C verursacht Skorbut, zu wenig Vitamin D oder Calcium führt zu Rachitis.
+
+Unregelmäßige Mahlzeiten können außerdem eine **Gastritis** begünstigen, eine Entzündung der Magenschleimhaut, weil der Magen auch leer weiter Säure abgibt.

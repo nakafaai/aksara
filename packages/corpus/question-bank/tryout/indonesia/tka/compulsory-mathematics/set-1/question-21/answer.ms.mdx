@@ -1,8 +1,26 @@
-# Kedudukan median selepas data bertambah
+# Diberi
+
+Daripada <InlineMath math="80" /> panggilan, kelas <InlineMath math="0\le t<5" /> mengandungi <InlineMath math="6" /> panggilan dan kelas <InlineMath math="5\le t<10" /> mengandungi <InlineMath math="22" />, manakala bakinya sekurang-kurangnya <InlineMath math="10" /> minit. Ada <InlineMath math="k" /> panggilan tambahan yang **semuanya kurang daripada <InlineMath math="5" /> minit**. **Median dianggar pada data ke-<InlineMath math="\frac{n}{2}" />**, dengan panggilan dalam setiap kelas dianggap tersebar sekata.
+
+# Ditanya
+
+Nilai <InlineMath math="k" /> terkecil supaya anggaran median kurang daripada <InlineMath math="10" /> minit.
+
+# Penyelesaian
+
+> Median yang jatuh tepat pada sempadan kelas sama dengan nilai sempadan itu, jadi syarat kurang daripada yang ketat menuntut kedudukan median berada sebelum sempadan, bukan tepat pada sempadan.
+
+Bayangkan semua pemanggil beratur mengikut lama panggilan, dan median ialah orang di tengah barisan. Setiap panggilan pendek baharu menambah seorang di hadapan barisan, tetapi titik tengah barisan hanya beralih setengah langkah. **Oleh itu panggilan pendek lama-kelamaan memintas titik tengah**, dan tugasmu mencari bilakah tepatnya.
+
+## Kedudukan median selepas data bertambah
 
 Soalan ini mahu tahu berapa panggilan pendek yang perlu ditambah supaya anggaran median turun di bawah <InlineMath math="10" /> minit. Dua perkara berubah apabila <InlineMath math="k" /> panggilan ditambah: **bilangan data <InlineMath math="n" /> bertambah, jadi kedudukan median turut beralih**, dan bilangan panggilan di bawah <InlineMath math="10" /> minit juga bertambah.
 
-Menurut bacaan, median dianggar pada data ke-<InlineMath math="\frac{n}{2}" />, dan panggilan dalam setiap kelas dianggap tersebar sekata. Panggilan yang kurang daripada <InlineMath math="10" /> minit berada dalam kelas <InlineMath math="0\le t<5" /> dan <InlineMath math="5\le t<10" />, jadi bilangannya <InlineMath math="(6+k)+22=28+k" />. Data ke-<InlineMath math="(28+k)" /> terletak tepat di hujung kelas <InlineMath math="5\le t<10" />, iaitu pada <InlineMath math="10" /> minit. Jadi anggaran median kurang daripada <InlineMath math="10" /> tepat apabila kedudukan median berada **sebelum** data ke-<InlineMath math="(28+k)" />.
+Menurut bacaan, median dianggar pada data ke-<InlineMath math="\frac{n}{2}" />, dan panggilan dalam setiap kelas dianggap tersebar sekata. Panggilan yang kurang daripada <InlineMath math="10" /> minit berada dalam kelas <InlineMath math="0\le t<5" /> dan <InlineMath math="5\le t<10" />, jadi bilangannya ialah jumlah kedua-dua kelas itu.
+
+<BlockMath math="(6+k)+22=28+k" />
+
+Data ke-<InlineMath math="(28+k)" /> terletak tepat di hujung kelas <InlineMath math="5\le t<10" />, iaitu pada <InlineMath math="10" /> minit. Jadi anggaran median kurang daripada <InlineMath math="10" /> tepat apabila kedudukan median berada **sebelum** data ke-<InlineMath math="(28+k)" />.
 
 <BlockMath math="\begin{aligned}
 n&=80+k,\qquad\text{kedudukan median}=\frac{80+k}{2} \\
@@ -45,7 +63,9 @@ Lukis kedua-dua belah ketaksamaan sebagai garis terhadap <InlineMath math="k" />
   }}
 />
 
-# Menyemak hadnya
+Titik persilangan <InlineMath math="(24,\ 52)" /> ialah saat kedudukan median jatuh tepat di hujung kelas <InlineMath math="5\le t<10" />, iaitu tepat <InlineMath math="10" /> minit. **Hanya di kanan titik persilangan garis panggilan pendek memintas kedudukan median**, jadi <InlineMath math="k" /> mesti lebih daripada <InlineMath math="24" />.
+
+## Menyemak hadnya
 
 Ketaksamaan ini **ketat**, jadi <InlineMath math="k=24" /> belum memenuhi syarat. Kira kedua-dua nilai di sekitar had dengan rumus anggaran median dalam kelas <InlineMath math="5\le t<10" />. Sebelum kelas itu ada <InlineMath math="6+k" /> panggilan.
 
@@ -58,7 +78,7 @@ Untuk <InlineMath math="k=24" />, anggarannya tepat <InlineMath math="10" /> min
 
 Semak dengan cara membilang. Anggaran median di bawah <InlineMath math="10" /> bermakna lebih daripada separuh panggilan kurang daripada <InlineMath math="10" /> minit. Untuk <InlineMath math="k=25" /> ada <InlineMath math="53" /> panggilan sebegitu daripada <InlineMath math="105" />, dan <InlineMath math="53>52.5" />. Untuk <InlineMath math="k=24" /> ada <InlineMath math="52" /> daripada <InlineMath math="104" />, tepat separuh.
 
-# Mengapa pilihan lain salah
+## Perangkap kedudukan median yang dianggap tetap
 
 Setiap pilihan yang salah terlupa salah satu daripada dua perubahan tadi, atau tersilap membaca hadnya. **Kedudukan median dan tanda kurang daripada** ialah dua perkara yang menentukan jawapan.
 
@@ -67,4 +87,6 @@ Setiap pilihan yang salah terlupa salah satu daripada dua perubahan tadi, atau t
 - <InlineMath math="24" /> menjadikan anggaran median tepat <InlineMath math="10" /> minit. Nilai itu tidak kurang daripada <InlineMath math="10" />.
 - <InlineMath math="53" /> muncul apabila hanya panggilan baharu dibandingkan dengan <InlineMath math="52" /> panggilan yang sekurang-kurangnya <InlineMath math="10" /> minit. Sebanyak <InlineMath math="28" /> panggilan lama yang sudah kurang daripada <InlineMath math="10" /> minit terlupa dikira.
 
-Jadi, nilai <InlineMath math="k" /> yang terkecil ialah <InlineMath math="25" />.
+# Jawapan
+
+**Nilai <InlineMath math="k" /> terkecil ialah <InlineMath math="25" />**, kerana <InlineMath math="k=24" /> menjadikan anggaran median tepat <InlineMath math="10" /> minit, manakala <InlineMath math="k=25" /> menurunkannya kepada lebih kurang <InlineMath math="9.89" /> minit.

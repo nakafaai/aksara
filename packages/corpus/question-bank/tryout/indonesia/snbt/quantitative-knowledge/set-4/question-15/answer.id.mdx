@@ -1,14 +1,32 @@
+# Diketahui
+
+Sebanyak <InlineMath math="17" /> permen identik dibagikan **seluruhnya** kepada <InlineMath math="4" /> anak: si sulung, anak kedua, anak ketiga, dan si bungsu.
+
+Syaratnya ada tiga: setiap anak **paling sedikit <InlineMath math="2" />** permen, si bungsu **paling banyak <InlineMath math="4" />** permen, dan si sulung **lebih banyak daripada si bungsu**.
+
+# Ditanyakan
+
+Banyak cara membagikan permen itu.
+
+# Penyelesaian
+
+> Syarat yang membandingkan dua anak tidak bisa langsung dimasukkan ke bintang dan sekat. Kunci dulu jatah salah satu anak, maka syarat itu berubah menjadi jatah minimal biasa.
+
 Kamu menghitung cara membagi permen identik dengan tiga syarat sekaligus. Syarat si sulung bergantung pada jatah si bungsu, jadi rencananya: **pecah menjadi kasus menurut jatah si bungsu**, hitung setiap kasus dengan metode bintang dan sekat, lalu jumlahkan.
 
-# Metode bintang dan sekat
+## Metode bintang dan sekat
 
 Membagi <InlineMath math="N" /> permen identik kepada <InlineMath math="3" /> anak, tanpa syarat minimal, sama dengan menyusun <InlineMath math="N" /> bintang dan <InlineMath math="2" /> sekat dalam satu baris. Bintang sebelum sekat pertama milik anak pertama, di antara sekat milik anak kedua, dan sesudah sekat kedua milik anak ketiga. Banyak susunannya adalah **memilih posisi <InlineMath math="2" /> sekat dari <InlineMath math="N+2" /> tempat**, yaitu <InlineMath math="\binom{N+2}{2}" />.
 
 Jika ada jatah minimal, berikan dulu jatah minimal itu, lalu bagikan sisanya tanpa syarat.
 
-# Kasus menurut jatah si bungsu
+## Kasus menurut jatah si bungsu
 
-Si bungsu mendapat <InlineMath math="y" /> permen dengan <InlineMath math="2\le y\le4" />. Si sulung harus mendapat **lebih banyak dari <InlineMath math="y" />**, jadi minimal <InlineMath math="y+1" />. Anak kedua dan ketiga minimal <InlineMath math="2" />. Setelah jatah minimal diberikan, sisa permen untuk ketiga anak itu adalah <InlineMath math="N=17-y-(y+1)-2-2=12-2y" />.
+Si bungsu mendapat <InlineMath math="y" /> permen dengan <InlineMath math="2\le y\le4" />. Si sulung harus mendapat **lebih banyak dari <InlineMath math="y" />**, jadi minimal <InlineMath math="y+1" />. Anak kedua dan ketiga minimal <InlineMath math="2" />. Setelah jatah minimal diberikan, sisa permen untuk ketiga anak itu dihitung seperti berikut.
+
+<BlockMath math="N=17-y-(y+1)-2-2=12-2y" />
+
+Masukkan ketiga nilai <InlineMath math="y" /> ke sisa itu, lalu hitung setiap kasus dengan bintang dan sekat.
 
 <BlockMath math="\begin{aligned}
 y=2:\quad N=8,&\quad\binom{10}{2}=45\\
@@ -31,9 +49,11 @@ Grafik berikut membandingkan setiap kasus dengan dan tanpa syarat si sulung. Sya
   valueLabel="Banyak cara"
 />
 
-Coba cek kasus <InlineMath math="y=4" /> dengan cara lain. Si sulung minimal <InlineMath math="5" />, dua anak tengah minimal <InlineMath math="2" />, dan jumlah ketiganya <InlineMath math="13" />. Sisa <InlineMath math="4" /> permen dibagi bebas ke <InlineMath math="3" /> anak memberi <InlineMath math="15" /> cara, sama dengan hitungan di atas. Tanpa syarat si sulung, total ketiga kasus adalah <InlineMath math="55+45+36=136" />, jadi <InlineMath math="88" /> memang lebih kecil, sesuai harapan.
+Pada grafik, selisih tiap pasangan batang tumbuh dari <InlineMath math="10" /> menjadi <InlineMath math="17" /> lalu <InlineMath math="21" /> cara. Tanpa syarat si sulung, batang kanan berjumlah <InlineMath math="136" />, jadi **syarat itu membuang <InlineMath math="48" /> cara** dan menyisakan <InlineMath math="88" />.
 
-# Pilihan yang menjebak
+Coba cek kasus <InlineMath math="y=4" /> dengan cara lain. Si sulung minimal <InlineMath math="5" />, dua anak tengah minimal <InlineMath math="2" />, dan jumlah ketiganya <InlineMath math="13" />. Sisa <InlineMath math="4" /> permen dibagi bebas ke <InlineMath math="3" /> anak memberi <InlineMath math="15" /> cara, sama dengan hitungan di atas.
+
+## Pilihan yang menjebak
 
 Setiap pilihan lain muncul karena **satu syarat dibaca terlalu longgar atau terlalu ketat**.
 
@@ -42,4 +62,6 @@ Setiap pilihan lain muncul karena **satu syarat dibaca terlalu longgar atau terl
 - <InlineMath math="95" /> muncul jika batas paling banyak <InlineMath math="4" /> untuk si bungsu diabaikan, sehingga kasus <InlineMath math="y=5" /> dan <InlineMath math="y=6" /> ikut terhitung.
 - <InlineMath math="73" /> muncul jika paling banyak <InlineMath math="4" /> dibaca sebagai kurang dari <InlineMath math="4" />, sehingga kasus <InlineMath math="y=4" /> hilang.
 
-Jadi, banyak cara membagikan permen itu adalah <InlineMath math="88" />.
+# Jawaban
+
+**Ada <InlineMath math="88" /> cara membagikan <InlineMath math="17" /> permen itu kepada keempat anak**.

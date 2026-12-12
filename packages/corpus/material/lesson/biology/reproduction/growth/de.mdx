@@ -1,0 +1,166 @@
+export const metadata = {
+  title: "Wachstumskurven bei Mensch und Insekt",
+  description:
+    "Miss Wachstum mit der passenden Größe, lies die Phasen einer sigmoiden Kurve, vergleiche Wachstumsschübe und erkläre das treppenförmige Wachstum von Insekten.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-20",
+  subject: "Geschlechtliche Fortpflanzung, Entwicklung und Wachstum bei Mensch und Tier",
+};
+
+## Wachstum messen
+
+Du bist heute größer als mit fünf Jahren und wirst nie wieder so klein. **Wachstum** ist eine bleibende, nicht umkehrbare Zunahme von Zellzahl, Größe, Volumen und Masse, während sich Zellen zugleich zu Typen wie Muskel- und Nervenzellen **differenzieren und spezialisieren**.
+
+> Ein Mensch mit Innenskelett wächst gleichmäßig, am schnellsten als Säugling und noch einmal in der Pubertät, während ein Insekt in seinem starren Außenskelett bei jeder Häutung sprunghaft wächst, deshalb verrät die Form einer Wachstumskurve, wie ein Körper gebaut ist.
+
+Das Wort **nicht umkehrbar** ist wichtig. Trinkst du einen Liter Wasser, steigt deine Masse für kurze Zeit um etwa ein Kilogramm, aber das ist kein Wachstum, weil das Wasser den Körper wieder verlässt. Um Wachstum zu messen, wählst du deshalb ein Merkmal, das du immer wieder messen kannst. Ein solches Merkmal heißt **Wachstumsparameter**:
+
+| Parameter | Vorteil | Nachteil |
+| :--- | :--- | :--- |
+| Größe oder Länge | Leicht zu messen, ohne dem Lebewesen zu schaden | Zeigt nicht, ob Breite oder Masse zunehmen |
+| Frischmasse | Leicht zu wiegen, solange das Lebewesen lebt | Schwankt mit dem getrunkenen Wasser und der Nahrung im Darm |
+| Trockenmasse | Am genauesten, weil alles Wasser entfernt ist | Das Lebewesen muss getrocknet werden und stirbt dabei |
+
+## Sigmoide Wachstumskurve
+
+Bei lebenden Menschen und Tieren misst man deshalb Größe und Frischmasse. Trägst du die Masse eines Tieres über seinem Alter für sein ganzes Leben auf, erhältst du eine S-förmige Kurve, die **sigmoide Wachstumskurve**. Verschiebe in diesem Diagramm das Alter und lies die Wachstumsgeschwindigkeit ab, also wie schnell sich die Masse ändert.
+
+<MathVisual
+  title={<>Sigmoide Wachstumskurve eines Tieres</>}
+  description={
+    <>
+      Körpermasse in Prozent der größten Masse über dem Alter in Prozent der
+      Lebensdauer. Verschiebe das Alter und lies Masse und
+      Wachstumsgeschwindigkeit ab.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 100 }, y: { min: 0, max: 110 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 0, max: 100, value: 18, step: 1, label: "a" },
+    ],
+    objects: [
+      { id: "mass", kind: "function", appearance: "primary", formula: "100/(1 + exp(-(x - 18)/3.5)) - 20/(1 + exp(-(x - 100)/6))", domain: { min: 0, max: 100 } },
+      { id: "now", kind: "marker", x: "a", y: "100/(1 + exp(-(a - 18)/3.5)) - 20/(1 + exp(-(a - 100)/6))", appearance: "warning" },
+    ],
+    labels: [
+      { key: "lag", objectId: "mass", at: { x: "4", y: "100/(1 + exp(-(4 - 18)/3.5)) - 20/(1 + exp(-(4 - 100)/6))" }, placement: "above" },
+      { key: "rapid", objectId: "mass", at: { x: "18", y: "100/(1 + exp(-(18 - 18)/3.5)) - 20/(1 + exp(-(18 - 100)/6))" }, placement: "right" },
+      { key: "slow", objectId: "mass", at: { x: "27", y: "100/(1 + exp(-(27 - 18)/3.5)) - 20/(1 + exp(-(27 - 100)/6))" }, placement: "below-right" },
+      { key: "mature", objectId: "mass", at: { x: "55", y: "100/(1 + exp(-(55 - 18)/3.5)) - 20/(1 + exp(-(55 - 100)/6))" }, placement: "above" },
+      { key: "ageing", objectId: "mass", at: { x: "88", y: "100/(1 + exp(-(88 - 18)/3.5)) - 20/(1 + exp(-(88 - 100)/6))" }, placement: "above" },
+      { key: "death", objectId: "mass", at: { x: "100", y: "100/(1 + exp(-(100 - 18)/3.5)) - 20/(1 + exp(-(100 - 100)/6))" }, placement: "below-left" },
+    ],
+    readouts: [
+      { key: "mass", formula: "100/(1 + exp(-(a - 18)/3.5)) - 20/(1 + exp(-(a - 100)/6))" },
+      { key: "rate", formula: "100exp(-(a - 18)/3.5)/(3.5(1 + exp(-(a - 18)/3.5))^2) - 20exp(-(a - 100)/6)/(6(1 + exp(-(a - 100)/6))^2)" },
+    ],
+  }}
+  labels={{
+    a: <>Alter in Prozent der Lebensdauer</>,
+    lag: <>Anlaufphase</>,
+    rapid: <>Schnelles Wachstum</>,
+    slow: <>Verlangsamtes Wachstum</>,
+    mature: <>Reife</>,
+    ageing: <>Altern</>,
+    death: <>Tod</>,
+    mass: <>Masse in Prozent der größten Masse</>,
+    rate: <>Wachstumsgeschwindigkeit in Prozent pro Prozent Lebensdauer</>,
+  }}
+/>
+
+Jeder Abschnitt der Kurve ist eine Phase, und die Wachstumsgeschwindigkeit zeigt dir, welche Phase gerade läuft:
+
+| Phase | Form der Kurve | Grund |
+| :--- | :--- | :--- |
+| Anlaufphase | Steigt langsam | Der Körper ist noch klein, also teilen sich erst wenige Zellen |
+| Phase des schnellen Wachstums | Am steilsten | Viele Zellen teilen sich schnell |
+| Phase des verlangsamten Wachstums | Wird flacher | Die Wachstumsgeschwindigkeit sinkt, wenn sich der Körper der Größe eines erwachsenen Tieres nähert |
+| Reifephase | Waagerecht | Es entstehen ungefähr so viele neue Zellen, wie absterben |
+| Alterungsphase | Fällt | Zellen sterben schneller ab, als sie ersetzt werden, also nimmt die Masse ab |
+| Tod | Kurve endet | Das Lebewesen stirbt |
+
+## Zwei Wachstumsschübe
+
+Die Kurve des Menschen hat **zwei Phasen schnellen Wachstums**, im Säuglingsalter und in der Pubertät. Vergleiche echte Daten für Jungen: mittlere Länge <InlineMath math="49{,}9\text{ cm}" /> bei der Geburt und <InlineMath math="75{,}7\text{ cm}" /> mit <InlineMath math="12" /> Monaten, gegenüber <InlineMath math="9{,}5\text{ cm}" /> pro Jahr um <InlineMath math="13{,}5" /> Jahre:
+
+<MathContainer>
+<BlockMath math="\text{erstes Jahr} = 75{,}7 - 49{,}9 = 25{,}8\text{ cm}" />
+<BlockMath math="\frac{25{,}8\text{ cm pro Jahr}}{9{,}5\text{ cm pro Jahr}} \approx 2{,}7" />
+</MathContainer>
+
+Ein Säugling wächst also fast dreimal so schnell wie ein Jugendlicher auf dem Höhepunkt der Pubertät. Prüf es auch mit Daten für Mädchen gegenüber einem Pubertätsgipfel von rund <InlineMath math="8{,}3\text{ cm}" /> pro Jahr:
+
+<MathContainer>
+<BlockMath math="\text{erstes Jahr} = 74{,}0 - 49{,}1 = 24{,}9\text{ cm}" />
+<BlockMath math="\frac{24{,}9\text{ cm pro Jahr}}{8{,}3\text{ cm pro Jahr}} = 3" />
+</MathContainer>
+
+Das Ergebnis ist dasselbe: **Das Säuglingsalter ist die schnellste Phase**.
+
+## Insekten wachsen in Stufen
+
+Insekten haben keine Knochen im Inneren. Ihre Stütze liegt außen, deshalb **kann ein Insekt nicht so wachsen wie du**, und seine Wachstumskurve sieht ganz anders aus als die glatte S-Kurve oben.
+
+### Häutung und Stadien
+
+Insekten wachsen ganz anders. Ihr Körper steckt in einem harten **Außenskelett** aus Chitin. Dieses Außenskelett kann sich nicht dehnen, wie eine Rüstung, die man nicht weiten kann. Deshalb muss das Insekt es abwerfen. Dieses Abwerfen heißt **Häutung** oder Ekdysis:
+
+1. Unter dem alten Außenskelett bildet sich ein neues, weiches.
+2. Das Insekt spannt seine Muskeln an und nimmt Luft auf, sodass sein Körper anschwillt, und das alte Außenskelett reißt auf.
+3. Das Insekt schlüpft heraus, und sein Körper schwillt weiter an, solange das neue Außenskelett noch weich ist.
+4. Innerhalb weniger Stunden härtet das neue Außenskelett in der größeren Größe aus.
+
+Die Zeit zwischen zwei Häutungen heißt **Larvenstadium**, in der Fachsprache auch Instar. Die Körperlänge springt bei jeder Häutung nach oben und ändert sich während eines Larvenstadiums kaum. Ein Diagramm der Körperlänge über der Zeit sieht deshalb aus wie eine Treppe und heißt **treppenförmige Wachstumskurve**.
+
+### Metamorphose
+
+Insekten ändern beim Wachsen auch ihre Gestalt, das ist die **Metamorphose**. Heuschrecken machen eine **unvollständige Metamorphose** durch: Aus dem Ei schlüpft eine Nymphe, ein kleines Insekt, das wie eine erwachsene Heuschrecke ohne Flügel aussieht, und die Nymphe häutet sich fünf- oder sechsmal, bevor sie zum geflügelten erwachsenen Tier wird.
+
+Schmetterlinge machen eine **vollständige Metamorphose** durch: Ei, Larve oder Raupe, Puppe und dann das erwachsene Tier, die Imago. Die Raupe des Monarchfalters durchläuft fünf Larvenstadien und wächst von etwa <InlineMath math="2\text{ mm}" /> auf etwa <InlineMath math="45\text{ mm}" /> Länge.
+
+Bevor du die Heuschrecke im Modell laufen lässt, stell eine Vermutung auf: Steigt auch ihre Masse stufenweise wie ihre Länge?
+
+<MetamorphosisLab
+  title={<>Heuschrecke und Schmetterling wachsen in Stufen</>}
+  description={
+    <>
+      Wähle ein Insekt und lass sein Leben vom Ei bis zum erwachsenen Tier
+      ablaufen. Vergleiche das Diagramm der Länge mit dem Diagramm der Masse
+      daneben.
+    </>
+  }
+  insects={["grasshopper", "butterfly"]}
+  labels={{
+    insect: "Insekt",
+    insects: { grasshopper: "Heuschrecke", butterfly: "Schmetterling" },
+    time: "Zeit",
+    stage: <>Entwicklungsstufe</>,
+    instar: <>Larvenstadium</>,
+    moults: <>Häutungen bisher</>,
+    length: <>Länge</>,
+    mass: <>Masse</>,
+    stages: {
+      egg: "Ei",
+      nymph: "Nymphe",
+      larva: "Larve",
+      pupa: "Puppe",
+      adult: "Imago",
+    },
+    parts: {
+      exoskeleton: "Außenskelett",
+      exuvia: "Abgestreifte Hülle",
+      wingBud: "Flügelanlage",
+      wing: "Flügel",
+      headCapsule: "Kopfkapsel",
+      leaf: "Blatt",
+    },
+    view: "Ein Insekt auf einem Blatt, mit einem Lineal und Wachstumsdiagrammen",
+  }}
+/>
+
+Die Masse steigt **nicht** stufenweise. Im Außenskelett frisst das Insekt weiter und legt während jedes Stadiums an Gewebe zu, während die äußere Größe erst bei der Häutung springt.
+
+Die Raupe zeigt noch etwas: ihr weicher Körper streckt sich im Stadium etwas, aber **ihre harte Kopfkapsel wächst nur bei der Häutung**. Das Treppenmuster zeigt sich also am deutlichsten an den harten Teilen.

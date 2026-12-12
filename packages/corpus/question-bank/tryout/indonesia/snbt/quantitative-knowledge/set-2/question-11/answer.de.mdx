@@ -1,23 +1,39 @@
+# Gegeben
+
+Die geometrische Folge <InlineMath math="u_1,u_2,u_3,\ldots" /> besteht aus **reellen Zahlen**. **Das Produkt ihrer ersten vier Glieder ist <InlineMath math="144" />**, und die Summe der beiden mittleren Glieder, <InlineMath math="u_2+u_3" />, ist <InlineMath math="1" />.
+
+# Gesucht
+
+Der Wert der Summe aus dem ersten und dem vierten Glied, <InlineMath math="u_1+u_4" />.
+
+# Lösung
+
+> In einer geometrischen Folge haben Glieder, die gleich weit von der Mitte entfernt sind, dasselbe Produkt, aber nicht dieselbe Summe. Auch die Bedingung reeller Glieder zählt, denn sie streicht eines der beiden möglichen Vorzeichen des Produkts.
+
 Du kennst weder das erste Glied noch den Quotienten, aber beide Angaben lassen sich **in Angaben über die mittleren Glieder** <InlineMath math="u_2" /> und <InlineMath math="u_3" /> verwandeln. Der Plan: Mache aus dem Produkt der vier Glieder eine Aussage über <InlineMath math="u_2u_3" />, prüfe die möglichen Vorzeichen und drücke dann <InlineMath math="u_1+u_4" /> durch <InlineMath math="u_2" /> und <InlineMath math="u_3" /> aus.
 
-# Das Produkt der vier Glieder
+## Das Produkt der vier Glieder
 
-Mit dem ersten Glied <InlineMath math="a" /> und dem Quotienten <InlineMath math="r" /> gilt <InlineMath math="u_1u_4=a\cdot ar^3=a^2r^3" /> und <InlineMath math="u_2u_3=ar\cdot ar^2=a^2r^3" />. **Glieder, die gleich weit von der Mitte entfernt sind, haben also dasselbe Produkt**.
+Mit dem ersten Glied <InlineMath math="a" /> und dem Quotienten <InlineMath math="r" /> ist das Produkt der äußeren Glieder gleich dem Produkt der mittleren.
+
+<BlockMath math="u_1u_4=a\cdot ar^3=a^2r^3,\qquad u_2u_3=ar\cdot ar^2=a^2r^3" />
+
+**Glieder, die gleich weit von der Mitte entfernt sind, haben also dasselbe Produkt**.
 
 <BlockMath math="\begin{aligned}
 u_1u_2u_3u_4=\left(u_2u_3\right)^2&=144\\
 u_2u_3=12\ \text{oder}\ u_2u_3&=-12
 \end{aligned}" />
 
-# Beide Vorzeichen prüfen
+## Beide Vorzeichen prüfen
 
-Die Zahlen <InlineMath math="u_2" /> und <InlineMath math="u_3" /> haben die Summe <InlineMath math="1" />, sie sind also die Lösungen von <InlineMath math="t^2-t+p=0" /> mit <InlineMath math="p=u_2u_3" />. Für <InlineMath math="p=12" /> ist die Diskriminante <InlineMath math="1-48<0" />, es gibt also **keine reellen Glieder**, und dieser Fall fällt weg. Für <InlineMath math="p=-12" /> gilt:
+Die Zahlen <InlineMath math="u_2" /> und <InlineMath math="u_3" /> haben die Summe <InlineMath math="1" />, sie sind also die Lösungen einer quadratischen Gleichung in <InlineMath math="t" /> mit der Lösungssumme <InlineMath math="1" /> und dem Lösungsprodukt <InlineMath math="p=u_2u_3" />. Für <InlineMath math="p=12" /> ist die Diskriminante <InlineMath math="1-48<0" />, es gibt also **keine reellen Glieder**, und dieser Fall fällt weg. Für <InlineMath math="p=-12" /> gilt:
 
 <BlockMath math="t^2-t-12=(t-4)(t+3)=0" />
 
 Also ist <InlineMath math="\{u_2,u_3\}=\{4,-3\}" />, in beliebiger Reihenfolge. Der Quotient ist negativ.
 
-# Die Summe der äußeren Glieder
+## Die Summe der äußeren Glieder
 
 In einer geometrischen Folge ist das mittlere von drei aufeinanderfolgenden Gliedern ihr geometrisches Mittel, also gilt <InlineMath math="u_1u_3=u_2^2" /> und <InlineMath math="u_2u_4=u_3^2" />. Daraus folgt <InlineMath math="u_1=\tfrac{u_2^2}{u_3}" /> und <InlineMath math="u_4=\tfrac{u_3^2}{u_2}" />. Nutze die Formel für die Summe von Kuben, dann sind **beide Reihenfolgen auf einmal erledigt**.
 
@@ -26,7 +42,14 @@ u_1+u_4&=\frac{u_2^3+u_3^3}{u_2u_3}=\frac{\left(u_2+u_3\right)^3-3u_2u_3\left(u_
 &=\frac{1^3-3(-12)(1)}{-12}=\frac{37}{-12}=-\frac{37}{12}
 \end{aligned}" />
 
-Prüfe das mit einer konkreten Folge. Für <InlineMath math="u_2=4" /> und <InlineMath math="u_3=-3" /> ist der Quotient <InlineMath math="-\tfrac34" />, also <InlineMath math="u_1=-\tfrac{16}{3}" /> und <InlineMath math="u_4=\tfrac94" />. Die Summe ist <InlineMath math="-\tfrac{64}{12}+\tfrac{27}{12}=-\tfrac{37}{12}" />, und das Produkt ist <InlineMath math="\left(-\tfrac{16}{3}\right)(4)(-3)\left(\tfrac94\right)=144" />. Die umgekehrte Reihenfolge, <InlineMath math="u_2=-3" /> und <InlineMath math="u_3=4" />, vertauscht nur <InlineMath math="u_1" /> und <InlineMath math="u_4" />, die Summe bleibt also gleich.
+Prüfe das mit einer konkreten Folge. Für <InlineMath math="u_2=4" /> und <InlineMath math="u_3=-3" /> ist der Quotient <InlineMath math="-\tfrac34" />, also <InlineMath math="u_1=-\tfrac{16}{3}" /> und <InlineMath math="u_4=\tfrac94" />. Die Summe der äußeren Glieder und das Produkt aller vier Glieder passen zur Rechnung und zur Aufgabe.
+
+<BlockMath math="\begin{aligned}
+u_1+u_4&=-\frac{64}{12}+\frac{27}{12}=-\frac{37}{12}\\
+u_1u_2u_3u_4&=\left(-\frac{16}{3}\right)(4)(-3)\left(\frac94\right)=144
+\end{aligned}" />
+
+Die umgekehrte Reihenfolge, <InlineMath math="u_2=-3" /> und <InlineMath math="u_3=4" />, vertauscht nur <InlineMath math="u_1" /> und <InlineMath math="u_4" />, die Summe bleibt also gleich.
 
 Ein Diagramm dieser Beispielfolge zeigt das Vorzeichenmuster. Ein negativer Quotient lässt die Vorzeichen **abwechseln**, also haben auch die äußeren Glieder <InlineMath math="u_1" /> und <InlineMath math="u_4" /> verschiedene Vorzeichen, und ihre Summe ist nicht gleich <InlineMath math="u_2+u_3=1" />.
 
@@ -42,11 +65,15 @@ Ein Diagramm dieser Beispielfolge zeigt das Vorzeichenmuster. Ein negativer Quot
   valueLabel="Wert des Glieds"
 />
 
-# Fallen in den anderen Antworten
+Die Balken der äußeren Glieder zeigen im Bild in entgegengesetzte Richtungen und sind ungleich lang, denn <InlineMath math="-\tfrac{16}{3}" /> ist viel länger als <InlineMath math="\tfrac94" />. Deshalb ist ihre Summe negativ, <InlineMath math="-\tfrac{37}{12}" />, obwohl die Balken der mittleren Glieder zusammen positiv sind.
+
+## Fallen in den anderen Antworten
 
 - <InlineMath math="-\tfrac{35}{12}" /> verwendet <InlineMath math="u_2u_3=12" />, obwohl dieser Fall keine reellen Glieder liefert.
-- <InlineMath math="-\tfrac{1}{12}" /> nimmt <InlineMath math="u_2^3+u_3^3=\left(u_2+u_3\right)^3" /> an, sodass der Term <InlineMath math="-3u_2u_3\left(u_2+u_3\right)" /> fehlt.
-- <InlineMath math="1" /> nimmt <InlineMath math="u_1+u_4=u_2+u_3" /> an. Gleich sind aber nur **die Produkte, nicht die Summen**.
+- <InlineMath math="-\tfrac{1}{12}" /> hält <InlineMath math="u_2^3+u_3^3" /> für gleich <InlineMath math="\left(u_2+u_3\right)^3" />, sodass der Term <InlineMath math="-3u_2u_3\left(u_2+u_3\right)" /> fehlt.
+- <InlineMath math="1" /> nimmt an, dass die äußeren Glieder dieselbe Summe haben wie die mittleren. Gleich sind aber nur **die Produkte, nicht die Summen**.
 - <InlineMath math="\tfrac{37}{12}" /> übersieht, dass der Nenner <InlineMath math="u_2u_3=-12" /> negativ ist.
 
-Der Wert von <InlineMath math="u_1+u_4" /> ist also <InlineMath math="-\tfrac{37}{12}" />.
+# Antwort
+
+**Die Summe aus dem ersten und dem vierten Glied der Folge ist <InlineMath math="u_1+u_4=-\tfrac{37}{12}" />**.

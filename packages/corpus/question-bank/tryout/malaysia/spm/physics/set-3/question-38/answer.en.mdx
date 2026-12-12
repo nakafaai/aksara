@@ -1,6 +1,27 @@
-# Add up the whole delay, count half-lives, then work backwards
+# Given
 
-The sample decays for the wait and the journey together: <InlineMath math="3.0 + 24 = 27" /> h, which is <InlineMath math="27 \div 6.0 = 4.5" /> half-lives. Working backwards, the activity doubles once for each half-life: <InlineMath math="A_0 = 50 \times 2^{4.5}" />.
+Technetium-99m has a **half-life of <InlineMath math="6.0\text{ h}" />**, and the scan needs <InlineMath math="50\text{ MBq}" /> at the moment of injection. The sample **waits <InlineMath math="3.0\text{ h}" /> and then travels <InlineMath math="24\text{ h}" />** before the injection. Removal by the body is ignored.
+
+# Asked
+
+The activity the sample must have when it is prepared, and for how long after the injection the activity stays above <InlineMath math="1\text{ MBq}" />.
+
+# Solution
+
+A radioactive sample is like a melting block of ice that **loses half of what is left** in every equal stretch of time. Working backwards from the injection, each half-life doubles the activity. Half a half-life does not add half again, because the decay curve bends instead of running straight.
+
+> Every hour the sample spends before the injection counts, the wait as well as the journey. Over a fraction of a half-life the activity changes by a power of two, so half a half-life is a factor of <InlineMath math="\sqrt{2}" />.
+
+## Number of half lives before the injection
+
+Add the wait and the journey, then divide by the half-life to see **how many halvings** happen before the injection.
+
+<BlockMath math="\begin{aligned}
+t&=3.0+24=27\text{ h}\\
+n&=\frac{27}{6.0}=4.5
+\end{aligned}" />
+
+The chart below follows the activity from preparation to injection. Look at how it halves every <InlineMath math="6\text{ h}" /> and curves rather than falling in a straight line.
 
 <Chart
   title={<>Activity from Preparation to Injection</>}
@@ -12,12 +33,34 @@ The sample decays for the wait and the journey together: <InlineMath math="3.0 +
   description={<>Over <InlineMath math="27\text{ h}" />, which is <InlineMath math="4.5" /> half-lives, the activity falls from about <InlineMath math="1130\text{ MBq}" /> to <InlineMath math="50\text{ MBq}" />. The curve halves every <InlineMath math="6\text{ h}" />, so it is not a straight line. Time is in hours.</>}
 />
 
-<InlineMath math="2^{4.5} = 2^4 \times \sqrt{2} = 22.6" />, so <InlineMath math="A_0 = 50 \times 22.6 \approx 1130" /> MBq. Half of one half-life multiplies by <InlineMath math="\sqrt{2}" />, **not by one and a half**.
+The curve ends at <InlineMath math="50\text{ MBq}" /> after <InlineMath math="4.5" /> halvings, so **reading it backwards** gives the starting activity.
 
-**Above <InlineMath math="1" /> MBq**: halving from <InlineMath math="50" /> MBq gives <InlineMath math="25" />, <InlineMath math="12.5" />, <InlineMath math="6.25" />, <InlineMath math="3.1" /> and <InlineMath math="1.56" /> MBq after five half-lives, <InlineMath math="30" /> h, and <InlineMath math="0.78" /> MBq after six, <InlineMath math="36" /> h. The activity falls through <InlineMath math="1" /> MBq between those two times.
+## Activity at preparation
 
-# Why the other options are wrong
+Each half-life backwards doubles the activity, and the **remaining half of a half-life** multiplies it by <InlineMath math="\sqrt{2}" />.
 
-- <InlineMath math="800\text{ MBq}" /> counts only the <InlineMath math="24" /> h journey and forgets the **three-hour wait**.
-- <InlineMath math="1200\text{ MBq}" /> takes a straight line halfway between <InlineMath math="800" /> and <InlineMath math="1600" />, but decay is exponential, so half a half-life is a factor of <InlineMath math="\sqrt{2}" />.
-- Between <InlineMath math="24" /> h and <InlineMath math="30" /> h stops one halving early: after four half-lives the activity is still <InlineMath math="3.1" /> MBq.
+<BlockMath math="\begin{aligned}
+A_0&=50\times 2^{4.5}=50\times 2^4\times\sqrt{2}\\
+&=50\times 22.63=1131\text{ MBq}\approx 1130\text{ MBq}
+\end{aligned}" />
+
+## Time above one megabecquerel
+
+After the injection, halve <InlineMath math="50\text{ MBq}" /> once every <InlineMath math="6.0\text{ h}" /> and find where the activity **passes <InlineMath math="1\text{ MBq}" />**.
+
+<BlockMath math="\begin{aligned}
+30\text{ h}&:\ 50\times\left(\tfrac{1}{2}\right)^5=1.56\text{ MBq}\\
+36\text{ h}&:\ 50\times\left(\tfrac{1}{2}\right)^6=0.78\text{ MBq}
+\end{aligned}" />
+
+The activity is still above <InlineMath math="1\text{ MBq}" /> at <InlineMath math="30\text{ h}" /> and below it at <InlineMath math="36\text{ h}" />, so it **drops through <InlineMath math="1\text{ MBq}" /> between those two times**.
+
+## Answers that miss part of the delay or straighten the curve
+
+- <InlineMath math="800\text{ MBq}" /> counts only the <InlineMath math="24\text{ h}" /> journey and forgets the **three-hour wait** before the sample is sent out.
+- <InlineMath math="1200\text{ MBq}" /> takes a straight line halfway between <InlineMath math="800" /> and <InlineMath math="1600\text{ MBq}" />, although decay is exponential and half a half-life is a factor of <InlineMath math="\sqrt{2}" />.
+- Between <InlineMath math="24\text{ h}" /> and <InlineMath math="30\text{ h}" /> stops one halving too early, since after four half-lives the activity is still <InlineMath math="3.1\text{ MBq}" />.
+
+# Answer
+
+The sample must have **about <InlineMath math="1130\text{ MBq}" /> when it is prepared, and after the injection its activity stays above <InlineMath math="1\text{ MBq}" /> for between <InlineMath math="30\text{ h}" /> and <InlineMath math="36\text{ h}" />**.

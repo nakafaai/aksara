@@ -1,6 +1,18 @@
+# Diketahui
+
+Urutan itu memuat semua bilangan bulat positif yang **tidak habis dibagi <InlineMath math="4" />, tidak habis dibagi <InlineMath math="6" />, dan tidak habis dibagi <InlineMath math="10" />**, disusun dari yang terkecil. Sepuluh suku pertamanya <InlineMath math="1, 2, 3, 5, 7, 9, 11, 13, 14, 15" />, jadi bilangan seperti <InlineMath math="4" />, <InlineMath math="6" />, <InlineMath math="8" />, <InlineMath math="10" />, dan <InlineMath math="12" /> dilewati.
+
+# Ditanyakan
+
+Bilangan yang menempati urutan ke-<InlineMath math="500" /> dalam daftar itu.
+
+# Penyelesaian
+
+> Irisan dua syarat habis dibagi adalah kelipatan KPK pasangannya, bukan kelipatan hasil kalinya, karena <InlineMath math="4" />, <InlineMath math="6" />, dan <InlineMath math="10" /> sama-sama memuat faktor <InlineMath math="2" />.
+
 Kamu mencari bilangan ke-<InlineMath math="500" /> di antara bilangan yang tidak habis dibagi <InlineMath math="4" />, <InlineMath math="6" />, maupun <InlineMath math="10" />. Mendaftar <InlineMath math="500" /> bilangan satu per satu terlalu lama. Jadi, cari dulu **pola yang berulang**, hitung isi satu putaran pola, lalu lompat langsung ke putaran yang memuat bilangan itu.
 
-# Mencari panjang pola
+## Mencari panjang pola
 
 Sebut bilangan yang masuk urutan sebagai bilangan terpilih. Apakah suatu bilangan habis dibagi <InlineMath math="4" />, <InlineMath math="6" />, atau <InlineMath math="10" /> hanya bergantung pada sisanya jika dibagi KPK ketiganya. KPK (kelipatan persekutuan terkecil) adalah bilangan positif terkecil yang habis dibagi ketiga bilangan itu.
 
@@ -8,7 +20,7 @@ Sebut bilangan yang masuk urutan sebagai bilangan terpilih. Apakah suatu bilanga
 
 Akibatnya, bilangan <InlineMath math="n" /> dan <InlineMath math="n+60" /> selalu sama-sama terpilih atau sama-sama tidak terpilih. Jadi **pola bilangan terpilih berulang setiap <InlineMath math="60" /> bilangan**. Sebut setiap kelompok <InlineMath math="60" /> bilangan berurutan itu satu blok.
 
-# Menghitung isi satu blok
+## Menghitung isi satu blok
 
 Misalkan <InlineMath math="B" /> adalah banyak bilangan dari <InlineMath math="1" /> sampai <InlineMath math="60" /> yang habis dibagi paling sedikit satu dari <InlineMath math="4" />, <InlineMath math="6" />, dan <InlineMath math="10" />. Hitung <InlineMath math="B" /> dengan prinsip inklusi-eksklusi, yaitu cara menghitung gabungan beberapa kelompok tanpa menghitung anggota yang sama dua kali. Jumlahkan kelipatan masing-masing bilangan, kurangi kelipatan setiap pasangan, lalu tambahkan lagi kelipatan ketiganya.
 
@@ -23,7 +35,7 @@ B&=\frac{60}{4}+\frac{60}{6}+\frac{60}{10}-\frac{60}{12}-\frac{60}{20}-\frac{60}
 
 Setiap blok berisi <InlineMath math="60-22=38" /> bilangan terpilih. Di blok pertama, enam bilangan terpilih yang pertama adalah <InlineMath math="1, 2, 3, 5, 7, 9" />.
 
-# Melompat ke blok yang tepat
+## Melompat ke blok yang tepat
 
 Bagi <InlineMath math="500" /> dengan isi satu blok.
 
@@ -46,12 +58,19 @@ Grafik berikut menunjukkan banyak bilangan terpilih yang sudah terkumpul di akhi
   valueRange={{ min: 380, max: 560 }}
 />
 
-# Memeriksa hasil
+Jarak antara garis target dan puncak batang blok ke-<InlineMath math="13" /> adalah <InlineMath math="500-494=6" />, tepat sisa pembagian tadi. Jadi yang dicari adalah **bilangan terpilih keenam** di blok <InlineMath math="781" /> sampai <InlineMath math="840" />.
+
+## Memeriksa hasil
 
 Cek bilangan dari <InlineMath math="781" /> sampai <InlineMath math="789" /> secara langsung. Bilangan <InlineMath math="784" /> dan <InlineMath math="788" /> habis dibagi <InlineMath math="4" />, sedangkan <InlineMath math="786" /> habis dibagi <InlineMath math="6" />. Sisanya, yaitu <InlineMath math="781, 782, 783, 785, 787, 789" />, **tepat enam bilangan terpilih**, dan yang keenam adalah <InlineMath math="789" />.
 
-# Pilihan yang keliru
+## Pilihan yang keliru
 
-Pilihan <InlineMath math="769" /> muncul jika **kelipatan <InlineMath math="60" /> lupa ditambahkan kembali**, sehingga satu blok dianggap berisi <InlineMath math="39" /> bilangan dan <InlineMath math="500=12\times39+32" /> menunjuk ke <InlineMath math="720+49" />. Pilihan <InlineMath math="729=12\times60+9" /> muncul jika bilangan itu dicari di blok ke-<InlineMath math="13" />, padahal <InlineMath math="13" /> blok penuh sudah berakhir di <InlineMath math="780" /> dan sisanya jatuh di blok ke-<InlineMath math="14" />. Pilihan <InlineMath math="907" /> muncul jika kelipatan bersama dihitung dari hasil kali <InlineMath math="24" />, <InlineMath math="40" />, <InlineMath math="60" />, dan <InlineMath math="240" />, sehingga satu blok dianggap berisi <InlineMath math="33" /> bilangan. Pilihan <InlineMath math="1{.}031" /> muncul jika irisan tidak dikurangkan sama sekali, sehingga satu blok dianggap berisi <InlineMath math="60-31=29" /> bilangan.
+- Pilihan <InlineMath math="769" /> muncul jika **kelipatan <InlineMath math="60" /> lupa ditambahkan kembali**, sehingga satu blok dianggap berisi <InlineMath math="39" /> bilangan dan <InlineMath math="500=12\times39+32" /> menunjuk ke <InlineMath math="720+49" />.
+- Pilihan <InlineMath math="729=12\times60+9" /> muncul jika bilangan itu dicari di blok ke-<InlineMath math="13" />, padahal <InlineMath math="13" /> blok penuh sudah berakhir di <InlineMath math="780" /> dan sisanya jatuh di blok ke-<InlineMath math="14" />.
+- Pilihan <InlineMath math="907" /> muncul jika kelipatan bersama dihitung dari hasil kali <InlineMath math="24" />, <InlineMath math="40" />, <InlineMath math="60" />, dan <InlineMath math="240" />, sehingga satu blok dianggap berisi <InlineMath math="33" /> bilangan.
+- Pilihan <InlineMath math="1{.}031" /> muncul jika irisan tidak dikurangkan sama sekali, sehingga satu blok dianggap berisi <InlineMath math="60-31=29" /> bilangan.
 
-Jadi, bilangan ke-<InlineMath math="500" /> pada urutan itu adalah <InlineMath math="789" />.
+# Jawaban
+
+**Bilangan ke-<InlineMath math="500" /> pada urutan itu adalah <InlineMath math="789" />**.

@@ -1,6 +1,18 @@
-The question asks how many days have an income close to the mean, at a distance of **less than** one standard deviation. Plan two moves: find the mean and standard deviation of the new income, then translate that condition back into cups in the table.
+# Given
 
-# Mean and standard deviation of the income
+The stall sells iced tea at <InlineMath math="\text{Rp}5{,}000" /> a cup, with the sales for <InlineMath math="10" /> days in the table, a mean of <InlineMath math="40" /> cups and a standard deviation of <InlineMath math="6" /> cups. From next month **the price rises by <InlineMath math="20\%" /> and there is a fixed extra <InlineMath math="\text{Rp}30{,}000" /> a day**, while the cups sold each day stay as in the table.
+
+# Asked
+
+The number of days whose daily income differs from the mean daily income by less than one standard deviation.
+
+# Solution
+
+> Adding a fixed amount shifts the mean but leaves the standard deviation alone, while multiplying changes both. Watch the words less than as well, because data sitting exactly on the boundary don't count.
+
+The new income comes from multiplying the cups and adding a fixed amount. **Find the mean and standard deviation of the new income**, then translate the less than one standard deviation condition back into cups in the table.
+
+## Mean and standard deviation of the income
 
 The price rises by <InlineMath math="20\%" />, so the new price is <InlineMath math="1.2\cdot\text{Rp}5{,}000=\text{Rp}6{,}000" />. On a day with <InlineMath math="x" /> cups sold, the income is <InlineMath math="P=6{,}000x+30{,}000" />.
 
@@ -11,7 +23,7 @@ Every value is multiplied by <InlineMath math="6{,}000" /> and then increased by
 S_P&=6{,}000\cdot6=36{,}000
 \end{aligned}" />
 
-# Back to cups
+## Back to cups
 
 The condition is that the income differs from the mean by less than <InlineMath math="36{,}000" />. Rewrite it in terms of <InlineMath math="x" />:
 
@@ -24,7 +36,7 @@ The condition is that the income differs from the mean by less than <InlineMath 
 
 That's the same as **less than one standard deviation in the cup data**, with mean <InlineMath math="40" /> and standard deviation <InlineMath math="6" />. Multiplying by a positive number and adding a fixed amount doesn't move any day's position when you measure it in standard deviations.
 
-# Counting the days
+## Counting the days
 
 Check each day in the table against <InlineMath math="34<x<46" />:
 
@@ -59,11 +71,15 @@ Draw each day's sales with the limits of <InlineMath math="34" /> and <InlineMat
 
 The two days with <InlineMath math="46" /> cups are exactly one standard deviation away, not less than one, so they **don't count**. Only the days with <InlineMath math="41" />, <InlineMath math="38" />, <InlineMath math="45" />, and <InlineMath math="40" /> cups qualify.
 
-# Why the other options are wrong
+## Traps with the fixed extra and the boundary
+
+Each other option **mishandles the fixed extra or the boundary**.
 
 - <InlineMath math="5" /> days comes from taking the mean income as <InlineMath math="6{,}000\cdot40=240{,}000" /> without the fixed amount, even though each day's income includes it. The condition shifts to <InlineMath math="29<x<41" />.
 - <InlineMath math="6" /> days also counts the two days with <InlineMath math="46" /> cups. Their gap is exactly one standard deviation, and the question asks for **less than**.
 - <InlineMath math="7" /> days uses a standard deviation of <InlineMath math="1.2^2\cdot30{,}000=43{,}200" />, as if the factor <InlineMath math="1.2" /> were applied twice. The condition widens to <InlineMath math="|x-40|<7.2" />.
 - <InlineMath math="10" /> days adds <InlineMath math="30{,}000" /> to the standard deviation, so <InlineMath math="S_P=66{,}000" /> and the condition becomes <InlineMath math="|x-40|<11" />. The same extra amount every day doesn't widen the spread.
 
-So the number of days whose income is less than one standard deviation from the mean is <InlineMath math="4" />.
+# Answer
+
+**On <InlineMath math="4" /> days the income is less than one standard deviation from the mean**, namely days <InlineMath math="1" />, <InlineMath math="4" />, <InlineMath math="6" /> and <InlineMath math="7" />. The condition means selling more than <InlineMath math="34" /> and fewer than <InlineMath math="46" /> cups, and the two days with <InlineMath math="46" /> cups sit exactly on the boundary, so they don't count.

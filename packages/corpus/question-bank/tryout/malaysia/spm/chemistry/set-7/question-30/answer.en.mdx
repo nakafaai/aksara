@@ -1,6 +1,40 @@
-# Weigh each fuel from its volume and density, burn each by its own equation, then scale the oxygen up to air
+# Given
 
-The litre holds <InlineMath math="100\times0.79=79\text{ g}" /> of ethanol, <InlineMath math="1.72\text{ mol}" />, and <InlineMath math="900\times0.70=630\text{ g}" /> of octane, <InlineMath math="5.53\text{ mol}" />. **Each burns by its own equation**: <InlineMath math="\text{C}_2\text{H}_5\text{OH}+3\text{O}_2\rightarrow2\text{CO}_2+3\text{H}_2\text{O}" /> and <InlineMath math="2\text{C}_8\text{H}_{18}+25\text{O}_2\rightarrow16\text{CO}_2+18\text{H}_2\text{O}" />. The carbon dioxide is <InlineMath math="3.43+44.2=47.6\text{ mol}" />, <InlineMath math="2.10\text{ kg}" />. The oxygen is <InlineMath math="5.15+69.1=74.2\text{ mol}" />, <InlineMath math="1781\text{ dm}^3" />, **and air is only <InlineMath math="21\%" /> oxygen**, so <InlineMath math="1781\div0.21=8.48\text{ m}^3" /> of air is needed.
+<InlineMath math="\text{E10}" /> petrol is **<InlineMath math="10\%" /> ethanol and <InlineMath math="90\%" /> octane by volume**, with densities <InlineMath math="0.79\text{ g cm}^{-3}" /> for ethanol and <InlineMath math="0.70\text{ g cm}^{-3}" /> for octane, <InlineMath math="\text{C}_8\text{H}_{18}" />. **Air is <InlineMath math="21\%" /> oxygen by volume**, and <InlineMath math="1.00\text{ dm}^3" /> of the fuel burns completely. <InlineMath math="\text{H}=1" />, <InlineMath math="\text{C}=12" />, <InlineMath math="\text{O}=16" />, and the molar volume is <InlineMath math="24\text{ dm}^3\text{ mol}^{-1}" />.
+
+# Asked
+
+The mass of carbon dioxide formed and the volume of air at room conditions the burning needs.
+
+# Solution
+
+Think of a jug of fruit punch made from two juices. To find the sugar in the jug, you work out the sugar in each juice and add them. Here **ethanol and octane each burn by their own equation**, so count the carbon dioxide and oxygen for each fuel, then add.
+
+> Air is only about a fifth oxygen, so the volume of air is the volume of oxygen divided by <InlineMath math="0.21" />, always larger than the oxygen alone.
+
+## Mass and moles of each fuel
+
+The litre is <InlineMath math="1000\text{ cm}^3" />, so it holds <InlineMath math="100\text{ cm}^3" /> of ethanol and <InlineMath math="900\text{ cm}^3" /> of octane. **Density turns each volume into a mass**, and the relative molecular mass turns it into moles.
+
+<BlockMath math="\begin{aligned}
+m_{\text{C}_2\text{H}_5\text{OH}}&=100\times0.79=79\text{ g}\ \Rightarrow\ n=\frac{79}{46}=1.717\text{ mol}\\
+m_{\text{C}_8\text{H}_{18}}&=900\times0.70=630\text{ g}\ \Rightarrow\ n=\frac{630}{114}=5.526\text{ mol}
+\end{aligned}" />
+
+Octane supplies about three times as many moles as ethanol, and **each octane molecule carries eight carbon atoms** against two in ethanol.
+
+## Carbon dioxide from both fuels
+
+Balance each combustion and add the carbon dioxide. **Every carbon atom ends up in one carbon dioxide molecule**.
+
+<BlockMath math="\begin{aligned}
+\text{C}_2\text{H}_5\text{OH}+3\text{O}_2&\rightarrow2\text{CO}_2+3\text{H}_2\text{O}\\
+\text{C}_8\text{H}_{18}+\tfrac{25}{2}\text{O}_2&\rightarrow8\text{CO}_2+9\text{H}_2\text{O}\\
+n_{\text{CO}_2}&=2(1.717)+8(5.526)=3.43+44.21=47.65\text{ mol}\\
+m_{\text{CO}_2}&=47.65\times44=2.10\times10^{3}\text{ g}=2.10\text{ kg}
+\end{aligned}" />
+
+The chart below compares the carbon dioxide from each fuel. Notice which bar decides most of the total.
 
 <Chart
   title={<>Carbon dioxide from each fuel</>}
@@ -13,13 +47,26 @@ The litre holds <InlineMath math="100\times0.79=79\text{ g}" /> of ethanol, <Inl
   valueLabel="Amount (mol)"
 />
 
+The chart shows octane giving about thirteen times the carbon dioxide of ethanol. The ethanol bar is small but **still counts**, and replacing it with octane would push the total up to <InlineMath math="2.16\text{ kg}" />.
+
+## Oxygen and then air
+
+Add the oxygen from both equations, convert it to a volume, then **divide by the oxygen fraction of air**.
+
 <BlockMath math="\begin{aligned}
-n(\text{CO}_2)&=2\times\tfrac{79}{46}+8\times\tfrac{630}{114}=47.6\text{ mol},\quad m=47.6\times44=2.10\times10^3\text{ g}\\
-V_{\text{air}}&=\tfrac{(3\times1.72+12.5\times5.53)\times24}{0.21}=8.48\times10^3\text{ dm}^3
+n_{\text{O}_2}&=3(1.717)+12.5(5.526)=5.15+69.08=74.23\text{ mol}\\
+V_{\text{O}_2}&=74.23\times24=1781\text{ dm}^3\\
+V_\text{air}&=\frac{1781}{0.21}=8.48\times10^{3}\text{ dm}^3=8.48\text{ m}^3
 \end{aligned}" />
 
-# Why the other options are wrong
+The air volume is almost five times the oxygen volume, because **the rest of the air is mainly nitrogen** that takes no part in the burning.
 
-- <InlineMath math="2.16\text{ kg}" /> and <InlineMath math="8.77\text{ m}^3" /> treat the whole litre as octane. **A tenth of it is ethanol**.
-- <InlineMath math="1.78\text{ m}^3" /> is the volume of oxygen, but the burning draws it from air that is only <InlineMath math="21\%" /> oxygen.
-- <InlineMath math="0.374\text{ m}^3" /> multiplies the oxygen by <InlineMath math="0.21" /> instead of dividing by it.
+## Where the fuel or the air is miscounted
+
+- <InlineMath math="2.16\text{ kg}" /> with <InlineMath math="8.77\text{ m}^3" /> treats the whole litre as octane, but **a tenth of it is ethanol** with its own density and equation.
+- <InlineMath math="1.78\text{ m}^3" /> is the volume of oxygen, but the burning draws that oxygen from air that is only <InlineMath math="21\%" /> oxygen.
+- <InlineMath math="0.374\text{ m}^3" /> multiplies the oxygen by <InlineMath math="0.21" /> instead of dividing by it, which makes the air smaller than the oxygen it contains.
+
+# Answer
+
+Burning the fuel forms **<InlineMath math="2.10\text{ kg}" /> of carbon dioxide** and needs **<InlineMath math="8.48\text{ m}^3" /> of air** at room conditions.

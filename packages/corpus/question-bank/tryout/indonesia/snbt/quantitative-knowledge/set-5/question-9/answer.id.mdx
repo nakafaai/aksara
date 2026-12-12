@@ -1,6 +1,18 @@
+# Diketahui
+
+Fungsi <InlineMath math="S(n)" /> menjumlahkan semua bilangan bulat positif dari <InlineMath math="1" /> sampai <InlineMath math="n" /> yang **bersisa <InlineMath math="3" /> jika dibagi <InlineMath math="7" />**. Batas yang harus dilewati adalah <InlineMath math="S(n)>1{.}000" />, dengan tanda lebih dari yang tegas.
+
+# Ditanyakan
+
+Bilangan bulat positif terkecil <InlineMath math="n" /> yang membuat <InlineMath math="S(n)" /> lebih dari <InlineMath math="1{.}000" />.
+
+# Penyelesaian
+
+> Nilai <InlineMath math="S(n)" /> naik seperti anak tangga, hanya di bilangan yang bersisa <InlineMath math="3" />, jadi <InlineMath math="n" /> terkecil selalu jatuh tepat pada salah satu suku barisan itu.
+
 Nilai <InlineMath math="S(n)" /> hanya bertambah ketika <InlineMath math="n" /> mencapai bilangan baru yang bersisa <InlineMath math="3" /> jika dibagi <InlineMath math="7" />. Rencananya, tulis bilangan-bilangan itu sebagai barisan aritmetika, cari **banyak suku yang diperlukan agar jumlahnya melewati <InlineMath math="1{.}000" />**, lalu ubah banyak suku itu menjadi nilai <InlineMath math="n" />.
 
-# Barisan bilangan yang bersisa tiga
+## Barisan bilangan yang bersisa tiga
 
 Bilangan positif terkecil yang bersisa <InlineMath math="3" /> jika dibagi <InlineMath math="7" /> adalah <InlineMath math="3" /> sendiri, karena <InlineMath math="3=7\cdot0+3" />. Jadi **suku pertamanya <InlineMath math="3" />, bukan <InlineMath math="10" />**. Bilangan berikutnya selalu <InlineMath math="7" /> lebih besar, sehingga barisannya <InlineMath math="3" />, <InlineMath math="10" />, <InlineMath math="17" />, dan seterusnya.
 
@@ -9,7 +21,7 @@ u_k&=3+7(k-1)=7k-4\\
 S_k&=\frac{k}{2}\left(3+7k-4\right)=\frac{k(7k-1)}{2}
 \end{aligned}" />
 
-# Banyak suku yang diperlukan
+## Banyak suku yang diperlukan
 
 Kamu butuh <InlineMath math="\tfrac{k(7k-1)}{2}>1{.}000" />, yaitu <InlineMath math="k(7k-1)>2{.}000" />. Perkiraan kasarnya <InlineMath math="7k^2\approx2{.}000" />, jadi <InlineMath math="k" /> sekitar <InlineMath math="17" />. Uji dua bilangan di sekitar perkiraan itu.
 
@@ -34,19 +46,21 @@ Grafik berikut memperlihatkan jumlah <InlineMath math="k" /> suku pertama di sek
 
 Sebanyak <InlineMath math="16" /> suku belum cukup, sedangkan <InlineMath math="17" /> suku sudah melewati <InlineMath math="1{.}000" />. Jadi **banyak suku harus dibulatkan ke atas menjadi <InlineMath math="17" />**.
 
-# Dari banyak suku ke nilai n
+## Dari banyak suku ke nilai n
 
 Jumlah <InlineMath math="S(n)" /> baru memuat suku ke-<InlineMath math="17" /> ketika <InlineMath math="n" /> paling sedikit sama dengan suku itu.
 
 <BlockMath math="u_{17}=7\cdot17-4=115" />
 
-Untuk <InlineMath math="n=114" />, yang terhitung baru <InlineMath math="16" /> suku, jadi <InlineMath math="S(114)=888" />. Untuk <InlineMath math="n=115" />, jumlahnya <InlineMath math="S(115)=1{.}003>1{.}000" />. **Yang ditanya adalah <InlineMath math="n" />, bukan banyak suku**, jadi jawabannya <InlineMath math="115" />.
+Untuk <InlineMath math="n=114" />, yang terhitung baru <InlineMath math="16" /> suku, jadi <InlineMath math="S(114)=888" />. Untuk <InlineMath math="n=115" />, jumlahnya <InlineMath math="S(115)=1{.}003" />, sudah lebih dari <InlineMath math="1{.}000" />. **Yang ditanya adalah <InlineMath math="n" />, bukan banyak suku**, jadi jawabannya <InlineMath math="115" />.
 
-# Mengapa pilihan lain salah
+## Mengapa pilihan lain salah
 
 - <InlineMath math="17" /> adalah **banyak suku**, bukan nilai <InlineMath math="n" />.
 - <InlineMath math="87" /> muncul kalau pecahan <InlineMath math="\tfrac12" /> di rumus jumlah terlupa: <InlineMath math="k(7k-1)>1{.}000" /> memberi <InlineMath math="k=13" /> dan <InlineMath math="u_{13}=87" />.
 - <InlineMath math="108" /> adalah suku ke-<InlineMath math="16" />, hasil membulatkan <InlineMath math="k" /> ke bawah, padahal <InlineMath math="S(108)=888" />.
 - <InlineMath math="122" /> muncul kalau barisan dimulai dari <InlineMath math="10" />, sehingga suku ke-<InlineMath math="17" /> menjadi <InlineMath math="10+7\cdot16=122" />.
 
-Jadi, bilangan bulat positif terkecil <InlineMath math="n" /> yang memenuhi <InlineMath math="S(n)>1{.}000" /> adalah <InlineMath math="115" />.
+# Jawaban
+
+**Bilangan bulat positif terkecil yang memenuhi <InlineMath math="S(n)>1{.}000" /> adalah <InlineMath math="n=115" />**.

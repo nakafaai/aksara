@@ -1,10 +1,26 @@
+# Given
+
+The fractions written are <InlineMath math="\dfrac{k}{84}" /> for every integer <InlineMath math="k" /> from <InlineMath math="1" /> to <InlineMath math="83" />, so there are <InlineMath math="83" /> fractions sharing the denominator <InlineMath math="84" />.
+
+A fraction counts only if **its form changes when reduced** and **the denominator of its lowest form is still even**.
+
+# Asked
+
+How many fractions change when reduced but still have an even denominator in lowest terms.
+
+# Solution
+
+> The denominator <InlineMath math="84" /> only loses its evenness when the divisor absorbs both factors of <InlineMath math="2" />, while the fractions that never change also pass the even test and must be removed separately.
+
 You're looking for the number of values of <InlineMath math="k" /> that meet **two conditions at once**: the fraction <InlineMath math="\dfrac{k}{84}" /> can be simplified, and the new denominator is even. The plan is to turn the even-denominator condition into a condition on <InlineMath math="k" />, count those values, and then remove the fractions that don't change at all.
 
-# The denominator after simplifying
+## The denominator after simplifying
 
-Simplifying <InlineMath math="\dfrac{k}{84}" /> means dividing the top and the bottom by <InlineMath math="\gcd(k,84)" />, the greatest common divisor of <InlineMath math="k" /> and <InlineMath math="84" />. So the new denominator is <InlineMath math="\dfrac{84}{\gcd(k,84)}" />.
+Simplifying <InlineMath math="\dfrac{k}{84}" /> means dividing the top and the bottom by <InlineMath math="\gcd(k,84)" />, the greatest common divisor of <InlineMath math="k" /> and <InlineMath math="84" />. So the new denominator has the following form.
 
-First factor <InlineMath math="84=2^2\cdot 3\cdot 7" />. The new denominator stays even as long as **the factor <InlineMath math="2" /> in the denominator isn't used up**. It's used up only when the gcd contains <InlineMath math="2^2=4" />, which means <InlineMath math="k" /> is a multiple of <InlineMath math="4" />. So the new denominator is even exactly when <InlineMath math="k" /> is not a multiple of <InlineMath math="4" />.
+<BlockMath math="\frac{84}{\gcd(k,84)}" />
+
+First factor <InlineMath math="84" /> as <InlineMath math="2^2\cdot 3\cdot 7" />. The new denominator stays even as long as **the factor <InlineMath math="2" /> in the denominator isn't used up**. It's used up only when the gcd contains <InlineMath math="2^2=4" />, which means <InlineMath math="k" /> is a multiple of <InlineMath math="4" />. So the new denominator is even exactly when <InlineMath math="k" /> is not a multiple of <InlineMath math="4" />.
 
 The multiples of <InlineMath math="4" /> from <InlineMath math="1" /> to <InlineMath math="83" /> are <InlineMath math="4,8,\ldots,80" />, which is <InlineMath math="20" /> numbers.
 
@@ -13,9 +29,11 @@ The multiples of <InlineMath math="4" /> from <InlineMath math="1" /> to <Inline
 &= 63
 \end{aligned}" />
 
-# Fractions that don't change
+## Fractions that stay unchanged
 
-A fraction doesn't change exactly when <InlineMath math="\gcd(k,84)=1" />, so <InlineMath math="k" /> is divisible by none of <InlineMath math="2" />, <InlineMath math="3" /> and <InlineMath math="7" />. Count them with the **inclusion and exclusion principle**: subtract the multiples of each factor, add back the multiples of two factors that you subtracted twice, then subtract the multiples of all three again. The number <InlineMath math="84" /> itself isn't one of them, so counting from <InlineMath math="1" /> to <InlineMath math="84" /> gives the same result.
+A fraction doesn't change exactly when <InlineMath math="\gcd(k,84)=1" />, so <InlineMath math="k" /> is divisible by none of <InlineMath math="2" />, <InlineMath math="3" /> and <InlineMath math="7" />. Count them with the **inclusion and exclusion principle**: subtract the multiples of each factor, add back the multiples of two factors that you subtracted twice, then subtract the multiples of all three again.
+
+The number <InlineMath math="84" /> itself isn't one of them, so counting from <InlineMath math="1" /> to <InlineMath math="84" /> gives the same result.
 
 <BlockMath math="\begin{aligned}
 \text{number of coprime } k &= 84-(42+28+12)+(14+6+4)-2 \\
@@ -38,15 +56,19 @@ The chart below splits the <InlineMath math="83" /> fractions into three groups.
   valueLabel="Number of fractions"
 />
 
-# Checking another way
+The middle bar of height <InlineMath math="39" /> is the answer. The other two bars show where the traps come from, namely the <InlineMath math="24" /> unchanged fractions and the <InlineMath math="20" /> fractions whose denominator turns odd. The three bars add up to <InlineMath math="83" />, so no fraction is missing.
 
-Split the <InlineMath math="39" /> fractions by the type of <InlineMath math="k" />. First, <InlineMath math="k" /> is even but not a multiple of <InlineMath math="4" />: <InlineMath math="2,6,10,\ldots,82" />. That's <InlineMath math="21" /> numbers, and each one can be divided by <InlineMath math="2" /> without using up the factor <InlineMath math="2" /> in the denominator. Second, <InlineMath math="k" /> is odd and **shares the factor <InlineMath math="3" /> or <InlineMath math="7" /> with <InlineMath math="84" />**. There are <InlineMath math="42" /> odd numbers from <InlineMath math="1" /> to <InlineMath math="83" />, and <InlineMath math="24" /> of them are coprime to <InlineMath math="84" />, which leaves <InlineMath math="18" />.
+## Checking another way
+
+Split the <InlineMath math="39" /> fractions by the type of <InlineMath math="k" />. First, <InlineMath math="k" /> is even but not a multiple of <InlineMath math="4" />: <InlineMath math="2,6,10,\ldots,82" />. That's <InlineMath math="21" /> numbers, and each one can be divided by <InlineMath math="2" /> without using up the factor <InlineMath math="2" /> in the denominator.
+
+Second, <InlineMath math="k" /> is odd and **shares the factor <InlineMath math="3" /> or <InlineMath math="7" /> with <InlineMath math="84" />**. There are <InlineMath math="42" /> odd numbers from <InlineMath math="1" /> to <InlineMath math="83" />, and <InlineMath math="24" /> of them are coprime to <InlineMath math="84" />, which leaves <InlineMath math="18" />.
 
 <BlockMath math="21+18=39" />
 
 It matches the first count.
 
-# The wrong options
+## The wrong options
 
 Each other option comes from **one condition that got skipped**.
 
@@ -55,4 +77,6 @@ Each other option comes from **one condition that got skipped**.
 - <InlineMath math="24" /> is the number of fractions that don't change at all.
 - <InlineMath math="59" /> is every fraction that changes, without checking whether its denominator is still even.
 
-So <InlineMath math="39" /> fractions change when simplified and still have an even denominator.
+# Answer
+
+**Exactly <InlineMath math="39" /> fractions change when reduced and still keep an even denominator in lowest terms**.

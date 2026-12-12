@@ -1,6 +1,29 @@
-# Add the three stages, then divide by the net rate of removal
+# Given
 
-Cooling the water to <InlineMath math="0^\circ\text{C}" /> removes <InlineMath math="0.50 \times 4200 \times 20 = 42\,000" /> J, freezing <InlineMath math="0.50 \times 3.34 \times 10^5 = 167\,000" /> J, and cooling the ice <InlineMath math="0.50 \times 2100 \times 10 = 10\,500" /> J: <InlineMath math="219\,500" /> J in all.
+A freezer removes heat from its compartment at <InlineMath math="50\text{ W}" />, but **heat leaks back in at <InlineMath math="10\text{ W}" />**. A tray of <InlineMath math="0.50\text{ kg}" /> of water at <InlineMath math="20^\circ\text{C}" /> goes inside, and nothing else changes temperature. Water has <InlineMath math="c=4200" /> and ice <InlineMath math="c=2100\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" />, and the specific latent heat of fusion of ice is <InlineMath math="3.34\times10^5\text{ J kg}^{-1}" />.
+
+# Asked
+
+The time needed to turn the water into ice at <InlineMath math="-10^\circ\text{C}" />.
+
+# Solution
+
+Think of bailing water out of a leaking boat. You scoop out a bucket a second, but some flows back in, so **only the difference empties the boat**. The freezer works against its leak in the same way.
+
+> Cooling, freezing and cooling again each take their own heat, and the time uses the net rate after any leak is taken off.
+
+## Heat for each stage
+
+The water cools, freezes, then cools again as ice, and **the three amounts of heat add up**:
+
+<BlockMath math="\begin{aligned}
+Q_1&=0.50\times4200\times20=42\,000\text{ J}\\
+Q_2&=0.50\times3.34\times10^5=167\,000\text{ J}\\
+Q_3&=0.50\times2100\times10=10\,500\text{ J}\\
+Q&=42\,000+167\,000+10\,500=219\,500\text{ J}
+\end{aligned}" />
+
+The chart below compares the heat removed at each stage. Compare the middle bar with the other two.
 
 <Chart
   title={<>Heat Removed at Each Stage</>}
@@ -13,10 +36,22 @@ Cooling the water to <InlineMath math="0^\circ\text{C}" /> removes <InlineMath m
   description={<>Freezing takes by far the most heat. In all <InlineMath math="219.5\text{ kJ}" /> must go, at a net rate of only <InlineMath math="40\text{ W}" />.</>}
 />
 
-The leak puts back <InlineMath math="10" /> W of the <InlineMath math="50" /> W, so heat leaves at a **net** <InlineMath math="40" /> W. The time is <InlineMath math="219\,500 \div 40 = 5490" /> s, about <InlineMath math="91" /> minutes.
+**Freezing takes by far the most heat**, even though the temperature does not change during it.
 
-# Why the other options are wrong
+## The time at the net rate
 
-- About <InlineMath math="61" /> minutes adds the leak to the freezer's rate, but the leak works **against** it.
-- About <InlineMath math="73" /> minutes uses the full <InlineMath math="50" /> W and forgets the leak.
-- About <InlineMath math="87" /> minutes stops at <InlineMath math="0^\circ\text{C}" /> ice and leaves out cooling it to <InlineMath math="-10^\circ\text{C}" />.
+The leak puts back <InlineMath math="10\text{ W}" />, so **heat leaves at a net <InlineMath math="40\text{ W}" />**:
+
+<BlockMath math="t=\tfrac{219\,500}{50-10}=5488\text{ s}" />
+
+That is about <InlineMath math="91" /> minutes.
+
+## Times that slip
+
+- About <InlineMath math="61" /> minutes adds the leak to the freezer's rate, though **the leak works against it**.
+- About <InlineMath math="73" /> minutes uses the full <InlineMath math="50\text{ W}" />, though the leak puts some heat back.
+- About <InlineMath math="87" /> minutes stops at ice at <InlineMath math="0^\circ\text{C}" />, though the ice must cool to <InlineMath math="-10^\circ\text{C}" />.
+
+# Answer
+
+**It takes about <InlineMath math="91" /> minutes to turn the water into ice at <InlineMath math="-10^\circ\text{C}" />**.

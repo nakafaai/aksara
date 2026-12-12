@@ -1,6 +1,23 @@
-# Read each new codon in the table and ask whether the frame moves
+# Given
 
-A **substitution** swaps one base, so it changes one codon at most. A **deletion** removes a base, so every later codon is read in shifted groups of three.
+- The mRNA starts <InlineMath math="\text{AUG GCU AAA GAA UGG}" />, and **many more codons follow**.
+- Mutation <InlineMath math="1" /> turns <InlineMath math="\text{GCU}" /> into <InlineMath math="\text{GCC}" />, and mutation <InlineMath math="2" /> turns <InlineMath math="\text{GAA}" /> into <InlineMath math="\text{GUA}" />.
+- Mutation <InlineMath math="3" /> turns <InlineMath math="\text{UGG}" /> into <InlineMath math="\text{UGA}" />, which is a **stop codon**.
+- Mutation <InlineMath math="4" /> **deletes the first** <InlineMath math="\text{A}" /> of codon <InlineMath math="3" />.
+
+# Asked
+
+Which of the four statements about the effects of the mutations are correct.
+
+# Solution
+
+Retyping one wrong letter in a sentence spoils one word at most, but deleting one letter and closing the gap shifts every later word out of place. A mutation works the same way, because a **substitution changes one codon** while a deletion **moves the reading frame**.
+
+> The ribosome reads mRNA in fixed groups of three bases from the start codon. A change that keeps the groups in place can affect only one codon, and a change that removes a base regroups everything after it.
+
+## Following each mutation
+
+The diagram traces each mutation to its effect on the polypeptide.
 
 <Mermaid
   title={<>What Each Mutation Does to the Polypeptide</>}
@@ -8,15 +25,21 @@ A **substitution** swaps one base, so it changes one codon at most. A **deletion
   chart={"flowchart LR\n  M1[Mutation 1: GCU to GCC] --> E1[Still alanine: no change]\n  M2[Mutation 2: GAA to GUA] --> E2[Glutamic acid to valine: one change]\n  M3[Mutation 3: UGG to UGA] --> E3[Stop codon: shorter chain]\n  M4[Mutation 4: one base deleted] --> E4[Reading frame shifts: every later codon read wrongly]"}
 />
 
-- I: <InlineMath math="\text{GCU}" /> and <InlineMath math="\text{GCC}" /> both code for alanine, so the polypeptide is unchanged. Statement I is correct.
-- II: <InlineMath math="\text{GUA}" /> codes for valine instead of glutamic acid. It is a substitution, so codons <InlineMath math="5" /> onward are read exactly as before and only one amino acid changes. Statement II is wrong.
-- III: <InlineMath math="\text{UGA}" /> is a stop codon, so translation ends after codon <InlineMath math="4" /> and the polypeptide is much shorter. Statement III is correct.
-- IV: deleting the first <InlineMath math="\text{A}" /> of codon <InlineMath math="3" /> turns <InlineMath math="\text{AAA GAA UGG}" /> into <InlineMath math="\text{AAG AAU GG}\ldots" />, so the reading frame shifts and every later codon changes. Even though <InlineMath math="\text{AAG}" /> is still lysine, the following codons are all different. Statement IV is wrong.
+Only the deletion **regroups the codons after it**, and only mutation <InlineMath math="3" /> ends the chain early.
 
-So statements I and III are correct.
+## Judging each statement
 
-# Why the other options are wrong
+- I is correct. <InlineMath math="\text{GCU}" /> and <InlineMath math="\text{GCC}" /> both code for alanine, so the polypeptide is **unchanged**.
+- II is wrong. <InlineMath math="\text{GUA}" /> gives valine instead of glutamic acid, but codon <InlineMath math="5" /> onward is read as before, so **only one amino acid changes**.
+- III is correct. <InlineMath math="\text{UGA}" /> is a stop codon, so translation ends after codon <InlineMath math="4" /> and the polypeptide is **much shorter**.
+- IV is wrong. The deletion makes the codons read <InlineMath math="\text{AAG AAU GG}\ldots" />, so although <InlineMath math="\text{AAG}" /> is still lysine, **every later codon changes**.
 
-- I, II and III only treats the substitution in mutation <InlineMath math="2" /> like a frameshift, **but only one codon changes**.
-- III and IV only rejects I, **although both codons code for alanine**, and treats a deletion like a substitution.
+## Choices that confuse substitution and deletion
+
+- I, II and III only treats the substitution in mutation <InlineMath math="2" /> like a frameshift, although **only one codon changes**.
+- III and IV only rejects I, although **both codons code for alanine**, and treats the deletion like a substitution.
 - I and IV only misses the **stop codon** made by mutation <InlineMath math="3" /> and accepts that a deletion changes one amino acid.
+
+# Answer
+
+The correct statements are **I and III**, since the change to <InlineMath math="\text{GCC}" /> still codes for alanine and the change to <InlineMath math="\text{UGA}" /> stops the chain early.

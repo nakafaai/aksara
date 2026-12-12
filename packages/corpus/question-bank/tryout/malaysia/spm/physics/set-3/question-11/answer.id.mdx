@@ -1,6 +1,29 @@
-# Pakai tekanan mutlak dan kelvin, lalu ubah kembali
+# Diketahui
 
-Hukum tekanan <InlineMath math="p \propto T" /> butuh tekanan **mutlak**, <InlineMath math="220 + 100 = 320" /> kPa, dan suhu dalam kelvin: <InlineMath math="300" /> K dan <InlineMath math="330" /> K.
+Sebelum perjalanan, alat ukur ban menunjukkan <InlineMath math="220\text{ kPa}" /> pada <InlineMath math="27^\circ\text{C}" />, dan **alat ukur ban menunjukkan tekanan di atas tekanan atmosfer**, yaitu <InlineMath math="100\text{ kPa}" />. Setelah perjalanan, udaranya bersuhu <InlineMath math="57^\circ\text{C}" />, dan volume ban **tetap**. Pengemudi lalu mengeluarkan udara pada <InlineMath math="57^\circ\text{C}" /> sampai alat ukur menunjukkan <InlineMath math="220\text{ kPa}" />, kemudian ban mendingin lagi ke <InlineMath math="27^\circ\text{C}" />.
+
+# Ditanyakan
+
+Pembacaan alat ukur setelah perjalanan, dan pembacaannya setelah udara dikeluarkan saat panas dan ban sudah dingin.
+
+# Penyelesaian
+
+Bayangkan sebotol minuman bersoda yang tertinggal di mobil yang panas. Gas di dalamnya menekan tutup makin kuat saat makin panas, karena tidak ada ruang untuk memuai. Ban dalam perjalanan jauh berperilaku sama, tetapi **alat ukurnya menyembunyikan sebagian cerita**, karena ia mengabaikan udara yang menekan dari luar.
+
+> Hukum Gay-Lussac, yaitu tekanan dibagi suhu tetap konstan, hanya berlaku untuk tekanan mutlak dan suhu dalam kelvin. Ubah pembacaan alat ukur menjadi tekanan mutlak lebih dulu, dan ubah kembali hanya di akhir.
+
+## Tekanan setelah perjalanan
+
+Tambahkan tekanan atmosfer pada pembacaan alat ukur dan ubah kedua suhu ke kelvin. Lalu terapkan hukum Gay-Lussac **pada volume tetap**.
+
+<BlockMath math="\begin{aligned}
+p_1 &= 220+100 = 320\text{ kPa}\\
+T_1 &= 27+273 = 300\text{ K},\quad T_2 = 57+273 = 330\text{ K}\\
+p_2 &= p_1\times\frac{T_2}{T_1} = 320\times\frac{330}{300} = 352\text{ kPa}\\
+p_{\text{ukur}} &= 352-100 = 252\text{ kPa}
+\end{aligned}" />
+
+Diagram alir di bawah menunjukkan langkah yang sama sebagai satu rantai. Periksa bahwa nilai alat ukur hanya masuk di kotak pertama dan hanya keluar di kotak terakhir.
 
 <Mermaid
   title={<>Pengukur ke Mutlak dan Kembali</>}
@@ -13,12 +36,26 @@ Hukum tekanan <InlineMath math="p \propto T" /> butuh tekanan **mutlak**, <Inlin
   `}
 />
 
-Setelah perjalanan: <InlineMath math="320 \times 330 \div 300 = 352" /> kPa mutlak. Pengukur menunjukkan kelebihan di atas atmosfer: <InlineMath math="352 - 100 = 252" /> kPa.
+Pembacaan alat ukur naik <InlineMath math="32\text{ kPa}" />, **sekitar <InlineMath math="15\%" />**, sedangkan tekanan mutlak hanya naik <InlineMath math="10\%" />.
 
-**Udara dikeluarkan saat panas**: bacaan pengukur <InlineMath math="220" /> kPa pada <InlineMath math="330" /> K adalah <InlineMath math="320" /> kPa mutlak. Pendinginan pada volume tetap ke <InlineMath math="300" /> K memberi <InlineMath math="320 \times 300 \div 330 = 291" /> kPa mutlak, jadi pengukur hanya membaca <InlineMath math="191" /> kPa, jauh di bawah nilai awal.
+## Mengeluarkan udara saat ban panas
 
-# Kenapa pilihan lain salah
+Pada <InlineMath math="330\text{ K}" />, pengemudi mengeluarkan udara sampai alat ukur menunjukkan <InlineMath math="220\text{ kPa}" />, yaitu tekanan mutlak <InlineMath math="320\text{ kPa}" />. **Udara yang tersisa di dalam** lalu mendingin pada volume tetap.
 
-- <InlineMath math="465\text{ kPa}" /> memakai perbandingan suhu **Celsius**, padahal tekanan sebanding dengan suhu kelvin.
-- <InlineMath math="242\text{ kPa}" /> dan <InlineMath math="200\text{ kPa}" /> menerapkan hukum tekanan pada bacaan pengukur, mengabaikan <InlineMath math="100" /> kPa atmosfer.
-- <InlineMath math="352\text{ kPa}" /> dan <InlineMath math="291\text{ kPa}" /> adalah tekanan mutlak, padahal pengukur membaca tekanan di atas tekanan atmosfer.
+<BlockMath math="\begin{aligned}
+p_3 &= 220+100 = 320\text{ kPa pada }330\text{ K}\\
+p_4 &= 320\times\frac{300}{330} = 290{,}9\text{ kPa}\\
+p_{\text{ukur}} &= 290{,}9-100 = 190{,}9\text{ kPa} \approx 191\text{ kPa}
+\end{aligned}" />
+
+Tekanan ban akhirnya **jauh di bawah <InlineMath math="220\text{ kPa}" />** seperti semula, itulah sebabnya tekanan ban diatur saat ban masih dingin.
+
+## Pilihan yang mencampur tekanan terukur dan tekanan mutlak
+
+- <InlineMath math="465\text{ kPa}" /> lalu <InlineMath math="220\text{ kPa}" /> memakai perbandingan suhu dalam **derajat Celsius**, padahal tekanan sebanding dengan suhu dalam kelvin.
+- <InlineMath math="242\text{ kPa}" /> lalu <InlineMath math="200\text{ kPa}" /> menerapkan hukum Gay-Lussac pada pembacaan alat ukur, dan melupakan <InlineMath math="100\text{ kPa}" /> tekanan atmosfer.
+- <InlineMath math="352\text{ kPa}" /> lalu <InlineMath math="291\text{ kPa}" /> adalah tekanan mutlak, padahal alat ukur hanya menunjukkan bagian di atas tekanan atmosfer.
+
+# Jawaban
+
+Alat ukur menunjukkan **<InlineMath math="252\text{ kPa}" />** setelah perjalanan dan **sekitar <InlineMath math="191\text{ kPa}" />** setelah ban dingin kembali ke <InlineMath math="27^\circ\text{C}" />.

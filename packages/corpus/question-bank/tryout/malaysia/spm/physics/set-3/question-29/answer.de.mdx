@@ -1,6 +1,28 @@
-# Parallele Ströme addieren sich, also jede Summe mit der Sicherung vergleichen
+# Gegeben
 
-Jedes Gerät zieht <InlineMath math="I = P \div V" />: Wasserkocher <InlineMath math="2200 \div 240 = 9{,}17" /> A, Toaster <InlineMath math="5{,}0" /> A, Mikrowelle <InlineMath math="3{,}33" /> A. Parallel **addieren sich die Ströme** durch die Sicherung.
+Die Mehrfachsteckdose hat eine **Sicherung von <InlineMath math="13\text{ A}" />** und hängt an <InlineMath math="240\text{ V}" />. Der Wasserkocher hat <InlineMath math="2{,}2\text{ kW}" />, der Toaster <InlineMath math="1{,}2\text{ kW}" /> und die Mikrowelle <InlineMath math="0{,}80\text{ kW}" /> Nennleistung, und die **Geräte sind parallel geschaltet**. Das Kabel zur Wandsteckdose hat den Widerstand <InlineMath math="0{,}40\,\Omega" />.
+
+# Gesucht
+
+Welche Gerätepaare die Sicherung auslösen und wie viel Leistung das Kabel verschwendet, wenn Wasserkocher und Mikrowelle zusammen laufen.
+
+# Lösung
+
+Stell dir das Kabel als eine einzige Tür vor, durch die der Strom jedes Geräts muss. Jedes parallel geschaltete Gerät schickt **seinen eigenen Strom durch diese Tür**, also addieren sich die Ströme. Die Sicherung prüft die Summe, und das Kabel erwärmt sich mit dem Quadrat dieser Summe.
+
+> Die Ströme parallel geschalteter Geräte addieren sich im gemeinsamen Kabel und in der Sicherung. Die im Kabel verschwendete Leistung ist <InlineMath math="I^2R" />, nicht <InlineMath math="IR" />, denn das ist nur der Spannungsabfall.
+
+## Strom jedes Geräts
+
+Jedes Gerät arbeitet an den vollen <InlineMath math="240\text{ V}" />, also ist sein Strom **Leistung geteilt durch Spannung**.
+
+<BlockMath math="\begin{aligned}
+I_{\text{Kocher}}&=\frac{2200}{240}=9{,}17\text{ A}\\
+I_{\text{Toaster}}&=\frac{1200}{240}=5{,}00\text{ A}\\
+I_{\text{Mikrowelle}}&=\frac{800}{240}=3{,}33\text{ A}
+\end{aligned}" />
+
+Das Diagramm unten addiert diese Ströme für jede Kombination. Vergleiche jeden Balken mit den <InlineMath math="13\text{ A}" /> der Sicherung.
 
 <Chart
   title={<>Gesamtstrom jeder Kombination</>}
@@ -13,12 +35,26 @@ Jedes Gerät zieht <InlineMath math="I = P \div V" />: Wasserkocher <InlineMath 
   description={<>Wasserkocher und Toaster <InlineMath math="14{,}2\text{ A}" />, Wasserkocher und Mikrowelle <InlineMath math="12{,}5\text{ A}" />, Toaster und Mikrowelle <InlineMath math="8{,}3\text{ A}" />, alle drei <InlineMath math="17{,}5\text{ A}" />, gegen eine <InlineMath math="13\text{ A}" />-Sicherung.</>}
 />
 
-Wasserkocher und Toaster: <InlineMath math="14{,}2" /> A, über <InlineMath math="13" /> A, die Sicherung brennt durch. Wasserkocher und Mikrowelle: <InlineMath math="12{,}5" /> A, knapp darunter, sie hält. Toaster und Mikrowelle: <InlineMath math="8{,}3" /> A, sicher.
+Unter den Paaren überschreitet nur **Wasserkocher mit Toaster** die <InlineMath math="13\text{ A}" />, mit <InlineMath math="14{,}2\text{ A}" />. Wasserkocher mit Mikrowelle ziehen <InlineMath math="12{,}5\text{ A}" /> und Toaster mit Mikrowelle <InlineMath math="8{,}3\text{ A}" />, also sind beide Paare sicher.
 
-**Das Kabel**: Mit Wasserkocher und Mikrowelle fließen <InlineMath math="12{,}5" /> A durch das Kabel, es verschwendet also <InlineMath math="I^2 R = 12{,}5^2 \times 0{,}40 = 63" /> W und nimmt der Versorgung <InlineMath math="12{,}5 \times 0{,}40 = 5{,}0" /> V weg.
+## Im Kabel verschwendete Leistung
 
-# Warum die anderen Antworten falsch sind
+Laufen Wasserkocher und Mikrowelle, fließen die ganzen <InlineMath math="12{,}5\text{ A}" /> durch das Kabel. Das Kabel wandelt Energie mit der Rate **<InlineMath math="I^2R" />** in Wärme um.
 
-- Toaster und Mikrowelle ziehen zusammen nur <InlineMath math="8{,}3" /> A, also brennt **nicht jedes Paar** die Sicherung durch.
-- <InlineMath math="5\text{ W}" /> nimmt <InlineMath math="IR" />, also den Spannungsabfall von <InlineMath math="5{,}0" /> V, als wäre es die Leistung.
-- Wasserkocher und Toaster erreichen schon <InlineMath math="14{,}2" /> A, es braucht also nicht alle drei.
+<BlockMath math="\begin{aligned}
+P_{\text{Kabel}}&=I^2R=12{,}5^2\times 0{,}40\\
+&=62{,}5\text{ W}\approx 63\text{ W}\\
+V_{\text{Kabel}}&=IR=12{,}5\times 0{,}40=5{,}0\text{ V}
+\end{aligned}" />
+
+Am Kabel fallen auch <InlineMath math="5{,}0\text{ V}" /> ab, aber das ist eine Spannung, **keine Leistung**, und darf nicht mit den verschwendeten Watt verwechselt werden.
+
+## Aussagen mit falschen Paaren oder falscher Kabelleistung
+
+- Die Aussage, jedes Paar löse die Sicherung aus, übersieht **Toaster mit Mikrowelle**, die zusammen nur <InlineMath math="8{,}3\text{ A}" /> ziehen.
+- Etwa <InlineMath math="5\text{ W}" /> nimmt <InlineMath math="IR" />, also den Spannungsabfall von <InlineMath math="5{,}0\text{ V}" />, als wäre es die Leistung.
+- Die Aussage, erst alle drei lösten die Sicherung aus, übersieht, dass Wasserkocher mit Toaster schon <InlineMath math="14{,}2\text{ A}" /> erreichen.
+
+# Antwort
+
+**Wasserkocher mit Toaster lösen die Sicherung aus, Wasserkocher mit Mikrowelle nicht, und das Kabel verschwendet dann etwa <InlineMath math="63\text{ W}" />**.

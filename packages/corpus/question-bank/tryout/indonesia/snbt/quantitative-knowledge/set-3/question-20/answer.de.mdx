@@ -1,6 +1,20 @@
+# Gegeben
+
+Das Zeichen <InlineMath math="n!" /> ist das Produkt aller natürlichen Zahlen von <InlineMath math="1" /> bis <InlineMath math="n" />.
+
+Der Teiler ist <InlineMath math="6^{12}\cdot 10^{6}" />, und gesucht ist **das kleinste <InlineMath math="n" />**, für das <InlineMath math="n!" /> **durch diese Zahl teilbar** ist.
+
+# Gesucht
+
+Die kleinste natürliche Zahl <InlineMath math="n" />, für die <InlineMath math="n!" /> durch <InlineMath math="6^{12}\cdot 10^{6}" /> teilbar ist.
+
+# Lösung
+
+> Vielfache von <InlineMath math="9" /> und <InlineMath math="27" /> liefern mehr als einen Faktor <InlineMath math="3" />. Die Anzahl eines Primfaktors in <InlineMath math="n!" /> kann deshalb springen, und genau dieser Sprung legt das kleinste <InlineMath math="n" /> fest.
+
 Der Teiler setzt sich aus wenigen Primzahlen zusammen, also zerlegst du ihn zuerst in Primzahlpotenzen. Dann zählst du, wie oft jede Primzahl in <InlineMath math="n!" /> vorkommt. Entscheidend ist **die Primzahl, deren Bedingung zuletzt erfüllt wird**, und das ist nicht unbedingt die größte.
 
-# Die Primfaktorzerlegung des Teilers
+## Die Primfaktorzerlegung des Teilers
 
 Nutze <InlineMath math="6=2\cdot 3" /> und <InlineMath math="10=2\cdot 5" />.
 
@@ -8,7 +22,7 @@ Nutze <InlineMath math="6=2\cdot 3" /> und <InlineMath math="10=2\cdot 5" />.
 
 <InlineMath math="n!" /> braucht also **mindestens <InlineMath math="18" /> Faktoren <InlineMath math="2" />, <InlineMath math="12" /> Faktoren <InlineMath math="3" /> und <InlineMath math="6" /> Faktoren <InlineMath math="5" />**.
 
-# Primfaktoren in einer Fakultät zählen
+## Primfaktoren in einer Fakultät zählen
 
 Jedes Vielfache von <InlineMath math="p" /> zwischen <InlineMath math="1" /> und <InlineMath math="n" /> liefert einen Faktor <InlineMath math="p" />. Jedes Vielfache von <InlineMath math="p^2" /> liefert einen zusätzlichen Faktor, jedes Vielfache von <InlineMath math="p^3" /> noch einen, und so weiter. Das Zeichen <InlineMath math="\lfloor y\rfloor" /> steht für die größte ganze Zahl, die <InlineMath math="y" /> nicht übersteigt. Damit ist die Anzahl der Faktoren <InlineMath math="p" /> in <InlineMath math="n!" />
 
@@ -16,7 +30,7 @@ Jedes Vielfache von <InlineMath math="p" /> zwischen <InlineMath math="1" /> und
 
 Daran siehst du, dass Zahlen wie <InlineMath math="9" /> oder <InlineMath math="27" /> **mehr als einen Faktor <InlineMath math="3" /> liefern**.
 
-# Die Bedingung für jede Primzahl
+## Die Bedingung für jede Primzahl
 
 Suche für jede Primzahl einzeln das kleinste passende <InlineMath math="n" />.
 
@@ -44,10 +58,26 @@ Das Diagramm zählt die Faktoren <InlineMath math="3" /> und <InlineMath math="5
   valueLabel="Anzahl der Faktoren"
 />
 
-# Das Ergebnis prüfen
+Bei <InlineMath math="n=25" /> und <InlineMath math="n=26" /> reichen die Balken für den Faktor <InlineMath math="5" /> schon, die Balken für den Faktor <InlineMath math="3" /> liegen aber noch unter der Linie bei <InlineMath math="12" />. **Der Faktor <InlineMath math="3" /> ist also die Bedingung, die zuletzt erfüllt wird**, und sie entscheidet die Antwort.
 
-Für <InlineMath math="n=27" /> gibt es <InlineMath math="13+6+3+1=23\ge 18" /> Faktoren <InlineMath math="2" />, <InlineMath math="13\ge 12" /> Faktoren <InlineMath math="3" /> und <InlineMath math="5+1=6" /> Faktoren <InlineMath math="5" />. Für <InlineMath math="n=26" /> gibt es **nur <InlineMath math="10" /> Faktoren <InlineMath math="3" />**, also ist <InlineMath math="26!" /> noch nicht teilbar.
+## Das Ergebnis prüfen
 
-Typische Fallen: <InlineMath math="25" />, weil die größte Primzahl <InlineMath math="5" /> zu entscheiden scheint, <InlineMath math="20" />, weil <InlineMath math="2^{18}" /> den größten Exponenten hat, oder <InlineMath math="36" />, weil du glaubst, <InlineMath math="12" /> Vielfache von <InlineMath math="3" /> zu brauchen, und vergisst, dass <InlineMath math="9" />, <InlineMath math="18" /> und <InlineMath math="27" /> zusätzliche Faktoren liefern.
+Für <InlineMath math="n=27" /> sind alle drei Bedingungen erfüllt.
 
-Die kleinste natürliche Zahl ist also <InlineMath math="n=27" />.
+<BlockMath math="\begin{aligned}
+\text{Faktor } 2&:\ 13+6+3+1=23\ge 18\\
+\text{Faktor } 3&:\ 9+3+1=13\ge 12\\
+\text{Faktor } 5&:\ 5+1=6\ge 6
+\end{aligned}" />
+
+Für <InlineMath math="n=26" /> gibt es **nur <InlineMath math="10" /> Faktoren <InlineMath math="3" />**, also ist <InlineMath math="26!" /> noch nicht teilbar.
+
+Drei falsche Antworten tauchen oft auf, weil die falsche Bedingung über <InlineMath math="n" /> entscheidet.
+
+- Die Antwort <InlineMath math="25" /> entsteht, weil die größte Primzahl <InlineMath math="5" /> zu entscheiden scheint.
+- Die Antwort <InlineMath math="20" /> entsteht, wenn du nur auf den größten Exponenten schaust, also auf <InlineMath math="2^{18}" />.
+- Die Antwort <InlineMath math="36" /> entsteht, wenn du glaubst, <InlineMath math="12" /> Vielfache von <InlineMath math="3" /> zu brauchen, und vergisst, dass <InlineMath math="9" />, <InlineMath math="18" /> und <InlineMath math="27" /> zusätzliche Faktoren liefern.
+
+# Antwort
+
+**Die kleinste natürliche Zahl <InlineMath math="n" />, für die <InlineMath math="n!" /> durch <InlineMath math="6^{12}\cdot 10^{6}" /> teilbar ist, ist <InlineMath math="27" />**.

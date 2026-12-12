@@ -1,0 +1,110 @@
+export const metadata = {
+  title: "Redaman dan Resonansi",
+  description:
+    "Tentukan frekuensi alami bandul, lihat cara redaman mengecilkan osilasi, dan jelaskan resonansi dengan bandul Barton, jembatan, dan alat musik.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Gelombang",
+};
+
+## Osilasi Alami
+
+Tarik bandul ke samping lalu lepaskan, maka bandul berayun dengan **frekuensi alaminya** sendiri. Bandul sederhana dengan panjang tali <InlineMath math="L" /> memiliki periode:
+
+<BlockMath math="T = 2\pi\sqrt{\frac{L}{g}}" />
+
+Bandul sepanjang <InlineMath math="1{,}0\text{ m}" /> berayun dengan periode sekitar <InlineMath math="2{,}0\text{ s}" />, atau frekuensi alami <InlineMath math="0{,}5\text{ Hz}" />. Periodenya hanya bergantung pada panjang tali dan gravitasi, tidak pada massa beban. Jembatan panjang dan gedung tinggi memiliki frekuensi alami yang rendah, sering kurang dari satu getaran setiap sekon.
+
+Beban pada pegas, penggaris yang dijepit di meja, dan lantai jembatan juga memiliki frekuensi alaminya masing-masing. Anak di ayunan menunjukkannya dengan jelas, karena ayunan tetap berirama sama walaupun didorong pelan atau kuat.
+
+## Redaman
+
+Osilasi nyata lama-lama melemah. Gesekan dan hambatan udara mengambil energi, sehingga amplitudo mengecil seiring waktu sementara **frekuensinya tetap**. Hilangnya energi ini disebut **redaman**. Geser pengatur redaman di bawah untuk melihat selubungnya turun lebih cepat.
+
+<MathVisual
+  title={<>Getaran yang Teredam</>}
+  description={
+    <>
+      Simpangan <InlineMath math="y = 2e^{-bx}\cos(2\pi x)" /> terhadap waktu{" "}
+      <InlineMath math="x" /> dalam detik. Konstanta redaman{" "}
+      <InlineMath math="b" /> mengatur laju penurunan amplitudo.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10 }, y: { min: -2.5, max: 2.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "b", min: 0, max: 1, value: 0.2, step: 0.05, label: "b" },
+    ],
+    objects: [
+      { id: "oscillation", kind: "function", appearance: "primary", formula: "2exp(-b x)cos(2pi x)", domain: { min: 0, max: 10 } },
+      { id: "envelope-top", kind: "function", appearance: "construction", formula: "2exp(-b x)", domain: { min: 0, max: 10 } },
+      { id: "envelope-bottom", kind: "function", appearance: "construction", formula: "-2exp(-b x)", domain: { min: 0, max: 10 } },
+    ],
+    readouts: [
+      { key: "remaining", formula: "2exp(-5b)" },
+    ],
+  }}
+  labels={{
+    b: <>Redaman <InlineMath math="b" /></>,
+    remaining: <>Amplitudo setelah <InlineMath math="5" /> detik</>,
+  }}
+/>
+
+Dengan <InlineMath math="b = 0{,}2" />, amplitudo turun dari <InlineMath math="2" /> menjadi sekitar <InlineMath math="0{,}74" /> setelah <InlineMath math="5" /> sekon. Konstanta redaman yang lebih besar membuat ayunan hilang **dalam beberapa getaran saja**.
+
+Peredam kejut mobil sengaja memakai redaman kuat. Tanpa peredam, mobil akan terus memantul lama setelah melewati polisi tidur. Gedung tinggi memakai bandul peredam raksasa di dekat puncaknya untuk menenangkan goyangan akibat angin kencang.
+
+## Resonansi
+
+Saat gaya periodik mendorong suatu sistem, sistem itu dipaksa bergetar dengan frekuensi pendorong. Jika frekuensi pendorong sama dengan frekuensi alami, energi bertambah pada setiap dorongan dan amplitudo menjadi sangat besar. Inilah **resonansi**. Kurva di bawah menunjukkan amplitudo terhadap perbandingan kedua frekuensi.
+
+<MathVisual
+  title={<>Kurva Resonansi</>}
+  description={
+    <>
+      Amplitudo relatif terhadap perbandingan frekuensi{" "}
+      <InlineMath math="r = f / f_0" />. Rasio redaman{" "}
+      <InlineMath math="\zeta" /> yang kecil memberi puncak tinggi di{" "}
+      <InlineMath math="r = 1" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 3 }, y: { min: 0, max: 5.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "d", min: 0.1, max: 0.7, value: 0.2, step: 0.05, label: "d" },
+    ],
+    objects: [
+      { id: "response", kind: "function", appearance: "primary", formula: "1/sqrt((1 - x^2)^2 + (2d x)^2)", domain: { min: 0, max: 3 } },
+      { id: "natural", kind: "segment", appearance: "reference", from: { x: 1, y: 0 }, to: { x: 1, y: 5.5 } },
+    ],
+    readouts: [
+      { key: "peak", formula: "1/(2d)" },
+    ],
+  }}
+  labels={{
+    d: <>Rasio redaman <InlineMath math="\zeta" /></>,
+    peak: <>Amplitudo pada <InlineMath math="r = 1" /></>,
+  }}
+/>
+
+Puncaknya berada di <InlineMath math="r = 1" />. Redaman ringan menghasilkan **puncak yang tinggi dan sempit**, sedangkan redaman berat meratakannya. Karena itu redaman menjadi pertahanan utama terhadap resonansi yang tidak diinginkan. Penyanyi bersuara kuat bahkan dapat memecahkan gelas tipis dengan menyanyikan nada yang sama dengan frekuensi alami gelas itu.
+
+> Resonansi terjadi ketika sistem didorong dengan frekuensi alaminya, sehingga setiap dorongan menambah energi seirama dengan geraknya.
+
+## Resonansi di Sekitar Kita
+
+Resonansi dapat **menguntungkan atau merugikan**. Insinyur memakainya untuk menghasilkan respons besar dari dorongan kecil, atau merancang bangunan agar tidak ada gaya sehari-hari yang menyamai frekuensi alaminya.
+
+### Bandul Barton
+
+Pada bandul Barton, sebuah bandul pendorong yang berat digantung pada tali bersama beberapa bandul kerucut kertas yang ringan dengan panjang berbeda. Hanya kerucut yang **panjangnya sama** dengan bandul pendorong yang berayun lebar, karena hanya frekuensi alaminya yang sama dengan frekuensi pendorong.
+
+### Untung dan Rugi
+
+Radio memilih satu stasiun dengan membuat rangkaiannya beresonansi pada **frekuensi stasiun** itu. Badan gitar dan alat musik tiup memakai resonansi untuk memperkeras nadanya. Mesin cuci yang berguncang keras pada putaran tertentu juga sedang mengalami resonansi.
+
+Tentara tidak berbaris seirama saat melintasi jembatan, karena langkah serempak dapat menyamai frekuensi alami jembatan. Pada tahun <InlineMath math="2000" />, kerumunan orang membuat Jembatan Millennium di London bergoyang sampai insinyur menambahkan peredam.

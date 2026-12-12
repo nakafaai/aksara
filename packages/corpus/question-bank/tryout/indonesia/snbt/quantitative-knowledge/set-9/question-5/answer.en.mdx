@@ -1,6 +1,20 @@
+# Given
+
+Isosceles triangle <InlineMath math="ABC" /> has legs of <InlineMath math="17\text{ cm}" /> and base <InlineMath math="BC=16\text{ cm}" />. Isosceles triangle <InlineMath math="DEF" /> also has legs <InlineMath math="DE" /> and <InlineMath math="DF" /> of <InlineMath math="17\text{ cm}" />, **its area equals the area of <InlineMath math="ABC" />**, but **the two triangles are not congruent**.
+
+Quantity <InlineMath math="P" /> is the length of <InlineMath math="EF" />, and <InlineMath math="Q" /> is twice the altitude of triangle <InlineMath math="ABC" /> from <InlineMath math="A" />.
+
+# Asked
+
+Which relationship between the length of <InlineMath math="EF" /> and twice the altitude of triangle <InlineMath math="ABC" /> is correct.
+
+# Solution
+
+> Equal legs and equal area don't pin down an isosceles triangle, because half the base and the height can trade places without changing the area.
+
 You need to compute both quantities. <InlineMath math="Q" /> comes from triangle <InlineMath math="ABC" />, which is fully given. <InlineMath math="P" /> comes from the equal-area condition, and that's where the trap is: **two different isosceles triangles with legs <InlineMath math="17\text{ cm}" /> have that area**, and the non-congruence condition picks one of them.
 
-# The height and area of triangle ABC
+## The height and area of triangle ABC
 
 In an isosceles triangle, the height from the apex <InlineMath math="A" /> lands exactly at the midpoint of the base <InlineMath math="BC" />. So that height, half the base, and the leg <InlineMath math="AB" /> form **a right triangle**, and Pythagoras applies.
 
@@ -9,26 +23,40 @@ h_{ABC}&=\sqrt{17^2-8^2}=\sqrt{289-64}=\sqrt{225}=15\\
 A_{ABC}&=\tfrac{1}{2}\cdot16\cdot15=120
 \end{aligned}" />
 
-So <InlineMath math="Q=2\cdot15=30" />.
+Quantity <InlineMath math="Q" /> is twice that altitude, so <InlineMath math="Q=30" />.
 
-# Two possible triangles DEF
+## Two possible triangles DEF
 
-Let half of the base <InlineMath math="EF" /> be <InlineMath math="u" /> and the height from <InlineMath math="D" /> be <InlineMath math="h" />. Pythagoras gives <InlineMath math="u^2+h^2=17^2=289" />. The area is <InlineMath math="\frac{1}{2}\cdot2u\cdot h=uh" />, so <InlineMath math="uh=120" />. **Add and subtract <InlineMath math="2uh" />** to get perfect squares.
+Let half of the base <InlineMath math="EF" /> be <InlineMath math="u" /> and the height from <InlineMath math="D" /> be <InlineMath math="h" />. Pythagoras on half the triangle and the area condition give two equations.
+
+<BlockMath math="\begin{aligned}
+u^2+h^2&=17^2=289\\
+\tfrac{1}{2}\cdot2u\cdot h&=uh=120
+\end{aligned}" />
+
+**Add and subtract <InlineMath math="2uh" />** to get perfect squares.
 
 <BlockMath math="\begin{aligned}
 (u+h)^2&=u^2+h^2+2uh=289+240=529\\
 (u-h)^2&=u^2+h^2-2uh=289-240=49
 \end{aligned}" />
 
-Since <InlineMath math="u" /> and <InlineMath math="h" /> are positive, <InlineMath math="u+h=23" /> and they differ by <InlineMath math="7" />. The only pairs are <InlineMath math="u=8,\ h=15" /> or <InlineMath math="u=15,\ h=8" />, so <InlineMath math="EF=16" /> or <InlineMath math="EF=30" />.
+Since <InlineMath math="u" /> and <InlineMath math="h" /> are positive, <InlineMath math="u+h=23" /> and they differ by <InlineMath math="7" />. The only pairs are <InlineMath math="u=8" /> with <InlineMath math="h=15" />, or <InlineMath math="u=15" /> with <InlineMath math="h=8" />, so <InlineMath math="EF=16" /> or <InlineMath math="EF=30" />.
 
-# The non-congruence condition
+## The condition that they are not congruent
 
 If <InlineMath math="EF=16" />, triangle <InlineMath math="DEF" /> has sides <InlineMath math="17" />, <InlineMath math="17" />, and <InlineMath math="16" />, exactly like triangle <InlineMath math="ABC" />. Two triangles with the same three sides **are always congruent**, so this case is out. What's left is <InlineMath math="EF=30" />, so <InlineMath math="P=30" />.
 
-Check this triangle: base <InlineMath math="30" /> and height <InlineMath math="8" /> give area <InlineMath math="\frac{1}{2}\cdot30\cdot8=120" />, and the leg is <InlineMath math="\sqrt{15^2+8^2}=\sqrt{289}=17" />. Both fit.
+Check this triangle with base <InlineMath math="30" /> and height <InlineMath math="8" />.
 
-The figure below puts both isosceles triangles with legs <InlineMath math="17" /> side by side. Triangle <InlineMath math="DEF" /> **is triangle <InlineMath math="ABC" /> with half the base and the height swapping roles**: its base is <InlineMath math="30" /> and its height <InlineMath math="8" />, but its area is still <InlineMath math="120" />.
+<BlockMath math="\begin{aligned}
+L_{DEF}&=\tfrac{1}{2}\cdot30\cdot8=120\\
+DE&=\sqrt{15^2+8^2}=\sqrt{289}=17
+\end{aligned}" />
+
+Both the area and the leg fit.
+
+The figure below puts both isosceles triangles with legs <InlineMath math="17" /> side by side.
 
 <MathVisual
   title={<>Two isosceles triangles with legs <InlineMath math="17" /> and area <InlineMath math="120" /></>}
@@ -62,12 +90,16 @@ The figure below puts both isosceles triangles with legs <InlineMath math="17" /
   }}
 />
 
-# Comparing and the tempting wrong options
+In the figure, the height <InlineMath math="15" /> of <InlineMath math="ABC" /> reappears as half the base of <InlineMath math="DEF" />, and the half base <InlineMath math="8" /> becomes its height. That is why **the area stays <InlineMath math="120" />**, while the base <InlineMath math="EF" /> stretches to <InlineMath math="30" />.
 
-The two quantities are equal, <InlineMath math="P=Q=30" />. That's no accident: in triangle <InlineMath math="DEF" />, half the base and the height swap roles with those of triangle <InlineMath math="ABC" />, so **half of <InlineMath math="EF" /> equals the height of triangle <InlineMath math="ABC" />**.
+## Comparing and the tempting wrong options
+
+Both quantities equal <InlineMath math="30" />. That's no accident, since the swap of roles in the figure means **half of <InlineMath math="EF" /> equals the height of triangle <InlineMath math="ABC" />**.
 
 - <InlineMath math="Q>P" /> comes from using <InlineMath math="EF=16" />, the triangle that's congruent to <InlineMath math="ABC" />.
 - The "not enough information" option comes from finding both values of <InlineMath math="EF" /> but forgetting the non-congruence condition.
 - <InlineMath math="P>Q" /> comes from computing <InlineMath math="Q" /> with the height of triangle <InlineMath math="DEF" />, <InlineMath math="2\cdot8=16" />, but <InlineMath math="Q" /> uses the height of triangle <InlineMath math="ABC" />.
 
-So the correct relationship is <InlineMath math="P=Q" />, since both equal <InlineMath math="30\text{ cm}" />.
+# Answer
+
+**The length of <InlineMath math="EF" /> and twice the altitude of triangle <InlineMath math="ABC" /> are both <InlineMath math="30\text{ cm}" />, so <InlineMath math="P=Q" />**.

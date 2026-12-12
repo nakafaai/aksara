@@ -1,15 +1,31 @@
-Alle drei Aussagen betreffen Mittelwerte und Mediane, die Tabelle nennt aber nur fünf Werte pro Klasse. Eine Aussage ist **nur dann richtig, wenn sie für jeden Datensatz gilt, der zur Tabelle passt**. Ein passender Datensatz, der die Aussage verletzt, genügt, um sie zu widerlegen.
+# Gegeben
 
-# Wo die Quartile in den sortierten Daten liegen
+Klasse A hat <InlineMath math="31" /> Schüler mit Minimum <InlineMath math="40" />, <InlineMath math="Q_1=56" />, Median <InlineMath math="70" />, <InlineMath math="Q_3=82" /> und Maximum <InlineMath math="98" />. Klasse B hat <InlineMath math="27" /> Schüler mit Minimum <InlineMath math="50" />, <InlineMath math="Q_1=62" />, Median <InlineMath math="68" />, <InlineMath math="Q_3=76" /> und Maximum <InlineMath math="92" />. **Eine Aussage ist nur dann richtig, wenn sie für jeden Datensatz sicher gilt, der zur Tabelle passt**.
 
-Sortiere die Noten von Klasse A als <InlineMath math="a_1\le\dots\le a_{31}" /> und die von Klasse B als <InlineMath math="b_1\le\dots\le b_{27}" />. Der Median von Klasse A ist **der <InlineMath math="16" />. Wert**. Das untere Quartil ist die Mitte der ersten <InlineMath math="15" /> Werte, also der <InlineMath math="8" />., und das obere Quartil der <InlineMath math="24" />. Wert. Genauso nutzt Klasse B den <InlineMath math="7" />., <InlineMath math="14" />. und <InlineMath math="21" />. Wert.
+# Gesucht
+
+Ob jede der drei Aussagen über Mittelwerte und Mediane der beiden Klassen richtig oder falsch ist.
+
+# Lösung
+
+> Die Fünf-Zahlen-Zusammenfassung legt den Mittelwert nicht fest, also bestimme zuerst den kleinsten und größten möglichen Mittelwert, bevor du vergleichst.
+
+Alle drei Aussagen betreffen Mittelwerte und Mediane, die Tabelle nennt aber nur fünf Werte pro Klasse. **Schiebe die unbekannten Noten an die niedrigsten oder höchsten Werte, die noch zur Tabelle passen**, und prüfe dann, ob jede Aussage an beiden Extremen hält.
+
+## Wo die Quartile in den sortierten Daten liegen
+
+Sortiere die Noten beider Klassen der Größe nach und **gib jeder Note eine Positionsnummer**.
+
+<BlockMath math="a_1\le a_2\le\dots\le a_{31},\qquad b_1\le b_2\le\dots\le b_{27}" />
+
+Der Median von Klasse A ist **der <InlineMath math="16" />. Wert**. Das untere Quartil ist die Mitte der ersten <InlineMath math="15" /> Werte, also der <InlineMath math="8" />., und das obere Quartil der <InlineMath math="24" />. Wert. Genauso nutzt Klasse B den <InlineMath math="7" />., <InlineMath math="14" />. und <InlineMath math="21" />. Wert.
 
 <BlockMath math="\begin{aligned}
 \text{Klasse A}&:\ a_1=40,\quad a_8=56,\quad a_{16}=70,\quad a_{24}=82,\quad a_{31}=98 \\
 \text{Klasse B}&:\ b_1=50,\quad b_7=62,\quad b_{14}=68,\quad b_{21}=76,\quad b_{27}=92
 \end{aligned}" />
 
-# Kleinster und größter möglicher Mittelwert
+## Kleinster und größter möglicher Mittelwert
 
 Ein Wert zwischen zwei bekannten Positionen kann alles zwischen diesen beiden bekannten Werten sein, auch gleich einem von ihnen. **Die kleinste Summe** entsteht also, wenn jeder unbekannte Wert gleich dem bekannten Wert direkt darunter ist, die größte, wenn er gleich dem bekannten Wert direkt darüber ist.
 
@@ -51,9 +67,9 @@ Zeichne für jede Klasse den Bereich möglicher Mittelwerte. **Die beiden Bereic
   }}
 />
 
-In den kleinsten A-Daten sind zum Beispiel <InlineMath math="a_1" /> bis <InlineMath math="a_7" /> gleich <InlineMath math="40" /> und <InlineMath math="a_8" /> bis <InlineMath math="a_{15}" /> gleich <InlineMath math="56" />. Das ergibt weiterhin <InlineMath math="Q_1=a_8=56" />, den Median <InlineMath math="a_{16}=70" /> und so weiter, passt also zur Tabelle.
+In den kleinsten A-Daten sind zum Beispiel <InlineMath math="a_1" /> bis <InlineMath math="a_7" /> gleich <InlineMath math="40" /> und <InlineMath math="a_8" /> bis <InlineMath math="a_{15}" /> gleich <InlineMath math="56" />. Das ergibt weiterhin das untere Quartil <InlineMath math="a_8=56" />, den Median <InlineMath math="a_{16}=70" /> und so weiter, passt also zur Tabelle.
 
-# Jede Aussage prüfen
+## Drei Aussagen über Mittelwert und Median
 
 **Falsch**. Erste Aussage: Klasse A kann die kleinsten A-Daten mit einem Mittelwert von etwa <InlineMath math="63{,}23" /> haben, während Klasse B die größten B-Daten mit etwa <InlineMath math="73{,}41" /> hat. Beides passt zur Tabelle, und dann ist der Mittelwert von A **kleiner**. Ein höherer Median und höhere Quartile garantieren keinen höheren Mittelwert.
 
@@ -67,4 +83,6 @@ Der neue Median bleibt nur dann <InlineMath math="68" />, wenn <InlineMath math=
 
 <BlockMath math="\bar a\ge\frac{1{.}960}{31}\approx63{,}23>63" />
 
-Die erste Aussage ist also falsch, die zweite falsch und die dritte richtig.
+# Antwort
+
+**Aussage eins ist Falsch, zwei Falsch und drei Richtig**. Der Mittelwert von Klasse A kann kleiner sein als der von Klasse B, der neue Median von Klasse B kann auf <InlineMath math="72" /> steigen, und der Mittelwert von Klasse A beträgt mindestens etwa <InlineMath math="63{,}23" />.

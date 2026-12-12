@@ -1,6 +1,32 @@
-# Seimbangkan energi sepanjang jatuh, lalu baca gayanya dari regangan
+# Diketahui
 
-Di titik terendah peloncat diam sesaat, jadi energi yang hilang sepanjang **seluruh jatuhnya**, <InlineMath math="15 + x" /> meter, tersimpan di tali: <InlineMath math="600(15 + x) = \tfrac{1}{2} \times 200 \times x^2" />.
+Seorang peloncat <InlineMath math="60\text{ kg}" /> melangkah turun dari platform dengan tali elastis yang **panjang awalnya <InlineMath math="15\text{ m}" />**. Tali itu mematuhi hukum Hooke dengan konstanta gaya <InlineMath math="k=200\text{ N m}^{-1}" />, dan energi potensial elastisnya pada pertambahan panjang <InlineMath math="x" /> adalah
+
+<BlockMath math="E_p=\tfrac12kx^2" />
+
+Gunakan <InlineMath math="g=10\text{ m s}^{-2}" />, dan **abaikan hambatan udara** serta massa tali.
+
+# Ditanyakan
+
+Seberapa jauh di bawah platform titik terendah lompatan itu, dan besar tarikan tali di sana.
+
+# Penyelesaian
+
+Jatuhkan bola ke atas trampolin. Bola tidak berhenti di titik ketika trampolin tepat bisa menahan beratnya, karena bola datang dengan cepat dan **masuk jauh lebih dalam** sebelum berbalik. Tali peloncat bekerja dengan cara yang sama, dan tali itu baru mulai meregang setelah jatuh bebas <InlineMath math="15\text{ m}" />.
+
+> Di titik terendah peloncat diam sesaat, jadi energi potensial gravitasi yang hilang sepanjang seluruh jatuhnya sama dengan energi elastis yang tersimpan di tali. Keseimbangan gaya hanya memberi titik diam, bukan titik terendah.
+
+## Energi sepanjang seluruh jatuh
+
+Jika tali bertambah panjang <InlineMath math="x" />, peloncat jatuh **<InlineMath math="15+x" /> meter seluruhnya**, dan semua energi yang hilang masuk ke tali:
+
+<BlockMath math="\begin{aligned}
+mg(15+x) &= \tfrac12kx^2\\
+600(15+x) &= 100x^2\\
+x^2-6x-90 &= 0
+\end{aligned}" />
+
+Diagram alir di bawah menjalankan rantai yang sama dari jatuh hingga gaya tali. Ikuti dari keseimbangan energi sampai dua hasil yang ditanyakan.
 
 <Mermaid
   title={<>Energi Hingga Titik Terendah</>}
@@ -15,10 +41,34 @@ Di titik terendah peloncat diam sesaat, jadi energi yang hilang sepanjang **selu
   `}
 />
 
-Itu adalah <InlineMath math="x^2 - 6x - 90 = 0" />, dengan <InlineMath math="x = 13" /> m, jadi titik terendahnya <InlineMath math="28" /> m di bawah platform. Di sana tali menarik <InlineMath math="200 \times 13 = 2{,}6 \times 10^3" /> N, lebih dari empat kali berat peloncat.
+Diagram itu membulatkan regangan menjadi <InlineMath math="13\text{ m}" />, dan **kedua jawaban berasal dari regangan yang satu itu**. Perhitungan di bawah menyimpan satu digit lagi.
 
-# Kenapa pilihan lain salah
+## Mencari regangan
 
-- <InlineMath math="18\text{ m}" /> adalah titik tali tepat menahan berat, titik diamnya, padahal peloncat tiba di sana masih bergerak dan turun **jauh lebih rendah**.
-- <InlineMath math="21\text{ m}" /> menetapkan <InlineMath math="mg = \tfrac{1}{2}kx" />, mencampur gaya dengan energi.
-- <InlineMath math="13\text{ m}" /> hanya regangan tali dan mengabaikan panjang awalnya <InlineMath math="15" /> m.
+Rumus kuadrat memberi akar positif, karena **regangan tidak mungkin negatif**:
+
+<BlockMath math="\begin{aligned}
+x &= \frac{6+\sqrt{6^2+4\times90}}{2}=\frac{6+19{,}90}{2}=12{,}95\text{ m}\\
+d &= 15+12{,}95=27{,}95\text{ m}\approx28\text{ m}
+\end{aligned}" />
+
+## Tarikan tali
+
+Di titik terendah, tali menarik menurut **hukum Hooke pada regangan penuh**:
+
+<BlockMath math="\begin{aligned}
+F &= kx=200\times12{,}95\\
+&= 2590\text{ N}\approx2{,}6\text{ kN}
+\end{aligned}" />
+
+Gaya itu lebih dari empat kali berat peloncat, yaitu <InlineMath math="600\text{ N}" />, jadi peloncat tertarik naik kembali.
+
+## Asal kedalaman yang keliru
+
+- <InlineMath math="18\text{ m}" /> dengan <InlineMath math="600\text{ N}" /> adalah titik diam tempat tali tepat menahan berat, padahal peloncat **tiba di sana masih bergerak**.
+- <InlineMath math="21\text{ m}" /> dengan <InlineMath math="1{,}2\text{ kN}" /> menyamakan berat dengan setengah <InlineMath math="kx" />, sehingga mencampur gaya dengan energi.
+- <InlineMath math="13\text{ m}" /> hanya regangan tali dan mengabaikan panjang awalnya <InlineMath math="15\text{ m}" />.
+
+# Jawaban
+
+Titik terendah berada **<InlineMath math="28\text{ m}" /> di bawah platform, dan di sana tali menarik dengan sekitar <InlineMath math="2{,}6\text{ kN}" />**.

@@ -1,0 +1,88 @@
+export const metadata = {
+  title: "Widerstand und spezifischer Widerstand",
+  description:
+    "Sieh, wie Länge, Dicke, Material und Temperatur den Widerstand eines Drahts bestimmen, berechne ihn mit dem spezifischen Widerstand und lerne Supraleiter kennen.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Elektrizität",
+};
+
+## Woher der Widerstand kommt
+
+Der **Widerstand** gibt an, wie stark ein Bauteil den Strom durch sich hemmt, also welche Spannung pro Ampere nötig ist, <InlineMath math="R = U/I" />. Bei einem gleichmäßigen Draht hängt er von vier Dingen ab: **Länge, Querschnittsfläche, Material und Temperatur**. Die ersten drei stecken in einer Formel:
+
+<BlockMath math="R = \frac{\rho \cdot l}{A}" />
+
+Dabei ist <InlineMath math="l" /> die Länge in Metern, <InlineMath math="A" /> die Querschnittsfläche in Quadratmetern und <InlineMath math="\rho" /> der **spezifische Widerstand** des Materials in Ohmmeter. Später verlängert und verdickt das Drahtlabor einen Nichromdraht, und du siehst, wie der Widerstand dieser Formel folgt.
+
+Woher kommt der Widerstand überhaupt? Freie Elektronen, die durch ein Metall driften, stoßen ständig mit den schwingenden Metallatomen zusammen. Jeder Stoß gibt einen Teil ihrer Energie an die Atome ab, und deshalb **wird ein stromdurchflossener Draht warm**.
+
+## Form und Material des Drahts
+
+Jeder Faktor ändert, wie oft ein Elektron unterwegs zusammenstößt oder wie viele Wege es nebeneinander gibt. **Länge und Dicke beschreiben die Form des Drahts**, spezifischer Widerstand und Temperatur beschreiben das Material.
+
+### Lange und dicke Drähte
+
+Ein längerer Draht ist wie ein längerer Flur: Jedes Elektron trifft unterwegs auf mehr Atome, also **verdoppelt doppelte Länge den Widerstand**. Ein dickerer Draht ist wie ein breiterer Flur mit mehr Spuren nebeneinander, sodass mehr Ladung gleichzeitig hindurchpasst.
+
+Die Dicke wirkt über die Fläche. Die Fläche wächst mit dem Quadrat des Durchmessers, <InlineMath math="A = \pi d^2/4" />, deshalb vervierfacht doppelter Durchmesser die Fläche und viertelt den Widerstand.
+
+> Der Drahtwiderstand wächst proportional zur Länge und sinkt mit dem Quadrat des Durchmessers.
+
+Was passiert, wenn der zweite Draht doppelt so lang und zugleich doppelt so dick ist? Ändere beide Verhältnisse im Labor und vergleiche die zwei Anzeigen an derselben Quelle.
+
+<WireResistanceLab
+  title={<>Zwei Nichromdrähte an derselben Spannung</>}
+  description={
+    <>
+      Der zweite Draht ist doppelt so lang und doppelt so dick wie der erste an
+      derselben Spannungsquelle.
+    </>
+  }
+  labels={{
+    diameter: <>Durchmesser von Draht 2</>,
+    diameterName: "Durchmesser von Draht 2",
+    length: <>Länge von Draht 2</>,
+    lengthName: "Länge von Draht 2",
+    power: <>Leistungsverhältnis</>,
+    resistance: <>Widerstandsverhältnis</>,
+    viewLabel: "Zwei Nichromdrähte an einer Spannungsquelle",
+  }}
+  diameterRatio={2}
+  lengthRatio={2}
+/>
+
+Doppelte Länge geteilt durch vierfache Fläche ergibt **den halben Widerstand**. Bei gleicher Spannung zieht der halbe Widerstand die doppelte Stromstärke, also setzt der zweite Draht die doppelte Leistung um und wird heißer.
+
+### Material und Temperatur
+
+Der spezifische Widerstand ist eine Eigenschaft des Materials, nicht der Drahtform. Kupfer hat einen spezifischen Widerstand von <InlineMath math="1{,}72 \cdot 10^{-8}\ \Omega\text{ m}" />, Nichrom dagegen <InlineMath math="1{,}00 \cdot 10^{-6}\ \Omega\text{ m}" />, etwa <InlineMath math="58" />-mal so viel. Deshalb **führt Kupfer den Strom zum Heizgerät**, während Nichrom darin das heiße Heizelement bildet.
+
+Erwärmst du ein Metall, schwingen seine Atome stärker, die Elektronen stoßen häufiger, und **der Widerstand eines Metalls steigt mit der Temperatur**. In Rechenaufgaben gilt ein Draht als gleich warm, solange die Aufgabe nichts anderes sagt.
+
+## Drahtwiderstand berechnen
+
+Setze jede Größe in SI-Einheiten ein. Der häufigste Fehler ist eine Fläche, die noch in Quadratmillimetern steht, denn dann ist das Ergebnis eine Million Mal zu groß.
+
+**Kupferkabel.** Ein Kupferdraht ist <InlineMath math="10\text{ m}" /> lang und hat eine Querschnittsfläche von <InlineMath math="1{,}0 \cdot 10^{-6}\text{ m}^2" />. Setze direkt ein:
+
+<BlockMath math="R = \frac{\rho \cdot l}{A} = \frac{1{,}72 \cdot 10^{-8} \cdot 10}{1{,}0 \cdot 10^{-6}} = 0{,}17\ \Omega" />
+
+Dieser winzige Wert ist der Grund, warum Hausleitungen aus Kupfer bestehen: Das Kabel verschenkt fast nichts von der Netzspannung.
+
+**Heizdraht aus Nichrom.** Ein Nichromdraht ist <InlineMath math="0{,}50\text{ m}" /> lang und hat einen Durchmesser von <InlineMath math="0{,}40\text{ mm}" />. Rechne den Durchmesser zuerst in Meter um, bestimme die Fläche und dann den Widerstand:
+
+<MathContainer>
+<BlockMath math="A = \frac{\pi d^2}{4} = \frac{\pi \cdot (0{,}40 \cdot 10^{-3})^2}{4} = 1{,}26 \cdot 10^{-7}\text{ m}^2" />
+<BlockMath math="R = \frac{1{,}00 \cdot 10^{-6} \cdot 0{,}50}{1{,}26 \cdot 10^{-7}} = 3{,}98\ \Omega" />
+</MathContainer>
+
+Prüfe das, indem du die Formel rückwärts nutzt. Widerstand mal Fläche geteilt durch Länge muss wieder **den spezifischen Widerstand von Nichrom** ergeben:
+
+<BlockMath math="\rho = \frac{R \cdot A}{l} = \frac{3{,}98 \cdot 1{,}26 \cdot 10^{-7}}{0{,}50} = 1{,}00 \cdot 10^{-6}\ \Omega\text{ m}" />
+
+## Leiter ohne Widerstand
+
+Kühlst du manche Stoffe weit genug ab, wird ihr Widerstand nicht nur kleiner, sondern **fällt schlagartig auf null**, sobald die **Sprungtemperatur** unterschritten ist. Heike Kamerlingh Onnes beobachtete das zuerst 1911, als Quecksilber bei etwa <InlineMath math="4{,}2\text{ K}" />, rund <InlineMath math="-269\ ^\circ\text{C}" />, seinen ganzen Widerstand verlor.
+
+Ein Strom, der in einem supraleitenden Ring einmal angestoßen wurde, fließt ohne Batterie weiter, weil bei keinem Stoß Energie verloren geht. MRT-Geräte im Krankenhaus nutzen supraleitende Spulen für sehr starke, gleichmäßige Magnetfelder. Der Haken ist die Kühlung: Die meisten Supraleiter brauchen flüssiges Helium oder flüssigen Stickstoff, um unter ihrer Sprungtemperatur zu bleiben.

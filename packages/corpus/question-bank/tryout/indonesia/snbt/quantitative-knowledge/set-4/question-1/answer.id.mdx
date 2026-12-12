@@ -1,6 +1,20 @@
+# Diketahui
+
+Dua bilangan asli <InlineMath math="a" /> dan <InlineMath math="b" /> mempunyai **jumlah <InlineMath math="112" />**.
+
+Hubungan keduanya juga diikat oleh **FPB ditambah KPK sama dengan <InlineMath math="392" />**. Tidak ada keterangan bilangan mana yang lebih besar.
+
+# Ditanyakan
+
+Selisih kedua bilangan, yaitu bilangan yang lebih besar dikurangi bilangan yang lebih kecil.
+
+# Penyelesaian
+
+> Saat kamu menulis <InlineMath math="a=dm" /> dan <InlineMath math="b=dn" /> dengan <InlineMath math="d" /> sebagai FPB, pasangan <InlineMath math="m" /> dan <InlineMath math="n" /> harus saling prima, sebab tanpa syarat itu rumus KPK sama dengan <InlineMath math="dmn" /> tidak berlaku.
+
 Kamu mencari dua bilangan asli yang jumlahnya <InlineMath math="112" /> dan yang FPB ditambah KPK-nya <InlineMath math="392" />. Rencananya begini: tulis kedua bilangan sebagai kelipatan FPB-nya, uji setiap nilai FPB yang mungkin, lalu **buang pasangan yang pembaginya tidak saling prima**.
 
-# Menulis kedua bilangan lewat FPB
+## Menulis kedua bilangan lewat FPB
 
 Misalkan FPB kedua bilangan adalah <InlineMath math="d" />. Karena <InlineMath math="d" /> membagi <InlineMath math="a" /> dan <InlineMath math="b" />, kamu bisa menulis <InlineMath math="a=dm" /> dan <InlineMath math="b=dn" /> untuk bilangan asli <InlineMath math="m" /> dan <InlineMath math="n" />. Di sini **<InlineMath math="m" /> dan <InlineMath math="n" /> wajib saling prima**, artinya FPB keduanya <InlineMath math="1" />. Alasannya, kalau <InlineMath math="m" /> dan <InlineMath math="n" /> masih punya faktor bersama, faktor itu ikut masuk ke FPB, sehingga FPB-nya lebih besar dari <InlineMath math="d" />.
 
@@ -11,11 +25,15 @@ d(m+n)&=112\\
 d+dmn=d(1+mn)&=392
 \end{aligned}" />
 
-# Mencari nilai FPB yang mungkin
+## Mencari nilai FPB yang mungkin
 
 Persamaan pertama menunjukkan bahwa <InlineMath math="d" /> membagi <InlineMath math="112" />, dan persamaan kedua menunjukkan bahwa <InlineMath math="d" /> membagi <InlineMath math="392" />. Jadi **<InlineMath math="d" /> harus membagi FPB dari <InlineMath math="112" /> dan <InlineMath math="392" />**, yaitu <InlineMath math="56" />. Calon nilai <InlineMath math="d" /> adalah <InlineMath math="1, 2, 4, 7, 8, 14, 28, 56" />.
 
-Untuk setiap calon, kamu tahu jumlah <InlineMath math="m+n=\frac{112}{d}" /> dan hasil kali <InlineMath math="mn=\frac{392}{d}-1" />. Bilangan <InlineMath math="m" /> dan <InlineMath math="n" /> adalah akar persamaan <InlineMath math="t^2-(m+n)t+mn=0" />, jadi keduanya bulat hanya jika diskriminan <InlineMath math="(m+n)^2-4mn" /> berupa bilangan kuadrat.
+Untuk setiap calon, jumlah dan hasil kali <InlineMath math="m" /> dan <InlineMath math="n" /> langsung diketahui, dan keduanya adalah akar persamaan kuadrat berikut.
+
+<BlockMath math="m+n=\frac{112}{d},\qquad mn=\frac{392}{d}-1,\qquad t^2-(m+n)t+mn=0" />
+
+Akar persamaan itu bulat hanya jika diskriminan <InlineMath math="(m+n)^2-4mn" /> berupa bilangan kuadrat.
 
 | <InlineMath math="d" /> | <InlineMath math="m+n" /> | <InlineMath math="mn" /> | Diskriminan | Hasil |
 | :---: | :---: | :---: | :---: | :---: |
@@ -28,7 +46,7 @@ Untuk setiap calon, kamu tahu jumlah <InlineMath math="m+n=\frac{112}{d}" /> dan
 | <InlineMath math="28" /> | <InlineMath math="4" /> | <InlineMath math="13" /> | <InlineMath math="-36" /> | tidak ada |
 | <InlineMath math="56" /> | <InlineMath math="2" /> | <InlineMath math="6" /> | <InlineMath math="-20" /> | tidak ada |
 
-# Menyaring dengan syarat saling prima
+## Menyaring dengan syarat saling prima
 
 Ada dua calon yang lolos uji diskriminan. Untuk <InlineMath math="d=8" />, pasangan <InlineMath math="m=6" /> dan <InlineMath math="n=8" /> sama-sama genap, jadi **pasangan ini melanggar syarat saling prima**. Bilangannya memang <InlineMath math="48" /> dan <InlineMath math="64" />, tetapi FPB keduanya <InlineMath math="16" />, bukan <InlineMath math="8" />, dan KPK-nya <InlineMath math="192" />, sehingga jumlahnya <InlineMath math="208" />, bukan <InlineMath math="392" />.
 
@@ -54,7 +72,9 @@ Diagram berikut merangkum penyaringan itu. Dari delapan calon FPB, hanya dua yan
     B -->|"5 dan 11 saling prima"| D["35 dan 77, selisih 42"]`}
 />
 
-# Pilihan yang menjebak
+Ikuti cabang <InlineMath math="d=8" /> pada diagram. Cabang itu lolos uji diskriminan tetapi berakhir di kotak dibuang, jadi **lolos uji diskriminan saja belum membuktikan sebuah pasangan sah**. Hanya cabang <InlineMath math="d=7" /> yang sampai ke pasangan <InlineMath math="35" /> dan <InlineMath math="77" />.
+
+## Pilihan yang menjebak
 
 Setiap pilihan lain muncul dari **satu langkah yang terlewat** di jalan tadi.
 
@@ -63,4 +83,6 @@ Setiap pilihan lain muncul dari **satu langkah yang terlewat** di jalan tadi.
 - <InlineMath math="2" /> adalah selisih <InlineMath math="8-6" /> dari pasangan yang seharusnya dibuang, juga tanpa dikalikan dengan FPB.
 - <InlineMath math="0" /> muncul jika kamu langsung menganggap FPB kedua bilangan sama dengan FPB dari <InlineMath math="112" /> dan <InlineMath math="392" />, yaitu <InlineMath math="56" />, sehingga kedua bilangan sama-sama <InlineMath math="56" />. Padahal untuk <InlineMath math="56" /> dan <InlineMath math="56" />, FPB ditambah KPK hanya <InlineMath math="112" />.
 
-Jadi, selisih kedua bilangan itu adalah <InlineMath math="42" />.
+# Jawaban
+
+**Kedua bilangan itu adalah <InlineMath math="35" /> dan <InlineMath math="77" />, jadi selisihnya <InlineMath math="42" />**.

@@ -1,6 +1,20 @@
+# Diketahui
+
+Ada <InlineMath math="11" /> nilai ulangan: <InlineMath math="15, 31, 4, 18, 1, 33, 12, 16, 3, 30, 13" />. Setiap siswa susulan **mendapat nilai yang sama dengan median data semula**.
+
+Kuartil dihitung sebagai median separuh bawah dan separuh atas, dan **jika banyak data ganjil, data tengah tidak masuk separuh mana pun**. Targetnya jangkauan antarkuartil **kurang dari <InlineMath math="6" />**.
+
+# Ditanyakan
+
+Banyak siswa susulan paling sedikit agar jangkauan antarkuartil data baru kurang dari <InlineMath math="6" />.
+
+# Penyelesaian
+
+> Syarat kurang dari <InlineMath math="6" /> bersifat ketat, jadi jangkauan antarkuartil yang tepat sama dengan <InlineMath math="6" /> belum memenuhi dan kamu harus menambah siswa lagi.
+
 Setiap siswa susulan menambah satu nilai yang sama dengan median, jadi data makin menumpuk di tengah dan jangkauan antarkuartil makin kecil. Tetapi **kuartil bergeser hanya pada langkah tertentu**, karena aturan separuh data berubah-ubah mengikuti banyak data yang ganjil atau genap. Rencananya: hitung jangkauan antarkuartil untuk setiap banyak siswa susulan <InlineMath math="k" />, sampai nilainya pertama kali kurang dari <InlineMath math="6" />.
 
-# Median data semula
+## Median data semula
 
 Urutkan dulu datanya.
 
@@ -8,7 +22,7 @@ Urutkan dulu datanya.
 
 Data ke-<InlineMath math="6" /> ada di tengah, jadi **mediannya <InlineMath math="15" />**. Setiap siswa susulan menambah satu nilai <InlineMath math="15" />.
 
-# Kuartil untuk setiap banyak siswa susulan
+## Kuartil untuk setiap banyak siswa susulan
 
 Banyak data baru <InlineMath math="n=11+k" />. Jika <InlineMath math="n" /> genap, setiap separuh berisi <InlineMath math="\tfrac{n}{2}" /> data. Jika <InlineMath math="n" /> ganjil, data tengah dibuang dulu, lalu setiap separuh berisi <InlineMath math="\tfrac{n-1}{2}" /> data.
 
@@ -23,7 +37,7 @@ Banyak data baru <InlineMath math="n=11+k" />. Jika <InlineMath math="n" /> gena
 
 Lihat polanya: dari <InlineMath math="k=3" /> ke <InlineMath math="k=4" />, nilai tambahan jatuh tepat di tengah dan **dibuang dari kedua separuh**, jadi kuartilnya tidak berubah. Pada <InlineMath math="k=5" />, separuh bawah berisi <InlineMath math="8" /> data, dan kuartil bawahnya <InlineMath math="\tfrac{12+13}{2}=12{,}5" />. Separuh atasnya <InlineMath math="15,15,15,16,18,30,31,33" />, jadi kuartil atasnya <InlineMath math="\tfrac{16+18}{2}=17" />.
 
-# Ambang kurang dari enam
+## Ambang kurang dari enam
 
 Jangkauan antarkuartil <InlineMath math="6" /> pada <InlineMath math="k=3" /> dan <InlineMath math="k=4" /> **belum kurang dari <InlineMath math="6" />**, karena syaratnya ketat. Nilai pertama yang lolos adalah <InlineMath math="4{,}5" /> pada <InlineMath math="k=5" />.
 
@@ -41,8 +55,14 @@ Grafik berikut memperlihatkan jangkauan antarkuartil untuk setiap banyak siswa s
   valueLabel="Jangkauan antarkuartil"
 />
 
-# Memeriksa pilihan lain
+Batang <InlineMath math="k=3" /> dan <InlineMath math="k=4" /> sama tinggi, jadi siswa susulan keempat sama sekali tidak menggeser kuartil. Siswa kelima membuat banyak data genap, sehingga **kedua separuh sama-sama mendapat satu nilai <InlineMath math="15" /> tambahan** dan batangnya akhirnya turun ke bawah garis.
 
-Pilihan <InlineMath math="3" /> membaca syaratnya sebagai **paling banyak <InlineMath math="6" />**, padahal yang diminta kurang dari <InlineMath math="6" />. Pilihan <InlineMath math="4" /> memasukkan data tengah ke kedua separuh saat <InlineMath math="n=15" />, padahal aturan soal membuangnya. Pilihan <InlineMath math="6" /> membuang dua data tengah saat banyak data genap, padahal aturan itu hanya berlaku untuk banyak data ganjil. Pilihan <InlineMath math="16" /> adalah banyak seluruh data pada <InlineMath math="k=5" />, bukan banyak siswa susulan.
+## Memeriksa pilihan lain
 
-Jadi, paling sedikit diperlukan <InlineMath math="5" /> siswa susulan.
+Pilihan <InlineMath math="3" /> membaca syaratnya sebagai **paling banyak <InlineMath math="6" />**, padahal yang diminta kurang dari <InlineMath math="6" />. Pilihan <InlineMath math="4" /> memasukkan data tengah ke kedua separuh saat <InlineMath math="n=15" />, padahal aturan soal membuangnya.
+
+Pilihan <InlineMath math="6" /> membuang dua data tengah saat banyak data genap, padahal aturan itu hanya berlaku untuk banyak data ganjil. Pilihan <InlineMath math="16" /> adalah banyak seluruh data pada <InlineMath math="k=5" />, bukan banyak siswa susulan.
+
+# Jawaban
+
+**Paling sedikit diperlukan <InlineMath math="5" /> siswa susulan, karena baru saat itu jangkauan antarkuartil turun ke <InlineMath math="4{,}5" />**.

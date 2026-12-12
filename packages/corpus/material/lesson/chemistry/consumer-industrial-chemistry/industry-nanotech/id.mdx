@@ -1,0 +1,120 @@
+export const metadata = {
+  title: "Kimia Industri dan Nanoteknologi",
+  description:
+    "Seimbangkan laju dan hasil dalam proses Haber, lihat luas permukaan nanopartikel yang besar, bandingkan dua kubus, dan olah limbah industri dengan teknologi hijau.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Kimia Konsumen dan Industri",
+};
+
+## Proses Haber
+
+Kimia industri skala besar menimbang laju reaksi melawan hasil kesetimbangan lewat katalis dan kondisi operasi terkendali. Dalam **proses Haber**, nitrogen udara bereaksi bolak-balik dengan hidrogen di atas katalis besi untuk memproduksi amonia bahan pupuk dan asam nitrat:
+
+<BlockMath math="\mathrm{N_2(g)} + 3\mathrm{H_2(g)} \rightleftharpoons 2\mathrm{NH_3(g)} \qquad \Delta H = -92\ \text{kJ/mol}" />
+
+Atur tekanan dan suhu reaktor di bawah ini untuk mengamati alasan pabrik beroperasi di dekat <InlineMath math="200\ \text{atm}" /> dan <InlineMath math="450\ ^\circ\text{C}" /> disertai daur ulang gas belum bereaksi.
+
+<HaberAmmoniaConverterLab
+  title={<>Konverter Amonia Proses Haber dan Jalur Daur Ulang</>}
+  description={
+    <>
+      Ubah suhu dan tekanan pada unggun katalis besi untuk menyeimbangkan laju
+      reaksi cepat dengan hasil kesetimbangan eksotermik.
+    </>
+  }
+  pressure={{ min: 50, max: 350, value: 200 }}
+  temperature={{ min: 300, max: 600, value: 450 }}
+  labels={{
+    pressure: "Tekanan reaktor (atm)",
+    temperature: "Suhu reaktor (°C)",
+    equilibriumYield: <>Hasil kesetimbangan</>,
+    rateNote: <>Laju reaksi dan kompromi pabrik</>,
+    view: "Konverter proses Haber berkatalis besi dan pipa daur ulang",
+    parts: {
+      compressor: "Kompresor gas",
+      ironCatalystBed: "Unggun katalis besi",
+      coolingCondenser: "Kondensor pendingin",
+      liquidAmmonia: "Keluaran amonia cair",
+      recyclePipe: "Pipa daur ulang gas",
+    },
+  }}
+/>
+
+Menaikkan suhu mempercepat tumbukan namun menggeser kesetimbangan eksotermik ke kiri, sedangkan menaikkan tekanan menguntungkan dua mol produk amonia namun melambungkan biaya bejana. Mencairkan amonia di kondensor lalu **mendaur ulang nitrogen dan hidrogen sisa** mendorong konversi total melewati sembilan puluh persen.
+
+## Memilih Kondisi Reaksi
+
+Pabrik memilih **jalan tengah** sekitar <InlineMath math="200\ \text{atm}" /> dan <InlineMath math="450^\circ\text{C}" /> dengan katalis besi. Suhu yang lebih rendah memang memberi lebih banyak amonia saat setimbang, tetapi reaksinya terlalu lambat untuk menutup biaya pabrik.
+
+Setiap kali melewati konverter, hanya sekitar <InlineMath math="15\%" /> gas yang berubah menjadi amonia. **Sisanya tidak terbuang**, karena gas itu kembali ke konverter berulang kali sampai hampir semuanya bereaksi.
+
+> Katalis mempercepat jalan menuju kesetimbangan tetapi tidak pernah menggeser kesetimbangan, sehingga katalis menghemat waktu dan energi tanpa menaikkan hasil.
+
+## Nanoteknologi
+
+**Nanoteknologi** merekayasa bahan berukuran <InlineMath math="1" /> sampai <InlineMath math="100\ \text{nm}" />. Jangan menganggap partikel lebih kecil memiliki rasio luas permukaan terhadap volume lebih kecil. Bagi kubus bersisi <InlineMath math="L" />, rasio itu tumbuh berbanding terbalik dengan ukuran:
+
+<BlockMath math="\frac{\text{luas permukaan}}{\text{volume}} = \frac{6L^2}{L^3} = \frac{6}{L}" />
+
+Geser panjang sisi kubus di bawah ini dari <InlineMath math="100\ \text{nm}" /> turun ke <InlineMath math="10\ \text{nm}" /> dan lihat rasionya melonjak sepuluh kali lipat.
+
+<MathVisual
+  title={<>Perbandingan Luas Permukaan terhadap Volume dan Ukuran Partikel</>}
+  description={
+    <>
+      Untuk kubus bersisi <InlineMath math="L" /> nanometer, rasionya sama
+      dengan <InlineMath math="\dfrac{6}{L}\ \text{nm}^{-1}" />. Pada{" "}
+      <InlineMath math="L = 10\ \text{nm}" />, bacaannya{" "}
+      <InlineMath math="0{,}6\ \text{nm}^{-1}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 1, max: 100 }, y: { min: 0, max: 6.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 1, max: 100, value: 10, step: 1, label: "a" },
+    ],
+    objects: [
+      { id: "ratio", kind: "function", appearance: "primary", formula: "6/x", domain: { min: 1, max: 100 } },
+      { id: "now", kind: "marker", x: "a", y: "6/a", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "surface", formula: "6/a" },
+    ],
+  }}
+  labels={{
+    a: <>Sisi kubus <InlineMath math="L" /> (<InlineMath math="\text{nm}" />)</>,
+    surface: <>Luas/volume (<InlineMath math="\text{nm}^{-1}" />)</>,
+  }}
+/>
+
+Banyaknya atom di permukaan **mempercepat reaksi katalis nano** sekaligus memperkuat perlindungan UV. **Grafena**, lembaran karbon setebal satu atom, memadukan kekuatan luar biasa dengan daya hantar listrik tinggi. Sementara itu, **teknologi hijau** memangkas limbah dan konsumsi energi lewat pengolahan air limbah, energi terbarukan, dan jalur pabrik lebih bersih.
+
+### Membandingkan Dua Kubus
+
+Bandingkan kubus bersisi <InlineMath math="20\ \text{nm}" /> dengan kubus bersisi <InlineMath math="2\ \mu\text{m}" />, yaitu <InlineMath math="2000\ \text{nm}" />. Pakai **satuan yang sama** sebelum membagi:
+
+<MathContainer>
+<BlockMath math="\frac{6}{20} = 0{,}3\ \text{nm}^{-1}" />
+<BlockMath math="\frac{6}{2000} = 0{,}003\ \text{nm}^{-1}" />
+</MathContainer>
+
+Rasio luas permukaan terhadap volume kubus nano **seratus kali lebih besar**, sejalan dengan panjang sisinya yang seratus kali lebih kecil.
+
+### Produk Nanomaterial
+
+Tabir surya memakai **nanopartikel titanium dioksida dan seng oksida**, yang menahan sinar ultraviolet tetapi tetap bening di kulit. Nanopartikel perak pada pembalut luka dan wadah makanan membunuh bakteri karena permukaannya yang luas cepat melepas ion perak.
+
+## Teknologi Hijau
+
+Teknologi hijau merancang proses yang **menghasilkan lebih sedikit limbah dan mengolah sisanya**. Pabrik mendaur ulang pelarut, menangkap panas untuk dipakai lagi, dan menetralkan limbah cair yang asam sebelum masuk ke sungai. Kapur tohor yang sudah dipadamkan adalah basa murah untuk tugas terakhir itu:
+
+<BlockMath math="\mathrm{Ca(OH)_2} + \mathrm{H_2SO_4} \rightarrow \mathrm{CaSO_4} + 2\mathrm{H_2O}" />
+
+Perbandingannya satu banding satu, jadi <InlineMath math="7{,}4\ \text{kg}" /> kalsium hidroksida (<InlineMath math="100\ \text{mol}" /> dengan <InlineMath math="74\ \text{g/mol}" />) menetralkan <InlineMath math="100\ \text{mol}" /> asam sulfat:
+
+<BlockMath math="m(\mathrm{H_2SO_4}) = 100 \times 98 = 9800\ \text{g} = 9{,}8\ \text{kg}" />
+
+Kimia hijau juga mengutamakan reaksi dengan **ekonomi atom yang tinggi**, yaitu sebagian besar atom pereaksi berakhir di produk yang berguna, bukan di limbah.

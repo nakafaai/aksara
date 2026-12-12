@@ -1,13 +1,27 @@
-Two conditions affect each other here. The thousands digit is limited by <InlineMath math="3{,}400" />, and the units digit has to be even and not already used somewhere else. Here's the plan: split into cases by the thousands digit (and by the hundreds digit when the thousands digit is <InlineMath math="3" />), then **fill the most restricted place first**, which is the units digit, and the rest after.
+# Given
 
-# Thousands digit three
+A four-digit number is built from the digits <InlineMath math="0, 1, 2, 3, 4, 5" /> **with no repeats**. It must be **even** and **greater than <InlineMath math="3{,}400" />**, and its thousands digit can't be <InlineMath math="0" />.
+
+# Asked
+
+How many four-digit numbers meet all three conditions.
+
+# Solution
+
+> The number of choices for the units digit depends on which even digits are already used in front. Once the digit <InlineMath math="4" /> sits in the thousands or hundreds place, only two even digits are left for the units.
+
+Two conditions affect each other here. The thousands digit is limited by <InlineMath math="3{,}400" />, and the units digit has to be even and not already used somewhere else.
+
+Here's the plan: split into cases by the thousands digit (and by the hundreds digit when the thousands digit is <InlineMath math="3" />), then **fill the most restricted place first**, which is the units digit, and the rest after.
+
+## Thousands digit three
 
 A number starting with <InlineMath math="3" /> has to be more than <InlineMath math="3{,}400" />, so **its hundreds digit has to be <InlineMath math="4" /> or <InlineMath math="5" />**. Every number starting with <InlineMath math="34" /> is already more than <InlineMath math="3{,}400" />, because <InlineMath math="3{,}400" /> itself uses the digit <InlineMath math="0" /> twice.
 
 - Starting with <InlineMath math="34" />: the only unused even units digits are <InlineMath math="0" /> or <InlineMath math="2" />, so there are <InlineMath math="2" /> choices. The tens digit comes from the <InlineMath math="3" /> digits left. That's <InlineMath math="2\times3=6" /> numbers.
 - Starting with <InlineMath math="35" />: the units digit can be <InlineMath math="0" />, <InlineMath math="2" />, or <InlineMath math="4" />, so there are <InlineMath math="3" /> choices. The tens digit comes from the <InlineMath math="3" /> digits left. That's <InlineMath math="3\times3=9" /> numbers.
 
-# Thousands digit four or five
+## Thousands digit four or five
 
 If the thousands digit is <InlineMath math="4" />, the digit <InlineMath math="4" /> is already used, so **the even units digit can only be <InlineMath math="0" /> or <InlineMath math="2" />**. If the thousands digit is <InlineMath math="5" />, the units digit can be <InlineMath math="0" />, <InlineMath math="2" />, or <InlineMath math="4" />. In both cases the hundreds and tens digits are filled in order from the <InlineMath math="4" /> digits left, in <InlineMath math="4\times3=12" /> ways.
 
@@ -28,17 +42,25 @@ The chart below compares the four cases. The case with thousands digit <InlineMa
   valueLabel="How many numbers"
 />
 
-# Checking with the complement
+The bars for prefix <InlineMath math="34" /> and thousands digit <InlineMath math="4" /> both use up the digit <InlineMath math="4" />, so each is only two thirds as tall as its partner. **The four bars add up to <InlineMath math="75" />**, because the cases never overlap.
+
+<BlockMath math="6+9+24+36=75" />
+
+## Checking with the complement
 
 A second route: first count every even number above <InlineMath math="3{,}000" />, then **throw out the ones below the limit**, that is the ones between <InlineMath math="3{,}000" /> and <InlineMath math="3{,}400" />. Numbers starting with <InlineMath math="3" /> have <InlineMath math="3" /> units choices and <InlineMath math="4\times3=12" /> ways to fill the middle, so there are <InlineMath math="36" />. Adding <InlineMath math="24+36" /> gives <InlineMath math="96" /> in total.
 
-The ones to throw out start with <InlineMath math="30" />, <InlineMath math="31" />, or <InlineMath math="32" />. Starting with <InlineMath math="30" /> there are <InlineMath math="2\times3=6" /> (units <InlineMath math="2" /> or <InlineMath math="4" />), starting with <InlineMath math="31" /> there are <InlineMath math="3\times3=9" />, and starting with <InlineMath math="32" /> there are <InlineMath math="2\times3=6" /> (units <InlineMath math="0" /> or <InlineMath math="4" />). The result is <InlineMath math="96-(6+9+6)=75" />, the same.
+The ones to throw out start with <InlineMath math="30" />, <InlineMath math="31" />, or <InlineMath math="32" />. Starting with <InlineMath math="30" /> there are <InlineMath math="2\times3=6" /> (units <InlineMath math="2" /> or <InlineMath math="4" />), starting with <InlineMath math="31" /> there are <InlineMath math="3\times3=9" />, and starting with <InlineMath math="32" /> there are <InlineMath math="2\times3=6" /> (units <InlineMath math="0" /> or <InlineMath math="4" />). The result is <InlineMath math="75" />, the same.
 
-# The wrong options
+<BlockMath math="96-(6+9+6)=75" />
+
+## The wrong options
 
 - <InlineMath math="69" /> comes from also throwing out the numbers starting with <InlineMath math="34" />, as if the hundreds digit had to be more than <InlineMath math="4" />.
 - <InlineMath math="90" /> comes from always giving the units digit <InlineMath math="3" /> choices, **forgetting that the digit <InlineMath math="4" /> may already be used**.
 - <InlineMath math="96" /> counts every even number above <InlineMath math="3{,}000" />, not above <InlineMath math="3{,}400" />.
 - <InlineMath math="108" /> combines both mistakes, that is <InlineMath math="3\times3\times4\times3" />.
 
-So the number of even numbers you can form that are greater than <InlineMath math="3{,}400" /> is <InlineMath math="75" />.
+# Answer
+
+**There are <InlineMath math="75" /> even four-digit numbers with no repeated digit that are greater than <InlineMath math="3{,}400" />**.

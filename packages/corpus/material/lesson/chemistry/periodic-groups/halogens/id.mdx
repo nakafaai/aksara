@@ -1,0 +1,142 @@
+export const metadata = {
+  title: "Halogen dan Reaksi Pendesakan",
+  description:
+    "Ikuti warna dan titik didih halogen, ramalkan reaksi pendesakan, jelaskan alasan kereaktifan menurun di golongan 17, dan lihat cara klorin mengolah air.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Sistem Periodik Unsur",
+};
+
+## Halogen Diatomik
+
+Fluorin, klorin, bromin, dan iodin termasuk **halogen** yang hadir sebagai **molekul diatomik** seperti <InlineMath math="\mathrm{Cl_2}" /> dan ditahan gaya van der Waals. Makin ke bawah golongan <InlineMath math="17" />, molekul makin besar dan gaya antarmolekul makin kuat sehingga titik leleh serta titik didih naik terus, dari gas (fluorin, klorin) menjadi cair (bromin) lalu padat (iodin) pada suhu kamar.
+
+Semua halogen beracun, sehingga klorin dan bromin selalu ditangani di dalam **lemari asam**, karena kebocoran kecil gas klorin pun sudah mengiritasi mata dan paru-paru.
+
+<ScatterDiagram
+  title={<>Titik Leleh dan Titik Didih Halogen</>}
+  description={
+    <>
+      Titik leleh dan titik didih naik dari fluorin (<InlineMath math="-220" />{" "}
+      dan <InlineMath math="-188^\circ\text{C}" />) serta klorin (
+      <InlineMath math="-101" /> dan <InlineMath math="-34^\circ\text{C}" />) ke
+      bromin (<InlineMath math="-7" /> dan <InlineMath math="59^\circ\text{C}" />)
+      dan iodin (<InlineMath math="114" /> dan{" "}
+      <InlineMath math="184^\circ\text{C}" />).
+    </>
+  }
+  xAxisLabel="Nomor atom"
+  yAxisLabel="Suhu (°C)"
+  datasets={[
+    {
+      name: "Titik leleh (°C)",
+      color: "var(--chart-1)",
+      points: [
+        { x: 9, y: -220 },
+        { x: 17, y: -101 },
+        { x: 35, y: -7 },
+        { x: 53, y: 114 },
+      ],
+    },
+    {
+      name: "Titik didih (°C)",
+      color: "var(--chart-2)",
+      points: [
+        { x: 9, y: -188 },
+        { x: 17, y: -34 },
+        { x: 35, y: 59 },
+        { x: 53, y: 184 },
+      ],
+    },
+  ]}
+/>
+
+Fluorin berupa gas kuning pucat dan klorin gas kuning kehijauan, bromin cairan cokelat kemerahan, dan iodin padatan hitam keabuan, sehingga **warnanya makin gelap** ke bawah golongan.
+
+## Reaksi Pendesakan
+
+Berbeda dari logam alkali, **kereaktifan halogen berkurang ke bawah golongan**. Halogen yang lebih reaktif mendesak ion halida yang kurang reaktif dari larutan airnya. Uji empat campuran halogen dan halida di bawah ini lalu amati warna lapisan organik untuk mengenali halogen yang terdesak.
+
+<HalogenDisplacementLab
+  title={<>Pendesakan Halogen pada Lapisan Air dan Organik</>}
+  description={
+    <>
+      Pilih pasangan halogen dan halida untuk menguji apakah pendesakan redoks
+      berlangsung lalu baca warna yang muncul pada lapisan organik.
+    </>
+  }
+  pairs={["cl2WithKbr", "cl2WithKi", "br2WithKi", "i2WithKcl"]}
+  labels={{
+    pair: "Pilih pasangan halogen dan halida",
+    observation: <>Pengamatan lapisan organik</>,
+    redoxOutcome: <>Hasil redoks</>,
+    view: "Tabung reaksi pendesakan halogen",
+    pairs: {
+      cl2WithKbr: {
+        name: "Klorin dengan kalium bromida",
+        observation: <>Lapisan organik berubah jingga kecokelatan karena bromin terbentuk.</>,
+        redoxOutcome: <><InlineMath math="\mathrm{Cl_2} + 2\mathrm{Br^-} \rightarrow 2\mathrm{Cl^-} + \mathrm{Br_2}" /></>,
+      },
+      cl2WithKi: {
+        name: "Klorin dengan kalium iodida",
+        observation: <>Lapisan organik berubah ungu karena iodin terbentuk.</>,
+        redoxOutcome: <><InlineMath math="\mathrm{Cl_2} + 2\mathrm{I^-} \rightarrow 2\mathrm{Cl^-} + \mathrm{I_2}" /></>,
+      },
+      br2WithKi: {
+        name: "Bromin dengan kalium iodida",
+        observation: <>Lapisan organik berubah ungu saat bromin mendesak iodin.</>,
+        redoxOutcome: <><InlineMath math="\mathrm{Br_2} + 2\mathrm{I^-} \rightarrow 2\mathrm{Br^-} + \mathrm{I_2}" /></>,
+      },
+      i2WithKcl: {
+        name: "Iodin dengan kalium klorida",
+        observation: <>Tidak ada pendesakan karena iodin lebih lemah daripada klorin.</>,
+        redoxOutcome: <>Tidak bereaksi antara <InlineMath math="\mathrm{I_2}" /> dan <InlineMath math="\mathrm{Cl^-}" /></>,
+      },
+    },
+    parts: {
+      testTube: "Tabung reaksi",
+      aqueousLayer: "Lapisan halida air",
+      organicLayer: "Lapisan pelarut organik",
+      halogenDrop: "Tetes halogen",
+      halideIon: "Ion halida",
+    },
+  }}
+/>
+
+Air klorin yang ditambahkan ke larutan kalium bromida yang tidak berwarna mengubahnya menjadi jingga, karena **klorin mengambil elektron** dari setiap ion bromida dan membebaskan bromin:
+
+<BlockMath math="\mathrm{Cl_2(aq)} + 2\mathrm{KBr(aq)} \rightarrow 2\mathrm{KCl(aq)} + \mathrm{Br_2(aq)}" />
+
+Iodin yang ditambahkan ke larutan kalium klorida tidak mengubah apa pun, karena iodin kurang reaktif daripada klorin dan tidak dapat mengambil elektron dari ion klorida.
+
+## Mengapa Kereaktifan Turun
+
+Setiap atom halogen membutuhkan **satu elektron lagi** untuk melengkapi kulit terluarnya, sehingga kereaktifannya bergantung pada seberapa kuat inti atom menarik elektron itu dari luar atom, melewati semua kulit elektron di antaranya.
+
+### Fluorin dan Iodin
+
+Fluorin memiliki jari-jari atom terkecil di golongan <InlineMath math="17" />, menempatkan elektron yang masuk **paling dekat dengan inti** di tempat tarikan elektrostatik paling kuat. Iodin punya lebih banyak kulit elektron sehingga tarikan inti pada elektron tambahan melemah dan iodin bereaksi jauh lebih lambat.
+
+### Kekuatan Oksidator
+
+Saat menerima elektron, halogen tereduksi sehingga berperan sebagai **oksidator**:
+
+<BlockMath math="\mathrm{Cl_2} + 2e^- \rightarrow 2\mathrm{Cl^-}" />
+
+Tiap uji meneguhkan pola yang sama: atom halogen yang lebih kecil di bagian atas golongan <InlineMath math="17" /> menarik elektron lebih kuat dan bertindak sebagai oksidator lebih kuat.
+
+Urutan yang sama tampak pada wol besi panas. Klorin mengubahnya menjadi besi(III) klorida cokelat disertai pijar terang, bromin bereaksi kurang hebat, dan iodin hanya bereaksi lambat.
+
+## Klorin dalam Air
+
+Klorin juga bereaksi dengan air menghasilkan asam klorida dan asam hipoklorit, serta bereaksi dengan larutan natrium hidroksida membentuk bahan pemutih:
+
+<BlockMath math="\mathrm{Cl_2(g)} + \mathrm{H_2O(l)} \rightarrow \mathrm{HCl(aq)} + \mathrm{HOCl(aq)}" />
+
+Asam hipoklorit membunuh bakteri, karena itu **klorin dipakai untuk mengolah air minum** dan kolam renang. Dengan larutan natrium hidroksida dingin, klorin membentuk natrium hipoklorit, bahan aktif pemutih rumah tangga:
+
+<BlockMath math="\mathrm{Cl_2} + 2\mathrm{NaOH} \rightarrow \mathrm{NaCl} + \mathrm{NaOCl} + \mathrm{H_2O}" />
+
+Daya pemutih ini juga menjadi uji gas klorin, yang mengubah kertas lakmus biru basah menjadi merah lalu putih.
+
+> Halogen bereaksi dengan menerima elektron, sehingga atom terkecil dengan tarikan terkuat pada elektron itu, yaitu fluorin, bereaksi paling cepat.

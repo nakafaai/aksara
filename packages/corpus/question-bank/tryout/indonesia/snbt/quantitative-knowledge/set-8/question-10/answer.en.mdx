@@ -1,10 +1,24 @@
+# Given
+
+There are <InlineMath math="25" /> lattice points <InlineMath math="(x,y)" /> with whole-number coordinates from <InlineMath math="0" /> to <InlineMath math="4" />, forming a <InlineMath math="5\times5" /> grid. **Two different points** are chosen at random, and **every pair is equally likely**.
+
+# Asked
+
+The probability that the distance between the two chosen points is a whole number.
+
+# Solution
+
+> On a grid this small, a slanted whole-number distance can only come from the Pythagorean triple <InlineMath math="3" />, <InlineMath math="4" />, <InlineMath math="5" />, so every other whole-number distance must be horizontal or vertical.
+
 You need the probability that the distance between two lattice points is a whole number. Here's the plan: count the sample space, find **which coordinate differences give a whole-number distance**, then count the pairs of points for each of those differences.
 
-# The sample space
+## The sample space
 
-The two points are chosen together, so order doesn't matter. The number of pairs from <InlineMath math="25" /> points is <InlineMath math="\binom{25}{2}=\tfrac{25\cdot24}{2}=300" />, and **every pair is equally likely**.
+The two points are chosen together, so order doesn't matter. The number of pairs from <InlineMath math="25" /> points is a combination count, and **every pair is equally likely**.
 
-# When the distance is a whole number
+<BlockMath math="\binom{25}{2}=\frac{25\cdot24}{2}=300" />
+
+## When the distance is a whole number
 
 Let the absolute differences of the coordinates be <InlineMath math="a=|x_1-x_2|" /> and <InlineMath math="b=|y_1-y_2|" />, each from <InlineMath math="0" /> to <InlineMath math="4" />. By Pythagoras, the distance is <InlineMath math="\sqrt{a^2+b^2}" />. It's a whole number exactly when <InlineMath math="a^2+b^2" /> is a perfect square.
 
@@ -17,7 +31,7 @@ If one difference is zero, the distance equals the other difference, so it's a w
 
 Only <InlineMath math="9+16=25" /> is a square. So besides pairs in the same row or column, **pairs with differences <InlineMath math="3" /> and <InlineMath math="4" /> also have a whole-number distance**, namely <InlineMath math="5" />.
 
-# Counting the good pairs
+## Counting the good pairs
 
 Each row holds <InlineMath math="5" /> points, and **every pair in the same row has a whole-number distance**, so each row has <InlineMath math="\binom52=10" /> pairs, and all rows together have <InlineMath math="5\cdot10=50" />. By the same reasoning there are <InlineMath math="50" /> pairs in the same column.
 
@@ -52,20 +66,28 @@ The lattice below shows all eight pairs at distance <InlineMath math="5" />. Eac
   }}
 />
 
+Each segment in the picture joins one side of the grid to the opposite side, so there is very little room to place it. Four segments have a horizontal gap of <InlineMath math="3" /> and four have a horizontal gap of <InlineMath math="4" />, so these eight slanted pairs are added to the <InlineMath math="100" /> pairs in a row or column.
+
 <BlockMath math="\begin{aligned}
 \text{good pairs}&=50+50+4+4=108\\
 P&=\frac{108}{300}=\frac{9}{25}
 \end{aligned}" />
 
-# Checking the total of all pairs
+## Checking the total of all pairs
 
-The number of pairs with differences <InlineMath math="a>0" /> and <InlineMath math="b>0" /> is <InlineMath math="2(5-a)(5-b)" />, since there are <InlineMath math="5-a" /> horizontal positions, <InlineMath math="5-b" /> vertical positions, and <InlineMath math="2" /> directions. This gives <InlineMath math="2\cdot2\cdot1=4" /> for differences <InlineMath math="3" /> and <InlineMath math="4" />, matching the count above. Over all positive <InlineMath math="a,b" /> it adds up to <InlineMath math="2(4+3+2+1)^2=200" />. With the <InlineMath math="100" /> same-row or same-column pairs, **the total is <InlineMath math="300" />**, the size of the sample space.
+The number of pairs with differences <InlineMath math="a>0" /> and <InlineMath math="b>0" /> is <InlineMath math="2(5-a)(5-b)" />, since there are <InlineMath math="5-a" /> horizontal positions, <InlineMath math="5-b" /> vertical positions, and <InlineMath math="2" /> directions. This gives <InlineMath math="2\cdot2\cdot1=4" /> for differences <InlineMath math="3" /> and <InlineMath math="4" />, matching the count above. Add the formula over all positive <InlineMath math="a" /> and <InlineMath math="b" />.
 
-# The wrong options
+<BlockMath math="\sum_{a=1}^{4}\sum_{b=1}^{4}2(5-a)(5-b)=2(4+3+2+1)^2=200" />
+
+With the <InlineMath math="100" /> same-row or same-column pairs, **the total is <InlineMath math="300" />**, the size of the sample space.
+
+## The wrong options
 
 - <InlineMath math="\tfrac{9}{50}" /> comes from using ordered pairs <InlineMath math="25\cdot24=600" /> in the denominator while the numerator still counts unordered pairs.
 - <InlineMath math="\tfrac13" /> comes from **forgetting the pairs at distance <InlineMath math="5" />**: <InlineMath math="\tfrac{100}{300}" />.
 - <InlineMath math="\tfrac{26}{75}" /> comes from counting the distance-<InlineMath math="5" /> pairs in one direction only: <InlineMath math="\tfrac{104}{300}" />.
 - <InlineMath math="\tfrac{29}{75}" /> comes from counting each distance-<InlineMath math="5" /> pair twice: <InlineMath math="\tfrac{116}{300}" />.
 
-So the probability that the distance between the two points is a whole number is <InlineMath math="\tfrac{9}{25}" />.
+# Answer
+
+**The probability that the distance between the two chosen points is a whole number is <InlineMath math="\tfrac{9}{25}" />**.

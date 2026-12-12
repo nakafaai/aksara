@@ -1,11 +1,40 @@
-# Erst die ganze Feder auswerten, dann halbieren
+# Gegeben
 
-Die Steigung ist <InlineMath math="4\pi^2/k" />, und der Achsenabschnitt geteilt durch die Steigung ist <InlineMath math="m_s/3" />. **Das Halbieren der Feder ändert zwei Dinge**: Jede Hälfte dehnt sich unter derselben Kraft nur halb so weit, ihre Federkonstante verdoppelt sich also, und sie hat nur die halbe Masse.
+Eine Last der Masse <InlineMath math="m" /> schwingt an einer gleichmäßigen Feder, die **selbst eine Masse <InlineMath math="m_s" /> hat**, und ihre Periodendauer <InlineMath math="T" /> folgt dieser Beziehung.
+
+<BlockMath math="T^2=\frac{4\pi^2}{k}\left(m+\frac{m_s}{3}\right)" />
+
+Der Graph von <InlineMath math="T^2" /> gegen <InlineMath math="m" /> hat **die Steigung <InlineMath math="0{,}16\text{ s}^2\text{ kg}^{-1}" /> und den Achsenabschnitt <InlineMath math="0{,}008\text{ s}^2" />**. Danach wird die Feder **in zwei gleich lange Hälften geteilt**, und eine Hälfte wird allein benutzt.
+
+# Gesucht
+
+Die Last an der halben Feder, die eine Periodendauer von <InlineMath math="0{,}40\text{ s}" /> ergibt.
+
+# Lösung
+
+Zieh mit derselben Handkraft an einer langen Feder und an einem kurzen Stück derselben Feder. Das kurze Stück dehnt sich nur halb so weit, fühlt sich also **doppelt so steif** an, und es schleppt nur halb so viele Windungen mit der Last mit.
+
+> Die Steigung einer Geraden von <InlineMath math="T^2" /> gegen <InlineMath math="m" /> liefert <InlineMath math="4\pi^2/k" />, und Achsenabschnitt durch Steigung liefert den Massenterm der Feder selbst, <InlineMath math="m_s/3" />.
+
+## Die ganze Feder auswerten
+
+Vergleich die Gerade mit der Beziehung. Die Steigung ist der Faktor vor der Klammer, und **der Achsenabschnitt ist diese Steigung mal <InlineMath math="m_s/3" />**, also liefert der Quotient beider den Massenterm.
 
 <BlockMath math="\begin{aligned}
-\frac{m_s}{3}&=\frac{0{,}008}{0{,}16}=0{,}050\text{ kg}\\
-\text{halbe Feder: Steigung}&=\frac{0{,}16}{2}=0{,}08,\quad \frac{m_s}{3}\to0{,}025\text{ kg}
+\frac{4\pi^2}{k}&=0{,}16\text{ s}^2\text{ kg}^{-1}\\
+\frac{m_s}{3}&=\frac{0{,}008}{0{,}16}=0{,}050\text{ kg}
 \end{aligned}" />
+
+## Die Feder halbieren
+
+Jede Hälfte dehnt sich unter derselben Kraft nur halb so weit, also **verdoppelt sich ihre Federkonstante** und die Steigung halbiert sich. Jede Hälfte hat außerdem nur die halbe Masse, also halbiert sich auch ihr Massenterm.
+
+<BlockMath math="\begin{aligned}
+\frac{4\pi^2}{2k}&=\frac{0{,}16}{2}=0{,}080\text{ s}^2\text{ kg}^{-1}\\
+\frac{m_s}{6}&=\frac{0{,}050}{2}=0{,}025\text{ kg}
+\end{aligned}" />
+
+Der Graph unten zeichnet beide Geraden. Folg der Höhe <InlineMath math="T^2=0{,}16\text{ s}^2" /> nach rechts, bis sie die flachere Gerade der halben Feder trifft.
 
 <MathVisual
   title={<>Die ganze Feder und die halbe Feder</>}
@@ -35,10 +64,24 @@ Die Steigung ist <InlineMath math="4\pi^2/k" />, und der Achsenabschnitt geteilt
   }}
 />
 
-<BlockMath math="0{,}40^2=0{,}08\,(m+0{,}025)\ \Rightarrow\ m=2{,}000-0{,}025=1{,}98\text{ kg}" />
+Die Gerade der halben Feder steigt halb so steil und beginnt bei nur <InlineMath math="0{,}002\text{ s}^2" />. Sie erreicht die Höhe erst bei **einer Last von fast <InlineMath math="2\text{ kg}" />**, während die ganze Feder sie schon bei <InlineMath math="0{,}95\text{ kg}" /> erreichen würde.
 
-# Warum die anderen Antworten falsch sind
+## Die Last berechnen
 
-- <InlineMath math="1{,}95\text{ kg}" /> **verdoppelt <InlineMath math="k" />, behält aber den Massenterm der ganzen Feder von <InlineMath math="0{,}050\text{ kg}" />**.
-- <InlineMath math="0{,}98\text{ kg}" /> halbiert die Masse, behält aber die alte Federkonstante.
+Quadrier die Periodendauer, setz sie in die Beziehung der halben Feder ein und **zieh am Ende den Massenterm der halben Feder ab**.
+
+<BlockMath math="\begin{aligned}
+0{,}40^2&=0{,}080\,(m+0{,}025)\\
+m+0{,}025&=\frac{0{,}16}{0{,}080}=2{,}000\text{ kg}\\
+m&=2{,}000-0{,}025=1{,}975\approx1{,}98\text{ kg}
+\end{aligned}" />
+
+## Fehler beim Umgang mit der geteilten Feder
+
+- <InlineMath math="1{,}95\text{ kg}" /> verdoppelt <InlineMath math="k" />, behält aber den Massenterm der ganzen Feder von <InlineMath math="0{,}050\text{ kg}" /> und **vergisst, dass eine Hälfte nur halb so viele Windungen trägt**.
+- <InlineMath math="0{,}98\text{ kg}" /> halbiert den Massenterm, behält aber die alte Steigung, als würde das Teilen die Steifigkeit nicht ändern.
 - <InlineMath math="0{,}95\text{ kg}" /> rechnet mit der ganzen Feder, als wäre sie nie geteilt worden.
+
+# Antwort
+
+Die halbe Feder schwingt mit einer Periodendauer von <InlineMath math="0{,}40\text{ s}" />, wenn sie **eine Last von <InlineMath math="1{,}98\text{ kg}" />** trägt.

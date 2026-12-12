@@ -1,14 +1,30 @@
+# Diketahui
+
+Fungsi yang diberikan berlaku untuk setiap bilangan real <InlineMath math="x" />.
+
+<BlockMath math="f(x)=\lvert x-1\rvert+\lvert 2x-8\rvert+\lvert 3x-39\rvert" />
+
+Yang dijumlahkan adalah **semua bilangan bulat <InlineMath math="x" />** yang membuat <InlineMath math="f(x)" /> mencapai nilai minimumnya, jadi minimum itu mungkin tercapai di lebih dari satu titik.
+
+# Ditanyakan
+
+Jumlah semua bilangan bulat <InlineMath math="x" /> yang membuat <InlineMath math="f(x)" /> minimum.
+
+# Penyelesaian
+
+> Koefisien di dalam tanda mutlak adalah bobot titik, bukan pengali jarak yang bisa diabaikan. Dengan bobot <InlineMath math="1" />, <InlineMath math="2" />, dan <InlineMath math="3" />, tarikan ke kiri dan ke kanan seimbang di seluruh interval <InlineMath math="[4,13]" />.
+
 Kamu perlu tahu **semua** nilai <InlineMath math="x" /> yang membuat <InlineMath math="f" /> minimum, bukan hanya satu. Rencananya, tulis <InlineMath math="f" /> sebagai jumlah jarak dari <InlineMath math="x" /> ke beberapa titik, periksa kemiringan grafiknya di setiap bagian, lalu jumlahkan bilangan bulat di bagian yang paling rendah.
 
-# Menulis ulang sebagai jarak
+## Menulis ulang sebagai jarak
 
-Keluarkan koefisien <InlineMath math="x" /> dari setiap tanda mutlak, karena <InlineMath math="\lvert cu\rvert=c\lvert u\rvert" /> untuk <InlineMath math="c>0" />.
+Keluarkan koefisien <InlineMath math="x" /> dari setiap tanda mutlak, karena <InlineMath math="|cu|=c|u|" /> untuk <InlineMath math="c>0" />.
 
 <BlockMath math="f(x)=\lvert x-1\rvert+2\lvert x-4\rvert+3\lvert x-13\rvert" />
 
 Bentuk <InlineMath math="\lvert x-a\rvert" /> adalah jarak dari <InlineMath math="x" /> ke titik <InlineMath math="a" />. Jadi <InlineMath math="f(x)" /> adalah jumlah jarak dari <InlineMath math="x" /> ke enam titik: titik <InlineMath math="1" /> satu kali, titik <InlineMath math="4" /> dua kali, dan titik <InlineMath math="13" /> tiga kali. Koefisien itu berarti titiknya **dihitung beberapa kali**.
 
-# Kemiringan di setiap bagian
+## Kemiringan di setiap bagian
 
 Setiap jarak <InlineMath math="\lvert x-a\rvert" /> berkurang <InlineMath math="1" /> per satuan ketika <InlineMath math="x" /> di kiri <InlineMath math="a" /> dan bertambah <InlineMath math="1" /> per satuan ketika <InlineMath math="x" /> di kanan <InlineMath math="a" />. Kemiringan <InlineMath math="f" /> adalah jumlah semua perubahan itu.
 
@@ -56,23 +72,33 @@ Grafik <InlineMath math="f" /> berikut memperlihatkan dasar yang datar itu. Kemi
   }}
 />
 
-# Menjumlahkan bilangan bulat
+Ruas mendatar pada grafik itu dimulai tepat di <InlineMath math="(4,30)" /> dan berakhir tepat di <InlineMath math="(13,30)" />. Kedua titik ujung itu ikut menjadi titik minimum, jadi setiap bilangan bulat dari <InlineMath math="4" /> sampai <InlineMath math="13" /> masuk ke penjumlahan.
+
+## Menjumlahkan bilangan bulat
 
 Bilangan bulat di <InlineMath math="[4,13]" /> adalah <InlineMath math="4,5,\ldots,13" />, ada <InlineMath math="10" /> bilangan. **Kedua ujung ikut dihitung** karena di ujung pun nilainya <InlineMath math="30" />.
 
 <BlockMath math="4+5+\cdots+13=\frac{(4+13)\cdot 10}{2}=85" />
 
-# Pemeriksaan
+## Pemeriksaan
 
-Urutkan keenam titik tadi: <InlineMath math="1,4,4,13,13,13" />. Untuk banyak titik yang genap, jumlah jarak minimum di **setiap titik di antara dua titik tengah**, yaitu titik ketiga <InlineMath math="4" /> dan titik keempat <InlineMath math="13" />. Hasilnya cocok. Coba juga beberapa nilai: <InlineMath math="f(8)=7+8+15=30" />, sedangkan <InlineMath math="f(3)=34" /> dan <InlineMath math="f(14)=36" /> lebih besar.
+Urutkan keenam titik tadi: <InlineMath math="1,4,4,13,13,13" />. Untuk banyak titik yang genap, jumlah jarak minimum di **setiap titik di antara dua titik tengah**, yaitu titik ketiga <InlineMath math="4" /> dan titik keempat <InlineMath math="13" />. Hasilnya cocok.
 
-# Pilihan yang keliru
+Coba juga beberapa nilai di dalam dan di luar interval itu.
+
+<BlockMath math="f(8)=7+8+15=30,\qquad f(3)=34,\qquad f(14)=36" />
+
+Nilai di <InlineMath math="x=8" /> sama dengan minimum, sedangkan nilai di <InlineMath math="x=3" /> dan <InlineMath math="x=14" /> lebih besar.
+
+## Pilihan yang keliru
 
 Setiap pilihan lain muncul dari **titik yang dihitung tanpa bobotnya** atau interval yang terpotong.
 
 - <InlineMath math="4" /> memakai median dari tiga titik <InlineMath math="1" />, <InlineMath math="4" />, dan <InlineMath math="13" /> tanpa memperhatikan bahwa titik-titik itu dihitung beberapa kali.
 - <InlineMath math="13" /> menganggap titik dengan bobot terbesar sebagai satu-satunya titik minimum.
 - <InlineMath math="17" /> hanya memeriksa titik patah <InlineMath math="4" /> dan <InlineMath math="13" />, lalu lupa bahwa di antaranya grafik datar.
-- <InlineMath math="68" /> adalah <InlineMath math="5+6+\cdots+12" />, yang membuang kedua ujung interval.
+- <InlineMath math="68" /> adalah jumlah bilangan bulat dari <InlineMath math="5" /> sampai <InlineMath math="12" /> saja, yang membuang kedua ujung interval.
 
-Jadi, jumlah semua bilangan bulat <InlineMath math="x" /> yang membuat <InlineMath math="f(x)" /> minimum adalah <InlineMath math="85" />.
+# Jawaban
+
+**Jumlah semua bilangan bulat <InlineMath math="x" /> yang membuat <InlineMath math="f(x)" /> minimum, yaitu <InlineMath math="4" /> sampai <InlineMath math="13" />, adalah <InlineMath math="85" />**.

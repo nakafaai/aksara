@@ -1,12 +1,26 @@
+# Gegeben
+
+Aus <InlineMath math="1, 2, 3, \ldots, 20" /> werden zwei verschiedene Zahlen **gleichzeitig** zufällig gezogen, die Reihenfolge spielt also keine Rolle.
+
+Gefragt ist das Ereignis, dass ihr Produkt **durch <InlineMath math="4" />, aber nicht durch <InlineMath math="8" /> teilbar ist**.
+
+# Gesucht
+
+Die Wahrscheinlichkeit, dass das Produkt der beiden Zahlen durch <InlineMath math="4" />, aber nicht durch <InlineMath math="8" /> teilbar ist.
+
+# Lösung
+
+> Die Zahlen <InlineMath math="8" /> und <InlineMath math="16" /> sind zwar Vielfache von <InlineMath math="4" />, tragen aber schon drei oder mehr Faktoren <InlineMath math="2" />, deshalb fällt jedes Paar mit einer von ihnen sofort heraus.
+
 Gesucht ist die Wahrscheinlichkeit, dass das Produkt durch <InlineMath math="4" />, aber nicht durch <InlineMath math="8" /> teilbar ist. Diese Bedingung heißt: **Das Produkt enthält genau zwei Faktoren <InlineMath math="2" />**. Der Plan: Sortier die Zahlen danach, wie viele Faktoren <InlineMath math="2" /> sie haben, such die Paare mit zusammen genau zwei solchen Faktoren und teil durch die Anzahl aller Paare.
 
-# Der Ergebnisraum
+## Der Ergebnisraum
 
 Die beiden Zahlen werden gleichzeitig gezogen, die Reihenfolge spielt also keine Rolle, und **der Ergebnisraum besteht aus Kombinationen**.
 
 <BlockMath math="n(S)=\binom{20}{2}=\frac{20\cdot19}{2}=190" />
 
-# Nach Faktoren zwei sortieren
+## Nach Faktoren zwei sortieren
 
 Die Anzahl der Faktoren <InlineMath math="2" /> im Produkt ist die Summe der Faktoren <InlineMath math="2" /> der beiden Zahlen. Für jede Zahl reicht es also zu notieren, wie oft sie sich durch <InlineMath math="2" /> teilen lässt.
 
@@ -19,7 +33,7 @@ Die Anzahl der Faktoren <InlineMath math="2" /> im Produkt ist die Summe der Fak
 
 Beachte, dass <InlineMath math="8" /> und <InlineMath math="16" /> **nicht zu den Zahlen gehören, die nur Vielfache von vier sind**, denn sie enthalten schon drei oder mehr Faktoren <InlineMath math="2" />.
 
-# Die passenden Paare zählen
+## Die passenden Paare zählen
 
 Genau zwei Faktoren <InlineMath math="2" /> entstehen nur auf zwei Arten: eine ungerade Zahl mit einer Zahl, die nur Vielfaches von vier ist, oder **zwei einfach gerade Zahlen**, zum Beispiel <InlineMath math="2\cdot6=12" />.
 
@@ -43,7 +57,9 @@ Das Diagramm teilt alle <InlineMath math="190" /> Paare danach auf, wie viele Fa
   valueLabel="Anzahl der Paare"
 />
 
-# Die verlockenden falschen Optionen
+Vergleich die beiden rechten Balken. Von den <InlineMath math="95" /> Paaren mit einem durch <InlineMath math="4" /> teilbaren Produkt sind <InlineMath math="55" /> **auch durch <InlineMath math="8" /> teilbar**, deshalb kommt nur der Balken mit <InlineMath math="40" /> Paaren in den Zähler der Wahrscheinlichkeit.
+
+## Die verlockenden falschen Optionen
 
 Jede andere Option kommt von **einer vergessenen Gruppe oder einer verwechselten Reihenfolge**.
 
@@ -52,4 +68,6 @@ Jede andere Option kommt von **einer vergessenen Gruppe oder einer verwechselten
 - <InlineMath math="\frac{6}{19}" /> entsteht, wenn du <InlineMath math="8" /> und <InlineMath math="16" /> so behandelst, als hätten sie nur zwei Faktoren <InlineMath math="2" />. Dann werden aus den Paaren ungerade mit Vielfachem von vier <InlineMath math="10\cdot5=50" />.
 - <InlineMath math="\frac{8}{19}" /> entsteht, wenn du die günstigen Paare geordnet zählst, <InlineMath math="80" />, den Ergebnisraum aber bei <InlineMath math="190" /> lässt.
 
-Die Wahrscheinlichkeit, dass das Produkt durch <InlineMath math="4" />, aber nicht durch <InlineMath math="8" /> teilbar ist, beträgt also <InlineMath math="\frac{4}{19}" />.
+# Antwort
+
+**Die Wahrscheinlichkeit, dass das Produkt der beiden Zahlen durch <InlineMath math="4" />, aber nicht durch <InlineMath math="8" /> teilbar ist, beträgt <InlineMath math="\tfrac{4}{19}" />**.

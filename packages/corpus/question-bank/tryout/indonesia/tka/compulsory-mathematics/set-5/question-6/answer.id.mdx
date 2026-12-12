@@ -1,10 +1,26 @@
-# Cara membaca invers fungsi bercabang
+# Diketahui
+
+Fungsi <InlineMath math="f" /> berdomain semua bilangan real didefinisikan dengan dua rumus di bawah ini, dan **<InlineMath math="f" /> mempunyai invers <InlineMath math="f^{-1}" />**.
+
+<BlockMath math="f(x)=\begin{cases}\dfrac{x}{2}+4, & x<2 \\[4pt] 3x-1, & x\ge2\end{cases}" />
+
+# Ditanyakan
+
+Nilai <InlineMath math="f^{-1}\left(f^{-1}(11)\right)" />.
+
+# Penyelesaian
+
+> Pada fungsi bercabang, setiap hasil invers harus dicek terhadap syarat cabangnya. Calon yang tidak memenuhi syarat cabang harus dibuang walaupun hitungannya rapi.
+
+Nilai ini memakai invers dua kali, jadi kerjakan dari dalam. **Cari dulu <InlineMath math="f^{-1}(11)" />**, lalu pakai hasilnya sebagai masukan invers yang kedua.
+
+## Cara membaca invers fungsi bercabang
 
 Soal ini meminta invers yang dipakai dua kali. Arti <InlineMath math="f^{-1}(k)" /> sederhana: cari <InlineMath math="x" /> yang membuat <InlineMath math="f(x)=k" />. Karena <InlineMath math="f" /> punya dua rumus, setiap calon <InlineMath math="x" /> **harus dicek terhadap syarat cabangnya sendiri**. Rumus pertama hanya berlaku untuk <InlineMath math="x<2" />, rumus kedua hanya untuk <InlineMath math="x\ge2" />.
 
 Ada cara cek cepat. Cabang pertama menghasilkan nilai di bawah <InlineMath math="\frac22+4=5" />, sedangkan cabang kedua menghasilkan nilai mulai <InlineMath math="3\cdot2-1=5" /> ke atas. Jadi nilai fungsi <InlineMath math="5" /> atau lebih datang dari cabang kedua, dan nilai di bawah <InlineMath math="5" /> datang dari cabang pertama.
 
-# Langkah pertama
+## Langkah pertama
 
 Cari <InlineMath math="x" /> dengan <InlineMath math="f(x)=11" />. Coba kedua rumus:
 
@@ -13,9 +29,9 @@ Cari <InlineMath math="x" /> dengan <InlineMath math="f(x)=11" />. Coba kedua ru
 3x-1=11\ &\Rightarrow\ x=4,\ \text{dan }4\ge2\ \text{(diterima)}
 \end{aligned}" />
 
-Jadi <InlineMath math="f^{-1}(11)=4" />. Cek: <InlineMath math="f(4)=3\cdot4-1=11" />. **Hasil <InlineMath math="4" /> ini menjadi masukan langkah kedua**.
+Jadi <InlineMath math="f^{-1}(11)=4" />. Cek: <InlineMath math="f(4)=11" /> dengan rumus cabang kedua. **Hasil <InlineMath math="4" /> ini menjadi masukan langkah kedua**.
 
-# Langkah kedua
+## Langkah kedua
 
 Sekarang cari <InlineMath math="x" /> dengan <InlineMath math="f(x)=4" />:
 
@@ -60,13 +76,17 @@ Gambar kedua cabang <InlineMath math="f" /> bersama garis <InlineMath math="y=11
   }}
 />
 
-Jadi <InlineMath math="f^{-1}(4)=0" />. Cek: <InlineMath math="f(0)=\frac02+4=4" />. Kali ini **yang ditolak justru cabang kedua**, kebalikan dari langkah pertama.
+Jadi <InlineMath math="f^{-1}(4)=0" />. Cek: <InlineMath math="f(0)=4" /> dengan rumus cabang pertama. Kali ini **yang ditolak justru cabang kedua**, kebalikan dari langkah pertama.
 
-Jadi, nilai <InlineMath math="f^{-1}\left(f^{-1}(11)\right)" /> adalah <InlineMath math="0" />.
+## Jebakan cabang dan arah invers
 
-# Kenapa pilihan lain salah
+Setiap pilihan lain **memakai cabang yang salah atau arah yang salah**.
 
 - <InlineMath math="\frac53" /> memakai rumus cabang kedua di langkah kedua tanpa cek. Padahal <InlineMath math="\frac53<2" />, jadi rumus itu **tidak berlaku** di sana.
 - <InlineMath math="4" /> berhenti setelah satu invers. Itu baru <InlineMath math="f^{-1}(11)" />, belum <InlineMath math="f^{-1}" /> dari hasilnya.
 - <InlineMath math="20" /> selalu memakai cabang pertama: <InlineMath math="11\to14\to20" />. Kedua nilai itu tidak memenuhi <InlineMath math="x<2" />.
-- <InlineMath math="95" /> menghitung <InlineMath math="f\left(f(11)\right)=f(32)=95" />. Itu komposisi <InlineMath math="f" /> dengan dirinya sendiri, bukan invers.
+- <InlineMath math="95" /> menghitung <InlineMath math="f\left(f(11)\right)" />, yaitu <InlineMath math="f(32)" />, yang bernilai <InlineMath math="95" />. Itu komposisi <InlineMath math="f" /> dengan dirinya sendiri, bukan invers.
+
+# Jawaban
+
+**Nilai <InlineMath math="f^{-1}\left(f^{-1}(11)\right)" /> adalah <InlineMath math="0" />**. Langkah pertama memberi <InlineMath math="4" /> dari cabang kedua, lalu langkah kedua memberi <InlineMath math="0" /> dari cabang pertama.

@@ -1,8 +1,20 @@
-The question asks for a definite yes or a definite no. A statement is sufficient when **every group that satisfies it gives the same answer**. Order the ages as <InlineMath math="a_1\le a_2\le\dots\le a_6" />. A mean above <InlineMath math="25" /> means the ages add up to more than <InlineMath math="6\times25=150" />.
+# Given
 
-# Statement one alone
+A group has **<InlineMath math="6" /> people**, with ages given in years. Statement (1) gives **a mean of <InlineMath math="20\text{ years}" /> for the three youngest**, and statement (2) gives **a median of <InlineMath math="30\text{ years}" /> for all six ages**.
 
-Statement (1) says <InlineMath math="a_1+a_2+a_3=60" />, but the other three ages are **free as long as they aren't younger than <InlineMath math="a_3" />**.
+# Asked
+
+Whether statement (1), statement (2), or both are enough to be sure that the mean age of the six people is more than <InlineMath math="25\text{ years}" />.
+
+# Solution
+
+> Both statements together only guarantee a total age of at least <InlineMath math="150" />, and that bound can be reached exactly, while the question asks for more than, not at least.
+
+The question asks for a definite yes or a definite no. A statement is sufficient when **every group that satisfies it gives the same answer**. Order the ages from youngest to oldest as <InlineMath math="a_1" /> to <InlineMath math="a_6" />. A mean above <InlineMath math="25" /> means the ages add up to more than <InlineMath math="6\times25=150" />.
+
+## Statement one alone
+
+Statement (1) says the three youngest ages add up to <InlineMath math="60" />, but the other three ages are **free as long as they aren't younger than <InlineMath math="a_3" />**.
 
 <BlockMath math="\begin{aligned}
 20,20,20,40,40,40:\quad \text{sum} &= 180>150 \\
@@ -11,7 +23,7 @@ Statement (1) says <InlineMath math="a_1+a_2+a_3=60" />, but the other three age
 
 The first group answers yes and the second answers no. Statement (1) alone isn't sufficient.
 
-# Statement two alone
+## Statement two alone
 
 With six values, the median is the mean of the third and fourth values, so statement (2) says <InlineMath math="a_3+a_4=60" />. **The youngest ages can be very small**.
 
@@ -22,9 +34,9 @@ With six values, the median is the mean of the third and fourth values, so state
 
 There's a yes and a no. Statement (2) alone isn't sufficient.
 
-# Both statements together
+## Both statements together
 
-Now <InlineMath math="a_1+a_2+a_3=60" /> and <InlineMath math="a_4=60-a_3" />. The age <InlineMath math="a_4" /> can't be smaller than <InlineMath math="a_3" />, so <InlineMath math="60-a_3\ge a_3" />, which means <InlineMath math="a_3\le30" />. The ages <InlineMath math="a_5" /> and <InlineMath math="a_6" /> are at least <InlineMath math="a_4" />. That gives a lower bound for the sum.
+Now the three youngest add up to <InlineMath math="60" /> and <InlineMath math="a_4=60-a_3" />. The age <InlineMath math="a_4" /> can't be smaller than <InlineMath math="a_3" />, so <InlineMath math="60-a_3\ge a_3" />, which means <InlineMath math="a_3\le30" />. The ages <InlineMath math="a_5" /> and <InlineMath math="a_6" /> are at least <InlineMath math="a_4" />. That gives a lower bound for the sum.
 
 <BlockMath math="\begin{aligned}
 \text{sum} &= 60+a_4+a_5+a_6 \\
@@ -32,7 +44,7 @@ Now <InlineMath math="a_1+a_2+a_3=60" /> and <InlineMath math="a_4=60-a_3" />. T
 &= 240-3a_3\ge240-90=150
 \end{aligned}" />
 
-So the mean is **at least <InlineMath math="25" />**, but the question asks for **more than <InlineMath math="25" />**. The bound <InlineMath math="150" /> really can be reached, when <InlineMath math="a_3=30" /> and <InlineMath math="a_4=a_5=a_6=30" />.
+So the mean is **at least <InlineMath math="25" />**, but the question asks for **more than <InlineMath math="25" />**. The bound <InlineMath math="150" /> really can be reached, when <InlineMath math="a_3=30" /> and the three oldest ages are also <InlineMath math="30" />.
 
 <BlockMath math="\begin{aligned}
 15,15,30,30,30,30:\quad \text{sum} &= 150,\ \text{mean }25 \\
@@ -54,6 +66,19 @@ The chart below puts both groups side by side. Both have three youngest ages add
   valueLabel="Age (years)"
 />
 
-The first group satisfies both statements: the three youngest give <InlineMath math="15+15+30=60" /> and the median is <InlineMath math="\tfrac{30+30}{2}=30" />, but the mean is exactly <InlineMath math="25" />, so the answer is no. The second group satisfies both too, with median <InlineMath math="\tfrac{20+40}{2}=30" />, and the answer is yes. Even both statements together aren't sufficient. The trap is reading the bound at least <InlineMath math="25" /> as more than <InlineMath math="25" />.
+The average bar height of the first group lands exactly on the line at <InlineMath math="25" />, while the second group's average is clearly above it.
 
-So statement (1) and statement (2) are not sufficient to answer the question.
+The first group satisfies both statements: the three youngest, <InlineMath math="15" />, <InlineMath math="15" />, and <InlineMath math="30" />, add up to <InlineMath math="60" /> and the median is <InlineMath math="\tfrac{30+30}{2}=30" />, but the mean is exactly <InlineMath math="25" />, so the answer is no. The second group satisfies both too, with median <InlineMath math="\tfrac{20+40}{2}=30" />, and the answer is yes.
+
+Even both statements together aren't sufficient. The trap is reading the bound at least <InlineMath math="25" /> as more than <InlineMath math="25" />.
+
+## The tempting options
+
+- The option that statement (1) alone is sufficient comes from assuming the three oldest are also near <InlineMath math="20" />, when they can be any age, as in the group <InlineMath math="20,20,20,40,40,40" />.
+- The option that statement (2) alone is sufficient comes from treating the median <InlineMath math="30" /> as the mean, when the two youngest ages can be very small.
+- The option that both statements together are sufficient comes from **reading the bound <InlineMath math="\ge150" /> as <InlineMath math=">150" />**, which misses the group whose mean is exactly <InlineMath math="25" />.
+- The option that each statement alone is sufficient needs each statement to work by itself, but each one already fails on its own counterexample.
+
+# Answer
+
+**Statements (1) and (2), alone or together, are not sufficient, because the group <InlineMath math="15,15,30,30,30,30" /> meets both with a mean of exactly <InlineMath math="25\text{ years}" />**.

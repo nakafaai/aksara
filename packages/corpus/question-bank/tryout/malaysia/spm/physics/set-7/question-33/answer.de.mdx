@@ -1,10 +1,29 @@
-# Der erste Durchgang
+# Gegeben
 
-Roll eine Kugel durch ein Sandbeet, und sie kommt langsamer heraus, weil der Sand einen Teil ihrer Bewegung behält. Die Spule macht es genauso. **Der Magnet kommt mit <InlineMath math="\tfrac12\times0{,}040\times2{,}0^2=0{,}080\text{ J}" /> an, und die Spule behält <InlineMath math="30\%" /> davon, <InlineMath math="0{,}024\text{ J}" />**. Der Magnet verlässt die Spule mit den übrigen <InlineMath math="0{,}056\text{ J}" />.
+Ein **Magnet mit der Masse <InlineMath math="40\text{ g}" />** tritt auf dem Hinweg mit <InlineMath math="2{,}0\text{ m s}^{-1}" /> in die Spule ein, prallt **ohne Energieverlust** vom Gummianschlag ab und läuft zurück durch die Spule. Jeder Durchgang speichert **<InlineMath math="30\%" /> der Bewegungsenergie, die der Magnet beim Eintritt in die Spule hat**, Reibung ist vernachlässigbar. Die LED arbeitet mit <InlineMath math="3{,}0\text{ V}" /> und <InlineMath math="20\text{ mA}" />.
 
-# Der Rückweg beginnt mit weniger
+# Gesucht
 
-Schneid ein Stück Kuchen ab und dann denselben Anteil vom Rest, und das zweite Stück ist kleiner. **Der Gummipuffer gibt alle <InlineMath math="0{,}056\text{ J}" /> zurück, also speichert der Rückweg <InlineMath math="0{,}30\times0{,}056=0{,}0168\text{ J}" />, und ein Schütteln speichert <InlineMath math="0{,}024+0{,}0168=0{,}0408\text{ J}" />**. Wer <InlineMath math="0{,}024\text{ J}" /> zweimal zählt, kommt auf <InlineMath math="0{,}048\text{ J}" />, als hätte die Spule auf dem Hinweg nichts genommen. Wer nur einen Durchgang zählt, kommt auf <InlineMath math="0{,}024\text{ J}" /> und <InlineMath math="150" /> Schüttelbewegungen.
+Die Energie, die ein Schütteln speichert, die Leistung der LED und die kleinste Zahl an Schüttelvorgängen, die die LED <InlineMath math="1{,}0" /> Minute leuchten lässt.
+
+# Lösung
+
+Schneide ein Stück Kuchen ab, dann denselben Anteil vom Rest, und **das zweite Stück ist kleiner**. Die Spule nimmt bei jedem Durchgang dieselben <InlineMath math="30\%" />, auf dem Rückweg aber von einer kleineren Menge.
+
+> Ein Prozentsatz pro Durchgang bezieht sich auf die Energie, mit der dieser Durchgang beginnt, nie zweimal auf die Anfangsenergie.
+
+## Der erste Durchgang
+
+Der Magnet kommt mit seiner Bewegungsenergie an, und die Spule behält **<InlineMath math="30\%" /> davon**:
+
+<BlockMath math="\begin{aligned}
+E_k&=\tfrac12\times0{,}040\times2{,}0^2=0{,}080\text{ J}\\
+E_1&=0{,}30\times0{,}080=0{,}024\text{ J}
+\end{aligned}" />
+
+## Der Rückweg
+
+Das Diagramm unten vergleicht die Energie beim Eintritt in die Spule mit der gespeicherten Energie, auf dem Hinweg und auf dem Rückweg. Achte darauf, wie das zweite Balkenpaar schrumpft.
 
 <Chart
   title={<>Energie bei jedem Durchgang durch die Spule</>}
@@ -18,12 +37,31 @@ Schneid ein Stück Kuchen ab und dann denselben Anteil vom Rest, und das zweite 
   valueLabel="Energie (J)"
 />
 
-# Aufrunden, nicht abrunden
-
-Braucht ein Rezept etwas mehr als <InlineMath math="88" /> Tassen Mehl, reichen <InlineMath math="88" /> Tassen nicht. **Die LED braucht <InlineMath math="3{,}0\times0{,}020=0{,}060\text{ W}" />, eine Minute also <InlineMath math="0{,}060\times60=3{,}6\text{ J}" />, das sind <InlineMath math="3{,}6/0{,}0408=88{,}2" /> Schüttelbewegungen, also braucht es <InlineMath math="89" />**. Bei <InlineMath math="88" /> geht die LED aus, bevor die Minute um ist.
+Der Magnet verlässt die Spule mit <InlineMath math="0{,}056\text{ J}" />, und der Gummianschlag **gibt alles davon zurück**. Der Rückweg beginnt also mit weniger und speichert weniger:
 
 <BlockMath math="\begin{aligned}
-E_1&=0{,}30\times\tfrac12\times0{,}040\times2{,}0^2=0{,}024\text{ J}\\
-E_2&=0{,}30\times(0{,}080-0{,}024)=0{,}0168\text{ J},\quad E=0{,}0408\text{ J}\\
-n&=\frac{3{,}0\times0{,}020\times60}{0{,}0408}=88{,}2\ \Rightarrow\ 89
+E_2&=0{,}30\times(0{,}080-0{,}024)=0{,}0168\text{ J}\\
+E&=0{,}024+0{,}0168=0{,}0408\text{ J}
 \end{aligned}" />
+
+## Schütteln für eine Minute
+
+Die Leistung der LED legt fest, wie viel Energie eine Minute Licht braucht, und jedes Schütteln liefert <InlineMath math="0{,}0408\text{ J}" />:
+
+<BlockMath math="\begin{aligned}
+P&=VI=3{,}0\times0{,}020=0{,}060\text{ W}\\
+E_{\text{LED}}&=0{,}060\times60=3{,}6\text{ J}\\
+n&=\frac{3{,}6}{0{,}0408}=88{,}2
+\end{aligned}" />
+
+Achtundachtzig Mal reicht knapp nicht, also **muss die Zahl aufgerundet werden**, auf <InlineMath math="89" />.
+
+## Antworten mit falsch genommenem Anteil
+
+- Eine Energie von <InlineMath math="0{,}0480\text{ J}" /> mit <InlineMath math="75" /> Schüttelvorgängen nimmt zweimal <InlineMath math="30\%" /> der Anfangsenergie, als hätte **die Spule auf dem Hinweg nichts genommen**.
+- Eine Energie von <InlineMath math="0{,}0240\text{ J}" /> mit <InlineMath math="150" /> Schüttelvorgängen zählt nur einen Durchgang durch die Spule.
+- Eine Zahl von <InlineMath math="88" /> rundet ab und lässt die LED kurz vor Ablauf der Minute ausgehen.
+
+# Antwort
+
+Ein Schütteln speichert **<InlineMath math="0{,}0408\text{ J}" />, die LED braucht <InlineMath math="0{,}060\text{ W}" />, und mindestens <InlineMath math="89" /> Schüttelvorgänge lassen sie leuchten**, eine Minute lang.

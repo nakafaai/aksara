@@ -1,8 +1,22 @@
-# September's energy
+# Given
 
-The question asks for the smallest price for exported energy that brings the September bill down to the fixed charge alone. That means **the credit has to cover the whole cost of imports**. The credit can't reduce the fixed charge, so the fixed charge isn't part of what it covers.
+The export price changes to <InlineMath math="\text{Rp}b" /> per kWh, while the other rules stay the same. September has <InlineMath math="20" /> sunny days and <InlineMath math="10" /> cloudy days. The panel produces <InlineMath math="14\text{ kWh}" /> on a sunny day and <InlineMath math="2\text{ kWh}" /> on a cloudy day, with daytime and night use of <InlineMath math="4\text{ kWh}" /> each.
 
-Work out the energy per day first, because imports and exports are recorded each day. A sunny day exports <InlineMath math="14-4=10\text{ kWh}" /> and imports <InlineMath math="4\text{ kWh}" /> for the night. A cloudy day exports nothing and imports <InlineMath math="(4-2)+4=6\text{ kWh}" />, because its daytime use is still <InlineMath math="2\text{ kWh}" /> short.
+The fixed charge is <InlineMath math="\text{Rp}30{,}000" /> and imports cost <InlineMath math="\text{Rp}1{,}500" /> per kWh. **The credit only reduces the import cost in the same month**.
+
+# Asked
+
+The smallest value of <InlineMath math="b" /> that makes the September bill equal to the fixed charge alone.
+
+# Solution
+
+> The bill stops falling as soon as the credit covers the import cost, so the smallest export price is the point where the credit exactly equals the import cost.
+
+Picture the export credit as water filling a bucket labelled import cost. The fixed charge sits in a separate bucket the credit can never fill, so the water only has to fill the import bucket. **Find the export price that makes September's credit fill that import bucket exactly**.
+
+## Energy in September
+
+Work out the energy per day first, because imports and exports are recorded each day. A sunny day exports its daytime surplus of <InlineMath math="10\text{ kWh}" /> and imports <InlineMath math="4\text{ kWh}" /> for the night. **A cloudy day exports nothing and imports <InlineMath math="6\text{ kWh}" />**, that is the daytime shortfall of <InlineMath math="2\text{ kWh}" /> plus the night use of <InlineMath math="4\text{ kWh}" />.
 
 September has <InlineMath math="20" /> sunny days and <InlineMath math="10" /> cloudy days:
 
@@ -12,7 +26,7 @@ September has <InlineMath math="20" /> sunny days and <InlineMath math="10" /> c
 \text{cost of imports}&=140\cdot1{,}500=210{,}000
 \end{aligned}" />
 
-# When the bill equals the fixed charge
+## When the bill equals the fixed charge
 
 At a price of <InlineMath math="\text{Rp}b" /> per exported kWh, the credit is <InlineMath math="200b" /> rupiah. The bill drops to the fixed charge exactly when the credit is **at least as large as** the cost of imports. If the credit is bigger, the extra is lost and the bill doesn't drop any further.
 
@@ -25,9 +39,9 @@ Draw the September bill as a function of the export price <InlineMath math="b" /
 
 <MathVisual
   title={<>September bill by export price</>}
-  description={<>The horizontal axis is the export price <InlineMath math="b" /> in rupiah per kWh, and the vertical axis is the September bill in thousands of rupiah. For <InlineMath math="b\le1{,}050" /> the bill is <InlineMath math="30+210-0.2b" /> thousand rupiah and falls in a straight line. The graph reaches the fixed charge of <InlineMath math="30" /> at <InlineMath math="b=1{,}050" /> and stays flat after that. At the current price <InlineMath math="b=800" />, the bill is <InlineMath math="80" /> thousand rupiah.</>}
+  description={<>The horizontal axis is the export price <InlineMath math="b" /> in rupiah per kWh, and the vertical axis is the September bill in rupiah. For <InlineMath math="b\le1{,}050" /> the bill is <InlineMath math="240{,}000-200b" /> rupiah and falls in a straight line. The graph reaches the fixed charge of <InlineMath math="30{,}000" /> at <InlineMath math="b=1{,}050" /> and stays flat after that. At the current price <InlineMath math="b=800" />, the bill is <InlineMath math="80{,}000" /> rupiah.</>}
   labels={{
-    corner: <InlineMath math="(1{.}050,\ 30)" />,
+    corner: <InlineMath math="(1{,}050,\ 30{,}000)" />,
     now: <>now: <InlineMath math="b=800" /></>,
     fixed: <>fixed charge</>,
   }}
@@ -36,30 +50,37 @@ Draw the September bill as a function of the export price <InlineMath math="b" /
     frame: {
       kind: "cartesian",
       x: { min: -60, max: 1460 },
-      y: { min: -15, max: 265 },
+      y: { min: -15000, max: 265000 },
     },
     view: { kind: "fit", padding: 0.1 },
     objects: [
-      { id: "falling", kind: "function", appearance: "primary", formula: "240 - 0.2x", domain: { min: 0, max: 1050 } },
-      { id: "fixed", kind: "function", appearance: "answer", formula: "30", domain: { min: 1050, max: 1400 } },
-      { id: "corner", kind: "point", appearance: "answer", at: { x: 1050, y: 30 } },
-      { id: "now", kind: "point", appearance: "secondary", at: { x: 800, y: 80 } },
+      { id: "falling", kind: "function", appearance: "primary", formula: "240000 - 200x", domain: { min: 0, max: 1050 } },
+      { id: "fixed", kind: "function", appearance: "answer", formula: "30000", domain: { min: 1050, max: 1400 } },
+      { id: "corner", kind: "point", appearance: "answer", at: { x: 1050, y: 30000 } },
+      { id: "now", kind: "point", appearance: "secondary", at: { x: 800, y: 80000 } },
     ],
     labels: [
-      { key: "corner", objectId: "corner", at: { x: 1050, y: 30 }, placement: "below" },
-      { key: "now", objectId: "now", at: { x: 800, y: 80 }, placement: "above-right" },
-      { key: "fixed", objectId: "fixed", at: { x: 1300, y: 30 }, placement: "above" },
+      { key: "corner", objectId: "corner", at: { x: 1050, y: 30000 }, placement: "below" },
+      { key: "now", objectId: "now", at: { x: 800, y: 80000 }, placement: "above-right" },
+      { key: "fixed", objectId: "fixed", at: { x: 1300, y: 30000 }, placement: "above" },
     ],
   }}
 />
 
-Check <InlineMath math="b=1{,}050" />: the credit is <InlineMath math="200\cdot1{,}050=210{,}000" />, exactly the cost of imports, so the bill is <InlineMath math="\text{Rp}30{,}000" />. At today's price of <InlineMath math="\text{Rp}800" /> the bill is still <InlineMath math="30{,}000+210{,}000-160{,}000=80{,}000" />.
+Check <InlineMath math="b=1{,}050" />. The credit exactly matches the cost of imports, so the bill is just the fixed charge. **At today's price of <InlineMath math="\text{Rp}800" />, the bill is still <InlineMath math="\text{Rp}80{,}000" />**.
 
-So the smallest value of <InlineMath math="b" /> is <InlineMath math="\text{Rp}1{,}050" /> per kWh.
+<BlockMath math="\begin{aligned}
+200\cdot1{,}050&=210{,}000 \\
+30{,}000+210{,}000-200\cdot800&=80{,}000
+\end{aligned}" />
 
-# Why the other options are wrong
+## Traps in counting the cost the credit must cover
 
 - <InlineMath math="\text{Rp}600" /> only checks one sunny day: <InlineMath math="10b\ge4\cdot1{,}500" />. **Cloudy days have imports too**, and the credit must cover them.
 - <InlineMath math="\text{Rp}900" /> forgets that a cloudy day imports its <InlineMath math="2\text{ kWh}" /> daytime gap, so the imports are counted as <InlineMath math="30\cdot4=120\text{ kWh}" />.
 - <InlineMath math="\text{Rp}1{,}000" /> adds up the month's production first (<InlineMath math="300\text{ kWh}" />) and treats <InlineMath math="300-120=180\text{ kWh}" /> as exported. But the surplus of sunny days can't cover the gap on cloudy days.
 - <InlineMath math="\text{Rp}1{,}200" /> makes the credit cover the fixed charge as well: <InlineMath math="200b\ge240{,}000" />. The rule says the credit only reduces the cost of imports.
+
+# Answer
+
+**The smallest value of <InlineMath math="b" /> is <InlineMath math="\text{Rp}1{,}050" /> per kWh**, because at that price the credit from <InlineMath math="200\text{ kWh}" /> of exports exactly covers the import cost of <InlineMath math="\text{Rp}210{,}000" />.

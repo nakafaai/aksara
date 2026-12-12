@@ -1,6 +1,24 @@
-# Cari baris yang bergantung pada tepat satu get, kemudian uji sesedikit mungkin daripadanya
+# Diberi
 
-<InlineMath math="Y = 1" /> apabila **sekurang-kurangnya dua** input ialah satu: tiga baris dengan tepat dua satu dan baris dengan ketiga-tiganya, jadi <InlineMath math="4" /> daripada <InlineMath math="8" /> baris.
+Tiga get DAN menggabungkan input <InlineMath math="A" />, <InlineMath math="B" /> dan <InlineMath math="C" /> secara berpasangan, dan get ATAU tiga input menggabungkan outputnya menjadi <InlineMath math="Y" />.
+
+<BlockMath math="Y=A\cdot B+B\cdot C+C\cdot A" />
+
+Kemudian, **satu get DAN rosak dengan outputnya tersekat pada <InlineMath math="0" />**, dan tiada siapa tahu get yang mana. Juruteknik boleh menetapkan sebarang gabungan input dan membaca <InlineMath math="Y" />.
+
+# Ditanya
+
+Bilangan daripada lapan gabungan input yang memberi <InlineMath math="Y=1" /> apabila litar berfungsi, dan bilangan terkecil gabungan ujian yang pasti dapat mengenal pasti get yang rosak.
+
+# Penyelesaian
+
+Bayangkan tiga hakim yang meluluskan undian apabila mana-mana dua daripada mereka bersetuju. **Setiap pasangan hakim mempunyai get DAN sendiri**, dan get ATAU berkata ya sebaik sahaja mana-mana pasangan bersetuju. Get yang rosak seperti satu pasangan yang persetujuannya tidak lagi dikira.
+
+> Satu ujian hanya mendedahkan get yang rosak apabila get itu satu-satunya get yang mengekalkan <InlineMath math="Y" /> pada <InlineMath math="1" /> bagi gabungan itu.
+
+## Gabungan yang memberi output tinggi
+
+Carta di bawah menyenaraikan kelapan-lapan gabungan, dengan input ditulis mengikut susunan <InlineMath math="A" />, <InlineMath math="B" />, <InlineMath math="C" />. Bandingkan bar bagi <InlineMath math="Y" /> dengan bar yang mengira bilangan get DAN yang memberi <InlineMath math="1" />.
 
 <Chart
   title={<>Baris Mana yang Bergantung pada Satu Get</>}
@@ -14,10 +32,24 @@
   description={<>Input ditulis mengikut susunan A, B, C. Tiga baris dengan tepat dua input hidup masing-masing bergantung pada satu get DAN sahaja, manakala baris dengan ketiga-tiga hidup disokong oleh ketiga-tiga get dan tidak dapat mendedahkan kerosakan.</>}
 />
 
-Baris dengan ketiga-tiga hidup mengekalkan <InlineMath math="Y = 1" /> walau get mana pun yang rosak, jadi ia tidak memberitahu apa-apa. Setiap baris dengan tepat dua satu bergantung pada **satu get sahaja**. Uji dua daripadanya: satu <InlineMath math="0" /> menamakan get yang rosak, dan dua <InlineMath math="1" /> bermakna get ketiga yang rosak. Satu ujian tidak dapat membezakan dua get yang lain, jadi <InlineMath math="2" /> ujian diperlukan.
+<InlineMath math="Y=1" /> apabila **sekurang-kurangnya dua input bernilai <InlineMath math="1" />**, iaitu bagi <InlineMath math="011" />, <InlineMath math="101" />, <InlineMath math="110" /> dan <InlineMath math="111" />. Jadi, <InlineMath math="4" /> daripada <InlineMath math="8" /> gabungan.
 
-# Mengapa pilihan lain salah
+## Ujian yang mengenal pasti get yang rosak
 
-- <InlineMath math="3" /> ujian memeriksa setiap baris dua input, tetapi keputusan yang terakhir **mengikut daripada dua yang pertama**.
-- <InlineMath math="3" /> gabungan hanya mengira tepat dua satu dan terlepas baris dengan **ketiga-tiganya** satu.
-- Satu ujian dengan semua input satu memberi <InlineMath math="Y = 1" /> **walau get mana pun** yang rosak, jadi ia tidak menemui apa-apa.
+Bagi <InlineMath math="111" />, ketiga-tiga get memberi <InlineMath math="1" />, jadi <InlineMath math="Y" /> kekal <InlineMath math="1" /> walau get mana pun yang rosak, dan **ujian itu tidak memberi maklumat**. Setiap gabungan dengan tepat dua input bernilai <InlineMath math="1" /> bergantung pada satu get sahaja. Uji dua daripadanya, contohnya <InlineMath math="110" /> dan <InlineMath math="011" />.
+
+- <InlineMath math="Y=0" /> bagi <InlineMath math="110" /> bermakna get <InlineMath math="A\cdot B" /> yang rosak.
+- <InlineMath math="Y=0" /> bagi <InlineMath math="011" /> bermakna get <InlineMath math="B\cdot C" /> yang rosak.
+- <InlineMath math="Y=1" /> bagi kedua-duanya bermakna **get <InlineMath math="C\cdot A" /> yang rosak**.
+
+Satu ujian hanya memeriksa satu get dan tidak dapat membezakan dua get yang lain, jadi <InlineMath math="2" /> ujian ialah bilangan terkecil yang sentiasa mencukupi.
+
+## Silap dengan ujian get
+
+- <InlineMath math="3" /> ujian memeriksa setiap gabungan dengan dua input bernilai <InlineMath math="1" />, sedangkan keputusan ketiga **sudah ditentukan oleh dua keputusan pertama**.
+- <InlineMath math="3" /> gabungan hanya mengira tepat dua input bernilai <InlineMath math="1" /> dan terlepas <InlineMath math="111" />, apabila **ketiga-tiga input hidup**.
+- Satu ujian dengan ketiga-tiga input bernilai <InlineMath math="1" /> memberi <InlineMath math="Y=1" /> **walau get mana pun yang rosak**, jadi ujian itu tidak menemui apa-apa.
+
+# Jawapan
+
+Output bernilai <InlineMath math="1" /> bagi **<InlineMath math="4" /> daripada <InlineMath math="8" /> gabungan input, dan <InlineMath math="2" /> ujian sudah cukup untuk mengenal pasti get yang rosak**.

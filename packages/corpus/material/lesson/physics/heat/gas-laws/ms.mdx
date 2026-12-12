@@ -1,0 +1,152 @@
+export const metadata = {
+  title: "Hukum Gas dan Suhu Mutlak",
+  description:
+    "Tekanan gas dalam model kinetik zarah, Hukum Boyle, Charles dan Gay-Lussac, sifar mutlak dan skala kelvin, dengan pengiraan tekanan picagari dan tayar.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Haba",
+};
+
+## Molekul dan Tekanan Gas
+
+Gas yang terperangkap menghasilkan **tekanan gas** kerana berbilion molekul yang laju menghentam dinding bekas setiap saat. Setiap perlanggaran menolak dinding, dan jumlah daya pada setiap meter persegi ialah tekanannya.
+
+Tekanan meningkat apabila molekul menghentam dinding dengan lebih kerap atau lebih kuat. Memampatkan gas ke ruang yang lebih kecil menambah kekerapan perlanggaran, manakala memanaskannya melajukan molekul supaya setiap perlanggaran lebih kuat.
+
+Tekanan diukur dalam pascal, dengan <InlineMath math="1\text{ Pa}" /> bermaksud daya satu newton pada setiap meter persegi. Udara di sekelilingmu menekan kira-kira <InlineMath math="101\text{ kPa}" />, iaitu **tekanan atmosfera** di aras laut.
+
+## Tiga Hukum Gas
+
+Menetapkan satu kuantiti malar menghubungkan tekanan <InlineMath math="P" />, isi padu <InlineMath math="V" /> dan suhu mutlak <InlineMath math="T" /> melalui **tiga hukum klasik**.
+
+| Hukum | Kuantiti malar | Hubungan |
+| :--- | :--- | :--- |
+| Hukum Boyle | Suhu | Tekanan berkadar songsang dengan isi padu |
+| Hukum Charles | Tekanan | Isi padu berkadar terus dengan suhu kelvin |
+| Hukum Gay-Lussac | Isi padu | Tekanan berkadar terus dengan suhu kelvin |
+
+<MathContainer>
+<BlockMath math="P_1 V_1 = P_2 V_2" />
+<BlockMath math="\frac{V_1}{T_1} = \frac{V_2}{T_2}" />
+<BlockMath math="\frac{P_1}{T_1} = \frac{P_2}{T_2}" />
+</MathContainer>
+
+Pilih salah satu daripada tiga hukum gas, kemudian ubah isi padu omboh dan suhu pemanas di bawah untuk melihat kadar perlanggaran dinding dan tekanan tolok berubah secara langsung.
+
+<GasLawThermalLab
+  title={<>Hukum Gas dan Perlanggaran Molekul dalam Silinder</>}
+  description={
+    <>
+      Pilih Hukum Boyle, Charles, atau Gay-Lussac lalu laraskan suhu atau isi
+      padu untuk menghubungkan perlanggaran dinding mikroskopik dengan tekanan
+      gas.
+    </>
+  }
+  laws={["boyle", "charles", "gayLussac"]}
+  temperature={{ min: 200, max: 600, value: 300 }}
+  volume={{ min: 1, max: 8, value: 4 }}
+  labels={{
+    law: "Hukum gas",
+    laws: {
+      boyle: {
+        name: "Hukum Boyle",
+        relation: <>Suhu malar mengekalkan hasil darab tekanan dan isi padu sentiasa malar.</>,
+      },
+      charles: {
+        name: "Hukum Charles",
+        relation: <>Tekanan malar menjadikan isi padu berkadar terus dengan suhu kelvin.</>,
+      },
+      gayLussac: {
+        name: "Hukum Gay-Lussac",
+        relation: <>Isi padu malar menjadikan tekanan berkadar terus dengan suhu kelvin.</>,
+      },
+    },
+    temperature: "Suhu gas",
+    volume: "Isi padu silinder",
+    constant: <>Dikekalkan malar</>,
+    collisions: <>Kadar perlanggaran dinding</>,
+    pressure: <>Tekanan gas</>,
+    parts: {
+      piston: "Omboh boleh gerak",
+      cylinder: "Silinder gas",
+      gauge: "Tolok tekanan",
+      heater: "Tapak pemanas",
+      molecules: "Molekul gas",
+    },
+    view: "Kebuk silinder omboh 3D dengan tolok tekanan, tapak pemanas, dan molekul gas bergerak",
+  }}
+/>
+
+Memampatkan gas kepada satu pertiga isi padunya pada suhu malar menggandakan **kekerapan perlanggaran** per unit luas dinding sebanyak tiga kali, jadi tekanannya turut menjadi tiga kali.
+
+## Sifar Mutlak dan Kelvin
+
+Plotkan isi padu gas melawan suhu Celsius pada tekanan malar dan panjangkan garis lurus itu ke belakang. Setiap gas unggul mencapai isi padu sifar pada <InlineMath math="-273^\circ\text{C}" />, yang mentakrifkan **sifar mutlak**, atau <InlineMath math="0\text{ K}" />.
+
+<BlockMath math="T = \theta + 273" />
+
+> Setiap nisbah hukum gas mesti menggunakan suhu mutlak kelvin kerana sifar Celsius sekadar takat beku air, bukan pemberhentian gerakan molekul.
+
+Gelongsorkan kawalan suhu di bawah untuk membandingkan suhu Celsius, suhu kelvin dan isi padu gas di sepanjang garis lurus Charles.
+
+<MathVisual
+  title={<>Hukum Charles dan Ekstrapolasi ke Sifar Mutlak</>}
+  description={
+    <>
+      Isi padu gas dalam <InlineMath math="\text{cm}^3" /> melawan suhu Celsius,
+      dengan garis putus-putus mencapai sifar tepat pada{" "}
+      <InlineMath math="-273^\circ\text{C}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -300, max: 120 }, y: { min: 0, max: 420 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "c", min: 0, max: 100, value: 27, step: 1, label: "c" },
+    ],
+    objects: [
+      { id: "extrapolation", kind: "function", appearance: "construction", formula: "x + 273", domain: { min: -273, max: 0 } },
+      { id: "measured", kind: "function", appearance: "primary", formula: "x + 273", domain: { min: 0, max: 100 } },
+      { id: "zero", kind: "point", appearance: "answer", at: { x: -273, y: 0 } },
+      { id: "state", kind: "marker", x: "c", y: "c + 273", appearance: "warning" },
+    ],
+    labels: [
+      { key: "zero", objectId: "zero", at: { x: -273, y: 0 }, placement: "above-right" },
+    ],
+    readouts: [
+      { key: "volume", formula: "c + 273" },
+      { key: "kelvin", formula: "c + 273" },
+    ],
+  }}
+  labels={{
+    c: <>Suhu <InlineMath math="\theta" /> (<InlineMath math="^\circ\text{C}" />)</>,
+    zero: <>Sifar mutlak</>,
+    volume: <>Isi padu (<InlineMath math="\text{cm}^3" />)</>,
+    kelvin: <>Kelvin (<InlineMath math="\text{K}" />)</>,
+  }}
+/>
+
+Gas sebenar mencecair sebelum mencapai <InlineMath math="0\text{ K}" />, namun ekstrapolasi garis lurus itu menetapkan skala kelvin sejagat yang digunakan dalam seluruh termodinamik.
+
+Pada sifar mutlak, zarah mempunyai **tenaga kinetik yang paling minimum**, jadi tiada suhu yang lebih rendah daripada <InlineMath math="0\text{ K}" />. Oleh itu suhu dalam kelvin tidak pernah negatif.
+
+## Menggunakan Hukum Gas
+
+Setiap masalah hukum gas bermula dengan mengenal pasti kuantiti yang malar, kerana kuantiti itu menunjukkan hukum yang berkenaan. Kemudian tukarkan setiap suhu kepada **kelvin** sebelum menggantikan nilai, dan gunakan unit tekanan dan isi padu yang sama di kedua-dua belah persamaan.
+
+### Memampatkan Picagari
+
+Sebuah picagari tertutup mengandungi <InlineMath math="120\text{ cm}^3" /> udara pada <InlineMath math="100\text{ kPa}" />. Kamu menolak omboh perlahan-lahan supaya suhunya kekal malar, sehingga isi padunya menjadi <InlineMath math="40\text{ cm}^3" />.
+
+<BlockMath math="P_2 = \frac{P_1 V_1}{V_2} = \frac{(100)(120)}{40} = 300\text{ kPa}" />
+
+Satu pertiga isi padu menghasilkan **tiga kali ganda tekanan**, tepat seperti ramalan Hukum Boyle.
+
+### Tekanan Tayar Panas
+
+Udara di dalam tayar yang tegar berada pada <InlineMath math="150\text{ kPa}" /> dan <InlineMath math="27^\circ\text{C}" />, iaitu <InlineMath math="300\text{ K}" />. Selepas perjalanan, udaranya menjadi panas hingga <InlineMath math="127^\circ\text{C}" />, iaitu <InlineMath math="400\text{ K}" />.
+
+<BlockMath math="P_2 = \frac{P_1 T_2}{T_1} = \frac{(150)(400)}{300} = 200\text{ kPa}" />
+
+Jika tersilap menggunakan Celsius, jawapannya menjadi <InlineMath math="706\text{ kPa}" />, dan kesilapan itu menunjukkan mengapa **penukaran kepada kelvin** sentiasa didahulukan.

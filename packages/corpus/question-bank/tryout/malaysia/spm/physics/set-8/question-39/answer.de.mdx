@@ -1,21 +1,45 @@
-# Zwei Wege aus dem Körper
+# Gegeben
 
-Ein Planschbecken mit einem kleinen Leck ist an einem heißen Tag schneller leer, weil die Sonne es zusätzlich austrocknet. In <InlineMath math="24" /> Tagen halbiert der Zerfall allein das Iod dreimal, also um den Faktor <InlineMath math="\tfrac18" />, und der Urin halbiert den Rest noch einmal. Zusammen ist das <InlineMath math="\tfrac18\times\tfrac12=\tfrac1{16}" />, also vier Halbierungen in <InlineMath math="24" /> Tagen. **Die Aktivität im Körper halbiert sich alle <InlineMath math="6{,}0" /> Tage**. Wer bei <InlineMath math="8{,}0" /> Tagen bleibt, zählt nur den Zerfall, als verließe nichts den Körper, und kommt so auf <InlineMath math="32" /> Tage und einen leeren Tank.
+Ein Patient schluckt Iod-131 mit **einer Aktivität von <InlineMath math="1{,}6\text{ GBq}" />**, und Iod-131 hat eine Halbwertszeit von <InlineMath math="8{,}0" /> Tagen. Ohne Zerfall würde der Urin allein das Iod im Körper alle <InlineMath math="24" /> Tage halbieren. Alles Iod, das den Körper verlässt, kommt in einen dicht verschlossenen Sammeltank. Der Patient darf nach Hause, sobald die Aktivität im Körper auf <InlineMath math="100\text{ MBq}" /> gefallen ist.
 
-# Halbierungen bis zur Grenze zählen
+# Gesucht
 
-Falte ein Blatt Papier viermal in der Mitte, und es wird sechzehnmal kleiner. Die Aktivität im Körper muss von <InlineMath math="1600\text{ MBq}" /> auf <InlineMath math="100\text{ MBq}" /> sinken, über <InlineMath math="800" />, <InlineMath math="400" /> und <InlineMath math="200\text{ MBq}" />.
+Die Zeit, in der sich die Aktivität im Körper halbiert, die Zahl der Tage bis zur Entlassung und die Aktivität im Sammeltank an diesem Tag.
+
+# Lösung
+
+Ein Planschbecken mit einem kleinen Leck ist an einem heißen Tag schneller leer, weil **die Sonne es zusätzlich austrocknet**. Das Iod verlässt den Körper gleichzeitig durch Zerfall und über den Urin.
+
+> Zwei unabhängige Verlustwege multiplizieren ihre Anteile miteinander. Der Zerfall geht weiter, wo immer das Iod ist, also verliert auch das Iod im Tank weiter an Aktivität.
+
+## Die Halbierungszeit im Körper
+
+In <InlineMath math="24" /> Tagen halbiert der Zerfall allein das Iod dreimal, und **der Urin halbiert den Rest noch einmal**:
+
+<BlockMath math="\begin{aligned}
+\left(\frac{1}{2}\right)^3\times\frac{1}{2}&=\frac{1}{16}=\left(\frac{1}{2}\right)^4\\
+T&=\frac{24}{4}=6{,}0\text{ Tage}
+\end{aligned}" />
+
+## Der Tag der Entlassung
+
+Falte ein Blatt Papier viermal in der Mitte, und es wird sechzehnmal kleiner. Die Aktivität muss von <InlineMath math="1600\text{ MBq}" /> auf <InlineMath math="100\text{ MBq}" /> fallen, also **braucht es eine ganze Zahl solcher Halbierungen**:
 
 <BlockMath math="\begin{aligned}
 1600\times\left(\frac{1}{2}\right)^{n}&=100\ \Rightarrow\ 2^{n}=16,\quad n=4\\
 t&=4\times6{,}0=24
 \end{aligned}" />
 
-**Der Patient darf <InlineMath math="24" /> Tage nach der Gabe nach Hause**, sobald vier Halbierungen von je <InlineMath math="6{,}0" /> Tagen vorbei sind.
+## Die Aktivität im Tank
 
-# Der Tank strahlt weiter
+Den Körper zu verlassen, schaltet das Iod nicht ab, so wenig wie eine Kerze ausgeht, wenn man sie in ein anderes Zimmer trägt. **Alles Iod zerfällt mit der Halbwertszeit von <InlineMath math="8{,}0" /> Tagen**, wo immer es ist:
 
-Den Körper zu verlassen, schaltet das Iod nicht ab, so wenig wie eine Kerze ausgeht, wenn man sie in ein anderes Zimmer trägt. Jeder Iod-131-Kern zerfällt überall mit derselben Halbwertszeit von <InlineMath math="8{,}0" /> Tagen, also ist das gesamte Iod am Tag <InlineMath math="24" /> auf <InlineMath math="1600\times\tfrac18=200\text{ MBq}" /> gesunken. Davon trägt der Körper <InlineMath math="100\text{ MBq}" />. **Der Sammeltank hat eine Aktivität von <InlineMath math="100\text{ MBq}" />**, genauso viel, wie der Patient mit nach Hause nimmt. Die Antwort <InlineMath math="1{,}50\text{ GBq}" /> zieht die <InlineMath math="100\text{ MBq}" /> im Körper von der ursprünglichen Dosis ab, als hörte das Iod im Tank auf zu zerfallen. Die Antwort <InlineMath math="200\text{ MBq}" /> steckt alles verbliebene Iod in den Tank und vergisst die Hälfte, die noch im Patienten ist.
+<BlockMath math="\begin{aligned}
+A_{\text{gesamt}}&=1600\times\left(\frac{1}{2}\right)^3=200\text{ MBq}\\
+A_{\text{Tank}}&=200-100=100\text{ MBq}
+\end{aligned}" />
+
+Das Diagramm unten verfolgt die Aktivität im Körper, im Tank und im gesamten Iod nach der Gabe. Vergleiche die drei Linien am Tag <InlineMath math="24" />.
 
 <Chart
   title={<>Iod-131 im Körper, im Tank und insgesamt</>}
@@ -28,3 +52,15 @@ Den Körper zu verlassen, schaltet das Iod nicht ab, so wenig wie eine Kerze aus
   ]}
   valueLabel="Aktivität (MBq)"
 />
+
+An diesem Tag **enthält der Tank genauso viel Aktivität, wie der Patient mit nach Hause nimmt**, weil sich das gesamte Iod erst dreimal halbiert hat.
+
+## Antworten mit verlorenem Iod
+
+- <InlineMath math="8{,}0" /> Tage zählen nur den Zerfall, als verließe nichts den Körper, und führen zu <InlineMath math="32" /> Tagen und einem leeren Tank.
+- <InlineMath math="1{,}50\text{ GBq}" /> zieht die <InlineMath math="100\text{ MBq}" /> im Körper von der Gabe ab, als **würde das Iod im Tank nicht mehr zerfallen**.
+- <InlineMath math="200\text{ MBq}" /> legt alles übrige Iod in den Tank und vergisst die Hälfte, die noch im Patienten ist.
+
+# Antwort
+
+Die Aktivität im Körper halbiert sich alle **<InlineMath math="6{,}0" /> Tage, der Patient darf nach <InlineMath math="24" /> Tagen nach Hause, und der Tank hat dann eine Aktivität von <InlineMath math="100\text{ MBq}" />**.

@@ -1,6 +1,22 @@
+# Gegeben
+
+Die folgende quadratische Gleichung enthält einen Parameter <InlineMath math="m" />, der eine **ganze Zahl** ist.
+
+<BlockMath math="mx^2+(8-3m)x+3m-1=0" />
+
+Die Gleichung soll **zwei verschiedene reelle Lösungen** haben, und **beide sollen größer als <InlineMath math="1" /> sein**. Der Koeffizient von <InlineMath math="x^2" /> ist <InlineMath math="m" /> selbst, also entscheidet das Vorzeichen von <InlineMath math="m" />, in welche Richtung die Parabel geöffnet ist.
+
+# Gesucht
+
+Die Anzahl der ganzen Zahlen <InlineMath math="m" />, die beide Lösungen der Gleichung reell, verschieden und größer als <InlineMath math="1" /> machen.
+
+# Lösung
+
+> Der Vorzeichentest mit <InlineMath math="f(1)" />, dem Wert der linken Seite bei <InlineMath math="x=1" />, kehrt sich um, sobald die Parabel nach unten geöffnet ist. Verschiebst du die Lösungen zu <InlineMath math="y=x-1" /> und verlangst, dass Summe und Produkt der <InlineMath math="y" />-Werte positiv sind, klappt das bei jedem Vorzeichen von <InlineMath math="m" />.
+
 Gesucht ist die Anzahl der ganzen Zahlen <InlineMath math="m" />, für die die Gleichung zwei verschiedene reelle Lösungen <InlineMath math="x_1" /> und <InlineMath math="x_2" /> hat, die beide größer als <InlineMath math="1" /> sind. Die Gleichung **muss wirklich quadratisch sein**, also gilt <InlineMath math="m\ne0" />. Der Plan: Prüfe die Diskriminante und verschiebe dann beide Lösungen um <InlineMath math="1" />, damit aus „größer als <InlineMath math="1" />“ die Bedingung „positiv“ wird.
 
-# Bedingung für zwei verschiedene Lösungen
+## Bedingung für zwei verschiedene Lösungen
 
 Zwei verschiedene reelle Lösungen gibt es genau dann, wenn **die Diskriminante positiv ist**, nicht bloß nichtnegativ.
 
@@ -11,20 +27,25 @@ D&=(8-3m)^2-4m(3m-1)\\
 &=-(3m-4)(m+16)
 \end{aligned}" />
 
-Also bedeutet <InlineMath math="D>0" /> dasselbe wie <InlineMath math="(3m-4)(m+16)<0" />, also <InlineMath math="-16<m<\tfrac43" />. Für <InlineMath math="m=-16" /> wird die Gleichung zu <InlineMath math="-(4x-7)^2=0" />, mit zwei gleichen Lösungen <InlineMath math="\tfrac74" />.
+Also bedeutet <InlineMath math="D>0" />, dass das Produkt <InlineMath math="(3m-4)(m+16)" /> negativ sein muss, und das legt <InlineMath math="m" /> zwischen seine beiden Nullstellen.
 
-# Die Lösungen verschieben
+<BlockMath math="-16<m<\tfrac43" />
+
+Für <InlineMath math="m=-16" /> wird die Gleichung zu <InlineMath math="-(4x-7)^2=0" />, mit zwei gleichen Lösungen <InlineMath math="\tfrac74" />.
+
+## Die Lösungen verschieben
 
 Setze <InlineMath math="y_1=x_1-1" /> und <InlineMath math="y_2=x_2-1" />. Beide Lösungen sind genau dann größer als <InlineMath math="1" />, wenn <InlineMath math="y_1" /> und <InlineMath math="y_2" /> positiv sind. Zwei reelle Zahlen sind **genau dann beide positiv, wenn ihr Produkt und ihre Summe positiv sind**: Das positive Produkt gibt ihnen dasselbe Vorzeichen, und die positive Summe macht dieses Vorzeichen positiv.
 
-Nach dem Satz von Vieta gilt <InlineMath math="x_1+x_2=\tfrac{3m-8}{m}" /> und <InlineMath math="x_1x_2=\tfrac{3m-1}{m}" />.
+Der Satz von Vieta drückt <InlineMath math="x_1+x_2" /> und <InlineMath math="x_1x_2" /> durch <InlineMath math="m" /> aus, und beide fließen direkt in <InlineMath math="y_1" /> und <InlineMath math="y_2" /> ein.
 
 <BlockMath math="\begin{aligned}
+x_1+x_2&=\frac{3m-8}{m},\quad x_1x_2=\frac{3m-1}{m}\\
 y_1+y_2&=(x_1+x_2)-2=\frac{3m-8-2m}{m}=\frac{m-8}{m}\\
 y_1y_2&=x_1x_2-(x_1+x_2)+1=\frac{3m-1-3m+8+m}{m}=\frac{m+7}{m}
 \end{aligned}" />
 
-# Das Vorzeichen des Leitkoeffizienten
+## Das Vorzeichen des Leitkoeffizienten
 
 Ein Bruch ist genau dann positiv, wenn Zähler und Nenner dasselbe Vorzeichen haben. **Multipliziere also nicht mit <InlineMath math="m" />, bevor du sein Vorzeichen kennst**.
 
@@ -33,11 +54,18 @@ Ein Bruch ist genau dann positiv, wenn Zähler und Nenner dasselbe Vorzeichen ha
 \frac{m+7}{m}>0&\iff m<-7\ \text{oder}\ m>0
 \end{aligned}" />
 
-Die Diskriminante erzwingt <InlineMath math="m<\tfrac43" />, also ist <InlineMath math="m>8" /> unmöglich. Übrig bleiben <InlineMath math="m<0" /> und <InlineMath math="m<-7" />, zusammen mit <InlineMath math="m>-16" />, also <InlineMath math="-16<m<-7" />. Die ganzen Zahlen darin sind <InlineMath math="-15" />, <InlineMath math="-14" /> bis <InlineMath math="-8" />, also <InlineMath math="8" /> Werte.
+Die Diskriminante erzwingt <InlineMath math="m<\tfrac43" />, also ist <InlineMath math="m>8" /> unmöglich. Übrig bleiben <InlineMath math="m<0" /> und <InlineMath math="m<-7" />, zusammen mit <InlineMath math="m>-16" />, also muss <InlineMath math="m" /> echt zwischen <InlineMath math="-16" /> und <InlineMath math="-7" /> liegen. Die ganzen Zahlen darin sind <InlineMath math="-15" />, <InlineMath math="-14" /> bis <InlineMath math="-8" />, also <InlineMath math="8" /> Werte.
 
-# Die Ränder prüfen
+## Die Ränder prüfen
 
-Prüfe beide Enden. Für <InlineMath math="m=-7" /> lautet die Gleichung <InlineMath math="-7x^2+29x-22=-(x-1)(7x-22)=0" />, eine Lösung ist also genau <InlineMath math="1" />, und **dieses Ende fällt zu Recht weg**. Für <InlineMath math="m=-8" /> lautet die Gleichung <InlineMath math="-8x^2+32x-25=0" /> mit den Lösungen <InlineMath math="x=2\pm\tfrac{\sqrt{14}}{4}" />. Wegen <InlineMath math="\sqrt{14}<4" /> liegen beide Lösungen zwischen <InlineMath math="1" /> und <InlineMath math="3" />, also passt <InlineMath math="m=-8" />.
+Prüfe beide Enden. Für <InlineMath math="m=-7" /> und <InlineMath math="m=-8" /> lautet die Gleichung so.
+
+<BlockMath math="\begin{aligned}
+m=-7&:\quad -7x^2+29x-22=-(x-1)(7x-22)=0\\
+m=-8&:\quad -8x^2+32x-25=0,\quad x=2\pm\frac{\sqrt{14}}{4}
+\end{aligned}" />
+
+Bei <InlineMath math="m=-7" /> ist eine Lösung genau <InlineMath math="1" />, und **dieses Ende fällt zu Recht weg**. Bei <InlineMath math="m=-8" /> ist <InlineMath math="\sqrt{14}" /> kleiner als <InlineMath math="4" />, weil <InlineMath math="4^2=16" /> ist, also liegen beide Lösungen zwischen <InlineMath math="1" /> und <InlineMath math="3" />, und <InlineMath math="m=-8" /> passt.
 
 Die Graphen für drei Werte von <InlineMath math="m" /> zeigen die Grenze. Für <InlineMath math="m=-8" /> liegen beide Schnittpunkte mit der <InlineMath math="x" />-Achse rechts der Geraden <InlineMath math="x=1" />. Für <InlineMath math="m=-7" /> liegt ein Schnittpunkt **genau auf dieser Geraden**, und für <InlineMath math="m=-3" /> liegt einer schon links davon.
 
@@ -71,11 +99,15 @@ Die Graphen für drei Werte von <InlineMath math="m" /> zeigen die Grenze. Für 
   }}
 />
 
-# Fallen in den anderen Antworten
+Vergleiche die Kurve für <InlineMath math="m=-8" /> mit der für <InlineMath math="m=-7" />. Sobald <InlineMath math="m" /> auf <InlineMath math="-7" /> steigt, rutscht die linke Lösung genau auf die Gerade <InlineMath math="x=1" />, also muss die Grenze <InlineMath math="m<-7" /> echt sein, und die Kurve für <InlineMath math="m=-3" /> zeigt, dass Werte darüber wirklich scheitern.
 
-- <InlineMath math="6" /> entsteht, wenn du die Bedingung <InlineMath math="f(1)=m+7>0" /> benutzt, die nur für eine nach oben geöffnete Parabel gilt. Hier ist <InlineMath math="m" /> negativ, **die Bedingung kehrt sich also um**, und das Ergebnis wird fälschlich <InlineMath math="-7<m<0" />.
+## Fallen in den anderen Antworten
+
+- <InlineMath math="6" /> entsteht, wenn du verlangst, dass <InlineMath math="f(1)=m+7" /> positiv ist, eine Bedingung, die nur für eine nach oben geöffnete Parabel gilt. Hier ist <InlineMath math="m" /> negativ, **die Bedingung kehrt sich also um**, und als Ergebnis liegt <InlineMath math="m" /> fälschlich zwischen <InlineMath math="-7" /> und <InlineMath math="0" />.
 - <InlineMath math="9" /> benutzt <InlineMath math="D\ge0" /> und zählt so auch <InlineMath math="m=-16" /> mit, obwohl dort beide Lösungen gleich sind.
-- <InlineMath math="15" /> benutzt <InlineMath math="x_1+x_2>2" /> und <InlineMath math="x_1x_2>1" />, was nicht garantiert, dass beide Lösungen größer als <InlineMath math="1" /> sind. Zum Beispiel liefert <InlineMath math="m=-3" /> die Gleichung <InlineMath math="-3x^2+17x-10=0" /> mit den Lösungen <InlineMath math="5" /> und <InlineMath math="\tfrac23" />.
+- <InlineMath math="15" /> benutzt <InlineMath math="x_1+x_2>2" /> und <InlineMath math="x_1x_2>1" />, was nicht garantiert, dass beide Lösungen größer als <InlineMath math="1" /> sind. Zum Beispiel liefert <InlineMath math="m=-3" /> die Lösungen <InlineMath math="5" /> und <InlineMath math="\tfrac23" />, wie die dritte Kurve im Bild zeigt.
 - <InlineMath math="16" /> benutzt nur <InlineMath math="D>0" /> und <InlineMath math="m\ne0" />, ohne Bedingung für die Lage der Lösungen.
 
-Es gibt also <InlineMath math="8" /> ganze Zahlen <InlineMath math="m" />, die die Bedingung erfüllen.
+# Antwort
+
+**Genau <InlineMath math="8" /> ganze Zahlen <InlineMath math="m" />, nämlich <InlineMath math="-15" /> bis <InlineMath math="-8" />, liefern zwei verschiedene reelle Lösungen, die beide größer als <InlineMath math="1" /> sind**.

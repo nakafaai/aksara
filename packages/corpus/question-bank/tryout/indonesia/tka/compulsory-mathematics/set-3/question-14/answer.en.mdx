@@ -1,12 +1,28 @@
-The question asks for the image of point <InlineMath math="C" />, but you don't know the scale factor <InlineMath math="k" /> or the translation vector yet. So first find <InlineMath math="k" />, <InlineMath math="a" />, and <InlineMath math="b" /> from points <InlineMath math="A" /> and <InlineMath math="B" /> and the condition that **<InlineMath math="B'" /> lies in quadrant III**.
+# Given
 
-# The rule of the transformation
+The transformation <InlineMath math="T" /> is a **dilation about <InlineMath math="O(0,0)" /> with scale factor <InlineMath math="k" />**, where <InlineMath math="k" /> is real and <InlineMath math="k\neq0" />, followed by a translation that moves every point <InlineMath math="a" /> to the right and <InlineMath math="b" /> up.
+
+- <InlineMath math="T" /> maps <InlineMath math="A(1,2)" /> to <InlineMath math="A'(3,1)" /> and <InlineMath math="B(4,6)" /> to <InlineMath math="B'" />.
+- The length of <InlineMath math="A'B'" /> is <InlineMath math="10" /> units.
+- The point <InlineMath math="B'" /> lies in quadrant III.
+
+# Asked
+
+The image of <InlineMath math="C(2,-1)" /> under <InlineMath math="T" />.
+
+# Solution
+
+> A length only gives the size of the scale factor, not its sign. When both signs are possible, a position condition such as the quadrant decides.
+
+The scale factor <InlineMath math="k" /> and the translation vector are unknown. **Find <InlineMath math="k" />, <InlineMath math="a" /> and <InlineMath math="b" /> from points <InlineMath math="A" /> and <InlineMath math="B" /> first**, then map the point <InlineMath math="C" />.
+
+## The rule of the transformation
 
 A dilation centred at <InlineMath math="O" /> with factor <InlineMath math="k" /> multiplies both coordinates by <InlineMath math="k" />. Then the translation adds <InlineMath math="a" /> to the x-coordinate and <InlineMath math="b" /> to the y-coordinate. So **the dilation comes first**, then the translation:
 
 <BlockMath math="T(x,y)=(kx+a,\ ky+b)" />
 
-# Two possible scale factors
+## Two possible scale factors
 
 A dilation makes every length <InlineMath math="|k|" /> times as long, and a translation doesn't change lengths at all. Work out <InlineMath math="AB" />, then compare it with <InlineMath math="A'B'=10" />:
 
@@ -17,7 +33,12 @@ A'B'&=|k|\cdot AB \\
 |k|&=2
 \end{aligned}" />
 
-So <InlineMath math="k=2" /> or <InlineMath math="k=-2" />. **The length alone can't tell you the sign of <InlineMath math="k" />**, so you have to test both. For each <InlineMath math="k" />, find <InlineMath math="(a,b)" /> from <InlineMath math="T(1,2)=(k+a,\ 2k+b)=(3,1)" />, then compute <InlineMath math="B'=T(4,6)=(4k+a,\ 6k+b)" />.
+So <InlineMath math="k=2" /> or <InlineMath math="k=-2" />. **The length alone can't tell you the sign of <InlineMath math="k" />**, so you have to test both. For each <InlineMath math="k" />, find <InlineMath math="(a,b)" /> from the image of <InlineMath math="A" />, then compute the image of <InlineMath math="B" />.
+
+<BlockMath math="\begin{aligned}
+T(1,2)&=(k+a,\ 2k+b)=(3,1) \\
+B'&=T(4,6)=(4k+a,\ 6k+b)
+\end{aligned}" />
 
 | <InlineMath math="k" /> | <InlineMath math="(a,b)" /> | <InlineMath math="B'" /> | Where <InlineMath math="B'" /> is |
 | --- | --- | --- | --- |
@@ -72,7 +93,7 @@ Draw both possible images of segment <InlineMath math="AB" />. **Both are <Inlin
 
 Only <InlineMath math="k=-2" /> puts <InlineMath math="B'" /> in quadrant III. So the scale factor is <InlineMath math="-2" /> and the translation vector is <InlineMath math="(5,5)" />.
 
-# The image of point C
+## The image of point C
 
 Now the rule is complete. **Plug in <InlineMath math="C(2,-1)" />**:
 
@@ -81,13 +102,23 @@ T(x,y)&=(-2x+5,\ -2y+5) \\
 T(2,-1)&=(-4+5,\ 2+5)=(1,7)
 \end{aligned}" />
 
-Check against the data: <InlineMath math="T(1,2)=(-2+5,\ -4+5)=(3,1)" />, which is <InlineMath math="A'" />. And <InlineMath math="B'=(-3,-7)" />, so <InlineMath math="A'B'=\sqrt{6^2+8^2}=10" />. Every condition holds.
+Check against the data.
 
-So the image of point <InlineMath math="C" /> under <InlineMath math="T" /> is <InlineMath math="(1,7)" />.
+<BlockMath math="\begin{aligned}
+T(1,2)&=(-2+5,\ -4+5)=(3,1)=A' \\
+B'&=(-3,-7) \\
+A'B'&=\sqrt{6^2+8^2}=10
+\end{aligned}" />
 
-# Why the other options are wrong
+**Every condition holds**.
+
+## Traps with signs and the order of the transformations
 
 - <InlineMath math="(5,-5)" /> comes from using <InlineMath math="k=2" /> straight away. **The quadrant III condition rules out <InlineMath math="k=2" />**, because with <InlineMath math="k=2" /> you get <InlineMath math="B'=(9,9)" /> in quadrant I.
-- <InlineMath math="(-14,-8)" /> comes from translating <InlineMath math="C" /> first and dilating afterwards: <InlineMath math="-2\,(2+5,\ -1+5)=(-14,-8)" />. The question says the dilation comes first.
+- <InlineMath math="(-14,-8)" /> comes from translating <InlineMath math="C" /> first, to <InlineMath math="(7,4)" />, and dilating afterwards by the factor <InlineMath math="-2" />. The question says the dilation comes first.
 - <InlineMath math="(-4,2)" /> is only the dilation <InlineMath math="-2\cdot(2,-1)" />. The translation <InlineMath math="(5,5)" /> was never added.
 - <InlineMath math="(-9,-3)" /> uses the translation vector with the wrong sign. From <InlineMath math="A'=kA+(a,b)" />, the translation is <InlineMath math="A'-kA=(5,5)" />, not <InlineMath math="kA-A'=(-5,-5)" />.
+
+# Answer
+
+**The image of <InlineMath math="C(2,-1)" /> under <InlineMath math="T" /> is <InlineMath math="(1,7)" />**, with scale factor <InlineMath math="-2" /> and translation vector <InlineMath math="(5,5)" />.

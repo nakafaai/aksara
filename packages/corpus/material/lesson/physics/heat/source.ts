@@ -11,7 +11,13 @@ const lesson: LessonModule = {
     de: "waerme",
     ms: "haba",
   },
-  sections: ["heat-gas-laws"],
+  sections: [
+    "thermal-equilibrium",
+    "specific-heat",
+    "latent-heat",
+    "gas-laws",
+    "heat-transfer",
+  ],
   slug: "heat",
   translations: {
     en: {

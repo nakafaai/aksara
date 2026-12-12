@@ -1,0 +1,195 @@
+export const metadata = {
+  title: "Prinzip von Le Chatelier und Ammoniaksynthese",
+  description:
+    "Sag die Wirkung von Konzentration, Druck, Temperatur und Katalysator voraus, erkenne, warum nur die Temperatur K ändert, und begründe die technische Ammoniaksynthese.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Chemisches Gleichgewicht",
+};
+
+## Reaktion auf Störungen
+
+Stell dir eine ausbalancierte Wippe vor. Drückst du eine Seite hinunter, weicht das System aus, um deinem Druck entgegenzuwirken. Genau das besagt das **Prinzip von Le Chatelier**: Störst du ein System im Gleichgewicht, verschiebt es sich so, dass die Störung teilweise abgebaut wird.
+
+Nutze die Tabelle unten als schnelle Übersicht. Jede Zeile nennt eine Störung, die Richtung, in die das Gleichgewicht ausweicht, und ob sich **der Wert von K ändert**.
+
+| Störung | Verschiebung | Ändert sich K? |
+| :--- | :--- | :--- |
+| Edukt zugeben | Zu den Produkten | Nein |
+| Produkt entfernen | Zu den Produkten | Nein |
+| Druck erhöhen | Zur Seite mit weniger Gasteilchen | Nein |
+| Temperatur erhöhen | In Richtung der endothermen Reaktion | Ja |
+| Katalysator zugeben | Keine Verschiebung | Nein |
+
+## Konzentration und Druck
+
+Zwei Störungen verschieben die Gleichgewichtslage, ohne den Wert von <InlineMath math="K" /> zu verändern. Erstens treibt **zusätzliches Edukt** die Reaktion nach rechts, während zusätzliches Produkt sie nach links drückt.
+
+Zweitens engt **höherer Druck durch ein kleineres Volumen** die Gasteilchen ein, sodass das System zur Seite mit weniger Gasmolen ausweicht. Bei gleicher Gasmolzahl auf beiden Seiten bleibt eine Druckänderung ohne Wirkung.
+
+### Chromat und Dichromat
+
+Chromat und Dichromat machen **eine Konzentrationsverschiebung sichtbar**. In Wasser stehen die beiden Ionen im Gleichgewicht:
+
+<BlockMath math="2\mathrm{CrO_4^{2-}}(aq) + 2\mathrm{H^+}(aq) \rightleftharpoons \mathrm{Cr_2O_7^{2-}}(aq) + \mathrm{H_2O}(l)" />
+
+Säure erhöht <InlineMath math="[\mathrm{H^+}]" />, also verschiebt sich das Gleichgewicht nach rechts, und die gelbe Lösung wird orange. Lauge bindet <InlineMath math="\mathrm{H^+}" /> zu Wasser, also verschiebt sich das Gemisch zurück nach links und wird wieder gelb.
+
+### Gas zusammendrücken
+
+Den Einfluss des Drucks siehst du deutlich am Zerfall von <InlineMath math="\mathrm{N_2O_4}" /> und seinem **Dissoziationsgrad** <InlineMath math="\alpha" />.
+
+<MathContainer>
+<BlockMath math="\mathrm{N_2O_4}(g) \rightleftharpoons 2\mathrm{NO_2}(g)" />
+<BlockMath math="K_p = \frac{4\alpha^2 P}{1 - \alpha^2} \implies \alpha = \sqrt{\frac{K_p}{K_p + 4P}}" />
+</MathContainer>
+
+Erhöhe den Gesamtdruck <InlineMath math="P" /> im Graphen unten und beobachte, wie rasch der Dissoziationsgrad <InlineMath math="\alpha" /> abfällt.
+
+<MathVisual
+  title={<>Dissoziationsgrad gegen den Gesamtdruck</>}
+  description={
+    <>
+      Für <InlineMath math="K_p = 0{,}15\text{ atm}" /> sinkt der Dissoziationsgrad
+      von etwa <InlineMath math="52\%" /> bei <InlineMath math="0{,}1\text{ atm}" />{" "}
+      auf <InlineMath math="19\%" /> bei <InlineMath math="1\text{ atm}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 5 }, y: { min: 0, max: 1 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "c", min: 0.05, max: 1, value: 0.15, step: 0.01, label: "c" },
+      { name: "p", min: 0.1, max: 5, value: 1, step: 0.1, label: "p" },
+    ],
+    objects: [
+      { id: "dissociation", kind: "function", appearance: "primary", formula: "sqrt(c/(c + 4*x))", domain: { min: 0.05, max: 5 } },
+      { id: "now", kind: "marker", x: "p", y: "sqrt(c/(c + 4*p))", appearance: "answer" },
+    ],
+    readouts: [
+      { key: "percent", formula: "100*sqrt(c/(c + 4*p))" },
+    ],
+  }}
+  labels={{
+    c: <>Konstante <InlineMath math="K_p" /> in <InlineMath math="\text{atm}" /></>,
+    p: <>Gesamtdruck <InlineMath math="P" /> in <InlineMath math="\text{atm}" /></>,
+    percent: <>Dissoziationsgrad in Prozent</>,
+  }}
+/>
+
+Beim Verkleinern des Behälters verbinden sich zwei <InlineMath math="\mathrm{NO_2}" /> Moleküle wieder zu einem <InlineMath math="\mathrm{N_2O_4}" /> Molekül, um Platz zu sparen, während <InlineMath math="K_p" /> selbst bei <InlineMath math="0{,}15\text{ atm}" /> bleibt.
+
+## Temperaturänderungen
+
+**Die Temperatur ist die einzige Störung, die den Wert von <InlineMath math="K" /> ändert**. Behandle Wärme wie einen Reaktionspartner: Erhöhst du die Temperatur, weicht das System in die endotherme Richtung aus und verbraucht Wärme.
+
+Bei einer exothermen Reaktion (<InlineMath math="\Delta H < 0" />) verschiebt Erwärmen das Gleichgewicht nach links und verkleinert <InlineMath math="K" />. Bei einer endothermen Reaktion (<InlineMath math="\Delta H > 0" />) vergrößert Erwärmen <InlineMath math="K" />. Kehre das Vorzeichen von <InlineMath math="\Delta H" /> im Van-'t-Hoff-Graphen unten um und beobachte den Richtungswechsel.
+
+<MathVisual
+  title={<>Logarithmus der Gleichgewichtskonstante gegen die Temperatur</>}
+  description={
+    <>
+      Mit <InlineMath math="\Delta H = -92\text{ kJ}" /> fällt{" "}
+      <InlineMath math="\log K" /> bei steigender Temperatur steil ab. Wählst du{" "}
+      <InlineMath math="\Delta H" /> positiv, steigt die Kurve an.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 250, max: 800 }, y: { min: -12, max: 12 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "h", min: -100, max: 100, value: -92, step: 1, label: "h" },
+      { name: "s", min: 250, max: 800, value: 700, step: 10, label: "s" },
+    ],
+    objects: [
+      { id: "log-constant", kind: "function", appearance: "primary", formula: "-52.2*h*(1/x - 1/298)", domain: { min: 250, max: 800 } },
+      { id: "now", kind: "marker", x: "s", y: "-52.2*h*(1/s - 1/298)", appearance: "answer" },
+    ],
+    readouts: [
+      { key: "log-value", formula: "-52.2*h*(1/s - 1/298)" },
+    ],
+  }}
+  labels={{
+    h: <>Enthalpieänderung <InlineMath math="\Delta H" /> in <InlineMath math="\text{kJ}" /></>,
+    s: <>Temperatur <InlineMath math="T" /> in <InlineMath math="\text{K}" /></>,
+    "log-value": <>Wert von <InlineMath math="\log K" /></>,
+  }}
+/>
+
+Ist <InlineMath math="\Delta H" /> negativ, sinkt <InlineMath math="K" /> mit steigender Temperatur, ist <InlineMath math="\Delta H" /> positiv, steigt <InlineMath math="K" />. **Allein das Vorzeichen der Enthalpieänderung entscheidet**, wohin Erwärmen das Gleichgewicht verschiebt.
+
+## Ammoniak in der Industrie
+
+Diese Kurve erklärt den technischen Kompromiss im **Haber-Bosch-Verfahren** zur Herstellung von Ammoniak für Düngemittel.
+
+<BlockMath math="\mathrm{N_2}(g) + 3\mathrm{H_2}(g) \rightleftharpoons 2\mathrm{NH_3}(g), \qquad \Delta H = -92{,}2\text{ kJ}" />
+
+Weil aus <InlineMath math="4\text{ mol}" /> Gas nur <InlineMath math="2\text{ mol}" /> werden, drückt hoher Druck das Gleichgewicht nach rechts. Eine niedrige Temperatur brächte zwar ein größeres <InlineMath math="K" />, doch die Reaktion liefe für die Fabrik viel zu träge.
+
+Daher wählt die Industrie **mittlere <InlineMath math="400" /> bis <InlineMath math="500^\circ\text{C}" /> mit einem Eisenkatalysator** und kondensiert laufend <InlineMath math="\mathrm{NH_3}" /> ab, damit sich das Gleichgewicht stetig nach rechts verschiebt.
+
+## Katalysator und Ausbeute
+
+Häufig wird vermutet, ein Katalysator erhöhe die Ausbeute. Tatsächlich beschleunigt er Hin- und Rückreaktion im selben Maß, sodass **ein Katalysator das Gleichgewicht nur schneller einstellt**, ohne mehr Produkt zu liefern.
+
+> Konzentrationsänderungen, Druckänderungen und Katalysatoren verändern niemals den Zahlenwert der Gleichgewichtskonstante <InlineMath math="K" />.
+
+Teste alle Störungen nach Le Chatelier direkt im 3D-Kolbenreaktor unten. Vergleiche, wie Druck, Temperatur, Stoffzugabe und Katalysator sowohl die Ausbeute als auch <InlineMath math="K_c" /> beeinflussen.
+
+<LeChatelierLab
+  title={<>Kolbenreaktor zum Prinzip von Le Chatelier</>}
+  description={
+    <>
+      Drücke den Kolben, ändere die Temperatur, gib Edukt zu oder aktiviere den
+      Katalysator für Haber-Bosch und{" "}
+      <InlineMath math="\mathrm{N_2O_4} \rightleftharpoons 2\mathrm{NO_2}" />, um
+      Verschiebung und <InlineMath math="K_c" /> zu prüfen.
+    </>
+  }
+  systems={["haber", "nitrogenDioxide"]}
+  disturbances={["pressure", "temperature", "concentration", "catalyst"]}
+  labels={{
+    catalyst: "Katalysator aktiv",
+    concentration: "Edukt zugeben",
+    disturbance: "Störung",
+    disturbances: {
+      catalyst: "Katalysator",
+      concentration: "Konzentration",
+      pressure: "Kolbendruck",
+      temperature: "Temperatur",
+    },
+    kcChange: <>Änderung von <InlineMath math="K_c" /></>,
+    kcStates: {
+      constant: "Konstant",
+      decreases: "Sinkt",
+      increases: "Steigt",
+    },
+    pressure: "Kolbendruck",
+    shift: <>Verschiebung</>,
+    shifts: {
+      forward: <>Nach rechts (Produkte)</>,
+      none: <>Keine Verschiebung</>,
+      reverse: <>Nach links (Edukte)</>,
+    },
+    system: "Gassystem",
+    systems: {
+      haber: {
+        enthalpy: "Exotherm",
+        equation: <><InlineMath math="\mathrm{N_2} + 3\mathrm{H_2} \rightleftharpoons 2\mathrm{NH_3}" /></>,
+        name: "Haber-Bosch",
+      },
+      nitrogenDioxide: {
+        enthalpy: "Endotherm",
+        equation: <><InlineMath math="\mathrm{N_2O_4} \rightleftharpoons 2\mathrm{NO_2}" /></>,
+        name: "Dinitrogen tetroxide",
+      },
+    },
+    temperature: "Reaktortemperatur",
+    view: "3D-Le-Chatelier-Kolbenreaktor",
+    yield: <>Produktausbeute</>,
+  }}
+/>
+
+Schaltest du im Kolbenreaktor den Katalysator ein, erreicht das Gemisch das Gleichgewicht rascher, doch Endausbeute und <InlineMath math="K_c" /> bleiben unverändert. Beim exothermen Haber-Bosch-Verfahren senkt dagegen höhere Temperatur <InlineMath math="K_c" /> und schiebt die Mischung nach links.

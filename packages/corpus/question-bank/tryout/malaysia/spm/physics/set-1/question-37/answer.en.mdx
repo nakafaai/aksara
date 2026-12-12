@@ -1,29 +1,36 @@
-# From base current to collector-emitter voltage
+# Given
 
-There are three linked steps. First, the voltage across the base resistor is the supply voltage **minus the <InlineMath math="0.70\text{ V}" /> between base and emitter**, so the base current comes from <InlineMath math="4.0\text{ V}" />. Second, the collector current is <InlineMath math="100" /> times the base current. Third, the <InlineMath math="9.0\text{ V}" /> supply is shared between the collector resistor and the transistor.
+In an <InlineMath math="npn" /> transistor circuit, **the base is joined through <InlineMath math="100\text{ k}\Omega" /> to a <InlineMath math="4.7\text{ V}" /> supply** and the emitter is at <InlineMath math="0\text{ V}" />. The base-emitter potential difference is <InlineMath math="0.70\text{ V}" />. **The collector is joined through <InlineMath math="1.0\text{ k}\Omega" /> to a <InlineMath math="9.0\text{ V}" /> supply**, and the collector current is <InlineMath math="100" /> times the base current.
 
-Change the base resistor in the lab. The base current sets the collector current, and the voltage left across the transistor is whatever the collector resistor does not take.
+# Asked
 
-<TransistorBiasLab
-  title={<>Currents in the transistor circuit</>}
-  description={<>A <InlineMath math="100\text{ k}\Omega" /> base resistor on <InlineMath math="4.7\text{ V}" /> and a <InlineMath math="1.0\text{ k}\Omega" /> collector resistor on <InlineMath math="9.0\text{ V}" />.</>}
-  labels={{
-    base: <>Base resistor</>,
-    baseCurrent: <>Base current</>,
-    baseName: "Base resistor",
-    collectorCurrent: <>Collector current</>,
-    collectorEmitter: <>Collector-emitter voltage</>,
-    viewLabel: "An npn transistor circuit",
-  }}
-  base={100}
-  baseSupply={4.7}
-  collector={1}
-  collectorSupply={9}
-  gain={100}
-  threshold={0.7}
-/>
+The potential difference between the collector and the emitter.
 
-Write each value on the circuit as you find it. The base loop gives <InlineMath math="I_B" />, the transistor multiplies it into <InlineMath math="I_C" />, and the collector loop splits the <InlineMath math="9.0\text{ V}" />.
+# Solution
+
+A transistor works like a tap on a water main, where a small turn at the base **controls a much bigger flow** through the collector. The bigger that flow, the more of the <InlineMath math="9.0\text{ V}" /> supply is used up across the collector resistor, and the less is left across the transistor.
+
+> The collector resistor and the transistor share the collector supply, so the voltage across the transistor is whatever the resistor leaves.
+
+## The base current
+
+The base sits <InlineMath math="0.70\text{ V}" /> above the emitter, so the base resistor gets **only <InlineMath math="4.0\text{ V}" /> of the <InlineMath math="4.7\text{ V}" /> supply**.
+
+<BlockMath math="I_B=\frac{4.7-0.70}{100\times10^3}=4.0\times10^{-5}\text{ A}" />
+
+The base current is only <InlineMath math="40\ \mu\text{A}" />, a tiny trickle.
+
+## The collector current and the shared supply
+
+The transistor multiplies the base current by <InlineMath math="100" />. The collector current flows through the <InlineMath math="1.0\text{ k}\Omega" /> resistor, and **the rest of the <InlineMath math="9.0\text{ V}" />** is across the transistor.
+
+<BlockMath math="\begin{aligned}
+I_C&=100\times4.0\times10^{-5}=4.0\times10^{-3}\text{ A}\\
+V_R&=I_CR_C=(4.0\times10^{-3})(1.0\times10^3)=4.0\text{ V}\\
+V_{CE}&=9.0-4.0=5.0\text{ V}
+\end{aligned}" />
+
+The diagram below writes each value on the circuit. Follow it from the base loop to the collector loop.
 
 <MathVisual
   title={<>Currents and voltages in the transistor circuit</>}
@@ -71,16 +78,37 @@ Write each value on the circuit as you find it. The base loop gives <InlineMath 
   }}
 />
 
-<BlockMath math="\begin{aligned}
-I_B&=\frac{4.7-0.70}{100\times10^3}=4.0\times10^{-5}\text{ A}\\
-I_C&=100\times4.0\times10^{-5}=4.0\times10^{-3}\text{ A}\\
-V_{CE}&=9.0-(4.0\times10^{-3})(1.0\times10^3)=9.0-4.0=5.0\text{ V}
-\end{aligned}" />
+The collector loop splits the <InlineMath math="9.0\text{ V}" /> into <InlineMath math="4.0\text{ V}" /> across the resistor and <InlineMath math="5.0\text{ V}" /> across the transistor.
 
-So the potential difference between the collector and the emitter is <InlineMath math="5.0\text{ V}" />.
+Change the base resistor in the lab below and watch how the currents and the collector-emitter voltage respond.
 
-# Why the other options are wrong
+<TransistorBiasLab
+  title={<>Currents in the transistor circuit</>}
+  description={<>A <InlineMath math="100\text{ k}\Omega" /> base resistor on <InlineMath math="4.7\text{ V}" /> and a <InlineMath math="1.0\text{ k}\Omega" /> collector resistor on <InlineMath math="9.0\text{ V}" />.</>}
+  labels={{
+    base: <>Base resistor</>,
+    baseCurrent: <>Base current</>,
+    baseName: "Base resistor",
+    collectorCurrent: <>Collector current</>,
+    collectorEmitter: <>Collector-emitter voltage</>,
+    viewLabel: "An npn transistor circuit",
+  }}
+  base={100}
+  baseSupply={4.7}
+  collector={1}
+  collectorSupply={9}
+  gain={100}
+  threshold={0.7}
+/>
 
-- <InlineMath math="4.0\text{ V}" /> is the voltage across the collector resistor, not between collector and emitter.
+At <InlineMath math="100\text{ k}\Omega" /> the lab reads <InlineMath math="5.0\text{ V}" /> between collector and emitter. A smaller base resistor raises both currents and leaves less voltage across the transistor.
+
+## Voltages read from the wrong place
+
+- <InlineMath math="4.0\text{ V}" /> is the voltage across the collector resistor, not the voltage between collector and emitter.
 - <InlineMath math="4.3\text{ V}" /> uses the full <InlineMath math="4.7\text{ V}" /> for the base current, but **<InlineMath math="0.70\text{ V}" /> is already taken** between base and emitter.
-- <InlineMath math="9.0\text{ V}" /> assumes there is no collector current, so no voltage across the collector resistor.
+- <InlineMath math="9.0\text{ V}" /> assumes no collector current flows, so that no voltage drops across the collector resistor.
+
+# Answer
+
+The potential difference between the collector and the emitter is **<InlineMath math="5.0\text{ V}" />, the part of the <InlineMath math="9.0\text{ V}" /> supply that the collector resistor leaves**.

@@ -1,6 +1,42 @@
-# Nur die senkrechten Anteile der beiden Zugkräfte tragen das Gewicht, ein flacheres Seil zieht also stärker
+# Gegeben
 
-Das Gewicht <InlineMath math="80 \times 9{,}81 = 785" /> N teilen sich die **senkrechten Komponenten** zweier Seile: <InlineMath math="2T \sin 10^\circ = 785" />, also <InlineMath math="T = 2{,}3" /> kN.
+Hängematte und Freund haben zusammen eine Masse von <InlineMath math="100\text{ kg}" />, und **jedes Seil hält höchstens <InlineMath math="3{,}0\text{ kN}" /> Zugkraft aus**. Mit dem Besitzer (<InlineMath math="80\text{ kg}" />) hängen die Seile <InlineMath math="10^\circ" /> unter der Waagerechten durch. Es gilt <InlineMath math="g=9{,}81\text{ N kg}^{-1}" />.
+
+Die Haken an den beiden Bäumen sind <InlineMath math="4{,}0\text{ m}" /> voneinander entfernt und gleich hoch, und **der <InlineMath math="2{,}0\text{ m}" /> lange Körper der Hängematte hängt waagerecht** zwischen den beiden Seilenden.
+
+# Gesucht
+
+Der kleinste Winkel unter der Waagerechten, bei dem jedes Seil für den Freund innerhalb seiner Belastungsgrenze bleibt, und wie tief die Seilenden dann unter den Haken hängen.
+
+# Lösung
+
+Stell dir vor, zwei Leute tragen eine schwere Einkaufstasche an zwei Riemen, die sie zur Seite ziehen. Hängen die Riemen steil, ist das leicht. Ziehen sie **die Riemen immer flacher**, muss jeder viel stärker ziehen, nur um die Tasche oben zu halten.
+
+> Nur die senkrechte Komponente der Zugkraft jedes Seils trägt das Gewicht. Die waagerechten Komponenten der beiden Seile ziehen in entgegengesetzte Richtungen und heben sich auf.
+
+## Senkrechtes Gleichgewicht der Seile
+
+Jedes Seil zieht entlang seiner eigenen Richtung unter dem Winkel <InlineMath math="\theta" /> unter der Waagerechten, sein Anteil nach oben ist also <InlineMath math="T\sin\theta" />. **Beide Seile zusammen tragen das Gewicht**. Prüfe diese Bedingung zuerst mit den Zahlen des Besitzers.
+
+<BlockMath math="\begin{aligned}
+2T\sin\theta&=mg\\
+T&=\frac{mg}{2\sin\theta}=\frac{(80)(9{,}81)}{2\sin10^\circ}\\
+&=\frac{784{,}8}{0{,}3473}=2{,}26\times10^{3}\text{ N}
+\end{aligned}" />
+
+Mit dem Besitzer trägt jedes Seil etwa <InlineMath math="2{,}3\text{ kN}" />, die Seile liegen also **noch unter ihrer Grenze**. Ein schwererer Freund erhöht diese Zugkraft, wenn sich der Winkel nicht ändert.
+
+## Kleinster sicherer Durchhangwinkel
+
+Setze für den Freund die Zugkraft jedes Seils gleich der Grenze von <InlineMath math="3000\text{ N}" /> und **löse nach dem Winkel auf**.
+
+<BlockMath math="\begin{aligned}
+\sin\theta&=\frac{mg}{2T}=\frac{(100)(9{,}81)}{2(3000)}\\
+&=\frac{981}{6000}=0{,}1635\\
+\theta&=9{,}41^\circ
+\end{aligned}" />
+
+Das Diagramm unten zeigt die Zugkraft je Seil für den Freund in Abhängigkeit vom Durchhangwinkel. Achte darauf, wo die Linie die Grenze von <InlineMath math="3{,}0\text{ kN}" /> erreicht.
 
 <Chart
   title={<>Eine straffere Hängematte zieht stärker an ihren Seilen</>}
@@ -12,14 +48,26 @@ Das Gewicht <InlineMath math="80 \times 9{,}81 = 785" /> N teilen sich die **sen
   description={<>Für den Freund sinkt die Zugkraft je Seil mit wachsendem Durchhangwinkel und erreicht die Belastungsgrenze bei etwa neuneinhalb Grad.</>}
 />
 
-Für den Freund gibt <InlineMath math="2 \times 3000 \times \sin\theta = 100 \times 9{,}81" /> den Wert <InlineMath math="\sin\theta = 0{,}164" /> und <InlineMath math="\theta = 9{,}4^\circ" />. Ein kleinerer Winkel macht die Zugkraft **größer als die Grenze**, die Seile müssen also mindestens so weit durchhängen.
+Die Zugkraft steigt steil an, je flacher die Seile werden. Jeder Winkel unter <InlineMath math="9{,}4^\circ" /> bringt jedes Seil also **über seine Grenze**. Die Seile müssen mindestens <InlineMath math="9{,}4^\circ" /> durchhängen.
 
-**Der Zug an den Bäumen**: An der Grenze trägt jedes Seil <InlineMath math="3000" /> N unter <InlineMath math="9{,}4^\circ" />, sein waagerechter Anteil ist also <InlineMath math="3000\cos 9{,}4^\circ = 2960" /> N. Fast die ganze Zugkraft **zieht die Bäume zueinander**.
+## Lage der Seilenden
 
-**Wie tief die Enden hängen**: Jedes Seil überspannt waagerecht <InlineMath math="(4{,}0 - 2{,}0) \div 2 = 1{,}0" /> m, bei <InlineMath math="9{,}4^\circ" /> liegt sein unteres Ende also <InlineMath math="1{,}0 \times \tan 9{,}4^\circ = 0{,}17" /> m unter dem Haken, **nur siebzehn Zentimeter** Durchhang für diese Sicherheit.
+Der Körper der Hängematte füllt <InlineMath math="2{,}0\text{ m}" /> des Abstands von <InlineMath math="4{,}0\text{ m}" />, also überspannt jedes Seil nur den restlichen waagerechten Abstand auf seiner Seite. Dieser Abstand und der Durchhangwinkel bilden ein rechtwinkliges Dreieck, und **die Absenkung ist die Gegenkathete des Winkels**.
 
-# Warum die anderen Antworten falsch sind
+<BlockMath math="\begin{aligned}
+x&=\frac{4{,}0-2{,}0}{2}=1{,}0\text{ m}\\
+h&=x\tan\theta=(1{,}0)\tan9{,}41^\circ\\
+&=0{,}166\text{ m}\approx17\text{ cm}
+\end{aligned}" />
 
-- <InlineMath math="7{,}5^\circ" /> rechnet die Grenze mit der **Masse des Besitzers** statt der des Freundes.
-- <InlineMath math="19^\circ" /> lässt ein Seil das ganze Gewicht tragen, doch **beide Seile teilen** es.
-- <InlineMath math="33\text{ cm}" /> gibt jedem Seil den halben Baumabstand und vergisst die **eigene Länge der Hängematte** zwischen den Seilen.
+Jedes Seilende hängt nur etwa <InlineMath math="17\text{ cm}" /> unter seinem Haken, **ein kleiner Durchhang, der den Freund sicher trägt**.
+
+## Fehler bei Masse und Seilspanne
+
+- <InlineMath math="7{,}5^\circ" /> mit <InlineMath math="13\text{ cm}" /> rechnet die Grenze mit der **Masse des Besitzers von <InlineMath math="80\text{ kg}" />** statt mit den <InlineMath math="100\text{ kg}" /> des Freundes.
+- <InlineMath math="19^\circ" /> mit <InlineMath math="35\text{ cm}" /> lässt ein Seil das ganze Gewicht tragen, doch **beide Seile teilen es**.
+- <InlineMath math="9{,}4^\circ" /> mit <InlineMath math="33\text{ cm}" /> gibt jedem Seil den halben Hakenabstand von <InlineMath math="2{,}0\text{ m}" /> und vergisst, dass **der Körper der Hängematte** die Mitte füllt.
+
+# Antwort
+
+Für den Freund müssen die Seile **mindestens <InlineMath math="9{,}4^\circ" /> unter der Waagerechten durchhängen, mit den Seilenden <InlineMath math="17\text{ cm}" /> unter den Haken**.

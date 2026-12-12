@@ -1,0 +1,108 @@
+export const metadata = {
+  title: "Hormone und Hormondrüsen",
+  description:
+    "Vergleiche Hormondrüsen mit Drüsen mit Ausführgang, ordne Drüsen ihren Hormonen zu, unterscheide Nerven und Hormone und erkenne Folgen veränderter Hormonspiegel.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Koordination und Reaktion beim Menschen",
+};
+
+## Drüsen ohne Ausführgang
+
+Dein Körper hat zwei Arten von Drüsen. **Exokrine Drüsen** wie Speicheldrüsen und Schweißdrüsen geben ihr Sekret über einen Ausführgang ab. **Hormondrüsen**, auch endokrine Drüsen genannt, haben keinen Ausführgang. Sie geben chemische Botenstoffe, die **Hormone**, direkt ins Blut ab, das sie durch den ganzen Körper trägt.
+
+> Ein Hormon gelangt mit dem Blut in den ganzen Körper, wirkt aber nur auf seine Zielorgane, deren Zellen passende Rezeptoren tragen.
+
+Andere Zellen treffen auf dasselbe Hormon, reagieren aber nicht. Zusammen bilden die Drüsen das **Hormonsystem**, das mit den Impulsen aus [Neuronen und Synapsen](/de/faecher/biologie/koordination/neuronen-und-synapsen) zusammenarbeitet.
+
+## Drüsen und ihre Hormone
+
+Jede Drüse bildet ein oder mehrere Hormone mit jeweils **eigener Aufgabe**:
+
+| Drüse | Hormon | Hauptwirkung |
+| :--- | :--- | :--- |
+| Hirnanhangdrüse | Wachstumshormon, ADH, FSH, LH | Steuert Wachstum und andere Drüsen |
+| Schilddrüse | Thyroxin | Steigert den Stoffwechsel |
+| Nebenniere | Adrenalin | Bereitet den Körper auf Kampf oder Flucht vor |
+| Bauchspeicheldrüse | Insulin, Glukagon | Regelt den Blutzuckerspiegel |
+| Eierstöcke und Hoden | Östrogen, Progesteron, Testosteron | Steuern sekundäre Geschlechtsmerkmale |
+
+Die **Hirnanhangdrüse** an der Unterseite des Gehirns gilt als übergeordnete Drüse, weil einige ihrer Hormone wie FSH und LH andere Drüsen steuern. Direkt darüber steuert der Hypothalamus die Hirnanhangdrüse und verbindet so Nervensystem und Hormonsystem.
+
+## Nerv und Hormon verglichen
+
+Beide Systeme koordinieren den Körper, arbeiten aber **auf unterschiedlichen Zeitskalen**. Ein Nervensignal ist schnell und kurz, ein Hormonsignal kommt langsamer an und hält länger an. Zusammen lassen sie den Körper schnell und zugleich ausdauernd reagieren.
+
+### Tempo und Dauer
+
+Das Diagramm unten zeigt die **Stärke beider Reaktionen** nach einem einzigen Reiz. Verschiebe die Markierung entlang der Zeitachse und vergleiche die Höhe beider Kurven in diesem Moment.
+
+<MathVisual
+  title={<>Eine nervöse und eine hormonelle Reaktion</>}
+  description={
+    <>
+      Relative Stärke der Antwort gegen die Zeit nach einem Reiz: kurzer
+      Nervenimpuls gegen lang anhaltende Hormonwelle.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 12 }, y: { min: 0, max: 8.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "s", min: 0, max: 12, value: 1, step: 0.1, label: "s" },
+    ],
+    objects: [
+      { id: "nerve", kind: "function", appearance: "primary", formula: "8exp(-((x - 1)/0.3)^2)", domain: { min: 0, max: 12 } },
+      { id: "hormone", kind: "function", appearance: "secondary", formula: "4(x/3)exp(1 - x/3)", domain: { min: 0, max: 12 } },
+      { id: "now", kind: "marker", x: "s", y: "4(s/3)exp(1 - s/3)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "nerve", formula: "8exp(-((s - 1)/0.3)^2)" },
+      { key: "hormone", formula: "4(s/3)exp(1 - s/3)" },
+    ],
+  }}
+  labels={{
+    s: <>Zeit nach dem Reiz <InlineMath math="s" /></>,
+    nerve: <>Nervöse Reaktion</>,
+    hormone: <>Hormonelle Reaktion</>,
+  }}
+/>
+
+Die nervöse Reaktion steigt und fällt in einem Augenblick. Die hormonelle Reaktion steigt langsam, erreicht ihr Maximum später und **klingt viel langsamer ab**, weil das Hormon im Blut bleibt, bis es abgebaut wird, meist in der Leber.
+
+### Vier Unterschiede
+
+Die Tabelle fasst zusammen, **worin sich beide Systeme unterscheiden**:
+
+| Merkmal | Nervensystem | Hormonsystem |
+| :--- | :--- | :--- |
+| Signal | Elektrischer Impuls, chemisch an Synapsen | Hormon, ein chemischer Stoff |
+| Weg | Entlang von Nervenzellen | Im Blut |
+| Tempo | Sehr schnell | Langsamer |
+| Wirkung | Kurz, auf einen Muskel oder eine Drüse | Anhaltend, oft auf viele Organe |
+
+Die meisten echten Reaktionen nutzen beide Systeme, wie das nächste Beispiel zeigt.
+
+## Adrenalin im Notfall
+
+Stell dir vor, direkt hinter dir bellt plötzlich ein Hund. Nerven aus dem Gehirn bringen die **Nebennieren** über den Nieren dazu, binnen Sekunden Adrenalin auszuschütten. Das Blut trägt es zu vielen Organen gleichzeitig und macht den Körper bereit für **Kampf oder Flucht**:
+
+- Das Herz schlägt schneller und kräftiger, sodass mehr Blut die Muskeln erreicht.
+- Die Atmung wird schneller und tiefer, sodass mehr Sauerstoff ins Blut gelangt.
+- Die Leber wandelt Glykogen in Glukose um und liefert den Muskeln mehr Brennstoff für die Zellatmung.
+- Die Pupillen weiten sich und lassen mehr Licht ins Auge.
+
+Hier arbeiten beide Systeme als Team. Die Nerven starten die Reaktion sofort, und **Adrenalin hält den Körper bereit**, noch Minuten nachdem die Gefahr vorbei ist.
+
+## Zu viel oder zu wenig Hormon
+
+Zu viel oder zu wenig eines Hormons macht krank. Die Tabelle zeigt **häufige Hormonstörungen**:
+
+| Hormon | Zu wenig | Zu viel |
+| :--- | :--- | :--- |
+| Insulin | Diabetes mellitus, der Blutzucker bleibt hoch | Der Blutzucker sinkt zu tief, mit Zittern und Ohnmacht |
+| Wachstumshormon in der Kindheit | Minderwuchs, der Körper bleibt sehr klein | Riesenwuchs, der Körper wird ungewöhnlich groß |
+| Thyroxin | Langsamer Stoffwechsel, Müdigkeit und Gewichtszunahme | Schneller Stoffwechsel, Gewichtsverlust und Herzrasen |
+
+Thyroxin enthält Jod. Fehlt Jod in der Nahrung, vergrößert sich die Schilddrüse zu einem **Kropf** vorn am Hals. Viele Länder, auch Deutschland, bieten deshalb mit Jod angereichertes Speisesalz an.

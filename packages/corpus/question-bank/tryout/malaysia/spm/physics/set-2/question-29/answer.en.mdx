@@ -1,8 +1,28 @@
-# Power at the lower voltage
+# Given
 
-**The rating fixes the resistance, not the power**. With <InlineMath math="R" /> constant, power goes with the square of the voltage.
+A heating element **rated <InlineMath math="240\text{ V}" /> and <InlineMath math="2.0\text{ kW}" /> runs on a <InlineMath math="220\text{ V}" /> supply**, and its resistance stays constant. It heats <InlineMath math="1.5\text{ kg}" /> of water from <InlineMath math="25^\circ\text{C}" /> to <InlineMath math="100^\circ\text{C}" />, and **only <InlineMath math="90\%" /> of its heat goes into the water**. Water has specific heat capacity <InlineMath math="4200\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" />.
 
-<BlockMath math="P=2000\times\left(\frac{220}{240}\right)^2=1681\text{ W},\qquad P_{\text{water}}=0.90\times1681=1513\text{ W}" />
+# Asked
+
+How long the element takes to heat the water.
+
+# Solution
+
+A torch with tired batteries glows noticeably dimmer, not just a little. **The bulb is still the same bulb**, so its resistance is fixed, and a smaller voltage pushes a smaller current through it. Power drops on both counts, and the heating element on a <InlineMath math="220\text{ V}" /> supply behaves the same way.
+
+> A rating fixes the resistance, not the power. At any other voltage the power follows <InlineMath math="V^2/R" />, so a small drop in voltage costs a larger share of power.
+
+## Power at the lower voltage
+
+Get **the resistance from the rating**, then use it at <InlineMath math="220\text{ V}" /> and keep the <InlineMath math="90\%" /> that reaches the water:
+
+<BlockMath math="\begin{aligned}
+R&=\frac{V^2}{P}=\frac{240^2}{2000}=28.8\,\Omega\\
+P&=\frac{220^2}{28.8}=1681\text{ W}\\
+P_{\text{water}}&=0.90\times1681=1513\text{ W}
+\end{aligned}" />
+
+The chart below follows the power from the rating to the water. Compare the last bar with the first to see how much less heat the water receives each second.
 
 <Chart
   title={<>Power of the element</>}
@@ -15,12 +35,23 @@
   valueLabel="Power (W)"
 />
 
-# Time to heat the water
+The water gets about <InlineMath math="1513\text{ W}" />, roughly three quarters of the rated <InlineMath math="2000\text{ W}" />. **The lower voltage and the losses together** stretch the heating time well beyond what the label suggests.
 
-<BlockMath math="t=\frac{1.5\times4200\times75}{1513}=312\text{ s}=5.2\text{ minutes}" />
+## Time to heat the water
 
-# Why the other options are wrong
+The water needs heat <InlineMath math="Q=mc\theta" />, and **the useful power supplies it at a steady rate**:
 
-- <InlineMath math="4.4\text{ minutes}" /> **uses the rated <InlineMath math="2.0\text{ kW}" /> at the lower voltage**.
-- <InlineMath math="4.8\text{ minutes}" /> scales the power with the voltage instead of its square.
+<BlockMath math="\begin{aligned}
+Q&=1.5\times4200\times75=472\,500\text{ J}\\
+t&=\frac{Q}{P_{\text{water}}}=\frac{472\,500}{1513}=312\text{ s}\approx5.2\text{ minutes}
+\end{aligned}" />
+
+## Shortcuts that shorten the time
+
+- <InlineMath math="4.4\text{ minutes}" /> **keeps the rated <InlineMath math="2.0\text{ kW}" />** although the voltage is lower.
+- <InlineMath math="4.8\text{ minutes}" /> scales the power with the voltage instead of with its square.
 - <InlineMath math="4.2\text{ minutes}" /> divides the power by <InlineMath math="0.90" /> instead of multiplying, as if the losses added heat.
+
+# Answer
+
+The element takes about **<InlineMath math="5.2" /> minutes** to heat the water from <InlineMath math="25^\circ\text{C}" /> to <InlineMath math="100^\circ\text{C}" />.

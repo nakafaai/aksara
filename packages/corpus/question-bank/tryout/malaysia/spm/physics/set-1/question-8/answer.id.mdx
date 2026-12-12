@@ -1,26 +1,20 @@
-# Jari-jari orbit diukur dari pusat Bumi
+# Diketahui
 
-Hukum Kepler ketiga menyatakan <InlineMath math="T^2\propto r^3" />, dengan <InlineMath math="r" /> jari-jari orbit dari **pusat Bumi**, bukan ketinggian dari permukaan. Jadi, ubah dulu ketinggian menjadi jari-jari orbit: satelit X berada di <InlineMath math="r_X=R+3R=4R" /> dan satelit Y di <InlineMath math="r_Y=R+R=2R" />.
+Jari-jari Bumi adalah <InlineMath math="R" />. Satelit X mengorbit pada **ketinggian <InlineMath math="3R" /> di atas permukaan Bumi** dengan periode <InlineMath math="8{,}0\text{ jam}" />. Satelit Y mengorbit pada **ketinggian <InlineMath math="R" /> di atas permukaan Bumi**. Kedua orbit berbentuk lingkaran.
 
-Jalankan lab dan bandingkan kedua satelit. Hukum Kepler memakai jari-jari dari pusat Bumi, jadi tambahkan jari-jari Bumi ke tiap ketinggian dulu.
+# Ditanyakan
 
-<OrbitRadiusLab
-  title={<>Dua orbit mengelilingi Bumi</>}
-  description={<>X mengorbit <InlineMath math="3R" /> di atas permukaan dalam <InlineMath math="8{,}0\text{ jam}" />, dan Y mengorbit <InlineMath math="R" /> di atasnya.</>}
-  labels={{
-    knownName: "X",
-    knownRadius: <>Jari-jari orbit X</>,
-    otherName: "Y",
-    otherPeriod: <>Periode Y</>,
-    otherRadius: <>Jari-jari orbit Y</>,
-    viewLabel: "Dua satelit mengorbit Bumi",
-  }}
-  knownHeight={3}
-  knownPeriod={8}
-  otherHeight={1}
-/>
+Periode orbit satelit Y.
 
-Gambar orbitnya sesuai skala di sekitar pusat Bumi. Ketinggian dimulai dari permukaan, tetapi jari-jari yang masuk ke hukum Kepler dimulai dari pusat.
+# Penyelesaian
+
+Bayangkan dua orang berlari mengelilingi kolam bundar yang besar, satu di jalur <InlineMath math="1\text{ m}" /> dari tepi air dan satu lagi di jalur <InlineMath math="3\text{ m}" /> dari tepi air. Ukuran tiap putaran bergantung pada **jarak dari pusat kolam**, yang mencakup seluruh kolam, bukan hanya jarak dari tepinya.
+
+> Hukum Kepler ketiga menghubungkan periode dengan jari-jari orbit yang diukur dari pusat Bumi, dengan <InlineMath math="T^2" /> sebanding dengan <InlineMath math="r^3" />. Tambahkan jari-jari Bumi ke setiap ketinggian sebelum kamu mengambil perbandingan apa pun.
+
+## Dari ketinggian ke radius orbit
+
+Orbit yang digambar sesuai skala berikut menunjukkan titik awal setiap ketinggian dan titik awal setiap jari-jari. Perhatikan jarak antara permukaan dan pusat Bumi.
 
 <MathVisual
   title={<>Jari-jari orbit dari pusat Bumi</>}
@@ -58,12 +52,49 @@ Gambar orbitnya sesuai skala di sekitar pusat Bumi. Ketinggian dimulai dari perm
   }}
 />
 
-<BlockMath math="T_Y=T_X\left(\frac{r_Y}{r_X}\right)^{3/2}=8{,}0\left(\frac{2R}{4R}\right)^{3/2}=\frac{8{,}0}{2\sqrt2}\approx2{,}8\text{ jam}" />
+Ketinggian diukur dari permukaan, tetapi jari-jari **diukur dari pusat Bumi**. Tambahkan <InlineMath math="R" /> ke setiap ketinggian.
 
-Hasilnya masuk akal karena satelit yang lebih dekat bergerak lebih cepat pada lintasan yang lebih pendek. Jadi, periode orbit satelit Y sekitar <InlineMath math="2{,}8" /> jam.
+<BlockMath math="\begin{aligned}
+r_X &= R+3R = 4R\\
+r_Y &= R+R = 2R
+\end{aligned}" />
 
-# Mengapa pilihan lain salah
+## Periode dari hukum Kepler ketiga
 
-- <InlineMath math="1{,}5" /> jam muncul kalau perbandingan ketinggian <InlineMath math="R:3R" /> dipakai sebagai perbandingan jari-jari, padahal **jari-jari diukur dari pusat**.
-- <InlineMath math="4{,}0" /> jam menganggap periode sebanding dengan jari-jari, padahal pangkatnya <InlineMath math="3/2" />.
-- <InlineMath math="5{,}7" /> jam menganggap periode sebanding dengan akar jari-jari.
+Bagi hukum untuk Y dengan hukum untuk X agar konstanta yang tidak diketahui saling meniadakan, lalu masukkan perbandingan jari-jari, yaitu setengah.
+
+<BlockMath math="\begin{aligned}
+\frac{T_Y^2}{T_X^2} &= \frac{r_Y^3}{r_X^3}\\
+T_Y &= 8{,}0\left(\frac{2R}{4R}\right)^{3/2}\\
+&= \frac{8{,}0}{2\sqrt2} = 2{,}83\text{ jam}\approx2{,}8\text{ jam}
+\end{aligned}" />
+
+Jalankan lab dan bandingkan kedua satelit, dengan jari-jari Bumi ditambahkan ke setiap ketinggian.
+
+<OrbitRadiusLab
+  title={<>Dua orbit mengelilingi Bumi</>}
+  description={<>X mengorbit <InlineMath math="3R" /> di atas permukaan dalam <InlineMath math="8{,}0\text{ jam}" />, dan Y mengorbit <InlineMath math="R" /> di atasnya.</>}
+  labels={{
+    knownName: "X",
+    knownRadius: <>Jari-jari orbit X</>,
+    otherName: "Y",
+    otherPeriod: <>Periode Y</>,
+    otherRadius: <>Jari-jari orbit Y</>,
+    viewLabel: "Dua satelit mengorbit Bumi",
+  }}
+  knownHeight={3}
+  knownPeriod={8}
+  otherHeight={1}
+/>
+
+Saat jari-jari orbit menjadi setengahnya, periode menjadi kira-kira sepertiganya. **Satelit yang lebih dekat bergerak lebih cepat pada lintasan yang lebih pendek**, jadi periode yang lebih singkat dari <InlineMath math="8{,}0\text{ jam}" /> memang masuk akal.
+
+## Pilihan yang memakai perbandingan atau pangkat yang salah
+
+- <InlineMath math="1{,}5\text{ jam}" /> memakai perbandingan ketinggian, yaitu sepertiga, sebagai perbandingan jari-jari, padahal **jari-jari diukur dari pusat**.
+- <InlineMath math="4{,}0\text{ jam}" /> menganggap periode sebanding dengan jari-jari, padahal pangkatnya tiga per dua.
+- <InlineMath math="5{,}7\text{ jam}" /> menganggap periode sebanding dengan akar jari-jari.
+
+# Jawaban
+
+Periode orbit satelit Y adalah **sekitar <InlineMath math="2{,}8\text{ jam}" />**.

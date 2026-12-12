@@ -151,6 +151,20 @@ export const touchedFiles = Effect.fn("PointsCheck.touchedFiles")(function* (
   );
 });
 
+/** Lists every file below one folder as it was committed at the base revision. */
+export const baseFiles = Effect.fn("PointsCheck.baseFiles")(function* (
+  root: string,
+  base: string,
+  folder: string
+) {
+  const output = yield* runGit(
+    root,
+    ["ls-tree", "-r", "-z", "--name-only", base, "--", folder],
+    "unreadable-entry"
+  );
+  return Arr.filter(output.split("\0"), (file) => file.length > 0);
+});
+
 /** Reads one file as it was committed at the base revision. */
 export const readBase = Effect.fn("PointsCheck.readBase")(function* (
   root: string,

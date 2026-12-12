@@ -1,10 +1,40 @@
-# Jeder Defekt macht die Kette etwas kürzer
+# Gegeben
 
-Stell dir eine Reihe von Leuten vor, die Eimer weiterreichen. Wird eine langsame Person durch eine flinke ersetzt, geht die ganze Reihe etwas schneller. Ein durchgebranntes Lämpchen wirkt genauso, denn sein Glühfaden mit <InlineMath math="36\,\Omega" /> wird durch einen Shunt mit <InlineMath math="1{,}5\,\Omega" /> ersetzt. **Mit <InlineMath math="3" /> gerissenen Fäden hat die Kette <InlineMath math="37\times36+3\times1{,}5=1336{,}5\,\Omega" />, also <InlineMath math="I=240/1336{,}5=0{,}180\text{ A}" />**. Wer die Defekte vergisst, behält den Anfangsstrom <InlineMath math="240/1440=0{,}167\text{ A}" />.
+Eine Kette aus **<InlineMath math="40" /> gleichen Lämpchen in Reihe** hängt an <InlineMath math="240\text{ V}" />, jedes Lämpchen hat konstante <InlineMath math="36\,\Omega" />. In jedem steckt ein **Shunt mit <InlineMath math="1{,}5\,\Omega" />**, der den Strom übernimmt, sobald der Glühfaden reißt. Ein leuchtendes Lämpchen überhitzt über **<InlineMath math="1{,}25\text{ W}" />**, ein Shunt über **<InlineMath math="0{,}050\text{ W}" />**.
 
-# Zwei Arten von Teilen können überhitzen
+# Gesucht
 
-Eine Hängebrücke kann an einem Brett oder an einem Knoten reißen, also prüfst du beides. **Jeder Defekt erhöht den Strom und mit ihm die Leistung eines leuchtenden Lämpchens <InlineMath math="I^2\times36" /> und die eines Shunts <InlineMath math="I^2\times1{,}5" />**. Die Lämpchen erreichen <InlineMath math="1{,}25\text{ W}" /> erst bei <InlineMath math="0{,}186\text{ A}" />, ein Shunt erreicht <InlineMath math="0{,}050\text{ W}" /> aber schon bei <InlineMath math="0{,}183\text{ A}" />. Nach <InlineMath math="3" /> Defekten fließen <InlineMath math="0{,}180\text{ A}" />, und alles ist sicher. Nach <InlineMath math="4" /> sind es <InlineMath math="0{,}184\text{ A}" />. Die Lämpchen halten <InlineMath math="1{,}22\text{ W}" /> noch aus, doch jeder Shunt bekommt nun <InlineMath math="0{,}051\text{ W}" />.
+Der Strom bei <InlineMath math="3" /> gerissenen Fäden, die größte Zahl gerissener Fäden, bei der nichts überhitzt, und welches Teil beim nächsten Riss zuerst überhitzt.
+
+# Lösung
+
+Stell dir eine Reihe von Leuten vor, die Eimer weiterreichen. Ersetzt du eine langsame Person durch eine flinke, **geht die ganze Reihe etwas schneller**. Ein durchgebranntes Lämpchen ersetzt einen Glühfaden mit <InlineMath math="36\,\Omega" /> durch einen Shunt mit <InlineMath math="1{,}5\,\Omega" />, also steigt der Strom mit jedem Riss.
+
+> Jedes Teil einer Reihenschaltung führt denselben Strom, also versagt das Teil mit dem kleinsten zulässigen Strom zuerst, auch wenn es eines der dunklen ist.
+
+## Der Strom nach drei Rissen
+
+Jetzt teilen sich <InlineMath math="37" /> leuchtende Lämpchen und **<InlineMath math="3" /> Shunts die <InlineMath math="240\text{ V}" />**:
+
+<BlockMath math="\begin{aligned}
+R&=37\times36+3\times1{,}5=1336{,}5\,\Omega\\
+I&=\frac{240}{1336{,}5}=0{,}180\text{ A}
+\end{aligned}" />
+
+## Der zulässige Strom jedes Teils
+
+Jedes Teil hat seine eigene Leistungsgrenze, also rechne **jede Grenze in einen Strom um**, mit <InlineMath math="P=I^2R" />:
+
+<BlockMath math="\begin{aligned}
+I_{\text{Lampe}}&=\sqrt{\frac{1{,}25}{36}}=0{,}186\text{ A}\\
+I_{\text{Shunt}}&=\sqrt{\frac{0{,}050}{1{,}5}}=0{,}183\text{ A}
+\end{aligned}" />
+
+Der Shunt hat den **kleineren zulässigen Strom**, obwohl er viel weniger Leistung umsetzt.
+
+## Der vierte Riss
+
+Das Diagramm unten zeigt den Strom nach jedem Riss, die beiden zulässigen Ströme als waagerechte Linien. Achte auf den ersten Balken, der über eine Linie steigt.
 
 <Chart
   title={<>Strom in der Kette, während Fäden reißen</>}
@@ -19,12 +49,22 @@ Eine Hängebrücke kann an einem Brett oder an einem Knoten reißen, also prüfs
   valueLabel="Strom (A)"
 />
 
-# Die dunklen Lämpchen versagen zuerst
-
-Man schaut leicht auf die hellen Lämpchen und vergisst die dunklen, so wie man nur die beleuchteten Zimmer prüft und nie den Schrank. **Also dürfen höchstens <InlineMath math="3" /> Fäden reißen, und der nächste Defekt überhitzt einen Shunt, kein leuchtendes Lämpchen**. Wer nur die Lämpchen prüft, erlaubt <InlineMath math="4" /> Defekte und beschuldigt ein leuchtendes Lämpchen.
+Nach <InlineMath math="3" /> Rissen liegt der Balken noch unter beiden Linien. Der vierte Riss hebt ihn **über die Linie des Shunts, aber noch nicht über die der Lämpchen**, und die Leistungen bestätigen das:
 
 <BlockMath math="\begin{aligned}
-I_3&=\frac{240}{37\times36+3\times1{,}5}=0{,}180\text{ A},\quad I_4=\frac{240}{36\times36+4\times1{,}5}=0{,}184\text{ A}\\
-P_B&=0{,}184^2\times36=1{,}22\text{ W}\le1{,}25\text{ W}\\
-P_S&=0{,}184^2\times1{,}5=0{,}051\text{ W}>0{,}050\text{ W}
+I_4&=\frac{240}{36\times36+4\times1{,}5}=0{,}184\text{ A}\\
+P_{\text{Lampe}}&=0{,}184^2\times36=1{,}22\text{ W}\le1{,}25\text{ W}\\
+P_{\text{Shunt}}&=0{,}184^2\times1{,}5=0{,}051\text{ W}>0{,}050\text{ W}
 \end{aligned}" />
+
+Also dürfen höchstens <InlineMath math="3" /> Fäden reißen, und der nächste Riss überhitzt einen Shunt.
+
+## Antworten mit Blick nur auf die hellen Lämpchen
+
+- Ein Strom von <InlineMath math="0{,}167\text{ A}" /> übergeht die drei Risse und rechnet mit dem anfänglichen Widerstand von <InlineMath math="1440\,\Omega" />.
+- Vier Risse mit überhitztem Lämpchen prüfen **nur die leuchtenden Lämpchen** und nie die dunklen Shunts.
+- Drei Risse mit überhitztem Lämpchen treffen die Zahl, beschuldigen aber das falsche Teil, denn die Lämpchen haben bei <InlineMath math="0{,}184\text{ A}" /> noch Reserve.
+
+# Antwort
+
+Bei <InlineMath math="3" /> gerissenen Fäden fließen **<InlineMath math="0{,}180\text{ A}" />, höchstens <InlineMath math="3" /> Fäden dürfen reißen, und der nächste Riss überhitzt einen Shunt**.

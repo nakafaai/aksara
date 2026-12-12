@@ -1,0 +1,98 @@
+export const metadata = {
+  title: "Blood and Blood Groups",
+  description:
+    "Name the parts of blood, follow the clotting chain that seals a wound, read ABO and Rhesus groups on a tile, and match a donor to a patient.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Transport in Humans and Animals",
+};
+
+## Plasma and Blood Cells
+
+Picture a city with a delivery network that never stops. Your **circulatory system** works like that: the heart pumps **blood** through vessels so that oxygen and nutrients reach every cell, while carbon dioxide and urea are carried away. Blood is a liquid called **plasma** with cells floating in it.
+
+How the heart pumps this blood comes in [heart and circulation](/en/subjects/biology/circulatory-system/heart-and-circulation), and the vessels that carry it come in [blood vessels and lymph](/en/subjects/biology/circulatory-system/blood-vessels-and-lymph). Plasma makes up about <InlineMath math="55\%" /> of blood, and the rest is cells and cell fragments:
+
+| Component | Structure | Function |
+| :--- | :--- | :--- |
+| Erythrocytes | Biconcave discs with no nucleus | Carry oxygen with haemoglobin |
+| Leucocytes | Have a nucleus, larger than erythrocytes | Fight pathogens via phagocytosis and antibodies |
+| Platelets | Small cell fragments | Start blood clotting |
+| Plasma | Pale yellow fluid, about <InlineMath math="90\%" /> water | Carries dissolved solutes and heat |
+
+A **red blood cell** has no nucleus and is shaped like a disc pressed in on both sides. That leaves more room for haemoglobin and gives a large surface for oxygen to diffuse across. White blood cells are larger but far fewer, and platelets are only small fragments of cells.
+
+## How a Wound Seals
+
+When a vessel is cut, blood must stop leaking before too much is lost, yet it must never clot inside healthy vessels. **Clotting** solves this with a chain of steps that starts only at a wound:
+
+| Step | What happens |
+| :--- | :--- |
+| Platelets react | Platelets stick to the torn wall and release thromboplastin |
+| Thrombin forms | Thromboplastin, with calcium ions and vitamin K, turns prothrombin into thrombin |
+| Fibrin forms | Thrombin turns soluble fibrinogen into insoluble fibrin threads |
+| Clot seals | The fibrin mesh traps red blood cells and plugs the wound |
+
+Each step makes the next one possible, so one missing factor stops the whole chain. People with **haemophilia** lack one clotting factor, and even a small cut can bleed for a long time. Too little vitamin K slows clotting in the same way.
+
+## ABO and Rhesus Groups
+
+Red blood cells carry markers called **antigens** on their surface, and plasma carries **antibodies** that attack foreign antigens. The ABO system names four blood groups from two antigens, A and B, and the Rhesus system adds a third marker.
+
+### Antigens and Antibodies
+
+Your plasma never carries the antibody that matches your own antigen, or your own red cells would clump. Read each row from left to right:
+
+| Group | Antigen | Antibody | Can receive from |
+| :--- | :--- | :--- | :--- |
+| A | A | Anti-B | A, O |
+| B | B | Anti-A | B, O |
+| AB | A and B | None | A, B, AB, O |
+| O | None | Anti-A and anti-B | O only |
+
+When donor red cells meet a matching antibody, they **agglutinate**, sticking together in clumps that can block small vessels. Group O has no A or B antigen, so its red cells suit every group, and group AB has no anti-A or anti-B, so it can receive from every group.
+
+### The Rhesus Factor
+
+A further marker, the **Rhesus antigen** or antigen D, sits on the red cells of Rhesus positive people. Rhesus negative people lack it and make anti-D antibodies only after their blood meets Rhesus positive cells, for example after a transfusion or the birth of a Rhesus positive baby.
+
+### Typing Blood on a Tile
+
+In a school test, drops of blood are mixed with three antisera on a white tile: anti-A, anti-B and anti-D. Pick each sample below and watch which wells clump.
+
+<BloodTypingLab
+  title={<>Testing Blood Groups on a Porcelain Tile</>}
+  description={
+    <>
+      Three blood samples are mixed with anti-A, anti-B, and anti-D sera and
+      checked for clumping one minute after mixing.
+    </>
+  }
+  labels={{
+    clumped: <>Clumps</>,
+    group: <>Blood group</>,
+    groups: { A: <>A</>, AB: <>AB</>, B: <>B</>, O: <>O</> },
+    sample: "Sample",
+    sera: { a: <>Anti-A</>, b: <>Anti-B</>, d: <>Anti-D</> },
+    smooth: <>No clumps</>,
+    time: <>Time after mixing</>,
+    view: "A white porcelain tile with blood drops and antisera",
+  }}
+  samples={[
+    { group: "A", name: "Ali", rhesus: "positive" },
+    { group: "O", name: "Mei", rhesus: "negative" },
+    { group: "AB", name: "Ravi", rhesus: "positive" },
+  ]}
+/>
+
+Mei's blood stays smooth in all three wells, so it carries no A, B or D antigen and is group O negative. Ravi's blood clumps in all three and is AB positive. **A clump means the antigen is there**, so Ali's sample, which clumps with anti-A and anti-D only, is A positive.
+
+> Blood drops clump wherever an antiserum matches an antigen on the red cell surface, revealing both ABO and Rhesus status directly on the tile.
+
+## Matching Donor and Patient
+
+Before a transfusion, check the donor's red cells against the patient's plasma. A group B patient carries anti-A, so they can safely receive **group B or group O** red cells but never A or AB.
+
+Work through one more case. A patient who is A negative carries anti-B, and a Rhesus negative patient should not receive Rhesus positive cells. The safe donors are therefore **A negative and O negative**.
+
+Hospitals still cross-match every unit by mixing a drop of donor cells with the patient's plasma, because rarer blood group systems can cause reactions too.

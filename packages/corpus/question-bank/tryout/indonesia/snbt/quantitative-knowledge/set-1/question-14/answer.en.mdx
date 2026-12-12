@@ -1,6 +1,20 @@
-The cross-section of a plane and a cube is the flat shape bounded by every point where the plane cuts an edge of the cube. That shape **isn't necessarily triangle <InlineMath math="PQR" />**, because the plane can cut other edges too. The plan: set up coordinates, find the equation of the plane, find every point where it cuts an edge, and then compute the area of the shape.
+# Given
 
-# Setting up coordinates
+Cube <InlineMath math="ABCD.EFGH" /> has edges of **<InlineMath math="6\text{ cm}" />**. The points <InlineMath math="P" />, <InlineMath math="Q" />, and <InlineMath math="R" /> are **the midpoints of edges <InlineMath math="AB" />, <InlineMath math="BC" />, and <InlineMath math="GH" />**, as in the problem's figure. The plane through those three points cuts the cube.
+
+# Asked
+
+The area of the cross-section of plane <InlineMath math="PQR" /> and the cube in <InlineMath math="\text{cm}^2" />.
+
+# Solution
+
+> A plane that is perpendicular to a space diagonal and passes through the centre of a cube always cuts it in a regular hexagon whose side is half a face diagonal.
+
+The cross-section of a plane and a cube is the flat shape bounded by every point where the plane cuts an edge of the cube. That shape **isn't necessarily triangle <InlineMath math="PQR" />**, because the plane can cut other edges too.
+
+The plan is to set up coordinates, find the equation of the plane, find every point where it cuts an edge, and then compute the area of the shape.
+
+## Setting up coordinates
 
 Put <InlineMath math="A" /> at the origin, with **the edges <InlineMath math="AB" />, <InlineMath math="AD" />, and <InlineMath math="AE" /> along the coordinate axes**.
 
@@ -11,13 +25,24 @@ E&=(0,0,6),\quad F=(6,0,6),\quad G=(6,6,6),\quad H=(0,6,6)
 
 The midpoints are <InlineMath math="P=(3,0,0)" />, <InlineMath math="Q=(6,3,0)" />, and <InlineMath math="R=(3,6,6)" />.
 
-# Finding the equation of the plane
+## Finding the equation of the plane
 
-Write the plane as <InlineMath math="ax+by+cz=d" /> and plug in the three points. Point <InlineMath math="P" /> gives <InlineMath math="3a=d" />. Point <InlineMath math="Q" /> gives <InlineMath math="6a+3b=3a" />, so <InlineMath math="b=-a" />. Point <InlineMath math="R" /> gives <InlineMath math="3a-6a+6c=3a" />, so <InlineMath math="c=a" />. With <InlineMath math="a=1" />, **the plane is <InlineMath math="x-y+z=3" />**.
+Write the plane in general form, then plug in the three points one at a time.
 
-# Finding every cut point
+<BlockMath math="\begin{aligned}
+ax+by+cz&=d\\
+P:\quad 3a&=d\\
+Q:\quad 6a+3b&=3a\quad\Rightarrow\quad b=-a\\
+R:\quad 3a-6a+6c&=3a\quad\Rightarrow\quad c=a
+\end{aligned}" />
 
-Test the other edge midpoints in <InlineMath math="x-y+z=3" />.
+With <InlineMath math="a=1" />, **the plane's equation becomes simple**.
+
+<BlockMath math="x-y+z=3" />
+
+## Finding every cut point
+
+Test the other edge midpoints in the equation of that plane.
 
 <BlockMath math="\begin{aligned}
 \text{midpoint of } CG&=(6,6,3):\quad 6-6+3=3\\
@@ -62,18 +87,34 @@ The cube below shows the cross-section. The plane doesn't stop at triangle <Inli
   }}
 />
 
-# Computing the area of the hexagon
+In the picture the hexagon runs across the middle of the cube and separates corner <InlineMath math="A" /> from corner <InlineMath math="G" />. All six corners are edge midpoints, so **every side has the same length**, and the area can be built from equilateral triangles.
 
-Two neighbouring midpoints, such as <InlineMath math="P" /> and <InlineMath math="Q" />, are <InlineMath math="\sqrt{3^2+3^2+0^2}=3\sqrt2" /> apart. The same work shows all six sides are equal. The centre of the cube, <InlineMath math="(3,3,3)" />, also satisfies <InlineMath math="3-3+3=3" />, and its distance to each corner is <InlineMath math="3\sqrt2" /> as well, for example to <InlineMath math="P" /> through the difference <InlineMath math="(0,-3,-3)" />. So the hexagon **splits into six equilateral triangles** with side <InlineMath math="3\sqrt2" />. The hexagon's area <InlineMath math="L" /> is six times the area of one of them.
+## Computing the area of the hexagon
+
+Two neighbouring midpoints, such as <InlineMath math="P" /> and <InlineMath math="Q" />, differ by <InlineMath math="(3,3,0)" />, so they are <InlineMath math="3\sqrt2" /> apart. The same work shows all six sides are equal.
+
+The centre of the cube, <InlineMath math="(3,3,3)" />, also lies on the plane, and its distance to each corner is <InlineMath math="3\sqrt2" /> as well, for example to <InlineMath math="P" /> through the difference <InlineMath math="(0,-3,-3)" />. So the hexagon **splits into six equilateral triangles** with side <InlineMath math="3\sqrt2" />. The hexagon's area <InlineMath math="L" /> is six times the area of one of them.
 
 <BlockMath math="L=6\cdot\frac{\sqrt3}{4}\left(3\sqrt2\right)^2=6\cdot\frac{\sqrt3}{4}\cdot18=27\sqrt3" />
 
-# Checking the result
+## Checking the result
 
-In this hexagon, <InlineMath math="P" /> and <InlineMath math="R" /> are opposite corners, because the midpoint of <InlineMath math="PR" /> is the centre <InlineMath math="(3,3,3)" />. So <InlineMath math="PR=6\sqrt2" /> is a diameter, and angle <InlineMath math="PQR" /> is a right angle. Triangle <InlineMath math="PQR" /> has area <InlineMath math="\frac12\cdot3\sqrt2\cdot3\sqrt6=9\sqrt3" />, which is **exactly one third of the hexagon**. That matches the area of two of the six equilateral triangles, <InlineMath math="2\cdot\frac{\sqrt3}{4}\cdot18=9\sqrt3" />.
+In this hexagon, <InlineMath math="P" /> and <InlineMath math="R" /> are opposite corners, because the midpoint of <InlineMath math="PR" /> is the centre <InlineMath math="(3,3,3)" />. So <InlineMath math="PR=6\sqrt2" /> is a diameter, and angle <InlineMath math="PQR" /> is a right angle. Find <InlineMath math="QR" />, then compare the area of triangle <InlineMath math="PQR" /> with two of the equilateral triangles.
 
-# The wrong options
+<BlockMath math="\begin{aligned}
+QR&=\sqrt{PR^2-PQ^2}=\sqrt{72-18}=3\sqrt6\\
+[PQR]&=\frac12\cdot3\sqrt2\cdot3\sqrt6=9\sqrt3=2\cdot\frac{\sqrt3}{4}\cdot18
+\end{aligned}" />
 
-The option <InlineMath math="\frac{9\sqrt3}{2}\text{ cm}^2" /> is the area of the triangle that only cuts off corner <InlineMath math="B" />, the equilateral triangle through the midpoints of <InlineMath math="AB" />, <InlineMath math="BC" />, and <InlineMath math="BF" /> with side <InlineMath math="3\sqrt2" />. The option <InlineMath math="9\sqrt3\text{ cm}^2" /> treats **triangle <InlineMath math="PQR" /> as the cross-section**. The option <InlineMath math="\frac{27\sqrt3}{2}\text{ cm}^2" /> uses a hexagon side of <InlineMath math="3\text{ cm}" />, half an edge. The option <InlineMath math="18\sqrt3\text{ cm}^2" /> treats the cross-section as a rectangle with sides <InlineMath math="PQ" /> and <InlineMath math="QR" />, because angle <InlineMath math="PQR" /> is a right angle.
+Triangle <InlineMath math="PQR" /> is **exactly one third of the hexagon**, which fits the six equilateral triangles found earlier.
 
-So the area of the cross-section of plane <InlineMath math="PQR" /> and the cube is <InlineMath math="27\sqrt3\text{ cm}^2" />.
+## The wrong options
+
+- The option <InlineMath math="\frac{9}{2}\sqrt3\text{ cm}^2" /> is the area of the triangle that only cuts off corner <InlineMath math="B" />, the equilateral triangle through the midpoints of <InlineMath math="AB" />, <InlineMath math="BC" />, and <InlineMath math="BF" /> with side <InlineMath math="3\sqrt2" />.
+- The option <InlineMath math="9\sqrt3\text{ cm}^2" /> treats **triangle <InlineMath math="PQR" /> as the cross-section**.
+- The option <InlineMath math="\frac{27}{2}\sqrt3\text{ cm}^2" /> uses a hexagon side of <InlineMath math="3\text{ cm}" />, half an edge.
+- The option <InlineMath math="18\sqrt3\text{ cm}^2" /> treats the cross-section as a rectangle with sides <InlineMath math="PQ" /> and <InlineMath math="QR" />, because angle <InlineMath math="PQR" /> is a right angle.
+
+# Answer
+
+**The cross-section of plane <InlineMath math="PQR" /> and the cube has an area of <InlineMath math="27\sqrt3\text{ cm}^2" />**.

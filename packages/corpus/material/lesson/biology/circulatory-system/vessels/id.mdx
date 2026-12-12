@@ -1,0 +1,138 @@
+export const metadata = {
+  title: "Pembuluh Darah dan Limfa",
+  description:
+    "Bandingkan arteri, kapiler, dan vena, ikuti tekanan darah sepanjang jalan, lihat alasan arteri menyempit memangkas aliran, dan telusuri cairan jaringan ke limfa.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Sistem Transportasi pada Manusia dan Hewan",
+};
+
+## Tiga Jenis Pembuluh
+
+Darah mengalir dalam lingkaran pipa. **Arteri** membawa darah meninggalkan jantung, **kapiler** mengalirkannya dekat setiap sel, dan **vena** membawanya kembali. Setiap jenis pembuluh punya dinding yang sesuai dengan tekanan yang dihadapinya.
+
+Pompa yang menggerakkan darah dibahas di [jantung dan peredaran darah](/id/materi/biologi/sistem-peredaran-darah/jantung-dan-peredaran-darah), sedangkan darahnya di [darah dan golongan darah](/id/materi/biologi/sistem-peredaran-darah/darah-dan-golongan-darah). Bandingkan ketiga pembuluh secara berdampingan:
+
+| Pembuluh | Dinding | Rongga | Katup | Tekanan |
+| :--- | :--- | :--- | :--- | :--- |
+| Arteri | Tebal, berotot, dan elastis | Kecil | Tidak ada | Tinggi dan berdenyut |
+| Kapiler | Setebal satu sel | Sangat kecil | Tidak ada | Rendah |
+| Vena | Tipis, kurang berotot | Besar | Ada | Paling rendah |
+
+Dinding arteri yang tebal, berotot, dan elastis meregang pada setiap detak lalu kembali, dan itulah yang kamu rasakan sebagai **denyut nadi**. Dinding kapiler setebal satu sel, sehingga zat berdifusi melewatinya dengan cepat. Dinding vena tipis, dan katup mencegah darah mengalir balik dalam perjalanannya ke jantung.
+
+> Arteri dinamai karena membawa darah meninggalkan jantung dan vena karena membawanya kembali, jadi arteri pulmonalis membawa darah miskin oksigen dan vena pulmonalis membawa darah kaya oksigen.
+
+## Tekanan Sepanjang Jalan
+
+Tekanan darah paling tinggi di tempat darah meninggalkan jantung dan turun sepanjang perjalanan. Diagram ini menunjukkan **tekanan rata-rata** di setiap jenis pembuluh di seluruh tubuh.
+
+<BarChart
+  title={<>Tekanan Darah Rata-Rata di Setiap Jenis Pembuluh</>}
+  description={
+    <>
+      Tekanan rata-rata dalam mmHg dari aorta menuju vena besar dalam peredaran
+      sistemik.
+    </>
+  }
+  yAxisLabel="Tekanan rata-rata (mmHg)"
+  data={[
+    { name: "Aorta", value: 100 },
+    { name: "Arteri", value: 95 },
+    { name: "Arteriol", value: 60 },
+    { name: "Kapiler", value: 25 },
+    { name: "Venula", value: 15 },
+    { name: "Vena besar", value: 5 },
+  ]}
+  chartConfig={{ value: { label: "Tekanan rata-rata", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
+/>
+
+Penurunan paling curam terjadi di arteriol menuju kapiler, sehingga dinding kapiler yang tipis terlindungi. Di vena besar hanya tersisa sekitar <InlineMath math="5\text{ mmHg}" />, jadi vena mengandalkan katup dan tekanan otot di sekitarnya.
+
+Dokter mengukur tekanan darah di arteri lengan atas. Hasil normal <InlineMath math="120/80\text{ mmHg}" /> berarti <InlineMath math="120\text{ mmHg}" /> **saat bilik berkontraksi** dan <InlineMath math="80\text{ mmHg}" /> saat bilik mengendur, sekitar <InlineMath math="16{,}0/10{,}7\text{ kPa}" />.
+
+## Jari-Jari dan Aliran Darah
+
+Lebar pembuluh jauh lebih menentukan daripada yang kamu kira. Aliran darah naik sebanding dengan **pangkat empat jari-jari**, jadi penyempitan kecil saja memangkas aliran dengan tajam. Geser jari-jari di bawah dan baca alirannya sebagai persentase dari normal.
+
+<MathVisual
+  title={<>Aliran Darah Sebanding dengan Pangkat Empat Jari-Jari</>}
+  description={
+    <>
+      Aliran relatif <InlineMath math="\dfrac{r^4}{216}" /> terhadap jari-jari{" "}
+      <InlineMath math="r" /> dengan jari-jari normal <InlineMath math="4" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 6 }, y: { min: 0, max: 6 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "r", min: 1, max: 6, value: 4, step: 0.1, label: "r" },
+    ],
+    objects: [
+      { id: "flow", kind: "function", appearance: "primary", formula: "x^4/216", domain: { min: 0, max: 6 } },
+      { id: "normal", kind: "point", appearance: "answer", at: { x: 4, y: 1.185 } },
+      { id: "now", kind: "marker", x: "r", y: "r^4/216", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "percent", formula: "100(r/4)^4" },
+    ],
+  }}
+  labels={{
+    r: <>Jari-jari pembuluh <InlineMath math="r" /></>,
+    percent: <>Aliran dibanding normal dalam persen</>,
+  }}
+/>
+
+Menyempitkan arteri menjadi <InlineMath math="0{,}8" /> kali jari-jarinya menyisakan kurang dari separuh aliran normal:
+
+<BlockMath math="0{,}8^4 = 0{,}41 = 41\%" />
+
+Itulah sebabnya plak lemak pada **aterosklerosis** sangat berbahaya. Arteri koroner yang menyempit seperlima hanya mengalirkan kurang dari separuh darah normalnya, dan otot jantung di belakangnya bisa kekurangan oksigen.
+
+## Cairan Jaringan dan Limfa
+
+Kapiler tidak hanya mengalirkan darah melewati sel. Cairan merembes keluar dari kapiler untuk membasahi sel sebagai **cairan jaringan**, dan sebagian besar cairan itu harus kembali.
+
+### Cairan Keluar dan Masuk
+
+Di ujung arteri kapiler, tekanan darah mendorong cairan keluar. Protein plasma tetap di dalam darah dan menarik air kembali secara osmosis, yaitu **tekanan onkotik**. Ubah tekanannya di model dan temukan titik tempat cairan mulai kembali.
+
+<CapillaryBedLab
+  title={<>Penyaringan dan Penyerapan Kembali di Jaringan Kapiler</>}
+  description={
+    <>
+      Darah masuk ujung arteriol pada <InlineMath math="35\ \text{mmHg}" /> dan
+      keluar ujung venula pada <InlineMath math="18\ \text{mmHg}" /> melawan
+      tarikan onkotik <InlineMath math="25\ \text{mmHg}" />.
+    </>
+  }
+  labels={{
+    arterial: "Tekanan ujung arteriol",
+    inward: <>Penyerapan kembali</>,
+    lymph: <>Ke kapiler limfa</>,
+    oncotic: "Tekanan onkotik plasma",
+    outward: <>Penyaringan keluar</>,
+    parts: {
+      arteriole: <>Arteriol</>,
+      capillary: <>Kapiler darah</>,
+      cell: <>Sel jaringan</>,
+      lymph: <>Kapiler limfa</>,
+      venule: <>Venula</>,
+    },
+    turning: <>Titik balik arah aliran cairan</>,
+    view: "Jaringan kapiler dengan arteriol, venula, sel jaringan, dan kapiler limfa",
+  }}
+  oncotic={25}
+  pressure={{ arterial: 35, venous: 18 }}
+  tissue={{ oncotic: 0, pressure: 0 }}
+/>
+
+Dengan tekanan darah <InlineMath math="35\text{ mmHg}" /> melawan tarikan onkotik <InlineMath math="25\text{ mmHg}" />, cairan tersaring keluar di awal kapiler. Di ujung vena tekanannya turun ke <InlineMath math="18\text{ mmHg}" />, di bawah tarikan onkotik, sehingga sebagian besar cairan kembali. Turunkan tekanan onkotik dan titik baliknya bergeser ke ujung vena.
+
+### Ke Mana Limfa Mengalir
+
+Sekitar sepersepuluh cairan tidak pernah kembali ke kapiler. Cairan itu masuk ke **kapiler limfa** yang ujungnya buntu dan kemudian disebut limfa. Pembuluh limfa membawanya melewati nodus limfa, tempat sel darah putih menyaring patogen, lalu mengalirkannya ke darah di vena subklavia dekat leher.
+
+Limfa tidak punya pompa sendiri. Limfa bergerak karena otot di sekitarnya menekan pembuluh, dan katup mencegahnya mengalir balik. Saat aliran limfa terhambat atau protein plasma terlalu rendah, cairan menumpuk di jaringan sebagai pembengkakan yang disebut **edema**.

@@ -1,6 +1,41 @@
-# Die Kabel in Reihe mit der Lampe setzen, dann die Sekundärspule für den Nennstrom auslegen
+# Gegeben
 
-Die Sekundärspule liefert <InlineMath math="240 \times 60 \div 1200 = 12" /> V. Die Lampe hat <InlineMath math="6{,}0\,\Omega" />, mit den Kabeln **in Reihe** ist der Strom also <InlineMath math="12 \div 6{,}5 = 1{,}85" /> A, und die Lampe nimmt <InlineMath math="1{,}85^2 \times 6{,}0 = 20" /> W auf.
+Der ideale Transformator hat <InlineMath math="1200" /> Primärwindungen am Netz mit <InlineMath math="240\text{ V}" /> und <InlineMath math="60" /> Sekundärwindungen. Die Gartenlampe hat die Nennwerte <InlineMath math="12\text{ V}" />, <InlineMath math="24\text{ W}" /> und einen festen Widerstand.
+
+Die Lampe wird **über lange Kabel mit einem Gesamtwiderstand von <InlineMath math="0{,}50\,\Omega" />** versorgt, die mit ihr in Reihe liegen.
+
+# Gesucht
+
+Die Leistung, die die Lampe aufnimmt, und die Zahl der Sekundärwindungen, mit der die Lampe bei ihren Nennwerten arbeitet.
+
+# Lösung
+
+Ein langer Gartenschlauch spritzt an der Düse schwächer, als der Hahn drückt, weil der Schlauch selbst den Fluss bremst. **Lange Kabel nehmen genauso einen Teil der Spannung weg**, bevor sie die Lampe erreicht.
+
+> Kabel und Lampe liegen in Reihe, also teilen sie sich die Sekundärspannung im Verhältnis ihrer Widerstände, und die Lampe bekommt immer weniger, als die Sekundärspule liefert.
+
+## Sekundärspannung und Lampenwiderstand
+
+Ein idealer Transformator ändert die Spannung im **Verhältnis der Windungszahlen**. Die Nennwerte der Lampe liefern ihren Widerstand.
+
+<BlockMath math="\begin{aligned}
+V_s&=V_p\frac{N_s}{N_p}=240\times\frac{60}{1200}=12\text{ V}\\
+R_{\text{Lampe}}&=\frac{V^2}{P}=\frac{12^2}{24}=6{,}0\,\Omega
+\end{aligned}" />
+
+Die Sekundärspannung entspricht genau der Nennspannung der Lampe, doch **die Kabel liegen dazwischen**.
+
+## Leistung der Lampe
+
+Derselbe Strom fließt durch Kabel und Lampe, also **addierst du die Widerstände**, bevor du den Strom bestimmst.
+
+<BlockMath math="\begin{aligned}
+R_{\text{gesamt}}&=6{,}0+0{,}50=6{,}5\,\Omega\\
+I&=\frac{V_s}{R_{\text{gesamt}}}=\frac{12}{6{,}5}=1{,}846\text{ A}\\
+P_{\text{Lampe}}&=I^2R_{\text{Lampe}}=(1{,}846)^2(6{,}0)=20{,}45\text{ W}\approx20\text{ W}
+\end{aligned}" />
+
+Das Flussdiagramm unten verfolgt beide Teile der Aufgabe vom Lampenwiderstand aus. Ein Zweig endet bei der Leistung der Lampe, der andere bei den Windungen für den Nennbetrieb.
 
 <Mermaid
   title={<>Die Kabel nehmen ihren Anteil der Sekundärspannung</>}
@@ -15,10 +50,25 @@ Die Sekundärspule liefert <InlineMath math="240 \times 60 \div 1200 = 12" /> V.
   `}
 />
 
-Im Nennbetrieb braucht die Lampe <InlineMath math="2{,}0" /> A, wofür die Sekundärspule <InlineMath math="2{,}0 \times 6{,}5 = 13" /> V liefern muss. Das verlangt <InlineMath math="1200 \times 13 \div 240 = 65" /> Windungen, einige mehr, um den **Kabelverlust auszugleichen**.
+Mit <InlineMath math="60" /> Windungen nimmt die Lampe nur etwa <InlineMath math="20\text{ W}" /> auf, **unter ihrer Nennleistung von <InlineMath math="24\text{ W}" />**.
 
-# Warum die anderen Antworten falsch sind
+## Windungen für den Nennbetrieb der Lampe
 
-- <InlineMath math="24\text{ W}" /> vergisst den **Kabelwiderstand**, der sich die Sekundärspannung teilt.
-- <InlineMath math="22\text{ W}" /> multipliziert den Strom mit der Sekundärspannung, die den **Spannungsverlust in den Kabeln** enthält.
-- <InlineMath math="71" /> Windungen skaliert die Windungen mit der Leistung, doch die Leistung geht mit dem **Quadrat der Spannung**.
+Im Nennbetrieb führt die Lampe <InlineMath math="24/12=2{,}0\text{ A}" />. Dieser Strom fließt auch durch die Kabel, also **muss die Sekundärspule den Spannungsabfall in den Kabeln mitliefern**.
+
+<BlockMath math="\begin{aligned}
+V_s'&=IR_{\text{gesamt}}=(2{,}0)(6{,}5)=13\text{ V}\\
+N_s'&=N_p\frac{V_s'}{V_p}=1200\times\frac{13}{240}=65
+\end{aligned}" />
+
+Fünf zusätzliche Windungen heben die Sekundärspannung um <InlineMath math="1{,}0\text{ V}" />, also **genau um den Spannungsabfall in den Kabeln** bei <InlineMath math="2{,}0\text{ A}" />.
+
+## Fehler beim Kabelverlust
+
+- <InlineMath math="24\text{ W}" /> mit <InlineMath math="60" /> Windungen vergisst **den Kabelwiderstand** in Reihe mit der Lampe.
+- <InlineMath math="22\text{ W}" /> multipliziert den Strom mit den vollen <InlineMath math="12\text{ V}" />, die **den Spannungsabfall in den Kabeln** enthalten.
+- <InlineMath math="71" /> Windungen skaliert die Windungszahl mit dem Leistungsverhältnis, doch die Leistung der Lampe geht mit **dem Quadrat ihrer Spannung**, und der Kabelabfall muss stattdessen addiert werden.
+
+# Antwort
+
+Die Lampe nimmt **etwa <InlineMath math="20\text{ W}" /> auf, und mit <InlineMath math="65" /> Sekundärwindungen würde sie bei ihren Nennwerten arbeiten**.

@@ -1,0 +1,156 @@
+export const metadata = {
+  title: "Ginjal dan Keseimbangan Air",
+  description:
+    "Ikuti darah melewati nefron, lihat mengapa glukosa bisa lolos ke urin, cara ADH mengatur keseimbangan air, dan cara dialisis menggantikan ginjal yang gagal.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Homeostasis dan Sistem Ekskresi Manusia",
+};
+
+## Sistem Urinaria
+
+Sel terus menghasilkan zat sisa. Saat tubuh memecah asam amino yang tidak dibutuhkan, hati mengubah nitrogennya menjadi **urea** yang dibawa darah ke ginjal. Pengeluaran zat sisa hasil reaksi kimia tubuh sendiri disebut ekskresi.
+
+Darah masuk ke setiap ginjal melalui **arteri renalis** dan keluar dalam keadaan bersih melalui vena renalis. Urin yang dibuat ginjal mengalir lewat ureter ke kandung kemih, yang menampungnya sampai urin keluar dari tubuh melalui uretra.
+
+## Di Dalam Nefron
+
+Nefron adalah saluran kecil dengan gulungan kapiler, yaitu **glomerulus**, yang terbungkus di ujungnya yang tertutup. Darah disaring di sana, lalu saluran itu menentukan zat mana yang kembali ke darah dan zat mana yang tetap di urin.
+
+### Menyaring dan Menyerap
+
+Setiap ginjal manusia memuat sekitar satu juta **nefron** mikroskopis yang menyaring plasma darah membentuk urin melalui tiga tahap:
+
+- **Ultrafiltrasi**: tekanan darah tinggi di glomerulus mendorong air, glukosa, asam amino, garam, dan urea masuk ke kapsul Bowman, sementara sel darah dan protein plasma tetap tertahan di darah.
+- **Reabsorpsi**: tubulus kontortus proksimal menyerap kembali seluruh glukosa dan asam amino serta sebagian besar air dan garam penting ke kapiler sekitar.
+- **Sekresi**: tubulus distal menambahkan ion hidrogen berlebih, sisa obat, dan kelebihan urea ke dalam filtrat.
+
+Urea ikut tersaring tetapi **sebagian besar dibiarkan di tubulus**, sehingga kadarnya di urin jauh lebih pekat daripada di plasma saat air di sekitarnya diserap kembali.
+
+Konsentrasi urea plasma sebesar <InlineMath math="0{,}03\text{ g}" /> per <InlineMath math="100\text{ cm}^3" /> sementara pada urin mencapai <InlineMath math="1{,}8\text{ g}" /> per <InlineMath math="100\text{ cm}^3" />. Hitung faktor pemekatannya.
+
+<BlockMath math="\text{Faktor} = \frac{1{,}8}{0{,}03} = 60" />
+
+Urea menjadi enam puluh kali lebih pekat karena tubulus menyerap kembali hampir seluruh air filtrat sambil meninggalkan urea di saluran pengumpul.
+
+### Glukosa dalam Urin
+
+Urin yang sehat **tidak mengandung glukosa**, karena protein pembawa di tubulus proksimal menyerap kembali setiap molekul yang tersaring. Naikkan glukosa plasma di lab berikut dan amati apa yang terjadi saat protein pembawa itu kehabisan kapasitas.
+
+<NephronLab
+  title={<>Glukosa dan Urea Sepanjang Satu Nefron</>}
+  description={
+    <>
+      Glomerulus menyaring plasma <InlineMath math="125\text{ cm}^3" /> per
+      menit sementara tubulus mampu mereabsorpsi hingga{" "}
+      <InlineMath math="375\text{ mg}" /> glukosa per menit.
+    </>
+  }
+  filtration={125}
+  glucose={{ maximum: 375, plasma: 1 }}
+  urea={{ plasma: 0.03, urine: 2 }}
+  labels={{
+    daily: <>Volume urin per hari</>,
+    factor: <>Faktor pemekatan urea</>,
+    filtrate: <>Filtrat per hari</>,
+    flow: <>Laju aliran urin</>,
+    load: <>Glukosa tersaring</>,
+    plasma: "Glukosa plasma",
+    reabsorbed: <>Glukosa direabsorpsi</>,
+    solute: "Zat terlarut",
+    solutes: { glucose: "Glukosa", urea: "Urea" },
+    threshold: <>Ambang ginjal</>,
+    urine: <>Glukosa dalam urin</>,
+    view: "Satu nefron menampilkan filtrasi glomerulus, reabsorpsi tubulus, dan aliran duktus pengumpul",
+  }}
+/>
+
+Pada kadar normal (<InlineMath math="1{,}0\text{ mg cm}^{-3}" />), tubulus mereabsorpsi seluruh glukosa tersaring. Melewati ambang <InlineMath math="3{,}0\text{ mg cm}^{-3}" />, protein pembawa jenuh sehingga glukosa muncul dalam urin.
+
+Karena itulah glukosa di urin menjadi **tanda khas diabetes**. Ambang ini juga bergantung pada laju penyaringan ginjal, seperti yang ditunjukkan hitungan berikut.
+
+Laju filtrasi seorang pasien turun menjadi <InlineMath math="100\text{ cm}^3\text{ menit}^{-1}" /> sementara reabsorpsi maksimum tubulus tetap <InlineMath math="375\text{ mg menit}^{-1}" />. Hitung ambang glukosa barunya.
+
+<BlockMath math="\text{Ambang} = \frac{375}{100} = 3{,}75\text{ mg cm}^{-3}" />
+
+Laju filtrasi lebih lambat membawa lebih sedikit glukosa per menit pada kadar plasma sama, sehingga butuh kadar lebih tinggi untuk menjenuhkan pembawa.
+
+## Keseimbangan Air dan ADH
+
+Meski ginjal menghasilkan sekitar <InlineMath math="180\text{ dm}^3" /> filtrat per hari, orang dewasa hanya mengeluarkan sekitar <InlineMath math="1{,}5\text{ dm}^3" /> urin karena tubulus mengembalikan hampir semua zat berguna.
+
+<BarChart
+  title={<>Persentase Zat Filtrat yang Direabsorpsi</>}
+  description={
+    <>
+      Porsi glukosa, air, ion natrium, dan urea hasil filtrasi yang dikembalikan
+      ke aliran darah sepanjang tubulus ginjal.
+    </>
+  }
+  yAxisLabel="Direabsorpsi (%)"
+  data={[
+    { name: "Glukosa", value: 100 },
+    { name: "Air", value: 99 },
+    { name: "Ion natrium", value: 99.5 },
+    { name: "Urea", value: 50 },
+  ]}
+  chartConfig={{ value: { label: "Direabsorpsi", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
+/>
+
+Glukosa diserap kembali seluruhnya dan air hampir seluruhnya, sedangkan **separuh urea** tertinggal. Perbedaan inilah cara ginjal menyimpan zat yang dibutuhkan tubuh dan membuang yang tidak dibutuhkan.
+
+**Hormon antidiuretik** (ADH) mengatur kepekatan akhir urin. Keringat berlebih menaikkan tekanan osmotik darah sehingga kelenjar hipofisis melepas lebih banyak ADH yang meningkatkan permeabilitas duktus pengumpul terhadap air.
+
+> Kadar ADH tinggi bekerja antidiuretik: tubulus menarik lebih banyak air kembali ke darah sehingga urin bervolume sedikit dan pekat.
+
+Bandingkan volume urin setelah meminum satu liter air suling melawan satu liter larutan garam berikut ini.
+
+<ScatterDiagram
+  title={<>Volume Urin setelah Air Suling dan Larutan Garam</>}
+  description={
+    <>
+      Volume urin tiap setengah jam setelah minum air suling (ADH rendah)
+      dibanding larutan garam (ADH tinggi).
+    </>
+  }
+  xAxisLabel="Waktu setelah minum (jam)"
+  yAxisLabel="Volume urin (cm³)"
+  datasets={[
+    {
+      name: "Air suling",
+      color: "var(--chart-1)",
+      points: [
+        { x: 0.5, y: 120 },
+        { x: 1, y: 320 },
+        { x: 1.5, y: 260 },
+        { x: 2, y: 140 },
+        { x: 2.5, y: 80 },
+        { x: 3, y: 60 },
+      ],
+    },
+    {
+      name: "Larutan garam",
+      color: "var(--chart-3)",
+      points: [
+        { x: 0.5, y: 50 },
+        { x: 1, y: 60 },
+        { x: 1.5, y: 65 },
+        { x: 2, y: 60 },
+        { x: 2.5, y: 55 },
+        { x: 3, y: 50 },
+      ],
+    },
+  ]}
+/>
+
+Usai minum air suling, ADH rendah melepas kelebihan air dengan cepat hingga puncak <InlineMath math="320\text{ cm}^3" />. Larutan garam menjaga tekanan osmotik darah tetap tinggi sehingga ADH bertahan tinggi dan volume urin tetap kecil.
+
+Pengaturan ADH juga termasuk lengkung umpan balik negatif seperti di [Homeostasis dan umpan balik negatif](/id/materi/biologi/homeostasis/homeostasis-dan-umpan-balik-negatif). Saat darah menjadi **terlalu encer**, sekresi ADH turun dan kelebihan air keluar bersama urin.
+
+## Kesehatan Ginjal
+
+Ginjal bisa gagal setelah bertahun-tahun mengalami **tekanan darah tinggi** atau diabetes yang tidak terkendali. Urea, garam, dan air lalu menumpuk di darah, dan tanpa pengobatan lingkungan dalam tubuh lepas kendali.
+
+Pada **dialisis**, darah pasien dialirkan melewati membran semipermeabel yang terendam cairan dialisis. Cairan ini punya kadar glukosa dan garam yang sama dengan plasma sehat tetapi tanpa urea, sehingga urea dan kelebihan garam berdifusi keluar sementara zat yang berguna tetap di darah.
+
+**Transplantasi ginjal** membebaskan pasien dari jadwal dialisis, tetapi sistem imun bisa menyerang organ donor sehingga pasien harus minum obat penekan respons imun seumur hidup. Minum cukup air setiap hari juga membantu ginjal tetap sehat dan menurunkan risiko batu ginjal.

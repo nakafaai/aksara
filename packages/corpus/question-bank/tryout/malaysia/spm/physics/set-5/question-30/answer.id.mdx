@@ -1,6 +1,40 @@
-# Kedua arus menghabiskan tegangan di dalam aki, jadi selesaikan tegangan terminalnya
+# Diketahui
 
-Lampu depan berhambatan <InlineMath math="12^2 \div 110 = 1{,}31\,\Omega" />, jadi pada tegangan terminal <InlineMath math="V" /> lampu menarik <InlineMath math="V \div 1{,}31" />. Aki mengalirkan **kedua arus** melalui hambatan dalamnya: <InlineMath math="V = 12{,}6 - 0{,}020\,(150 + V \div 1{,}31)" />.
+Aki itu memiliki gaya gerak listrik <InlineMath math="12{,}6\text{ V}" /> dan hambatan dalam <InlineMath math="0{,}020\,\Omega" />. **Motor starter menarik arus <InlineMath math="150\text{ A}" />** selama mesin dinyalakan.
+
+Lampu depan bertanda <InlineMath math="110\text{ W}" /> pada <InlineMath math="12\text{ V}" />, dipasang pada kutub aki pada saat yang sama, dan **hambatannya tetap**.
+
+# Ditanyakan
+
+Daya yang dikeluarkan lampu depan selama motor starter berjalan, dan bagian daya yang dihasilkan aki yang terbuang di dalamnya.
+
+# Penyelesaian
+
+Buka keran dapur saat seseorang sedang mandi, maka pancuran melemah, karena kedua saluran berbagi satu pipa sempit. Hambatan dalam aki adalah pipa sempit itu, jadi **tiap arus tambahan menurunkan tegangan** di kutub aki.
+
+> Lampu depan mempertahankan hambatannya, bukan daya tertulisnya, jadi saat tegangan jepit turun, dayanya turun mengikuti kuadrat tegangan itu.
+
+## Hambatan lampu depan
+
+Tanda pada lampu memberi hambatannya, dan hambatan itu **tetap sama** pada tegangan berapa pun.
+
+<BlockMath math="R=\frac{V^2}{P}=\frac{12^2}{110}=1{,}309\,\Omega" />
+
+Pada tegangan jepit <InlineMath math="V" />, lampu depan menarik arus <InlineMath math="V/1{,}309" />.
+
+## Tegangan jepit dengan kedua beban
+
+Arus motor starter dan arus lampu depan sama-sama melewati hambatan dalam. Arus lampu depan sendiri bergantung pada <InlineMath math="V" />, jadi **tulis satu persamaan lalu selesaikan untuk <InlineMath math="V" />**.
+
+<BlockMath math="\begin{aligned}
+V&=E-Ir\\
+V&=12{,}6-0{,}020\left(150+\frac{V}{1{,}309}\right)\\
+V&=12{,}6-3{,}0-0{,}0153V\\
+1{,}0153V&=9{,}6\\
+V&=9{,}455\text{ V}
+\end{aligned}" />
+
+Diagram alir di bawah mengikuti rantai yang sama dari hambatan lampu depan sampai dayanya. Perhatikan putarannya: arus lampu depan membutuhkan <InlineMath math="V" />, dan <InlineMath math="V" /> membutuhkan arus lampu depan.
 
 <Mermaid
   title={<>Lampu Depan Ikut Menanggung Tegangan yang Hilang di Aki</>}
@@ -15,12 +49,35 @@ Lampu depan berhambatan <InlineMath math="12^2 \div 110 = 1{,}31\,\Omega" />, ja
   `}
 />
 
-Itu memberi <InlineMath math="1{,}0153\,V = 9{,}6" />, jadi <InlineMath math="V = 9{,}46" /> V. Lampu depan memberi <InlineMath math="9{,}46^2 \div 1{,}31 = 68" /> W, karena pada hambatan tetap daya sebanding **kuadrat tegangan**.
+Menulis semuanya dalam <InlineMath math="V" /> memutus putaran itu, dan tegangan jepit **turun menjadi sekitar <InlineMath math="9{,}46\text{ V}" />** selama motor starter berjalan.
 
-**Pemborosan di dalam aki**: aki memberi <InlineMath math="150 + 9{,}46 \div 1{,}31 = 157" /> A. Aki menghasilkan <InlineMath math="12{,}6 \times 157 = 1980" /> W, dan hambatan dalamnya membuang <InlineMath math="157^2 \times 0{,}020 = 494" /> W, sekitar <InlineMath math="25\%" />, pecahan yang sama dengan **tegangan yang hilang**.
+## Daya lampu depan
 
-# Kenapa pilihan lain salah
+Pada hambatan tetap, **daya bergantung pada kuadrat tegangan**.
 
-- <InlineMath math="110\text{ W}" /> mengabaikan tegangan yang hilang di dalam aki saat **arus besar** mengalir.
-- <InlineMath math="70\text{ W}" /> dan <InlineMath math="24\%" /> melupakan **arus lampu depan sendiri**, yang juga melewati hambatan dalam.
-- <InlineMath math="87\text{ W}" /> menskalakan daya sebanding tegangan, padahal pada hambatan tetap daya sebanding **kuadratnya**.
+<BlockMath math="P=\frac{V^2}{R}=\frac{9{,}455^2}{1{,}309}=68{,}3\text{ W}\approx68\text{ W}" />
+
+Lampu depan meredup menjadi sekitar <InlineMath math="68\text{ W}" />, **kira-kira tiga perlima dari daya tertulisnya**, karena tegangan jepit jauh di bawah <InlineMath math="12\text{ V}" />.
+
+## Daya yang terbuang di dalam aki
+
+Aki menghasilkan <InlineMath math="EI" /> seluruhnya, dan **hambatan dalamnya membuang <InlineMath math="I^2r" />** dari jumlah itu. Jumlahkan dulu kedua arus.
+
+<BlockMath math="\begin{aligned}
+I&=150+\frac{9{,}455}{1{,}309}=150+7{,}22=157{,}2\text{ A}\\
+P_{\text{total}}&=EI=(12{,}6)(157{,}2)=1981\text{ W}\\
+P_{\text{hilang}}&=I^2r=(157{,}2)^2(0{,}020)=494{,}2\text{ W}\\
+\frac{P_{\text{hilang}}}{P_{\text{total}}}&=\frac{494{,}2}{1981}=0{,}249\approx25\%
+\end{aligned}" />
+
+Sekitar seperempat daya berubah menjadi kalor di dalam aki, bagian yang sama dengan **tegangan yang hilang dari <InlineMath math="12{,}6\text{ V}" />**.
+
+## Keliru soal tegangan yang hilang
+
+- <InlineMath math="110\text{ W}" /> tanpa daya terbuang mengabaikan hambatan dalam, padahal **arus besar menghilangkan tegangan di dalam aki**.
+- <InlineMath math="70\text{ W}" /> dengan sekitar <InlineMath math="24\%" /> melupakan **arus lampu depan sendiri**, yang juga melewati hambatan dalam.
+- <InlineMath math="87\text{ W}" /> membuat daya lampu depan turun sebanding tegangan, padahal pada hambatan tetap daya sebanding dengan **kuadrat tegangan**.
+
+# Jawaban
+
+Selama motor starter berjalan, lampu depan mengeluarkan **sekitar <InlineMath math="68\text{ W}" />, dan sekitar <InlineMath math="25\%" /> dari daya aki terbuang di dalamnya**.

@@ -1,0 +1,88 @@
+export const metadata = {
+  title: "Resistance and Resistivity of a Wire",
+  description:
+    "See how length, thickness, material and temperature set a wire's resistance, calculate it with resistivity, and meet superconductors with zero resistance.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Electricity",
+};
+
+## What Makes a Wire Resist
+
+**Resistance** measures how strongly a component opposes the current through it, so it's the potential difference needed per ampere, <InlineMath math="R = V/I" />. For a uniform wire it depends on four things: **length, cross-sectional area, material and temperature**. The first three combine into one formula:
+
+<BlockMath math="R = \frac{\rho l}{A}" />
+
+Here <InlineMath math="l" /> is the length in metres, <InlineMath math="A" /> is the cross-sectional area in square metres, and <InlineMath math="\rho" /> is the **resistivity** of the material in ohm metres. The wire lab further down stretches and thickens a nichrome wire so you can watch the resistance follow this formula.
+
+Where does resistance come from? Free electrons drifting along a metal keep bumping into the vibrating atoms of the metal. Each bump hands some of their energy to the atoms, which is why a wire with current in it **warms up**.
+
+## Shape and Material of a Wire
+
+Each factor changes how many collisions an electron meets on its trip, or how many paths it can take side by side. **Length and thickness describe the shape**, and resistivity and temperature describe the material.
+
+### Longer and Thicker Wires
+
+A longer wire is like a longer corridor: every electron meets more atoms on the way, so **doubling the length doubles the resistance**. A thicker wire is like a wider corridor with more lanes side by side, so more charge gets through at once.
+
+Thickness works through area. Area grows with the square of the diameter, <InlineMath math="A = \pi d^2/4" />, so doubling the diameter makes the area four times larger and cuts the resistance to one quarter.
+
+> Wire resistance grows directly with length and falls with the square of the diameter.
+
+What happens when the second wire is twice as long and also twice as wide? Change both ratios in the lab and compare the two readings on the same supply.
+
+<WireResistanceLab
+  title={<>Comparing Two Nichrome Wires on One Supply</>}
+  description={
+    <>
+      The second wire is twice as long and twice as wide as the first across the
+      same potential difference.
+    </>
+  }
+  labels={{
+    diameter: <>Diameter of wire 2</>,
+    diameterName: "Diameter of wire 2",
+    length: <>Length of wire 2</>,
+    lengthName: "Length of wire 2",
+    power: <>Power ratio</>,
+    resistance: <>Resistance ratio</>,
+    viewLabel: "Two nichrome wires on one supply",
+  }}
+  diameterRatio={2}
+  lengthRatio={2}
+/>
+
+Twice the length divided by four times the area leaves **half the resistance**. On the same voltage, half the resistance draws twice the current, so the second wire dissipates twice the power and glows hotter.
+
+### Material and Temperature
+
+Resistivity is a property of the material, not of the wire's shape. Copper has a resistivity of <InlineMath math="1.72 \times 10^{-8}\ \Omega\text{ m}" />, while nichrome has <InlineMath math="1.00 \times 10^{-6}\ \Omega\text{ m}" />, about <InlineMath math="58" /> times larger. That's why **copper carries current to a heater** and nichrome forms the hot element inside it.
+
+Heating a metal makes its atoms vibrate harder, so electrons collide more often and the **resistance of a metal rises with temperature**. A wire in a resistance problem is assumed to stay at one temperature unless the question says otherwise.
+
+## Resistivity in a Calculation
+
+Use the formula with every quantity in SI units. The most common slip is leaving an area in square millimetres, which makes the answer a million times too large.
+
+**Copper cable.** A copper wire is <InlineMath math="10\text{ m}" /> long with a cross-sectional area of <InlineMath math="1.0 \times 10^{-6}\text{ m}^2" />. Substitute directly:
+
+<BlockMath math="R = \frac{\rho l}{A} = \frac{(1.72 \times 10^{-8})(10)}{1.0 \times 10^{-6}} = 0.17\ \Omega" />
+
+That tiny value is the reason house wiring uses copper: the cable wastes almost none of the supply voltage.
+
+**Nichrome element.** A nichrome wire is <InlineMath math="0.50\text{ m}" /> long with a diameter of <InlineMath math="0.40\text{ mm}" />. Convert the diameter to metres first, find the area, then the resistance:
+
+<MathContainer>
+<BlockMath math="A = \frac{\pi d^2}{4} = \frac{\pi (0.40 \times 10^{-3})^2}{4} = 1.26 \times 10^{-7}\text{ m}^2" />
+<BlockMath math="R = \frac{(1.00 \times 10^{-6})(0.50)}{1.26 \times 10^{-7}} = 3.98\ \Omega" />
+</MathContainer>
+
+Check by running the formula backwards. Multiplying the resistance by the area and dividing by the length should give back **the resistivity of nichrome**:
+
+<BlockMath math="\rho = \frac{RA}{l} = \frac{3.98 \times 1.26 \times 10^{-7}}{0.50} = 1.00 \times 10^{-6}\ \Omega\text{ m}" />
+
+## Zero Resistance Materials
+
+Cool some materials far enough and their resistance doesn't just shrink, it drops **suddenly to zero** below a **critical temperature**. Heike Kamerlingh Onnes first saw this in 1911, when mercury lost all resistance near <InlineMath math="4.2\text{ K}" />, about <InlineMath math="-269^\circ\text{C}" />.
+
+A current started in a superconducting loop keeps flowing with no battery, because no energy is lost to collisions. Hospital MRI scanners use superconducting coils to make very strong, steady magnetic fields. The catch is the cooling: most superconductors need liquid helium or liquid nitrogen to stay below their critical temperature.

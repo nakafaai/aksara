@@ -1,6 +1,18 @@
+# Given
+
+The numbers <InlineMath math="x" /> and <InlineMath math="y" /> are positive reals with **a fixed product <InlineMath math="xy=12" />** and **the extra condition <InlineMath math="x\ge3y" />**. The quantity to minimise is <InlineMath math="2x+y" />.
+
+# Asked
+
+The smallest value <InlineMath math="2x+y" /> can reach under both conditions.
+
+# Solution
+
+> An AM-GM lower bound only counts as the minimum when its equality point passes every condition, and when it doesn't, the minimum moves to the edge of the allowed range.
+
 You're looking for the smallest value of <InlineMath math="2x+y" /> under two conditions. The AM-GM inequality (the arithmetic mean is at least the geometric mean) gives a lower bound, but **that bound is only the minimum if its equality case is allowed**. The plan: check the equality case, then turn the problem into a one-variable function on the allowed range.
 
-# A lower bound from AM-GM
+## A lower bound that is never reached
 
 For the two positive numbers <InlineMath math="2x" /> and <InlineMath math="y" />, AM-GM gives the bound below. Equality happens when <InlineMath math="2x=y" />.
 
@@ -11,7 +23,7 @@ For the two positive numbers <InlineMath math="2x" /> and <InlineMath math="y" /
 
 That point gives <InlineMath math="3y=6\sqrt6" />, which is far bigger than <InlineMath math="x=\sqrt6" />, so the condition <InlineMath math="x\ge3y" /> fails. **The AM-GM equality can't happen here**, so <InlineMath math="4\sqrt6" /> isn't the minimum.
 
-# The allowed values of x
+## The allowed values of x
 
 From <InlineMath math="xy=12" /> you get <InlineMath math="y=\tfrac{12}{x}" />. Substitute it into the second condition. Since <InlineMath math="x" /> is positive, **you can multiply both sides by <InlineMath math="x" /> without flipping the sign**.
 
@@ -23,9 +35,9 @@ x&\ge6
 
 So you need the smallest value of <InlineMath math="f(x)=2x+\tfrac{12}{x}" /> for <InlineMath math="x\ge6" />.
 
-# The smallest value on that range
+## The smallest value on that range
 
-Compare <InlineMath math="f(x)" /> with its value at the end of the range, <InlineMath math="f(6)=12+2=14" />.
+Compare <InlineMath math="f(x)" /> with its value at the end of the range, <InlineMath math="f(6)=14" />.
 
 <BlockMath math="\begin{aligned}
 f(x)-14&=\frac{2x^2-14x+12}{x}\\
@@ -65,13 +77,15 @@ The graph of <InlineMath math="f" /> below shows both points. The lowest point o
   }}
 />
 
-Check with another value in the range: <InlineMath math="x=12" /> and <InlineMath math="y=1" /> give <InlineMath math="2x+y=25" />, which is bigger than <InlineMath math="14" />.
+The warning point at height <InlineMath math="4\sqrt6" /> is lower, but it sits left of the line <InlineMath math="x=6" />, so you can't use it. Along the thick stretch the curve only rises, for example <InlineMath math="x=12" /> and <InlineMath math="y=1" /> give <InlineMath math="25" />. So **the answer point <InlineMath math="(6,14)" /> is the lowest allowed point**.
 
-# Why the other options are wrong
+## Why the other options are wrong
 
 - <InlineMath math="4\sqrt6" /> is the AM-GM bound whose **equality case breaks the condition <InlineMath math="x\ge3y" />**.
 - <InlineMath math="4\sqrt3" /> comes from a wrong AM-GM, <InlineMath math="2x+y\ge2\sqrt{xy}" />, where the coefficient <InlineMath math="2" /> went missing from inside the root.
 - <InlineMath math="8" /> is the value of <InlineMath math="x+y" /> at the point <InlineMath math="(6,2)" />, not the value of <InlineMath math="2x+y" />.
 - <InlineMath math="10" /> comes from flipping the condition to <InlineMath math="y\ge3x" />, which moves the best point to <InlineMath math="x=2" /> and <InlineMath math="y=6" />.
 
-So the minimum value of <InlineMath math="2x+y" /> is <InlineMath math="14" />.
+# Answer
+
+**The minimum value of <InlineMath math="2x+y" /> is <InlineMath math="14" />, reached at <InlineMath math="x=6" /> and <InlineMath math="y=2" />**.

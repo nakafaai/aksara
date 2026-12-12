@@ -1,0 +1,117 @@
+export const metadata = {
+  title: "Laju dari Grafik",
+  description:
+    "Baca bentuk kurva hasil reaksi, bedakan laju rerata dan laju sesaat, gambar garis singgung untuk mencari gradien, dan bandingkan kurva reaksi yang lebih cepat.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Laju Reaksi",
+};
+
+## Membaca Kurva Laju
+
+Grafik volume gas terhadap waktu menceritakan seluruh perjalanan reaksi. Kurva **paling curam di awal**, saat partikel pereaksi paling rapat, lalu melandai saat pereaksi terpakai, dan akhirnya mendatar begitu pereaksi pembatas habis.
+
+Tinggi bagian datar menunjukkan banyaknya hasil reaksi, sedangkan kemiringan di setiap titik menunjukkan seberapa cepat hasil terbentuk pada saat itu.
+
+Garis datar tidak berarti partikel berhenti bergerak. Artinya **pereaksi pembatas sudah habis**, sehingga tumbukan tidak lagi menghasilkan gas baru, dan pereaksi yang berlebih hanya tertinggal di dalam labu tanpa bereaksi.
+
+## Laju Rerata dan Sesaat
+
+**Laju rata-rata** membagi perubahan total dengan waktu total, sedangkan **laju sesaat** adalah gradien **garis singgung** kurva pada satu detik tertentu. Geser pengatur waktu di bawah untuk mengamati garis singgung melandai saat pereaksi menipis.
+
+<MathVisual
+  title={<>Kemiringan Garis Singgung Kurva Volume Gas</>}
+  description={
+    <>
+      Volume gas dalam <InlineMath math="\text{cm}^3" /> terhadap waktu dalam
+      detik, dengan gradien garis singgung menyatakan laju sesaat pada waktu{" "}
+      <InlineMath math="a" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 100 }, y: { min: 0, max: 55 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 10, max: 90, value: 25, step: 1, label: "a" },
+    ],
+    objects: [
+      { id: "volume", kind: "function", appearance: "primary", formula: "50(1 - exp(-x/25))", domain: { min: 0, max: 100 } },
+      { id: "tangent", kind: "path", appearance: "warning", points: [{ x: "a - 10", y: "50(1 - exp(-a/25)) - 20exp(-a/25)" }, { x: "a + 10", y: "50(1 - exp(-a/25)) + 20exp(-a/25)" }] },
+      { id: "touch", kind: "marker", x: "a", y: "50(1 - exp(-a/25))", appearance: "answer" },
+    ],
+    labels: [
+      { key: "touch", objectId: "touch", at: { x: "a", y: "50(1 - exp(-a/25))" }, placement: "below-right" },
+    ],
+    readouts: [
+      { key: "volume-now", formula: "50(1 - exp(-a/25))" },
+      { key: "rate", formula: "2exp(-a/25)" },
+    ],
+  }}
+  labels={{
+    a: <>Waktu <InlineMath math="a" /> (s)</>,
+    touch: <>Titik singgung</>,
+    "volume-now": <>Volume gas (<InlineMath math="\text{cm}^3" />)</>,
+    rate: <>Laju (<InlineMath math="\text{cm}^3\text{ s}^{-1}" />)</>,
+  }}
+/>
+
+Jangan menghitung laju sesaat dengan membagi volume kumulatif oleh waktu, sebab itu hanya memberi laju rata-rata dari awal. Membagi model sama ke selang dua puluh detik memperjelas penurunan laju.
+
+<Chart
+  title={<>Laju Reaksi Rata-Rata per Selang Dua Puluh Detik</>}
+  bars="apart"
+  categories={["0 ke 20 s", "20 ke 40 s", "40 ke 60 s", "60 ke 80 s", "80 ke 100 s"]}
+  series={[
+    {
+      label: "Laju rata-rata (cm³/s)",
+      mark: "bar",
+      values: [
+        (50 * (1 - Math.exp(-20 / 25)) - 50 * (1 - Math.exp(0))) / 20,
+        (50 * (1 - Math.exp(-40 / 25)) - 50 * (1 - Math.exp(-20 / 25))) / 20,
+        (50 * (1 - Math.exp(-60 / 25)) - 50 * (1 - Math.exp(-40 / 25))) / 20,
+        (50 * (1 - Math.exp(-80 / 25)) - 50 * (1 - Math.exp(-60 / 25))) / 20,
+        (50 * (1 - Math.exp(-100 / 25)) - 50 * (1 - Math.exp(-80 / 25))) / 20,
+      ],
+    },
+  ]}
+  valueLabel="Laju rata-rata (cm³/s)"
+  description={
+    <>
+      Laju rata-rata turun konsisten dari{" "}
+      <InlineMath math="1{,}38\text{ cm}^3\text{ s}^{-1}" /> menuju{" "}
+      <InlineMath math="0{,}06\text{ cm}^3\text{ s}^{-1}" /> seiring menipisnya
+      konsentrasi.
+    </>
+  }
+/>
+
+Setiap batang menyusut karena jumlah ion asam per sentimeter kubik terus berkurang seiring jalannya reaksi menuju selesai.
+
+Untuk reaksi yang sama, laju rerata pada menit pertama karena itu selalu lebih besar daripada laju rerata pada menit kedua, dan begitu seterusnya sampai reaksi berhenti.
+
+## Menggambar Garis Singgung
+
+Laju sesaat adalah **gradien garis singgung**, yaitu garis lurus yang menyentuh kurva di satu titik tanpa memotongnya. Makin curam garis singgungnya, makin cepat reaksi berlangsung pada saat itu.
+
+### Tiga Langkah
+
+Pertama, tempelkan penggaris pada kurva di waktu yang dipilih sehingga **menyentuh tanpa memotong**. Lalu perpanjang garisnya dan pilih dua titik yang berjauhan. Terakhir, bagi perubahan volume di antara keduanya dengan perubahan waktu. Titik yang berjauhan membuat kesalahan pembacaan kecil tetap kecil dibandingkan perubahan yang dibagi.
+
+### Contoh Garis Singgung
+
+Garis singgung yang digambar pada <InlineMath math="t = 20\text{ s}" /> melewati <InlineMath math="(0;\ 10)" /> dan <InlineMath math="(40;\ 50)" />, dengan volume dalam <InlineMath math="\text{cm}^3" />. Gradiennya memberikan **laju pada saat itu**:
+
+<BlockMath math="\text{Laju} = \frac{50 - 10}{40 - 0} = 1{,}0\text{ cm}^3\text{ s}^{-1}" />
+
+Garis singgung pada <InlineMath math="t = 60\text{ s}" /> di kurva yang sama jauh lebih landai, karena saat itu sebagian besar asam sudah terpakai.
+
+## Membandingkan Dua Kurva
+
+Jika satu perubahan mempercepat reaksi, kurvanya **naik lebih curam** di awal tetapi mendatar pada ketinggian akhir yang sama, karena jumlah pereaksi pembatas tidak berubah.
+
+Mengurangi massa keping marmer menjadi setengahnya, saat keping marmer menjadi pereaksi pembatas, berdampak sebaliknya: kurva baru kurang curam dan mendatar pada setengah volume akhir.
+
+Menaikkan suhu, memakai serbuk sebagai ganti keping, atau menambahkan katalis semuanya menghasilkan kurva jenis pertama yang lebih curam, sedangkan mengubah jumlah pereaksi pembatas mengubah tinggi akhirnya.
+
+> Kemiringan kurva hasil reaksi adalah lajunya, dan ketinggian tempat kurva mendatar adalah jumlah total hasil.

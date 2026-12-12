@@ -1,8 +1,50 @@
-# Hambatan dari panjang dan luas penampang
+# Diketahui
 
-Hambatan kawat sebanding dengan panjang dan berbanding terbalik dengan luas penampang, <InlineMath math="R\propto\dfrac{l}{A}" />. Luas penampang sebanding dengan **kuadrat diameter**, jadi diameter dua kali membuat luas empat kali.
+Seutas kawat nikrom dihubungkan ke sumber dengan **beda potensial tetap**. Kawat itu diganti kawat nikrom yang **panjangnya dua kali dan diameternya juga dua kali**. Suhu kawat tidak berubah.
 
-Ubah panjang dan diameter di lab. Hambatan naik dengan panjang dan turun dengan luas, yang sebanding dengan kuadrat diameter.
+# Ditanyakan
+
+Perbandingan daya yang dilepaskan kawat kedua dengan daya yang dilepaskan kawat pertama.
+
+# Penyelesaian
+
+Air mengalir lebih mudah lewat selang yang pendek dan lebar daripada selang yang panjang dan sempit. Panjang dua kali membuat jalurnya lebih sulit, tetapi lebar dua kali **membuka ruang empat kali lipat**, sehingga kawat baru justru menjadi jalur yang lebih mudah bagi muatan.
+
+> Pada beda potensial tetap, daya berbanding terbalik dengan hambatan, jadi kawat yang hambatannya lebih kecil melepaskan daya lebih besar.
+
+## Hambatan kawat baru
+
+Hambatan sebanding dengan panjang dan berbanding terbalik dengan luas penampang. Luas penampang bertambah sesuai **kuadrat diameter**, jadi diameter dua kali memberi luas empat kali.
+
+<BlockMath math="\begin{aligned}
+R&=\frac{\rho l}{A},\quad A=\frac{\pi d^2}{4}\\
+\frac{R_2}{R_1}&=\frac{l_2}{l_1}\times\left(\frac{d_1}{d_2}\right)^2=2\times\frac14=\frac12
+\end{aligned}" />
+
+Hambatan kawat kedua setengah dari hambatan kawat pertama.
+
+## Daya pada beda potensial tetap
+
+Sumber menjaga <InlineMath math="V" /> tetap sama, jadi bandingkan daya dengan **rumus yang memakai tegangan dan hambatan**.
+
+<BlockMath math="\frac{P_2}{P_1}=\frac{V^2/R_2}{V^2/R_1}=\frac{R_1}{R_2}=2" />
+
+Diagram di bawah menunjukkan tiap besaran kawat kedua sebagai kelipatan kawat pertama. Baca batangnya dari kiri ke kanan sebagai rantai alasan.
+
+<Chart
+  title={<>Kawat kedua dibandingkan dengan kawat pertama</>}
+  description={<>Diagram batang kawat kedua sebagai kelipatan kawat pertama: panjang <InlineMath math="2" />, luas penampang <InlineMath math="4" />, hambatan <InlineMath math="0{,}5" />, dan daya <InlineMath math="2" />, pada beda potensial yang sama.</>}
+  bars="apart"
+  categories={["Panjang", "Luas penampang", "Hambatan", "Daya"]}
+  series={[
+    { label: "Kawat kedua", mark: "bar", values: [2, 4, 0.5, 2] },
+  ]}
+  valueLabel="Kali kawat pertama"
+/>
+
+Panjang dua kali dan luas empat kali bergabung menjadi hambatan setengahnya, dan **hambatan setengahnya memberi daya dua kali**.
+
+Ubah panjang dan diameter kawat kedua di lab berikut dan perhatikan perbandingan hambatan dan perbandingan daya.
 
 <WireResistanceLab
   title={<>Kawat nikrom yang lebih panjang dan tebal</>}
@@ -20,28 +62,14 @@ Ubah panjang dan diameter di lab. Hambatan naik dengan panjang dan turun dengan 
   lengthRatio={2}
 />
 
-<BlockMath math="\begin{aligned}
-\frac{R_2}{R_1}&=\frac{l_2}{l_1}\cdot\frac{A_1}{A_2}=2\times\frac14=\frac12\\
-\frac{P_2}{P_1}&=\frac{V^2/R_2}{V^2/R_1}=\frac{R_1}{R_2}=2
-\end{aligned}" />
+Saat panjang dan diameter sama-sama dua kali kawat pertama, perbandingan daya menjadi <InlineMath math="2" />. Jika hanya panjangnya yang digandakan, daya justru menjadi setengahnya.
 
-Lacak tiap faktor sebagai kelipatan kawat pertama. Panjang dua kali menggandakan hambatan, luas empat kali membuatnya seperempat, dan daya mengikuti kebalikan hambatan.
+## Hanya memperhitungkan satu faktor
 
-<Chart
-  title={<>Kawat kedua dibandingkan dengan kawat pertama</>}
-  description={<>Diagram batang kawat kedua sebagai kelipatan kawat pertama: panjang <InlineMath math="2" />, luas penampang <InlineMath math="4" />, hambatan <InlineMath math="0{,}5" />, dan daya <InlineMath math="2" />, pada beda potensial yang sama.</>}
-  bars="apart"
-  categories={["Panjang", "Luas penampang", "Hambatan", "Daya"]}
-  series={[
-    { label: "Kawat kedua", mark: "bar", values: [2, 4, 0.5, 2] },
-  ]}
-  valueLabel="Kali kawat pertama"
-/>
+- Daya yang sama menganggap luas hanya ikut dua kali saat diameter digandakan, padahal luas sebanding dengan **kuadrat diameter**.
+- Daya setengah memakai <InlineMath math="P=I^2R" /> seolah-olah arusnya tetap, padahal yang tetap adalah beda potensial.
+- Daya empat kali hanya memperhitungkan luas yang lebih besar dan lupa bahwa panjang dua kali menggandakan hambatan.
 
-Tegangannya tetap, jadi daya berbanding terbalik dengan hambatan, <InlineMath math="P=\dfrac{V^2}{R}" />. Hambatan menjadi setengahnya, maka daya menjadi dua kali. Jadi, kawat kedua melepaskan daya dua kali daya kawat pertama.
+# Jawaban
 
-# Mengapa pilihan lain salah
-
-- Sama menganggap luas ikut dua kali, padahal luas sebanding dengan **kuadrat diameter**.
-- Setengah memakai <InlineMath math="P=I^2R" /> seolah-olah arusnya tetap, padahal yang tetap adalah tegangan.
-- Empat kali hanya memperhitungkan luas penampang dan melupakan panjang yang dua kali.
+Kawat kedua melepaskan **daya dua kali daya kawat pertama**.

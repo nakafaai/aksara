@@ -1,6 +1,37 @@
-# Das Etikett in Energie umrechnen, dann durch die beim Akku ankommende Leistung teilen
+# Gegeben
 
-Das Etikett nennt eine **Ladung**: <InlineMath math="4{,}0" /> A h sind <InlineMath math="4{,}0 \times 3600 = 14\,400" /> C. Bei <InlineMath math="3{,}85" /> V speichert das <InlineMath math="14\,400 \times 3{,}85 = 55\,400" /> J, etwa <InlineMath math="55" /> kJ.
+Ein Handyakku trägt die Aufschrift <InlineMath math="4000\text{ mA h}" /> bei <InlineMath math="3{,}85\text{ V}" />. Ein Schnellladegerät nimmt auf seiner Netzseite <InlineMath math="2{,}0\text{ A}" /> bei <InlineMath math="9{,}0\text{ V}" /> auf und **gibt <InlineMath math="85\%" /> dieser Leistung an den Akku weiter**. Die Ladeleistung bleibt konstant.
+
+# Gesucht
+
+Die im vollen Akku gespeicherte Energie, die Dauer einer vollen Ladung ab leer und die Wärme, die das Ladegerät dabei abgibt.
+
+# Lösung
+
+Ein Eimer, der über einen undichten Schlauch gefüllt wird, füllt sich langsamer, als der Wasserhahn liefert, und **das Leck ist ein Anteil dessen, was aus dem Hahn kommt**, nicht dessen, was im Eimer landet. Das Ladegerät ist der undichte Schlauch, der Akku der Eimer.
+
+> Eine Akkuangabe in Milliamperestunden ist eine Ladung, und erst mit der Akkuspannung multipliziert ergibt sie die gespeicherte Energie. Ein Wirkungsgradverlust ist ein Anteil der zugeführten Energie.
+
+## Die Energie im vollen Akku
+
+Die Angabe ist **eine Ladung, keine Energie**, also rechne sie in Coulomb um und multipliziere mit der Akkuspannung:
+
+<BlockMath math="\begin{aligned}
+Q &= 4{,}0\times3600=14\,400\text{ C}\\
+E &= QU=14\,400\times3{,}85=55\,440\text{ J}\approx55\text{ kJ}
+\end{aligned}" />
+
+## Die Ladedauer
+
+Nur die Leistung, die **tatsächlich beim Akku ankommt**, füllt ihn:
+
+<BlockMath math="\begin{aligned}
+P_{\text{ein}} &= 9{,}0\times2{,}0=18\text{ W}\\
+P_{\text{Akku}} &= 0{,}85\times18=15{,}3\text{ W}\\
+t &= \frac{55\,440}{15{,}3}=3620\text{ s}\approx1{,}0\text{ h}
+\end{aligned}" />
+
+Das Flussdiagramm unten führt den Energiezweig und den Leistungszweig zusammen. Folge beiden bis zum Kästchen, in dem sie sich treffen, denn die Zeit braucht aus jedem Zweig eine Zahl.
 
 <Mermaid
   title={<>Ladung mal Spannung, dann Energie durch Leistung</>}
@@ -8,18 +39,29 @@ Das Etikett nennt eine **Ladung**: <InlineMath math="4{,}0" /> A h sind <InlineM
   chart={`
     flowchart LR
       N0["Ladung 4,0 A h = 4,0 × 3600 = 14 400 C"] --> N1["Energie 14 400 × 3,85 = 55 kJ"]
-      N1 --> N4["t = 55 440 ÷ 15,3 = 3600 s ≈ 1,0 h"]
+      N1 --> N4["t = 55 440 ÷ 15,3 = 3620 s ≈ 1,0 h"]
       N2["Ladegerät 9,0 × 2,0 = 18 W"] --> N3["In den Akku 0,85 × 18 = 15,3 W"]
       N3 --> N4
   `}
 />
 
-Das Ladegerät nimmt <InlineMath math="9{,}0 \times 2{,}0 = 18" /> W auf, davon erreichen <InlineMath math="0{,}85 \times 18 = 15{,}3" /> W den Akku. Eine volle Ladung dauert <InlineMath math="55\,400 \div 15{,}3 = 3600" /> s, etwa <InlineMath math="1{,}0" /> h. Der Strom des Akkus selbst ist nicht <InlineMath math="2{,}0" /> A, weil die Spannung unterwegs umgesetzt wird.
+Die Zeit ergibt sich aus **gespeicherter Energie geteilt durch die Leistung in den Akku**, nicht aus dem Strom des Ladegeräts.
 
-**Wärme im Ladegerät**: In den <InlineMath math="3620" /> s nimmt das Ladegerät <InlineMath math="18 \times 3620 = 65\,200" /> J auf, und die <InlineMath math="15\%" />, die es nicht weitergibt, werden Wärme: <InlineMath math="0{,}15 \times 65\,200 = 9{,}8" /> kJ. Die <InlineMath math="15\%" /> beziehen sich auf das, was **hineingeht**, nicht auf das, was der Akku speichert.
+## Die Wärme im Ladegerät
 
-# Warum die anderen Antworten falsch sind
+In denselben <InlineMath math="3620\text{ s}" /> nimmt das Ladegerät mehr Energie auf, als der Akku speichert, und **die fehlenden <InlineMath math="15\%" /> der Zufuhr** werden zu Wärme:
 
-- Etwa <InlineMath math="2{,}0\text{ h}" /> teilt <InlineMath math="4000" /> mA h durch <InlineMath math="2{,}0" /> A, doch dieser Strom fließt bei <InlineMath math="9{,}0" /> V, nicht bei der **Akkuspannung**.
-- <InlineMath math="8{,}3\text{ kJ}" /> nimmt <InlineMath math="15\%" /> der gespeicherten Energie, doch der Verlust ist ein Anteil der aufgenommenen Energie.
+<BlockMath math="\begin{aligned}
+E_{\text{ein}} &= 18\times3620\approx65\,200\text{ J}\\
+H &= 0{,}15\times65\,200=9780\text{ J}\approx9{,}8\text{ kJ}
+\end{aligned}" />
+
+## Antworten mit Ladung statt Energie
+
+- Etwa <InlineMath math="2{,}0\text{ h}" /> teilt <InlineMath math="4000\text{ mA h}" /> durch <InlineMath math="2{,}0\text{ A}" />, doch dieser Strom fließt bei <InlineMath math="9{,}0\text{ V}" />, nicht bei **der Akkuspannung**.
+- <InlineMath math="8{,}3\text{ kJ}" /> nimmt <InlineMath math="15\%" /> der gespeicherten Energie, doch der Verlust ist ein Anteil der zugeführten Energie.
 - Etwa <InlineMath math="0{,}73\text{ h}" /> teilt die Ladeleistung durch <InlineMath math="0{,}85" />, als fügten die Verluste Leistung hinzu, statt sie abzuziehen.
+
+# Antwort
+
+Der volle Akku speichert **etwa <InlineMath math="55\text{ kJ}" />, eine volle Ladung dauert etwa <InlineMath math="1{,}0\text{ h}" />, und das Ladegerät gibt dabei etwa <InlineMath math="9{,}8\text{ kJ}" /> Wärme ab**.

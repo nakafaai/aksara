@@ -1,6 +1,20 @@
-The question asks for the cheapest way to buy exactly <InlineMath math="16" /> tickets. Keep two things apart: **the ticket prices depend on the ticket numbers**, while the discounts and the service fees depend on how you split the purchase into orders.
+# Given
 
-# Price of the sixteen tickets
+*Early bird* tickets cost <InlineMath math="\text{Rp}90{,}000" /> for ticket numbers <InlineMath math="1" /> to <InlineMath math="300" />, and regular tickets cost <InlineMath math="\text{Rp}150{,}000" />. Each complete group of <InlineMath math="5" /> tickets in one order gets a <InlineMath math="\text{Rp}90{,}000" /> discount, each order has a <InlineMath math="\text{Rp}25{,}000" /> service fee, and one order holds at most <InlineMath math="9" /> tickets.
+
+**After <InlineMath math="294" /> tickets have been sold, a community buys exactly <InlineMath math="16" /> tickets** in several consecutive orders.
+
+# Asked
+
+The lowest total cost for those <InlineMath math="16" /> tickets.
+
+# Solution
+
+> Adding an order only pays off as long as each new order brings a discount bigger than its service fee.
+
+Keep two things apart in this question. **The ticket prices depend on the ticket numbers**, while the discounts and service fees depend on how you split the purchase into orders. Work out the ticket prices first, then find the cheapest number of orders.
+
+## Price of the sixteen tickets
 
 <InlineMath math="294" /> tickets are already sold, so the community gets tickets <InlineMath math="295" /> to <InlineMath math="310" />. Tickets <InlineMath math="295" /> to <InlineMath math="300" /> are still early bird, which is <InlineMath math="300-294=6" /> tickets. The other <InlineMath math="16-6=10" /> tickets are at the regular price.
 
@@ -11,9 +25,9 @@ The question asks for the cheapest way to buy exactly <InlineMath math="16" /> t
 
 These ticket numbers stay the same however many orders you use. So **you can only save through the group discounts and the service fees**.
 
-# The cheapest number of orders
+## The cheapest number of orders
 
-One order holds at most <InlineMath math="9" /> tickets. Two complete groups need <InlineMath math="10" /> tickets, so **one order gets at most one discount**. That means the number of discounts can't be more than the number of orders, and it can't be more than <InlineMath math="\left\lfloor \frac{16}{5} \right\rfloor=3" /> either. Since <InlineMath math="16>9" />, you need at least two orders.
+One order holds at most <InlineMath math="9" /> tickets. Two complete groups need <InlineMath math="10" /> tickets, so **one order gets at most one discount**. That means the number of discounts can't be more than the number of orders, and it can't be more than <InlineMath math="3" /> either, the number of complete groups that fit in <InlineMath math="16" /> tickets. Since <InlineMath math="16>9" />, you need at least two orders.
 
 | Orders | Example split | Discounts | Service fees | Change in cost |
 | :---: | :---: | :---: | :---: | :---: |
@@ -44,11 +58,13 @@ Compare the total cost for each number of orders. **The bar drops from two to th
 
 Check the limits: every order has at most <InlineMath math="9" /> tickets, and every order holds one complete group. All the rules are met.
 
-# Why the other options are wrong
+## Traps with the number of orders and ticket numbers
 
 - <InlineMath math="\text{Rp}1{,}910{,}000" /> uses as few orders as possible, two orders with two discounts. **Fewer orders isn't always cheaper**.
 - <InlineMath math="\text{Rp}1{,}820{,}000" /> counts three discounts from <InlineMath math="\left\lfloor \frac{16}{5} \right\rfloor" /> but only two orders. With two orders, each order fits only one complete group.
 - <InlineMath math="\text{Rp}1{,}785{,}000" /> counts seven early-bird tickets, as if ticket <InlineMath math="294" /> were part of the purchase. That ticket is already sold, so only six are left.
 - <InlineMath math="\text{Rp}2{,}205{,}000" /> charges every ticket at the regular price and forgets that six early-bird tickets are still available.
 
-So the lowest total cost is <InlineMath math="\text{Rp}1{,}845{,}000" />.
+# Answer
+
+**The lowest total cost is <InlineMath math="\text{Rp}1{,}845{,}000" />**, using three orders, for example <InlineMath math="5" />, <InlineMath math="5" />, and <InlineMath math="6" /> tickets, which earn three group discounts.

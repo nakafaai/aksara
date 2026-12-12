@@ -1,6 +1,47 @@
-# Den Innendruck bestimmen, dann den Druckunterschied am Kolben
+# Gegeben
 
-Bei fester Temperatur gilt <InlineMath math="100 \times 20 = p \times 50" />, innen also <InlineMath math="p = 40" /> kPa. Die Atmosphäre drückt weiter von außen, die nötige Kraft kommt also aus dem **Unterschied**: <InlineMath math="(100 - 40) \times 10^3 \times 2{,}0 \times 10^{-4} = 12" /> N.
+Eine Spritze enthält <InlineMath math="20\text{ cm}^3" /> Luft bei Atmosphärendruck, <InlineMath math="100\text{ kPa}" />, und ihre Düse wird verschlossen. Der Kolben mit der Fläche <InlineMath math="2{,}0\text{ cm}^2" /> wird langsam **bei konstanter Temperatur** herausgezogen, bis die Luft <InlineMath math="50\text{ cm}^3" /> füllt. Auf einem Berg wird die Spritze **beim dortigen Luftdruck von <InlineMath math="70\text{ kPa}" /> gefüllt und verschlossen**, und Reibung wird vernachlässigt.
+
+# Gesucht
+
+Die Kraft, die den Kolben bei <InlineMath math="50\text{ cm}^3" /> hält, auf Meereshöhe und auf dem Berg.
+
+# Lösung
+
+Zieh den Kolben einer verschlossenen Spritze heraus und lass los: Er **schnellt zurück**. Die verdünnte Luft innen drückt schwächer nach außen, als die Atmosphäre nach innen drückt, und deine Hand muss den Unterschied aufbringen. Dieser Unterschied, nicht einer der beiden Drücke allein, legt die Haltekraft fest.
+
+> Die Haltekraft ist der Unterschied zwischen Außen- und Innendruck mal der Kolbenfläche. Ändern sich beide Drücke gemeinsam, ändert sich die Kraft mit.
+
+## Der Innendruck auf Meereshöhe
+
+Bei konstanter Temperatur verbindet **das Gesetz von Boyle und Mariotte** die beiden Zustände der eingeschlossenen Luft:
+
+<BlockMath math="\begin{aligned}
+p_1V_1 &= p_2V_2\\
+100\times20 &= p_2\times50\\
+p_2 &= 40\text{ kPa}
+\end{aligned}" />
+
+## Die Haltekraft auf Meereshöhe
+
+Die Atmosphäre drückt weiter von außen, also bringt die Hand nur **den Druckunterschied mal der Fläche** auf:
+
+<BlockMath math="\begin{aligned}
+F &= (p_{\text{außen}}-p_{\text{innen}})A\\
+&= (100-40)\times10^3\times2{,}0\times10^{-4}\\
+&= 12\text{ N}
+\end{aligned}" />
+
+## Derselbe Zug auf dem Berg
+
+Die eingeschlossene Luft beginnt jetzt bei <InlineMath math="70\text{ kPa}" />, und auch außen drücken **nur <InlineMath math="70\text{ kPa}" />**:
+
+<BlockMath math="\begin{aligned}
+p_2 &= \frac{70\times20}{50}=28\text{ kPa}\\
+F &= (70-28)\times10^3\times2{,}0\times10^{-4}=8{,}4\text{ N}
+\end{aligned}" />
+
+Das Flussdiagramm unten stellt beide Rechnungen nebeneinander. Vergleiche zuerst die Innendrücke, dann die Druckunterschiede.
 
 <Mermaid
   title={<>Die Außenluft drückt den Kolben zurück</>}
@@ -12,10 +53,14 @@ Bei fester Temperatur gilt <InlineMath math="100 \times 20 = p \times 50" />, in
   `}
 />
 
-Auf dem Berg beginnt die Luft bei <InlineMath math="70" /> kPa und sinkt auf <InlineMath math="28" /> kPa, während außen nur <InlineMath math="70" /> kPa drücken: <InlineMath math="(70 - 28) \times 10^3 \times 2{,}0 \times 10^{-4} = 8{,}4" /> N. Beide Drücke skalieren mit demselben Faktor, also auch die Kraft.
+Auf dem Berg betragen beide Drücke das <InlineMath math="0{,}70" />-Fache der Werte auf Meereshöhe, also **schrumpfen Druckunterschied und Kraft um denselben Faktor**.
 
-# Warum die anderen Antworten falsch sind
+## Antworten mit nur einem Druck
 
-- Dieselben <InlineMath math="12\text{ N}" /> auf dem Berg vergessen, dass dort **beide** Drücke, außen und innen, niedriger sind.
-- <InlineMath math="8{,}0\text{ N}" /> nimmt nur den Innendruck, doch die Außenluft drückt den Kolben zurück.
-- <InlineMath math="20\text{ N}" /> nimmt nur die Atmosphäre außen und vergisst, dass die Luft innen weiter nach außen drückt.
+- Dieselben <InlineMath math="12\text{ N}" /> auf dem Berg übersehen, dass dort **Innen- und Außendruck** beide niedriger sind.
+- <InlineMath math="8{,}0\text{ N}" /> und <InlineMath math="5{,}6\text{ N}" /> nehmen nur den Innendruck, doch die Außenluft drückt den Kolben zurück.
+- <InlineMath math="20\text{ N}" /> und <InlineMath math="14\text{ N}" /> nehmen nur die Atmosphäre außen und vergessen, dass die Luft innen weiter nach außen drückt.
+
+# Antwort
+
+Um den Kolben bei <InlineMath math="50\text{ cm}^3" /> zu halten, braucht es **<InlineMath math="12\text{ N}" /> auf Meereshöhe und <InlineMath math="8{,}4\text{ N}" /> auf dem Berg**.

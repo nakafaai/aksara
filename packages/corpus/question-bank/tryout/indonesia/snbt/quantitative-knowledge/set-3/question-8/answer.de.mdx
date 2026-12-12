@@ -1,6 +1,21 @@
+# Gegeben
+
+Die Zahl <InlineMath math="n" /> ist **eine ganze Zahl**, und gefragt ist, ob <InlineMath math="n" /> ungerade ist. Zwei Aussagen sind gegeben.
+
+- Aussage (1) besagt, dass <InlineMath math="n^2+3n" /> **durch <InlineMath math="4" /> teilbar ist**.
+- Aussage (2) besagt, dass <InlineMath math="n^2+n+2" /> **durch <InlineMath math="4" /> teilbar ist**.
+
+# Gesucht
+
+Welche Aussagen, allein oder zusammen, genügen, um zu entscheiden, ob <InlineMath math="n" /> ungerade ist.
+
+# Lösung
+
+> Ein gerades und ein ungerades Beispiel, die beide eine Aussage erfüllen, genügen schon als Beweis, dass diese Aussage nicht ausreicht.
+
 Eine Aussage reicht aus, wenn sie **eine einzige Antwort erzwingt**, also sicher ungerade oder sicher gerade. Beide Aussagen handeln von der Teilbarkeit durch <InlineMath math="4" />, also prüfst du <InlineMath math="n" /> nach seinem Rest bei Division durch <InlineMath math="4" />.
 
-# Warum vier Reste genügen
+## Warum vier Reste genügen
 
 Ersetzt du <InlineMath math="n" /> durch <InlineMath math="n+4" />, ändern sich beide Terme um ein Vielfaches von <InlineMath math="4" />.
 
@@ -18,17 +33,17 @@ Ob ein Term durch <InlineMath math="4" /> teilbar ist, **hängt also nur vom Res
 | <InlineMath math="n^2+n+2" /> | <InlineMath math="2" /> | <InlineMath math="4" /> | <InlineMath math="8" /> | <InlineMath math="14" /> |
 | Durch <InlineMath math="4" /> teilbar? | nein | ja | ja | nein |
 
-# Erste Aussage allein
+## Erste Aussage allein
 
 Aussage (1) gilt für den Rest <InlineMath math="0" /> und den Rest <InlineMath math="1" />, also **kann <InlineMath math="n" /> gerade oder ungerade sein**. Für <InlineMath math="n=4" /> ist <InlineMath math="16+12=28" /> durch <InlineMath math="4" /> teilbar, und <InlineMath math="n" /> ist gerade. Für <InlineMath math="n=1" /> ist <InlineMath math="1+3=4" /> durch <InlineMath math="4" /> teilbar, und <InlineMath math="n" /> ist ungerade. Aussage (1) allein reicht nicht aus.
 
-# Zweite Aussage allein
+## Zweite Aussage allein
 
-Aussage (2) gilt für den Rest <InlineMath math="1" /> und den Rest <InlineMath math="2" />, also **bleiben wieder beide Antworten möglich**. Für <InlineMath math="n=2" /> ist <InlineMath math="4+2+2=8" /> durch <InlineMath math="4" /> teilbar, und <InlineMath math="n" /> ist gerade. Für <InlineMath math="n=1" /> ist <InlineMath math="1+1+2=4" /> durch <InlineMath math="4" /> teilbar, und <InlineMath math="n" /> ist ungerade. Aussage (2) allein reicht nicht aus.
+Aussage (2) gilt für den Rest <InlineMath math="1" /> und den Rest <InlineMath math="2" />, also **bleiben wieder beide Antworten möglich**. Für <InlineMath math="n=2" /> hat <InlineMath math="n^2+n+2" /> den Wert <InlineMath math="8" />, der ist durch <InlineMath math="4" /> teilbar, und <InlineMath math="n" /> ist gerade. Für <InlineMath math="n=1" /> ist der Wert <InlineMath math="4" /> durch <InlineMath math="4" /> teilbar, und <InlineMath math="n" /> ist ungerade. Aussage (2) allein reicht nicht aus.
 
-# Beide Aussagen zusammen
+## Beide Aussagen zusammen
 
-Der einzige Rest, der beide erfüllt, ist <InlineMath math="1" />. Also gilt <InlineMath math="n=4m+1" /> für eine ganze Zahl <InlineMath math="m" />, und **<InlineMath math="n" /> ist sicher ungerade**. Zum Beispiel sind für <InlineMath math="n=5" /> die Werte <InlineMath math="25+15=40" /> und <InlineMath math="25+5+2=32" /> beide durch <InlineMath math="4" /> teilbar, und <InlineMath math="5" /> ist tatsächlich ungerade.
+Der einzige Rest, der beide erfüllt, ist <InlineMath math="1" />. Also gilt <InlineMath math="n=4m+1" /> für eine ganze Zahl <InlineMath math="m" />, und **<InlineMath math="n" /> ist sicher ungerade**. Zum Beispiel liefert <InlineMath math="n=5" /> den Wert <InlineMath math="40" /> für Aussage (1) und <InlineMath math="32" /> für Aussage (2), beide durch <InlineMath math="4" /> teilbar, und <InlineMath math="5" /> ist tatsächlich ungerade.
 
 Das Diagramm fasst beide Tabellen zusammen. Jede Aussage lässt zwei Reste zu, aber **gemeinsam bleibt nur ein Rest**, nämlich <InlineMath math="1" />.
 
@@ -43,6 +58,17 @@ Das Diagramm fasst beide Tabellen zusammen. Jede Aussage lässt zwei Reste zu, a
     T --> Y["n = 4m + 1, sicher ungerade"]`}
 />
 
-Die Wahl "Aussage (1) allein reicht" entsteht meist aus der Annahme, <InlineMath math="n(n+3)" /> sei nur für gerade <InlineMath math="n" /> durch <InlineMath math="4" /> teilbar, doch <InlineMath math="n=1" /> klappt auch. Die Wahl "keine der Aussagen reicht" entsteht, wenn du nicht prüfst, wo sich die beiden Restmengen überschneiden.
+Die gestrichelten Pfeile im Diagramm zeigen, dass jede Aussage für sich noch in gerade oder ungerade verzweigt. Nur der Weg über **den gemeinsamen Rest <InlineMath math="1" />** endet bei einer einzigen Antwort.
 
-Beide Aussagen zusammen reichen also aus, um zu zeigen, dass <InlineMath math="n" /> ungerade ist, eine allein aber nicht.
+## Die falschen Wahlen
+
+Jede falsche Wahl **schätzt die Reichweite einer Aussage zu eng ein** oder vergisst, die Überschneidung zu prüfen.
+
+- Die Wahl "Aussage (1) allein reicht" entsteht aus der Annahme, <InlineMath math="n(n+3)" /> sei nur für gerade <InlineMath math="n" /> durch <InlineMath math="4" /> teilbar, doch <InlineMath math="n=1" /> klappt auch.
+- Die Wahl "Aussage (2) allein reicht" entsteht aus der Annahme, <InlineMath math="n(n+1)+2" /> sei nur für ungerade <InlineMath math="n" /> ein Vielfaches von <InlineMath math="4" />, doch <InlineMath math="n=2" /> liefert <InlineMath math="8" />.
+- Die Wahl "jede Aussage allein reicht" verbindet beide falschen Annahmen.
+- Die Wahl "keine der Aussagen reicht" entsteht, wenn du nicht prüfst, wo sich die beiden Restmengen überschneiden.
+
+# Antwort
+
+**Beide Aussagen zusammen reichen aus, weil nur der Rest <InlineMath math="1" /> bei Division durch <InlineMath math="4" /> übrig bleibt und <InlineMath math="n" /> damit ungerade ist, jede Aussage allein reicht aber nicht**.

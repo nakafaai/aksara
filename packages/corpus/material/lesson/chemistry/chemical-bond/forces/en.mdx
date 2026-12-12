@@ -1,0 +1,139 @@
+export const metadata = {
+  title: "Hydrogen Bonds and Metallic Bonds",
+  description:
+    "Separate bonds inside molecules from forces between them, explain why water boils so high through hydrogen bonds, and model metallic bonding as a sea of electrons.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Chemical Bond",
+};
+
+## Forces between Molecules
+
+Covalent bonds hold atoms together **inside** a molecule, while separate molecules attract each other through much weaker **intermolecular forces**. Boiling water pulls whole <InlineMath math="\mathrm{H_2O}" /> molecules away from one another without breaking a single <InlineMath math="\mathrm{O{-}H}" /> bond, which is why steam is still water.
+
+The weakest of these attractions are **van der Waals forces**, which act between all molecules. They grow stronger as molecules get larger and carry more electrons, so the boiling points of the halogens climb down Group 17:
+
+| Halogen | Relative molecular mass | Boiling point |
+| :--- | :--- | :--- |
+| Fluorine, <InlineMath math="\mathrm{F_2}" /> | <InlineMath math="38" /> | <InlineMath math="-188^\circ\text{C}" /> |
+| Chlorine, <InlineMath math="\mathrm{Cl_2}" /> | <InlineMath math="71" /> | <InlineMath math="-34^\circ\text{C}" /> |
+| Bromine, <InlineMath math="\mathrm{Br_2}" /> | <InlineMath math="160" /> | <InlineMath math="59^\circ\text{C}" /> |
+| Iodine, <InlineMath math="\mathrm{I_2}" /> | <InlineMath math="254" /> | <InlineMath math="184^\circ\text{C}" /> |
+
+At room temperature that trend turns two gases into a liquid and then a solid, even though every halogen molecule holds the same single covalent bond.
+
+> Melting or boiling a simple molecular substance overcomes the forces between its molecules and leaves the covalent bonds inside each molecule intact.
+
+## Hydrogen Bonds
+
+Some molecules attract each other far more strongly than their size predicts. The extra pull is a **hydrogen bond**, the strongest kind of attraction between molecules and the reason water is a liquid at room temperature.
+
+### Which Molecules Qualify
+
+A **hydrogen bond** is the intermolecular attraction between a hydrogen atom bonded to **nitrogen, oxygen, or fluorine** and a lone pair on nitrogen, oxygen, or fluorine in another molecule.
+
+Be careful not to call a bond between two hydrogen atoms a hydrogen bond. The molecule <InlineMath math="\mathrm{H_2}" /> contains an ordinary covalent bond, whereas a hydrogen bond requires a strongly electronegative atom pulling bonding electrons away from hydrogen so the hydrogen end turns slightly positive.
+
+### Higher Boiling Points
+
+Hydrogen bonds lift boiling points sharply. In each pair below, the left molecule forms hydrogen bonds while the right molecule from the same group does not.
+
+<Chart
+  title={<>Boiling Points with and without Hydrogen Bonds</>}
+  bars="apart"
+  categories={["Water and hydrogen sulfide", "Ammonia and phosphine", "Hydrogen fluoride and hydrogen chloride"]}
+  series={[
+    { label: "Has hydrogen bonds", mark: "bar", values: [100, -33, 20] },
+    { label: "No hydrogen bonds", mark: "bar", values: [-60, -88, -85] },
+  ]}
+  valueLabel="Boiling point (°C)"
+  description={
+    <>
+      Water <InlineMath math="100^\circ\text{C}" /> against hydrogen sulfide{" "}
+      <InlineMath math="-60^\circ\text{C}" />, ammonia{" "}
+      <InlineMath math="-33^\circ\text{C}" /> against phosphine{" "}
+      <InlineMath math="-88^\circ\text{C}" />, and hydrogen fluoride{" "}
+      <InlineMath math="20^\circ\text{C}" /> against hydrogen chloride{" "}
+      <InlineMath math="-85^\circ\text{C}" />.
+    </>
+  }
+/>
+
+Hydrogen sulfide molecules are heavier than water molecules, yet hydrogen sulfide boils <InlineMath math="160^\circ\text{C}" /> lower. Sulfur is not electronegative enough to form hydrogen bonds, so <InlineMath math="\mathrm{H_2S}" /> molecules are held only by weak van der Waals forces. Water molecules cling together through **hydrogen bonds**, demanding far more heat energy to separate.
+
+Subtracting the two boiling points measures **how much the hydrogen bonds add**:
+
+<BlockMath math="100^\circ\text{C} - (-60^\circ\text{C}) = 160^\circ\text{C}" />
+
+## Metallic Bonds
+
+In a metal, every atom releases its valence electrons into a mobile pool. Those electrons are **delocalised**, meaning they move freely throughout the entire lattice as a sea of electrons. A **metallic bond** is the electrostatic attraction between that sea of delocalised electrons and the positively charged metal cations.
+
+Move the drift slider below to watch the delocalised electrons stream towards the positive terminal under a voltage while the metal cations stay anchored in rows.
+
+<MathVisual
+  title={<>Free Electrons in a Metal Lattice</>}
+  description={
+    <>
+      Blue points mark fixed positive metal ions, and orange points mark
+      delocalised electrons. Slider <InlineMath math="s" /> shifts the electrons
+      towards the positive terminal.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10 }, y: { min: 0, max: 5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "s", min: 0, max: 1.4, value: 0, step: 0.05, label: "s" },
+    ],
+    objects: [
+      { id: "ion-1", kind: "point", appearance: "primary", at: { x: 1, y: 1 } },
+      { id: "ion-2", kind: "point", appearance: "primary", at: { x: 3, y: 1 } },
+      { id: "ion-3", kind: "point", appearance: "primary", at: { x: 5, y: 1 } },
+      { id: "ion-4", kind: "point", appearance: "primary", at: { x: 7, y: 1 } },
+      { id: "ion-5", kind: "point", appearance: "primary", at: { x: 9, y: 1 } },
+      { id: "ion-6", kind: "point", appearance: "primary", at: { x: 1, y: 3 } },
+      { id: "ion-7", kind: "point", appearance: "primary", at: { x: 3, y: 3 } },
+      { id: "ion-8", kind: "point", appearance: "primary", at: { x: 5, y: 3 } },
+      { id: "ion-9", kind: "point", appearance: "primary", at: { x: 7, y: 3 } },
+      { id: "ion-10", kind: "point", appearance: "primary", at: { x: 9, y: 3 } },
+      { id: "electron-1", kind: "marker", x: "0.4 + s", y: "2", appearance: "warning" },
+      { id: "electron-2", kind: "marker", x: "2.4 + s", y: "2", appearance: "warning" },
+      { id: "electron-3", kind: "marker", x: "4.4 + s", y: "2", appearance: "warning" },
+      { id: "electron-4", kind: "marker", x: "6.4 + s", y: "2", appearance: "warning" },
+      { id: "electron-5", kind: "marker", x: "1.6 + s", y: "4", appearance: "warning" },
+      { id: "electron-6", kind: "marker", x: "3.6 + s", y: "4", appearance: "warning" },
+      { id: "electron-7", kind: "marker", x: "5.6 + s", y: "4", appearance: "warning" },
+      { id: "electron-8", kind: "marker", x: "7.6 + s", y: "4", appearance: "warning" },
+      { id: "flow", kind: "vector", appearance: "reference", from: { x: 3, y: 0.3 }, to: { x: 7, y: 0.3 } },
+    ],
+    labels: [
+      { key: "ion", objectId: "ion-1", at: { x: 1, y: 1 }, placement: "below" },
+      { key: "electron", objectId: "electron-1", at: { x: "0.4 + s", y: "2" }, placement: "above" },
+      { key: "flow", objectId: "flow", at: { x: 7, y: 0.3 }, placement: "right" },
+    ],
+  }}
+  labels={{
+    s: <>Electron drift <InlineMath math="s" /></>,
+    ion: <InlineMath math="\mathrm{M^+}" />,
+    electron: <InlineMath math="e^-" />,
+    flow: <>Electron flow direction</>,
+  }}
+/>
+
+That mobile electron sea explains malleability and heat conduction as well. Layers of cations can slide past one another under a hammer without shattering the lattice, because the sea of electrons keeps binding the shifted layers together. Free electrons also transfer kinetic energy rapidly from a hot end to a cold end.
+
+## Stronger Metallic Bonds
+
+The strength of a metallic bond depends on **how many electrons each atom adds to the sea** and on the charge of the cations left behind. Sodium gives one electron per atom, magnesium two, and aluminium three, so the attraction holding the lattice together grows across the third period:
+
+| Metal | Delocalised electrons per atom | Cation | Melting point | Boiling point |
+| :--- | :--- | :--- | :--- | :--- |
+| Sodium | <InlineMath math="1" /> | <InlineMath math="\mathrm{Na^+}" /> | <InlineMath math="98^\circ\text{C}" /> | <InlineMath math="883^\circ\text{C}" /> |
+| Magnesium | <InlineMath math="2" /> | <InlineMath math="\mathrm{Mg^{2+}}" /> | <InlineMath math="650^\circ\text{C}" /> | <InlineMath math="1090^\circ\text{C}" /> |
+| Aluminium | <InlineMath math="3" /> | <InlineMath math="\mathrm{Al^{3+}}" /> | <InlineMath math="660^\circ\text{C}" /> | <InlineMath math="2519^\circ\text{C}" /> |
+
+Boiling points show the trend most clearly because boiling must separate the atoms completely, whereas melting only loosens the lattice. Aluminium boils more than <InlineMath math="1600^\circ\text{C}" /> higher than sodium:
+
+<BlockMath math="2519^\circ\text{C} - 883^\circ\text{C} = 1636^\circ\text{C}" />

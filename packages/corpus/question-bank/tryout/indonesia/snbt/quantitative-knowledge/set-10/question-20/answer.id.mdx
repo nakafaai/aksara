@@ -1,6 +1,20 @@
+# Diketahui
+
+Ada <InlineMath math="30" /> titik yang ditandai, yaitu semua titik bulat <InlineMath math="(x,y)" /> dengan <InlineMath math="0\le x\le5" /> dan <InlineMath math="0\le y\le4" />, sehingga titik-titiknya membentuk <InlineMath math="6" /> kolom dan <InlineMath math="5" /> baris.
+
+Sebuah persegi dihitung jika keempat titik sudutnya titik yang ditandai, dan **sisinya tidak harus sejajar sumbu**.
+
+# Ditanyakan
+
+Banyak persegi yang keempat titik sudutnya berada di antara <InlineMath math="30" /> titik itu.
+
+# Penyelesaian
+
+> Setiap persegi miring tersimpan di dalam tepat satu kotak tegak yang menyentuh keempat titik sudutnya. Menghitung kotak tegak lalu mengalikannya dengan banyak persegi di dalamnya menangkap semua persegi tanpa ada yang terhitung dua kali.
+
 Kamu perlu menghitung semua persegi yang keempat titik sudutnya titik yang ditandai, **termasuk persegi yang miring**. Rencananya, kelompokkan persegi menurut kotak tegak terkecil yang memuatnya, hitung banyak persegi di dalam satu kotak, lalu hitung banyak letak kotak itu.
 
-# Kotak pembungkus setiap persegi
+## Kotak pembungkus setiap persegi
 
 Titik yang ditandai membentuk <InlineMath math="6" /> kolom dan <InlineMath math="5" /> baris. Setiap persegi, tegak ataupun miring, **muat tepat di dalam satu persegi tegak terkecil**, yaitu persegi bersisi sejajar sumbu yang setiap sisinya memuat satu titik sudut persegi tadi. Sebut panjang sisi kotak itu <InlineMath math="s" />.
 
@@ -34,7 +48,9 @@ Gambar berikut memperlihatkan isi satu kotak bersisi <InlineMath math="4" />. Se
   }}
 />
 
-# Banyak letak kotak
+Ketiga persegi miring pada gambar sama-sama berputar di dalam kotak yang sama, dan setiap sudutnya selalu berada di sisi kotak. Karena geseran <InlineMath math="a" /> hanya bisa bernilai <InlineMath math="0" /> sampai <InlineMath math="s-1" />, kotak bersisi <InlineMath math="s" /> tidak mungkin memuat lebih dari <InlineMath math="s" /> persegi.
+
+## Banyak letak kotak
 
 Kotak bersisi <InlineMath math="s" /> dapat digeser ke kanan dalam <InlineMath math="6-s" /> cara dan ke atas dalam <InlineMath math="5-s" /> cara. Titik-titik itu hanya setinggi <InlineMath math="4" /> satuan, jadi **sisi kotak paling besar <InlineMath math="4" />**.
 
@@ -47,10 +63,16 @@ Kotak bersisi <InlineMath math="s" /> dapat digeser ke kanan dalam <InlineMath m
 
 <BlockMath math="20+24+18+8=70" />
 
-# Pemeriksaan dengan papan kecil
+## Pemeriksaan dengan papan kecil
 
-Coba cara yang sama untuk <InlineMath math="9" /> titik yang membentuk <InlineMath math="3" /> kolom dan <InlineMath math="3" /> baris. Rumusnya memberi <InlineMath math="1\cdot 2\cdot 2+2\cdot 1\cdot 1=6" />. Daftarnya memang enam: empat persegi kecil, satu persegi besar, dan **satu persegi miring** yang titik sudutnya titik tengah keempat sisi. Jadi cara menghitungnya cocok.
+Coba cara yang sama untuk <InlineMath math="9" /> titik yang membentuk <InlineMath math="3" /> kolom dan <InlineMath math="3" /> baris. Rumus tadi memberi jumlah berikut.
 
-Kesalahan yang sering muncul adalah menjawab <InlineMath math="40" /> karena hanya menghitung persegi yang sisinya sejajar sumbu, yaitu <InlineMath math="20+12+6+2" />.
+<BlockMath math="\underbrace{1}_{s=1}\cdot(2\cdot 2)+\underbrace{2}_{s=2}\cdot(1\cdot 1)=4+2=6" />
 
-Jadi, banyak persegi yang dapat dibentuk adalah <InlineMath math="70" />.
+Daftarnya memang enam: empat persegi kecil, satu persegi besar, dan **satu persegi miring** yang titik sudutnya titik tengah keempat sisi. Jadi cara menghitungnya cocok.
+
+Kesalahan yang sering muncul adalah menjawab <InlineMath math="40" /> karena hanya menghitung persegi yang sisinya sejajar sumbu, yaitu jumlah <InlineMath math="20" />, <InlineMath math="12" />, <InlineMath math="6" />, dan <InlineMath math="2" /> kotak dari keempat ukuran.
+
+# Jawaban
+
+**Dari <InlineMath math="30" /> titik itu dapat dibentuk <InlineMath math="70" /> persegi, yaitu <InlineMath math="40" /> persegi tegak dan <InlineMath math="30" /> persegi miring**.

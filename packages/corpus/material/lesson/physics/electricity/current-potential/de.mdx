@@ -1,0 +1,103 @@
+export const metadata = {
+  title: "Stromstärke und elektrische Spannung",
+  description:
+    "Berechne die Stromstärke als Ladung pro Sekunde, die Spannung als Energie pro Coulomb, und lies mit dem ohmschen Gesetz eine Strom-Spannungs-Kennlinie.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Elektrizität",
+};
+
+## Ladung pro Sekunde
+
+Die **Stromstärke** gibt an, wie viel Ladung in jeder Sekunde an einer Stelle des Drahts vorbeifließt, und die **elektrische Spannung** gibt an, wie viel Energie jedes Coulomb dieser Ladung zwischen zwei Punkten umsetzt. Zusammen mit dem ohmschen Gesetz ergeben sich drei Beziehungen, die du in jedem Stromkreis brauchst:
+
+<BlockMath math="I = \frac{Q}{t}, \qquad U = \frac{W}{Q}, \qquad U = R \cdot I" />
+
+Dabei ist <InlineMath math="I" /> die Stromstärke in Ampere, <InlineMath math="Q" /> die Ladung in Coulomb, <InlineMath math="t" /> die Zeit in Sekunden, <InlineMath math="U" /> die Spannung in Volt, <InlineMath math="W" /> die Energie in Joule und <InlineMath math="R" /> der Widerstand in Ohm. Später, im Schaubild zum ohmschen Gesetz, änderst du <InlineMath math="U" /> und <InlineMath math="R" /> und liest die Stromstärke sofort ab.
+
+## Ladung im Draht zählen
+
+Stell dir die freien Elektronen in einem Kupferdraht wie Murmeln vor, die einen Schlauch lückenlos füllen. Schiebst du an einem Ende eine Murmel hinein, fällt am anderen Ende fast sofort eine heraus. Die Batterie übernimmt dieses Schieben: Ihr **elektrisches Feld** reicht durch den ganzen Draht, sodass alle freien Elektronen gemeinsam zu driften beginnen.
+
+Ein Amperemeter zählt die Ladung, die an einer Stelle vorbeikommt. Ein Ampere bedeutet **ein Coulomb Ladung pro Sekunde**, während ein Elektron nur <InlineMath math="1{,}60 \cdot 10^{-19}\text{ C}" /> trägt. Schon ein einziges Coulomb braucht also eine riesige Menge Elektronen.
+
+Angenommen, eine Lampe nimmt <InlineMath math="0{,}50\text{ A}" /> für <InlineMath math="2" /> Minuten auf. Rechne zuerst die Zeit in Sekunden um, <InlineMath math="t = 120\text{ s}" />, stelle dann <InlineMath math="I = Q/t" /> nach der Ladung um und teile durch die Ladung eines Elektrons:
+
+<MathContainer>
+<BlockMath math="Q = I \cdot t = 0{,}50 \cdot 120 = 60\text{ C}" />
+<BlockMath math="N = \frac{Q}{e} = \frac{60}{1{,}60 \cdot 10^{-19}} = 3{,}75 \cdot 10^{20}" />
+</MathContainer>
+
+Prüfe die Größenordnung, indem du rückwärts rechnest: <InlineMath math="3{,}75 \cdot 10^{20}" /> Elektronen mal <InlineMath math="1{,}60 \cdot 10^{-19}\text{ C}" /> ergeben wieder <InlineMath math="60\text{ C}" />, und <InlineMath math="60\text{ C}" /> durch <InlineMath math="120\text{ s}" /> ergeben wieder <InlineMath math="0{,}50\text{ A}" />.
+
+> Der Strom wird in einer Lampe nicht verbraucht. Jedes Elektron, das in den Glühfaden hineinfließt, kommt wieder heraus, deshalb ist die Stromstärke vor und hinter einem Bauteil in Reihe immer gleich.
+
+Im Metall driften die Elektronen vom Minuspol zum Pluspol. Schaltpläne zeichnen trotzdem die **technische Stromrichtung** von Plus nach Minus, also die Richtung, in die sich positive Ladung bewegen würde. Beide beschreiben denselben Strom, also nimm die Richtung, die dein Schaltplan verwendet, und bleib dabei.
+
+## Energie pro Coulomb
+
+Die Stromstärke sagt dir, wie viel Ladung fließt. Die Spannung sagt dir, wie viel Energie jedes Coulomb beim Durchgang durch ein Bauteil abgibt. Eine <InlineMath math="6\text{ V}" />-Lampe wandelt **für jedes Coulomb sechs Joule elektrische Energie in Licht und Wärme** um.
+
+Ein Voltmeter misst diese Größe, indem du es parallel zu den beiden Enden des Bauteils anschließt, nie in Reihe dazu. Stellst du <InlineMath math="U = W/Q" /> um, erhältst du die umgesetzte Energie. Weil <InlineMath math="Q = I \cdot t" /> gilt, kannst du die Energie direkt aus den Messwerten schreiben:
+
+<BlockMath math="W = U \cdot Q = U \cdot I \cdot t" />
+
+Nimm die <InlineMath math="6\text{ V}" />-Lampe von eben mit <InlineMath math="1{,}5\text{ A}" /> für <InlineMath math="10\text{ s}" />. Durch sie fließen <InlineMath math="15\text{ C}" />, und jedes Coulomb setzt <InlineMath math="6\text{ J}" /> um:
+
+<BlockMath math="W = 6 \cdot 1{,}5 \cdot 10 = 90\text{ J}" />
+
+Zur Kontrolle: <InlineMath math="90\text{ J}" /> verteilt auf <InlineMath math="15\text{ C}" /> sind <InlineMath math="6\text{ J}" /> pro Coulomb, also genau die <InlineMath math="6\text{ V}" /> vom Anfang. Ein häufiger Fehler ist, die Angabe auf der Batterie statt der Spannung an der Lampe zu nehmen. Zählen darf nur die Spannung, die direkt am Bauteil anliegt.
+
+## Ohmsches Gesetz im Schaubild
+
+Erhöhst du die Spannung an einem Metalldraht mit fester Temperatur, steigt die Stromstärke im gleichen Verhältnis. Doppelte Spannung bedeutet doppelte Stromstärke. Diese Gerade beschreibt das **ohmsche Gesetz**, und der feste Quotient <InlineMath math="U/I" /> ist der Widerstand <InlineMath math="R" /> des Drahts.
+
+Wie verändert der Widerstand die Gerade? Stell einen Widerstand ein, verschiebe dann die Spannung und beobachte den markierten Strom im Schaubild.
+
+<MathVisual
+  title={<>Stromstärke gegen Spannung bei einem ohmschen Leiter</>}
+  description={
+    <>
+      Die Stromstärke <InlineMath math="I" /> steigt proportional zur Spannung{" "}
+      <InlineMath math="U" />. Bei <InlineMath math="4\ \Omega" /> ergeben{" "}
+      <InlineMath math="6\text{ V}" /> genau <InlineMath math="1{,}5\text{ A}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 12 }, y: { min: 0, max: 6 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "r", min: 2, max: 12, value: 4, step: 0.5, label: "r" },
+      { name: "p", min: 0, max: 12, value: 6, step: 0.5, label: "p" },
+    ],
+    objects: [
+      { id: "ohm", kind: "function", appearance: "primary", formula: "x/r", domain: { min: 0, max: 12 } },
+      { id: "now", kind: "marker", x: "p", y: "p/r", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "current", formula: "p/r" },
+    ],
+  }}
+  labels={{
+    r: <>Widerstand <InlineMath math="R" /> in <InlineMath math="\Omega" /></>,
+    p: <>Spannung <InlineMath math="U" /> in <InlineMath math="\text{V}" /></>,
+    current: <>Stromstärke <InlineMath math="I" /> in <InlineMath math="\text{A}" /></>,
+  }}
+/>
+
+Ein größerer Widerstand macht die **Gerade flacher**, weil die Steigung einer Strom-Spannungs-Kennlinie gleich <InlineMath math="1/R" /> ist. Jede Gerade geht weiterhin durch den Ursprung: Ohne Spannung fließt kein Strom.
+
+### Fester Metallwiderstand
+
+In der Grundeinstellung sind <InlineMath math="R = 4\ \Omega" /> und <InlineMath math="U = 6\text{ V}" />. Das ohmsche Gesetz liefert die Stromstärke direkt:
+
+<BlockMath math="I = \frac{U}{R} = \frac{6}{4} = 1{,}5\text{ A}" />
+
+Die Markierung im Schaubild liegt bei <InlineMath math="1{,}5\text{ A}" />. Erhöhst du die Spannung auf <InlineMath math="12\text{ V}" />, wird die Stromstärke <InlineMath math="3{,}0\text{ A}" />, und der Quotient <InlineMath math="U/I" /> bleibt bei <InlineMath math="4\ \Omega" />. Genau dieser **feste Quotient** macht den Widerstand ohmsch.
+
+### Glühender Lampenfaden
+
+Eine Glühlampe hält sich nicht an dieses Muster. Mit wachsender Stromstärke wird der Glühfaden heiß, seine Metallatome schwingen stärker, und die Elektronen stoßen häufiger mit ihnen zusammen. Deshalb **steigt der Widerstand mit der Temperatur**, und die Kennlinie krümmt sich zur Spannungsachse hin, statt gerade zu bleiben.
+
+Den Widerstand an einem Punkt findest du trotzdem mit <InlineMath math="R = U/I" />. Bei <InlineMath math="2{,}0\text{ V}" /> und <InlineMath math="0{,}40\text{ A}" /> hat die Lampe <InlineMath math="5{,}0\ \Omega" />, bei <InlineMath math="6{,}0\text{ V}" /> und <InlineMath math="0{,}75\text{ A}" /> dagegen <InlineMath math="8{,}0\ \Omega" />. Das ohmsche Gesetz beschreibt den Quotienten in jedem Moment, aber nur ein ohmscher Leiter hält ihn fest.

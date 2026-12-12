@@ -1,6 +1,24 @@
-# Susun ekspresinya gerbang demi gerbang, lalu hitung barisnya
+# Diketahui
 
-Rangkaian itu memberi <InlineMath math="X = (A \cdot \overline{B}) + C" />. Setiap kali <InlineMath math="C = 1" /> gerbang OR mengeluarkan <InlineMath math="1" />, yang mencakup **empat baris**.
+Masukan <InlineMath math="A" /> bernilai <InlineMath math="1" /> saat pintu terbuka, <InlineMath math="B" /> saat kunci ada di kontak, dan <InlineMath math="C" /> saat sensor gerak mendeteksi gerakan. **<InlineMath math="B" /> melewati gerbang NOT**, keluarannya dan <InlineMath math="A" /> masuk ke gerbang AND, lalu keluaran AND dan <InlineMath math="C" /> masuk ke gerbang OR dengan keluaran <InlineMath math="X" />. Saat <InlineMath math="X=1" />, keluarannya <InlineMath math="5{,}0\text{ V}" />, tegangan basis-emitor <InlineMath math="0{,}70\text{ V}" />, dan transistor butuh **arus basis paling sedikit <InlineMath math="0{,}50\text{ mA}" />**.
+
+# Ditanyakan
+
+Apakah alarm berbunyi saat pintu terbuka, kunci ada di kontak, dan gerakan terdeteksi, serta syarat yang harus dipenuhi resistor basis.
+
+# Penyelesaian
+
+Alarm ini punya dua jalur terpisah untuk berbunyi. Jalur pertama adalah **pintu dibuka tanpa kunci**, jalur kedua adalah gerakan di dalam mobil. Kunci hanya memblokir jalur pintu, jadi pencuri yang bergerak di dalam mobil tetap memicu alarm lewat jalur kedua.
+
+> Ikuti sinyal gerbang demi gerbang sebelum memutuskan. Resistor basis yang lebih besar memberi arus basis yang lebih kecil, jadi arus basis minimum menentukan hambatan maksimum.
+
+## Mengikuti sinyal melalui gerbang
+
+Ketiga gerbang menggabungkan masukan menjadi satu **ekspresi Boolean untuk alarm**.
+
+<BlockMath math="X=(A\cdot\overline{B})+C" />
+
+Diagram alir di bawah menelusuri tiap masukan sampai ke keluaran. Perhatikan tempat sinyal kunci dibalik dan tempat gerakan masuk ke rangkaian.
 
 <Mermaid
   title={<>Rangkaian Alarm sebagai Logika</>}
@@ -16,12 +34,36 @@ Rangkaian itu memberi <InlineMath math="X = (A \cdot \overline{B}) + C" />. Seti
   `}
 />
 
-Dengan <InlineMath math="C = 0" />, alarm butuh <InlineMath math="A = 1" /> dan <InlineMath math="\overline{B} = 1" />, jadi hanya baris <InlineMath math="A = 1, B = 0" /> yang menambah satu lagi. Totalnya <InlineMath math="5" /> dari <InlineMath math="8" />. Dengan pintu terbuka dan kunci terpasang, <InlineMath math="\overline{B} = 0" /> memblokir gerbang AND, jadi hanya gerakan yang bisa membunyikan alarm.
+Gerakan sampai ke gerbang OR **secara langsung**, jadi <InlineMath math="C=1" /> membunyikan alarm di keempat baris masukannya. Tanpa gerakan, hanya baris dengan pintu terbuka dan tanpa kunci yang bisa membunyikannya.
 
-**Kasus ini, lalu transistornya**: dengan kunci terpasang, <InlineMath math="\overline{B} = 0" /> dan gerbang AND memberi <InlineMath math="0" />, tetapi <InlineMath math="C = 1" /> membuat keluaran OR <InlineMath math="1" />, jadi sirene harus berbunyi. Resistor basis lalu mendapat <InlineMath math="5{,}0 - 0{,}70 = 4{,}3" /> V, dan arus basis <InlineMath math="4{,}3 \div R" /> harus paling sedikit <InlineMath math="0{,}50" /> mA, jadi <InlineMath math="R \le 4{,}3 \div 0{,}00050 = 8{,}6\text{ k}\Omega" />.
+## Kasus ini dengan kunci terpasang
 
-# Kenapa pilihan lain salah
+Masukkan <InlineMath math="A=1" />, <InlineMath math="B=1" />, dan <InlineMath math="C=1" />. Gerbang NOT mengubah sinyal kunci menjadi <InlineMath math="0" />, yang **menutup cabang AND**, tetapi gerbang OR tetap menerima <InlineMath math="1" /> dari sensor gerak.
 
-- <InlineMath math="10\text{ k}\Omega" /> membagi seluruh <InlineMath math="5{,}0" /> V dengan arus dan melupakan **penurunan basis-emitor** <InlineMath math="0{,}70" /> V.
-- Kunci di kontak hanya memblokir cabang AND: gerakan langsung sampai ke gerbang OR dan tetap membunyikan alarm.
-- Resistor yang lebih besar memberi arus basis yang **lebih kecil**, jadi <InlineMath math="8{,}6\text{ k}\Omega" /> adalah nilai terbesar resistor, bukan terkecil.
+<BlockMath math="\begin{aligned}
+\overline{B}&=0\\
+A\cdot\overline{B}&=1\cdot 0=0\\
+X&=0+1=1
+\end{aligned}" />
+
+## Resistor basis terbesar
+
+Resistor basis menerima tegangan keluaran dikurangi **penurunan basis-emitor**, dan tegangan itu harus mendorong paling sedikit <InlineMath math="0{,}50\text{ mA}" />.
+
+<BlockMath math="\begin{aligned}
+V_R&=5{,}0-0{,}70=4{,}3\text{ V}\\
+I_B&=\frac{4{,}3}{R}\ge 0{,}50\times 10^{-3}\text{ A}\\
+R&\le\frac{4{,}3}{0{,}50\times 10^{-3}}=8600\,\Omega=8{,}6\text{ k}\Omega
+\end{aligned}" />
+
+Resistor apa pun sampai <InlineMath math="8{,}6\text{ k}\Omega" /> menyalakan transistor sepenuhnya. **Resistor yang lebih besar membuat basis kekurangan arus**.
+
+## Jawaban yang salah membaca gerbang atau pertidaksamaan
+
+- Paling besar <InlineMath math="10\text{ k}\Omega" /> membagi seluruh <InlineMath math="5{,}0\text{ V}" /> dengan arus dan melupakan **penurunan basis-emitor <InlineMath math="0{,}70\text{ V}" />**.
+- Alarm yang diam menganggap kunci memblokir semuanya, padahal kunci hanya memblokir cabang AND dan gerakan langsung sampai ke gerbang OR.
+- Paling sedikit <InlineMath math="8{,}6\text{ k}\Omega" /> membalik pertidaksamaan, padahal resistor yang lebih besar memberi arus basis yang lebih kecil.
+
+# Jawaban
+
+**Alarm berbunyi, dan resistor basis paling besar <InlineMath math="8{,}6\text{ k}\Omega" />** agar transistor menyala sepenuhnya.

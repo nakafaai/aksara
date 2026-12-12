@@ -1,12 +1,35 @@
-# Turn the height ratio into a speed ratio
+# Given
 
-The gradient is a ratio of heights. Height goes with the square of the speed, so **each bounce keeps <InlineMath math="\sqrt{0.64}=0.8" /> of the speed**, and a flight up and down lasts <InlineMath math="2v/g" />, so each flight is <InlineMath math="0.8" /> times the one before.
+The graph of bounce height <InlineMath math="h'" /> against drop height <InlineMath math="h" /> is a straight line through the origin with **a gradient of <InlineMath math="0.64" />**, so every bounce reaches <InlineMath math="0.64" /> of the height before it. The ball is **released from rest <InlineMath math="2.00\text{ m}" /> above the floor**, with no air resistance and no contact time. Take <InlineMath math="g=10\text{ m s}^{-2}" />.
+
+# Asked
+
+The time from release until the ball strikes the floor for the third time.
+
+# Solution
+
+Count the floor strikes like footsteps. The first comes at the end of the drop, the second at the end of the first bounce, and **the third at the end of the second bounce**. So the clock runs through one drop and two full flights up and down.
+
+> Height grows with the square of speed, so a height ratio of <InlineMath math="0.64" /> is a speed ratio of only <InlineMath math="0.8" />, and flight time follows the speed, not the height.
+
+## From the height ratio to the speed ratio
+
+A ball that leaves the floor at speed <InlineMath math="v" /> rises to a height <InlineMath math="v^2/2g" />, so **the speed ratio is the square root of the height ratio**.
+
+<BlockMath math="\frac{v_\text{after}}{v_\text{before}}=\sqrt{\frac{h'}{h}}=\sqrt{0.64}=0.8" />
+
+## Timing the drop and both flights
+
+The drop starts from rest. Each flight up and down lasts <InlineMath math="2v/g" />, so **every flight is <InlineMath math="0.8" /> times as long as the one before**.
 
 <BlockMath math="\begin{aligned}
-t_0&=\sqrt{\frac{2(2.00)}{10}}=0.632\text{ s},\quad v_0=g\,t_0=6.32\text{ m s}^{-1}\\
-\text{flight 1}&=\frac{2(0.8\,v_0)}{g}=1.6\,t_0=1.01\text{ s}\\
-\text{flight 2}&=0.8\times1.01=0.81\text{ s}
+t_0&=\sqrt{\frac{2h}{g}}=\sqrt{\frac{2(2.00)}{10}}=0.6325\text{ s},\quad v_0=g\,t_0=6.325\text{ m s}^{-1}\\
+t_1&=\frac{2(0.8\,v_0)}{g}=\frac{2(5.060)}{10}=1.012\text{ s}\\
+t_2&=0.8\,t_1=0.8(1.012)=0.8096\text{ s}\\
+t&=t_0+t_1+t_2=0.6325+1.012+0.8096=2.454\approx2.45\text{ s}
 \end{aligned}" />
+
+The chart below sets the three stages side by side. Compare how much the second flight shrinks against the first, then add the three bars.
 
 <Chart
   title={<>Time of each part of the motion</>}
@@ -19,10 +42,14 @@ t_0&=\sqrt{\frac{2(2.00)}{10}}=0.632\text{ s},\quad v_0=g\,t_0=6.32\text{ m s}^{
   valueLabel="Time (s)"
 />
 
-The third strike ends the second flight: <InlineMath math="0.63+1.01+0.81=2.45\text{ s}" />.
+The second flight is shorter than the first by the factor <InlineMath math="0.8" />, not <InlineMath math="0.64" />. The third strike ends that second flight, so **the clock stops at the sum of all three bars**.
 
-# Why the other options are wrong
+## Where the strike count slips
 
-- <InlineMath math="1.96\text{ s}" /> **shrinks each flight time by <InlineMath math="0.64" />, as if time followed height**.
-- <InlineMath math="1.64\text{ s}" /> stops at the second strike.
-- <InlineMath math="1.54\text{ s}" /> counts each flight as one way only, rising but not falling back.
+- <InlineMath math="1.96\text{ s}" /> shrinks each flight by <InlineMath math="0.64" />, **applying the height ratio to time**.
+- <InlineMath math="1.64\text{ s}" /> stops at the second strike, after only one flight.
+- <InlineMath math="1.54\text{ s}" /> counts each flight one way only, rising but never falling back.
+
+# Answer
+
+The ball strikes the floor for the third time **<InlineMath math="2.45\text{ s}" /> after its release**.

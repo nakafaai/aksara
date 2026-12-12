@@ -1,8 +1,28 @@
+# Given
+
+A pair of **real numbers** <InlineMath math="(x,y)" /> satisfies two equations at once.
+
+<BlockMath math="x^2y+xy^2=35\qquad xy+x+y=12" />
+
+The word **real** matters, because not every pair of sum and product produces real values of <InlineMath math="x" /> and <InlineMath math="y" />.
+
+# Asked
+
+The value of <InlineMath math="x^3+y^3" /> for that pair of real numbers.
+
+# Solution
+
+> The system yields two candidate pairs of sum and product, but only the one with a non-negative discriminant actually produces real <InlineMath math="x" /> and <InlineMath math="y" />.
+
 Both equations stay the same when you swap <InlineMath math="x" /> and <InlineMath math="y" />, so it's easier to work with **the sum and the product**, namely <InlineMath math="s=x+y" /> and <InlineMath math="p=xy" />. The plan: find the pairs <InlineMath math="(s,p)" />, throw out any pair that makes <InlineMath math="x" /> and <InlineMath math="y" /> non-real, then compute <InlineMath math="x^3+y^3" /> from <InlineMath math="s" /> and <InlineMath math="p" />.
 
-# Rewriting with the sum and the product
+## Rewriting with the sum and the product
 
-Factor the first equation: <InlineMath math="x^2y+xy^2=xy(x+y)=ps" />. The second equation says <InlineMath math="p+s=12" />. Two numbers with sum <InlineMath math="12" /> and product <InlineMath math="35" /> are **the roots of a quadratic equation** <InlineMath math="t^2-12t+35=0" />.
+Factor the first equation, then rewrite the second one.
+
+<BlockMath math="x^2y+xy^2=xy(x+y)=ps=35\qquad p+s=12" />
+
+Two numbers with sum <InlineMath math="12" /> and product <InlineMath math="35" /> are **the roots of a quadratic equation** in <InlineMath math="t" />, the one whose coefficients come straight from that sum and product.
 
 <BlockMath math="\begin{aligned}
 t^2-12t+35&=0\\
@@ -12,9 +32,9 @@ t=5 \quad&\text{or}\quad t=7
 
 So there are two possibilities: <InlineMath math="s=5" /> with <InlineMath math="p=7" />, or <InlineMath math="s=7" /> with <InlineMath math="p=5" />.
 
-# The condition for real solutions
+## The condition for real solutions
 
-The numbers <InlineMath math="x" /> and <InlineMath math="y" /> are the roots of <InlineMath math="z^2-sz+p=0" />. They're real only when **the discriminant isn't negative**, that is, <InlineMath math="s^2-4p\ge 0" />.
+The numbers <InlineMath math="x" /> and <InlineMath math="y" /> are the roots of the quadratic <InlineMath math="z^2-sz+p" />. They're real only when **the discriminant isn't negative**, that is, <InlineMath math="s^2-4p\ge 0" />.
 
 <BlockMath math="\begin{aligned}
 s=5,\ p=7&:\quad 5^2-4\cdot 7=-3<0\\
@@ -49,9 +69,15 @@ Graphing both helper equations shows the difference. The parabola for <InlineMat
   }}
 />
 
-# Computing the sum of cubes
+The lowest point of <InlineMath math="z^2-5z+7" /> lies above the axis, so <InlineMath math="s=5" /> and <InlineMath math="p=7" /> can never be the sum and product of two real numbers. Everything that follows **uses only <InlineMath math="s=7" /> and <InlineMath math="p=5" />**.
 
-Expand <InlineMath math="(x+y)^3=x^3+3x^2y+3xy^2+y^3=x^3+y^3+3xy(x+y)" />. From this, **<InlineMath math="x^3+y^3" /> equals <InlineMath math="s^3-3ps" />**.
+## Computing the sum of cubes
+
+Expand <InlineMath math="(x+y)^3" />, then group its two middle terms.
+
+<BlockMath math="(x+y)^3=x^3+3x^2y+3xy^2+y^3=x^3+y^3+3xy(x+y)" />
+
+From this, **<InlineMath math="x^3+y^3" /> equals <InlineMath math="s^3-3ps" />**.
 
 <BlockMath math="\begin{aligned}
 x^3+y^3&=s^3-3ps\\
@@ -59,10 +85,21 @@ x^3+y^3&=s^3-3ps\\
 &=343-105=238
 \end{aligned}" />
 
-As a check, the roots are <InlineMath math="x,y=\tfrac{7\pm\sqrt{29}}{2}" />. Their sum is <InlineMath math="7" /> and their product is <InlineMath math="\tfrac{49-29}{4}=5" />, which fits. Another route gives the same value: <InlineMath math="x^3+y^3=s\left(s^2-3p\right)=7\cdot 34=238" />.
+As a check, compute both roots and compare their sum and product.
 
-# Checking the other options
+<BlockMath math="x,y=\frac{7\pm\sqrt{29}}{2},\qquad x+y=7,\qquad xy=\frac{49-29}{4}=5" />
 
-The option <InlineMath math="20" /> comes from **the rejected pair**, since <InlineMath math="5^3-3\cdot 7\cdot 5=20" />, but that pair doesn't give real <InlineMath math="x" /> and <InlineMath math="y" />. The option <InlineMath math="258" /> adds the results of both pairs, <InlineMath math="20+238" />. The option <InlineMath math="273" /> uses <InlineMath math="x^3+y^3=(x+y)\left(x^2+y^2\right)=7\cdot 39" /> and forgets to subtract the <InlineMath math="xy" /> term. The option <InlineMath math="448" /> has a sign error: <InlineMath math="s^3+3ps" />.
+Both match <InlineMath math="s=7" /> and <InlineMath math="p=5" />. Another route through <InlineMath math="s\left(s^2-3p\right)=7\cdot34" /> also gives <InlineMath math="238" />.
 
-So the value of <InlineMath math="x^3+y^3" /> is <InlineMath math="238" />.
+## Checking the other options
+
+The wrong options here come from forgetting the reality condition or from a faulty cube formula.
+
+- The option <InlineMath math="20" /> comes from **the rejected pair**, since <InlineMath math="s^3-3ps" /> with <InlineMath math="s=5" /> and <InlineMath math="p=7" /> equals <InlineMath math="20" />, but that pair doesn't give real <InlineMath math="x" /> and <InlineMath math="y" />.
+- The option <InlineMath math="258" /> adds the results of both pairs, <InlineMath math="20+238" />, as if both were valid.
+- The option <InlineMath math="273" /> uses <InlineMath math="(x+y)\left(x^2+y^2\right)" />, which is <InlineMath math="7\cdot39" />, and forgets to subtract the <InlineMath math="xy(x+y)" /> term.
+- The option <InlineMath math="448" /> has a sign error, computing <InlineMath math="s^3+3ps" />.
+
+# Answer
+
+**For the real pair that satisfies both equations, <InlineMath math="x^3+y^3=238" />**.
