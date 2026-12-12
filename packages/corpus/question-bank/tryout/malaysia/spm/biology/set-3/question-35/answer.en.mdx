@@ -1,6 +1,23 @@
-# Use each antibiotic to answer one question
+# Given
 
-The ampicillin plate asks, **does this bacterium have a plasmid at all**? The tetracycline plate asks, **is the tetracycline gene still whole**? The insulin gene breaks that gene, so a recombinant plasmid fails the second test.
+- The plasmid carries genes for **ampicillin resistance** and **tetracycline resistance**.
+- The insulin gene is inserted into the middle of the tetracycline resistance gene, which then stops working.
+- Bacteria resistant to neither antibiotic take up the plasmids, and <InlineMath math="120" /> colonies grow on ampicillin.
+- Copied onto tetracycline in the same positions, <InlineMath math="90" /> colonies grow.
+
+# Asked
+
+How many colonies hold the plasmid with the insulin gene, and how they are recognised.
+
+# Solution
+
+A security guard who first checks for a ticket and then checks whether the ticket is torn sorts people in two steps. The two plates work the same way, because ampicillin asks **whether a bacterium has a plasmid at all** and tetracycline asks **whether the tetracycline gene is still whole**.
+
+> A marker gene that is broken by the inserted gene lets scientists pick out recombinant bacteria. The bacteria that lose the marker's resistance are the ones that took up the new gene.
+
+## Sorting the colonies
+
+The diagram follows the colonies through both plates.
 
 <Mermaid
   title={<>Telling Recombinant Bacteria Apart</>}
@@ -8,11 +25,15 @@ The ampicillin plate asks, **does this bacterium have a plasmid at all**? The te
   chart={"flowchart LR\n  A[120 colonies grow on ampicillin: all have a plasmid] --> B[90 also grow on tetracycline: tetR intact, no insulin gene]\n  A --> C[30 do not grow on tetracycline: tetR broken by the insulin gene]"}
 />
 
-- Bacteria without any plasmid die on ampicillin, so all <InlineMath math="120" /> colonies hold a plasmid.
-- A plasmid that closed up without the insulin gene keeps a working tetracycline gene, so its <InlineMath math="90" /> colonies grow on tetracycline too.
-- A recombinant plasmid has a broken tetracycline gene, so its colonies grow on ampicillin but not on tetracycline.
+Every colony on ampicillin holds a plasmid, and the ones that **fail on tetracycline** hold the insulin gene.
+
+## Counting the recombinant colonies
+
+Subtract the colonies that still resist tetracycline from all the colonies on ampicillin.
 
 <BlockMath math="120-90=30" />
+
+The chart shows the three counts side by side.
 
 <Chart
   title={<>Colonies on Each Plate</>}
@@ -25,10 +46,14 @@ The ampicillin plate asks, **does this bacterium have a plasmid at all**? The te
   description={<><InlineMath math="120" /> colonies grow on ampicillin and <InlineMath math="90" /> of them also grow on tetracycline, leaving <InlineMath math="30" /> recombinant colonies.</>}
 />
 
-So <InlineMath math="30" /> colonies hold the insulin gene, and they are the ones that grow on ampicillin but not on tetracycline.
+**Thirty colonies** grow on ampicillin but not on tetracycline, so they hold the recombinant plasmid.
 
-# Why the other options are wrong
+## Choices that read the plates the wrong way
 
-- <InlineMath math="90" /> colonies growing on both plates have a **whole tetracycline gene**, so they hold the plasmid without the insulin gene.
+- <InlineMath math="90" /> colonies growing on both plates still have a **whole tetracycline gene**, so they hold the plasmid without the insulin gene.
 - <InlineMath math="120" /> colonies counts every bacterium that took up any plasmid, **recombinant or not**.
-- <InlineMath math="30" /> colonies that grow on tetracycline but not on ampicillin cannot exist here, **because only colonies that grew on ampicillin were copied**.
+- <InlineMath math="30" /> colonies that grow on tetracycline but not on ampicillin cannot exist here, because **only colonies that grew on ampicillin were copied**.
+
+# Answer
+
+The insulin gene is in **<InlineMath math="30" /> colonies**, recognised because they grow on ampicillin but not on tetracycline.

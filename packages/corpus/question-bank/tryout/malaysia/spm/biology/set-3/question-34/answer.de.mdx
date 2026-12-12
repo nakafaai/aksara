@@ -1,6 +1,23 @@
-# Jedes neue Codon in der Tabelle nachschlagen und prüfen, ob sich das Raster verschiebt
+# Gegeben
 
-Eine **Substitution** tauscht eine Base aus, ändert also höchstens ein Codon. Eine **Deletion** entfernt eine Base, also wird jedes spätere Codon in verschobenen Dreiergruppen gelesen.
+- Die mRNA beginnt mit <InlineMath math="\text{AUG GCU AAA GAA UGG}" />, und **viele weitere Codons folgen**.
+- Mutation <InlineMath math="1" /> macht aus <InlineMath math="\text{GCU}" /> ein <InlineMath math="\text{GCC}" />, und Mutation <InlineMath math="2" /> macht aus <InlineMath math="\text{GAA}" /> ein <InlineMath math="\text{GUA}" />.
+- Mutation <InlineMath math="3" /> macht aus <InlineMath math="\text{UGG}" /> ein <InlineMath math="\text{UGA}" />, also ein **Stoppcodon**.
+- Mutation <InlineMath math="4" /> **entfernt das erste** <InlineMath math="\text{A}" /> von Codon <InlineMath math="3" />.
+
+# Gesucht
+
+Welche Aussagen über die Folgen der Mutationen richtig sind.
+
+# Lösung
+
+Ein falsch getippter Buchstabe verdirbt höchstens ein Wort, doch ein gelöschter Buchstabe mit geschlossener Lücke verschiebt jedes spätere Wort. Mutationen funktionieren genauso, denn eine **Substitution ändert ein Codon**, während eine Deletion **das Leseraster verschiebt**.
+
+> Das Ribosom liest die mRNA ab dem Startcodon in festen Dreiergruppen. Eine Änderung, die die Gruppen an ihrem Platz lässt, trifft nur ein Codon, und eine Änderung, die eine Base entfernt, ordnet alle späteren Gruppen neu.
+
+## Jede Mutation verfolgen
+
+Das Diagramm führt jede Mutation zu ihrer Wirkung auf das Polypeptid.
 
 <Mermaid
   title={<>Was jede Mutation mit dem Polypeptid macht</>}
@@ -8,15 +25,21 @@ Eine **Substitution** tauscht eine Base aus, ändert also höchstens ein Codon. 
   chart={"flowchart LR\n  M1[Mutation 1: GCU zu GCC] --> E1[Weiter Alanin: keine Änderung]\n  M2[Mutation 2: GAA zu GUA] --> E2[Glutaminsäure zu Valin: eine Änderung]\n  M3[Mutation 3: UGG zu UGA] --> E3[Stoppcodon: kürzere Kette]\n  M4[Mutation 4: eine Base fehlt] --> E4[Leseraster verschoben: jedes spätere Codon falsch gelesen]"}
 />
 
-- I: <InlineMath math="\text{GCU}" /> und <InlineMath math="\text{GCC}" /> codieren beide Alanin, das Polypeptid bleibt also gleich. Aussage I stimmt.
-- II: <InlineMath math="\text{GUA}" /> codiert Valin statt Glutaminsäure. Es ist eine Substitution, die Codons ab Nummer <InlineMath math="5" /> werden also genauso gelesen wie vorher, und nur eine Aminosäure ändert sich. Aussage II ist falsch.
-- III: <InlineMath math="\text{UGA}" /> ist ein Stoppcodon, die Translation endet also nach Codon <InlineMath math="4" />, und das Polypeptid ist viel kürzer. Aussage III stimmt.
-- IV: Fehlt das erste <InlineMath math="\text{A}" /> von Codon <InlineMath math="3" />, wird aus <InlineMath math="\text{AAA GAA UGG}" /> die Folge <InlineMath math="\text{AAG AAU GG}\ldots" />, das Leseraster verschiebt sich, und jedes spätere Codon ändert sich. Auch wenn <InlineMath math="\text{AAG}" /> noch Lysin ist, sind alle folgenden Codons anders. Aussage IV ist falsch.
+Nur die Deletion **ordnet die späteren Codons neu**, und nur Mutation <InlineMath math="3" /> beendet die Kette früher.
 
-Richtig sind also die Aussagen I und III.
+## Jede Aussage prüfen
 
-# Warum die anderen Antworten falsch sind
+- I stimmt. <InlineMath math="\text{GCU}" /> und <InlineMath math="\text{GCC}" /> codieren beide Alanin, also bleibt das Polypeptid **unverändert**.
+- II ist falsch. <InlineMath math="\text{GUA}" /> ergibt Valin statt Glutaminsäure, doch ab Codon <InlineMath math="5" /> wird alles wie zuvor gelesen, also **ändert sich nur eine Aminosäure**.
+- III stimmt. <InlineMath math="\text{UGA}" /> ist ein Stoppcodon, also endet die Translation nach Codon <InlineMath math="4" /> und das Polypeptid ist **viel kürzer**.
+- IV ist falsch. Durch die Deletion lauten die Codons <InlineMath math="\text{AAG AAU GG}\ldots" />, also ist <InlineMath math="\text{AAG}" /> zwar noch Lysin, aber **jedes spätere Codon ändert sich**.
 
-- Nur I, II und III behandelt die Substitution in Mutation <InlineMath math="2" /> wie eine Rasterverschiebung, **doch nur ein Codon ändert sich**.
-- Nur III und IV verwirft I, **obwohl beide Codons Alanin codieren**, und behandelt eine Deletion wie eine Substitution.
+## Antworten mit verwechselter Substitution und Deletion
+
+- Nur I, II und III behandelt die Substitution in Mutation <InlineMath math="2" /> wie eine Rasterverschiebung, obwohl sich **nur ein Codon ändert**.
+- Nur III und IV lehnt I ab, obwohl **beide Codons Alanin codieren**, und behandelt die Deletion wie eine Substitution.
 - Nur I und IV übersieht das **Stoppcodon** aus Mutation <InlineMath math="3" /> und nimmt an, dass eine Deletion nur eine Aminosäure ändert.
+
+# Antwort
+
+Richtig sind **die Aussagen I und III**, denn die Änderung zu <InlineMath math="\text{GCC}" /> codiert weiter Alanin und die Änderung zu <InlineMath math="\text{UGA}" /> beendet die Kette früher.
