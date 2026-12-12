@@ -11,7 +11,12 @@ const lesson: LessonModule = {
     de: "verbraucher-und-industriechemie",
     ms: "kimia-konsumer-dan-industri",
   },
-  sections: ["consumer-products"],
+  sections: [
+    "oils-soaps",
+    "cleaning",
+    "additives-medicines",
+    "industry-nanotech",
+  ],
   slug: "consumer-industrial-chemistry",
   translations: {
     en: {
