@@ -1,0 +1,93 @@
+export const metadata = {
+  title: "Gerak Gelombang dan Persamaan Gelombang",
+  description:
+    "Bedakan gelombang transversal dan longitudinal, baca amplitudo, panjang gelombang, periode, dan frekuensi, lalu pakai persamaan gelombang untuk cepat rambat.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Gelombang",
+};
+
+## Energi tanpa Materi
+
+**Gelombang** membawa energi dari satu tempat ke tempat lain tanpa membawa materi. Bayangkan pelampung di kolam: saat riak lewat, pelampung naik turun tetapi tidak hanyut ke tepi. Setiap bagian air hanya bergetar di sekitar posisi diamnya lalu meneruskan gerak itu ke bagian di sebelahnya. Tsunami membawa energi sangat besar, walaupun di laut lepas tingginya hanya sekitar satu meter.
+
+Gelombang mekanik seperti gelombang air dan bunyi membutuhkan medium untuk merambat. Cahaya dan gelombang elektromagnetik lain tidak membutuhkan medium dan dapat melintasi ruang hampa. Karena itu cahaya Matahari sampai ke Bumi, sedangkan bunyi badai Matahari tidak pernah terdengar.
+
+## Dua Jenis Gelombang
+
+Gelombang dikelompokkan menurut arah getar partikel medium dibandingkan dengan **arah rambatnya**. Kedua jenis sama-sama membawa energi, tetapi tampak sangat berbeda pada tali atau slinki. Slinki panjang di atas meja dapat menunjukkan keduanya, bergantung pada cara kamu menggerakkan ujungnya.
+
+### Gelombang Transversal
+
+Pada **gelombang transversal**, partikel bergetar tegak lurus terhadap arah rambat. Sentakkan tali ke atas dan ke bawah, maka puncak dan lembah berjalan di sepanjang tali. Riak air, gelombang pada senar gitar, dan semua gelombang elektromagnetik termasuk gelombang transversal.
+
+### Gelombang Longitudinal
+
+Pada **gelombang longitudinal**, partikel bergetar searah dengan arah rambat. Dorong dan tarik salah satu ujung slinki, maka daerah **rapatan** dan **regangan** bergerak di sepanjang slinki. Bunyi di udara termasuk gelombang longitudinal, begitu pula gelombang primer gempa bumi.
+
+## Mengukur Gelombang
+
+Empat besaran menggambarkan gelombang. **Amplitudo** <InlineMath math="a" /> adalah simpangan terbesar dari posisi diam. **Panjang gelombang** <InlineMath math="\lambda" /> adalah jarak antara dua puncak yang berdekatan, bukan dari puncak ke lembah. **Periode** <InlineMath math="T" /> adalah waktu untuk satu getaran penuh, dan frekuensi adalah banyaknya getaran setiap sekon dalam satuan hertz:
+
+<BlockMath math="f = \frac{1}{T}" />
+
+Ubah amplitudo, panjang gelombang, dan frekuensi di bawah, lalu geser waktunya untuk melihat puncak yang ditandai bergerak.
+
+<MathVisual
+  title={<>Gelombang Transversal yang Merambat</>}
+  description={
+    <>
+      Ubah amplitudo <InlineMath math="a" />, panjang gelombang{" "}
+      <InlineMath math="\lambda" />, dan frekuensi <InlineMath math="f" />, lalu
+      geser waktu <InlineMath math="s" />. Cepat rambat terbaca sebagai{" "}
+      <InlineMath math="f\lambda" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 12 }, y: { min: -3, max: 3 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 0.5, max: 2.5, value: 1.5, step: 0.1, label: "a" },
+      { name: "l", min: 2, max: 6, value: 4, step: 0.5, label: "l" },
+      { name: "f", min: 0.5, max: 2, value: 1, step: 0.25, label: "f" },
+      { name: "s", min: 0, max: 2, value: 0, step: 0.05, label: "s" },
+    ],
+    objects: [
+      { id: "wave", kind: "function", appearance: "primary", formula: "a sin(2pi(x/l - f s))", domain: { min: 0, max: 12 } },
+      { id: "crest", kind: "marker", x: "l/4 + l(f s - floor(f s))", y: "a", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "speed", formula: "f l" },
+      { key: "period", formula: "1/f" },
+    ],
+  }}
+  labels={{
+    a: <>Amplitudo <InlineMath math="a" /></>,
+    l: <>Panjang gelombang <InlineMath math="\lambda" /></>,
+    f: <>Frekuensi <InlineMath math="f" /></>,
+    s: <>Waktu <InlineMath math="s" /></>,
+    speed: <>Cepat rambat <InlineMath math="v = f\lambda" /></>,
+    period: <>Periode <InlineMath math="T" /></>,
+  }}
+/>
+
+Puncak bergerak maju **satu panjang gelombang dalam satu periode**. Menaikkan amplitudo membuat gelombang lebih tinggi, tetapi cepat rambatnya tetap.
+
+> Amplitudo menentukan banyaknya energi yang dibawa gelombang, sedangkan frekuensi dan panjang gelombang bersama-sama menentukan cepat rambatnya.
+
+## Persamaan Gelombang
+
+Karena puncak menempuh satu panjang gelombang dalam satu periode, cepat rambat gelombang sama dengan panjang gelombang dibagi periode. Dengan <InlineMath math="f = 1/T" />, kita memperoleh **persamaan gelombang**:
+
+<BlockMath math="v = f\lambda" />
+
+Gelombang air <InlineMath math="5\text{ Hz}" /> dengan jarak antarpuncak <InlineMath math="3\text{ cm}" /> merambat dengan kelajuan <InlineMath math="0{,}15\text{ m/s}" />. Nada <InlineMath math="440\text{ Hz}" /> yang merambat <InlineMath math="330\text{ m/s}" /> memiliki panjang gelombang <InlineMath math="0{,}75\text{ m}" />.
+
+Dalam satu medium, cepat rambat gelombang tetap, sehingga **frekuensi yang lebih tinggi** berarti panjang gelombang yang lebih pendek. Ubah sentimeter ke meter sebelum memasukkan nilai ke rumus. Gelombang laut dalam menunjukkan aturan yang sama dalam skala besar, dengan panjang gelombang lebih dari seratus meter dan kelajuan melebihi kapal.
+
+## Muka Gelombang dan Arah Rambat
+
+Jika dilihat dari atas, garis yang menghubungkan puncak-puncak yang berdekatan disebut **muka gelombang**. Pencelup di tangki riak menghasilkan muka gelombang berbentuk lingkaran, sedangkan batang lurus menghasilkan muka gelombang datar.
+
+Panah yang menunjukkan arah rambat selalu tegak lurus terhadap muka gelombang. Jarak antara dua muka gelombang yang berdekatan sama dengan satu panjang gelombang. Ombak laut yang mendekati pantai lurus juga tampak sebagai muka gelombang datar.

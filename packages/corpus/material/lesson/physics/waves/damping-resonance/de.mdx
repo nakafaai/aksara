@@ -1,0 +1,110 @@
+export const metadata = {
+  title: "Dämpfung und Resonanz",
+  description:
+    "Bestimme die Eigenfrequenz eines Pendels, sieh, wie Dämpfung eine Schwingung abklingen lässt, und erkläre Resonanz mit Barton Pendeln, Brücken und Instrumenten.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Wellen",
+};
+
+## Freie Schwingungen
+
+Lenkst du ein Pendel aus und lässt es los, schwingt es mit seiner eigenen **Eigenfrequenz**. Ein Fadenpendel der Länge <InlineMath math="L" /> hat die Periodendauer:
+
+<BlockMath math="T = 2\pi\sqrt{\frac{L}{g}}" />
+
+Ein <InlineMath math="1{,}0\ \text{m}" /> langes Pendel schwingt mit einer Periodendauer von etwa <InlineMath math="2{,}0\ \text{s}" />, also mit einer Eigenfrequenz von <InlineMath math="0{,}5\ \text{Hz}" />. Die Periodendauer hängt nur von Länge und Fallbeschleunigung ab, nie von der Masse des Pendelkörpers. Lange Brücken und hohe Gebäude haben niedrige Eigenfrequenzen, oft unter einer Schwingung pro Sekunde.
+
+Eine Masse an einer Feder, ein eingespanntes Lineal und eine Brückenfahrbahn haben ebenfalls ihre eigene Eigenfrequenz. Ein Kind auf der Schaukel zeigt das gut, denn die Schaukel behält ihren Takt, ob du sanft oder kräftig anschiebst.
+
+## Dämpfung
+
+Echte Schwingungen klingen ab. Reibung und Luftwiderstand entziehen Energie, deshalb sinkt die Amplitude mit der Zeit, während **die Frequenz gleich bleibt**. Diesen Verlust nennt man **Dämpfung**. Verschiebe unten den Regler für die Dämpfung und sieh, wie die Hüllkurve schneller fällt.
+
+<MathVisual
+  title={<>Eine gedämpfte Schwingung</>}
+  description={
+    <>
+      Auslenkung <InlineMath math="y = 2e^{-bx}\cos(2\pi x)" /> gegen Zeit{" "}
+      <InlineMath math="x" /> in Sekunden. Die Dämpfungskonstante{" "}
+      <InlineMath math="b" /> steuert den Abfall der Amplitude.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10 }, y: { min: -2.5, max: 2.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "b", min: 0, max: 1, value: 0.2, step: 0.05, label: "b" },
+    ],
+    objects: [
+      { id: "oscillation", kind: "function", appearance: "primary", formula: "2exp(-b x)cos(2pi x)", domain: { min: 0, max: 10 } },
+      { id: "envelope-top", kind: "function", appearance: "construction", formula: "2exp(-b x)", domain: { min: 0, max: 10 } },
+      { id: "envelope-bottom", kind: "function", appearance: "construction", formula: "-2exp(-b x)", domain: { min: 0, max: 10 } },
+    ],
+    readouts: [
+      { key: "remaining", formula: "2exp(-5b)" },
+    ],
+  }}
+  labels={{
+    b: <>Dämpfung <InlineMath math="b" /></>,
+    remaining: <>Amplitude nach <InlineMath math="5" /> Sekunden</>,
+  }}
+/>
+
+Mit <InlineMath math="b = 0{,}2" /> sinkt die Amplitude nach <InlineMath math="5" /> Sekunden von <InlineMath math="2" /> auf etwa <InlineMath math="0{,}74" />. Eine größere Dämpfungskonstante lässt die Schwingung **in wenigen Perioden** verschwinden.
+
+Stoßdämpfer im Auto nutzen absichtlich starke Dämpfung. Ohne sie würde ein Auto nach einer Bodenwelle noch lange nachfedern. Hohe Gebäude tragen nahe der Spitze riesige Dämpfungsmassen, die das Schwanken bei starkem Wind beruhigen.
+
+## Resonanz
+
+Treibt eine periodische Kraft ein System an, muss es mit der Erregerfrequenz schwingen. Stimmt die Erregerfrequenz mit der Eigenfrequenz überein, kommt mit jedem Stoß Energie hinzu und die Amplitude wird sehr groß. Das ist **Resonanz**. Die Kurve unten zeigt die Amplitude über dem Verhältnis der beiden Frequenzen.
+
+<MathVisual
+  title={<>Die Resonanzkurve</>}
+  description={
+    <>
+      Relative Amplitude gegen Frequenzverhältnis{" "}
+      <InlineMath math="r = f / f_0" />. Kleine Dämpfung{" "}
+      <InlineMath math="\zeta" /> erzeugt einen hohen Gipfel bei{" "}
+      <InlineMath math="r = 1" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 3 }, y: { min: 0, max: 5.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "d", min: 0.1, max: 0.7, value: 0.2, step: 0.05, label: "d" },
+    ],
+    objects: [
+      { id: "response", kind: "function", appearance: "primary", formula: "1/sqrt((1 - x^2)^2 + (2d x)^2)", domain: { min: 0, max: 3 } },
+      { id: "natural", kind: "segment", appearance: "reference", from: { x: 1, y: 0 }, to: { x: 1, y: 5.5 } },
+    ],
+    readouts: [
+      { key: "peak", formula: "1/(2d)" },
+    ],
+  }}
+  labels={{
+    d: <>Dämpfungsgrad <InlineMath math="\zeta" /></>,
+    peak: <>Amplitude bei <InlineMath math="r = 1" /></>,
+  }}
+/>
+
+Das Maximum liegt bei <InlineMath math="r = 1" />. Schwache Dämpfung ergibt einen **hohen und schmalen Gipfel**, starke Dämpfung flacht ihn ab. Deshalb ist Dämpfung der wichtigste Schutz vor unerwünschter Resonanz. Eine kräftige Stimme kann sogar ein dünnes Glas zerspringen lassen, wenn sie genau dessen Eigenfrequenz trifft.
+
+> Resonanz entsteht, wenn ein System mit seiner Eigenfrequenz angeregt wird, sodass jeder Stoß im Takt Energie hinzufügt.
+
+## Resonanz im Alltag
+
+Resonanz kann **nützen oder schaden**. Ingenieure setzen sie ein, um mit kleinen Stößen eine große Wirkung zu erzielen, oder sie bauen Bauwerke so, dass keine alltägliche Kraft deren Eigenfrequenz trifft.
+
+### Barton Pendel
+
+Bei den Barton Pendeln hängt ein schweres Erregerpendel an einer Schnur zusammen mit mehreren leichten Papierkegeln verschiedener Länge. Nur der Kegel mit **gleicher Länge** wie das Erregerpendel schwingt weit aus, weil nur seine Eigenfrequenz zur Erregerfrequenz passt.
+
+### Nutzen und Gefahr
+
+Ein Radio wählt einen Sender, indem sein Schwingkreis bei der **Senderfrequenz** in Resonanz gerät. Gitarrenkörper und Blasinstrumente verstärken ihre Töne durch Resonanz. Eine Waschmaschine, die bei einer bestimmten Drehzahl heftig rüttelt, ist ebenfalls in Resonanz.
+
+Soldaten marschieren über Brücken nicht im Gleichschritt, denn ihr Takt könnte die Eigenfrequenz der Brücke treffen. Im Jahr <InlineMath math="2000" /> brachten Menschenmengen die Millennium Bridge in London zum Schwanken, bis Ingenieure Dämpfer einbauten.

@@ -11,23 +11,30 @@ const lesson: LessonModule = {
     de: "wellen",
     ms: "gelombang",
   },
-  sections: ["wave-properties"],
+  sections: [
+    "wave-basics",
+    "damping-resonance",
+    "sound-waves",
+    "reflection-refraction",
+    "interference",
+    "electromagnetic-spectrum",
+  ],
   slug: "waves",
   translations: {
     en: {
-      description: "Describe waves, resonance and interference.",
+      description: "Describe waves, sound, interference and the spectrum.",
       title: "Waves",
     },
     id: {
-      description: "Jelaskan gelombang, resonansi, dan interferensi.",
+      description: "Jelaskan gelombang, bunyi, interferensi, dan spektrum.",
       title: "Gelombang",
     },
     de: {
-      description: "Beschreibe Wellen, Resonanz und Interferenz.",
+      description: "Beschreibe Wellen, Schall, Interferenz und Spektrum.",
       title: "Wellen",
     },
     ms: {
-      description: "Huraikan gelombang, resonans dan interferens.",
+      description: "Huraikan gelombang, bunyi, interferens dan spektrum.",
       title: "Gelombang",
     },
   },

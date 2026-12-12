@@ -1,0 +1,125 @@
+export const metadata = {
+  title: "Superposisi Interferensi dan Pelayangan",
+  description:
+    "Jumlahkan gelombang yang bertumpang tindih dengan prinsip superposisi, tentukan jarak pita untuk cahaya dan bunyi dari dua sumber koheren, dan hitung pelayangan dua nada.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Gelombang",
+};
+
+## Prinsip Superposisi
+
+Saat dua gelombang bertemu, simpangan total di setiap titik sama dengan **jumlah** kedua simpangannya. Puncak bertemu puncak membentuk puncak yang lebih besar, yaitu **interferensi konstruktif**. Puncak bertemu lembah saling meniadakan, yaitu **interferensi destruktif**. Setelah saling melewati, setiap gelombang berjalan terus tanpa berubah. Riak dari dua batu yang dilempar ke kolam menunjukkan gejala ini dengan jelas.
+
+Pola yang tetap hanya terbentuk dari **sumber koheren**, yaitu sumber dengan frekuensi sama dan beda fase yang tetap. Dua pencelup yang digerakkan satu motor di tangki riak membentuk pola seperti itu, dengan garis tenang di antara garis bergelombang. Dua bola lampu terpisah tidak pernah membentuknya, karena fasenya berubah acak jutaan kali setiap sekon.
+
+## Jarak Antarpita
+
+Jika selisih lintasan dari kedua sumber sama dengan kelipatan bulat panjang gelombang, gelombang tiba sefase dan saling menguatkan. Jika selisihnya kelipatan ganjil setengah panjang gelombang, gelombang saling meniadakan. Untuk sumber berjarak <InlineMath math="a" /> dan layar berjarak <InlineMath math="D" />, jarak antara dua pita terang yang berdekatan adalah:
+
+<BlockMath math="x = \frac{\lambda D}{a}" />
+
+Grafik di bawah menunjukkan intensitas di sepanjang layar untuk cahaya yang melewati dua celah. Jarak ini sama di seluruh pola selama layar jauh dibandingkan jarak antarcelah. Ubah panjang gelombangnya dan amati jarak antarpitanya.
+
+<MathVisual
+  title={<>Pola Interferensi Celah Ganda Young</>}
+  description={
+    <>
+      Intensitas relatif terhadap posisi <InlineMath math="y" /> pada layar
+      dengan <InlineMath math="a = 0{,}5\text{ mm}" /> dan{" "}
+      <InlineMath math="D = 2\text{ m}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -6, max: 6 }, y: { min: 0, max: 1.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "w", min: 400, max: 700, value: 600, step: 10, label: "w" },
+    ],
+    objects: [
+      { id: "intensity", kind: "function", appearance: "primary", formula: "cos(pi x / (4w/1000))^2", domain: { min: -6, max: 6 } },
+    ],
+    readouts: [
+      { key: "spacing", formula: "4w/1000" },
+    ],
+  }}
+  labels={{
+    w: <>Panjang gelombang dalam nm</>,
+    spacing: <>Jarak pita <InlineMath math="x" /> dalam mm</>,
+  }}
+/>
+
+Pada <InlineMath math="600\text{ nm}" />, jarak antarpitanya <InlineMath math="2{,}4\text{ mm}" />. Cahaya merah selalu menghasilkan **pita yang lebih lebar** daripada cahaya biru, karena panjang gelombangnya lebih panjang.
+
+## Dua Sumber Koheren
+
+Aturan jarak yang sama berlaku untuk **setiap pasangan koheren**, baik gelombang cahaya maupun bunyi. Hanya skalanya yang berubah, dari milimeter untuk cahaya sampai meter untuk bunyi, karena panjang gelombangnya berbeda sekitar sejuta kali.
+
+### Celah Ganda Optik
+
+Pada percobaan Young, satu laser menyinari dua celah sempit, sehingga kedua celah berperan sebagai sumber koheren. Mendekatkan kedua celah melebarkan pita, sedangkan mendekatkan layar **merapatkan pita**.
+
+> Jarak antarpita bertambah seiring panjang gelombang dan jarak layar, dan berkurang saat jarak antarcelah bertambah.
+
+<DoubleSlitLab
+  title={<>Bangku Optik Celah Ganda Young</>}
+  description={
+    <>
+      Cahaya <InlineMath math="600\text{ nm}" /> menembus dua celah berjarak{" "}
+      <InlineMath math="0{,}20\text{ mm}" /> menuju layar sejauh{" "}
+      <InlineMath math="1{,}5\text{ m}" />.
+    </>
+  }
+  labels={{
+    count: <>Pita terang dari P ke Q</>,
+    distance: <>Jarak celah ke layar <InlineMath math="D" /></>,
+    distanceName: "Jarak ke layar",
+    separation: <>Jarak antar celah <InlineMath math="a" /></>,
+    separationName: "Jarak antar celah",
+    spacing: <>Jarak antar pita</>,
+    viewLabel: "Celah ganda dan pola pita terang pada layar",
+  }}
+  distance={1.5}
+  separation={0.2}
+  span={27}
+  wavelength={600}
+/>
+
+Pada rentang <InlineMath math="27\text{ mm}" /> dengan jarak antarpita <InlineMath math="4{,}5\text{ mm}" />, enam celah antarpita menghasilkan **tujuh pita terang**. Hitung pita terangnya sendiri, bukan hanya jarak di antaranya.
+
+### Dua Pengeras Suara
+
+Berjalanlah melintasi ruangan di depan dua pengeras suara yang digerakkan **satu generator sinyal**, maka kamu melewati titik keras dan pelan secara bergantian yang mengikuti aturan yang sama.
+
+<SpeakerInterferenceLab
+  title={<>Titik Bunyi Keras dan Lemah dari Dua Pengeras Suara</>}
+  description={
+    <>
+      Dua pengeras suara berjarak <InlineMath math="1{,}5\text{ m}" /> didengar
+      sepanjang lintasan sejauh <InlineMath math="6{,}0\text{ m}" /> di
+      depannya.
+    </>
+  }
+  labels={{
+    frequency: <>Frekuensi</>,
+    frequencyName: "Frekuensi",
+    spacing: <>Jarak antar titik keras</>,
+    viewLabel: "Dua pengeras suara dilihat dari atas",
+    wavelength: <>Panjang gelombang</>,
+  }}
+  distance={6}
+  frequency={1100}
+  separation={1.5}
+  speed={330}
+/>
+
+Pada <InlineMath math="1100\text{ Hz}" /> dengan cepat rambat bunyi <InlineMath math="330\text{ m/s}" />, panjang gelombangnya <InlineMath math="0{,}30\text{ m}" />, sehingga **titik-titik keras** berjarak <InlineMath math="1{,}2\text{ m}" />.
+
+## Pelayangan
+
+Dua nada dengan frekuensi yang sedikit berbeda bergantian sefase dan berlawanan fase. Bunyinya mengeras dan melemah secara teratur, dan setiap pengerasan disebut satu **layangan**. Frekuensi pelayangan sama dengan selisih kedua frekuensi:
+
+<BlockMath math="f_{\text{layangan}} = |f_1 - f_2|" />
+
+Garpu tala <InlineMath math="440\text{ Hz}" /> dan senar gitar <InlineMath math="444\text{ Hz}" /> menghasilkan <InlineMath math="4" /> layangan setiap sekon. Makin cepat layangannya, makin jauh kedua nada dari satu sama lain. Pemain musik menyetel senar sampai layangannya melambat lalu hilang. Headphone peredam bising memakai superposisi yang sama dengan menambahkan gelombang yang tepat berlawanan dengan bising dari luar.

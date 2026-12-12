@@ -1,0 +1,107 @@
+export const metadata = {
+  title: "Damping and Resonance",
+  description:
+    "Find the natural frequency of a pendulum, see how damping shrinks an oscillation, and explain resonance with Barton pendulums, bridges and instruments.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Waves",
+};
+
+## Natural Oscillations
+
+Pull a pendulum aside and let go, and it swings at its own **natural frequency**. A simple pendulum of length <InlineMath math="L" /> has the period:
+
+<BlockMath math="T = 2\pi\sqrt{\frac{L}{g}}" />
+
+A pendulum <InlineMath math="1.0\text{ m}" /> long swings with a period of about <InlineMath math="2.0\text{ s}" />, a natural frequency of <InlineMath math="0.5\text{ Hz}" />. The period depends only on length and gravity, never on the mass of the bob.
+
+A mass on a spring, a ruler clamped to a desk and a bridge deck each have their own natural frequency too. A child on a swing shows it well, since the swing keeps the same rhythm whether pushed gently or hard.
+
+## Damping
+
+Real oscillations fade. Friction and air resistance take energy away, so the amplitude shrinks with time while **the frequency stays the same**. This loss is called **damping**. Move the damping slider below to see the envelope fall faster.
+
+<MathVisual
+  title={<>A Damped Oscillation</>}
+  description={
+    <>
+      Displacement <InlineMath math="y = 2e^{-bx}\cos(2\pi x)" /> against time{" "}
+      <InlineMath math="x" /> in seconds. The damping constant{" "}
+      <InlineMath math="b" /> sets how fast the amplitude decays.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10 }, y: { min: -2.5, max: 2.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "b", min: 0, max: 1, value: 0.2, step: 0.05, label: "b" },
+    ],
+    objects: [
+      { id: "oscillation", kind: "function", appearance: "primary", formula: "2exp(-b x)cos(2pi x)", domain: { min: 0, max: 10 } },
+      { id: "envelope-top", kind: "function", appearance: "construction", formula: "2exp(-b x)", domain: { min: 0, max: 10 } },
+      { id: "envelope-bottom", kind: "function", appearance: "construction", formula: "-2exp(-b x)", domain: { min: 0, max: 10 } },
+    ],
+    readouts: [
+      { key: "remaining", formula: "2exp(-5b)" },
+    ],
+  }}
+  labels={{
+    b: <>Damping <InlineMath math="b" /></>,
+    remaining: <>Amplitude after <InlineMath math="5" /> seconds</>,
+  }}
+/>
+
+With <InlineMath math="b = 0.2" />, the amplitude drops from <InlineMath math="2" /> to about <InlineMath math="0.74" /> after <InlineMath math="5" /> seconds. A larger damping constant makes the swings die away **within a few cycles**.
+
+Car shock absorbers use strong damping on purpose. A car without them would keep bouncing long after it hits a bump. Tall buildings use huge damping weights near the top to calm swaying in strong wind.
+
+## Resonance
+
+When a periodic driving force pushes a system, the system is forced to vibrate at the driving frequency. If the driving frequency matches the natural frequency, energy builds up with each push and the amplitude grows very large. This is **resonance**. The curve below shows the amplitude against the ratio of the two frequencies.
+
+<MathVisual
+  title={<>The Resonance Curve</>}
+  description={
+    <>
+      Relative amplitude against frequency ratio{" "}
+      <InlineMath math="r = f / f_0" />. Small damping <InlineMath math="\zeta" />{" "}
+      produces a tall spike at <InlineMath math="r = 1" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 3 }, y: { min: 0, max: 5.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "d", min: 0.1, max: 0.7, value: 0.2, step: 0.05, label: "d" },
+    ],
+    objects: [
+      { id: "response", kind: "function", appearance: "primary", formula: "1/sqrt((1 - x^2)^2 + (2d x)^2)", domain: { min: 0, max: 3 } },
+      { id: "natural", kind: "segment", appearance: "reference", from: { x: 1, y: 0 }, to: { x: 1, y: 5.5 } },
+    ],
+    readouts: [
+      { key: "peak", formula: "1/(2d)" },
+    ],
+  }}
+  labels={{
+    d: <>Damping ratio <InlineMath math="\zeta" /></>,
+    peak: <>Amplitude at <InlineMath math="r = 1" /></>,
+  }}
+/>
+
+The peak sits at <InlineMath math="r = 1" />. Light damping gives a **tall and narrow peak**, while heavy damping flattens it, which is why damping is the main defence against unwanted resonance.
+
+> Resonance happens when a system is driven at its natural frequency, so each push adds energy in step with the motion.
+
+## Resonance at Work
+
+Resonance can be **helpful or harmful**. Engineers either use it to build up a large response from a small push, or they design structures so that no everyday force can match their natural frequency.
+
+### Barton Pendulums
+
+In Barton pendulums, a heavy driver pendulum hangs on a string with several light paper cone pendulums of different lengths. Only the cone with the **same length** as the driver swings widely, because only its natural frequency matches the driving frequency.
+
+### Useful and Harmful Cases
+
+A radio tunes to one station by making its circuit resonate at that **station frequency**. Guitar bodies and wind instruments use resonance to make their notes louder. Soldiers break step on bridges, because marching in time could match the natural frequency of the deck. In <InlineMath math="2000" />, crowds made the Millennium Bridge in London sway until engineers added dampers.
