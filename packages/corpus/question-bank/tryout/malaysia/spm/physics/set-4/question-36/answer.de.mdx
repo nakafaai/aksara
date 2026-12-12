@@ -1,6 +1,30 @@
-# Die Gatter der Reihe nach durchgehen, dann die Ausgänge als Binärzahl lesen
+# Gegeben
 
-<InlineMath math="N_1" /> hat beide Eingänge auf <InlineMath math="1" /> und gibt <InlineMath math="0" />. <InlineMath math="N_2" /> und <InlineMath math="N_3" /> sehen je eine <InlineMath math="0" /> und geben beide <InlineMath math="1" />.
+Das NAND-Gatter <InlineMath math="N_1" /> erhält <InlineMath math="A" /> und <InlineMath math="B" />, <InlineMath math="N_2" /> erhält <InlineMath math="A" /> und <InlineMath math="N_1" />, <InlineMath math="N_3" /> erhält <InlineMath math="B" /> und <InlineMath math="N_1" />, und <InlineMath math="N_4" /> erhält <InlineMath math="N_2" /> und <InlineMath math="N_3" /> und liefert **die Summe <InlineMath math="S" />**. Ein NICHT-Gatter an <InlineMath math="N_1" /> liefert **den Übertrag <InlineMath math="C" />**.
+
+Ein zweiter Halbaddierer derselben Bauart addiert **einen dritten Eingang mit dem Wert <InlineMath math="1" />** zu <InlineMath math="S" />, und ein ODER-Gatter fasst die beiden Überträge zusammen. Die Eingänge sind <InlineMath math="A=1" /> und <InlineMath math="B=1" />.
+
+# Gesucht
+
+Die Endsumme und der Endübertrag sowie die Zahl, die sie als zweistellige Binärzahl gelesen zeigen.
+
+# Lösung
+
+Zähl drei Ein-Sen-Münzen auf einem Zählwerk, das nur die Ziffern null und eins schreiben kann. Nach zwei Münzen muss es schon **in die nächste Stelle übertragen**, und die dritte Münze füllt dann die leere Einerstelle. Die Schaltung erledigt diese Stellenarbeit mit Gattern.
+
+> Ein NAND-Gatter gibt <InlineMath math="0" /> nur, wenn beide Eingänge <InlineMath math="1" /> sind. Lies den Übertrag als Zweierstelle und die Summe als Einerstelle.
+
+## Der erste Halbaddierer
+
+Geh die Gatter der Reihe nach durch, denn **jedes Gatter braucht zuerst <InlineMath math="N_1" />**:
+
+<BlockMath math="\begin{aligned}
+N_1 &= \overline{1\cdot1}=0\\
+N_2 &= \overline{1\cdot0}=1,\qquad N_3=\overline{1\cdot0}=1\\
+S &= \overline{1\cdot1}=0,\qquad C_1=\overline{0}=1
+\end{aligned}" />
+
+Das Flussdiagramm unten verfolgt dieselben Signale Gatter für Gatter. Prüfe, dass beide mittleren Gatter die <InlineMath math="0" /> von <InlineMath math="N_1" /> erhalten.
 
 <Mermaid
   title={<>Die Signale Gatter für Gatter verfolgen</>}
@@ -18,12 +42,27 @@
   `}
 />
 
-<InlineMath math="N_4" /> erhält dann zwei Einsen und gibt <InlineMath math="S = 0" />, während das NICHT-Gatter die <InlineMath math="0" /> von <InlineMath math="N_1" /> zu <InlineMath math="C = 1" /> macht. Als <InlineMath math="CS = 10" /> gelesen zeigt die Schaltung zwei: Sie ist ein **Halbaddierer**, und <InlineMath math="1 + 1 = 2" />.
+Der erste Halbaddierer zeigt <InlineMath math="CS=10" />, also zwei, er addiert <InlineMath math="1+1" /> richtig und **gibt einen Übertrag von <InlineMath math="1" /> weiter**.
 
-**Der zweite Halbaddierer**: Er addiert <InlineMath math="S = 0" /> und den dritten Eingang <InlineMath math="1" /> zu Summe <InlineMath math="1" /> und Übertrag <InlineMath math="0" />. Das ODER-Gatter fasst die Überträge <InlineMath math="1" /> und <InlineMath math="0" /> zu <InlineMath math="1" /> zusammen. Die Ausgänge lauten binär <InlineMath math="11" />, also drei: <InlineMath math="1 + 1 + 1 = 3" />.
+## Der zweite Halbaddierer und der Endübertrag
 
-# Warum die anderen Antworten falsch sind
+Der zweite Halbaddierer erhält <InlineMath math="S=0" /> und den dritten Eingang <InlineMath math="1" />, und **das ODER-Gatter bewahrt den ersten Übertrag**:
 
-- Zwei ist nur der erste Halbaddierer, bevor der **dritte Eingang** dazukommt.
-- Eins lässt den Übertrag des ersten Halbaddierers fallen, doch das ODER-Gatter gibt ihn an den Endübertrag weiter.
-- Elf liest die Binärziffern <InlineMath math="11" /> als Dezimalzahl, binär bedeuten sie aber drei.
+<BlockMath math="\begin{aligned}
+N_1' &= \overline{0\cdot1}=1\\
+N_2' &= \overline{0\cdot1}=1,\qquad N_3'=\overline{1\cdot1}=0\\
+S' &= \overline{1\cdot0}=1,\qquad C_2=\overline{1}=0\\
+C &= C_1\ \text{ODER}\ C_2=1
+\end{aligned}" />
+
+Endübertrag und Summe zusammen gelesen ergeben binär <InlineMath math="11" />, also <InlineMath math="2+1=3" />, genau wie <InlineMath math="1+1+1" />.
+
+## Antworten mit verlorener oder falsch gelesener Stelle
+
+- Zwei ist nur der erste Halbaddierer, bevor **der dritte Eingang** dazukommt.
+- Eins lässt den ersten Übertrag fallen, doch das ODER-Gatter gibt ihn an den Endübertrag weiter.
+- Elf liest die Binärziffern als Dezimalzahl, binär bedeuten sie aber drei.
+
+# Antwort
+
+Die Endsumme ist <InlineMath math="1" /> und der Endübertrag ist <InlineMath math="1" />, also zeigen die Ausgänge **die Binärzahl <InlineMath math="11" />, also drei**.

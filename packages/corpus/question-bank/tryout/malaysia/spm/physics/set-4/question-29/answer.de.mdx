@@ -1,6 +1,38 @@
-# Die Energie bestimmen, an der Stufe teilen, dann für die kleinere Energie wiederholen
+# Gegeben
 
-Das Gerät braucht <InlineMath math="2{,}0 \times 8 \times 30 = 480" /> kWh. Die ersten <InlineMath math="200" /> kWh kosten <InlineMath math="200 \times 0{,}50 = 100" /> Ringgit, die übrigen <InlineMath math="280" /> kosten <InlineMath math="280 \times 0{,}60 = 168" />, die Rechnung beträgt also RM <InlineMath math="268" />.
+Das einzige Gerät am Zähler ist eine Klimaanlage mit <InlineMath math="2{,}0\text{ kW}" />, die <InlineMath math="8" /> Stunden am Tag an <InlineMath math="30" /> Tagen läuft. Der Tarif kostet RM <InlineMath math="0{,}50" /> pro kWh für **die ersten <InlineMath math="200\text{ kWh}" /> im Monat** und RM <InlineMath math="0{,}60" /> pro kWh danach. Ein Invertergerät für dieselbe Arbeit bräuchte **<InlineMath math="35\%" /> weniger Energie**.
+
+# Gesucht
+
+Die Monatsrechnung jetzt und die monatliche Ersparnis mit dem Invertergerät.
+
+# Lösung
+
+Ein Handytarif, der nach einem Datenlimit teurer wird, funktioniert genauso. Wenn du weniger verbrauchst, **fällt zuerst der teure obere Teil weg**, während das günstige Grundkontingent weiter voll genutzt wird. Deshalb ist die Ersparnis größer als derselbe Prozentsatz der Rechnung.
+
+> Bei einem Stufentarif teilst du die Energie an der Stufengrenze, bevor du mit einem Preis multiplizierst. Gesparte Energie fällt zuerst in der oberen Stufe weg.
+
+## Die Rechnung jetzt
+
+Die Monatsenergie ist Leistung mal Zeit, und sie wird **bei <InlineMath math="200\text{ kWh}" /> geteilt**:
+
+<BlockMath math="\begin{aligned}
+E &= Pt=2{,}0\times8\times30=480\text{ kWh}\\
+\text{Rechnung} &= 200\times0{,}50+280\times0{,}60\\
+&= 100+168=\text{RM }268
+\end{aligned}" />
+
+## Die Rechnung mit dem Invertergerät
+
+Das Invertergerät braucht <InlineMath math="65\%" /> der Energie und liegt damit **noch über der Stufengrenze**:
+
+<BlockMath math="\begin{aligned}
+E' &= 0{,}65\times480=312\text{ kWh}\\
+\text{Rechnung}' &= 200\times0{,}50+112\times0{,}60\\
+&= 100+67{,}20=\text{RM }167{,}20
+\end{aligned}" />
+
+Das Diagramm unten zeigt jede Rechnung in ihren zwei Stufen. Vergleiche zuerst die erste Stufe beider Balken, dann die zweite.
 
 <Chart
   title={<>Die Rechnung in zwei Stufen</>}
@@ -14,10 +46,23 @@ Das Gerät braucht <InlineMath math="2{,}0 \times 8 \times 30 = 480" /> kWh. Die
   description={<>Beide Geräte zahlen die vollen RM <InlineMath math="100" /> der ersten Stufe. Die Ersparnis kommt nur aus der teureren zweiten Stufe.</>}
 />
 
-Das Invertergerät braucht <InlineMath math="0{,}65 \times 480 = 312" /> kWh: RM <InlineMath math="100" /> plus <InlineMath math="112 \times 0{,}60 = 67{,}2" />, also RM <InlineMath math="167{,}2" />. Es spart etwa RM <InlineMath math="101" />, alles aus der **teureren Stufe**.
+Die erste Stufe bleibt in beiden Balken bei RM <InlineMath math="100" />, also **stammt die ganze Ersparnis aus der teureren Stufe**.
 
-# Warum die anderen Antworten falsch sind
+## Die Ersparnis
 
-- RM <InlineMath math="240" /> berechnet jede kWh zum billigen Satz und übersieht die **zweite Stufe**.
-- RM <InlineMath math="288" /> berechnet jede kWh zum teuren Satz und verlangt für die ersten <InlineMath math="200" /> kWh zu viel.
+Die gesparten <InlineMath math="168\text{ kWh}" /> fallen alle in die Stufe zu RM <InlineMath math="0{,}60" />, was **dieselbe Ersparnis** ergibt wie die Differenz der Rechnungen:
+
+<BlockMath math="\begin{aligned}
+\text{Ersparnis} &= 268-167{,}20=\text{RM }100{,}80\\
+&= 168\times0{,}60\approx\text{RM }101
+\end{aligned}" />
+
+## Antworten ohne die Tarifstufen
+
+- RM <InlineMath math="240" /> mit RM <InlineMath math="84" /> berechnet jede kWh zum billigen Satz und übersieht **die zweite Stufe**.
+- RM <InlineMath math="288" /> berechnet jede kWh zum teuren Satz und verlangt für die ersten <InlineMath math="200\text{ kWh}" /> zu viel.
 - RM <InlineMath math="94" /> nimmt <InlineMath math="35\%" /> der Rechnung, doch die gesparte Energie fällt ganz in die teure Stufe, die Ersparnis ist also größer.
+
+# Antwort
+
+Die Monatsrechnung beträgt **RM <InlineMath math="268" />, und das Invertergerät würde etwa RM <InlineMath math="101" /> im Monat sparen**.

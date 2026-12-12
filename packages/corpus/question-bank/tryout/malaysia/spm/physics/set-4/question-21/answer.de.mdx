@@ -1,6 +1,52 @@
-# Die Kiste durch drei Abschnitte verfolgen, dann oben die Kräfte vergleichen
+# Gegeben
 
-Der Hangabtrieb ist <InlineMath math="500 \times 0{,}342 = 171" /> N. Beim Schieben gilt <InlineMath math="a = (300 - 171 - 80) \div 50 = 0{,}98\text{ m s}^{-2}" />, nach <InlineMath math="4{,}0" /> s hat die Kiste also <InlineMath math="3{,}9" /> m/s und <InlineMath math="7{,}8" /> m geschafft.
+Eine Kiste mit <InlineMath math="50\text{ kg}" /> startet aus der Ruhe am Fuß einer Rampe mit <InlineMath math="20^\circ" /> Neigung. Ein Arbeiter schiebt sie mit <InlineMath math="300\text{ N}" /> parallel zur Rampe **nur während der ersten <InlineMath math="4{,}0\text{ s}" />** hinauf und lässt dann los. Die Reibung beträgt <InlineMath math="80\text{ N}" />, solange die Kiste gleitet, und sie kann die ruhende Kiste gegen **höchstens <InlineMath math="80\text{ N}" />** halten. Nimm <InlineMath math="g=10\text{ m s}^{-2}" /> und <InlineMath math="\sin 20^\circ=0{,}342" />.
+
+# Gesucht
+
+Die gesamte Strecke, die die Kiste die Rampe hinaufgleitet, und was sie tut, nachdem sie stehen bleibt.
+
+# Lösung
+
+Schieb einen Einkaufswagen eine Parkhausrampe hinauf und lass los. Er rollt noch kurz weiter, wird langsamer, bleibt stehen und **rollt dann zu dir zurück**, weil der Hang nie aufhört zu ziehen. Die Kiste verhält sich genauso, nur bremst sie auf dem Weg nach oben zusätzlich die Reibung.
+
+> Reibung wirkt immer gegen die Bewegung. Beim Hinaufgleiten addiert sie sich zum Hangabtrieb, und oben hält sie die Kiste nur, wenn der Hangabtrieb ihre Grenze nicht überschreitet.
+
+## Der Hangabtrieb
+
+Nur **der Teil der Gewichtskraft entlang der Rampe** bewegt die Kiste hinauf oder hinunter:
+
+<BlockMath math="\begin{aligned}
+F_H &= mg\sin 20^\circ\\
+&= 50\times10\times0{,}342\\
+&= 171\text{ N}
+\end{aligned}" />
+
+Diese Kraft zeigt in jedem Abschnitt der Bewegung die Rampe hinunter.
+
+## Während der Arbeiter schiebt
+
+Rampenaufwärts muss die Schubkraft **Hangabtrieb und Reibung zusammen** übertreffen:
+
+<BlockMath math="\begin{aligned}
+a_1 &= \frac{300-171-80}{50}=0{,}98\text{ m s}^{-2}\\
+v &= a_1t=0{,}98\times4{,}0=3{,}92\text{ m s}^{-1}\\
+s_1 &= \tfrac12a_1t^2=\tfrac12\times0{,}98\times4{,}0^2=7{,}84\text{ m}
+\end{aligned}" />
+
+Die Kiste ist beim Loslassen noch <InlineMath math="3{,}92\text{ m s}^{-1}" /> schnell, also bleibt sie dort nicht stehen.
+
+## Ausgleiten nach dem Schieben
+
+Nach dem Loslassen gleitet die Kiste weiter hinauf, also zeigt die Reibung rampenabwärts und **beide Kräfte bremsen sie**. Verzögerung und zusätzliche Strecke sind:
+
+<BlockMath math="\begin{aligned}
+a_2 &= \frac{171+80}{50}=5{,}02\text{ m s}^{-2}\\
+s_2 &= \frac{v^2}{2a_2}=\frac{3{,}92^2}{2\times5{,}02}=1{,}53\text{ m}\\
+s &= s_1+s_2=7{,}84+1{,}53=9{,}37\text{ m}\approx9{,}4\text{ m}
+\end{aligned}" />
+
+Das Flussdiagramm unten begleitet die Kiste durch die drei Abschnitte. Verfolge die Pfeile vom Hangabtrieb aus, denn diese Kraft geht sowohl in den Schubabschnitt als auch in das Ausgleiten ein.
 
 <Mermaid
   title={<>Geschoben, ausrollen, dann stehen</>}
@@ -16,10 +62,18 @@ Der Hangabtrieb ist <InlineMath math="500 \times 0{,}342 = 171" /> N. Beim Schie
   `}
 />
 
-Losgelassen gleitet sie weiter hinauf, gebremst von **Hangabtrieb und Reibung zusammen**: <InlineMath math="(171 + 80) \div 50 = 5{,}0\text{ m s}^{-2}" />, weitere <InlineMath math="3{,}9^2 \div (2 \times 5{,}0) = 1{,}5" /> m, insgesamt also <InlineMath math="9{,}4" /> m. Oben übertrifft der Hangabtrieb von <InlineMath math="171" /> N die <InlineMath math="80" /> N, die die Reibung halten kann, sie rutscht also zurück.
+Das Diagramm endet mit **zwei getrennten Ergebnissen**. Das Ausgleiten fügt etwa <InlineMath math="1{,}5\text{ m}" /> zur Schubstrecke hinzu, und der Kräftevergleich oben entscheidet, was danach passiert.
 
-# Warum die anderen Antworten falsch sind
+## Was oben passiert
 
-- <InlineMath math="7{,}8\text{ m}" /> hält die Kiste beim Loslassen an, doch sie hat noch <InlineMath math="3{,}9" /> m/s.
-- Liegenbleiben verlangt Reibung, die <InlineMath math="171" /> N ausgleicht, doch sie hält **höchstens** <InlineMath math="80" /> N.
-- <InlineMath math="12{,}6\text{ m}" /> bremst die ausrollende Kiste nur mit der Reibung und vergisst den Hangabtrieb.
+In Ruhe hält die Reibung die Kiste nur, solange der Hangabtrieb **nicht größer als <InlineMath math="80\text{ N}" />** ist. Hier ist <InlineMath math="171\text{ N}" /> mehr als doppelt so groß, also rutscht die Kiste mit einer resultierenden Kraft von <InlineMath math="91\text{ N}" /> die Rampe hinunter.
+
+## Woher die anderen Strecken kommen
+
+- <InlineMath math="7{,}8\text{ m}" /> hält die Kiste beim Loslassen an, obwohl sie **noch <InlineMath math="3{,}92\text{ m s}^{-1}" /> schnell ist**.
+- Liegenbleiben verlangt Reibung, die <InlineMath math="171\text{ N}" /> ausgleicht, doch die Reibung hält nur <InlineMath math="80\text{ N}" />.
+- <InlineMath math="12{,}6\text{ m}" /> bremst die ausgleitende Kiste nur mit der Reibung und vergisst den Hangabtrieb.
+
+# Antwort
+
+Die Kiste gleitet **insgesamt <InlineMath math="9{,}4\text{ m}" /> die Rampe hinauf und rutscht danach wieder hinunter**, weil der Hangabtrieb von <InlineMath math="171\text{ N}" /> die <InlineMath math="80\text{ N}" /> übertrifft, die die Reibung halten kann.

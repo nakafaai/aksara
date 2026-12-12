@@ -1,6 +1,29 @@
-# Bahagikan perjalanan kepada tiga peringkat, kemudian cari laju yang sesuai dengan masa baharu
+# Diberi
 
-Memecut mengambil <InlineMath math="40" /> s sejauh <InlineMath math="400" /> m, dan menyahpecut <InlineMath math="20" /> s sejauh <InlineMath math="200" /> m. Baki <InlineMath math="1400" /> m pada <InlineMath math="20" /> m/s mengambil <InlineMath math="70" /> s, jadi perjalanan mengambil <InlineMath math="130" /> s.
+Sebuah kereta api bermula dari pegun, memecut secara seragam pada <InlineMath math="0.50\text{ m s}^{-2}" /> hingga <InlineMath math="20\text{ m s}^{-1}" />, bergerak pada laju itu, kemudian menyahpecut secara seragam pada <InlineMath math="1.0\text{ m s}^{-2}" /> untuk berhenti di stesen berikutnya sejauh <InlineMath math="2.0\text{ km}" />. **Jadual baharu hanya membenarkan <InlineMath math="120\text{ s}" />**, dengan pecutan dan nyahpecutan yang sama.
+
+# Ditanya
+
+Masa perjalanan sekarang, dan laju maksimum yang diperlukan oleh jadual baharu.
+
+# Penyelesaian
+
+Bayangkan penunggang basikal yang mesti tiba lebih awal di jalan yang sama. Menunggang lebih laju di bahagian tengah bukan keseluruhan cerita, kerana **mencapai dan kehilangan laju yang lebih tinggi juga mengambil masa lebih lama**. Laju maksimum baharu perlu mengimbangi kedua-dua kesan itu.
+
+> Dalam perjalanan tiga peringkat, peringkat memecut dan menyahpecut bertambah dengan laju maksimum, jadi laju maksimum baharu diperoleh daripada persamaan kuadratik.
+
+## Perjalanan sekarang
+
+Peringkat memecut dan menyahpecut **menggunakan sebahagian jarak**, dan bakinya dilalui pada laju tetap:
+
+<BlockMath math="\begin{aligned}
+t_1&=\tfrac{20}{0.50}=40\text{ s},\quad s_1=\tfrac{20^2}{2\times0.50}=400\text{ m}\\
+t_3&=\tfrac{20}{1.0}=20\text{ s},\quad s_3=\tfrac{20^2}{2\times1.0}=200\text{ m}\\
+t_2&=\tfrac{2000-400-200}{20}=70\text{ s}\\
+t&=40+70+20=130\text{ s}
+\end{aligned}" />
+
+Carta di bawah memplot laju melawan masa bagi kedua-dua jadual. Bandingkan ketinggian bahagian mendatar dan tempat setiap garis berakhir.
 
 <Chart
   title={<>Laju Melawan Masa Antara Stesen</>}
@@ -13,10 +36,26 @@ Memecut mengambil <InlineMath math="40" /> s sejauh <InlineMath math="400" /> m,
   description={<>Kedua-dua perjalanan meliputi <InlineMath math="2.0\text{ km}" />, iaitu luas di bawah setiap garis. Jadual yang lebih pantas naik lebih tinggi dan berhenti pada <InlineMath math="120\text{ s}" />. Masa dalam saat.</>}
 />
 
-Bagi laju maksimum <InlineMath math="v" />, dua cerun itu meliputi <InlineMath math="v^2 + \tfrac{1}{2}v^2" /> meter dalam <InlineMath math="3v" /> saat, jadi <InlineMath math="1.5v^2 + v(120 - 3v) = 2000" />, iaitu **persamaan kuadratik**: <InlineMath math="1.5v^2 - 120v + 2000 = 0" />. Punca yang lebih kecil ialah <InlineMath math="v = 23.7" /> m/s. Punca yang lebih besar memerlukan lebih banyak masa pada cerun daripada keseluruhan <InlineMath math="120" /> s.
+**Garis baharu naik lebih tinggi dan berakhir sepuluh saat lebih awal**, manakala luas di bawah setiap garis kekal <InlineMath math="2.0\text{ km}" />.
 
-# Mengapa pilihan lain salah
+## Laju maksimum bagi jadual baharu
 
-- <InlineMath math="21.7\text{ m s}^{-1}" /> menskalakan laju dengan <InlineMath math="130 \div 120" />, tetapi **cerun juga memanjang** apabila laju maksimum naik.
-- <InlineMath math="100\text{ s}" /> dan <InlineMath math="16.7\text{ m s}^{-1}" /> menganggap seluruh perjalanan pada laju seragam, tanpa masa memecut atau menyahpecut.
-- <InlineMath math="160\text{ s}" /> menambah seluruh <InlineMath math="60" /> s cerun kepada <InlineMath math="2000 \div 20" />, seolah-olah cerun tidak meliputi sebarang jarak.
+Bagi laju maksimum <InlineMath math="v" />, cerun-cerun meliputi <InlineMath math="1.5v^2" /> meter dalam <InlineMath math="3v" /> saat, dan **bahagian laju tetap mengisi baki <InlineMath math="120\text{ s}" />**:
+
+<BlockMath math="\begin{aligned}
+1.5v^2+v(120-3v)&=2000\\
+1.5v^2-120v+2000&=0\\
+v&=\tfrac{120-\sqrt{120^2-4\times1.5\times2000}}{3}=23.7\text{ m s}^{-1}
+\end{aligned}" />
+
+Punca yang lebih besar memerlukan masa di cerun yang lebih lama daripada keseluruhan <InlineMath math="120\text{ s}" />, jadi ia ditolak.
+
+## Jawapan yang tersasar
+
+- <InlineMath math="21.7\text{ m s}^{-1}" /> menskalakan laju dengan <InlineMath math="130/120" />, sedangkan **cerun juga memanjang** apabila laju maksimum bertambah.
+- <InlineMath math="100\text{ s}" /> dan <InlineMath math="16.7\text{ m s}^{-1}" /> menganggap seluruh perjalanan pada laju tetap, sedangkan kereta api mengambil masa untuk memecut dan menyahpecut.
+- <InlineMath math="160\text{ s}" /> menambah seluruh <InlineMath math="60\text{ s}" /> cerun kepada <InlineMath math="100\text{ s}" />, sedangkan cerun juga meliputi jarak.
+
+# Jawapan
+
+**Perjalanan sekarang mengambil masa <InlineMath math="130\text{ s}" />, dan jadual baharu memerlukan laju maksimum <InlineMath math="23.7\text{ m s}^{-1}" />**.

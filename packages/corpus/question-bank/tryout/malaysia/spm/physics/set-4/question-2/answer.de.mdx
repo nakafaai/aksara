@@ -1,6 +1,22 @@
-# Die Schwingungen zählen, nicht die gesprochenen Zahlen
+# Gegeben
 
-Die Zählung beginnt bei "eins" ohne abgeschlossene Schwingung, "zwanzig" markiert also nur **neunzehn Schwingungen**. Die Periode ist <InlineMath math="36{,}0 \div 19 = 1{,}89" /> s.
+Ein Fadenpendel ist <InlineMath math="0{,}900\text{ m}" /> lang. Die Schülerin sagt beim Loslassen "eins" und stoppt die Uhr bei "zwanzig", als der Pendelkörper zum Startpunkt zurückkehrt, **die Anzeige beträgt <InlineMath math="36{,}0\text{ s}" />**. Jeder Druck kann bis zu <InlineMath math="0{,}10\text{ s}" /> zu früh oder zu spät sein, und die Periode folgt der Formel unten:
+
+<BlockMath math="T=2\pi\sqrt{\dfrac{l}{g}}" />
+
+# Gesucht
+
+Der Wert von <InlineMath math="g" /> aus den Messwerten und der größte prozentuale Fehler dieses Werts durch die Stoppuhrdrücke.
+
+# Lösung
+
+Denk ans Treppensteigen. Stehst du auf der ersten Stufe und nennst sie "eins", hast du bei Stufe zwanzig erst neunzehn Stufen erstiegen. **Die gesprochenen Zahlen zählen Positionen, keine Schwingungen**.
+
+> Wer beim Loslassen "eins" sagt, zählt eine volle Schwingung weniger als die letzte gesprochene Zahl, und ein Fehler in der Periode verdoppelt sich in <InlineMath math="g" />.
+
+## Die Periode und g
+
+"Zwanzig" markiert **nur neunzehn volle Schwingungen**. Das Flussdiagramm unten führt vom Zählen bis zum Wert von <InlineMath math="g" />. Lies es von links nach rechts.
 
 <Mermaid
   title={<>Schwingungen richtig zählen</>}
@@ -10,16 +26,31 @@ Die Zählung beginnt bei "eins" ohne abgeschlossene Schwingung, "zwanzig" markie
       N0["Eins beim Loslassen, zwanzig am Ende"] --> N1["19 Schwingungen in 36,0 s"]
       N1 --> N2["T = 36,0 ÷ 19 = 1,89 s"]
       N2 --> N3["g = 4π² × 0,900 ÷ 1,89² = 9,9 m s⁻²"]
-      N3 --> N4["l = 9,9 × 2,00² ÷ 4π² = 1,00 m"]
   `}
 />
 
-Dann ist <InlineMath math="g = \dfrac{4\pi^2 l}{T^2} = \dfrac{4\pi^2 \times 0{,}900}{1{,}89^2} = 9{,}9\text{ m s}^{-2}" />. Für <InlineMath math="T = 2{,}00" /> s gilt <InlineMath math="l = \dfrac{gT^2}{4\pi^2} = \dfrac{9{,}9 \times 4{,}00}{39{,}5} = 1{,}00" /> m, denn die Länge geht mit dem Quadrat der Periode.
+**Das Zählen legt die Periode fest**, und die Periode legt <InlineMath math="g" /> fest, wie die Schritte unten zeigen:
 
-**Wie weit g danebenliegen kann**: Zwei Tastendrücke können die Zeit zusammen um bis zu <InlineMath math="0{,}20" /> s in <InlineMath math="36{,}0" /> s verschieben, das sind <InlineMath math="0{,}56\%" /> der Periode. Da <InlineMath math="g" /> mit <InlineMath math="1 \div T^2" /> geht, **verdoppelt** sich dieser Fehler in <InlineMath math="g" />: etwa <InlineMath math="1{,}1\%" />.
+<BlockMath math="\begin{aligned}
+T&=\tfrac{36{,}0}{19}=1{,}895\text{ s}\\
+g&=\dfrac{4\pi^2l}{T^2}=\dfrac{4\pi^2\times0{,}900}{1{,}895^2}=9{,}9\text{ m s}^{-2}
+\end{aligned}" />
 
-# Warum die anderen Antworten falsch sind
+## Wie weit g danebenliegen kann
 
-- <InlineMath math="11{,}0\text{ m s}^{-2}" /> teilt durch zwanzig und zählt das gesprochene "eins" als **abgeschlossene** Schwingung.
-- <InlineMath math="0{,}56\%" /> ist der Fehler der Periode, doch <InlineMath math="g" /> hängt vom Quadrat der Periode ab, was ihn verdoppelt.
-- <InlineMath math="0{,}28\%" /> zählt nur einen Tastendruck, doch Start und Stopp können beide danebenliegen.
+Zwei Drücke können die Zeit zusammen um bis zu <InlineMath math="0{,}20\text{ s}" /> verschieben. Da <InlineMath math="g" /> mit <InlineMath math="1/T^2" /> geht, **verdoppelt sich der prozentuale Fehler**:
+
+<BlockMath math="\begin{aligned}
+\tfrac{0{,}20}{36{,}0}\times100\%&=0{,}56\%\\
+2\times0{,}56\%&=1{,}1\%
+\end{aligned}" />
+
+## Werte mit Fehlern
+
+- <InlineMath math="11{,}0\text{ m s}^{-2}" /> teilen durch zwanzig, doch **das gesprochene "eins" ist keine volle Schwingung**.
+- <InlineMath math="0{,}56\%" /> sind der Fehler der Periode, obwohl <InlineMath math="g" /> vom Quadrat der Periode abhängt.
+- <InlineMath math="0{,}28\%" /> zählen nur einen Druck, obwohl Start und Stopp jeweils danebenliegen können.
+
+# Antwort
+
+**Die Messwerte ergeben <InlineMath math="g=9{,}9\text{ m s}^{-2}" />, und die Stoppuhrdrücke können diesen Wert um etwa <InlineMath math="1{,}1\%" /> verfälschen**.

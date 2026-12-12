@@ -1,6 +1,36 @@
-# Der Druck für die Kraft, das geteilte Volumen für den Weg
+# Gegeben
 
-Der Hebel gibt <InlineMath math="400" /> N auf den Hauptkolben, ein Druck von <InlineMath math="400 \div 2{,}0 \times 10^{-4} = 2{,}0 \times 10^6" /> Pa. Nach dem Prinzip von Pascal spürt **jeder** Radkolben diesen Druck: je <InlineMath math="2{,}0 \times 10^6 \times 6{,}0 \times 10^{-4} = 1200" /> N.
+Das Bremspedal ist ein Hebel, der **die Kraft des Fahrers vervierfacht**, während sein Ende am Hauptkolben nur ein Viertel des Pedalwegs zurücklegt. Der Hauptkolben hat die Fläche <InlineMath math="2{,}0\text{ cm}^2" />, und die Bremsflüssigkeit drückt auf **vier Radkolben** mit je <InlineMath math="6{,}0\text{ cm}^2" />. Der Fahrer drückt mit <InlineMath math="100\text{ N}" /> über <InlineMath math="8{,}0\text{ cm}" />, und die Flüssigkeit ist inkompressibel.
+
+# Gesucht
+
+Die Kraft auf jeden Radkolben und der Weg, den jeder zurücklegt.
+
+# Lösung
+
+Drück einen Wasserballon mit vier kleinen Löchern zusammen. Aus jedem Loch spritzt das Wasser mit **demselben Druck dahinter**, aber das herausgedrückte Wasser verteilt sich auf vier Strahlen. Bremsflüssigkeit verhält sich genauso: Der Druck erreicht jedes Rad voll, das Volumen wird geteilt.
+
+> Der Druck in einer eingeschlossenen Flüssigkeit wirkt unvermindert auf jeden Kolben, also erhält jeder Radkolben den vollen Druck. Das verdrängte Volumen wird dagegen geteilt, also bewegt sich jeder Radkolben nur um seinen Anteil.
+
+## Die Kraft auf jeden Radkolben
+
+Der Hebel gibt <InlineMath math="400\text{ N}" /> auf den Hauptkolben, und **derselbe Druck wirkt auf jeden Radkolben**:
+
+<BlockMath math="\begin{aligned}
+p &= \frac{F}{A}=\frac{4\times100}{2{,}0\times10^{-4}}=2{,}0\times10^6\text{ Pa}\\
+F_{\text{Rad}} &= pA=2{,}0\times10^6\times6{,}0\times10^{-4}=1200\text{ N}
+\end{aligned}" />
+
+## Der Weg jedes Radkolbens
+
+Der Hauptkolben bewegt sich ein Viertel von <InlineMath math="8{,}0\text{ cm}" />, und die verdrängte Flüssigkeit **verteilt sich auf alle vier Radkolben**:
+
+<BlockMath math="\begin{aligned}
+V &= 2{,}0\times\frac{8{,}0}{4}=4{,}0\text{ cm}^3\\
+d &= \frac{4{,}0}{4\times6{,}0}=0{,}167\text{ cm}\approx1{,}7\text{ mm}
+\end{aligned}" />
+
+Das Flussdiagramm unten stellt die beiden Ketten nebeneinander. Vergleiche den oberen Zweig, in dem der Druck voll weitergegeben wird, mit dem unteren, in dem das Volumen geviertelt wird.
 
 <Mermaid
   title={<>Der Druck gilt überall, das Volumen wird geteilt</>}
@@ -13,10 +43,25 @@ Der Hebel gibt <InlineMath math="400" /> N auf den Hauptkolben, ein Druck von <I
   `}
 />
 
-Der Hauptkolben bewegt sich <InlineMath math="2{,}0" /> cm und verdrängt <InlineMath math="4{,}0\text{ cm}^3" /> Flüssigkeit, die sich auf vier Kolben mit zusammen <InlineMath math="24\text{ cm}^2" /> verteilt. Jeder bewegt sich <InlineMath math="4{,}0 \div 24 = 0{,}17" /> cm, etwa <InlineMath math="1{,}7" /> mm.
+Die beiden Zweige treffen sich nie, denn **die Kraft folgt dem Druck und der Weg folgt dem Volumen**.
 
-# Warum die anderen Antworten falsch sind
+## Eine Probe mit der Arbeit
 
-- <InlineMath math="300\text{ N}" /> teilt die Kraft auf die vier Kolben auf, doch jeder spürt den **vollen Druck**.
-- <InlineMath math="6{,}7\text{ mm}" /> schickt die ganze Flüssigkeit zu einem Kolben, doch sie verteilt sich auf vier.
+Ohne Reibung ist die Arbeit des Fahrers gleich der **gesamten Arbeit an den vier Radkolben**:
+
+<BlockMath math="\begin{aligned}
+W_{\text{ein}} &= 100\times0{,}080=8{,}0\text{ J}\\
+W_{\text{aus}} &= 4\times1200\times0{,}00167=8{,}0\text{ J}
+\end{aligned}" />
+
+Die größere Kraft wird mit einem viel kürzeren Weg bezahlt.
+
+## Antworten mit der falsch geteilten Größe
+
+- <InlineMath math="300\text{ N}" /> teilt die Kraft auf die vier Kolben auf, doch jeder spürt **den vollen Druck**.
+- <InlineMath math="6{,}7\text{ mm}" /> schickt die ganze Flüssigkeit zu einem Kolben, doch das Volumen verteilt sich auf vier.
 - <InlineMath math="4800\text{ N}" /> multipliziert die Kraft jedes Kolbens noch einmal mit vier und zählt den gemeinsamen Druck viermal.
+
+# Antwort
+
+Jeder Radkolben wird mit **<InlineMath math="1200\text{ N}" /> gedrückt und bewegt sich etwa <InlineMath math="1{,}7\text{ mm}" />**.

@@ -1,6 +1,27 @@
-# The diode removes half the time, not half the voltage
+# Given
 
-An ideal diode lets through one half cycle in every two and blocks the other completely. During the half cycles it passes, the lamp sees **exactly the same voltage** as before, so the average power halves to <InlineMath math="12" /> W.
+A lamp takes <InlineMath math="24\text{ W}" /> on a <InlineMath math="12\text{ V}" /> r.m.s. a.c. supply. **A single ideal diode** is then put in series with it, and **the lamp's resistance stays constant**.
+
+# Asked
+
+The lamp's average power with the diode, the r.m.s. supply voltage that would give it <InlineMath math="24\text{ W}" /> again through the diode, and the peak current through the lamp then.
+
+# Solution
+
+A shop that opens only every other hour serves half as many customers in a day, even though it is **just as busy while it is open**. A diode in an a.c. circuit is that shop: it passes one half cycle and closes for the next, so the lamp works at full power half the time.
+
+> A diode in series with an a.c. supply removes half the time, not half the voltage. The voltage in each half cycle that passes is unchanged.
+
+## The power with the diode
+
+During the half cycles that pass, the lamp gets **exactly the same voltage as before**, and during the others it gets nothing. Its resistance and the halved average are:
+
+<BlockMath math="\begin{aligned}
+R &= \frac{V^2}{P}=\frac{12^2}{24}=6.0\,\Omega\\
+P_{\text{avg}} &= \tfrac12\times24=12\text{ W}
+\end{aligned}" />
+
+The flowchart below follows the diode from the halved power to the new supply voltage. Look at the last step, where the voltage rises by a square root factor rather than doubling.
 
 <Mermaid
   title={<>Half the Cycles, Half the Power</>}
@@ -14,12 +35,34 @@ An ideal diode lets through one half cycle in every two and blocks the other com
   `}
 />
 
-To get <InlineMath math="24" /> W back, the power during the conducting halves must double. Power goes as the voltage squared, so the voltage must rise by <InlineMath math="\sqrt{2}" />: <InlineMath math="12 \times \sqrt{2} = 17" /> V r.m.s.
+Power depends on the **square of the voltage**, so doubling the power needs the voltage multiplied by <InlineMath math="\sqrt2" />, not by two.
 
-**The peak current**: the lamp has <InlineMath math="12^2 \div 24 = 6.0\,\Omega" />. A <InlineMath math="17" /> V r.m.s. supply peaks at <InlineMath math="17 \times \sqrt{2} = 24" /> V, so the current peaks at <InlineMath math="24 \div 6.0 = 4.0" /> A, against <InlineMath math="2.8" /> A before the diode was added.
+## The supply voltage that restores the power
 
-# Why the other options are wrong
+The power during the passing halves must **double to make up for the blocked halves**:
+
+<BlockMath math="\begin{aligned}
+\tfrac12\cdot\frac{V_{\text{rms}}^2}{6.0} &= 24\\
+V_{\text{rms}} &= \sqrt{288}=17.0\text{ V}
+\end{aligned}" />
+
+## The peak current
+
+The peak voltage of a sine wave is <InlineMath math="\sqrt2" /> times its r.m.s. value, and **the lamp's resistance stays <InlineMath math="6.0\,\Omega" />**:
+
+<BlockMath math="\begin{aligned}
+V_0 &= \sqrt2\times17.0=24.0\text{ V}\\
+I_0 &= \frac{24.0}{6.0}=4.0\text{ A}
+\end{aligned}" />
+
+Before the diode was added, the peak current was only <InlineMath math="2.8\text{ A}" />.
+
+## Answers that halve or double the wrong quantity
 
 - <InlineMath math="6.0\text{ W}" /> halves the voltage, but the diode leaves the voltage of each passing half cycle **unchanged**.
-- <InlineMath math="24\text{ V}" /> doubles the voltage to double the power, but doubling the voltage would make the power four times as large.
-- The diode is not invisible: it blocks every other half cycle, so the lamp cannot keep its full <InlineMath math="24" /> W.
+- <InlineMath math="24\text{ V}" /> r.m.s. doubles the voltage to double the power, but doubling the voltage makes the power four times as large.
+- Keeping <InlineMath math="24\text{ W}" /> treats the diode as invisible, though it blocks every other half cycle.
+
+# Answer
+
+With the diode the lamp averages **<InlineMath math="12\text{ W}" />, a <InlineMath math="17\text{ V}" /> r.m.s. supply restores <InlineMath math="24\text{ W}" />, and the peak current is then <InlineMath math="4.0\text{ A}" />**.

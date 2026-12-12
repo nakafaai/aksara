@@ -1,6 +1,20 @@
-# Die drei Sekunden enthalten Fall und Schall, also die Fallzeit bestimmen
+# Gegeben
 
-Fällt der Stein <InlineMath math="t" /> Sekunden, ist die Tiefe <InlineMath math="d = 5t^2" />, und der **Schall läuft dieselbe Tiefe zurück** in den übrigen <InlineMath math="3{,}0 - t" /> Sekunden: <InlineMath math="5t^2 = 340(3{,}0 - t)" />.
+Ein Stein wird aus der Ruhe in einen Brunnen fallen gelassen, und **das Platschen ist <InlineMath math="3{,}0\text{ s}" /> nach dem Loslassen zu hören**. Schall breitet sich im Brunnen mit <InlineMath math="340\text{ m s}^{-1}" /> aus. Nimm <InlineMath math="g=10\text{ m s}^{-2}" /> und vernachlässige den Luftwiderstand.
+
+# Gesucht
+
+Die Tiefe der Wasseroberfläche unter dem Brunnenrand und die Geschwindigkeit des Steins beim Aufprall auf das Wasser.
+
+# Lösung
+
+Denk daran, über ein Tal zu rufen und das Echo zu stoppen. Die gemessene Zeit umfasst Hinweg und **Rückweg**, also darfst du nicht alles einer Richtung zuschreiben. Die drei Sekunden am Brunnen enthalten ebenfalls zwei Wege, den Fall des Steins und den Aufstieg des Schalls.
+
+> Umfasst eine gemessene Zeit zwei Abschnitte, bekommt jeder seinen eigenen Anteil, und beide hängen über die gemeinsame Strecke zusammen.
+
+## Die drei Sekunden aufteilen
+
+Der Stein fällt <InlineMath math="t" /> Sekunden lang, und **der Schall steigt dieselbe Tiefe** in der restlichen Zeit hoch. Das Flussdiagramm unten verbindet beide Abschnitte. Lies es von links nach rechts.
 
 <Mermaid
   title={<>Die drei Sekunden aufteilen</>}
@@ -14,10 +28,29 @@ Fällt der Stein <InlineMath math="t" /> Sekunden, ist die Tiefe <InlineMath mat
   `}
 />
 
-Das ist <InlineMath math="5t^2 + 340t - 1020 = 0" /> mit <InlineMath math="t = 2{,}88" /> s, also <InlineMath math="d = 5 \times 2{,}88^2 = 41" /> m. Der Stein trifft das Wasser mit <InlineMath math="10 \times 2{,}88 = 29" /> m/s.
+**Die gemeinsame Tiefe ergibt eine quadratische Gleichung für <InlineMath math="t" />**:
 
-# Warum die anderen Antworten falsch sind
+<BlockMath math="\begin{aligned}
+5t^2&=340(3{,}0-t)\\
+5t^2+340t-1020&=0\\
+t&=\tfrac{-340+\sqrt{340^2+4\times5\times1020}}{10}=2{,}878\text{ s}
+\end{aligned}" />
 
-- <InlineMath math="45\text{ m}" /> lässt den Stein die vollen <InlineMath math="3{,}0" /> s fallen und vergisst die **Laufzeit des Schalls**.
-- <InlineMath math="30\text{ m s}^{-1}" /> bei richtiger Tiefe nimmt für die Geschwindigkeit trotzdem <InlineMath math="3{,}0" /> s Fallzeit.
-- <InlineMath math="14\text{ m s}^{-1}" /> ist die mittlere Geschwindigkeit beim Fallen, nicht die am Boden.
+## Tiefe und Aufprallgeschwindigkeit
+
+Die Fallzeit liefert die Tiefe und **die Geschwindigkeit unten**:
+
+<BlockMath math="\begin{aligned}
+d&=5\times2{,}878^2=41\text{ m}\\
+v&=10\times2{,}878=29\text{ m s}^{-1}
+\end{aligned}" />
+
+## Antworten mit Fehlern
+
+- <InlineMath math="45\text{ m}" /> lassen den Stein die vollen <InlineMath math="3{,}0\text{ s}" /> fallen, doch **ein Teil dieser Zeit gehört dem Schall**.
+- <InlineMath math="30\text{ m s}^{-1}" /> mit der richtigen Tiefe nehmen für die Geschwindigkeit trotzdem <InlineMath math="3{,}0\text{ s}" /> Fallzeit, obwohl der Fall nur <InlineMath math="2{,}88\text{ s}" /> dauert.
+- <InlineMath math="14\text{ m s}^{-1}" /> sind die mittlere Fallgeschwindigkeit, obwohl nach der Geschwindigkeit unten gefragt ist.
+
+# Antwort
+
+**Die Wasseroberfläche liegt etwa <InlineMath math="41\text{ m}" /> tief, und der Stein trifft sie mit etwa <InlineMath math="29\text{ m s}^{-1}" />**.

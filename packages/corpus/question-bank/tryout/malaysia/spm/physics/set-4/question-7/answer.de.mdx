@@ -1,6 +1,29 @@
-# Die Fahrt in drei Abschnitte teilen, dann die Geschwindigkeit für die neue Zeit bestimmen
+# Gegeben
 
-Das Anfahren dauert <InlineMath math="40" /> s über <InlineMath math="400" /> m, das Bremsen <InlineMath math="20" /> s über <InlineMath math="200" /> m. Die übrigen <InlineMath math="1400" /> m mit <InlineMath math="20" /> m/s dauern <InlineMath math="70" /> s, die Fahrt also <InlineMath math="130" /> s.
+Ein Zug fährt aus der Ruhe an, beschleunigt gleichmäßig mit <InlineMath math="0{,}50\text{ m s}^{-2}" /> auf <InlineMath math="20\text{ m s}^{-1}" />, fährt mit dieser Geschwindigkeit weiter und bremst dann gleichmäßig mit <InlineMath math="1{,}0\text{ m s}^{-2}" />, um am <InlineMath math="2{,}0\text{ km}" /> entfernten nächsten Bahnhof zu halten. **Ein neuer Fahrplan erlaubt nur <InlineMath math="120\text{ s}" />**, bei gleicher Beschleunigung und Verzögerung.
+
+# Gesucht
+
+Wie lange die Fahrt jetzt dauert und welche Höchstgeschwindigkeit der neue Fahrplan braucht.
+
+# Lösung
+
+Denk an eine Radfahrerin, die auf derselben Strecke früher ankommen muss. Schneller in der Mitte zu fahren reicht nicht, denn **eine höhere Geschwindigkeit zu erreichen und wieder abzubauen dauert auch länger**. Die neue Höchstgeschwindigkeit muss beides ausgleichen.
+
+> Bei einer Fahrt in drei Abschnitten wachsen Anfahren und Bremsen mit der Höchstgeschwindigkeit, also folgt die neue Höchstgeschwindigkeit aus einer quadratischen Gleichung.
+
+## Die Fahrt jetzt
+
+Anfahren und Bremsen **verbrauchen einen Teil der Strecke**, den Rest fährt der Zug mit konstanter Geschwindigkeit:
+
+<BlockMath math="\begin{aligned}
+t_1&=\tfrac{20}{0{,}50}=40\text{ s},\quad s_1=\tfrac{20^2}{2\times0{,}50}=400\text{ m}\\
+t_3&=\tfrac{20}{1{,}0}=20\text{ s},\quad s_3=\tfrac{20^2}{2\times1{,}0}=200\text{ m}\\
+t_2&=\tfrac{2000-400-200}{20}=70\text{ s}\\
+t&=40+70+20=130\text{ s}
+\end{aligned}" />
+
+Das Diagramm unten zeigt die Geschwindigkeit über der Zeit für beide Fahrpläne. Vergleich die Höhe der flachen Abschnitte und wo jede Linie endet.
 
 <Chart
   title={<>Geschwindigkeit über der Zeit zwischen den Bahnhöfen</>}
@@ -13,10 +36,26 @@ Das Anfahren dauert <InlineMath math="40" /> s über <InlineMath math="400" /> m
   description={<>Beide Fahrten legen <InlineMath math="2{,}0\text{ km}" /> zurück, die Fläche unter jeder Linie. Der schnellere Fahrplan steigt höher und hält bei <InlineMath math="120\text{ s}" />. Zeit in Sekunden.</>}
 />
 
-Bei einer Höchstgeschwindigkeit <InlineMath math="v" /> legen die beiden Rampen <InlineMath math="v^2 + \tfrac{1}{2}v^2" /> Meter in <InlineMath math="3v" /> Sekunden zurück, also <InlineMath math="1{,}5v^2 + v(120 - 3v) = 2000" />, eine **quadratische Gleichung**: <InlineMath math="1{,}5v^2 - 120v + 2000 = 0" />. Ihre kleinere Lösung ist <InlineMath math="v = 23{,}7" /> m/s. Die größere bräuchte für die Rampen mehr Zeit als die ganzen <InlineMath math="120" /> s.
+**Die neue Linie steigt höher und endet zehn Sekunden früher**, während die Fläche unter jeder Linie bei <InlineMath math="2{,}0\text{ km}" /> bleibt.
 
-# Warum die anderen Antworten falsch sind
+## Die Höchstgeschwindigkeit für den neuen Fahrplan
 
-- <InlineMath math="21{,}7\text{ m s}^{-1}" /> skaliert die Geschwindigkeit mit <InlineMath math="130 \div 120" />, doch mit steigender Höchstgeschwindigkeit **werden die Rampen länger**.
-- <InlineMath math="100\text{ s}" /> und <InlineMath math="16{,}7\text{ m s}^{-1}" /> behandeln die ganze Fahrt als gleichförmig, ohne Zeit zum Anfahren oder Bremsen.
-- <InlineMath math="160\text{ s}" /> addiert die vollen <InlineMath math="60" /> s der Rampen zu <InlineMath math="2000 \div 20" />, als legten die Rampen keinen Weg zurück.
+Bei einer Höchstgeschwindigkeit <InlineMath math="v" /> legen die Rampen <InlineMath math="1{,}5v^2" /> Meter in <InlineMath math="3v" /> Sekunden zurück, und **der gleichförmige Teil füllt den Rest der <InlineMath math="120\text{ s}" />**:
+
+<BlockMath math="\begin{aligned}
+1{,}5v^2+v(120-3v)&=2000\\
+1{,}5v^2-120v+2000&=0\\
+v&=\tfrac{120-\sqrt{120^2-4\times1{,}5\times2000}}{3}=23{,}7\text{ m s}^{-1}
+\end{aligned}" />
+
+Die größere Lösung bräuchte auf den Rampen mehr Zeit als die ganzen <InlineMath math="120\text{ s}" />, also scheidet sie aus.
+
+## Antworten mit Fehlern
+
+- <InlineMath math="21{,}7\text{ m s}^{-1}" /> skalieren die Geschwindigkeit mit <InlineMath math="130/120" />, doch **auch die Rampen werden länger**, wenn die Höchstgeschwindigkeit steigt.
+- <InlineMath math="100\text{ s}" /> und <InlineMath math="16{,}7\text{ m s}^{-1}" /> behandeln die ganze Fahrt als gleichförmig, obwohl der Zug Zeit zum Anfahren und Bremsen braucht.
+- <InlineMath math="160\text{ s}" /> addieren die vollen <InlineMath math="60\text{ s}" /> der Rampen zu <InlineMath math="100\text{ s}" />, obwohl die Rampen auch Strecke zurücklegen.
+
+# Antwort
+
+**Die Fahrt dauert jetzt <InlineMath math="130\text{ s}" />, und der neue Fahrplan braucht eine Höchstgeschwindigkeit von <InlineMath math="23{,}7\text{ m s}^{-1}" />**.

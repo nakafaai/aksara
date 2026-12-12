@@ -1,6 +1,29 @@
-# g des Planeten bestimmen, dann Höhe und Zeit bei gleichem Absprung skalieren
+# Gegeben
 
-<InlineMath math="g" /> geht mit <InlineMath math="M \div R^2" />, auf dem Planeten also <InlineMath math="0{,}10 \div 0{,}50^2 = 0{,}40" /> des Erdwerts, der Radius zählt **im Quadrat**.
+Eine Astronautin springt auf der Erde <InlineMath math="0{,}50\text{ m}" /> senkrecht hoch und **verlässt den Boden auf beiden Himmelskörpern gleich schnell**. Der Planet hat die <InlineMath math="0{,}10" />-fache Erdmasse und den <InlineMath math="0{,}50" />-fachen Erdradius. Der Erdradius beträgt <InlineMath math="6{,}4\times10^6\text{ m}" />, eine niedrige Erdbahn braucht <InlineMath math="7{,}9\text{ km s}^{-1}" />, und Fallbeschleunigung sowie Bahngeschwindigkeit folgen den Beziehungen unten:
+
+<BlockMath math="g=\dfrac{GM}{R^2},\qquad v=\sqrt{gR}" />
+
+# Gesucht
+
+Wie hoch die Astronautin auf dem Planeten springen kann und wie lange ein Umlauf knapp über dem Planeten dauert.
+
+# Lösung
+
+Denk daran, einen Ball mit demselben Arm auf der Erde und auf dem Mond hochzuwerfen. **Der Wurf ist gleich, doch die schwächere Anziehung lässt den Ball höher steigen**. Die Fallbeschleunigung an der Oberfläche bestimmt den Sprung und legt auch fest, wie schnell eine niedrige Bahn sein muss.
+
+> Die Fallbeschleunigung an der Oberfläche geht mit der Masse geteilt durch das Quadrat des Radius, also verstärkt ein kleinerer Radius sie quadratisch.
+
+## Schwerkraft und Sprung
+
+Das Massenverhältnis und **das Quadrat des Radiusverhältnisses** ergeben die Schwerkraft des Planeten:
+
+<BlockMath math="\begin{aligned}
+\tfrac{g_p}{g_E}&=\tfrac{0{,}10}{0{,}50^2}=0{,}40\\
+h_p&=\tfrac{0{,}50}{0{,}40}=1{,}25\text{ m}
+\end{aligned}" />
+
+Das Flussdiagramm unten zeigt, wie dieselbe Absprunggeschwindigkeit auf die schwächere Schwerkraft trifft. Lies es von links nach rechts.
 
 <Mermaid
   title={<>Gleicher Absprung, schwächere Schwerkraft</>}
@@ -15,12 +38,26 @@
   `}
 />
 
-Dieselbe Absprunggeschwindigkeit <InlineMath math="u" /> erreicht <InlineMath math="h = u^2 \div 2g" />, die Höhe wächst also auf das <InlineMath math="2{,}5" />-Fache, <InlineMath math="1{,}25" /> m. Auch die Zeit auf und ab, <InlineMath math="2u \div g" />, wächst auf das <InlineMath math="2{,}5" />-Fache.
+**Jede Größe, die mit <InlineMath math="1/g" /> geht, wächst auf das <InlineMath math="2{,}5" />-Fache**, und die Sprunghöhe gehört dazu.
 
-**Eine niedrige Bahn**: <InlineMath math="v = \sqrt{gR}" /> wird <InlineMath math="\sqrt{0{,}40 \times 0{,}50} = 0{,}45" /> des Erdwerts, <InlineMath math="3{,}5\text{ km s}^{-1}" />. Der Planetenradius ist <InlineMath math="3{,}2 \times 10^6" /> m, eine Runde dauert also <InlineMath math="2\pi \times 3{,}2 \times 10^6 \div 3530 = 5{,}7 \times 10^3" /> s, etwa <InlineMath math="95" /> Minuten.
+## Ein niedriger Umlauf
 
-# Warum die anderen Antworten falsch sind
+Die Geschwindigkeit einer niedrigen Bahn geht mit <InlineMath math="\sqrt{gR}" />, und **ein Umlauf führt um den eigenen Radius des Planeten**:
 
-- <InlineMath math="2{,}5\text{ m}" /> und <InlineMath math="134" /> Minuten nehmen <InlineMath math="g" /> als <InlineMath math="M \div R" /> und vergessen, dass der Radius **im Quadrat** zählt.
-- <InlineMath math="42" /> Minuten behalten die Bahngeschwindigkeit der Erde, <InlineMath math="7{,}9\text{ km s}^{-1}" />, für den kleineren Planeten.
-- <InlineMath math="190" /> Minuten nehmen für die Runde den Erdradius, doch der Planet ist halb so breit.
+<BlockMath math="\begin{aligned}
+v_p&=7{,}9\times\sqrt{0{,}40\times0{,}50}=3{,}53\text{ km s}^{-1}\\
+R_p&=0{,}50\times6{,}4\times10^6=3{,}2\times10^6\text{ m}\\
+T&=\tfrac{2\pi\times3{,}2\times10^6}{3530}=5{,}7\times10^3\text{ s}
+\end{aligned}" />
+
+Das sind etwa <InlineMath math="95" /> Minuten.
+
+## Antworten mit Fehlern
+
+- <InlineMath math="2{,}5\text{ m}" /> und <InlineMath math="134" /> Minuten nehmen <InlineMath math="g" /> als <InlineMath math="M/R" />, doch **der Radius zählt im Quadrat**.
+- <InlineMath math="42" /> Minuten behalten die <InlineMath math="7{,}9\text{ km s}^{-1}" /> der Erde, obwohl der Planet eine langsamere Bahn braucht.
+- <InlineMath math="190" /> Minuten nehmen den Erdradius für den Umlauf, obwohl der Planet nur halb so breit ist.
+
+# Antwort
+
+**Die Astronautin kann auf dem Planeten <InlineMath math="1{,}25\text{ m}" /> hoch springen, und ein Umlauf knapp über ihm dauert etwa <InlineMath math="95" /> Minuten**.

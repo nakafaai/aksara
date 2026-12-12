@@ -1,6 +1,29 @@
-# Turn wavelengths into speeds, then test both crossings
+# Given
 
-The frequency stays <InlineMath math="12" /> Hz, so the speeds are <InlineMath math="18" /> and <InlineMath math="12" /> cm/s. Going in, <InlineMath math="\sin r = \sin 30^\circ \times 12 \div 18 = 0.33" />, so <InlineMath math="r = 19^\circ" />, bent **towards** the normal.
+A dipper vibrating at <InlineMath math="12\text{ Hz}" /> makes plane waves of wavelength <InlineMath math="1.5\text{ cm}" /> in the deep part of a ripple tank and <InlineMath math="1.0\text{ cm}" /> in the shallow part. **The waves meet the boundary at <InlineMath math="30^\circ" />**. For water waves the angles and speeds are related as below:
+
+<BlockMath math="\dfrac{\sin i}{\sin r}=\dfrac{v_1}{v_2}" />
+
+# Asked
+
+The angle of refraction in the shallow water, and what happens to a shallow water wave that meets the boundary back into deep water at <InlineMath math="45^\circ" />.
+
+# Solution
+
+Think of a marching band walking from tarmac onto sand. The first players to reach the sand slow down, so **the whole line swings towards the boundary's normal**. Marching the other way they speed up and swing away, and at a steep enough angle they cannot cross at all.
+
+> Waves bend towards the normal when they slow down, and a wave speeding up at too large an angle is totally reflected.
+
+## Speeds from the wavelengths
+
+The frequency stays the same, so **each speed follows from <InlineMath math="v=f\lambda" />**:
+
+<BlockMath math="\begin{aligned}
+v_{\text{deep}}&=12\times1.5=18\text{ cm s}^{-1}\\
+v_{\text{shallow}}&=12\times1.0=12\text{ cm s}^{-1}
+\end{aligned}" />
+
+The flowchart below tests both crossings with these speeds. Follow the upper branch for going in and the lower branch for coming out.
 
 <Mermaid
   title={<>Speeds First, Then Both Boundaries</>}
@@ -16,10 +39,25 @@ The frequency stays <InlineMath math="12" /> Hz, so the speeds are <InlineMath m
   `}
 />
 
-Coming back out, the ratio turns over: <InlineMath math="\sin r = \sin 45^\circ \times 18 \div 12 = 1.06" />. No angle has a sine above one, so the wave cannot cross and is totally reflected back into the shallow water.
+**Only the inward crossing gives a sine below one**, so only that wave passes through.
 
-# Why the other options are wrong
+## Testing both crossings
 
-- <InlineMath math="49^\circ" /> turns the speed ratio upside down, bending the wave **away** from the normal as it slows down.
-- <InlineMath math="28^\circ" /> keeps the inward ratio for the way out, but leaving the slow water the wave speeds up and bends away from the normal.
-- An unchanged <InlineMath math="30^\circ" /> ignores the change of speed, which is what bends the wave.
+Going in the wave slows down, and **coming out the speed ratio turns over**:
+
+<BlockMath math="\begin{aligned}
+\sin r&=\sin30^\circ\times\tfrac{12}{18}=0.33,\quad r=19^\circ\\
+\sin r'&=\sin45^\circ\times\tfrac{18}{12}=1.06
+\end{aligned}" />
+
+No angle has a sine above one, so the second wave cannot cross and is totally reflected back into the shallow water.
+
+## Answers that slip
+
+- <InlineMath math="49^\circ" /> turns the speed ratio upside down, though **a wave that slows down bends towards the normal**.
+- <InlineMath math="28^\circ" /> keeps the inward ratio for the way out, though the wave speeds up as it leaves the shallow water.
+- An unchanged <InlineMath math="30^\circ" /> ignores the change of speed, though that change is what bends the wave.
+
+# Answer
+
+**The angle of refraction is <InlineMath math="19^\circ" />, and the wave meeting the boundary at <InlineMath math="45^\circ" /> is totally reflected**.

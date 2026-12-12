@@ -1,6 +1,37 @@
-# Ubah label menjadi energi, lalu bagi dengan daya yang sampai ke baterai
+# Diketahui
 
-Label itu adalah **muatan**: <InlineMath math="4{,}0" /> A h adalah <InlineMath math="4{,}0 \times 3600 = 14\,400" /> C. Pada <InlineMath math="3{,}85" /> V itu menyimpan <InlineMath math="14\,400 \times 3{,}85 = 55\,400" /> J, sekitar <InlineMath math="55" /> kJ.
+Baterai sebuah ponsel berlabel <InlineMath math="4000\text{ mA h}" /> pada <InlineMath math="3{,}85\text{ V}" />. Sebuah pengisi daya cepat mengambil <InlineMath math="2{,}0\text{ A}" /> pada <InlineMath math="9{,}0\text{ V}" /> dari sisi sumbernya dan **meneruskan <InlineMath math="85\%" /> daya itu ke baterai**. Daya pengisian tetap.
+
+# Ditanyakan
+
+Energi yang tersimpan di baterai penuh, waktu pengisian penuh dari kosong, dan kalor yang dilepas pengisi daya selama pengisian itu.
+
+# Penyelesaian
+
+Ember yang diisi lewat selang bocor lebih lambat penuh daripada aliran keran, dan **kebocoran itu adalah bagian dari air yang keluar dari keran**, bukan dari air yang masuk ke ember. Pengisi daya adalah selang bocor itu, dan baterai adalah embernya.
+
+> Label baterai dalam miliampere jam adalah muatan, dan muatan itu dikali tegangan baterai memberi energi tersimpan. Kerugian efisiensi adalah bagian dari energi masukan.
+
+## Energi di baterai penuh
+
+Label itu adalah **muatan, bukan energi**, jadi ubah ke coulomb lalu kalikan dengan tegangan baterai:
+
+<BlockMath math="\begin{aligned}
+Q &= 4{,}0\times3600=14\,400\text{ C}\\
+E &= QV=14\,400\times3{,}85=55\,440\text{ J}\approx55\text{ kJ}
+\end{aligned}" />
+
+## Waktu pengisian
+
+Hanya daya yang **benar-benar sampai ke baterai** yang mengisinya:
+
+<BlockMath math="\begin{aligned}
+P_{\text{masuk}} &= 9{,}0\times2{,}0=18\text{ W}\\
+P_{\text{baterai}} &= 0{,}85\times18=15{,}3\text{ W}\\
+t &= \frac{55\,440}{15{,}3}=3620\text{ s}\approx1{,}0\text{ jam}
+\end{aligned}" />
+
+Diagram alir di bawah menggabungkan cabang energi dan cabang daya. Ikuti keduanya sampai kotak tempat keduanya bertemu, karena waktunya butuh satu angka dari setiap cabang.
 
 <Mermaid
   title={<>Muatan Kali Tegangan, Lalu Energi Dibagi Daya</>}
@@ -8,18 +39,29 @@ Label itu adalah **muatan**: <InlineMath math="4{,}0" /> A h adalah <InlineMath 
   chart={`
     flowchart LR
       N0["Muatan 4,0 A h = 4,0 × 3600 = 14 400 C"] --> N1["Energi 14 400 × 3,85 = 55 kJ"]
-      N1 --> N4["t = 55 440 ÷ 15,3 = 3600 s ≈ 1,0 jam"]
+      N1 --> N4["t = 55 440 ÷ 15,3 = 3620 s ≈ 1,0 jam"]
       N2["Pengisi 9,0 × 2,0 = 18 W"] --> N3["Masuk baterai 0,85 × 18 = 15,3 W"]
       N3 --> N4
   `}
 />
 
-Pengisi daya menarik <InlineMath math="9{,}0 \times 2{,}0 = 18" /> W, dan <InlineMath math="0{,}85 \times 18 = 15{,}3" /> W sampai ke baterai. Pengisian penuh memakan <InlineMath math="55\,400 \div 15{,}3 = 3600" /> s, sekitar <InlineMath math="1{,}0" /> jam. Arus baterai sendiri bukan <InlineMath math="2{,}0" /> A, karena tegangannya diubah saat masuk.
+Waktu diperoleh dari **energi tersimpan dibagi daya yang masuk ke baterai**, bukan dari arus pengisi daya.
 
-**Kalor di pengisi daya**: selama <InlineMath math="3620" /> s pengisi daya mengambil <InlineMath math="18 \times 3620 = 65\,200" /> J, dan <InlineMath math="15\%" /> yang tidak diteruskannya menjadi kalor: <InlineMath math="0{,}15 \times 65\,200 = 9{,}8" /> kJ. <InlineMath math="15\%" /> itu bagian dari yang **masuk**, bukan dari yang disimpan baterai.
+## Kalor di pengisi daya
 
-# Kenapa pilihan lain salah
+Selama <InlineMath math="3620\text{ s}" /> yang sama, pengisi daya mengambil energi lebih banyak daripada yang disimpan baterai, dan **<InlineMath math="15\%" /> masukan yang hilang** menjadi kalor:
 
-- Sekitar <InlineMath math="2{,}0\text{ jam}" /> membagi <InlineMath math="4000" /> mA h dengan <InlineMath math="2{,}0" /> A, padahal arus pengisi pada <InlineMath math="9{,}0" /> V, bukan pada **tegangan baterai**.
+<BlockMath math="\begin{aligned}
+E_{\text{masuk}} &= 18\times3620\approx65\,200\text{ J}\\
+H &= 0{,}15\times65\,200=9780\text{ J}\approx9{,}8\text{ kJ}
+\end{aligned}" />
+
+## Jawaban yang menyamakan muatan dengan energi
+
+- Sekitar <InlineMath math="2{,}0\text{ jam}" /> membagi <InlineMath math="4000\text{ mA h}" /> dengan <InlineMath math="2{,}0\text{ A}" />, padahal arus itu mengalir pada <InlineMath math="9{,}0\text{ V}" />, bukan pada **tegangan baterai**.
 - <InlineMath math="8{,}3\text{ kJ}" /> mengambil <InlineMath math="15\%" /> dari energi tersimpan, padahal kerugian adalah bagian dari energi yang masuk.
 - Sekitar <InlineMath math="0{,}73\text{ jam}" /> membagi daya pengisi dengan <InlineMath math="0{,}85" />, seolah kerugian menambah daya, bukan menguranginya.
+
+# Jawaban
+
+Baterai penuh menyimpan **sekitar <InlineMath math="55\text{ kJ}" />, pengisian penuh memakan sekitar <InlineMath math="1{,}0\text{ jam}" />, dan pengisi daya melepas sekitar <InlineMath math="9{,}8\text{ kJ}" /> kalor**.

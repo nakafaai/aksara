@@ -1,6 +1,38 @@
-# Den Strom aus den Nennwerten der Lampe festlegen, dann die EMK aufteilen
+# Gegeben
 
-Bei Nennbetrieb nimmt die Lampe <InlineMath math="24 \div 12 = 2{,}0" /> A auf und hat <InlineMath math="12 \div 2{,}0 = 6{,}0\,\Omega" />. Der ganze Kreis muss dann <InlineMath math="18 \div 2{,}0 = 9{,}0\,\Omega" /> haben, einschließlich des eigenen <InlineMath math="1{,}0\,\Omega" /> der Batterie, der Regelwiderstand also <InlineMath math="9{,}0 - 6{,}0 - 1{,}0 = 2{,}0\,\Omega" />.
+Eine Lampe mit den Nennwerten <InlineMath math="12\text{ V}" />, <InlineMath math="24\text{ W}" /> liegt in Reihe mit einem Regelwiderstand an einer Batterie mit der EMK <InlineMath math="18\text{ V}" /> und dem **Innenwiderstand <InlineMath math="1{,}0\,\Omega" />**. Der Regelwiderstand ist so eingestellt, dass **die Lampe bei ihren Nennwerten arbeitet**. Wird der Regelwiderstand später kurzgeschlossen, bleibt der Widerstand der Lampe gleich.
+
+# Gesucht
+
+Der Wert des Regelwiderstands, der Anteil der Batterieleistung, der die Lampe erreicht, und die Leistung der Lampe nach dem Kurzschluss des Regelwiderstands.
+
+# Lösung
+
+Stell dir einen Gartenschlauch vor, der drei Sprenger hintereinander versorgt. Der Druck der Pumpe verteilt sich auf alle, und ein Knick in der Pumpe selbst **frisst ebenfalls einen Teil davon**. Nimmst du einen Sprenger heraus, fließt mehr Wasser durch die anderen.
+
+> Die EMK treibt den Strom durch jeden Widerstand im Kreis, auch durch den Innenwiderstand der Batterie. Die Nennwerte einer Lampe verraten ihren Widerstand, nicht eine Leistung, die sie immer aufnimmt.
+
+## Der Strom und der Regelwiderstand
+
+Bei Nennbetrieb legt die Lampe den Strom fest, und der ganze Kreis muss **zusammen die EMK geteilt durch diesen Strom** ergeben:
+
+<BlockMath math="\begin{aligned}
+I &= \frac{P}{U}=\frac{24}{12}=2{,}0\text{ A}\\
+R_{\text{Lampe}} &= \frac{12}{2{,}0}=6{,}0\,\Omega\\
+R_{\text{gesamt}} &= \frac{18}{2{,}0}=9{,}0\,\Omega\\
+R_{\text{Regel}} &= 9{,}0-6{,}0-1{,}0=2{,}0\,\Omega
+\end{aligned}" />
+
+## Wohin die Leistung der Batterie geht
+
+Die Batterie erzeugt <InlineMath math="EI" />, und die Lampe erhält davon **nur ihre <InlineMath math="24\text{ W}" />**:
+
+<BlockMath math="\begin{aligned}
+P_{\text{Batterie}} &= EI=18\times2{,}0=36\text{ W}\\
+\frac{P_{\text{Lampe}}}{P_{\text{Batterie}}} &= \frac{24}{36}=0{,}67=67\%
+\end{aligned}" />
+
+Das Diagramm unten teilt die <InlineMath math="36\text{ W}" /> auf die drei Widerstände auf. Achte auf den kürzesten Balken, der zur Batterie selbst gehört.
 
 <Chart
   title={<>Wohin die <InlineMath math="36\text{ W}" /> der Batterie gehen</>}
@@ -13,12 +45,25 @@ Bei Nennbetrieb nimmt die Lampe <InlineMath math="24 \div 12 = 2{,}0" /> A auf u
   description={<>Bei <InlineMath math="2{,}0\text{ A}" /> erzeugt die Batterie <InlineMath math="36\text{ W}" />. Die Lampe nimmt <InlineMath math="24\text{ W}" />, der Regelwiderstand <InlineMath math="8\text{ W}" /> und die Batterie selbst <InlineMath math="4\text{ W}" />.</>}
 />
 
-Die Batterie erzeugt <InlineMath math="EI = 18 \times 2{,}0 = 36" /> W, die Lampe erhält <InlineMath math="24" /> W davon: <InlineMath math="24 \div 36 = 67\%" />. Der Rest heizt den Regelwiderstand und die Batterie **selbst**.
+Der Regelwiderstand nimmt <InlineMath math="8\text{ W}" /> auf und die Batterie verheizt <InlineMath math="4\text{ W}" /> in sich selbst, also bilden **zwei Verluste** das fehlende Drittel.
 
-**Regelwiderstand kurzgeschlossen**: Es bleiben nur die <InlineMath math="6{,}0\,\Omega" /> der Lampe und das <InlineMath math="1{,}0\,\Omega" /> der Batterie, also <InlineMath math="I = 18 \div 7{,}0 = 2{,}57" /> A, und die Lampe nimmt <InlineMath math="2{,}57^2 \times 6{,}0 = 40" /> W auf, weit über ihrer Nennleistung, vermutlich genug, um sie durchbrennen zu lassen.
+## Mit kurzgeschlossenem Regelwiderstand
 
-# Warum die anderen Antworten falsch sind
+Nur die Lampe und der Innenwiderstand bleiben übrig, also **steigt der Strom**, und die Lampe nimmt mehr als ihre Nennleistung auf:
+
+<BlockMath math="\begin{aligned}
+I' &= \frac{18}{6{,}0+1{,}0}=2{,}571\text{ A}\\
+P' &= I'^2R_{\text{Lampe}}=2{,}571^2\times6{,}0=39{,}7\text{ W}\approx40\text{ W}
+\end{aligned}" />
+
+Das liegt weit über den <InlineMath math="24\text{ W}" /> der Lampe und reicht vermutlich, um sie durchbrennen zu lassen.
+
+## Antworten mit einem fehlenden Widerstand
 
 - <InlineMath math="3{,}0\,\Omega" /> und <InlineMath math="54\text{ W}" /> vergessen den **Innenwiderstand** der Batterie, der den Strom auch nach dem Kurzschluss begrenzt.
-- <InlineMath math="75\%" /> zählt nur den Verlust im Regelwiderstand und vergisst die <InlineMath math="4" /> W in der Batterie.
-- Die Nennwerte legen die Leistung der Lampe nicht fest: Mit weniger Widerstand im Kreis steigt der Strom und mit ihm die Leistung.
+- <InlineMath math="75\%" /> zählt nur den Verlust im Regelwiderstand und vergisst die <InlineMath math="4\text{ W}" /> in der Batterie.
+- Weiterhin <InlineMath math="24\text{ W}" /> hält die Nennleistung für fest, obwohl weniger Widerstand im Kreis Strom und Leistung erhöht.
+
+# Antwort
+
+Der Regelwiderstand hat **<InlineMath math="2{,}0\,\Omega" />, <InlineMath math="67\%" /> der Batterieleistung erreichen die Lampe, und nach dem Kurzschluss nimmt die Lampe etwa <InlineMath math="40\text{ W}" /> auf**.

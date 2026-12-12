@@ -1,6 +1,38 @@
-# Tetapkan arus daripada kadar lampu, kemudian bahagikan d.g.e.
+# Diberi
 
-Pada kadarnya lampu mengambil <InlineMath math="24 \div 12 = 2.0" /> A dan berintangan <InlineMath math="12 \div 2.0 = 6.0\,\Omega" />. Seluruh litar mesti <InlineMath math="18 \div 2.0 = 9.0\,\Omega" />, termasuk <InlineMath math="1.0\,\Omega" /> bateri sendiri, jadi reostat ialah <InlineMath math="9.0 - 6.0 - 1.0 = 2.0\,\Omega" />.
+Sebuah lampu berkadar <InlineMath math="12\text{ V}" />, <InlineMath math="24\text{ W}" /> disambung secara bersiri dengan reostat kepada bateri dengan d.g.e. <InlineMath math="18\text{ V}" /> dan **rintangan dalam <InlineMath math="1.0\,\Omega" />**. Reostat dilaraskan supaya **lampu berfungsi pada kadarnya**. Apabila reostat kemudian dilitar pintas, rintangan lampu tidak berubah.
+
+# Ditanya
+
+Rintangan reostat, pecahan kuasa bateri yang sampai kepada lampu, dan kuasa lampu selepas reostat dilitar pintas.
+
+# Penyelesaian
+
+Bayangkan hos taman yang membekalkan air kepada tiga pemercik dalam satu barisan. Tolakan pam dikongsi oleh semuanya, dan lipatan di dalam pam sendiri juga **menghabiskan sebahagian tolakan itu**. Apabila satu pemercik dibuang, lebih banyak air mengalir melalui yang lain.
+
+> D.g.e. memacu arus melalui setiap rintangan dalam litar, termasuk rintangan dalam bateri itu sendiri. Kadar lampu memberitahu rintangannya, bukan kuasa yang sentiasa diambilnya.
+
+## Arus dan reostat
+
+Pada kadarnya, lampu menetapkan arus, dan seluruh litar mesti **berjumlah d.g.e. dibahagi dengan arus itu**:
+
+<BlockMath math="\begin{aligned}
+I &= \frac{P}{V}=\frac{24}{12}=2.0\text{ A}\\
+R_{\text{lampu}} &= \frac{12}{2.0}=6.0\,\Omega\\
+R_{\text{jumlah}} &= \frac{18}{2.0}=9.0\,\Omega\\
+R_{\text{reostat}} &= 9.0-6.0-1.0=2.0\,\Omega
+\end{aligned}" />
+
+## Ke mana kuasa bateri pergi
+
+Bateri menghasilkan <InlineMath math="EI" />, dan lampu hanya mendapat **<InlineMath math="24\text{ W}" /> miliknya**:
+
+<BlockMath math="\begin{aligned}
+P_{\text{bateri}} &= EI=18\times2.0=36\text{ W}\\
+\frac{P_{\text{lampu}}}{P_{\text{bateri}}} &= \frac{24}{36}=0.67=67\%
+\end{aligned}" />
+
+Carta di bawah membahagikan <InlineMath math="36\text{ W}" /> kepada tiga rintangan. Lihat bar yang paling pendek, iaitu bahagian bateri sendiri.
 
 <Chart
   title={<>Ke Mana Perginya <InlineMath math="36\text{ W}" /> Bateri</>}
@@ -13,12 +45,25 @@ Pada kadarnya lampu mengambil <InlineMath math="24 \div 12 = 2.0" /> A dan berin
   description={<>Pada <InlineMath math="2.0\text{ A}" /> bateri menghasilkan <InlineMath math="36\text{ W}" />. Lampu mengambil <InlineMath math="24\text{ W}" />, reostat <InlineMath math="8\text{ W}" /> dan bateri sendiri <InlineMath math="4\text{ W}" />.</>}
 />
 
-Bateri menghasilkan <InlineMath math="EI = 18 \times 2.0 = 36" /> W, dan lampu mendapat <InlineMath math="24" /> W daripadanya: <InlineMath math="24 \div 36 = 67\%" />. Bakinya memanaskan reostat dan bateri **itu sendiri**.
+Reostat mengambil <InlineMath math="8\text{ W}" /> dan bateri membazirkan <InlineMath math="4\text{ W}" /> di dalam dirinya, jadi **dua kehilangan** membentuk satu pertiga yang hilang.
 
-**Reostat dilitar pintas**: hanya <InlineMath math="6.0\,\Omega" /> lampu dan <InlineMath math="1.0\,\Omega" /> bateri yang tinggal, jadi <InlineMath math="I = 18 \div 7.0 = 2.57" /> A dan lampu mengambil <InlineMath math="2.57^2 \times 6.0 = 40" /> W, jauh melebihi kadarnya, mungkin cukup untuk memutuskannya.
+## Apabila reostat dilitar pintas
 
-# Mengapa pilihan lain salah
+Hanya lampu dan rintangan dalam yang tinggal, jadi **arus bertambah** dan lampu mengambil lebih daripada kadarnya:
 
-- <InlineMath math="3.0\,\Omega" /> dan <InlineMath math="54\text{ W}" /> terlupa **rintangan dalam** bateri, yang masih mengehadkan arus apabila reostat dilitar pintas.
-- <InlineMath math="75\%" /> hanya mengira kehilangan reostat dan terlupa <InlineMath math="4" /> W yang dibazirkan di dalam bateri.
-- Kadar lampu tidak menetapkan kuasanya: dengan rintangan yang kurang dalam litar arus bertambah, dan begitu juga kuasa.
+<BlockMath math="\begin{aligned}
+I' &= \frac{18}{6.0+1.0}=2.571\text{ A}\\
+P' &= I'^2R_{\text{lampu}}=2.571^2\times6.0=39.7\text{ W}\approx40\text{ W}
+\end{aligned}" />
+
+Nilai itu jauh melebihi <InlineMath math="24\text{ W}" /> lampu, mungkin cukup untuk memutuskan filamennya.
+
+## Jawapan yang tertinggal satu rintangan
+
+- <InlineMath math="3.0\,\Omega" /> dan <InlineMath math="54\text{ W}" /> terlupa **rintangan dalam** bateri, yang masih mengehadkan arus selepas litar pintas.
+- <InlineMath math="75\%" /> hanya mengira kehilangan pada reostat dan terlupa <InlineMath math="4\text{ W}" /> yang dibazirkan di dalam bateri.
+- Kekal <InlineMath math="24\text{ W}" /> menganggap kadar itu tetap, sedangkan rintangan yang kurang dalam litar menambah arus dan kuasa.
+
+# Jawapan
+
+Rintangan reostat ialah **<InlineMath math="2.0\,\Omega" />, <InlineMath math="67\%" /> kuasa bateri sampai kepada lampu, dan lampu mengambil kira-kira <InlineMath math="40\text{ W}" /> selepas reostat dilitar pintas**.

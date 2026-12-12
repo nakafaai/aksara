@@ -1,6 +1,22 @@
-# Das Vorzeichen von f behalten, v bestimmen, dann die Breite skalieren
+# Gegeben
 
-Mit <InlineMath math="u = 1000" /> cm und <InlineMath math="f = -50" /> cm gilt <InlineMath math="\tfrac{1}{v} = -\tfrac{1}{50} - \tfrac{1}{1000} = -0{,}021" />, also <InlineMath math="v = -47{,}6" /> cm. Das Minus macht es zu einem **virtuellen Bild** <InlineMath math="48" /> cm hinter dem Spiegel.
+Der gewölbte Außenspiegel eines Autos hat **die Brennweite <InlineMath math="-50\text{ cm}" />**, das Minus kennzeichnet einen Zerstreuungsspiegel. Ein <InlineMath math="1{,}8\text{ m}" /> breites Auto folgt <InlineMath math="10\text{ m}" /> dahinter, also <InlineMath math="u=+10\text{ m}" />, und rückt später auf <InlineMath math="2{,}0\text{ m}" /> heran. Ein virtuelles Bild hinter dem Spiegel hat ein negatives <InlineMath math="v" />, und der Spiegel erfüllt die Beziehungen unten:
+
+<BlockMath math="\dfrac{1}{u}+\dfrac{1}{v}=\dfrac{1}{f},\qquad m=\left|\dfrac{v}{u}\right|" />
+
+# Gesucht
+
+Wo das Bild des Autos liegt, wie breit es wirkt und um welchen Faktor seine Breite wächst, wenn das Auto auf <InlineMath math="2{,}0\text{ m}" /> heranrückt.
+
+# Lösung
+
+Denk an den gewölbten Sicherheitsspiegel in einer Ladenecke. Er zeigt den ganzen Gang, doch **alles darin wirkt klein und fern**. Ein Außenspiegel tauscht Größe ebenso gegen ein weiteres Blickfeld, also muss das Vorzeichen sorgfältig mitgeführt werden.
+
+> Ein Zerstreuungsspiegel liefert immer ein kleines virtuelles Bild hinter sich, also bleibt das Minus seiner Brennweite in jedem Schritt erhalten.
+
+## Das Bild bei zehn Metern
+
+Mit <InlineMath math="u=1000\text{ cm}" /> **ergibt die negative Brennweite eine negative Bildweite**. Das Flussdiagramm unten führt die Zahlen bis zur Breite des Bildes. Lies es von links nach rechts.
 
 <Mermaid
   title={<>Ein kleines, nahes Bild</>}
@@ -14,12 +30,31 @@ Mit <InlineMath math="u = 1000" /> cm und <InlineMath math="f = -50" /> cm gilt 
   `}
 />
 
-Der Maßstab ist <InlineMath math="47{,}6 \div 1000 = 0{,}048" />, das <InlineMath math="1{,}8" /> m breite Auto wirkt also <InlineMath math="180 \times 0{,}048 = 8{,}6" /> cm breit. Das Bild ist klein, darum schätzen Fahrer solche Autos weiter entfernt, als sie sind.
+**Das Minus von <InlineMath math="v" /> kennzeichnet ein virtuelles Bild hinter dem Spiegel**, wie die Schritte unten zeigen:
 
-**Annäherung**: Bei <InlineMath math="u = 200" /> cm gilt <InlineMath math="\tfrac{1}{v} = -\tfrac{1}{50} - \tfrac{1}{200}" />, also <InlineMath math="v = -40" /> cm und <InlineMath math="m = 0{,}20" />: Das Auto wirkt <InlineMath math="36" /> cm breit, <InlineMath math="4{,}2" />-mal so breit, nicht <InlineMath math="5" />-mal, wie das Abstandsverhältnis nahelegt.
+<BlockMath math="\begin{aligned}
+\tfrac{1}{v}&=-\tfrac{1}{50}-\tfrac{1}{1000}=-0{,}021\\
+v&=-47{,}6\text{ cm}\\
+m&=\tfrac{47{,}6}{1000}=0{,}04762\\
+w&=180\times0{,}04762=8{,}6\text{ cm}
+\end{aligned}" />
 
-# Warum die anderen Antworten falsch sind
+## Heranrücken auf zwei Meter
 
-- Ein reelles Bild <InlineMath math="53" /> cm davor lässt das **Minuszeichen** der Brennweite des Wölbspiegels fallen.
-- <InlineMath math="1{,}8\text{ m}" /> behandelt den Spiegel als eben, doch ein Wölbspiegel verkleinert immer.
-- <InlineMath math="5" />-mal nimmt den Maßstab als umgekehrt proportional zum Abstand, doch die Bildweite ändert sich mit.
+Bei <InlineMath math="u=200\text{ cm}" /> ändert sich auch die Bildweite, also **wächst die Breite weniger als das Abstandsverhältnis**:
+
+<BlockMath math="\begin{aligned}
+\tfrac{1}{v'}&=-\tfrac{1}{50}-\tfrac{1}{200}=-0{,}025\\
+v'&=-40\text{ cm},\quad m'=\tfrac{40}{200}=0{,}20\\
+\tfrac{m'}{m}&=\tfrac{0{,}20}{0{,}04762}=4{,}2
+\end{aligned}" />
+
+## Antworten mit Fehlern
+
+- Ein reelles Bild <InlineMath math="53\text{ cm}" /> davor lässt das Minus weg, doch **ein Zerstreuungsspiegel hat eine negative Brennweite**.
+- <InlineMath math="1{,}8\text{ m}" /> behandeln den Spiegel als eben, obwohl ein gewölbter Spiegel immer verkleinert.
+- Das <InlineMath math="5" />-Fache skaliert nur mit dem Abstand, obwohl sich auch die Bildweite ändert.
+
+# Antwort
+
+**Das Bild ist virtuell, <InlineMath math="48\text{ cm}" /> hinter dem Spiegel und <InlineMath math="8{,}6\text{ cm}" /> breit, und es wird bei <InlineMath math="2{,}0\text{ m}" /> Abstand <InlineMath math="4{,}2" />-mal so breit**.

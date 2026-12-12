@@ -1,6 +1,29 @@
-# Find the planet's g, then scale the height and the time with the same take-off speed
+# Given
 
-<InlineMath math="g" /> goes as <InlineMath math="M \div R^2" />, so the planet's is <InlineMath math="0.10 \div 0.50^2 = 0.40" /> of the Earth's, the radius counting **squared**.
+An astronaut jumps <InlineMath math="0.50\text{ m}" /> straight up on Earth and **leaves the ground at the same speed on both bodies**. The planet has <InlineMath math="0.10" /> times the Earth's mass and <InlineMath math="0.50" /> times its radius. The Earth's radius is <InlineMath math="6.4\times10^6\text{ m}" />, a low orbit there needs <InlineMath math="7.9\text{ km s}^{-1}" />, and surface gravity and low orbit speed follow the relations below:
+
+<BlockMath math="g=\dfrac{GM}{R^2},\qquad v=\sqrt{gR}" />
+
+# Asked
+
+How high the astronaut can jump on the planet, and how long one orbit just above the planet takes.
+
+# Solution
+
+Think of throwing a ball up with the same arm on a trampoline park and on the Moon. **The throw is the same, but weaker pull lets the ball rise higher**. The planet's surface gravity decides the jump, and it also sets how fast a low orbit must go.
+
+> Surface gravity goes as mass over radius squared, so a smaller radius strengthens gravity twice over.
+
+## Gravity and the jump
+
+The mass ratio and **the radius ratio squared** give the planet's gravity:
+
+<BlockMath math="\begin{aligned}
+\tfrac{g_p}{g_E}&=\tfrac{0.10}{0.50^2}=0.40\\
+h_p&=\tfrac{0.50}{0.40}=1.25\text{ m}
+\end{aligned}" />
+
+The flowchart below shows how the same take-off speed meets the weaker gravity. Read it from left to right.
 
 <Mermaid
   title={<>Same Take-Off, Weaker Gravity</>}
@@ -15,12 +38,26 @@
   `}
 />
 
-The same take-off speed <InlineMath math="u" /> reaches <InlineMath math="h = u^2 \div 2g" />, so the height grows <InlineMath math="2.5" /> times, to <InlineMath math="1.25" /> m. The time up and down, <InlineMath math="2u \div g" />, also grows <InlineMath math="2.5" /> times.
+**Every quantity that goes as <InlineMath math="1/g" /> grows by <InlineMath math="2.5" /> times**, and the jump height is one of them.
 
-**A low orbit**: <InlineMath math="v = \sqrt{gR}" /> becomes <InlineMath math="\sqrt{0.40 \times 0.50} = 0.45" /> of the Earth's, <InlineMath math="3.5\text{ km s}^{-1}" />. The planet's radius is <InlineMath math="3.2 \times 10^6" /> m, so one lap takes <InlineMath math="2\pi \times 3.2 \times 10^6 \div 3530 = 5.7 \times 10^3" /> s, about <InlineMath math="95" /> minutes.
+## One low orbit
 
-# Why the other options are wrong
+The low orbit speed scales as <InlineMath math="\sqrt{gR}" />, and **one lap goes round the planet's own radius**:
 
-- <InlineMath math="2.5\text{ m}" /> and <InlineMath math="134" /> minutes take <InlineMath math="g" /> as <InlineMath math="M \div R" />, forgetting that the radius counts **squared**.
-- <InlineMath math="42" /> minutes keeps the Earth's orbital speed of <InlineMath math="7.9\text{ km s}^{-1}" /> for the smaller planet.
-- <InlineMath math="190" /> minutes uses the Earth's radius for the lap, but the planet is half as wide.
+<BlockMath math="\begin{aligned}
+v_p&=7.9\times\sqrt{0.40\times0.50}=3.53\text{ km s}^{-1}\\
+R_p&=0.50\times6.4\times10^6=3.2\times10^6\text{ m}\\
+T&=\tfrac{2\pi\times3.2\times10^6}{3530}=5.7\times10^3\text{ s}
+\end{aligned}" />
+
+That is about <InlineMath math="95" /> minutes.
+
+## Answers that slip
+
+- <InlineMath math="2.5\text{ m}" /> and <InlineMath math="134" /> minutes take <InlineMath math="g" /> as <InlineMath math="M/R" />, though **the radius counts squared**.
+- <InlineMath math="42" /> minutes keeps the Earth's <InlineMath math="7.9\text{ km s}^{-1}" />, though the planet needs a slower orbit.
+- <InlineMath math="190" /> minutes uses the Earth's radius for the lap, though the planet is half as wide.
+
+# Answer
+
+**The astronaut can jump <InlineMath math="1.25\text{ m}" /> on the planet, and one orbit just above it takes about <InlineMath math="95" /> minutes**.

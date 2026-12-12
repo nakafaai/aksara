@@ -1,6 +1,41 @@
-# Bandingkan daya berguna dengan masukan, lalu pakai pemborosan untuk mencari kumparan
+# Diketahui
 
-Motor memberi <InlineMath math="mgv = 2{,}0 \times 10 \times 0{,}50 = 10" /> W dan mengambil <InlineMath math="12 \times 1{,}25 = 15" /> W, jadi efisiensinya <InlineMath math="67\%" />. <InlineMath math="5{,}0" /> W sisanya memanaskan kumparan: <InlineMath math="5{,}0 = 1{,}25^2 R" />, jadi <InlineMath math="R = 3{,}2\,\Omega" />.
+Sebuah motor DC kecil pada sumber <InlineMath math="12\text{ V}" /> mengangkat beban <InlineMath math="2{,}0\text{ kg}" /> dengan kelajuan tetap <InlineMath math="0{,}50\text{ m s}^{-1}" /> sambil menarik <InlineMath math="1{,}25\text{ A}" />. **Seluruh daya yang terbuang menjadi kalor di hambatan kumparan**. Gunakan <InlineMath math="g=10\text{ m s}^{-2}" />. Beban itu lalu macet, sehingga motor **berhenti berputar padahal masih terhubung**.
+
+# Ditanyakan
+
+Efisiensi motor dan arus yang ditariknya setelah macet.
+
+# Penyelesaian
+
+Kayuh sepeda kuat-kuat menanjak bukit yang curam dan kakimu merasakan dorongan balik yang kuat dari pedal. Jika rantainya macet, dorongan balik itu hilang dan kakimu tiba-tiba **hampir tidak menemui perlawanan**. Motor yang berputar juga mendorong balik terhadap sumbernya, sedangkan motor yang macet tidak.
+
+> Motor yang berputar menghasilkan GGL balik yang melawan sumber dan menjaga arus tetap kecil. Saat motor macet, hanya hambatan kumparan yang membatasi arus.
+
+## Efisiensinya
+
+Keluaran berguna adalah laju mengangkat beban, dan masukannya adalah **daya listrik yang ditarik**:
+
+<BlockMath math="\begin{aligned}
+P_{\text{keluar}} &= mgv=2{,}0\times10\times0{,}50=10\text{ W}\\
+P_{\text{masuk}} &= VI=12\times1{,}25=15\text{ W}\\
+\eta &= \frac{10}{15}\times100\%=67\%
+\end{aligned}" />
+
+## Hambatan kumparan dari daya yang terbuang
+
+Sisa <InlineMath math="5{,}0\text{ W}" /> memanaskan kumparan, jadi **daya terbuang itu mengungkap hambatannya**:
+
+<BlockMath math="\begin{aligned}
+I^2R &= 15-10=5{,}0\text{ W}\\
+R &= \frac{5{,}0}{1{,}25^2}=3{,}2\,\Omega
+\end{aligned}" />
+
+Kumparannya bukan <InlineMath math="9{,}6\,\Omega" />, yaitu tegangan sumber dibagi arus kerja. Selama berputar, GGL balik motor mengambil <InlineMath math="8{,}0\text{ V}" /> dari sumber, sehingga hanya <InlineMath math="4{,}0\text{ V}" /> yang tersisa pada kumparan.
+
+## Motor yang macet
+
+Diagram alir di bawah bergerak dari pengangkatan beban sampai arus saat macet. Ikuti dua panah yang masuk ke kotak daya terbuang, karena hambatan kumparan butuh keluaran dan juga masukan.
 
 <Mermaid
   title={<>Dari Angkatan ke Hambatan Kumparan</>}
@@ -15,10 +50,20 @@ Motor memberi <InlineMath math="mgv = 2{,}0 \times 10 \times 0{,}50 = 10" /> W d
   `}
 />
 
-Kumparannya bukan <InlineMath math="12 \div 1{,}25 = 9{,}6\,\Omega" />, karena motor yang berputar menghasilkan **GGL balik** yang melawan sumber. Saat macet, tidak ada GGL balik, jadi arusnya <InlineMath math="12 \div 3{,}2 = 3{,}75" /> A, tiga kali arus kerjanya, karena itu motor yang macet jadi terlalu panas.
+Setelah macet, GGL balik menjadi nol, jadi **seluruh <InlineMath math="12\text{ V}" /> mendorong arus lewat kumparan saja**:
 
-# Kenapa pilihan lain salah
+<BlockMath math="\begin{aligned}
+I_{\text{macet}} &= \frac{12}{3{,}2}=3{,}75\text{ A}
+\end{aligned}" />
 
-- <InlineMath math="1{,}25\text{ A}" /> saat macet menganggap kumparan <InlineMath math="9{,}6\,\Omega" />, mengabaikan **GGL balik** yang menahan arus selama motor berputar.
+Arus itu tiga kali arus kerjanya, dan karena itulah motor yang macet menjadi terlalu panas.
+
+## Jawaban yang mengabaikan GGL balik
+
+- <InlineMath math="1{,}25\text{ A}" /> saat macet menganggap kumparan <InlineMath math="9{,}6\,\Omega" />, dan mengabaikan **GGL balik** yang menahan arus selama motor berputar.
 - <InlineMath math="33\%" /> adalah bagian yang terbuang, bukan bagian yang dipakai.
-- Motor yang macet tetap terhubung ke <InlineMath math="12" /> V, jadi arus tetap mengalir lewat kumparannya.
+- Tidak ada arus saat macet lupa bahwa kumparan masih terhubung ke <InlineMath math="12\text{ V}" />.
+
+# Jawaban
+
+Efisiensi motor adalah **<InlineMath math="67\%" />, dan motor menarik <InlineMath math="3{,}75\text{ A}" /> setelah macet**.

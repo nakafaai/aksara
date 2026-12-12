@@ -1,6 +1,32 @@
-# Die Energie über den ganzen Fall bilanzieren, dann die Kraft aus der Dehnung lesen
+# Gegeben
 
-Am tiefsten Punkt ruht der Springer kurz, die über den **ganzen Fall**, <InlineMath math="15 + x" /> Meter, verlorene Energie steckt also im Seil: <InlineMath math="600(15 + x) = \tfrac{1}{2} \times 200 \times x^2" />.
+Ein Springer mit <InlineMath math="60\text{ kg}" /> tritt von einer Plattform, befestigt an einem elastischen Seil mit **ungedehnter Länge <InlineMath math="15\text{ m}" />**. Das Seil folgt dem hookeschen Gesetz mit der Federkonstante <InlineMath math="k=200\text{ N m}^{-1}" />, und seine Spannenergie bei der Dehnung <InlineMath math="x" /> ist
+
+<BlockMath math="E_p=\tfrac12kx^2" />
+
+Nimm <InlineMath math="g=10\text{ m s}^{-2}" /> und **vernachlässige den Luftwiderstand** sowie die Masse des Seils.
+
+# Gesucht
+
+Wie weit unter der Plattform der tiefste Punkt des Sprungs liegt und wie stark das Seil dort zieht.
+
+# Lösung
+
+Lass einen Ball auf ein Trampolin fallen. Er bleibt nicht dort stehen, wo das Trampolin gerade sein Gewicht tragen könnte, denn er kommt schnell an und **sinkt viel tiefer ein**, bevor er umkehrt. Das Seil des Springers wirkt genauso, und es beginnt sich erst nach <InlineMath math="15\text{ m}" /> freiem Fall zu dehnen.
+
+> Am tiefsten Punkt ruht der Springer kurz, also ist die über den ganzen Fall verlorene Lageenergie vollständig als Spannenergie im Seil gespeichert. Ein Kräftegleichgewicht liefert nur die Ruhelage, nicht den tiefsten Punkt.
+
+## Energie über den ganzen Fall
+
+Dehnt sich das Seil um <InlineMath math="x" />, fällt der Springer **insgesamt <InlineMath math="15+x" /> Meter**, und die ganze verlorene Energie geht ins Seil:
+
+<BlockMath math="\begin{aligned}
+mg(15+x) &= \tfrac12kx^2\\
+600(15+x) &= 100x^2\\
+x^2-6x-90 &= 0
+\end{aligned}" />
+
+Das Flussdiagramm unten geht dieselbe Kette vom Fall bis zur Seilkraft durch. Folge ihm von der Energiebilanz bis zu den beiden gesuchten Ergebnissen.
 
 <Mermaid
   title={<>Energie bis zum tiefsten Punkt</>}
@@ -15,10 +41,34 @@ Am tiefsten Punkt ruht der Springer kurz, die über den **ganzen Fall**, <Inline
   `}
 />
 
-Das ist <InlineMath math="x^2 - 6x - 90 = 0" /> mit <InlineMath math="x = 13" /> m, der tiefste Punkt liegt also <InlineMath math="28" /> m unter der Plattform. Dort zieht das Seil mit <InlineMath math="200 \times 13 = 2{,}6 \times 10^3" /> N, mehr als dem Vierfachen des Gewichts.
+Das Diagramm rundet die Dehnung auf <InlineMath math="13\text{ m}" />, und **beide Antworten folgen aus dieser einen Dehnung**. Die Rechnung unten behält eine Stelle mehr.
 
-# Warum die anderen Antworten falsch sind
+## Die Dehnung bestimmen
 
-- <InlineMath math="18\text{ m}" /> ist der Punkt, an dem das Seil gerade das Gewicht trägt, die Ruhelage, doch der Springer kommt dort noch in Bewegung an und fällt **viel tiefer**.
-- <InlineMath math="21\text{ m}" /> setzt <InlineMath math="mg = \tfrac{1}{2}kx" /> und vermischt eine Kraft mit einer Energie.
-- <InlineMath math="13\text{ m}" /> ist nur die Dehnung und lässt die ungedehnten <InlineMath math="15" /> m des Seils weg.
+Die Lösungsformel liefert die positive Lösung, denn **eine Dehnung kann nicht negativ sein**:
+
+<BlockMath math="\begin{aligned}
+x &= \frac{6+\sqrt{6^2+4\times90}}{2}=\frac{6+19{,}90}{2}=12{,}95\text{ m}\\
+d &= 15+12{,}95=27{,}95\text{ m}\approx28\text{ m}
+\end{aligned}" />
+
+## Die Kraft des Seils
+
+Am tiefsten Punkt zieht das Seil nach dem **hookeschen Gesetz bei voller Dehnung**:
+
+<BlockMath math="\begin{aligned}
+F &= kx=200\times12{,}95\\
+&= 2590\text{ N}\approx2{,}6\text{ kN}
+\end{aligned}" />
+
+Das ist mehr als das Vierfache der Gewichtskraft von <InlineMath math="600\text{ N}" />, also wird der Springer wieder nach oben gezogen.
+
+## Woher die falschen Tiefen kommen
+
+- <InlineMath math="18\text{ m}" /> mit <InlineMath math="600\text{ N}" /> ist die Ruhelage, in der das Seil gerade das Gewicht trägt, doch der Springer **kommt dort noch in Bewegung an**.
+- <InlineMath math="21\text{ m}" /> mit <InlineMath math="1{,}2\text{ kN}" /> setzt die Gewichtskraft gleich der Hälfte von <InlineMath math="kx" /> und vermischt damit eine Kraft mit einer Energie.
+- <InlineMath math="13\text{ m}" /> ist nur die Dehnung des Seils und lässt seine ungedehnten <InlineMath math="15\text{ m}" /> weg.
+
+# Antwort
+
+Der tiefste Punkt liegt **<InlineMath math="28\text{ m}" /> unter der Plattform, und das Seil zieht dort mit etwa <InlineMath math="2{,}6\text{ kN}" />**.

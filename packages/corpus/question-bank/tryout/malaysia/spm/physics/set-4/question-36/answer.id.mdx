@@ -1,6 +1,30 @@
-# Ikuti gerbang secara berurutan, lalu baca keluarannya sebagai bilangan biner
+# Diketahui
 
-<InlineMath math="N_1" /> menerima kedua masukan <InlineMath math="1" />, jadi memberi <InlineMath math="0" />. <InlineMath math="N_2" /> dan <InlineMath math="N_3" /> masing-masing menerima <InlineMath math="0" />, jadi keduanya memberi <InlineMath math="1" />.
+Gerbang NAND <InlineMath math="N_1" /> menerima <InlineMath math="A" /> dan <InlineMath math="B" />, <InlineMath math="N_2" /> menerima <InlineMath math="A" /> dan <InlineMath math="N_1" />, <InlineMath math="N_3" /> menerima <InlineMath math="B" /> dan <InlineMath math="N_1" />, dan <InlineMath math="N_4" /> menerima <InlineMath math="N_2" /> dan <InlineMath math="N_3" /> untuk memberi **jumlah <InlineMath math="S" />**. Gerbang NOT pada <InlineMath math="N_1" /> memberi **bawaan <InlineMath math="C" />**.
+
+Penjumlah setengah kedua dengan rancangan yang sama menambahkan **masukan ketiga bernilai <InlineMath math="1" />** ke <InlineMath math="S" />, dan gerbang OR menggabungkan kedua bawaan. Masukannya <InlineMath math="A=1" /> dan <InlineMath math="B=1" />.
+
+# Ditanyakan
+
+Jumlah dan bawaan akhir, serta bilangan yang ditunjukkannya saat dibaca sebagai bilangan biner dua digit.
+
+# Penyelesaian
+
+Jumlahkan tiga koin satu sen pada penghitung yang hanya bisa menulis angka nol dan satu. Setelah dua koin, penghitung itu sudah harus **membawa ke kolom berikutnya**, lalu koin ketiga mengisi kolom satuan yang kosong. Rangkaian ini mengerjakan urusan kolom itu dengan gerbang.
+
+> Gerbang NAND memberi <InlineMath math="0" /> hanya jika kedua masukannya <InlineMath math="1" />. Baca bawaan sebagai digit bernilai dua dan jumlah sebagai digit satuan.
+
+## Penjumlah setengah pertama
+
+Telusuri gerbang secara berurutan, karena **setiap gerbang butuh <InlineMath math="N_1" /> lebih dulu**:
+
+<BlockMath math="\begin{aligned}
+N_1 &= \overline{1\cdot1}=0\\
+N_2 &= \overline{1\cdot0}=1,\qquad N_3=\overline{1\cdot0}=1\\
+S &= \overline{1\cdot1}=0,\qquad C_1=\overline{0}=1
+\end{aligned}" />
+
+Diagram alir di bawah mengikuti sinyal yang sama gerbang demi gerbang. Periksa bahwa kedua gerbang tengah sama-sama menerima <InlineMath math="0" /> dari <InlineMath math="N_1" />.
 
 <Mermaid
   title={<>Mengikuti Sinyal Gerbang demi Gerbang</>}
@@ -18,12 +42,27 @@
   `}
 />
 
-<InlineMath math="N_4" /> lalu menerima dua <InlineMath math="1" /> dan memberi <InlineMath math="S = 0" />, sementara gerbang NOT mengubah <InlineMath math="0" /> dari <InlineMath math="N_1" /> menjadi <InlineMath math="C = 1" />. Dibaca sebagai <InlineMath math="CS = 10" />, rangkaian itu menunjukkan dua: itu adalah **penjumlah setengah**, dan <InlineMath math="1 + 1 = 2" />.
+Penjumlah setengah pertama terbaca <InlineMath math="CS=10" />, yaitu dua, jadi menjumlahkan <InlineMath math="1+1" /> dengan benar dan **meneruskan bawaan <InlineMath math="1" />**.
 
-**Penjumlah setengah kedua**: menjumlahkan <InlineMath math="S = 0" /> dan masukan ketiga <InlineMath math="1" />, memberi jumlah <InlineMath math="1" /> dan bawaan <InlineMath math="0" />. Gerbang OR menggabungkan bawaan <InlineMath math="1" /> dan <InlineMath math="0" /> menjadi <InlineMath math="1" />. Keluarannya dibaca <InlineMath math="11" /> dalam biner, yaitu tiga: <InlineMath math="1 + 1 + 1 = 3" />.
+## Penjumlah setengah kedua dan bawaan akhir
 
-# Kenapa pilihan lain salah
+Penjumlah setengah kedua menerima <InlineMath math="S=0" /> dan masukan ketiga <InlineMath math="1" />, dan **gerbang OR mempertahankan bawaan pertama**:
+
+<BlockMath math="\begin{aligned}
+N_1' &= \overline{0\cdot1}=1\\
+N_2' &= \overline{0\cdot1}=1,\qquad N_3'=\overline{1\cdot1}=0\\
+S' &= \overline{1\cdot0}=1,\qquad C_2=\overline{1}=0\\
+C &= C_1\ \text{OR}\ C_2=1
+\end{aligned}" />
+
+Bawaan akhir dan jumlah yang dibaca bersama memberi <InlineMath math="11" /> dalam biner, yaitu <InlineMath math="2+1=3" />, sama dengan <InlineMath math="1+1+1" />.
+
+## Jawaban yang membuang atau salah membaca digit
 
 - Dua adalah penjumlah setengah pertama saja, sebelum **masukan ketiga** ditambahkan.
-- Satu membuang bawaan penjumlah setengah pertama, padahal gerbang OR meneruskannya ke bawaan akhir.
-- Sebelas membaca digit biner <InlineMath math="11" /> sebagai bilangan desimal, padahal dalam biner artinya tiga.
+- Satu membuang bawaan pertama, padahal gerbang OR meneruskannya ke bawaan akhir.
+- Sebelas membaca digit biner sebagai bilangan desimal, padahal dalam biner artinya tiga.
+
+# Jawaban
+
+Jumlah akhirnya <InlineMath math="1" /> dan bawaan akhirnya <InlineMath math="1" />, jadi keluaran menunjukkan **bilangan biner <InlineMath math="11" />, yaitu tiga**.
