@@ -17,15 +17,15 @@ const READY_SENTINEL = ".nakafa-policy-ready";
  * the nakafa.com main commit whose `scripts/osv` downloads with the job's token,
  * retries an outage for three minutes, and caches its checksummed scanner
  * (nakafa.com#2351), whose check leaves path names to the repository it judges
- * (nakafa.com#2354), whose compiler is @effect/tsgo 0.76.0 on tsrs
- * 7.1.0-beta.tsrs9 with its rules decided, whose Biome 2.6.10 and Ultracite
- * 8.3.2 write mixed imports as separate type imports, whose Effect cohort is
- * 4.2.0 (nakafa.com#3005), whose check enforces the organization-wide 500
- * non-JSDoc line module limit across every consumer repository
- * (nakafa.com#3007), and whose check separates shared organization policies
- * from nakafa.com web and UI passes (nakafa.com#3008).
+ * (nakafa.com#2354), whose Biome 2.6.10 and Ultracite 8.3.2 write mixed
+ * imports as separate type imports, whose check enforces the
+ * organization-wide 500 non-JSDoc line module limit across every consumer
+ * repository (nakafa.com#3007), whose check separates shared organization
+ * policies from nakafa.com web and UI passes (nakafa.com#3008), and whose
+ * Effect cohort is 4.2.1 with @effect/tsgo 0.77.1 on tsrs 7.1.0-rc.3 and
+ * noStaticLayerOnService decided off (nakafa.com#3012).
  */
-export const NAKAFA_COMMIT = "ca1de02f12a5507263129bf8085e7881492eb219";
+export const NAKAFA_COMMIT = "32be4066dff23642bd843bcb3c6f6d5929f24108";
 
 /** The steps of the native check, in the order they run. */
 const NativeStepSchema = Schema.Literals(["clone", "install", "check"]);
