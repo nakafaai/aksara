@@ -1,0 +1,117 @@
+export const metadata = {
+  title: "Geschwindigkeit aus Graphen",
+  description:
+    "Lies die Form einer Produktkurve, unterscheide mittlere und momentane Geschwindigkeit, zeichne Tangenten für die Steigung und vergleiche Kurven verschiedener Ansätze.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Reaktionsgeschwindigkeit",
+};
+
+## Eine Reaktionskurve lesen
+
+Ein Graph aus Gasvolumen gegen Zeit erzählt den ganzen Verlauf einer Reaktion. Die Kurve ist **zu Beginn am steilsten**, wenn die Eduktteilchen am dichtesten sind, flacht dann ab, während sie verbraucht werden, und verläuft waagrecht, sobald der Unterschussstoff aufgebraucht ist.
+
+Die Höhe des waagrechten Teils zeigt, wie viel Produkt entstanden ist. Die Steigung an jeder Stelle zeigt, wie schnell es in diesem Moment entstand.
+
+Eine waagrechte Linie heißt nicht, dass die Teilchen stillstehen. Sie bedeutet, dass **der Unterschussstoff verbraucht ist**. Stöße können kein neues Gas mehr bilden, und der Überschussstoff bleibt einfach im Kolben zurück.
+
+## Mittel und Momentanwert
+
+Die **mittlere Geschwindigkeit** teilt die Gesamtänderung durch die Gesamtzeit, während die **Momentangeschwindigkeit** der Steigung der **Tangente** an einem Zeitpunkt entspricht. Schiebe den Zeitregler unten und sieh, wie die Tangente abflacht.
+
+<MathVisual
+  title={<>Tangentensteigung entlang einer Gasvolumenkurve</>}
+  description={
+    <>
+      Gasvolumen in <InlineMath math="\text{cm}^3" /> über der Zeit in Sekunden,
+      wobei die Tangentensteigung die Momentangeschwindigkeit bei{" "}
+      <InlineMath math="a" /> liefert.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 100 }, y: { min: 0, max: 55 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 10, max: 90, value: 25, step: 1, label: "a" },
+    ],
+    objects: [
+      { id: "volume", kind: "function", appearance: "primary", formula: "50(1 - exp(-x/25))", domain: { min: 0, max: 100 } },
+      { id: "tangent", kind: "path", appearance: "warning", points: [{ x: "a - 10", y: "50(1 - exp(-a/25)) - 20exp(-a/25)" }, { x: "a + 10", y: "50(1 - exp(-a/25)) + 20exp(-a/25)" }] },
+      { id: "touch", kind: "marker", x: "a", y: "50(1 - exp(-a/25))", appearance: "answer" },
+    ],
+    labels: [
+      { key: "touch", objectId: "touch", at: { x: "a", y: "50(1 - exp(-a/25))" }, placement: "below-right" },
+    ],
+    readouts: [
+      { key: "volume-now", formula: "50(1 - exp(-a/25))" },
+      { key: "rate", formula: "2exp(-a/25)" },
+    ],
+  }}
+  labels={{
+    a: <>Zeit <InlineMath math="a" /> (s)</>,
+    touch: <>Berührpunkt</>,
+    "volume-now": <>Gasvolumen (<InlineMath math="\text{cm}^3" />)</>,
+    rate: <>Rate (<InlineMath math="\text{cm}^3\text{ s}^{-1}" />)</>,
+  }}
+/>
+
+Teile für die Momentangeschwindigkeit nie das Gesamtvolumen durch die Zeit, denn das ergibt nur den Durchschnitt seit Beginn. Zerlegt man das Modell in Zwanzig-Sekunden-Abschnitte, tritt der Abfall klar hervor.
+
+<Chart
+  title={<>Mittlere Geschwindigkeit je Zwanzig-Sekunden-Abschnitt</>}
+  bars="apart"
+  categories={["0 bis 20 s", "20 bis 40 s", "40 bis 60 s", "60 bis 80 s", "80 bis 100 s"]}
+  series={[
+    {
+      label: "Mittlere Rate (cm³/s)",
+      mark: "bar",
+      values: [
+        (50 * (1 - Math.exp(-20 / 25)) - 50 * (1 - Math.exp(0))) / 20,
+        (50 * (1 - Math.exp(-40 / 25)) - 50 * (1 - Math.exp(-20 / 25))) / 20,
+        (50 * (1 - Math.exp(-60 / 25)) - 50 * (1 - Math.exp(-40 / 25))) / 20,
+        (50 * (1 - Math.exp(-80 / 25)) - 50 * (1 - Math.exp(-60 / 25))) / 20,
+        (50 * (1 - Math.exp(-100 / 25)) - 50 * (1 - Math.exp(-80 / 25))) / 20,
+      ],
+    },
+  ]}
+  valueLabel="Mittlere Rate (cm³/s)"
+  description={
+    <>
+      Die mittlere Gasbildungsrate sinkt von{" "}
+      <InlineMath math="1{,}38\text{ cm}^3\text{ s}^{-1}" /> bis auf{" "}
+      <InlineMath math="0{,}06\text{ cm}^3\text{ s}^{-1}" />, weil die
+      Eduktkonzentration abnimmt.
+    </>
+  }
+/>
+
+Jeder Balken schrumpft weiter, weil die Säurekonzentration je Kubikzentimeter bis zum Ende der Reaktion stetig abnimmt.
+
+Bei derselben Reaktion ist die mittlere Geschwindigkeit in der ersten Minute deshalb immer größer als die mittlere Geschwindigkeit in der zweiten Minute.
+
+## Eine Tangente zeichnen
+
+Die momentane Geschwindigkeit ist **die Steigung einer Tangente**, einer Geraden, die die Kurve in einem Punkt berührt, ohne sie zu schneiden. Je steiler die Tangente, desto schneller läuft die Reaktion in diesem Moment.
+
+### Drei Schritte
+
+Leg zuerst ein Lineal zur gewählten Zeit so an die Kurve, dass es sie **berührt, ohne sie zu kreuzen**. Verlängere dann die Linie und wähle zwei weit entfernte Punkte darauf. Teile schließlich die Volumenänderung zwischen ihnen durch die Zeitänderung. Weit auseinanderliegende Punkte halten kleine Ablesefehler klein im Vergleich zu den Änderungen, durch die du teilst.
+
+### Eine Beispieltangente
+
+Eine Tangente bei <InlineMath math="t = 20\text{ s}" /> verläuft durch <InlineMath math="(0 \mid 10)" /> und <InlineMath math="(40 \mid 50)" />, Volumen in <InlineMath math="\text{cm}^3" />. Ihre Steigung liefert **die Geschwindigkeit in diesem Moment**:
+
+<BlockMath math="v = \frac{50 - 10}{40 - 0} = 1{,}0\text{ cm}^3\text{ s}^{-1}" />
+
+Eine Tangente bei <InlineMath math="t = 60\text{ s}" /> an derselben Kurve ist viel flacher, weil bis dahin der größte Teil der Säure verbraucht ist.
+
+## Zwei Kurven vergleichen
+
+Beschleunigt eine Änderung die Reaktion, **steigt ihre Kurve anfangs steiler**, endet aber auf derselben Höhe, weil sich die Menge des Unterschussstoffs nicht geändert hat.
+
+Halbierst du die Masse der Marmorstücke, wenn sie der Unterschussstoff sind, passiert das Gegenteil: Die neue Kurve ist flacher und endet bei der Hälfte des Endvolumens.
+
+Eine höhere Temperatur, Pulver statt Stücken oder ein Katalysator ergeben alle die erste, steilere Art von Kurve. Eine andere Menge des Unterschussstoffs ändert dagegen die Endhöhe.
+
+> Die Steigung einer Produktkurve ist die Geschwindigkeit, und die Höhe, auf der sie waagrecht wird, ist die gesamte Produktmenge.

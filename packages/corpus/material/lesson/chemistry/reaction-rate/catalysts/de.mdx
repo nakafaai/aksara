@@ -1,0 +1,90 @@
+export const metadata = {
+  title: "Katalysatoren und Energieprofile",
+  description:
+    "Sieh, wie ein Katalysator einen energieärmeren Weg öffnet, lies Aktivierungsenergie und Enthalpie aus Energieprofilen ab und finde Katalysatoren in Technik und Zelle.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Reaktionsgeschwindigkeit",
+};
+
+## Ein anderer Reaktionsweg
+
+Ein **Katalysator** beschleunigt eine Reaktion, ohne am Ende dauerhaft verbraucht zu werden. Statt Teilchen aufzuheizen, öffnet er einen **alternativen Reaktionsweg** mit niedrigerer Aktivierungsenergie <InlineMath math="E_a'" />.
+
+> Ein Katalysator senkt nur den Energieberg, ohne Eduktniveau, Produktniveau, Reaktionsenthalpie oder Endausbeute zu verschieben.
+
+Der Katalysator nimmt an der Reaktion teil, wird aber **am Ende zurückgebildet**. Seine Masse bleibt gleich, und eine kleine Menge wirkt lange.
+
+Ein Katalysator ändert nicht, wie viel Produkt am Ende entsteht. Er lässt die Reaktion diese Menge nur schneller erreichen und spart so Zeit und den Brennstoff, den man sonst zum Erhitzen der Edukte verbrennen müsste.
+
+## Energieprofile
+
+Ein Energieprofil zeigt die Energie gegen **den Reaktionsverlauf**. Die Edukte stehen links, die Produkte rechts, und der Gipfel dazwischen ist die Aktivierungsenergie, die jeder erfolgreiche Stoß erreichen muss.
+
+Schalte den Katalysator unten für exotherme und endotherme Reaktionen ein und aus, um unkatalysierten Gipfel, katalysierten Gipfel und konstantes <InlineMath math="\Delta H" /> zu vergleichen.
+
+<CatalystPathwayLab
+  title={<>Unkatalysierter und katalysierter Reaktionsweg</>}
+  description={
+    <>
+      Vergleiche exotherme und endotherme Energieprofile mit und ohne
+      Oberflächenkatalysator und prüfe die konstante Reaktionsenthalpie.
+    </>
+  }
+  reactions={["exothermic", "endothermic"]}
+  labels={{
+    reaction: "Reaktionstyp",
+    reactions: {
+      exothermic: "Exotherm",
+      endothermic: "Endotherm",
+    },
+    catalyst: "Katalysatorstatus",
+    catalystStates: {
+      absent: "Ohne Katalysator",
+      present: "Mit Katalysator",
+    },
+    pathway: <>Aktiver Weg</>,
+    activationEnergy: <>Aktivierungsenergie</>,
+    enthalpyChange: <>Reaktionsenthalpie</>,
+    parts: {
+      reactantLevel: "Eduktniveau",
+      productLevel: "Produktniveau",
+      uncatalysedPeak: "Unkatalysierter Gipfel",
+      catalysedPeak: "Katalysierter Gipfel",
+      catalystSurface: "Katalysatorfläche",
+    },
+    view: "3D-Energiediagramm über der Reaktionskoordinate mit unkatalysiertem und katalysiertem Gipfel über einer Katalysatorfläche",
+  }}
+/>
+
+Weil die flachere Barriere bei gleicher Temperatur viel mehr Stöße erfolgreich macht, sparen Großanlagen wie das Haber-Bosch-Verfahren durch Feststoffkatalysatoren enorme Energiemengen.
+
+## Barrierenhöhen ablesen
+
+Jedes Energieprofil lässt sich in **zwei Richtungen** lesen. Die Barriere der Hinreaktion misst man von den Edukten bis zum Gipfel, die der Rückreaktion von den Produkten bis zum selben Gipfel.
+
+### Hinreaktion
+
+Eine exotherme Reaktion besitzt ohne Katalysator <InlineMath math="80\text{ kJ mol}^{-1}" />, mit Katalysator <InlineMath math="50\text{ kJ mol}^{-1}" /> Aktivierungsenergie und <InlineMath math="\Delta H" /> gleich <InlineMath math="-30\text{ kJ mol}^{-1}" />. Bestimme die Gipfelhöhe über dem Produktniveau.
+
+Der Katalysator senkt die Barriere der Hinreaktion von <InlineMath math="80" /> auf <InlineMath math="50\text{ kJ mol}^{-1}" />, **also um**:
+
+<BlockMath math="80 - 50 = 30\text{ kJ mol}^{-1}" />
+
+Die Barriere der Rückreaktion sinkt um genau denselben Betrag. Deshalb beschleunigt ein Katalysator Hinreaktion und Rückreaktion gleichermaßen.
+
+### Rückreaktion
+
+Bei einer exothermen Reaktion liegen die Produkte unter den Edukten. Die Barriere der Rückreaktion ist also **die Barriere der Hinreaktion plus die freigesetzte Energie**:
+
+<BlockMath math="E_{\text{rück}}' = 50 + 30 = 80\text{ kJ mol}^{-1}" />
+
+Der Katalysator kappt <InlineMath math="30\text{ kJ mol}^{-1}" /> vom Gipfel, lässt den Abstand von <InlineMath math="30\text{ kJ mol}^{-1}" /> zwischen Edukten und Produkten aber unverändert.
+
+## Katalysatoren im Einsatz
+
+Weil ein Katalysator nicht verbraucht wird, verteilt ihn die Industrie dünn auf eine große Fläche, etwa als kleine Kügelchen oder feines Drahtnetz, damit möglichst viele Eduktteilchen seine Oberfläche berühren.
+
+Eisen beschleunigt das Haber-Bosch-Verfahren für Ammoniak, und Vanadium(V)-oxid beschleunigt das Kontaktverfahren für Schwefelsäure. Im Auto wandeln **Platin und Rhodium** im Katalysator Kohlenstoffmonoxid und Stickoxide in Kohlenstoffdioxid und Stickstoff um.
+
+Lebende Zellen nutzen Enzyme, Proteinkatalysatoren, die bei Körpertemperatur arbeiten. Amylase im Speichel beginnt schon beim Kauen, Stärke in Zucker zu spalten. Jedes Enzym passt nur zu wenigen Eduktmolekülen, und die meisten hören auf zu arbeiten, wenn man sie weit über Körpertemperatur erhitzt, weil sich das Protein verformt.

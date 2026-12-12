@@ -1,0 +1,89 @@
+export const metadata = {
+  title: "Collision Theory and Rate Factors",
+  description:
+    "Explain effective collisions and activation energy, link surface area, concentration, pressure, and temperature to collisions, and apply them in kitchens and factories.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Rate of Reaction",
+};
+
+## Effective Collisions
+
+Reactant particles react only during an **effective collision**: they must collide with both the **correct orientation** and kinetic energy at or above the **activation energy** <InlineMath math="E_a" />.
+
+Most collisions in a gas or a solution only bounce the particles apart. Any change that raises **the number of effective collisions per second** therefore raises the rate.
+
+In air at room temperature each molecule is struck billions of times every second, so the fraction of collisions that succeed, not the number of hits, decides how fast a reaction goes.
+
+## Four Rate Factors
+
+Each factor in the table changes either **how often particles collide** or **how many collisions carry enough energy**, and temperature changes both at once.
+
+| Factor raised | Microscopic change | Why rate increases |
+| :--- | :--- | :--- |
+| Surface area | More exposed solid faces | Higher collision frequency at the surface |
+| Concentration | More particles per unit volume | Higher collision frequency throughout solution |
+| Gas pressure | Closer gas molecules | Higher collision frequency inside the vessel |
+| Temperature | Faster particles with wider energy tail | More collisions plus larger fraction above activation energy |
+
+> Raising temperature never lowers the activation energy barrier, instead it pushes far more particles past that existing threshold.
+
+Adjust solid form, temperature, and concentration in the 3D reaction vessel and energy distribution below to observe both collision frequency and the shaded effective fraction beyond <InlineMath math="E_a" />.
+
+<CollisionTheoryEnergyLab
+  title={<>Collision Frequency and Energy Distribution</>}
+  description={
+    <>
+      Switch solid subdivision from lump to powder and slide temperature and
+      concentration to watch particle impacts and the effective-energy tail grow.
+    </>
+  }
+  surfaces={["lump", "granules", "powder"]}
+  temperature={{ min: 280, max: 380, value: 300 }}
+  concentration={{ min: 0.2, max: 2, value: 1 }}
+  labels={{
+    surface: "Solid form",
+    surfaces: {
+      lump: "Large lump",
+      granules: "Granules",
+      powder: "Fine powder",
+    },
+    temperature: "Temperature",
+    concentration: "Concentration",
+    activationEnergy: <>Activation barrier</>,
+    collisionFreq: <>Total collision frequency</>,
+    effectiveRate: <>Effective collision rate</>,
+    parts: {
+      reactants: "Reactant particles",
+      products: "Product particles",
+      activationLine: "Activation threshold",
+      shadedArea: "Particles above barrier",
+      vessel: "Reaction vessel",
+    },
+    view: "3D reaction vessel paired with a kinetic energy distribution curve showing collisions above activation energy",
+  }}
+/>
+
+Adding extra acid at the exact same molar concentration leaves collision frequency per unit volume unchanged, so initial rate stays the same even if total gas yield grows when acid was limiting.
+
+## Factors in Daily Life
+
+The same four factors explain everyday choices in kitchens, farms, and factories, where people either **slow unwanted reactions** such as food decay or speed up useful ones such as cooking and burning fuel.
+
+### Slowing Reactions Down
+
+A refrigerator keeps food cold, so the decay reactions run by bacteria slow down and milk stays fresh for days instead of hours. Whole vegetables also keep longer than chopped ones, because **less surface** is exposed to air.
+
+### Speeding Reactions Up
+
+A pressure cooker lets water boil at about <InlineMath math="120^\circ\text{C}" />, so food cooks much faster than in an open pan. Small sticks catch fire more easily than a log, and fine flour dust in a mill can even explode, because **its huge surface area** lets it burn almost at once.
+
+## A Temperature Rule
+
+For many reactions near room temperature, a rise of about <InlineMath math="10^\circ\text{C}" /> **roughly doubles the rate**. Warming a reaction from <InlineMath math="20^\circ\text{C}" /> to <InlineMath math="40^\circ\text{C}" /> therefore makes it about four times faster:
+
+<BlockMath math="2 \times 2 = 4" />
+
+This is only a rule of thumb, but it shows why a small temperature change has such a large effect: the fraction of particles above the activation energy grows much faster than their average speed.
+
+The same rule explains why a reaction in a cold laboratory in winter can take noticeably longer than the same reaction on a hot summer day.

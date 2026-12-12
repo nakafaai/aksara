@@ -11,7 +11,7 @@ const lesson: LessonModule = {
     de: "reaktionsgeschwindigkeit",
     ms: "kadar-tindak-balas",
   },
-  sections: ["rate-factors"],
+  sections: ["measuring", "rate-graphs", "collision-theory", "catalysts"],
   slug: "reaction-rate",
   translations: {
     en: {

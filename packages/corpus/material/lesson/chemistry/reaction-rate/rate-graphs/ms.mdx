@@ -1,0 +1,117 @@
+export const metadata = {
+  title: "Kadar daripada Graf",
+  description:
+    "Baca bentuk lengkung hasil, bezakan kadar purata dan kadar seketika, lukis tangen untuk mencari kecerunan, dan bandingkan lengkung tindak balas yang lebih pantas.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Kadar Tindak Balas",
+};
+
+## Membaca Lengkung Kadar
+
+Graf isi padu gas melawan masa menceritakan keseluruhan tindak balas. Lengkung **paling curam pada permulaan**, ketika zarah bahan tindak balas paling padat, kemudian melandai apabila bahan digunakan, dan akhirnya mendatar sebaik sahaja bahan pengehad habis.
+
+Ketinggian bahagian mendatar menunjukkan jumlah hasil yang terbentuk, manakala kecerunan pada sebarang titik menunjukkan sepantas mana hasil terbentuk pada ketika itu.
+
+Garis mendatar tidak bermakna zarah berhenti bergerak. Maksudnya **bahan pengehad sudah habis**, maka perlanggaran tidak lagi menghasilkan gas baharu, dan bahan yang berlebihan hanya tertinggal di dalam kelalang tanpa bertindak balas.
+
+## Kadar Purata dan Seketika
+
+**Kadar purata** membahagikan jumlah perubahan dengan jumlah masa, manakala **kadar seketika** ialah kecerunan **garis tangen** pada satu saat tertentu. Gerakkan peluncur masa di bawah untuk melihat tangen semakin landai apabila bahan berkurangan.
+
+<MathVisual
+  title={<>Kecerunan Tangen pada Lengkung Isi Padu Gas</>}
+  description={
+    <>
+      Isi padu gas dalam <InlineMath math="\text{cm}^3" /> melawan masa dalam
+      saat, dengan kecerunan tangen memberi kadar tindak balas pada masa{" "}
+      <InlineMath math="a" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 100 }, y: { min: 0, max: 55 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 10, max: 90, value: 25, step: 1, label: "a" },
+    ],
+    objects: [
+      { id: "volume", kind: "function", appearance: "primary", formula: "50(1 - exp(-x/25))", domain: { min: 0, max: 100 } },
+      { id: "tangent", kind: "path", appearance: "warning", points: [{ x: "a - 10", y: "50(1 - exp(-a/25)) - 20exp(-a/25)" }, { x: "a + 10", y: "50(1 - exp(-a/25)) + 20exp(-a/25)" }] },
+      { id: "touch", kind: "marker", x: "a", y: "50(1 - exp(-a/25))", appearance: "answer" },
+    ],
+    labels: [
+      { key: "touch", objectId: "touch", at: { x: "a", y: "50(1 - exp(-a/25))" }, placement: "below-right" },
+    ],
+    readouts: [
+      { key: "volume-now", formula: "50(1 - exp(-a/25))" },
+      { key: "rate", formula: "2exp(-a/25)" },
+    ],
+  }}
+  labels={{
+    a: <>Masa <InlineMath math="a" /> (s)</>,
+    touch: <>Titik sentuhan</>,
+    "volume-now": <>Isi padu gas (<InlineMath math="\text{cm}^3" />)</>,
+    rate: <>Kadar (<InlineMath math="\text{cm}^3\text{ s}^{-1}" />)</>,
+  }}
+/>
+
+Jangan kira kadar seketika dengan membahagikan isi padu terkumpul oleh masa, kerana itu sekadar kadar purata dari awal. Pembahagian kepada sela dua puluh saat menunjukkan penurunan itu dengan jelas.
+
+<Chart
+  title={<>Kadar Tindak Balas Purata Setiap Sela Dua Puluh Saat</>}
+  bars="apart"
+  categories={["0 ke 20 s", "20 ke 40 s", "40 ke 60 s", "60 ke 80 s", "80 ke 100 s"]}
+  series={[
+    {
+      label: "Kadar purata (cm³/s)",
+      mark: "bar",
+      values: [
+        (50 * (1 - Math.exp(-20 / 25)) - 50 * (1 - Math.exp(0))) / 20,
+        (50 * (1 - Math.exp(-40 / 25)) - 50 * (1 - Math.exp(-20 / 25))) / 20,
+        (50 * (1 - Math.exp(-60 / 25)) - 50 * (1 - Math.exp(-40 / 25))) / 20,
+        (50 * (1 - Math.exp(-80 / 25)) - 50 * (1 - Math.exp(-60 / 25))) / 20,
+        (50 * (1 - Math.exp(-100 / 25)) - 50 * (1 - Math.exp(-80 / 25))) / 20,
+      ],
+    },
+  ]}
+  valueLabel="Kadar purata (cm³/s)"
+  description={
+    <>
+      Kadar purata gas menurun daripada{" "}
+      <InlineMath math="1.38\text{ cm}^3\text{ s}^{-1}" /> kepada{" "}
+      <InlineMath math="0.06\text{ cm}^3\text{ s}^{-1}" /> apabila kepekatan
+      bahan merosot.
+    </>
+  }
+/>
+
+Setiap palang menyusut kerana bilangan ion asid per sentimeter padu terus merosot apabila tindak balas menghampiri penamat.
+
+Bagi tindak balas yang sama, kadar purata dalam minit pertama oleh itu sentiasa lebih besar daripada kadar purata dalam minit kedua.
+
+## Melukis Tangen
+
+Kadar seketika ialah **kecerunan tangen**, iaitu garis lurus yang menyentuh lengkung pada satu titik tanpa memotongnya. Semakin curam tangen itu, semakin pantas tindak balas berlaku pada ketika itu.
+
+### Tiga Langkah
+
+Mula-mula, letakkan pembaris pada lengkung pada masa yang dipilih supaya **menyentuh tanpa memotong**. Kemudian panjangkan garis itu dan pilih dua titik yang berjauhan. Akhir sekali, bahagikan perubahan isi padu antara keduanya dengan perubahan masa. Titik yang berjauhan memastikan ralat bacaan yang kecil kekal kecil berbanding perubahan yang dibahagikan.
+
+### Contoh Tangen
+
+Tangen yang dilukis pada <InlineMath math="t = 20\text{ s}" /> melalui <InlineMath math="(0,\ 10)" /> dan <InlineMath math="(40,\ 50)" />, dengan isi padu dalam <InlineMath math="\text{cm}^3" />. Kecerunannya memberi **kadar pada ketika itu**:
+
+<BlockMath math="\text{Kadar} = \frac{50 - 10}{40 - 0} = 1.0\text{ cm}^3\text{ s}^{-1}" />
+
+Tangen pada <InlineMath math="t = 60\text{ s}" /> pada lengkung yang sama jauh lebih landai, kerana pada masa itu kebanyakan asid sudah digunakan.
+
+## Membandingkan Dua Lengkung
+
+Apabila satu perubahan mempercepat tindak balas, lengkungnya **naik lebih curam** pada permulaan tetapi mendatar pada ketinggian akhir yang sama, kerana jumlah bahan pengehad tidak berubah.
+
+Mengurangkan jisim ketulan marmar kepada separuh, apabila ketulan itu bahan pengehad, memberi kesan sebaliknya: lengkung baharu kurang curam dan mendatar pada separuh isi padu akhir.
+
+Menaikkan suhu, menggunakan serbuk dan bukan ketulan, atau menambah mangkin semuanya menghasilkan lengkung jenis pertama yang lebih curam, manakala mengubah jumlah bahan pengehad mengubah ketinggian akhirnya.
+
+> Kecerunan lengkung hasil ialah kadarnya, dan ketinggian tempat lengkung mendatar ialah jumlah keseluruhan hasil.
