@@ -1,6 +1,30 @@
-# The back titration finds the acid the tablet used, which fixes its carbonate, its gas and the acid it can neutralise
+# Given
 
-The acid added is <InlineMath math="0.0500\times0.250=0.0125\text{ mol}" /> and the alkali shows <InlineMath math="0.0125\times0.200=0.00250\text{ mol}" /> left, so **the tablet used <InlineMath math="0.0100\text{ mol}" />**. Two acid take one carbonate, <InlineMath math="0.00500\text{ mol}" />, <InlineMath math="0.500\text{ g}" />, <InlineMath math="80.0\%" /> of the tablet. The gas is <InlineMath math="0.00500\text{ mol}" />, <InlineMath math="120\text{ cm}^3" />. Stomach acid of pH <InlineMath math="1" /> is <InlineMath math="0.100\text{ mol dm}^{-3}" />, so the <InlineMath math="0.0100\text{ mol}" /> the tablet takes is <InlineMath math="0.100\text{ dm}^3" />, <InlineMath math="100\text{ cm}^3" />.
+An antacid tablet of **mass <InlineMath math="0.625\text{ g}" /> contains calcium carbonate**. It goes into <InlineMath math="50.0\text{ cm}^3" /> of <InlineMath math="0.250\text{ mol dm}^{-3}" /> hydrochloric acid, more than enough, and **the acid left needs <InlineMath math="12.5\text{ cm}^3" /> of <InlineMath math="0.200\text{ mol dm}^{-3}" /> sodium hydroxide**. <InlineMath math="\text{C}=12" />, <InlineMath math="\text{O}=16" />, <InlineMath math="\text{Ca}=40" />, and the molar volume at room conditions is <InlineMath math="24\text{ dm}^3\text{ mol}^{-1}" />.
+
+# Asked
+
+The percentage of calcium carbonate in the tablet, the volume of carbon dioxide at room conditions the tablet gives, and the volume of stomach acid of pH <InlineMath math="1" /> that one tablet can neutralise.
+
+# Solution
+
+Think of a jar of sweets that a guest dips into. You cannot see what the guest took, but if you **count the sweets before and after**, the difference tells you. The back titration counts the acid after the tablet, and the difference is the acid the tablet removed.
+
+> A pH of one means a hydrogen ion concentration of <InlineMath math="0.1\text{ mol dm}^{-3}" />, since the pH is the negative logarithm of that concentration.
+
+## From the titre to the carbonate
+
+Subtract the acid left from the acid added, then use **two acid particles per carbonate**:
+
+<BlockMath math="\begin{aligned}
+\text{CaCO}_3+2\text{HCl}&\rightarrow\text{CaCl}_2+\text{CO}_2+\text{H}_2\text{O}\\
+n(\text{HCl added})&=0.0500\times0.250=0.0125\text{ mol}\\
+n(\text{HCl left})&=0.0125\times0.200=0.00250\text{ mol}\\
+n(\text{HCl used})&=0.0125-0.00250=0.0100\text{ mol}\\
+n(\text{CaCO}_3)&=\frac{0.0100}{2}=0.00500\text{ mol}
+\end{aligned}" />
+
+The chart below splits the acid in the flask into the part the tablet used and the part left for the alkali. Compare the used bar with the leftover bar.
 
 <Chart
   title={<>Acid in the flask</>}
@@ -13,14 +37,26 @@ The acid added is <InlineMath math="0.0500\times0.250=0.0125\text{ mol}" /> and 
   valueLabel="Amount (mmol)"
 />
 
+The tablet used <InlineMath math="10.0\text{ mmol}" />, four times the <InlineMath math="2.5\text{ mmol}" /> left. **Only the used bar belongs to the tablet**, so it alone fixes the carbonate.
+
+## From carbonate to purity and stomach acid
+
+The carbonate gives its mass, one carbon dioxide each, and **the acid it can neutralise in the stomach**:
+
 <BlockMath math="\begin{aligned}
-n(\text{HCl})&=0.0125-0.00250=0.0100\text{ mol}\\
-\tfrac{0.00500\times100}{0.625}\times100&=80.0\%,\quad V(\text{CO}_2)=0.00500\times24\,000=120\text{ cm}^3\\
-V&=\tfrac{0.0100}{0.100}=0.100\text{ dm}^3=100\text{ cm}^3
+m(\text{CaCO}_3)&=0.00500\times100=0.500\text{ g}\\
+\text{purity}&=\frac{0.500}{0.625}\times100\%=80.0\%\\
+V(\text{CO}_2)&=0.00500\times24\,000=120\text{ cm}^3\\
+[\text{H}^+]&=10^{-1}=0.100\text{ mol dm}^{-3}\\
+V(\text{stomach acid})&=\frac{0.0100}{0.100}=0.100\text{ dm}^3=100\text{ cm}^3
 \end{aligned}" />
 
-# Why the other options are wrong
+## Where the back titration goes wrong
 
-- <InlineMath math="50.0\text{ cm}^3" /> gives each carbonate one acid, but **it takes two**, so the tablet neutralises <InlineMath math="0.0100\text{ mol}" />.
-- <InlineMath math="20.0\%" /> treats the alkali's acid as the acid the tablet used, but the titration measures what the tablet left.
-- <InlineMath math="100\%" /> uses all the acid added, forgetting the <InlineMath math="12.5\text{ cm}^3" /> back titration.
+- <InlineMath math="50.0\text{ cm}^3" /> of stomach acid lets each carbonate neutralise one acid particle, but **each one takes two**.
+- <InlineMath math="20.0\%" /> treats the leftover acid as the acid the tablet used.
+- <InlineMath math="100\%" /> assumes the whole tablet is carbonate and never uses the titre.
+
+# Answer
+
+The tablet is **<InlineMath math="80.0\%" /> calcium carbonate**, gives **<InlineMath math="120\text{ cm}^3" /> of carbon dioxide**, and can neutralise **<InlineMath math="100\text{ cm}^3" /> of stomach acid** at pH <InlineMath math="1" />.
