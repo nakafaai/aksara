@@ -11,23 +11,23 @@ const lesson: LessonModule = {
     id: "sistem-peredaran-darah",
     ms: "sistem-peredaran-darah",
   },
-  sections: ["heart-blood"],
+  sections: ["blood", "heart", "vessels"],
   slug: "circulatory-system",
   translations: {
     de: {
-      description: "Erkläre Herzzyklus, Blut und Blutdruck.",
+      description: "Blut, Herz, Blutgefäße und Lymphe.",
       title: "Stofftransport bei Mensch und Tier",
     },
     en: {
-      description: "Explain the cardiac cycle, blood and blood pressure.",
+      description: "Blood, the heart, blood vessels and lymph.",
       title: "Transport in Humans and Animals",
     },
     id: {
-      description: "Jelaskan siklus jantung, darah, dan tekanan darah.",
+      description: "Darah, jantung, pembuluh darah, dan limfa.",
       title: "Sistem Transportasi",
     },
     ms: {
-      description: "Terangkan kitar jantung, darah dan tekanan darah.",
+      description: "Darah, jantung, salur darah dan limfa.",
       title: "Pengangkutan dalam Manusia dan Haiwan",
     },
   },
