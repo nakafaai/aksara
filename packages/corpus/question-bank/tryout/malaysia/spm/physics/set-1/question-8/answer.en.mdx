@@ -1,26 +1,20 @@
-# Orbital radius is measured from the Earth's centre
+# Given
 
-Kepler's third law states <InlineMath math="T^2\propto r^3" />, where <InlineMath math="r" /> is the orbital radius from the **centre of the Earth**, not the height above the surface. So turn the heights into orbital radii first: satellite X is at <InlineMath math="r_X=R+3R=4R" /> and satellite Y at <InlineMath math="r_Y=R+R=2R" />.
+The Earth has radius <InlineMath math="R" />. Satellite X orbits at a **height of <InlineMath math="3R" /> above the surface** with a period of <InlineMath math="8.0\text{ hours}" />. Satellite Y orbits at a **height of <InlineMath math="R" /> above the surface**. Both orbits are circular.
 
-Play the lab and compare the two satellites. Kepler's law uses the radius from the Earth's centre, so add the Earth's radius to each height first.
+# Asked
 
-<OrbitRadiusLab
-  title={<>Two orbits around the Earth</>}
-  description={<>X orbits <InlineMath math="3R" /> above the surface in <InlineMath math="8.0\text{ hours}" />, and Y orbits <InlineMath math="R" /> above it.</>}
-  labels={{
-    knownName: "X",
-    knownRadius: <>Orbital radius of X</>,
-    otherName: "Y",
-    otherPeriod: <>Period of Y</>,
-    otherRadius: <>Orbital radius of Y</>,
-    viewLabel: "Two satellites orbiting the Earth",
-  }}
-  knownHeight={3}
-  knownPeriod={8}
-  otherHeight={1}
-/>
+The orbital period of satellite Y.
 
-Draw the orbits to scale around the Earth's centre. The height starts at the surface, but the radius that goes into Kepler's law runs all the way from the centre.
+# Solution
+
+Picture two joggers circling a large round pond, one on a path <InlineMath math="1\text{ m}" /> from the water and one on a path <InlineMath math="3\text{ m}" /> from it. The size of each loop depends on **the distance from the centre of the pond**, which includes the whole pond, not just the gap from its edge.
+
+> Kepler's third law links the period to the orbital radius measured from the centre of the Earth, with <InlineMath math="T^2" /> proportional to <InlineMath math="r^3" />. Add the Earth's radius to every height before you take any ratio.
+
+## From height to orbital radius
+
+The orbits drawn to scale below show where each height starts and where each radius starts. Look at the gap between the surface and the centre.
 
 <MathVisual
   title={<>Orbital radii from the Earth's centre</>}
@@ -58,12 +52,49 @@ Draw the orbits to scale around the Earth's centre. The height starts at the sur
   }}
 />
 
-<BlockMath math="T_Y=T_X\left(\frac{r_Y}{r_X}\right)^{3/2}=8.0\left(\frac{2R}{4R}\right)^{3/2}=\frac{8.0}{2\sqrt2}\approx2.8\text{ hours}" />
+The height runs from the surface, but the radius **runs all the way from the Earth's centre**. Add <InlineMath math="R" /> to each height.
 
-The result makes sense, because the nearer satellite moves faster along a shorter path. So the orbital period of satellite Y is about <InlineMath math="2.8" /> hours.
+<BlockMath math="\begin{aligned}
+r_X &= R+3R = 4R\\
+r_Y &= R+R = 2R
+\end{aligned}" />
 
-# Why the other options are wrong
+## Period from the third law of Kepler
 
-- <InlineMath math="1.5" /> hours comes from using the height ratio <InlineMath math="R:3R" /> as the radius ratio, but **the radius is measured from the centre**.
-- <InlineMath math="4.0" /> hours assumes the period is proportional to the radius, but the power is <InlineMath math="3/2" />.
-- <InlineMath math="5.7" /> hours assumes the period is proportional to the square root of the radius.
+Divide the law for Y by the law for X, so the unknown constant cancels, and put in the radius ratio of one half.
+
+<BlockMath math="\begin{aligned}
+\frac{T_Y^2}{T_X^2} &= \frac{r_Y^3}{r_X^3}\\
+T_Y &= 8.0\left(\frac{2R}{4R}\right)^{3/2}\\
+&= \frac{8.0}{2\sqrt2} = 2.83\text{ hours}\approx2.8\text{ hours}
+\end{aligned}" />
+
+Play the lab and compare the two satellites, with the Earth's radius added to each height.
+
+<OrbitRadiusLab
+  title={<>Two orbits around the Earth</>}
+  description={<>X orbits <InlineMath math="3R" /> above the surface in <InlineMath math="8.0\text{ hours}" />, and Y orbits <InlineMath math="R" /> above it.</>}
+  labels={{
+    knownName: "X",
+    knownRadius: <>Orbital radius of X</>,
+    otherName: "Y",
+    otherPeriod: <>Period of Y</>,
+    otherRadius: <>Orbital radius of Y</>,
+    viewLabel: "Two satellites orbiting the Earth",
+  }}
+  knownHeight={3}
+  knownPeriod={8}
+  otherHeight={1}
+/>
+
+Halving the orbital radius cuts the period to about a third. The **nearer satellite moves faster along a shorter path**, so a shorter period than <InlineMath math="8.0\text{ hours}" /> makes sense.
+
+## Choices that use the wrong ratio or power
+
+- <InlineMath math="1.5\text{ hours}" /> uses the height ratio of one third as the radius ratio, but **the radius is measured from the centre**.
+- <InlineMath math="4.0\text{ hours}" /> assumes the period is proportional to the radius, but the power is three halves.
+- <InlineMath math="5.7\text{ hours}" /> assumes the period is proportional to the square root of the radius.
+
+# Answer
+
+The orbital period of satellite Y is **about <InlineMath math="2.8\text{ hours}" />**.

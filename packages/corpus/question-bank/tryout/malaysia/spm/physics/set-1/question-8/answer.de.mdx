@@ -1,26 +1,20 @@
-# Der Bahnradius zählt vom Erdmittelpunkt
+# Gegeben
 
-Das dritte Keplersche Gesetz lautet <InlineMath math="T^2\propto r^3" />, wobei <InlineMath math="r" /> der Bahnradius vom **Erdmittelpunkt** ist, nicht die Höhe über der Oberfläche. Rechne also zuerst die Höhen in Bahnradien um: Satellit X ist bei <InlineMath math="r_X=R+3R=4R" /> und Satellit Y bei <InlineMath math="r_Y=R+R=2R" />.
+Die Erde hat den Radius <InlineMath math="R" />. Satellit X kreist in einer **Höhe von <InlineMath math="3R" /> über der Erdoberfläche** mit einer Umlaufzeit von <InlineMath math="8{,}0\text{ Stunden}" />. Satellit Y kreist in einer **Höhe von <InlineMath math="R" /> über der Erdoberfläche**. Beide Bahnen sind Kreise.
 
-Starte das Labor und vergleiche die beiden Satelliten. Das Gesetz von Kepler nutzt den Radius vom Erdmittelpunkt aus, also addiere zuerst den Erdradius zu jeder Höhe.
+# Gesucht
 
-<OrbitRadiusLab
-  title={<>Zwei Bahnen um die Erde</>}
-  description={<>X kreist <InlineMath math="3R" /> über der Oberfläche in <InlineMath math="8{,}0\text{ Stunden}" />, und Y kreist <InlineMath math="R" /> darüber.</>}
-  labels={{
-    knownName: "X",
-    knownRadius: <>Bahnradius von X</>,
-    otherName: "Y",
-    otherPeriod: <>Umlaufzeit von Y</>,
-    otherRadius: <>Bahnradius von Y</>,
-    viewLabel: "Zwei Satelliten umkreisen die Erde",
-  }}
-  knownHeight={3}
-  knownPeriod={8}
-  otherHeight={1}
-/>
+Die Umlaufzeit von Satellit Y.
 
-Zeichne die Bahnen maßstabsgetreu um den Erdmittelpunkt. Die Höhe beginnt an der Oberfläche, aber der Radius in Keplers Gesetz reicht bis zum Mittelpunkt.
+# Lösung
+
+Stell dir zwei Leute vor, die um einen großen runden Teich joggen, eine auf einem Weg <InlineMath math="1\text{ m}" /> vom Wasser entfernt, die andere auf einem Weg <InlineMath math="3\text{ m}" /> davon. Wie groß jede Runde ist, hängt vom **Abstand zur Mitte des Teichs** ab, der den ganzen Teich einschließt, nicht nur den Abstand vom Ufer.
+
+> Das dritte Keplersche Gesetz verknüpft die Umlaufzeit mit dem Bahnradius vom Erdmittelpunkt aus, wobei <InlineMath math="T^2" /> proportional zu <InlineMath math="r^3" /> ist. Addiere zu jeder Höhe den Erdradius, bevor du irgendein Verhältnis bildest.
+
+## Von der Höhe zum Bahnradius
+
+Die maßstabsgetreuen Bahnen unten zeigen, wo jede Höhe beginnt und wo jeder Radius beginnt. Achte auf den Abstand zwischen Oberfläche und Mittelpunkt.
 
 <MathVisual
   title={<>Bahnradien vom Erdmittelpunkt aus</>}
@@ -58,12 +52,49 @@ Zeichne die Bahnen maßstabsgetreu um den Erdmittelpunkt. Die Höhe beginnt an d
   }}
 />
 
-<BlockMath math="T_Y=T_X\left(\frac{r_Y}{r_X}\right)^{3/2}=8{,}0\left(\frac{2R}{4R}\right)^{3/2}=\frac{8{,}0}{2\sqrt2}\approx2{,}8\text{ Stunden}" />
+Die Höhe beginnt an der Oberfläche, der Radius aber **reicht bis zum Erdmittelpunkt**. Addiere <InlineMath math="R" /> zu jeder Höhe.
 
-Das passt, denn der nähere Satellit bewegt sich schneller auf einer kürzeren Bahn. Die Umlaufzeit von Satellit Y beträgt also etwa <InlineMath math="2{,}8" /> Stunden.
+<BlockMath math="\begin{aligned}
+r_X &= R+3R = 4R\\
+r_Y &= R+R = 2R
+\end{aligned}" />
 
-# Warum die anderen Antworten falsch sind
+## Umlaufzeit aus dem dritten Keplerschen Gesetz
 
-- <InlineMath math="1{,}5" /> Stunden entsteht, wenn das Höhenverhältnis <InlineMath math="R:3R" /> als Radienverhältnis genommen wird, dabei **zählt der Radius vom Mittelpunkt**.
-- <InlineMath math="4{,}0" /> Stunden nimmt an, die Umlaufzeit sei proportional zum Radius, doch der Exponent ist <InlineMath math="3/2" />.
-- <InlineMath math="5{,}7" /> Stunden nimmt an, die Umlaufzeit sei proportional zur Wurzel des Radius.
+Teile das Gesetz für Y durch das Gesetz für X, damit sich die unbekannte Konstante kürzt, und setz das Radienverhältnis von einem Halb ein.
+
+<BlockMath math="\begin{aligned}
+\frac{T_Y^2}{T_X^2} &= \frac{r_Y^3}{r_X^3}\\
+T_Y &= 8{,}0\left(\frac{2R}{4R}\right)^{3/2}\\
+&= \frac{8{,}0}{2\sqrt2} = 2{,}83\text{ Stunden}\approx2{,}8\text{ Stunden}
+\end{aligned}" />
+
+Starte das Labor und vergleiche die beiden Satelliten, wobei zu jeder Höhe der Erdradius addiert ist.
+
+<OrbitRadiusLab
+  title={<>Zwei Bahnen um die Erde</>}
+  description={<>X kreist <InlineMath math="3R" /> über der Oberfläche in <InlineMath math="8{,}0\text{ Stunden}" />, und Y kreist <InlineMath math="R" /> darüber.</>}
+  labels={{
+    knownName: "X",
+    knownRadius: <>Bahnradius von X</>,
+    otherName: "Y",
+    otherPeriod: <>Umlaufzeit von Y</>,
+    otherRadius: <>Bahnradius von Y</>,
+    viewLabel: "Zwei Satelliten umkreisen die Erde",
+  }}
+  knownHeight={3}
+  knownPeriod={8}
+  otherHeight={1}
+/>
+
+Halbiert sich der Bahnradius, sinkt die Umlaufzeit auf etwa ein Drittel. Der **nähere Satellit ist schneller auf einer kürzeren Bahn**, also ergibt eine Umlaufzeit unter <InlineMath math="8{,}0\text{ Stunden}" /> Sinn.
+
+## Antworten mit falschem Verhältnis oder Exponenten
+
+- <InlineMath math="1{,}5\text{ Stunden}" /> nimmt das Höhenverhältnis von einem Drittel als Radienverhältnis, dabei **zählt der Radius vom Mittelpunkt**.
+- <InlineMath math="4{,}0\text{ Stunden}" /> nimmt an, die Umlaufzeit sei proportional zum Radius, doch der Exponent ist drei Halbe.
+- <InlineMath math="5{,}7\text{ Stunden}" /> nimmt an, die Umlaufzeit sei proportional zur Wurzel des Radius.
+
+# Antwort
+
+Die Umlaufzeit von Satellit Y beträgt **etwa <InlineMath math="2{,}8\text{ Stunden}" />**.

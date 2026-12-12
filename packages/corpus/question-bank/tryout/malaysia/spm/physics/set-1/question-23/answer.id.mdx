@@ -1,25 +1,20 @@
-# Gaya pada setiap pegas
+# Diketahui
 
-Kuncinya adalah gaya yang dirasakan tiap pegas. Pegas P menahan seluruh beban <InlineMath math="20\text{ N}" />. **Pegas Q dan R berbagi beban**, masing-masing <InlineMath math="10\text{ N}" />, sehingga keduanya bertambah panjang sama besar. Pertambahan panjang sistem adalah pertambahan panjang P ditambah pertambahan panjang pasangan Q dan R.
+Tiga pegas identik masing-masing memiliki konstanta pegas <InlineMath math="200\text{ N m}^{-1}" />. **Pegas P tergantung pada langit-langit**, dan **pegas Q dan R tergantung paralel** di ujung bawahnya. Beban <InlineMath math="20\text{ N}" /> digantung pada pasangan itu, dan massa pegas diabaikan.
 
-Ubah beban di lab. Pegas P menahan seluruh beban, sedangkan Q dan R berbagi beban itu, jadi masing-masing bertambah panjang setengah dari P.
+# Ditanyakan
 
-<SpringChainLab
-  title={<>Satu pegas di atas pasangan paralel</>}
-  description={<>Tiga pegas identik <InlineMath math="200\text{ N m}^{-1}" /> menahan <InlineMath math="20\text{ N}" />.</>}
-  labels={{
-    load: <>Beban</>,
-    loadName: "Beban",
-    pair: <>Pertambahan panjang Q dan R masing-masing</>,
-    top: <>Pertambahan panjang P</>,
-    total: <>Pertambahan panjang total</>,
-    viewLabel: "Tiga pegas, satu di atas pasangan paralel",
-  }}
-  load={20}
-  stiffness={200}
-/>
+Pertambahan panjang total sistem pegas.
 
-Tulis gaya dan pertambahan panjang pada tiap pegas di gambar. Ikuti beban itu ke atas: pasangan itu berbagi beban, lalu P memikul seluruhnya.
+# Penyelesaian
+
+Bawalah tas belanja yang berat dengan memegang kedua talinya, satu di tiap tangan, dan tiap tangan hanya merasakan **setengah beratnya**. Gantung tas yang sama pada satu kait, maka kait itu menahan semuanya. Pegas berbagi beban dengan cara yang persis sama.
+
+> Pegas yang disusun seri masing-masing menahan seluruh beban, sedangkan pegas yang disusun paralel berbagi beban sama besar.
+
+## Gaya pada setiap pegas
+
+Ikuti beban ke atas mulai dari kait pada gambar di bawah, lalu perhatikan gaya yang tertulis pada tiap pegas.
 
 <MathVisual
   title={<>Gaya dan pertambahan panjang tiap pegas</>}
@@ -53,16 +48,50 @@ Tulis gaya dan pertambahan panjang pada tiap pegas di gambar. Ikuti beban itu ke
   }}
 />
 
+Batang bawah membagi <InlineMath math="20\text{ N}" /> ke Q dan R, jadi **masing-masing menahan <InlineMath math="10\text{ N}" />**. Pegas P menahan batang, kedua pegas, dan beban, jadi P memikul seluruh <InlineMath math="20\text{ N}" />.
+
+## Menjumlahkan pertambahan panjang
+
+Hukum Hooke memberi pertambahan panjang tiap pegas dari gaya pada pegas itu. Q dan R meregang berdampingan, jadi pertambahan panjang sistem adalah milik P ditambah **pertambahan panjang pasangan, dihitung sekali saja**.
+
 <BlockMath math="\begin{aligned}
-x_P&=\frac{20}{200}=0{,}10\text{ m}=10\text{ cm}\\
-x_{QR}&=\frac{10}{200}=0{,}05\text{ m}=5\text{ cm}\\
-x&=10+5=15\text{ cm}
+x_P&=\frac{F}{k}=\frac{20}{200}=0{,}10\text{ m}=10\text{ cm}\\
+x_Q=x_R&=\frac{10}{200}=0{,}050\text{ m}=5{,}0\text{ cm}\\
+x&=x_P+x_Q=10+5{,}0=15\text{ cm}
 \end{aligned}" />
 
-Dengan cara lain, pasangan paralel setara satu pegas <InlineMath math="400\text{ N m}^{-1}" />, lalu disusun seri dengan P: <InlineMath math="\tfrac{20}{400}+\tfrac{20}{200}=0{,}15\text{ m}" />. Jadi, pertambahan panjang total adalah <InlineMath math="15\text{ cm}" />.
+Total yang sama muncul jika pasangan itu diganti satu pegas yang lebih kaku, dengan konstanta dua kali lipat, yang disusun seri dengan P.
 
-# Mengapa pilihan lain salah
+<BlockMath math="\begin{aligned}
+k_{QR}&=200+200=400\text{ N m}^{-1}\\
+x&=\frac{20}{200}+\frac{20}{400}=0{,}15\text{ m}
+\end{aligned}" />
+
+Ubah beban di lab berikut dan bandingkan pertambahan panjang P dengan pertambahan panjang tiap pegas Q dan R.
+
+<SpringChainLab
+  title={<>Satu pegas di atas pasangan paralel</>}
+  description={<>Tiga pegas identik <InlineMath math="200\text{ N m}^{-1}" /> menahan <InlineMath math="20\text{ N}" />.</>}
+  labels={{
+    load: <>Beban</>,
+    loadName: "Beban",
+    pair: <>Pertambahan panjang Q dan R masing-masing</>,
+    top: <>Pertambahan panjang P</>,
+    total: <>Pertambahan panjang total</>,
+    viewLabel: "Tiga pegas, satu di atas pasangan paralel",
+  }}
+  load={20}
+  stiffness={200}
+/>
+
+Pada <InlineMath math="20\text{ N}" />, pegas P bertambah panjang **dua kali lipat dari tiap pegas pasangan itu**, dan pertambahan panjang total tetap <InlineMath math="15\text{ cm}" />.
+
+## Keliru membagi beban
 
 - <InlineMath math="20\text{ cm}" /> menganggap Q dan R masing-masing menahan <InlineMath math="20\text{ N}" />, padahal **beban terbagi dua** pada pasangan paralel.
-- <InlineMath math="30\text{ cm}" /> menganggap ketiga pegas tersusun seri.
-- <InlineMath math="10\text{ cm}" /> hanya menghitung pegas P dan melupakan pasangan Q dan R.
+- <InlineMath math="30\text{ cm}" /> menganggap ketiga pegas tersusun seri, sehingga tiap pegas menahan seluruh beban.
+- <InlineMath math="10\text{ cm}" /> hanya menghitung pegas P dan melupakan bahwa pasangan Q dan R juga meregang.
+
+# Jawaban
+
+Pertambahan panjang total sistem pegas adalah **<InlineMath math="15\text{ cm}" />, yaitu <InlineMath math="10\text{ cm}" /> dari P dan <InlineMath math="5{,}0\text{ cm}" /> dari pasangan Q dan R**.

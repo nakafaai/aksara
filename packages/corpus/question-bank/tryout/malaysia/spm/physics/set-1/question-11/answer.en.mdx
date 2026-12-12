@@ -1,8 +1,37 @@
-# Two changes at once
+# Given
 
-The volume and the temperature both change, so use the combined gas equation <InlineMath math="\dfrac{p_1V_1}{T_1}=\dfrac{p_2V_2}{T_2}" />. The temperatures must be in **kelvin**, because the gas laws work with absolute temperature: <InlineMath math="T_1=27+273=300\text{ K}" /> and <InlineMath math="T_2=127+273=400\text{ K}" />.
+A fixed mass of gas starts at <InlineMath math="150\text{ kPa}" /> and <InlineMath math="27^\circ\text{C}" />. It is **compressed to half its original volume** and at the same time **heated to <InlineMath math="127^\circ\text{C}" />**.
 
-Step through the lab from the start to compressed to heated. Halving the volume doubles the pressure, and heating then raises it by the ratio of the kelvin temperatures.
+# Asked
+
+The final pressure of the gas.
+
+# Solution
+
+Squeeze a bicycle pump with the outlet blocked and the handle pushes back harder. Now warm the pump in the sun as well and the push grows again. Here **both effects raise the pressure**, so the answer must be well above <InlineMath math="150\text{ kPa}" />.
+
+> When pressure, volume and temperature all change, use the combined gas equation with temperatures in kelvin. Degrees Celsius are not absolute temperatures, so ratios built from them are wrong.
+
+## Temperatures in kelvin
+
+Add <InlineMath math="273" /> to each Celsius temperature, because **the gas laws work with absolute temperature**.
+
+<BlockMath math="\begin{aligned}
+T_1 &= 27+273 = 300\text{ K}\\
+T_2 &= 127+273 = 400\text{ K}
+\end{aligned}" />
+
+## Final pressure from the combined gas equation
+
+Solve the combined gas equation for <InlineMath math="p_2" />, with <InlineMath math="V_2" /> equal to half of <InlineMath math="V_1" />.
+
+<BlockMath math="\begin{aligned}
+\frac{p_1V_1}{T_1} &= \frac{p_2V_2}{T_2}\\
+p_2 &= p_1\cdot\frac{V_1}{V_2}\cdot\frac{T_2}{T_1}\\
+&= 150\times2\times\frac{400}{300} = 400\text{ kPa}
+\end{aligned}" />
+
+Step through the lab from the start to compressed to heated, and watch the pressure after each step.
 
 <GasPistonLab
   title={<>The gas is squeezed and heated</>}
@@ -21,9 +50,9 @@ Step through the lab from the start to compressed to heated. Halving the volume 
   volumeRatio={0.5}
 />
 
-<BlockMath math="p_2=p_1\cdot\frac{V_1}{V_2}\cdot\frac{T_2}{T_1}=150\times2\times\frac{400}{300}=400\text{ kPa}" />
+The lab splits the change into **a compression and then a heating**, so each factor in the equation shows up as its own step.
 
-Take the two changes one at a time and each factor shows up. Halving the volume at <InlineMath math="300\text{ K}" /> doubles the pressure to <InlineMath math="300\text{ kPa}" />, then heating from <InlineMath math="300" /> to <InlineMath math="400\text{ K}" /> at that volume multiplies it by <InlineMath math="\tfrac43" />.
+The chart below shows the pressure after each step. Compare the rise from the compression with the rise from the heating.
 
 <Chart
   title={<>The pressure after each change</>}
@@ -36,10 +65,14 @@ Take the two changes one at a time and each factor shows up. Halving the volume 
   valueLabel="Pressure (kPa)"
 />
 
-Both changes raise the pressure: the compression doubles it, and the heating adds another third. So the final pressure of the gas is <InlineMath math="400\text{ kPa}" />.
+Halving the volume at <InlineMath math="300\text{ K}" /> doubles the pressure to <InlineMath math="300\text{ kPa}" />. Heating from <InlineMath math="300" /> to <InlineMath math="400\text{ K}" /> at that volume then **adds another third**, which gives <InlineMath math="400\text{ kPa}" />.
 
-# Why the other options are wrong
+## Choices that drop a factor or use Celsius
 
 - <InlineMath math="200\text{ kPa}" /> accounts for the heating only and forgets the compression.
 - <InlineMath math="100\text{ kPa}" /> inverts the volume ratio, as if a smaller volume lowered the pressure.
 - <InlineMath math="1410\text{ kPa}" /> uses the temperatures in degrees Celsius, but **the gas laws need kelvin**.
+
+# Answer
+
+The final pressure of the gas is **<InlineMath math="400\text{ kPa}" />, which is double from the compression and a third more from the heating**.

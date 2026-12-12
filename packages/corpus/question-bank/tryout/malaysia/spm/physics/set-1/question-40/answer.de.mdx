@@ -1,8 +1,55 @@
-# Die Energie eines Photons gegen die Austrittsarbeit
+# Gegeben
 
-Ein Photon wird von einem Elektron aufgenommen, ein Elektron löst sich also nur, wenn **die Energie eines Photons die Austrittsarbeit übersteigt**. Der Überschuss wird zur maximalen kinetischen Energie, <InlineMath math="K_{\text{max}}=hf-W" />. Berechne die Photonenenergie für jede Wellenlänge in eV.
+Eine Metalloberfläche hat eine **Austrittsarbeit von <InlineMath math="2{,}3\text{ eV}" />**. Sie wird zuerst mit **Licht der Wellenlänge <InlineMath math="400\text{ nm}" />** beleuchtet, dann mit **Licht der Wellenlänge <InlineMath math="600\text{ nm}" />**. Es gelten <InlineMath math="h=6{,}63\times10^{-34}\text{ J s}" />, <InlineMath math="c=3{,}0\times10^{8}\text{ m s}^{-1}" /> und <InlineMath math="1\text{ eV}=1{,}6\times10^{-19}\text{ J}" />.
 
-Schieb im Labor die Wellenlänge von <InlineMath math="400\text{ nm}" /> auf <InlineMath math="600\text{ nm}" /> und ändere dann die Intensität. Allein die Photonenenergie entscheidet, ob Elektronen austreten, helleres Licht löst nur mehr davon aus.
+# Gesucht
+
+Die maximale kinetische Energie der Photoelektronen bei Licht von <InlineMath math="400\text{ nm}" /> und ob Licht von <InlineMath math="600\text{ nm}" /> überhaupt Elektronen auslösen kann.
+
+# Lösung
+
+Um einen Ball von einem hohen Regal zu werfen, brauchst du einen Wurf, der stark genug ist. Hundert sanfte Würfe **summieren sich nie** zu einem starken. Licht verhält sich genauso, denn jedes Elektron nimmt die Energie von nur einem Photon auf.
+
+> Ob Elektronen austreten, hängt nur von der Energie eines Photons ab, die Intensität ändert nur, wie viele Photonen ankommen.
+
+## Die Photonenenergie bei jeder Wellenlänge
+
+Berechne die Photonenenergie aus **der Wellenlänge des Lichts** und teile durch <InlineMath math="1{,}6\times10^{-19}" />, um sie in Elektronenvolt anzugeben.
+
+<BlockMath math="\begin{aligned}
+E_{400}&=\frac{hc}{\lambda}=\frac{(6{,}63\times10^{-34})(3{,}0\times10^{8})}{400\times10^{-9}}=4{,}97\times10^{-19}\text{ J}\\
+&=\frac{4{,}97\times10^{-19}}{1{,}6\times10^{-19}}=3{,}11\text{ eV}\\
+E_{600}&=3{,}11\times\frac{400}{600}=2{,}07\text{ eV}
+\end{aligned}" />
+
+Nur das Photon von <InlineMath math="400\text{ nm}" /> trägt mehr Energie als die Austrittsarbeit von <InlineMath math="2{,}3\text{ eV}" />.
+
+## Maximale kinetische Energie und Schwelle
+
+Die Energie, die nach der Austrittsarbeit übrig bleibt, wird zur **maximalen kinetischen Energie** des Photoelektrons.
+
+<BlockMath math="\begin{aligned}
+K_{\text{max}}&=E_{400}-W=3{,}11-2{,}3\approx0{,}8\text{ eV}\\
+E_{600}&=2{,}07\text{ eV}<2{,}3\text{ eV}
+\end{aligned}" />
+
+Das Diagramm unten stellt jede Photonenenergie der Austrittsarbeit gegenüber. Achte darauf, welcher Balken über die Linie reicht.
+
+<Chart
+  title={<>Photonenenergie und Austrittsarbeit</>}
+  description={<>Balken für die Photonenenergie, <InlineMath math="3{,}1\text{ eV}" /> bei <InlineMath math="400\text{ nm}" /> und <InlineMath math="2{,}1\text{ eV}" /> bei <InlineMath math="600\text{ nm}" />, dazu eine Linie für die Austrittsarbeit bei <InlineMath math="2{,}3\text{ eV}" />. Nur der Balken für <InlineMath math="400\text{ nm}" /> ragt über die Linie, um etwa <InlineMath math="0{,}8\text{ eV}" />.</>}
+  bars="apart"
+  categories={["Violettes Licht, 400 nm", "Oranges Licht, 600 nm"]}
+  series={[
+    { label: "Photonenenergie", mark: "bar", values: [3.11, 2.07] },
+    { label: "Austrittsarbeit", mark: "line", values: [2.3, 2.3] },
+  ]}
+  valueLabel="Energie (eV)"
+/>
+
+Nur der Balken für <InlineMath math="400\text{ nm}" /> überragt die Linie, um etwa <InlineMath math="0{,}8\text{ eV}" />. Der Balken für <InlineMath math="600\text{ nm}" /> bleibt darunter, bei dieser Wellenlänge tritt also kein Elektron aus.
+
+Schieb im Labor unten die Wellenlänge von <InlineMath math="400\text{ nm}" /> auf <InlineMath math="600\text{ nm}" /> und verdopple dann die Intensität.
 
 <PhotoelectricLab
   title={<>Licht auf einer Metalloberfläche</>}
@@ -24,30 +71,14 @@ Schieb im Labor die Wellenlänge von <InlineMath math="400\text{ nm}" /> auf <In
   workFunction={2.3}
 />
 
-<BlockMath math="\begin{aligned}
-E_{400}&=\frac{hc}{\lambda}=\frac{(6{,}63\times10^{-34})(3{,}0\times10^{8})}{(400\times10^{-9})(1{,}6\times10^{-19})}\approx3{,}1\text{ eV}\\
-K_{\text{max}}&=3{,}1-2{,}3\approx0{,}8\text{ eV}\\
-E_{600}&=3{,}1\times\frac{400}{600}\approx2{,}1\text{ eV}<2{,}3\text{ eV}
-\end{aligned}" />
+Bei <InlineMath math="600\text{ nm}" /> zeigt das Labor bei keiner Intensität Elektronen. Bei <InlineMath math="400\text{ nm}" /> löst helleres Licht mehr Elektronen aus, ihre größte kinetische Energie bleibt aber gleich.
 
-Stell jede Photonenenergie der Austrittsarbeit gegenüber. Nur ein Balken, der über die Linie reicht, löst Elektronen aus, und der Teil über der Linie ist die maximale kinetische Energie.
+## Licht als Energiehaufen gedacht
 
-<Chart
-  title={<>Photonenenergie und Austrittsarbeit</>}
-  description={<>Balken für die Photonenenergie, <InlineMath math="3{,}1\text{ eV}" /> bei <InlineMath math="400\text{ nm}" /> und <InlineMath math="2{,}1\text{ eV}" /> bei <InlineMath math="600\text{ nm}" />, dazu eine Linie für die Austrittsarbeit bei <InlineMath math="2{,}3\text{ eV}" />. Nur der Balken für <InlineMath math="400\text{ nm}" /> ragt über die Linie, um etwa <InlineMath math="0{,}8\text{ eV}" />.</>}
-  bars="apart"
-  categories={["Violettes Licht, 400 nm", "Oranges Licht, 600 nm"]}
-  series={[
-    { label: "Photonenenergie", mark: "bar", values: [3.11, 2.07] },
-    { label: "Austrittsarbeit", mark: "line", values: [2.3, 2.3] },
-  ]}
-  valueLabel="Energie (eV)"
-/>
+- Elektronen aus Licht von <InlineMath math="600\text{ nm}" /> mit kleinerer kinetischer Energie übersehen, dass seine Photonenenergie von <InlineMath math="2{,}07\text{ eV}" /> **unter der Austrittsarbeit liegt**.
+- <InlineMath math="3{,}1\text{ eV}" /> ist die Photonenenergie selbst, bevor die Austrittsarbeit abgezogen wird.
+- Doppelte Intensität beim Licht von <InlineMath math="400\text{ nm}" /> verdoppelt die Zahl der Photoelektronen, nicht ihre maximale kinetische Energie.
 
-Ein Photon von <InlineMath math="600\text{ nm}" /> hat zu wenig Energie. Höhere Intensität bringt nur mehr Photonen, nicht mehr Energie pro Photon, es löst sich also weiterhin kein Elektron. Die maximale kinetische Energie bei <InlineMath math="400\text{ nm}" /> beträgt also etwa <InlineMath math="0{,}8\text{ eV}" />, und Licht von <InlineMath math="600\text{ nm}" /> löst auch bei doppelter Intensität keine Elektronen aus.
+# Antwort
 
-# Warum die anderen Antworten falsch sind
-
-- Licht von <InlineMath math="600\text{ nm}" /> löst überhaupt keine Elektronen aus, denn seine Photonenenergie von <InlineMath math="2{,}1\text{ eV}" /> liegt unter der Austrittsarbeit.
-- <InlineMath math="3{,}1\text{ eV}" /> ist die Photonenenergie, ohne die Austrittsarbeit abzuziehen.
-- Die Intensität erhöht die Zahl der ausgelösten Elektronen, **ändert aber die maximale kinetische Energie nicht**.
+Bei Licht von <InlineMath math="400\text{ nm}" /> beträgt **die maximale kinetische Energie der Photoelektronen etwa <InlineMath math="0{,}8\text{ eV}" />, und Licht von <InlineMath math="600\text{ nm}" /> löst auch bei doppelter Intensität keine Elektronen aus**.

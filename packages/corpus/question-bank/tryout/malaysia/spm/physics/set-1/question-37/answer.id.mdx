@@ -1,29 +1,36 @@
-# Dari arus basis ke tegangan kolektor-emitor
+# Diketahui
 
-Ada tiga langkah berantai. Pertama, tegangan pada resistor basis adalah tegangan sumber **dikurangi <InlineMath math="0{,}70\text{ V}" /> antara basis dan emitor**, jadi arus basis dihitung dari <InlineMath math="4{,}0\text{ V}" />. Kedua, arus kolektor <InlineMath math="100" /> kali arus basis. Ketiga, tegangan sumber <InlineMath math="9{,}0\text{ V}" /> terbagi antara resistor kolektor dan transistor.
+Pada rangkaian transistor <InlineMath math="npn" />, **basis dihubungkan melalui <InlineMath math="100\text{ k}\Omega" /> ke sumber <InlineMath math="4{,}7\text{ V}" />** dan emitor berada pada <InlineMath math="0\text{ V}" />. Beda potensial basis-emitor <InlineMath math="0{,}70\text{ V}" />. **Kolektor dihubungkan melalui <InlineMath math="1{,}0\text{ k}\Omega" /> ke sumber <InlineMath math="9{,}0\text{ V}" />**, dan arus kolektor <InlineMath math="100" /> kali arus basis.
 
-Ubah hambatan basis di lab. Arus basis menentukan arus kolektor, dan tegangan yang tersisa pada transistor adalah sisa yang tidak diambil hambatan kolektor.
+# Ditanyakan
 
-<TransistorBiasLab
-  title={<>Arus dalam rangkaian transistor</>}
-  description={<>Hambatan basis <InlineMath math="100\text{ k}\Omega" /> pada <InlineMath math="4{,}7\text{ V}" /> dan hambatan kolektor <InlineMath math="1{,}0\text{ k}\Omega" /> pada <InlineMath math="9{,}0\text{ V}" />.</>}
-  labels={{
-    base: <>Hambatan basis</>,
-    baseCurrent: <>Arus basis</>,
-    baseName: "Hambatan basis",
-    collectorCurrent: <>Arus kolektor</>,
-    collectorEmitter: <>Tegangan kolektor-emitor</>,
-    viewLabel: "Rangkaian transistor npn",
-  }}
-  base={100}
-  baseSupply={4.7}
-  collector={1}
-  collectorSupply={9}
-  gain={100}
-  threshold={0.7}
-/>
+Beda potensial antara kolektor dan emitor.
 
-Tulis tiap nilai pada rangkaian begitu kamu menemukannya. Loop basis memberi <InlineMath math="I_B" />, transistor melipatgandakannya menjadi <InlineMath math="I_C" />, dan loop kolektor membagi <InlineMath math="9{,}0\text{ V}" /> itu.
+# Penyelesaian
+
+Transistor bekerja seperti keran pada pipa air utama, yaitu putaran kecil di basis **mengendalikan aliran yang jauh lebih besar** lewat kolektor. Makin besar aliran itu, makin banyak sumber <InlineMath math="9{,}0\text{ V}" /> terpakai pada resistor kolektor, dan makin sedikit yang tersisa pada transistor.
+
+> Resistor kolektor dan transistor berbagi sumber kolektor, jadi tegangan pada transistor adalah sisa yang ditinggalkan resistor.
+
+## Arus basis
+
+Basis berada <InlineMath math="0{,}70\text{ V}" /> di atas emitor, jadi resistor basis **hanya mendapat <InlineMath math="4{,}0\text{ V}" /> dari sumber <InlineMath math="4{,}7\text{ V}" />**.
+
+<BlockMath math="I_B=\frac{4{,}7-0{,}70}{100\times10^3}=4{,}0\times10^{-5}\text{ A}" />
+
+Arus basis hanya <InlineMath math="40\ \mu\text{A}" />, aliran yang sangat kecil.
+
+## Arus kolektor dan sumber yang dibagi
+
+Transistor melipatgandakan arus basis <InlineMath math="100" /> kali. Arus kolektor mengalir lewat resistor <InlineMath math="1{,}0\text{ k}\Omega" />, dan **sisa dari <InlineMath math="9{,}0\text{ V}" /> itu** berada pada transistor.
+
+<BlockMath math="\begin{aligned}
+I_C&=100\times4{,}0\times10^{-5}=4{,}0\times10^{-3}\text{ A}\\
+V_R&=I_CR_C=(4{,}0\times10^{-3})(1{,}0\times10^3)=4{,}0\text{ V}\\
+V_{CE}&=9{,}0-4{,}0=5{,}0\text{ V}
+\end{aligned}" />
+
+Gambar di bawah menuliskan tiap nilai pada rangkaian. Ikuti gambar itu dari loop basis sampai loop kolektor.
 
 <MathVisual
   title={<>Arus dan tegangan pada rangkaian transistor</>}
@@ -71,16 +78,37 @@ Tulis tiap nilai pada rangkaian begitu kamu menemukannya. Loop basis memberi <In
   }}
 />
 
-<BlockMath math="\begin{aligned}
-I_B&=\frac{4{,}7-0{,}70}{100\times10^3}=4{,}0\times10^{-5}\text{ A}\\
-I_C&=100\times4{,}0\times10^{-5}=4{,}0\times10^{-3}\text{ A}\\
-V_{CE}&=9{,}0-(4{,}0\times10^{-3})(1{,}0\times10^3)=9{,}0-4{,}0=5{,}0\text{ V}
-\end{aligned}" />
+Loop kolektor membagi <InlineMath math="9{,}0\text{ V}" /> menjadi <InlineMath math="4{,}0\text{ V}" /> pada resistor dan <InlineMath math="5{,}0\text{ V}" /> pada transistor.
 
-Jadi, beda potensial antara kolektor dan emitor adalah <InlineMath math="5{,}0\text{ V}" />.
+Ubah resistor basis di lab berikut dan perhatikan perubahan arus serta tegangan kolektor-emitor.
 
-# Mengapa pilihan lain salah
+<TransistorBiasLab
+  title={<>Arus dalam rangkaian transistor</>}
+  description={<>Hambatan basis <InlineMath math="100\text{ k}\Omega" /> pada <InlineMath math="4{,}7\text{ V}" /> dan hambatan kolektor <InlineMath math="1{,}0\text{ k}\Omega" /> pada <InlineMath math="9{,}0\text{ V}" />.</>}
+  labels={{
+    base: <>Hambatan basis</>,
+    baseCurrent: <>Arus basis</>,
+    baseName: "Hambatan basis",
+    collectorCurrent: <>Arus kolektor</>,
+    collectorEmitter: <>Tegangan kolektor-emitor</>,
+    viewLabel: "Rangkaian transistor npn",
+  }}
+  base={100}
+  baseSupply={4.7}
+  collector={1}
+  collectorSupply={9}
+  gain={100}
+  threshold={0.7}
+/>
+
+Pada <InlineMath math="100\text{ k}\Omega" />, lab menunjukkan <InlineMath math="5{,}0\text{ V}" /> antara kolektor dan emitor. Resistor basis yang lebih kecil menaikkan kedua arus dan menyisakan tegangan yang lebih kecil pada transistor.
+
+## Tegangan yang dibaca dari tempat yang salah
 
 - <InlineMath math="4{,}0\text{ V}" /> adalah tegangan pada resistor kolektor, bukan tegangan antara kolektor dan emitor.
 - <InlineMath math="4{,}3\text{ V}" /> memakai <InlineMath math="4{,}7\text{ V}" /> penuh untuk arus basis, padahal **<InlineMath math="0{,}70\text{ V}" /> sudah terpakai** antara basis dan emitor.
 - <InlineMath math="9{,}0\text{ V}" /> menganggap tidak ada arus kolektor, sehingga tidak ada tegangan pada resistor kolektor.
+
+# Jawaban
+
+Beda potensial antara kolektor dan emitor adalah **<InlineMath math="5{,}0\text{ V}" />, yaitu bagian sumber <InlineMath math="9{,}0\text{ V}" /> yang ditinggalkan resistor kolektor**.

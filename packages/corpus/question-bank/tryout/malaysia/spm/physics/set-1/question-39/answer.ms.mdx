@@ -1,8 +1,66 @@
-# Bilangan neutron, kemudian cacat jisim
+# Diberi
 
-Pertama, cari <InlineMath math="x" /> daripada keabadian nombor nukleon: <InlineMath math="235+1=141+92+x" />, jadi <InlineMath math="x=3" />. Kedua, kira **cacat jisim**, iaitu jisim sebelum tindak balas ditolak jisim selepasnya, dan tukar kepada kilogram sebelum menggunakan <InlineMath math="E=mc^2" />.
+Satu neutron membelah **nukleus uranium-235 kepada barium-141, kripton-92 dan <InlineMath math="x" /> neutron**. Jisimnya ialah <InlineMath math="235.0439\text{ u}" /> bagi uranium-235, <InlineMath math="140.9144\text{ u}" /> bagi barium-141, <InlineMath math="91.9262\text{ u}" /> bagi kripton-92 dan <InlineMath math="1.0087\text{ u}" /> bagi satu neutron. Gunakan **<InlineMath math="1\text{ u}=1.66\times10^{-27}\text{ kg}" /> dan <InlineMath math="c=3.0\times10^{8}\text{ m s}^{-1}" />**.
 
-Mainkan makmal dan bandingkan jisim sebelum dan selepas. Jisim yang hilang ialah cacat jisim, dan <InlineMath math="E=mc^2" /> menukarkannya kepada tenaga yang dibebaskan.
+# Ditanya
+
+Tenaga yang dibebaskan dalam satu tindak balas pembelahan itu.
+
+# Penyelesaian
+
+Timbang sekotak blok binaan, cantumkan blok itu menjadi bentuk baharu dan timbang sekali lagi, dan jumlahnya tidak pernah berubah. Nukleus berbeza. Selepas pembelahan, **kepingan-kepingannya lebih ringan sedikit** daripada bahan asal, dan jisim yang hilang itu keluar sebagai tenaga.
+
+> Dalam tindak balas nuklear, jisim yang hilang menjadi tenaga, dan penukaran itu memerlukan jisim dalam kilogram dan kuasa dua laju cahaya.
+
+## Bilangan neutron
+
+Nombor nukleon mesti seimbang di kedua-dua belah, jadi **kira bilangan neutron dahulu**.
+
+<BlockMath math="\begin{aligned}
+235+1&=141+92+x\\
+x&=3
+\end{aligned}" />
+
+Tiga neutron terhasil. Nombor proton juga seimbang, kerana <InlineMath math="56" /> dan <InlineMath math="36" /> berjumlah <InlineMath math="92" />.
+
+## Cacat jisim
+
+Tolak jumlah jisim selepas tindak balas daripada jumlah jisim sebelumnya, kemudian **tukar beza itu kepada kilogram**.
+
+<BlockMath math="\begin{aligned}
+m_{\text{sebelum}}&=235.0439+1.0087=236.0526\text{ u}\\
+m_{\text{selepas}}&=140.9144+91.9262+3(1.0087)=235.8667\text{ u}\\
+\Delta m&=236.0526-235.8667=0.1859\text{ u}\\
+&=0.1859\times1.66\times10^{-27}=3.086\times10^{-28}\text{ kg}
+\end{aligned}" />
+
+Carta di bawah membandingkan jumlah jisim di setiap belah. Paksi nilainya bermula pada <InlineMath math="235.8\text{ u}" />, jadi jurang kecil itu tetap kelihatan.
+
+<Chart
+  title={<>Jisim sebelum dan selepas pembelahan</>}
+  description={<>Carta bar jumlah jisim, dengan paksi dari <InlineMath math="235.8" /> hingga <InlineMath math="236.1\text{ u}" />. Sebelum tindak balas, nukleus uranium dan satu neutron berjisim <InlineMath math="236.0526\text{ u}" />. Selepasnya, barium, kripton dan tiga neutron berjisim <InlineMath math="235.8667\text{ u}" />, jadi <InlineMath math="0.1859\text{ u}" /> hilang.</>}
+  bars="apart"
+  categories={["Sebelum: uranium dan satu neutron", "Selepas: barium, kripton dan tiga neutron"]}
+  series={[
+    { label: "Jumlah jisim", mark: "bar", values: [236.0526, 235.8667] },
+  ]}
+  valueLabel="Jumlah jisim (u)"
+  valueRange={{ min: 235.8, max: 236.1 }}
+/>
+
+Jurang antara kedua-dua bar hanya <InlineMath math="0.1859\text{ u}" />, kurang daripada satu persepuluh peratus jumlah jisim.
+
+## Daripada jisim kepada tenaga
+
+Hubungan jisim-tenaga menukar cacat jisim kepada **tenaga yang dibebaskan**.
+
+<BlockMath math="\begin{aligned}
+E&=\Delta m\,c^2\\
+&=(3.086\times10^{-28})(3.0\times10^{8})^2\\
+&=2.78\times10^{-11}\text{ J}
+\end{aligned}" />
+
+Bandingkan jisim sebelum dan selepas dalam makmal di bawah dan baca tenaga yang dibebaskan.
 
 <FissionLab
   title={<>Uranium-235 membelah</>}
@@ -21,30 +79,14 @@ Mainkan makmal dan bandingkan jisim sebelum dan selepas. Jisim yang hilang ialah
   unit={1.66e-27}
 />
 
-<BlockMath math="\begin{aligned}
-\Delta m&=(235.0439+1.0087)-(140.9144+91.9262+3\times1.0087)=0.1859\text{ u}\\
-\Delta m&=0.1859\times1.66\times10^{-27}=3.09\times10^{-28}\text{ kg}\\
-E&=\Delta m\,c^2=(3.09\times10^{-28})(3.0\times10^{8})^2\approx2.78\times10^{-11}\text{ J}
-\end{aligned}" />
+Makmal itu menunjukkan cacat jisim yang sama dan tenaga kira-kira <InlineMath math="2.78\times10^{-11}\text{ J}" /> bagi setiap pembelahan.
 
-Bandingkan jumlah jisim di setiap sisi persamaan. Paksi nilai bermula pada <InlineMath math="235.8\text{ u}" />, jadi jurang kecil yang menjadi tenaga itu dapat dilihat.
+## Silap dalam cacat jisim
 
-<Chart
-  title={<>Jisim sebelum dan selepas pembelahan</>}
-  description={<>Carta bar jumlah jisim, dengan paksi dari <InlineMath math="235.8" /> hingga <InlineMath math="236.1\text{ u}" />. Sebelum tindak balas, nukleus uranium dan satu neutron berjisim <InlineMath math="236.0526\text{ u}" />. Selepasnya, barium, kripton dan tiga neutron berjisim <InlineMath math="235.8667\text{ u}" />, jadi <InlineMath math="0.1859\text{ u}" /> hilang.</>}
-  bars="apart"
-  categories={["Sebelum: uranium dan satu neutron", "Selepas: barium, kripton dan tiga neutron"]}
-  series={[
-    { label: "Jumlah jisim", mark: "bar", values: [236.0526, 235.8667] },
-  ]}
-  valueLabel="Jumlah jisim (u)"
-  valueRange={{ min: 235.8, max: 236.1 }}
-/>
+- <InlineMath math="3.29\times10^{-10}\text{ J}" /> hanya mengira satu neutron di sebelah kanan, sedangkan **tiga neutron terhasil**.
+- <InlineMath math="2.78\times10^{-8}\text{ J}" /> menggunakan <InlineMath math="1.66\times10^{-24}" />, iaitu nilai <InlineMath math="1\text{ u}" /> dalam gram, seolah-olah nilai itu dalam kilogram.
+- <InlineMath math="9.26\times10^{-20}\text{ J}" /> mendarab cacat jisim dengan <InlineMath math="c" />, bukan dengan <InlineMath math="c^2" />.
 
-Semak nombor proton: <InlineMath math="92=56+36" />, jadi persamaan itu seimbang. Maka, tenaga yang dibebaskan ialah kira-kira <InlineMath math="2.78\times10^{-11}\text{ J}" /> bagi setiap tindak balas.
+# Jawapan
 
-# Kenapa pilihan lain salah
-
-- <InlineMath math="3.29\times10^{-10}\text{ J}" /> hanya mengira satu neutron di sebelah kanan, sedangkan **tiga neutron terhasil** mengikut keabadian nombor nukleon.
-- <InlineMath math="2.78\times10^{-8}\text{ J}" /> menggunakan <InlineMath math="1\text{ u}=1.66\times10^{-24}" /> yang sebenarnya dalam gram, bukan kilogram.
-- <InlineMath math="9.26\times10^{-20}\text{ J}" /> mendarab dengan <InlineMath math="c" />, bukan <InlineMath math="c^2" />.
+Satu tindak balas pembelahan itu membebaskan **tenaga kira-kira <InlineMath math="2.78\times10^{-11}\text{ J}" />**.

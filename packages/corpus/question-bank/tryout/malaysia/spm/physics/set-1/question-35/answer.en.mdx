@@ -1,8 +1,58 @@
-# Work back through the NAND gate
+# Given
 
-A NAND gate gives <InlineMath math="0" /> only when both of its inputs are <InlineMath math="1" />. The last row has <InlineMath math="C=0" />, so <InlineMath math="Q=1" /> whatever <InlineMath math="X" /> is, and **that row tells you nothing about P**. Use the four rows with <InlineMath math="C=1" />: there <InlineMath math="Q=\overline{X}" />, so <InlineMath math="X" /> is the opposite of <InlineMath math="Q" />.
+Inputs <InlineMath math="A" /> and <InlineMath math="B" /> enter **logic gate P**, whose output <InlineMath math="X" /> enters **a NAND gate together with input <InlineMath math="C" />**. The NAND gate gives output <InlineMath math="Q" />, and five rows of the truth table are known, four with <InlineMath math="C=1" /> and one with <InlineMath math="C=0" />.
 
-Try each gate for P in the lab and count the rows it reproduces. Only one gate matches all five.
+# Asked
+
+Which logic gate P is.
+
+# Solution
+
+Picture a friend who always says the opposite of what you tell them. Hear their answer and you **know exactly what you said**. A NAND gate with one input held at <InlineMath math="1" /> is that friend, so its output reveals its other input.
+
+> A row whose output stays the same whatever <InlineMath math="X" /> is tells you nothing about gate P, so judge P only from the rows where <InlineMath math="Q" /> depends on <InlineMath math="X" />.
+
+## Reading the NAND gate backwards
+
+A NAND gate gives <InlineMath math="0" /> only when both of its inputs are <InlineMath math="1" />. **The last row has <InlineMath math="C=0" />**, so <InlineMath math="Q=1" /> whatever <InlineMath math="X" /> is, and that row says nothing about P. In the other four rows the NAND gate only inverts <InlineMath math="X" />.
+
+<BlockMath math="\begin{aligned}
+C=1:\quad Q&=\overline{X\cdot1}=\overline{X}\\
+X&=\overline{Q}
+\end{aligned}" />
+
+The chart below traces the circuit backwards from <InlineMath math="Q" />. Follow the arrows from the values of <InlineMath math="Q" /> to the values of <InlineMath math="X" /> they imply.
+
+<Mermaid
+  title={<>Working back through the NAND gate</>}
+  description={<>The circuit with the rows where <InlineMath math="C=1" />. The NAND gate then acts as a NOT gate, so <InlineMath math="Q" /> values of <InlineMath math="1, 0, 0, 0" /> come from <InlineMath math="X" /> values of <InlineMath math="0, 1, 1, 1" /> for <InlineMath math="AB=00, 01, 10, 11" />, which is the output of an OR gate.</>}
+  chart={`
+flowchart LR
+  A["A"] --> P["Gate P"]
+  B["B"] --> P
+  P -->|"X = 0, 1, 1, 1"| N["NAND with C = 1 acts as NOT"]
+  C["C = 1"] --> N
+  N --> Q["Q = 1, 0, 0, 0"]
+  P -.-> R["0 only when A = B = 0: an OR gate"]
+`}
+/>
+
+Each value of <InlineMath math="X" /> is the opposite of <InlineMath math="Q" />, so the four rows give the truth table of P directly.
+
+## The truth table of gate P
+
+Flip each value of <InlineMath math="Q" /> in the four rows with <InlineMath math="C=1" /> to get <InlineMath math="X" />.
+
+| <InlineMath math="A" /> | <InlineMath math="B" /> | <InlineMath math="Q" /> | <InlineMath math="X" /> |
+| --- | --- | --- | --- |
+| <InlineMath math="0" /> | <InlineMath math="0" /> | <InlineMath math="1" /> | <InlineMath math="0" /> |
+| <InlineMath math="0" /> | <InlineMath math="1" /> | <InlineMath math="0" /> | <InlineMath math="1" /> |
+| <InlineMath math="1" /> | <InlineMath math="0" /> | <InlineMath math="0" /> | <InlineMath math="1" /> |
+| <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="0" /> | <InlineMath math="1" /> |
+
+Gate P gives <InlineMath math="0" /> only when both inputs are <InlineMath math="0" />, which is **the mark of an OR gate**.
+
+Try each gate for P in the lab below and count how many of the five rows it reproduces.
 
 <LogicGateLab
   title={<>Find gate P</>}
@@ -22,28 +72,14 @@ Try each gate for P in the lab and count the rows it reproduces. Only one gate m
   ]}
 />
 
-<BlockMath math="C=1:\quad Q=\overline{X\cdot1}=\overline{X}\ \Rightarrow\ X=\overline{Q}" />
+Only the OR gate reproduces all five rows, including the row with <InlineMath math="C=0" />.
 
-Read the circuit backwards from <InlineMath math="Q" />. With <InlineMath math="C=1" /> the NAND gate only inverts, so each value of <InlineMath math="X" /> is the opposite of <InlineMath math="Q" />, and the four values of <InlineMath math="X" /> name gate P.
+## Gates that fail the table
 
-<Mermaid
-  title={<>Working back through the NAND gate</>}
-  description={<>The circuit with the rows where <InlineMath math="C=1" />. The NAND gate then acts as a NOT gate, so <InlineMath math="Q" /> values of <InlineMath math="1, 0, 0, 0" /> come from <InlineMath math="X" /> values of <InlineMath math="0, 1, 1, 1" /> for <InlineMath math="AB=00, 01, 10, 11" />, which is the output of an OR gate.</>}
-  chart={`
-flowchart LR
-  A["A"] --> P["Gate P"]
-  B["B"] --> P
-  P -->|"X = 0, 1, 1, 1"| N["NAND with C = 1 acts as NOT"]
-  C["C = 1"] --> N
-  N --> Q["Q = 1, 0, 0, 0"]
-  P -.-> R["0 only when A = B = 0: an OR gate"]
-`}
-/>
+- NOR comes from taking <InlineMath math="X" /> equal to <InlineMath math="Q" />, but **the NAND gate inverts <InlineMath math="X" />** when <InlineMath math="C=1" />.
+- AND makes <InlineMath math="X=1" /> only when <InlineMath math="A" /> and <InlineMath math="B" /> are both <InlineMath math="1" />, so <InlineMath math="Q" /> would be <InlineMath math="1" /> in the first three rows, while the table shows <InlineMath math="0" /> in two of them.
+- NAND makes <InlineMath math="X=0" /> only when <InlineMath math="A" /> and <InlineMath math="B" /> are both <InlineMath math="1" />, so <InlineMath math="Q" /> would be <InlineMath math="0" /> in the first row, while the table shows <InlineMath math="1" />.
 
-For <InlineMath math="AB=00,01,10,11" /> the values of <InlineMath math="Q" /> are <InlineMath math="1,0,0,0" />, so <InlineMath math="X" /> is <InlineMath math="0,1,1,1" />. An output of <InlineMath math="0" /> only when both inputs are <InlineMath math="0" /> is the mark of an OR gate. So gate P is an OR gate.
+# Answer
 
-# Why the other options are wrong
-
-- NOR comes from taking <InlineMath math="X" /> equal to <InlineMath math="Q" />, but **the NAND gate inverts** <InlineMath math="X" /> when <InlineMath math="C=1" />.
-- AND gives <InlineMath math="X=0,0,0,1" />, so <InlineMath math="Q=1,1,1,0" />, which does not match the table.
-- NAND gives <InlineMath math="X=1,1,1,0" />, so <InlineMath math="Q=0,0,0,1" />, which does not match either.
+Logic gate P is **an OR gate**, because its output <InlineMath math="X" /> is <InlineMath math="0" /> only when <InlineMath math="A" /> and <InlineMath math="B" /> are both <InlineMath math="0" />.

@@ -1,25 +1,20 @@
-# Daya pada setiap spring
+# Diberi
 
-Kuncinya ialah daya yang dirasai oleh setiap spring. Spring P menampung seluruh beban <InlineMath math="20\text{ N}" />. **Spring Q dan R berkongsi beban**, <InlineMath math="10\text{ N}" /> setiap satu, jadi kedua-duanya memanjang sama banyak. Pemanjangan sistem ialah pemanjangan P ditambah pemanjangan pasangan Q dan R.
+Tiga spring yang serupa masing-masing mempunyai pemalar spring <InlineMath math="200\text{ N m}^{-1}" />. **Spring P tergantung pada siling**, dan **spring Q dan R tergantung secara selari** pada hujung bawahnya. Beban <InlineMath math="20\text{ N}" /> digantung pada pasangan itu, dan jisim spring diabaikan.
 
-Ubah beban dalam makmal. Spring P menampung seluruh beban, manakala Q dan R berkongsi beban itu, jadi setiap satu memanjang separuh daripada P.
+# Ditanya
 
-<SpringChainLab
-  title={<>Satu spring di atas pasangan selari</>}
-  description={<>Tiga spring serupa <InlineMath math="200\text{ N m}^{-1}" /> menampung <InlineMath math="20\text{ N}" />.</>}
-  labels={{
-    load: <>Beban</>,
-    loadName: "Beban",
-    pair: <>Pemanjangan Q dan R masing-masing</>,
-    top: <>Pemanjangan P</>,
-    total: <>Jumlah pemanjangan</>,
-    viewLabel: "Tiga spring, satu di atas pasangan selari",
-  }}
-  load={20}
-  stiffness={200}
-/>
+Jumlah pemanjangan sistem spring itu.
 
-Tulis daya dan pemanjangan pada setiap spring dalam gambar. Ikut beban itu ke atas: pasangan itu berkongsi beban, kemudian P membawa keseluruhannya.
+# Penyelesaian
+
+Bawa beg barangan yang berat dengan memegang kedua-dua pemegangnya, satu di setiap tangan, dan setiap tangan merasakan **separuh berat sahaja**. Gantung beg yang sama pada satu cangkuk, dan cangkuk itu menanggung semuanya. Spring berkongsi beban dengan cara yang sama.
+
+> Spring yang disusun bersiri masing-masing menanggung seluruh beban, manakala spring yang disusun selari berkongsi beban sama banyak.
+
+## Daya pada setiap spring
+
+Ikut beban ke atas bermula dari cangkuk dalam rajah di bawah, dan perhatikan daya yang ditulis pada setiap spring.
 
 <MathVisual
   title={<>Daya dan pemanjangan setiap spring</>}
@@ -53,16 +48,50 @@ Tulis daya dan pemanjangan pada setiap spring dalam gambar. Ikut beban itu ke at
   }}
 />
 
+Palang bawah membahagikan <InlineMath math="20\text{ N}" /> kepada Q dan R, jadi **setiap satu menanggung <InlineMath math="10\text{ N}" />**. Spring P memegang palang, kedua-dua spring dan beban, jadi P menanggung seluruh <InlineMath math="20\text{ N}" />.
+
+## Menjumlahkan pemanjangan
+
+Hukum Hooke memberi pemanjangan setiap spring daripada daya pada spring itu. Q dan R memanjang bersebelahan, jadi pemanjangan sistem ialah pemanjangan P ditambah **pemanjangan pasangan itu, dikira sekali sahaja**.
+
 <BlockMath math="\begin{aligned}
-x_P&=\frac{20}{200}=0.10\text{ m}=10\text{ cm}\\
-x_{QR}&=\frac{10}{200}=0.05\text{ m}=5\text{ cm}\\
-x&=10+5=15\text{ cm}
+x_P&=\frac{F}{k}=\frac{20}{200}=0.10\text{ m}=10\text{ cm}\\
+x_Q=x_R&=\frac{10}{200}=0.050\text{ m}=5.0\text{ cm}\\
+x&=x_P+x_Q=10+5.0=15\text{ cm}
 \end{aligned}" />
 
-Cara lain: pasangan selari itu setara dengan satu spring <InlineMath math="400\text{ N m}^{-1}" /> yang bersiri dengan P, jadi <InlineMath math="\tfrac{20}{400}+\tfrac{20}{200}=0.15\text{ m}" />. Maka, jumlah pemanjangan ialah <InlineMath math="15\text{ cm}" />.
+Jumlah yang sama diperoleh jika pasangan itu diganti dengan satu spring yang lebih keras, dengan pemalar spring dua kali ganda, yang bersiri dengan P.
 
-# Kenapa pilihan lain salah
+<BlockMath math="\begin{aligned}
+k_{QR}&=200+200=400\text{ N m}^{-1}\\
+x&=\frac{20}{200}+\frac{20}{400}=0.15\text{ m}
+\end{aligned}" />
 
-- <InlineMath math="20\text{ cm}" /> menganggap Q dan R masing-masing menampung <InlineMath math="20\text{ N}" />, sedangkan **beban dikongsi** oleh pasangan selari itu.
-- <InlineMath math="30\text{ cm}" /> menganggap ketiga-tiga spring disusun secara bersiri.
-- <InlineMath math="10\text{ cm}" /> hanya mengira spring P dan terlupa pasangan Q dan R.
+Ubah beban dalam makmal di bawah dan bandingkan pemanjangan P dengan pemanjangan setiap spring Q dan R.
+
+<SpringChainLab
+  title={<>Satu spring di atas pasangan selari</>}
+  description={<>Tiga spring serupa <InlineMath math="200\text{ N m}^{-1}" /> menampung <InlineMath math="20\text{ N}" />.</>}
+  labels={{
+    load: <>Beban</>,
+    loadName: "Beban",
+    pair: <>Pemanjangan Q dan R masing-masing</>,
+    top: <>Pemanjangan P</>,
+    total: <>Jumlah pemanjangan</>,
+    viewLabel: "Tiga spring, satu di atas pasangan selari",
+  }}
+  load={20}
+  stiffness={200}
+/>
+
+Pada <InlineMath math="20\text{ N}" />, spring P memanjang **dua kali ganda pemanjangan setiap spring dalam pasangan itu**, dan jumlah pemanjangan kekal <InlineMath math="15\text{ cm}" />.
+
+## Silap membahagikan beban
+
+- <InlineMath math="20\text{ cm}" /> menganggap Q dan R masing-masing menanggung <InlineMath math="20\text{ N}" />, sedangkan **beban dikongsi** oleh pasangan selari itu.
+- <InlineMath math="30\text{ cm}" /> menganggap ketiga-tiga spring tersusun bersiri, dengan setiap satu menanggung seluruh beban.
+- <InlineMath math="10\text{ cm}" /> hanya mengira spring P dan terlupa bahawa pasangan Q dan R juga memanjang.
+
+# Jawapan
+
+Jumlah pemanjangan sistem spring ialah **<InlineMath math="15\text{ cm}" />, iaitu <InlineMath math="10\text{ cm}" /> daripada P dan <InlineMath math="5.0\text{ cm}" /> daripada pasangan Q dan R**.

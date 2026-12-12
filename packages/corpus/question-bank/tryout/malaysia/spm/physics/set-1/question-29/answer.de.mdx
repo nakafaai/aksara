@@ -1,8 +1,67 @@
-# Der Gesamtwiderstand ändert sich, also auch die Spannungsaufteilung
+# Gegeben
 
-Die Helligkeit einer Lampe folgt ihrer Leistung, <InlineMath math="P=\dfrac{V^2}{R}" />. Brennt <InlineMath math="L_3" /> durch, bleibt im parallelen Zweig nur <InlineMath math="L_2" />, also **steigt der Gesamtwiderstand und der Strom aus der Batterie sinkt**. Vergleiche die Spannung an jeder Lampe vorher und nachher.
+Eine <InlineMath math="6{,}0\text{ V}" />-Batterie mit vernachlässigbarem Innenwiderstand speist **Lampe <InlineMath math="L_1" /> mit <InlineMath math="4{,}0\,\Omega" /> in Reihe mit einem parallelen Paar**, <InlineMath math="L_2" /> mit <InlineMath math="6{,}0\,\Omega" /> und <InlineMath math="L_3" /> mit <InlineMath math="12\,\Omega" />. Die Widerstände bleiben konstant, dann **brennt der Glühfaden von <InlineMath math="L_3" /> durch**.
 
-Lass im Labor <InlineMath math="L_3" /> durchbrennen. Der Parallelteil verliert einen Weg, also steigt sein Widerstand, der Gesamtstrom sinkt, und der Spannungsanteil verschiebt sich zu <InlineMath math="L_2" />.
+# Gesucht
+
+Wie sich die Helligkeit der Lampen <InlineMath math="L_1" /> und <InlineMath math="L_2" /> ändert, nachdem der Glühfaden von <InlineMath math="L_3" /> durchgebrannt ist.
+
+# Lösung
+
+Stell dir eine Straße vor, die durch eine Mautstelle führt und sich danach in zwei Spuren teilt. Sperrst du eine Spur, kommen **weniger Autos pro Minute durch die Mautstelle**, und trotzdem fahren auf der offenen Spur mehr Autos als vorher. Lampe <InlineMath math="L_1" /> ist die Mautstelle, <InlineMath math="L_2" /> die Spur, die offen bleibt.
+
+> Die Helligkeit einer Lampe folgt ihrer Leistung, vergleiche also die Spannung an jeder Lampe vorher und nachher, nicht nur den Gesamtstrom.
+
+## Bevor der Glühfaden durchbrennt
+
+Fasse zuerst das parallele Paar zusammen, addiere dann <InlineMath math="L_1" /> und teile die <InlineMath math="6{,}0\text{ V}" /> mit dem **ohmschen Gesetz** auf.
+
+<BlockMath math="\begin{aligned}
+R_{\parallel}&=\frac{6{,}0\times12}{6{,}0+12}=4{,}0\,\Omega\\
+I&=\frac{6{,}0}{4{,}0+4{,}0}=0{,}75\text{ A}\\
+V_1&=0{,}75\times4{,}0=3{,}0\text{ V},\quad V_2=6{,}0-3{,}0=3{,}0\text{ V}
+\end{aligned}" />
+
+Die <InlineMath math="6{,}0\text{ V}" /> teilen sich gleichmäßig auf, weil <InlineMath math="L_1" /> und das parallele Paar beide <InlineMath math="4{,}0\,\Omega" /> haben.
+
+## Nachdem der Glühfaden durchgebrannt ist
+
+Ohne <InlineMath math="L_3" /> bleibt im Zweig nur <InlineMath math="L_2" />, die Schaltung wird also zu **zwei Lampen in Reihe**.
+
+<BlockMath math="\begin{aligned}
+R&=4{,}0+6{,}0=10\,\Omega\\
+I&=\frac{6{,}0}{10}=0{,}60\text{ A}\\
+V_1&=0{,}60\times4{,}0=2{,}4\text{ V},\quad V_2=0{,}60\times6{,}0=3{,}6\text{ V}
+\end{aligned}" />
+
+Der Zweig hat jetzt den größeren Widerstand, also bekommt er den größeren Anteil der <InlineMath math="6{,}0\text{ V}" />.
+
+## Die Leistung jeder Lampe im Vergleich
+
+Die Helligkeit folgt der Leistung, berechne also die Leistung jeder Lampe aus ihrer Spannung vor und nach dem Durchbrennen.
+
+<BlockMath math="\begin{aligned}
+P_1&=\frac{3{,}0^2}{4{,}0}=2{,}25\text{ W}\ \rightarrow\ \frac{2{,}4^2}{4{,}0}=1{,}44\text{ W}\\
+P_2&=\frac{3{,}0^2}{6{,}0}=1{,}5\text{ W}\ \rightarrow\ \frac{3{,}6^2}{6{,}0}=2{,}16\text{ W}
+\end{aligned}" />
+
+Das Diagramm unten stellt diese Leistungen nebeneinander. Vergleiche die beiden Balken jeder Lampe.
+
+<Chart
+  title={<>Leistung der Lampen vor und nach dem Bruch</>}
+  description={<>Balkendiagramm der Leistung. Lampe <InlineMath math="L_1" /> sinkt von <InlineMath math="2{,}25" /> auf <InlineMath math="1{,}44\text{ W}" />, Lampe <InlineMath math="L_2" /> steigt von <InlineMath math="1{,}5" /> auf <InlineMath math="2{,}16\text{ W}" />, wenn der Glühfaden von <InlineMath math="L_3" /> reißt.</>}
+  bars="apart"
+  categories={["Lampe L1", "Lampe L2"]}
+  series={[
+    { label: "Vor dem Bruch", mark: "bar", values: [2.25, 1.5] },
+    { label: "Nach dem Bruch", mark: "bar", values: [1.44, 2.16] },
+  ]}
+  valueLabel="Leistung (W)"
+/>
+
+Der Balken von <InlineMath math="L_1" /> sinkt, während **der Balken von <InlineMath math="L_2" /> steigt**, die beiden Lampen ändern sich also gegenläufig.
+
+Lass im Labor unten <InlineMath math="L_3" /> durchbrennen und beobachte das Leuchten der anderen beiden Lampen.
 
 <BulbNetworkLab
   title={<>Wenn der Glühfaden von L3 reißt</>}
@@ -18,29 +77,14 @@ Lass im Labor <InlineMath math="L_3" /> durchbrennen. Der Parallelteil verliert 
   series={4}
 />
 
-<BlockMath math="\begin{aligned}
-\text{vorher: }&R_{\parallel}=\frac{6\times12}{6+12}=4{,}0\,\Omega,\ I=\frac{6{,}0}{8{,}0}=0{,}75\text{ A},\ V_1=3{,}0\text{ V},\ V_2=3{,}0\text{ V}\\
-\text{nachher: }&R=4{,}0+6{,}0=10\,\Omega,\ I=\frac{6{,}0}{10}=0{,}60\text{ A},\ V_1=2{,}4\text{ V},\ V_2=3{,}6\text{ V}
-\end{aligned}" />
+Lampe <InlineMath math="L_1" /> wird dunkler, während <InlineMath math="L_2" /> heller leuchtet, genau wie die Leistungen es vorhersagen.
 
-Vergleiche die Leistung jeder Lampe vor und nach dem Bruch. Der Balken von <InlineMath math="L_1" /> sinkt und der von <InlineMath math="L_2" /> steigt, weil jetzt mehr von den <InlineMath math="6{,}0\text{ V}" /> am Zweig mit <InlineMath math="L_2" /> abfällt.
+## Nur nach dem Gesamtstrom geurteilt
 
-<Chart
-  title={<>Leistung der Lampen vor und nach dem Bruch</>}
-  description={<>Balkendiagramm der Leistung. Lampe <InlineMath math="L_1" /> sinkt von <InlineMath math="2{,}25" /> auf <InlineMath math="1{,}44\text{ W}" />, Lampe <InlineMath math="L_2" /> steigt von <InlineMath math="1{,}5" /> auf <InlineMath math="2{,}16\text{ W}" />, wenn der Glühfaden von <InlineMath math="L_3" /> reißt.</>}
-  bars="apart"
-  categories={["Lampe L1", "Lampe L2"]}
-  series={[
-    { label: "Vor dem Bruch", mark: "bar", values: [2.25, 1.5] },
-    { label: "Nach dem Bruch", mark: "bar", values: [1.44, 2.16] },
-  ]}
-  valueLabel="Leistung (W)"
-/>
+- Beide dunkler schaut nur auf den sinkenden Gesamtstrom, doch **die Spannung an <InlineMath math="L_2" /> steigt**, weil <InlineMath math="L_1" /> jetzt einen kleineren Anteil bekommt.
+- Beide heller nimmt an, der Ausfall einer Lampe schicke mehr Strom durch jede andere, doch der Gesamtstrom sinkt von <InlineMath math="0{,}75\text{ A}" /> auf <InlineMath math="0{,}60\text{ A}" />.
+- Keine Änderung behandelt den parallelen Zweig, als läge er direkt an der Batterie, doch er liegt in Reihe mit <InlineMath math="L_1" />.
 
-Die Spannung an <InlineMath math="L_1" /> sinkt von <InlineMath math="3{,}0" /> auf <InlineMath math="2{,}4\text{ V}" />, ihre Leistung also von <InlineMath math="2{,}25" /> auf <InlineMath math="1{,}44\text{ W}" />. Die Spannung an <InlineMath math="L_2" /> steigt von <InlineMath math="3{,}0" /> auf <InlineMath math="3{,}6\text{ V}" />, ihre Leistung also von <InlineMath math="1{,}5" /> auf <InlineMath math="2{,}16\text{ W}" />. <InlineMath math="L_1" /> wird also dunkler und <InlineMath math="L_2" /> heller.
+# Antwort
 
-# Warum die anderen Antworten falsch sind
-
-- Beide dunkler schaut nur auf den sinkenden Gesamtstrom, doch **die Spannung an <InlineMath math="L_2" /> steigt sogar**, weil <InlineMath math="L_1" /> einen kleineren Anteil der Spannung bekommt.
-- Beide heller nimmt an, der Ausfall einer Lampe schicke mehr Strom zu den anderen, doch der Gesamtstrom sinkt.
-- Keine Änderung behandelt den parallelen Zweig als unabhängig, doch er liegt in Reihe mit <InlineMath math="L_1" />.
+Nachdem der Glühfaden von <InlineMath math="L_3" /> durchgebrannt ist, **wird <InlineMath math="L_1" /> dunkler, weil ihre Leistung auf <InlineMath math="1{,}44\text{ W}" /> sinkt, und <InlineMath math="L_2" /> heller, weil ihre Leistung auf <InlineMath math="2{,}16\text{ W}" /> steigt**.

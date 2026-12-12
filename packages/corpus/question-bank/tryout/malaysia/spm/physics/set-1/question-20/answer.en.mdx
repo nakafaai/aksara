@@ -1,25 +1,29 @@
-# From lens power to focal length
+# Given
 
-The power of a lens in dioptres is the reciprocal of its focal length in **metres**, <InlineMath math="f=\dfrac1P" />. In normal adjustment, the focal point of the objective coincides with that of the eyepiece, so the length of the telescope is <InlineMath math="f_o+f_e" /> and its magnification is <InlineMath math="\dfrac{f_o}{f_e}" />.
+An astronomical telescope uses two convex lenses. The **objective has a power of <InlineMath math="+1.0\text{ D}" />** and the **eyepiece a power of <InlineMath math="+20\text{ D}" />**. The telescope is used in normal adjustment.
 
-Change the eyepiece power in the lab. Its focal length is one over its power, and in normal adjustment the lenses sit the two focal lengths apart.
+# Asked
 
-<TelescopeLab
-  title={<>The telescope in normal adjustment</>}
-  description={<>Objective <InlineMath math="+1.0\text{ D}" />, eyepiece <InlineMath math="+20\text{ D}" />.</>}
-  labels={{
-    eyepiece: <>Eyepiece</>,
-    eyepieceName: "Eyepiece power",
-    length: <>Distance between the lenses</>,
-    magnification: <>Magnification</>,
-    objective: <>Objective</>,
-    viewLabel: "An astronomical telescope",
-  }}
-  eyepiecePower={20}
-  objectivePower={1}
-/>
+The magnification of the telescope and the distance between its two lenses.
 
-Draw the two lenses to scale. In normal adjustment both focal points meet at one point between the lenses, so the separation is one focal length plus the other.
+# Solution
+
+Think of a relay race where the objective hands its image over to the eyepiece at one meeting point. In normal adjustment both lenses **share the same focal point**, so the tube must be long enough to hold one focal length plus the other.
+
+> Power in dioptres is the reciprocal of focal length in metres. In normal adjustment the lenses sit <InlineMath math="f_o+f_e" /> apart, and the magnification is the focal length of the objective divided by that of the eyepiece.
+
+## Focal lengths from the powers
+
+Take the reciprocal of each power to get **each focal length in metres**, then change to centimetres.
+
+<BlockMath math="\begin{aligned}
+f_o &= \frac1{P_o} = \frac1{1.0} = 1.0\text{ m} = 100\text{ cm}\\
+f_e &= \frac1{P_e} = \frac1{20} = 0.050\text{ m} = 5.0\text{ cm}
+\end{aligned}" />
+
+## Magnification and length in normal adjustment
+
+The drawing below sets the two lenses to scale. Look at where the focal point of the objective sits compared with the focal point of the eyepiece.
 
 <MathVisual
   title={<>Telescope in normal adjustment</>}
@@ -58,15 +62,38 @@ Draw the two lenses to scale. In normal adjustment both focal points meet at one
   }}
 />
 
+Both focal points meet **at one point between the lenses**, so the separation is the sum of the focal lengths. The magnification is the long focal length over the short one.
+
 <BlockMath math="\begin{aligned}
-f_o&=\frac1{1.0}=1.0\text{ m}=100\text{ cm}, &\quad f_e&=\frac1{20}=0.05\text{ m}=5\text{ cm}\\
-M&=\frac{f_o}{f_e}=\frac{100}{5}=20, &\quad L&=f_o+f_e=105\text{ cm}
+M &= \frac{f_o}{f_e} = \frac{100}{5.0} = 20\\
+L &= f_o+f_e = 100+5.0 = 105\text{ cm}
 \end{aligned}" />
 
-The magnification also equals <InlineMath math="\dfrac{P_e}{P_o}=\dfrac{20}{1.0}=20" />, which agrees. So the magnification of the telescope is <InlineMath math="20" /> and the lenses are <InlineMath math="105\text{ cm}" /> apart.
+Change the eyepiece power in the lab and watch the magnification and the distance between the lenses.
 
-# Why the other options are wrong
+<TelescopeLab
+  title={<>The telescope in normal adjustment</>}
+  description={<>Objective <InlineMath math="+1.0\text{ D}" />, eyepiece <InlineMath math="+20\text{ D}" />.</>}
+  labels={{
+    eyepiece: <>Eyepiece</>,
+    eyepieceName: "Eyepiece power",
+    length: <>Distance between the lenses</>,
+    magnification: <>Magnification</>,
+    objective: <>Objective</>,
+    viewLabel: "An astronomical telescope",
+  }}
+  eyepiecePower={20}
+  objectivePower={1}
+/>
 
-- <InlineMath math="0.05" /> inverts the ratio, but **the long-focus objective** belongs in the numerator.
-- <InlineMath math="95\text{ cm}" /> subtracts the focal lengths, but in normal adjustment they are added.
-- A magnification of <InlineMath math="21" /> with <InlineMath math="100\text{ cm}" /> adds the powers and uses only the objective's focal length.
+At <InlineMath math="+20\text{ D}" /> the lab shows a **magnification of <InlineMath math="20" /> with the lenses <InlineMath math="105\text{ cm}" /> apart**. The magnification also equals the ratio of the powers, <InlineMath math="20" /> over <InlineMath math="1.0" />, which agrees.
+
+## Choices that flip or subtract the focal lengths
+
+- A magnification of <InlineMath math="0.05" /> inverts the ratio, but **the long focal length of the objective** belongs on top.
+- A distance of <InlineMath math="95\text{ cm}" /> subtracts the focal lengths, but in normal adjustment they are added.
+- A magnification of <InlineMath math="21" /> with <InlineMath math="100\text{ cm}" /> adds the two powers and uses only the focal length of the objective.
+
+# Answer
+
+The telescope has **a magnification of <InlineMath math="20" />, and its lenses are <InlineMath math="105\text{ cm}" /> apart**.

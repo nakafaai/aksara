@@ -1,8 +1,50 @@
-# Lilitan daripada voltan, arus daripada kuasa
+# Diberi
 
-Nisbah lilitan mengikut nisbah voltan, <InlineMath math="\dfrac{N_p}{N_s}=\dfrac{V_p}{V_s}" />. Untuk arus primer, ingat bahawa transformer itu tidak unggul: **kuasa input lebih besar daripada kuasa output**, kerana sebahagian tenaga hilang sebagai haba.
+Sebuah **transformer injak turun menukar <InlineMath math="240\text{ V}" /> kepada <InlineMath math="12\text{ V}" />** dan menyalakan mentol <InlineMath math="12\text{ V},\ 24\text{ W}" /> dengan normal. **Kecekapan transformer ialah <InlineMath math="80\%" />**.
 
-Mainkan makmal. Nisbah lilitan mengikut voltan, tetapi kuasa input perlu menampung kuasa mentol dan haba yang hilang dalam teras dan gegelung.
+# Ditanya
+
+Nisbah bilangan lilitan gegelung primer kepada gegelung sekunder, dan arus dalam gegelung primer.
+
+# Penyelesaian
+
+Pengecas telefon menjadi suam semasa digunakan. Kehangatan itu ialah tenaga yang dibekalkan oleh bekalan utama tetapi tidak pernah sampai ke telefon, jadi **soket dinding perlu memberi lebih banyak** daripada yang diambil oleh telefon.
+
+> Kecekapan di bawah <InlineMath math="100\%" /> bermaksud kuasa input lebih besar daripada kuasa output, tidak pernah lebih kecil.
+
+## Nisbah lilitan
+
+Nisbah lilitan transformer sama dengan nisbah voltannya, dan transformer injak turun mempunyai **lebih banyak lilitan pada gegelung primer**.
+
+<BlockMath math="\frac{N_p}{N_s}=\frac{V_p}{V_s}=\frac{240}{12}=\frac{20}{1}" />
+
+Gegelung primer mempunyai <InlineMath math="20" /> lilitan bagi setiap lilitan gegelung sekunder.
+
+## Kuasa input dan arus primer
+
+Mentol menyala dengan normal, jadi kuasa output ialah <InlineMath math="24\text{ W}" />. Bahagikan dengan kecekapan untuk mendapat **kuasa input yang lebih besar**, kemudian bahagikan dengan voltan primer.
+
+<BlockMath math="\begin{aligned}
+P_p&=\frac{P_s}{0.80}=\frac{24}{0.80}=30\text{ W}\\
+I_p&=\frac{P_p}{V_p}=\frac{30}{240}=0.125\text{ A}
+\end{aligned}" />
+
+Carta di bawah mengikut aliran kuasa melalui transformer. Bandingkan bar input dengan bar output.
+
+<Chart
+  title={<>Kuasa masuk dan keluar transformer</>}
+  description={<>Carta bar kuasa: gegelung primer menerima <InlineMath math="30\text{ W}" />, gegelung sekunder membekalkan <InlineMath math="24\text{ W}" /> kepada mentol, dan <InlineMath math="6\text{ W}" /> hilang sebagai haba, iaitu kecekapan <InlineMath math="80\%" />.</>}
+  bars="apart"
+  categories={["Kuasa input", "Kuasa output", "Hilang sebagai haba"]}
+  series={[
+    { label: "Kuasa", mark: "bar", values: [30, 24, 6] },
+  ]}
+  valueLabel="Kuasa (W)"
+/>
+
+Gegelung primer menerima <InlineMath math="30\text{ W}" />, mentol menerima <InlineMath math="24\text{ W}" />, dan **<InlineMath math="6\text{ W}" /> hilang sebagai haba** dalam teras dan gegelung.
+
+Jalankan makmal di bawah dan baca nisbah lilitan, kuasa input dan arus primer.
 
 <TransformerLab
   title={<>Transformer injak turun dengan kecekapan <InlineMath math="80\%" /></>}
@@ -20,29 +62,14 @@ Mainkan makmal. Nisbah lilitan mengikut voltan, tetapi kuasa input perlu menampu
   secondaryVoltage={12}
 />
 
-<BlockMath math="\begin{aligned}
-\frac{N_p}{N_s}&=\frac{240}{12}=\frac{20}{1}\\
-P_p&=\frac{P_s}{0.80}=\frac{24}{0.80}=30\text{ W}\\
-I_p&=\frac{P_p}{V_p}=\frac{30}{240}=0.125\text{ A}
-\end{aligned}" />
+Makmal itu memberi nisbah yang sama, <InlineMath math="20:1" />, dan arus primer <InlineMath math="0.125\text{ A}" />.
 
-Ikut aliran kuasa melalui transformer. Mentol mengambil <InlineMath math="24\text{ W}" />, tetapi gegelung primer mesti membekalkan <InlineMath math="30\text{ W}" />, kerana <InlineMath math="6\text{ W}" /> bertukar menjadi haba di sepanjang jalan.
+## Salah menggunakan kecekapan
 
-<Chart
-  title={<>Kuasa masuk dan keluar transformer</>}
-  description={<>Carta bar kuasa: gegelung primer menerima <InlineMath math="30\text{ W}" />, gegelung sekunder membekalkan <InlineMath math="24\text{ W}" /> kepada mentol, dan <InlineMath math="6\text{ W}" /> hilang sebagai haba, iaitu kecekapan <InlineMath math="80\%" />.</>}
-  bars="apart"
-  categories={["Kuasa input", "Kuasa output", "Hilang sebagai haba"]}
-  series={[
-    { label: "Kuasa", mark: "bar", values: [30, 24, 6] },
-  ]}
-  valueLabel="Kuasa (W)"
-/>
-
-Jadi, nisbah lilitan ialah <InlineMath math="20:1" /> dan arus dalam gegelung primer ialah <InlineMath math="0.125\text{ A}" />.
-
-# Kenapa pilihan lain salah
-
-- <InlineMath math="0.10\text{ A}" /> menganggap kecekapan <InlineMath math="100\%" />, iaitu <InlineMath math="24/240" />.
+- <InlineMath math="0.10\text{ A}" /> menganggap kecekapan <InlineMath math="100\%" /> dan terus membahagikan <InlineMath math="24\text{ W}" /> dengan <InlineMath math="240\text{ V}" />.
 - <InlineMath math="1:20" /> menyongsangkan nisbah, sedangkan transformer injak turun mempunyai **lebih banyak lilitan pada gegelung primer**.
-- <InlineMath math="0.080\text{ A}" /> mendarabkan arus dengan kecekapan, sedangkan kuasa input mesti lebih besar daripada kuasa output, bukan lebih kecil.
+- <InlineMath math="0.080\text{ A}" /> mendarab dengan kecekapan, jadi kuasa input menjadi lebih kecil daripada kuasa output.
+
+# Jawapan
+
+Nisbah lilitan ialah **<InlineMath math="20:1" /> dan arus dalam gegelung primer ialah <InlineMath math="0.125\text{ A}" />**.

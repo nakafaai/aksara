@@ -1,25 +1,29 @@
-# Von der Brechkraft zur Brennweite
+# Gegeben
 
-Die Brechkraft einer Linse in Dioptrien ist der Kehrwert ihrer Brennweite in **Metern**, <InlineMath math="f=\dfrac1P" />. In Normalstellung fallen die Brennpunkte von Objektiv und Okular zusammen, also ist das Fernrohr <InlineMath math="f_o+f_e" /> lang und vergrößert <InlineMath math="\dfrac{f_o}{f_e}" />-fach.
+Ein astronomisches Fernrohr besteht aus zwei Sammellinsen. Das **Objektiv hat die Brechkraft <InlineMath math="+1{,}0\text{ D}" />** und das **Okular die Brechkraft <InlineMath math="+20\text{ D}" />**. Das Fernrohr wird in Normaleinstellung benutzt.
 
-Ändere im Labor die Brechkraft des Okulars. Seine Brennweite ist eins durch seine Brechkraft, und in Normaleinstellung liegen die Linsen um die Summe der beiden Brennweiten auseinander.
+# Gesucht
 
-<TelescopeLab
-  title={<>Das Fernrohr in Normaleinstellung</>}
-  description={<>Objektiv <InlineMath math="+1{,}0\text{ D}" />, Okular <InlineMath math="+20\text{ D}" />.</>}
-  labels={{
-    eyepiece: <>Okular</>,
-    eyepieceName: "Brechkraft des Okulars",
-    length: <>Abstand der Linsen</>,
-    magnification: <>Vergrößerung</>,
-    objective: <>Objektiv</>,
-    viewLabel: "Ein astronomisches Fernrohr",
-  }}
-  eyepiecePower={20}
-  objectivePower={1}
-/>
+Die Vergrößerung des Fernrohrs und der Abstand zwischen seinen beiden Linsen.
 
-Zeichne die beiden Linsen maßstabsgetreu. Bei Normaleinstellung fallen beide Brennpunkte in einem Punkt zwischen den Linsen zusammen, also ist der Abstand die eine Brennweite plus die andere.
+# Lösung
+
+Stell dir einen Staffellauf vor, bei dem das Objektiv sein Bild an einem Treffpunkt an das Okular übergibt. In Normaleinstellung **teilen sich beide Linsen denselben Brennpunkt**, also muss das Rohr lang genug für die eine Brennweite plus die andere sein.
+
+> Die Brechkraft in Dioptrien ist der Kehrwert der Brennweite in Metern. In Normaleinstellung liegen die Linsen <InlineMath math="f_o+f_e" /> auseinander, und die Vergrößerung ist die Brennweite des Objektivs geteilt durch die des Okulars.
+
+## Brennweiten aus den Brechkräften
+
+Bilde den Kehrwert jeder Brechkraft, dann erhältst du **jede Brennweite in Metern**, und rechne in Zentimeter um.
+
+<BlockMath math="\begin{aligned}
+f_o &= \frac1{P_o} = \frac1{1{,}0} = 1{,}0\text{ m} = 100\text{ cm}\\
+f_e &= \frac1{P_e} = \frac1{20} = 0{,}050\text{ m} = 5{,}0\text{ cm}
+\end{aligned}" />
+
+## Vergrößerung und Länge in Normaleinstellung
+
+Die Zeichnung unten zeigt beide Linsen maßstabsgetreu. Achte darauf, wo der Brennpunkt des Objektivs im Vergleich zum Brennpunkt des Okulars liegt.
 
 <MathVisual
   title={<>Fernrohr in Normaleinstellung</>}
@@ -58,15 +62,38 @@ Zeichne die beiden Linsen maßstabsgetreu. Bei Normaleinstellung fallen beide Br
   }}
 />
 
+Beide Brennpunkte fallen **in einem Punkt zwischen den Linsen** zusammen, also ist der Abstand die Summe der Brennweiten. Die Vergrößerung ist die lange Brennweite geteilt durch die kurze.
+
 <BlockMath math="\begin{aligned}
-f_o&=\frac1{1{,}0}=1{,}0\text{ m}=100\text{ cm}, &\quad f_e&=\frac1{20}=0{,}05\text{ m}=5\text{ cm}\\
-M&=\frac{f_o}{f_e}=\frac{100}{5}=20, &\quad L&=f_o+f_e=105\text{ cm}
+M &= \frac{f_o}{f_e} = \frac{100}{5{,}0} = 20\\
+L &= f_o+f_e = 100+5{,}0 = 105\text{ cm}
 \end{aligned}" />
 
-Die Vergrößerung ist auch <InlineMath math="\dfrac{P_e}{P_o}=\dfrac{20}{1{,}0}=20" />, das passt. Das Fernrohr vergrößert also <InlineMath math="20" />-fach, und die Linsen sind <InlineMath math="105\text{ cm}" /> voneinander entfernt.
+Ändere im Labor die Brechkraft des Okulars und beobachte Vergrößerung und Linsenabstand.
 
-# Warum die anderen Antworten falsch sind
+<TelescopeLab
+  title={<>Das Fernrohr in Normaleinstellung</>}
+  description={<>Objektiv <InlineMath math="+1{,}0\text{ D}" />, Okular <InlineMath math="+20\text{ D}" />.</>}
+  labels={{
+    eyepiece: <>Okular</>,
+    eyepieceName: "Brechkraft des Okulars",
+    length: <>Abstand der Linsen</>,
+    magnification: <>Vergrößerung</>,
+    objective: <>Objektiv</>,
+    viewLabel: "Ein astronomisches Fernrohr",
+  }}
+  eyepiecePower={20}
+  objectivePower={1}
+/>
 
-- <InlineMath math="0{,}05" /> dreht das Verhältnis um, doch **das Objektiv mit der langen Brennweite** gehört in den Zähler.
-- <InlineMath math="95\text{ cm}" /> zieht die Brennweiten voneinander ab, in Normalstellung werden sie aber addiert.
-- Eine Vergrößerung von <InlineMath math="21" /> mit <InlineMath math="100\text{ cm}" /> addiert die Brechkräfte und nimmt nur die Brennweite des Objektivs.
+Bei <InlineMath math="+20\text{ D}" /> zeigt das Labor **eine Vergrößerung von <InlineMath math="20" /> bei einem Linsenabstand von <InlineMath math="105\text{ cm}" />**. Die Vergrößerung ist auch das Verhältnis der Brechkräfte, <InlineMath math="20" /> durch <InlineMath math="1{,}0" />, das passt.
+
+## Antworten die Brennweiten umdrehen oder abziehen
+
+- Eine Vergrößerung von <InlineMath math="0{,}05" /> dreht das Verhältnis um, doch **die lange Brennweite des Objektivs** gehört nach oben.
+- Ein Abstand von <InlineMath math="95\text{ cm}" /> zieht die Brennweiten voneinander ab, in Normaleinstellung werden sie aber addiert.
+- Eine Vergrößerung von <InlineMath math="21" /> mit <InlineMath math="100\text{ cm}" /> addiert die beiden Brechkräfte und nimmt nur die Brennweite des Objektivs.
+
+# Antwort
+
+Das Fernrohr hat **eine Vergrößerung von <InlineMath math="20" />, und seine Linsen sind <InlineMath math="105\text{ cm}" /> voneinander entfernt**.

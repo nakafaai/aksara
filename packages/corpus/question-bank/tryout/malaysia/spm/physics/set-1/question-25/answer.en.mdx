@@ -1,25 +1,38 @@
-# The block's mass from floating in water
+# Given
 
-A floating object displaces its own weight of liquid. In water the submerged part is <InlineMath math="500-200=300\text{ cm}^3" />, so the block's mass equals the mass of <InlineMath math="300\text{ cm}^3" /> of water. In oil, **the block's mass is unchanged**, but oil is lighter, so the block must displace a larger volume.
+A wooden block of volume <InlineMath math="500\text{ cm}^3" /> floats on water with **<InlineMath math="200\text{ cm}^3" /> above the surface**. It is then moved into **oil of density <InlineMath math="0.80\text{ g cm}^{-3}" />**. The density of water is <InlineMath math="1.0\text{ g cm}^{-3}" />.
 
-Switch the liquid in the lab. The block's weight stays the same, so in the less dense oil it has to push aside more liquid and sinks deeper.
+# Asked
 
-<FloatingBlockLab
-  title={<>The block in water, then in oil</>}
-  description={<>A <InlineMath math="500\text{ cm}^3" /> block floats with <InlineMath math="300\text{ cm}^3" /> under water, then moves to oil of <InlineMath math="0.80\text{ g cm}^{-3}" />.</>}
-  labels={{
-    above: <>Above the surface</>,
-    liquid: "Liquid",
-    liquids: { other: <>Oil</>, water: <>Water</> },
-    under: <>Below the surface</>,
-    viewLabel: "A wooden block floating",
-  }}
-  density={0.8}
-  underWater={300}
-  volume={500}
-/>
+The volume of the block that is above the surface of the oil.
 
-Draw the block in both liquids at the same scale. Its mass does not change, so the less dense oil needs a deeper submerged part to hold up the same weight.
+# Solution
+
+A swimmer floats higher in the salty sea than in a pool, because denser water gives more upward push for each part of the body under it. Oil is the opposite case. It is **less dense than water**, so the block has to sink further to get the same push.
+
+> A floating object displaces liquid whose weight equals its own weight, whatever the liquid is.
+
+## The mass of the block from water
+
+The part under the water displaces water whose mass equals the mass of the block. Find that volume first, then its mass.
+
+<BlockMath math="\begin{aligned}
+V_{\text{sub}}&=500-200=300\text{ cm}^3\\
+m&=\rho_{\text{water}}V_{\text{sub}}=(1.0)(300)=300\text{ g}
+\end{aligned}" />
+
+**The mass of the block is <InlineMath math="300\text{ g}" />**, and it stays the same after the block moves into the oil.
+
+## Floating in oil
+
+The block still floats in oil, so it must displace <InlineMath math="300\text{ g}" /> of oil. Oil is less dense, so **that mass of oil takes up more volume** than the same mass of water.
+
+<BlockMath math="\begin{aligned}
+V_{\text{sub}}&=\frac{m}{\rho_{\text{oil}}}=\frac{300}{0.80}=375\text{ cm}^3\\
+V_{\text{above}}&=500-375=125\text{ cm}^3
+\end{aligned}" />
+
+The diagram below draws the block in both liquids at one scale. Compare how much of it sits above each surface.
 
 <MathVisual
   title={<>The block in water and in oil</>}
@@ -53,16 +66,33 @@ Draw the block in both liquids at the same scale. Its mass does not change, so t
   }}
 />
 
-<BlockMath math="\begin{aligned}
-m&=(1.0)(300)=300\text{ g}\\
-V_{\text{sub}}&=\frac{300}{0.80}=375\text{ cm}^3\\
-V_{\text{above}}&=500-375=125\text{ cm}^3
-\end{aligned}" />
+The block floats lower in oil, with **only <InlineMath math="125\text{ cm}^3" /> above the surface** instead of <InlineMath math="200\text{ cm}^3" /> above the water.
 
-The block sinks deeper in oil, which makes sense because oil is less dense. So the volume of the block above the oil surface is <InlineMath math="125\text{ cm}^3" />.
+Switch the liquid in the lab below and watch the volumes above and below the surface change.
 
-# Why the other options are wrong
+<FloatingBlockLab
+  title={<>The block in water, then in oil</>}
+  description={<>A <InlineMath math="500\text{ cm}^3" /> block floats with <InlineMath math="300\text{ cm}^3" /> under water, then moves to oil of <InlineMath math="0.80\text{ g cm}^{-3}" />.</>}
+  labels={{
+    above: <>Above the surface</>,
+    liquid: "Liquid",
+    liquids: { other: <>Oil</>, water: <>Water</> },
+    under: <>Below the surface</>,
+    viewLabel: "A wooden block floating",
+  }}
+  density={0.8}
+  underWater={300}
+  volume={500}
+/>
 
-- <InlineMath math="200\text{ cm}^3" /> assumes the block floats at the same level in any liquid.
+The volume below the surface grows from <InlineMath math="300\text{ cm}^3" /> to <InlineMath math="375\text{ cm}^3" />, while **the weight of the block stays the same**.
+
+## Treating oil like water
+
+- <InlineMath math="200\text{ cm}^3" /> assumes the block floats at the same level in any liquid and ignores the lower density of oil.
 - <InlineMath math="260\text{ cm}^3" /> multiplies the submerged volume by <InlineMath math="0.80" />, but **a less dense liquid makes an object sink deeper**, not shallower.
-- <InlineMath math="160\text{ cm}^3" /> multiplies the volume above the water by <InlineMath math="0.80" />.
+- <InlineMath math="160\text{ cm}^3" /> multiplies the volume above the water by <InlineMath math="0.80" /> instead of finding the new submerged volume.
+
+# Answer
+
+In oil, the volume of the block above the surface is **<InlineMath math="125\text{ cm}^3" />, less than the <InlineMath math="200\text{ cm}^3" /> above water**.

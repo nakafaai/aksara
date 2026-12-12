@@ -1,8 +1,50 @@
-# Resistance from length and cross-sectional area
+# Given
 
-The resistance of a wire is proportional to its length and inversely proportional to its cross-sectional area, <InlineMath math="R\propto\dfrac{l}{A}" />. Area is proportional to **the square of the diameter**, so twice the diameter gives four times the area.
+A nichrome wire is connected to a supply with a **fixed potential difference**. It is replaced by a nichrome wire that is **twice as long and has twice the diameter**. The temperature of the wire does not change.
 
-Change the length and the diameter in the lab. The resistance grows with the length and falls with the area, which goes as the diameter squared.
+# Asked
+
+How the power dissipated by the second wire compares with the power dissipated by the first wire.
+
+# Solution
+
+Water runs more easily through a short, wide hose than through a long, narrow one. Doubling the length makes the path harder, but doubling the width **opens up four times the room**, so the new wire ends up the easier path for charge.
+
+> At a fixed potential difference, power is inversely proportional to resistance, so a wire with less resistance dissipates more power.
+
+## The resistance of the new wire
+
+Resistance is proportional to length and inversely proportional to cross-sectional area. Area grows with **the square of the diameter**, so twice the diameter gives four times the area.
+
+<BlockMath math="\begin{aligned}
+R&=\frac{\rho l}{A},\quad A=\frac{\pi d^2}{4}\\
+\frac{R_2}{R_1}&=\frac{l_2}{l_1}\times\left(\frac{d_1}{d_2}\right)^2=2\times\frac14=\frac12
+\end{aligned}" />
+
+The second wire has half the resistance of the first.
+
+## Power at a fixed potential difference
+
+The supply keeps <InlineMath math="V" /> the same, so compare the powers with **the formula that uses voltage and resistance**.
+
+<BlockMath math="\frac{P_2}{P_1}=\frac{V^2/R_2}{V^2/R_1}=\frac{R_1}{R_2}=2" />
+
+The chart below shows each quantity of the second wire as a multiple of the first. Read the bars from left to right as the chain of the argument.
+
+<Chart
+  title={<>The second wire compared with the first</>}
+  description={<>Bar chart of the second wire as multiples of the first: length <InlineMath math="2" />, cross-sectional area <InlineMath math="4" />, resistance <InlineMath math="0.5" /> and power <InlineMath math="2" />, at the same potential difference.</>}
+  bars="apart"
+  categories={["Length", "Cross-sectional area", "Resistance", "Power"]}
+  series={[
+    { label: "Second wire", mark: "bar", values: [2, 4, 0.5, 2] },
+  ]}
+  valueLabel="Times the first wire"
+/>
+
+Twice the length and four times the area combine into half the resistance, and **half the resistance gives twice the power**.
+
+Change the length and the diameter of the second wire in the lab below and watch the resistance ratio and the power ratio.
 
 <WireResistanceLab
   title={<>A longer, thicker nichrome wire</>}
@@ -20,28 +62,14 @@ Change the length and the diameter in the lab. The resistance grows with the len
   lengthRatio={2}
 />
 
-<BlockMath math="\begin{aligned}
-\frac{R_2}{R_1}&=\frac{l_2}{l_1}\cdot\frac{A_1}{A_2}=2\times\frac14=\frac12\\
-\frac{P_2}{P_1}&=\frac{V^2/R_2}{V^2/R_1}=\frac{R_1}{R_2}=2
-\end{aligned}" />
+With both the length and the diameter at twice the first wire, the power ratio settles at <InlineMath math="2" />. Doubling only the length would instead halve the power.
 
-Track each factor as a multiple of the first wire. Twice the length doubles the resistance, four times the area quarters it, and the power follows the resistance upside down.
+## Tracking only one factor
 
-<Chart
-  title={<>The second wire compared with the first</>}
-  description={<>Bar chart of the second wire as multiples of the first: length <InlineMath math="2" />, cross-sectional area <InlineMath math="4" />, resistance <InlineMath math="0.5" /> and power <InlineMath math="2" />, at the same potential difference.</>}
-  bars="apart"
-  categories={["Length", "Cross-sectional area", "Resistance", "Power"]}
-  series={[
-    { label: "Second wire", mark: "bar", values: [2, 4, 0.5, 2] },
-  ]}
-  valueLabel="Times the first wire"
-/>
+- The same power assumes the area only doubles with the diameter, but area grows with **the square of the diameter**.
+- Half the power uses <InlineMath math="P=I^2R" /> as if the current stayed fixed, but it is the potential difference that is fixed.
+- Four times the power counts the larger area only and forgets that the doubled length doubles the resistance.
 
-The voltage is fixed, so the power is inversely proportional to the resistance, <InlineMath math="P=\dfrac{V^2}{R}" />. The resistance halves, so the power doubles. So the second wire dissipates twice the power of the first.
+# Answer
 
-# Why the other options are wrong
-
-- The same assumes the area only doubles, but area goes with **the square of the diameter**.
-- Half uses <InlineMath math="P=I^2R" /> as if the current were fixed, but it is the voltage that is fixed.
-- Four times accounts for the area only and forgets the doubled length.
+The second wire dissipates **twice as much power as the first wire**.
