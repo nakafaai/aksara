@@ -1,0 +1,123 @@
+export const metadata = {
+  title: "Abholzung und Gewässerbelastung",
+  description:
+    "Verfolge, wie Abholzung Fluten auslöst, modelliere den Sauerstoffeinbruch unterhalb eines Abwassereinlaufs, erkläre Eutrophierung und ordne Wasserproben nach BSB.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Ökologische Nachhaltigkeit",
+};
+
+## Natur nutzen ohne Verbrauch
+
+**Ökologische Nachhaltigkeit** bedeutet, die Bedürfnisse der Menschen heute zu decken und die Ökosysteme dabei so gesund zu halten, dass auch künftige Generationen ihre Bedürfnisse decken können. Die größten Bedrohungen kommen vom Menschen: **Abholzung, Verschmutzung, Verlust der Artenvielfalt, Eutrophierung und schnelles Bevölkerungswachstum**.
+
+Der menschliche Bedarf an Fläche, Energie und Abfallentsorgung schädigt Ökosysteme auf drei Hauptwegen: durch **Abholzung**, **sauerstoffzehrende Gewässerbelastung** sowie **Luft-, Boden-, Wärme- und Lärmbelastung**. Jeder dieser Wege greift Lebensräume direkt an und löst Folgeschäden weit entfernt von der eigentlichen Quelle aus.
+
+Diese Seite folgt Wäldern und Flüssen. Luft, Boden, Wärme und Lärm behandelt [fünf Arten der Verschmutzung](/de/faecher/biologie/oekologische-nachhaltigkeit/fuenf-arten-der-verschmutzung), und was Menschen dagegen tun, steht bei [Naturschutz und nachhaltige Landwirtschaft](/de/faecher/biologie/oekologische-nachhaltigkeit/naturschutz-und-nachhaltige-landwirtschaft) sowie [grüne Technologie](/de/faecher/biologie/oekologische-nachhaltigkeit/gruene-technologie).
+
+Auch der Klimawandel ist eine Bedrohung. Wie Treibhausgase Wärme zurückhalten, erklären [die Ursachen des Klimawandels](/de/faecher/biologie/klimawandel/ursachen) ausführlich, deshalb geht es hier um die anderen Bedrohungen und darum, was Menschen gegen sie tun.
+
+## Wenn Wald gerodet wird
+
+**Abholzung** ist das dauerhafte Roden von Wald für Felder, Plantagen, Straßen, Bergbau oder Städte. Eine wachsende Bevölkerung braucht mehr Land, Nahrung, Wasser und Holz, also steigt mit ihr der Druck auf die Wälder. Fehlen die Bäume, folgt eine ganze Kette von Wirkungen, denn **Wurzeln, Blätter und Laubstreu halten Boden und Wasser an ihrem Platz**.
+
+<Mermaid
+  title={<>Was passiert, wenn ein Wald gerodet ist</>}
+  description={<>Jeder Pfeil verbindet eine Veränderung mit ihrer Wirkung und zeigt, warum ein kahler Hang Kilometer flussabwärts Fluten auslöst.</>}
+  chart={`flowchart TD
+    A["Wald gerodet"] --> B["Lebensräume verschwinden"]
+    A --> C["Boden liegt offen im Regen"]
+    B --> D["Arten gehen zurück oder sterben aus"]
+    C --> E["Bodenerosion und Erdrutsche"]
+    E --> F["Flüsse verschlammen"]
+    C --> G["Regen fließt schneller ab"]
+    G --> H["Sturzfluten flussabwärts"]`}
+/>
+
+Lies das Diagramm von oben. Regen im Wald versickert in der lockeren Laubstreu und erreicht den Fluss langsam. Regen auf nacktem Boden fließt sofort oberflächlich ab und reißt Erde mit.
+
+Der Schlamm trübt das Flusswasser, nimmt Wasserpflanzen das Licht und füllt die Flussbetten auf, sodass derselbe Sturm jetzt das Land flussabwärts überflutet. Tiere, die nur in diesem Wald lebten, verlieren Nahrung und Unterschlupf. So führt **der Verlust von Lebensräumen zum Verlust der Artenvielfalt**.
+
+## Sauerstoff im belasteten Fluss
+
+Abwasser, Abfälle aus der Landwirtschaft und Industrieabwässer tragen organisches Material in Flüsse. Bakterien bauen dieses Material ab und verbrauchen dabei gelösten Sauerstoff.
+
+Die Sauerstoffmenge, die Mikroorganismen zum Abbau des organischen Materials in einer Wasserprobe verbrauchen, heißt **biochemischer Sauerstoffbedarf (BSB)**. **Je höher der BSB, desto stärker ist das Wasser verschmutzt**, denn mehr Futter für Bakterien bedeutet mehr Sauerstoff, der den Fischen fehlt.
+
+Unterhalb eines Abwassereinlaufs sinkt der Sauerstoff zuerst und erholt sich dann, sobald das organische Material abgebaut ist und wieder Luft ins Wasser gelangt. Diese Delle heißt **Sauerstoffsenke**. Das Modell unten nimmt an, dass sauberes Wasser <InlineMath math="8\text{ mg/L}" /> Sauerstoff enthält und Abbau und Belüftung mit festen Raten ablaufen. Erhöhe den BSB des einströmenden Wassers und beobachte den tiefsten Punkt.
+
+<MathVisual
+  title={<>Die Sauerstoffsenke unterhalb eines Abwassereinlaufs</>}
+  description={
+    <>
+      Gelöster Sauerstoff{" "}
+      <InlineMath math="O(t) = 8 - b(e^{-0{,}3t} - e^{-0{,}6t})" /> mg/L,
+      wobei <InlineMath math="t" /> die Fließzeit in Tagen und{" "}
+      <InlineMath math="b" /> der BSB am Einlauf ist. Der schraffierte Bereich
+      liegt unter <InlineMath math="5\text{ mg/L}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10 }, y: { min: 0, max: 9 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "b", min: 0, max: 30, value: 20, step: 1, label: "b" },
+    ],
+    objects: [
+      { id: "oxygen", kind: "function", appearance: "primary", formula: "8 - b(exp(-0.3x) - exp(-0.6x))", domain: { min: 0, max: 10 } },
+      { id: "fish", kind: "region", appearance: "warning", inequalities: ["y < 5", "y > 0", "x > 0", "x < 10"] },
+      { id: "lowest", kind: "marker", appearance: "answer", x: "ln(2)/0.3", y: "8 - 0.25b" },
+    ],
+    labels: [
+      { key: "lowest", objectId: "lowest", at: { x: "ln(2)/0.3", y: "8 - 0.25b" }, placement: "below-right" },
+    ],
+    readouts: [
+      { key: "minimum", formula: "8 - 0.25b" },
+    ],
+  }}
+  labels={{
+    b: <>BSB am Einlauf <InlineMath math="b" /> in mg/L</>,
+    lowest: <>Tiefster Sauerstoff</>,
+    minimum: <>Niedrigster gelöster Sauerstoff in mg/L</>,
+  }}
+/>
+
+Rechne das für einen BSB von <InlineMath math="20\text{ mg/L}" /> durch. In diesem Modell tritt der tiefste Punkt auf, wenn <InlineMath math="e^{-0{,}3t}" /> auf die Hälfte sinkt und die Klammer ein Viertel ergibt:
+
+<MathContainer>
+<BlockMath math="e^{-0{,}3t} = \frac{1}{2} \quad\Rightarrow\quad t = \frac{\ln 2}{0{,}3} = 2{,}31\text{ Tage}" />
+<BlockMath math="O_{\min} = 8 - b\left(\frac{1}{2} - \frac{1}{4}\right) = 8 - \frac{20}{4} = 3\text{ mg/L}" />
+</MathContainer>
+
+Unter etwa <InlineMath math="5\text{ mg/L}" /> Sauerstoff geraten Fische und andere Wassertiere in Stress, also würden sie in dem Flussabschnitt um den zweiten Tag herum ersticken. Prüf mit dem Regler: Bei <InlineMath math="b = 20" /> zeigt die Anzeige <InlineMath math="3" />. Der größte BSB, bei dem die Senke über dem schraffierten Bereich bleibt, erfüllt <InlineMath math="8 - b/4 = 5" />, also <InlineMath math="b = 12\text{ mg/L}" />.
+
+> Ein hoher BSB bedeutet nicht viel Sauerstoff im Fluss, sondern starken Sauerstoffverbrauch durch Mikroben. Deshalb entfärbt sich Methylenblau in der schmutzigsten Probe am schnellsten.
+
+## Dünger und Algenblüte
+
+Dünger, der von Feldern abgeschwemmt wird, löst eine langsamere Form desselben Problems aus, die **Eutrophierung**. Nitrate und Phosphate lassen Algen an der Oberfläche massenhaft wachsen.
+
+Die Algenschicht nimmt das Licht, die Pflanzen darunter sterben, und wenn auch die Algen absterben, zersetzen Bakterien alles. **Die Zersetzer treiben den BSB nach oben**, der Sauerstoff sinkt, und Fische ersticken an Sauerstoffmangel statt an direkter Düngergiftigkeit.
+
+Bei Laborversuchen wird die Methylenblau-Probe oft falsch gedeutet. Da sich Methylenblau entfärbt, sobald der gelöste Sauerstoff verbraucht ist, gilt: **Je schneller eine Wasserprobe farblos wird, desto höher ist ihr BSB** und desto stärker ihre organische Belastung.
+
+## Zwei Fälle am Fluss
+
+Wende nun **BSB und Sauerstoffeinbruch** auf zwei Entscheidungen an, vor denen eine Gewässeraufsicht stehen könnte. Löse jeden Fall zuerst auf Papier und vergleiche dann deine Begründung mit der Lösung darunter.
+
+### Drei Proben ordnen
+
+In drei Wasserproben wurde Methylenblau gegeben. Es entfärbte sich nach <InlineMath math="40" /> Minuten in Probe P, nach <InlineMath math="3" /> Stunden in Probe Q und nach <InlineMath math="5" /> Tagen in Probe R. Ordne die Proben von der am stärksten zur am wenigsten verschmutzten und begründe.
+
+Von der am stärksten verschmutzten Probe an lautet die Reihenfolge **P, Q, R**. Methylenblau entfärbt sich, wenn der Sauerstoff verbraucht ist. Probe P hat ihren Sauerstoff am schnellsten verbraucht, enthält also die meisten Mikroorganismen und das meiste organische Material und hat den höchsten BSB. Probe R hielt ihren Sauerstoff tagelang, was zu fast sauberem Wasser passt.
+
+### Abwasser einer Fabrik
+
+Im Modell der Sauerstoffsenke <InlineMath math="O_{\min} = 8 - b/4" /> leitet eine Fabrik Abwasser mit einem BSB von <InlineMath math="16\text{ mg/L}" /> ein. Überleben die Fische flussabwärts? Bei welchem BSB läge der tiefste Punkt genau bei <InlineMath math="5\text{ mg/L}" />?
+
+Setz <InlineMath math="b = 16" /> in das Modell ein:
+
+<BlockMath math="O_{\min} = 8 - \frac{16}{4} = 4\text{ mg/L}" />
+
+Der tiefste Punkt liegt unter <InlineMath math="5\text{ mg/L}" />, also **geraten die Fische in Stress und können sterben**, etwa am zweiten Tag flussabwärts. Für einen tiefsten Punkt von genau <InlineMath math="5\text{ mg/L}" /> löst du <InlineMath math="8 - b/4 = 5" /> und erhältst <InlineMath math="b = 12\text{ mg/L}" />.
