@@ -1,0 +1,183 @@
+export const metadata = {
+  title: "Dynamisches Gleichgewicht umkehrbarer Reaktionen",
+  description:
+    "Beobachte umkehrbare Reaktionen am Kupfersulfat, erkenne, warum ein Gleichgewicht ein geschlossenes System braucht, und sieh beide Richtungen gleich schnell werden.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Chemisches Gleichgewicht",
+};
+
+## Umkehrbare Reaktionen
+
+Stell dir eine Buchhandlung mit zwei Türen vor. Jede Minute gehen <InlineMath math="5" /> Menschen vorne hinein und <InlineMath math="5" /> hinten hinaus. Niemand steht still, doch die Zahl der Gäste im Laden bleibt gleich.
+
+Genau so arbeitet das **dynamische Gleichgewicht** in der Chemie. Bei einer umkehrbaren Reaktion reagieren Produkte wieder zurück zu Edukten, weshalb wir einen Doppelpfeil schreiben.
+
+<BlockMath math="\mathrm{A} \rightleftharpoons \mathrm{B}" />
+
+### Kupfersulfat erhitzen
+
+Wasserhaltiges Kupfer(II)-sulfat zeigt eine umkehrbare Reaktion, die du direkt sehen kannst. Beim Erhitzen geben die **blauen Kristalle** Wasser ab, und ein weißes Pulver bleibt zurück. Tropfst du Wasser auf das weiße Pulver, wird es wieder blau und gibt dabei Wärme ab.
+
+<BlockMath math="\mathrm{CuSO_4{\cdot}5H_2O} \rightleftharpoons \mathrm{CuSO_4} + 5\mathrm{H_2O}" />
+
+Die Massen stimmen auf beiden Seiten überein. Ein Mol der blauen Kristalle wiegt <InlineMath math="250\text{ g}" /> und zerfällt in <InlineMath math="160\text{ g}" /> wasserfreies Kupfer(II)-sulfat und fünf Mol Wasser:
+
+<BlockMath math="160 + 5 \cdot 18 = 250" />
+
+### Geschlossene Systeme
+
+Ein Gleichgewicht stellt sich nur in einem **geschlossenen System** ein, in das kein Stoff hinein und aus dem kein Stoff heraus gelangt. Erhitzt du Kalkstein in einem offenen Tiegel, entweicht das Kohlenstoffdioxid in die Luft. Die Rückreaktion bekommt so nie eine Chance, und der Feststoff zerfällt vollständig.
+
+<BlockMath math="\mathrm{CaCO_3}(s) \rightleftharpoons \mathrm{CaO}(s) + \mathrm{CO_2}(g)" />
+
+In einem verschlossenen Gefäß bleibt das Kohlenstoffdioxid gefangen. Seine Konzentration steigt, bis es sich genauso schnell wieder mit Calciumoxid verbindet, wie neues Kohlenstoffdioxid entsteht, und das Gemisch erreicht das Gleichgewicht.
+
+## Einstellung des Gleichgewichts
+
+Am Anfang liegt nur <InlineMath math="\mathrm{A}" /> vor, also läuft die Hinreaktion schnell. Je mehr <InlineMath math="\mathrm{B}" /> entsteht, desto schneller wird die Rückreaktion, bis **Hinreaktion und Rückreaktion gleich schnell laufen**. Beide Prozesse laufen weiter, doch die Konzentrationen von <InlineMath math="\mathrm{A}" /> und <InlineMath math="\mathrm{B}" /> bleiben unverändert.
+
+> Chemisches Gleichgewicht heißt nie, dass die Reaktion stoppt oder gleich viel Edukt und Produkt vorliegt. Gleich groß sind allein die beiden Reaktionsgeschwindigkeiten.
+
+Beobachte im 3D-Reaktor unten, wie Teilchen ständig in beide Richtungen reagieren. Verändere Hinrate, Rückrate und Startkonzentration, bis beide Geschwindigkeiten zusammenfallen.
+
+<DynamicEquilibriumLab
+  title={<>Teilchenreaktor für dynamisches Gleichgewicht</>}
+  description={
+    <>
+      Steuere die Hin- und Rückgeschwindigkeitskonstanten{" "}
+      <InlineMath math="k_f" /> und <InlineMath math="k_r" /> sowie die
+      Startkonzentration und beobachte, wie sich <InlineMath math="r_f = r_r" />{" "}
+      einstellt.
+    </>
+  }
+  systems={["generic", "nitrogenDioxide", "hydrogenIodide"]}
+  forwardRate={{ min: 0.1, max: 2, value: 0.6 }}
+  reverseRate={{ min: 0.1, max: 2, value: 0.2 }}
+  initialReactant={{ min: 0.2, max: 2, value: 1 }}
+  labels={{
+    equilibrium: <>Gleichgewichtsverhältnis</>,
+    forwardRate: "Hinreaktionskonstante",
+    initial: "Startkonzentration",
+    rateForward: <>Hinrate <InlineMath math="r_f" /></>,
+    rateReverse: <>Rückrate <InlineMath math="r_r" /></>,
+    reverseRate: "Rückreaktionskonstante",
+    state: <>Systemzustand</>,
+    states: {
+      approaching: "Auf dem Weg",
+      balanced: "Dynamisches Gleichgewicht",
+    },
+    system: "Reaktionssystem",
+    systems: {
+      generic: {
+        equation: <><InlineMath math="\mathrm{A} \rightleftharpoons \mathrm{B}" /></>,
+        name: "Reversible A and B",
+        product: "Produkt B",
+        reactant: "Edukt A",
+      },
+      nitrogenDioxide: {
+        equation: <><InlineMath math="\mathrm{N_2O_4} \rightleftharpoons 2\mathrm{NO_2}" /></>,
+        name: "Dinitrogen tetroxide",
+        product: "Stickstoffdioxid-Gas",
+        reactant: "Distickstofftetroxid-Gas",
+      },
+      hydrogenIodide: {
+        equation: <><InlineMath math="\mathrm{H_2} + \mathrm{I_2} \rightleftharpoons 2\mathrm{HI}" /></>,
+        name: "Hydrogen and iodine",
+        product: "HI-Gas",
+        reactant: "Wasserstoff und Iod",
+      },
+    },
+    view: "3D-Teilchenreaktor für dynamisches Gleichgewicht",
+  }}
+/>
+
+Achte darauf, dass sich die Teilchenzahlen nicht mehr ändern, während **die Reaktionen in beide Richtungen weiterlaufen**. Genau das bedeutet das Wort dynamisch.
+
+## Konstante Konzentrationen
+
+Im Reaktor siehst du unmittelbar, dass Zusammenstöße weiterlaufen, sobald die Teilchenzahlen konstant werden. Verschiebe nun unten die Geschwindigkeitskonstanten <InlineMath math="k_1" /> und <InlineMath math="k_2" /> im Konzentrationsgraphen. Achte darauf, ob die Kurven von <InlineMath math="[\mathrm{A}]" /> und <InlineMath math="[\mathrm{B}]" /> auf derselben Höhe waagerecht werden.
+
+<MathVisual
+  title={<>Konzentrationen auf dem Weg ins Gleichgewicht</>}
+  description={
+    <>
+      Die Reaktion <InlineMath math="\mathrm{A} \rightleftharpoons \mathrm{B}" />{" "}
+      startet bei <InlineMath math="[\mathrm{A}] = 1\text{ M}" />. Mit{" "}
+      <InlineMath math="k_1 = 0{,}6" /> und <InlineMath math="k_2 = 0{,}2" />{" "}
+      stellen sich <InlineMath math="[\mathrm{A}] = 0{,}25\text{ M}" /> und{" "}
+      <InlineMath math="[\mathrm{B}] = 0{,}75\text{ M}" /> ein.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10 }, y: { min: 0, max: 1 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 0.1, max: 1, value: 0.6, step: 0.05, label: "a" },
+      { name: "b", min: 0.1, max: 1, value: 0.2, step: 0.05, label: "b" },
+    ],
+    objects: [
+      { id: "reactant", kind: "function", appearance: "secondary", formula: "b/(a + b) + (a/(a + b))*exp(-(a + b)*x)", domain: { min: 0, max: 10 } },
+      { id: "product", kind: "function", appearance: "primary", formula: "(a/(a + b))*(1 - exp(-(a + b)*x))", domain: { min: 0, max: 10 } },
+    ],
+    readouts: [
+      { key: "reactant-end", formula: "b/(a + b)" },
+      { key: "product-end", formula: "a/(a + b)" },
+      { key: "constant", formula: "a/b" },
+    ],
+  }}
+  labels={{
+    a: <>Geschwindigkeitskonstante der Hinreaktion <InlineMath math="k_1" /></>,
+    b: <>Geschwindigkeitskonstante der Rückreaktion <InlineMath math="k_2" /></>,
+    "reactant-end": <><InlineMath math="[\mathrm{A}]" /> im Gleichgewicht in <InlineMath math="\text{M}" /></>,
+    "product-end": <><InlineMath math="[\mathrm{B}]" /> im Gleichgewicht in <InlineMath math="\text{M}" /></>,
+    constant: <>Gleichgewichtskonstante <InlineMath math="K = \dfrac{k_1}{k_2}" /></>,
+  }}
+/>
+
+Du siehst beide Kurven auf unterschiedlichen Höhen abflachen. Viele glauben irrtümlich, im Gleichgewicht gelte <InlineMath math="[\mathrm{A}] = [\mathrm{B}]" />, doch **die Konzentrationen hören lediglich auf sich zu ändern**, festgelegt durch das Verhältnis von <InlineMath math="k_1" /> zu <InlineMath math="k_2" />.
+
+## Hinreaktion und Rückreaktion
+
+Vergleiche nun die Geschwindigkeiten im zweiten Graphen. Beobachte, wie die Hinreaktion <InlineMath math="k_1[\mathrm{A}]" /> und die Rückreaktion <InlineMath math="k_2[\mathrm{B}]" /> auf einer gemeinsamen Linie zusammenlaufen.
+
+<MathVisual
+  title={<>Geschwindigkeit der Hin- und Rückreaktion</>}
+  description={
+    <>
+      Für <InlineMath math="k_1 = 0{,}6" /> und <InlineMath math="k_2 = 0{,}2" />{" "}
+      sinkt die Hinreaktion und steigt die Rückreaktion, bis sich beide bei{" "}
+      <InlineMath math="0{,}15\text{ M s}^{-1}" /> treffen.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10 }, y: { min: 0, max: 1 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 0.1, max: 1, value: 0.6, step: 0.05, label: "a" },
+      { name: "b", min: 0.1, max: 1, value: 0.2, step: 0.05, label: "b" },
+    ],
+    objects: [
+      { id: "forward", kind: "function", appearance: "primary", formula: "a*(b/(a + b) + (a/(a + b))*exp(-(a + b)*x))", domain: { min: 0, max: 10 } },
+      { id: "reverse", kind: "function", appearance: "secondary", formula: "b*(a/(a + b))*(1 - exp(-(a + b)*x))", domain: { min: 0, max: 10 } },
+    ],
+    readouts: [
+      { key: "equal-rate", formula: "a*b/(a + b)" },
+    ],
+  }}
+  labels={{
+    a: <>Geschwindigkeitskonstante der Hinreaktion <InlineMath math="k_1" /></>,
+    b: <>Geschwindigkeitskonstante der Rückreaktion <InlineMath math="k_2" /></>,
+    "equal-rate": <>Geschwindigkeit im Gleichgewicht in <InlineMath math="\text{M s}^{-1}" /></>,
+  }}
+/>
+
+Sobald beide Linien verschmelzen, **entsteht und zerfällt Produkt exakt gleich schnell**. Deshalb wirkt der Kolben von außen ruhig, während Teilchen in jeder Sekunde nach beiden Seiten reagieren.
+
+Gleiche Geschwindigkeiten legen außerdem **das Verhältnis der beiden Konzentrationen** fest. Setzt du die Geschwindigkeit der Hinreaktion gleich der Rückreaktion, folgt:
+
+<BlockMath math="k_1[\mathrm{A}] = k_2[\mathrm{B}] \implies \frac{[\mathrm{B}]}{[\mathrm{A}]} = \frac{k_1}{k_2}" />
+
+Ist <InlineMath math="k_1" /> doppelt so groß wie <InlineMath math="k_2" /> und enthält der Kolben anfangs <InlineMath math="0{,}90\text{ M}" /> <InlineMath math="\mathrm{A}" />, liegt im Gleichgewicht doppelt so viel <InlineMath math="\mathrm{B}" /> wie <InlineMath math="\mathrm{A}" /> vor, also <InlineMath math="[\mathrm{A}] = 0{,}30\text{ M}" /> und <InlineMath math="[\mathrm{B}] = 0{,}60\text{ M}" />. Dieses feste Verhältnis ist die [Gleichgewichtskonstante](/de/faecher/chemie/chemisches-gleichgewicht/gleichgewichtskonstanten), und es bleibt gleich, egal mit wie viel <InlineMath math="\mathrm{A}" /> du beginnst.

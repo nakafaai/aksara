@@ -1,0 +1,169 @@
+export const metadata = {
+  title: "Pengiraan Keseimbangan dengan K dan Q",
+  description:
+    "Isi jadual awal, perubahan, dan keseimbangan, kira kepekatan keseimbangan, semak jawapan dengan Kc, dan bandingkan Q dengan K untuk meramal arah anjakan.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Keseimbangan Kimia",
+};
+
+## Jadual Keseimbangan
+
+Nilai <InlineMath math="K_c" /> memberi kamu dua kemahiran praktikal dalam pengiraan keseimbangan kimia. Kamu boleh mengira **kepekatan akhir setiap bahan semasa keseimbangan** daripada jumlah awal, atau meramal **arah anjakan sesuatu campuran** yang belum mencapai keseimbangan.
+
+Untuk menjejak berapa banyak bahan yang habis dan hasil yang terbentuk, gunakan **jadual awal, perubahan dan keseimbangan**. Anggapnya seperti buku rekod tunai: baki awal ditambah atau ditolak perubahan memberi baki akhir.
+
+Katakan kamu memasukkan <InlineMath math="1\text{ mol}" /> <InlineMath math="\mathrm{H_2}" /> dan <InlineMath math="1\text{ mol}" /> <InlineMath math="\mathrm{I_2}" /> ke dalam bekas <InlineMath math="1\text{ L}" /> dengan <InlineMath math="K_c = 64" /> bagi tindak balas di bawah.
+
+<BlockMath math="\mathrm{H_2}(g) + \mathrm{I_2}(g) \rightleftharpoons 2\mathrm{HI}(g)" />
+
+Kerana isi padu bekas <InlineMath math="1\text{ L}" />, kepekatan awal <InlineMath math="\mathrm{H_2}" /> dan <InlineMath math="\mathrm{I_2}" /> masing-masing ialah <InlineMath math="1\text{ M}" />. Jika sebanyak <InlineMath math="x" /> bertindak balas, maka <InlineMath math="\mathrm{HI}" /> bertambah sebanyak <InlineMath math="2x" /> mengikut pekalinya.
+
+| Bahan | <InlineMath math="\mathrm{H_2}" /> | <InlineMath math="\mathrm{I_2}" /> | <InlineMath math="\mathrm{HI}" /> |
+| :--- | :--- | :--- | :--- |
+| Awal | <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="0" /> |
+| Perubahan | <InlineMath math="-x" /> | <InlineMath math="-x" /> | <InlineMath math="+2x" /> |
+| Keseimbangan | <InlineMath math="1 - x" /> | <InlineMath math="1 - x" /> | <InlineMath math="2x" /> |
+
+## Mencari Nilai x
+
+Setelah jadual diisi, **hanya tinggal satu anu**, dan ungkapan <InlineMath math="K_c" /> menentukannya.
+
+Masukkan baris keseimbangan ke dalam ungkapan <InlineMath math="K_c" />. Kedua-dua belah ialah kuasa dua sempurna dan <InlineMath math="x" /> berada antara <InlineMath math="0" /> dengan <InlineMath math="1" />, jadi kita ambil punca kuasa dua positif terus.
+
+<MathContainer>
+<BlockMath math="\frac{(2x)^2}{(1 - x)^2} = 64 \implies \frac{2x}{1 - x} = 8" />
+<BlockMath math="2x = 8 - 8x \implies x = 0.8" />
+</MathContainer>
+
+Semasa seimbang, <InlineMath math="[\mathrm{H_2}]" /> dan <InlineMath math="[\mathrm{I_2}]" /> masing-masing ialah <InlineMath math="0.2\text{ M}" />, manakala **<InlineMath math="[\mathrm{HI}] = 1.6\text{ M}" />**. Masukkan semula ke dalam rumus asal untuk menyemak pengiraan kamu.
+
+<BlockMath math="K_c = \frac{1.6^2}{0.2 \times 0.2} = \frac{2.56}{0.04} = 64" />
+
+Bandingkan bar awal dan keseimbangan pada carta di bawah untuk melihat nisbah pekalinya secara langsung.
+
+<Chart
+  title={<>Kepekatan Awal dan Keseimbangan</>}
+  bars="apart"
+  categories={["Hidrogen", "Iodin", "Hidrogen iodida"]}
+  series={[
+    { label: "Awal (M)", mark: "bar", values: [1, 1, 0] },
+    { label: "Keseimbangan (M)", mark: "bar", values: [0.2, 0.2, 1.6] },
+  ]}
+  valueLabel="Kepekatan (M)"
+  valueRange={{ min: 0, max: 1.8 }}
+  description={
+    <>
+      Setiap <InlineMath math="0.8\text{ M}" /> hidrogen dan iodin yang bertindak
+      balas membentuk <InlineMath math="1.6\text{ M}" /> hidrogen iodida, sepadan
+      dengan nisbah pekali <InlineMath math="1 : 1 : 2" />.
+    </>
+  }
+/>
+
+Jelas kelihatan pengurangan <InlineMath math="0.8\text{ M}" /> bagi setiap bahan menghasilkan kenaikan tepat dua kali ganda, iaitu <InlineMath math="1.6\text{ M}" />, pada hasil.
+
+## Nisbah Satu kepada Satu
+
+Apabila semua pekali bernilai satu, **jalan pintas punca kuasa dua yang sama** berfungsi lebih cepat lagi.
+
+Cuba ulangi kaedah yang sama pada tindak balas <InlineMath math="1 : 1" /> berikut dengan <InlineMath math="1\text{ mol}" /> <InlineMath math="\mathrm{A}" /> dan <InlineMath math="1\text{ mol}" /> <InlineMath math="\mathrm{B}" /> dalam <InlineMath math="1\text{ L}" /> apabila <InlineMath math="K_c = 4" />.
+
+<MathContainer>
+<BlockMath math="\mathrm{A}(g) + \mathrm{B}(g) \rightleftharpoons \mathrm{C}(g) + \mathrm{D}(g)" />
+<BlockMath math="\frac{x^2}{(1 - x)^2} = 4 \implies \frac{x}{1 - x} = 2 \implies x = \frac{2}{3} \approx 0.67" />
+</MathContainer>
+
+Kita mendapat <InlineMath math="[\mathrm{C}]" /> dan <InlineMath math="[\mathrm{D}]" /> masing-masing <InlineMath math="0.67\text{ M}" />, manakala <InlineMath math="[\mathrm{A}]" /> dan <InlineMath math="[\mathrm{B}]" /> masing-masing <InlineMath math="0.33\text{ M}" />. Semakan nisbah <InlineMath math="(2/3)^2 / (1/3)^2" /> terus menghasilkan <InlineMath math="4" />.
+
+## Hasil Bahagi Tindak Balas
+
+Apabila kamu diberi satu campuran rawak yang mungkin belum seimbang, kira **hasil bahagi tindak balas <InlineMath math="Q" />** menggunakan rumus yang sama seperti <InlineMath math="K_c" />, kemudian bandingkan dengan <InlineMath math="K_c" /> untuk mengetahui arah anjakannya.
+
+| Keadaan | Maksudnya | Arah anjakan |
+| :--- | :--- | :--- |
+| <InlineMath math="Q < K" /> | hasil masih terlalu sedikit | ke kanan, membentuk hasil |
+| <InlineMath math="Q = K" /> | campuran sudah seimbang | tiada anjakan |
+| <InlineMath math="Q > K" /> | hasil terlalu banyak | ke kiri, membentuk bahan |
+
+> Q menggunakan kepekatan yang ada sekarang, manakala K menggunakan kepekatan semasa keseimbangan. Membandingkan kedua-duanya menunjukkan arah yang masih perlu dilalui tindak balas.
+
+### Neraca Condong
+
+Bayangkan <InlineMath math="Q" /> dan <InlineMath math="K" /> sebagai dua lengan neraca. Tindak balas sentiasa bergerak ke arah yang **mengimbangkan semula lengan neraca**.
+
+Uji perbandingan <InlineMath math="Q_c" /> melawan <InlineMath math="K_c" /> secara langsung dalam bekas tindak balas 3D di bawah. Gerakkan peluncur kepekatan bahan dan hasil untuk melihat neraca menentukan arah anjakan secara spontan.
+
+<EquilibriumQuotientLab
+  title={<>Neraca Hasil Bahagi Tindak Balas melawan Kc</>}
+  description={
+    <>
+      Laraskan kepekatan awal bahan dan hasil bagi{" "}
+      <InlineMath math="\mathrm{N_2O_4} \rightleftharpoons 2\mathrm{NO_2}" /> dengan{" "}
+      <InlineMath math="K_c = 4" /> untuk melihat arah anjakan hingga{" "}
+      <InlineMath math="Q_c = K_c" />.
+    </>
+  }
+  kc={4}
+  stoichiometry="oneToTwo"
+  reactant={{ min: 0.1, max: 4, value: 1 }}
+  product={{ min: 0, max: 4, value: 1 }}
+  labels={{
+    direction: <>Arah anjakan</>,
+    directions: {
+      equilibrium: <>Sudah seimbang</>,
+      forward: <>Beranjak ke kanan</>,
+      reverse: <>Beranjak ke kiri</>,
+    },
+    equation: <><InlineMath math="\mathrm{N_2O_4}(g) \rightleftharpoons 2\mathrm{NO_2}(g)" /></>,
+    kc: <>Pemalar <InlineMath math="K_c" /></>,
+    product: "Kepekatan hasil",
+    quotient: <>Hasil bahagi <InlineMath math="Q_c" /></>,
+    reactant: "Kepekatan bahan",
+    view: "Bekas tindak balas dan neraca hasil bahagi 3D",
+  }}
+/>
+
+Apabila hasil dinaikkan sehingga <InlineMath math="Q_c" /> melebihi <InlineMath math="4" />, bekas menolak tindak balas ke kiri sehingga neraca rata semula. Ambil sistem <InlineMath math="\mathrm{H_2} + \mathrm{I_2} \rightleftharpoons 2\mathrm{HI}" /> dengan <InlineMath math="K_c = 64" /> apabila <InlineMath math="[\mathrm{H_2}]" /> dan <InlineMath math="[\mathrm{I_2}]" /> masing-masing <InlineMath math="0.5\text{ M}" />. Gerakkan kepekatan <InlineMath math="[\mathrm{HI}]" /> di bawah untuk melihat bila <InlineMath math="Q" /> memotong garis mendatar <InlineMath math="K_c = 64" />.
+
+<MathVisual
+  title={<>Hasil Bahagi Tindak Balas melawan Kepekatan Hidrogen Iodida</>}
+  description={
+    <>
+      Dengan <InlineMath math="[\mathrm{H_2}] = [\mathrm{I_2}] = 0.5\text{ M}" />,
+      nilai <InlineMath math="Q = 4[\mathrm{HI}]^2" />. Pada{" "}
+      <InlineMath math="[\mathrm{HI}] = 2\text{ M}" />, nilai <InlineMath math="Q = 16" />{" "}
+      masih di bawah <InlineMath math="64" />, jadi tindak balas beranjak ke kanan.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 6 }, y: { min: 0, max: 150 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "d", min: 0, max: 6, value: 2, step: 0.1, label: "d" },
+    ],
+    objects: [
+      { id: "quotient", kind: "function", appearance: "primary", formula: "4*x^2", domain: { min: 0, max: 6 } },
+      { id: "constant", kind: "function", appearance: "reference", formula: "64", domain: { min: 0, max: 6 } },
+      { id: "now", kind: "marker", x: "d", y: "4*d^2", appearance: "answer" },
+    ],
+    readouts: [
+      { key: "quotient-value", formula: "4*d^2" },
+    ],
+  }}
+  labels={{
+    d: <>Kepekatan <InlineMath math="[\mathrm{HI}]" /> dalam <InlineMath math="\text{M}" /></>,
+    "quotient-value": <>Hasil bahagi tindak balas <InlineMath math="Q" /></>,
+  }}
+/>
+
+Apabila <InlineMath math="[\mathrm{HI}]" /> mencecah <InlineMath math="4\text{ M}" />, <InlineMath math="Q" /> menyentuh <InlineMath math="64" /> dan anjakan berhenti. Jika <InlineMath math="[\mathrm{HI}]" /> melebihi <InlineMath math="4\text{ M}" />, titik naik melepasi garis lalu tindak balas berpatah balik ke kiri.
+
+### Semakan Ammonia
+
+Cuba guna cara yang sama untuk sintesis ammonia dengan <InlineMath math="K_c = 0.5" /> apabila semua gas bermula pada <InlineMath math="1\text{ M}" />.
+
+<BlockMath math="Q = \frac{[\mathrm{NH_3}]^2}{[\mathrm{N_2}][\mathrm{H_2}]^3} = \frac{1^2}{1 \times 1^3} = 1" />
+
+Kerana <InlineMath math="Q = 1" /> lebih besar daripada <InlineMath math="K_c = 0.5" />, ammonia berlebihan, jadi **tindak balas beranjak ke kiri** menguraikan sebahagian ammonia.

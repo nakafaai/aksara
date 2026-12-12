@@ -1,0 +1,196 @@
+export const metadata = {
+  title: "Shifting Equilibria and Making Ammonia",
+  description:
+    "Predict how concentration, pressure, temperature, and catalysts affect an equilibrium, see why only temperature changes K, and explain the Haber process conditions.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Chemical Equilibrium",
+};
+
+## Responding to a Disturbance
+
+Imagine a balanced seesaw. Push down on one end and the system responds to relieve your push. That idea is **Le Chatelier's principle**: when you disturb a system at equilibrium, it shifts in the direction that partly cancels the disturbance.
+
+Use the table below as a quick guide. Each row names a disturbance, the direction the equilibrium moves to oppose it, and whether **the value of K changes**.
+
+| Disturbance | Shift | Does K change? |
+| :--- | :--- | :--- |
+| Add a reactant | Towards products | No |
+| Remove a product | Towards products | No |
+| Raise the pressure | Towards fewer gas moles | No |
+| Raise the temperature | In the endothermic direction | Yes |
+| Add a catalyst | No shift | No |
+
+## Concentration and Pressure
+
+Two disturbances move the equilibrium position without changing <InlineMath math="K" /> at all. First, **adding a reactant** pushes the reaction right to consume it, while adding a product pushes it left.
+
+Second, **raising pressure by shrinking the volume** crowds the gas molecules, so the reaction shifts toward the side with fewer moles of gas. When both sides carry the same number of gas moles, pressure changes cause no shift.
+
+### Chromate and Dichromate
+
+Chromate and dichromate ions make **a concentration shift visible**. In water the two ions are in equilibrium:
+
+<BlockMath math="2\mathrm{CrO_4^{2-}}(aq) + 2\mathrm{H^+}(aq) \rightleftharpoons \mathrm{Cr_2O_7^{2-}}(aq) + \mathrm{H_2O}(l)" />
+
+Adding acid raises <InlineMath math="[\mathrm{H^+}]" />, so the equilibrium shifts right and the yellow solution turns orange. Adding alkali removes <InlineMath math="\mathrm{H^+}" /> as water, so the mixture shifts back left and turns yellow again.
+
+### Compressing the Gas
+
+To see pressure at work quantitatively, look at <InlineMath math="\mathrm{N_2O_4}" /> dissociation and its **degree of dissociation** <InlineMath math="\alpha" />.
+
+<MathContainer>
+<BlockMath math="\mathrm{N_2O_4}(g) \rightleftharpoons 2\mathrm{NO_2}(g)" />
+<BlockMath math="K_p = \frac{4\alpha^2 P}{1 - \alpha^2} \implies \alpha = \sqrt{\frac{K_p}{K_p + 4P}}" />
+</MathContainer>
+
+Raise the total pressure <InlineMath math="P" /> on the graph below and watch how quickly the dissociation fraction <InlineMath math="\alpha" /> drops.
+
+<MathVisual
+  title={<>Degree of Dissociation against Total Pressure</>}
+  description={
+    <>
+      For <InlineMath math="K_p = 0.15\text{ atm}" />, dissociation falls from
+      about <InlineMath math="52\%" /> at <InlineMath math="0.1\text{ atm}" /> down
+      to <InlineMath math="19\%" /> at <InlineMath math="1\text{ atm}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 5 }, y: { min: 0, max: 1 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "c", min: 0.05, max: 1, value: 0.15, step: 0.01, label: "c" },
+      { name: "p", min: 0.1, max: 5, value: 1, step: 0.1, label: "p" },
+    ],
+    objects: [
+      { id: "dissociation", kind: "function", appearance: "primary", formula: "sqrt(c/(c + 4*x))", domain: { min: 0.05, max: 5 } },
+      { id: "now", kind: "marker", x: "p", y: "sqrt(c/(c + 4*p))", appearance: "answer" },
+    ],
+    readouts: [
+      { key: "percent", formula: "100*sqrt(c/(c + 4*p))" },
+    ],
+  }}
+  labels={{
+    c: <>Constant <InlineMath math="K_p" /> in <InlineMath math="\text{atm}" /></>,
+    p: <>Total pressure <InlineMath math="P" /> in <InlineMath math="\text{atm}" /></>,
+    percent: <>Degree of dissociation as a percentage</>,
+  }}
+/>
+
+Squeezing the vessel forces two <InlineMath math="\mathrm{NO_2}" /> molecules back into one <InlineMath math="\mathrm{N_2O_4}" /> molecule to ease the crowding, while <InlineMath math="K_p" /> itself stays locked at <InlineMath math="0.15\text{ atm}" />.
+
+## Temperature Changes
+
+**Temperature is the only disturbance that changes <InlineMath math="K" />**. Treat heat like a substance in the equation: raise the temperature and the system absorbs that extra heat by shifting in the endothermic direction.
+
+For an exothermic reaction (<InlineMath math="\Delta H < 0" />), heating shifts equilibrium left and shrinks <InlineMath math="K" />. For an endothermic reaction (<InlineMath math="\Delta H > 0" />), heating grows <InlineMath math="K" />. Flip the sign of <InlineMath math="\Delta H" /> in the van 't Hoff graph below to watch the slope reverse.
+
+<MathVisual
+  title={<>Logarithm of the Equilibrium Constant against Temperature</>}
+  description={
+    <>
+      With <InlineMath math="\Delta H = -92\text{ kJ}" />,{" "}
+      <InlineMath math="\log K" /> drops steeply as temperature rises. Switch{" "}
+      <InlineMath math="\Delta H" /> to a positive value to see the curve climb
+      instead.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 250, max: 800 }, y: { min: -12, max: 12 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "h", min: -100, max: 100, value: -92, step: 1, label: "h" },
+      { name: "s", min: 250, max: 800, value: 700, step: 10, label: "s" },
+    ],
+    objects: [
+      { id: "log-constant", kind: "function", appearance: "primary", formula: "-52.2*h*(1/x - 1/298)", domain: { min: 250, max: 800 } },
+      { id: "now", kind: "marker", x: "s", y: "-52.2*h*(1/s - 1/298)", appearance: "answer" },
+    ],
+    readouts: [
+      { key: "log-value", formula: "-52.2*h*(1/s - 1/298)" },
+    ],
+  }}
+  labels={{
+    h: <>Enthalpy change <InlineMath math="\Delta H" /> in <InlineMath math="\text{kJ}" /></>,
+    s: <>Temperature <InlineMath math="T" /> in <InlineMath math="\text{K}" /></>,
+    "log-value": <>Value of <InlineMath math="\log K" /></>,
+  }}
+/>
+
+With <InlineMath math="\Delta H" /> negative, <InlineMath math="K" /> falls as the temperature rises, and with <InlineMath math="\Delta H" /> positive, <InlineMath math="K" /> rises. **The sign of the enthalpy change alone decides** which way heating moves the equilibrium.
+
+## Conditions for Ammonia
+
+That curve explains the industrial trade-off behind the **Haber-Bosch process** used to manufacture fertilizer ammonia.
+
+<BlockMath math="\mathrm{N_2}(g) + 3\mathrm{H_2}(g) \rightleftharpoons 2\mathrm{NH_3}(g), \qquad \Delta H = -92.2\text{ kJ}" />
+
+Because <InlineMath math="4\text{ mol}" /> of gas become <InlineMath math="2\text{ mol}" />, factories apply high pressure to push the equilibrium right. A cold reactor would give a larger <InlineMath math="K" />, yet the reaction would crawl too slowly for production.
+
+Engineers compromise with a **moderate <InlineMath math="400" /> to <InlineMath math="500^\circ\text{C}" /> and an iron catalyst**, while continually condensing and removing <InlineMath math="\mathrm{NH_3}" /> so equilibrium keeps shifting right.
+
+## Catalysts and Yield
+
+Many learners think a catalyst increases the final yield. In reality, a catalyst speeds up the forward and reverse paths equally, so **a catalyst only shortens the time to reach equilibrium** without changing how much product you get.
+
+> Adding reactants or products, changing pressure, or inserting a catalyst never changes the numerical value of the equilibrium constant <InlineMath math="K" />.
+
+Test every Le Chatelier disturbance hands-on inside the 3D piston reactor below. Compare how piston pressure, heating or cooling, reactant injection, and a catalyst affect yield and <InlineMath math="K_c" />.
+
+<LeChatelierLab
+  title={<>Le Chatelier Piston Gas Reactor</>}
+  description={
+    <>
+      Compress the piston, vary temperature, inject reactant, or switch on the
+      catalyst for Haber-Bosch and{" "}
+      <InlineMath math="\mathrm{N_2O_4} \rightleftharpoons 2\mathrm{NO_2}" /> to
+      compare shifts and <InlineMath math="K_c" />.
+    </>
+  }
+  systems={["haber", "nitrogenDioxide"]}
+  disturbances={["pressure", "temperature", "concentration", "catalyst"]}
+  labels={{
+    catalyst: "Catalyst active",
+    concentration: "Add reactant",
+    disturbance: "Disturbance",
+    disturbances: {
+      catalyst: "Catalyst",
+      concentration: "Concentration",
+      pressure: "Piston pressure",
+      temperature: "Temperature",
+    },
+    kcChange: <>Effect on <InlineMath math="K_c" /></>,
+    kcStates: {
+      constant: "Constant",
+      decreases: "Decreases",
+      increases: "Increases",
+    },
+    pressure: "Piston pressure",
+    shift: <>Equilibrium shift</>,
+    shifts: {
+      forward: <>Right (products)</>,
+      none: <>No shift</>,
+      reverse: <>Left (reactants)</>,
+    },
+    system: "Gas system",
+    systems: {
+      haber: {
+        enthalpy: "Exothermic",
+        equation: <><InlineMath math="\mathrm{N_2} + 3\mathrm{H_2} \rightleftharpoons 2\mathrm{NH_3}" /></>,
+        name: "Haber-Bosch",
+      },
+      nitrogenDioxide: {
+        enthalpy: "Endothermic",
+        equation: <><InlineMath math="\mathrm{N_2O_4} \rightleftharpoons 2\mathrm{NO_2}" /></>,
+        name: "Dinitrogen tetroxide",
+      },
+    },
+    temperature: "Reactor temperature",
+    view: "3D Le Chatelier piston gas reactor",
+    yield: <>Product yield</>,
+  }}
+/>
+
+Switching on the catalyst makes the piston reactor settle faster without altering the final yield or <InlineMath math="K_c" />. Raising temperature on exothermic Haber-Bosch lowers <InlineMath math="K_c" /> and shifts the mixture left.
