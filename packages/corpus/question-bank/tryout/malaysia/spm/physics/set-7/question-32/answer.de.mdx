@@ -1,28 +1,37 @@
-# Warum das flüssige Metall einen Schub bekommt
+# Gegeben
 
-Stell dir die flüssige Legierung als viele winzige Drähte vor, die quer im Kanal liegen, von Wand zu Wand. Jeder trägt Strom, und ein Strom im Magnetfeld bekommt einen seitlichen Stoß. Hier zeigt dieser Stoß den Kanal entlang, also **schiebt das Feld die Flüssigkeit vorwärts**, ganz ohne bewegte Teile.
+Die Legierung hat die **Dichte <InlineMath math="850\text{ kg m}^{-3}" />**, der Kanal ist <InlineMath math="4{,}0\text{ cm}" /> breit und <InlineMath math="1{,}0\text{ cm}" /> hoch. Auf <InlineMath math="10\text{ cm}" /> Länge wirkt ein **senkrechtes Feld von <InlineMath math="0{,}50\text{ T}" />**, und ein **Strom von <InlineMath math="500\text{ A}" /> fließt von Wand zu Wand quer durch die Flüssigkeit**. Nimm <InlineMath math="g=9{,}81\text{ m s}^{-2}" />.
 
-Der Strom läuft quer über die <InlineMath math="4{,}0\text{ cm}" /> Breite, also ist diese Breite die Drahtlänge im Feld, und die Kraft ist <InlineMath math="F=BIw" />.
+# Gesucht
 
-# Eine Kraft, verteilt auf die Stirnfläche
+Die Druckdifferenz der Pumpe, die Höhe der Legierungssäule, die sie in einem senkrechten Rohr trägt, und der Strom für eine Säule von <InlineMath math="4{,}5\text{ m}" />, wenn der Kanal <InlineMath math="2{,}0\text{ cm}" /> hoch wäre.
 
-Druck ist Kraft, verteilt auf eine Fläche. Der Schub wirkt auf die Flüssigkeit, die den Querschnitt des Kanals füllt, das kleine Rechteck, das du siehst, wenn du in das Rohr hineinschaust, <InlineMath math="w\times h" />. Schau, was passiert: Die Breite kürzt sich weg, und **nur die Kanalhöhe bleibt** unter dem Bruchstrich.
+# Lösung
+
+Stell dir die flüssige Legierung als Menge winziger Drähte vor, die quer im Kanal von Wand zu Wand liegen. Jeder führt Strom, und ein Strom im Magnetfeld **bekommt einen seitlichen Stoß**. Hier zeigt dieser Stoß entlang des Kanals, also wird die Flüssigkeit ganz ohne bewegte Teile geschoben.
+
+> Die Länge in <InlineMath math="F=BIL" /> ist die Strecke, die der Strom im Feld zurücklegt, hier die Kanalbreite, nicht die Länge des Feldbereichs.
+
+## Der Druck aus der magnetischen Kraft
+
+Die Kraft wirkt auf die Flüssigkeit im Kanal, also verteilt sie sich auf **den Querschnitt, durch den die Flüssigkeit strömt**, Breite mal Höhe:
 
 <BlockMath math="\begin{aligned}
 F&=BIw=0{,}50\times500\times0{,}040=10\text{ N}\\
 \Delta p&=\frac{F}{wh}=\frac{BI}{h}=\frac{0{,}50\times500}{0{,}010}=2{,}5\times10^{4}\text{ Pa}
 \end{aligned}" />
 
-Zwei verlockende Flächen liefern den falschen Druck. Teilst du durch den Kanalboden, <InlineMath math="10\text{ cm}\times4{,}0\text{ cm}" />, kommen <InlineMath math="2{,}5\text{ kPa}" /> heraus. Lässt du den Strom die <InlineMath math="1{,}0\text{ cm}" /> Höhe hinauf statt quer über die Breite laufen, kommen <InlineMath math="6{,}3\text{ kPa}" /> heraus.
+Die Breite kürzt sich weg, also bleibt **nur die Kanalhöhe** unter dem Bruchstrich.
 
-# Wie hoch die Säule sein darf
+## Die von der Pumpe getragene Säule
 
-Eine Flüssigkeitssäule drückt an ihrem Fuß mit <InlineMath math="\rho g H" />. Die Pumpe hält die Säule, solange **ihr Schub dieses Gewicht pro Fläche ausgleicht**.
+Eine Säule der Legierung drückt an ihrem Fuß mit <InlineMath math="\rho gH" />, also trägt die Pumpe sie, solange **ihre Druckdifferenz diesem Wert gleicht**:
 
-<BlockMath math="\begin{aligned}
-H&=\frac{\Delta p}{\rho g}=\frac{2{,}5\times10^{4}}{850\times9{,}81}=3{,}0\text{ m}\\
-I&=\frac{\rho g H h}{B}=\frac{850\times9{,}81\times4{,}5\times0{,}020}{0{,}50}=1{,}5\times10^{3}\text{ A}
-\end{aligned}" />
+<BlockMath math="H=\frac{\Delta p}{\rho g}=\frac{2{,}5\times10^{4}}{850\times9{,}81}=3{,}0\text{ m}" />
+
+## Der Strom für den höheren Kanal
+
+Das Diagramm unten zeigt die Säulenhöhe über dem Strom für beide Kanalhöhen. Achte darauf, welchen Strom jeder Kanal für eine Säule von <InlineMath math="4{,}5\text{ m}" /> braucht.
 
 <Chart
   title={<>Gehaltene Säule gegen den Pumpenstrom</>}
@@ -35,4 +44,16 @@ I&=\frac{\rho g H h}{B}=\frac{850\times9{,}81\times4{,}5\times0{,}020}{0{,}50}=1
   valueLabel="Säulenhöhe (m)"
 />
 
-Im höheren Kanal verteilt sich dieselbe Kraft auf eine doppelt so große Fläche, also brauchst du doppelt so viel Strom. Wer bei den alten <InlineMath math="750\text{ A}" /> bleibt, vergisst, dass die Kanalhöhe in <InlineMath math="\Delta p=BI/h" /> steckt.
+Im höheren Kanal verteilt sich dieselbe Kraft auf **eine doppelt so große Fläche**, also muss sich der Strom verdoppeln. Löse die Druckformel nach dem Strom auf:
+
+<BlockMath math="I=\frac{\rho gHh}{B}=\frac{850\times9{,}81\times4{,}5\times0{,}020}{0{,}50}=1{,}50\times10^{3}\text{ A}" />
+
+## Antworten mit falscher Fläche oder Länge
+
+- Ein Druck von <InlineMath math="2{,}5\text{ kPa}" /> mit den daraus folgenden <InlineMath math="0{,}30\text{ m}" /> und <InlineMath math="7500\text{ A}" /> teilt durch **den Boden des Kanals** statt durch seinen Querschnitt.
+- Ein Druck von <InlineMath math="6{,}3\text{ kPa}" /> mit den daraus folgenden <InlineMath math="0{,}75\text{ m}" /> und <InlineMath math="3000\text{ A}" /> lässt den Strom die Höhe hinauf statt quer über die Breite fließen.
+- Ein Strom von <InlineMath math="750\text{ A}" /> behält die alte Kanalhöhe und vergisst, dass <InlineMath math="h" /> in <InlineMath math="\Delta p=BI/h" /> steht.
+
+# Antwort
+
+Die Pumpe erzeugt **<InlineMath math="25\text{ kPa}" />, genug für eine Legierungssäule von <InlineMath math="3{,}0\text{ m}" />, und ein Kanal von <InlineMath math="2{,}0\text{ cm}" /> Höhe braucht <InlineMath math="1500\text{ A}" />** für eine Säule von <InlineMath math="4{,}5\text{ m}" />.
