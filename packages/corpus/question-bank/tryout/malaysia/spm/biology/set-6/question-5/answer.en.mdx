@@ -1,11 +1,32 @@
-# Count the halvings for each enzyme in its own time units
+# Given
 
-Heat denatures enzyme molecules one by one, so the active share **halves at a steady rate**. Count how many halving times fit into the heating time.
+Two enzymes that catalyse the same reaction are held at <InlineMath math="80\,^\circ\text{C}" />. **The human enzyme loses half its activity every <InlineMath math="2" /> minutes**, while the same enzyme from a hot-spring bacterium loses half every <InlineMath math="3" /> hours. Samples are tested at each enzyme's optimum temperature.
 
-<MathContainer>
-<BlockMath math="\text{human}: \frac{10\text{ min}}{2\text{ min}}=5\ \text{halvings},\quad \left(\tfrac{1}{2}\right)^5=\tfrac{1}{32}\approx3\%" />
-<BlockMath math="\text{hot spring}: \frac{6\text{ h}}{3\text{ h}}=2\ \text{halvings},\quad \left(\tfrac{1}{2}\right)^2=\tfrac{1}{4}=25\%" />
-</MathContainer>
+# Asked
+
+Which of the four statements about the two enzymes are correct.
+
+# Solution
+
+Picture two ice sculptures left in the sun, one melting to half its size every two minutes and one every three hours. What matters is **how many halving times fit into the waiting time**, and each sculpture is timed with its own clock.
+
+> High temperature breaks the bonds that hold an enzyme in shape, so its active site changes shape and the enzyme is denatured, while an enzyme held by more bonds resists denaturation longer.
+
+## Counting halvings for the human enzyme
+
+Ten minutes hold five halving times of two minutes, so the working below finds the share of activity left.
+
+<BlockMath math="\begin{aligned} \frac{10}{2} &= 5 \\ \left(\tfrac{1}{2}\right)^{5} &= \tfrac{1}{32} \approx 3\% \end{aligned}" />
+
+The human enzyme keeps **only about <InlineMath math="3\%" /> of its activity** after ten minutes.
+
+## Counting halvings for the hot spring enzyme
+
+Six hours hold two halving times of three hours, so the same steps give a much larger share.
+
+<BlockMath math="\begin{aligned} \frac{6}{3} &= 2 \\ \left(\tfrac{1}{2}\right)^{2} &= \tfrac{1}{4} = 25\% \end{aligned}" />
+
+The chart below compares both enzymes over the first ten minutes at <InlineMath math="80\,^\circ\text{C}" />.
 
 <Chart
   title={<>Activity Left After Heating at Eighty Degrees</>}
@@ -18,15 +39,21 @@ Heat denatures enzyme molecules one by one, so the active share **halves at a st
   description={<>The human enzyme halves every <InlineMath math="2" /> minutes and keeps about <InlineMath math="3\%" /> after <InlineMath math="10" /> minutes. The hot-spring enzyme still keeps about <InlineMath math="96\%" />.</>}
 />
 
-- I: five halvings leave <InlineMath math="\tfrac{1}{32}" />, about <InlineMath math="3\%" />. Statement I is correct.
-- II: <InlineMath math="6" /> hours is **two** halving times of <InlineMath math="3" /> hours, so a quarter is left, not half. Statement II is wrong.
-- III: an enzyme's shape is held by bonds within the folded chain. More of these bonds make the active site harder to shake out of shape. Statement III is correct.
-- IV: surviving heat says nothing about speed at <InlineMath math="37\,^\circ\text{C}" />. An enzyme adapted to <InlineMath math="80\,^\circ\text{C}" /> is usually stiff and slow at body temperature. Statement IV is wrong.
+After ten minutes the hot-spring enzyme still keeps about <InlineMath math="96\%" />, and after six hours it keeps **a quarter, not a half**.
 
-So statements I and III are correct.
+## Judging each statement
 
-# Why the other options are wrong
+- Statement I is correct, because five halvings leave <InlineMath math="\tfrac{1}{32}" />, which is **about <InlineMath math="3\%" />** of the activity.
+- Statement II is wrong, because six hours is **two halving times**, so a quarter of the activity is left.
+- Statement III is correct, because an enzyme's shape is held by **bonds within its folded chain**, and more of them keep the active site in shape longer.
+- Statement IV is wrong, because **surviving heat says nothing about speed** at <InlineMath math="37\,^\circ\text{C}" />, and an enzyme suited to <InlineMath math="80\,^\circ\text{C}" /> is usually slow at body temperature.
 
-- I, II and III only accepts II, **counting <InlineMath math="6" /> hours as one halving instead of two**.
-- III and IV only rejects the **five halvings** in I and accepts IV.
-- I, III and IV only accepts IV, **mixing heat stability with speed at <InlineMath math="37^\circ\text{C}" />**.
+## Slips with enzymes and heat
+
+- I, II and III only accepts statement II, which **counts six hours as one halving** instead of two.
+- III and IV only rejects the **five halvings** in statement I and accepts statement IV.
+- I, III and IV only accepts statement IV, which **mixes up heat stability with speed** at body temperature.
+
+# Answer
+
+**Statements I and III are correct**, because the human enzyme keeps about <InlineMath math="3\%" /> after ten minutes and extra bonds keep the hot-spring enzyme in shape.
