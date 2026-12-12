@@ -1,16 +1,46 @@
-# Fall time relative to the accelerating floor
+# Given
 
-At <InlineMath math="t=1.0\text{ s}" /> the lift is still accelerating upwards at <InlineMath math="1.5\text{ m s}^{-2}" /> and moves up at <InlineMath math="1.5\text{ m s}^{-1}" />. The bolt shares that velocity, so **relative to the floor it starts at rest and closes in at <InlineMath math="10+1.5=11.5\text{ m s}^{-2}" />**.
+A lift starts from rest and moves upwards. It **accelerates at <InlineMath math="1.5\text{ m s}^{-2}" /> for <InlineMath math="2.0\text{ s}" />**, moves at constant velocity for <InlineMath math="6.0\text{ s}" />, then stops in <InlineMath math="3.0\text{ s}" />. At <InlineMath math="t=1.0\text{ s}" /> **a bolt comes loose from the ceiling, <InlineMath math="2.5\text{ m}" /> above the floor**. Take <InlineMath math="g=10\text{ m s}^{-2}" /> and ignore air resistance.
 
-<BlockMath math="t=\sqrt{\frac{2(2.5)}{11.5}}=0.66\text{ s}" />
+# Asked
 
-The bolt lands at <InlineMath math="t=1.66\text{ s}" />, before the lift stops accelerating at <InlineMath math="t=2.0\text{ s}" />.
+How long the bolt takes to reach the floor, and how far below its release point in the shaft it then is.
 
-# Where the bolt is in the shaft
+# Solution
 
-**In the shaft the bolt starts with <InlineMath math="1.5\text{ m s}^{-1}" /> upwards and only gravity acts on it**.
+Picture dropping your keys inside a lift that is speeding up. Once the keys leave your hand the lift no longer pushes them, but **the floor keeps rushing up to meet them**. So they land sooner than they would in a room standing still.
 
-<BlockMath math="s=1.5(0.66)-\tfrac12(10)(0.66)^2=0.99-2.17=-1.18\text{ m}" />
+> An object that comes loose keeps the velocity it had at that instant but not the acceleration, so from then on only gravity acts on it.
+
+## The lift at the moment of release
+
+At <InlineMath math="t=1.0\text{ s}" /> the lift is still in its first stage, so it **moves up and is still accelerating**. Its velocity then is the velocity the bolt starts with.
+
+<BlockMath math="u=at=1.5(1.0)=1.5\text{ m s}^{-1}\ \text{upwards}" />
+
+## Fall time relative to the floor
+
+The bolt and the floor start with the same velocity, so relative to the floor the bolt starts at rest. The bolt accelerates down at <InlineMath math="g" /> while the floor accelerates up at <InlineMath math="1.5\text{ m s}^{-2}" />, so **the gap closes at the sum of the two**.
+
+<BlockMath math="\begin{aligned}
+a_\text{rel}&=g+a=10+1.5=11.5\text{ m s}^{-2}\\
+2.5&=\tfrac12(11.5)\,t^2\\
+t&=\sqrt{\frac{2(2.5)}{11.5}}=0.6594\approx0.66\text{ s}
+\end{aligned}" />
+
+The bolt lands at <InlineMath math="t=1.66\text{ s}" />, before the lift stops accelerating at <InlineMath math="t=2.0\text{ s}" />, so the floor accelerates for the whole fall.
+
+## Position of the bolt in the shaft
+
+Seen from the shaft, the bolt is moving up at <InlineMath math="1.5\text{ m s}^{-1}" /> and **only gravity acts on it**. Take upwards as positive.
+
+<BlockMath math="\begin{aligned}
+s&=ut-\tfrac12gt^2\\
+&=1.5(0.6594)-\tfrac12(10)(0.6594)^2\\
+&=0.9891-2.1740=-1.1849\approx-1.18\text{ m}
+\end{aligned}" />
+
+The negative sign means the bolt is below its release point. The graph below plots the heights of the bolt and the floor in the shaft against time after release. Follow both lines to the point where they meet.
 
 <MathVisual
   title={<>Heights of the bolt and the floor in the shaft</>}
@@ -37,8 +67,14 @@ The bolt lands at <InlineMath math="t=1.66\text{ s}" />, before the lift stops a
   }}
 />
 
-# Why the other options are wrong
+The bolt first rises a little, then falls, while the floor climbs ever faster. They meet <InlineMath math="1.32\text{ m}" /> above the floor's starting level, so **the bolt has dropped only <InlineMath math="1.18\text{ m}" />** and the rising floor covered the rest of the <InlineMath math="2.5\text{ m}" /> gap.
 
-- <InlineMath math="0.71\text{ s}" /> **treats the lift as moving at constant velocity, as it does only after <InlineMath math="t=2.0\text{ s}" />**.
-- <InlineMath math="2.17\text{ m}" /> forgets that the bolt starts with the lift's upward velocity.
-- <InlineMath math="0.77\text{ s}" /> subtracts the lift's acceleration from <InlineMath math="g" /> instead of adding it.
+## Where the lift motion is mishandled
+
+- <InlineMath math="0.71\text{ s}" /> with <InlineMath math="1.44\text{ m}" /> treats the floor as moving at constant velocity, **ignoring the lift's acceleration** that lasts until <InlineMath math="t=2.0\text{ s}" />.
+- <InlineMath math="0.66\text{ s}" /> with <InlineMath math="2.17\text{ m}" /> has the right time but lets the bolt fall from rest in the shaft, forgetting its upward starting velocity.
+- <InlineMath math="0.77\text{ s}" /> with <InlineMath math="1.79\text{ m}" /> subtracts the lift's acceleration from <InlineMath math="g" />, as if the floor moved away from the bolt.
+
+# Answer
+
+The bolt hits the floor **<InlineMath math="0.66\text{ s}" /> after coming loose**, when it is **<InlineMath math="1.18\text{ m}" /> below its release point** in the shaft.

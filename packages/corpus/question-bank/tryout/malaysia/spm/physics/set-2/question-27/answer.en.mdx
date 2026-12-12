@@ -1,8 +1,27 @@
-# Pressure under each piston
+# Given
 
-The load needs <InlineMath math="16\,000/0.20=80\,000\text{ Pa}" /> under the large piston. **The small piston sits <InlineMath math="0.50\text{ m}" /> lower in the oil, so the pressure there is larger by <InlineMath math="\rho gh" />**.
+In a hydraulic jack, a lever **multiplies the handle force by <InlineMath math="5" />**. The small piston has area <InlineMath math="4.0\text{ cm}^2" />, the large piston <InlineMath math="0.20\text{ m}^2" />, and the load is <InlineMath math="16\,000\text{ N}" />. **The underside of the large piston is <InlineMath math="0.50\text{ m}" /> higher than that of the small piston**. The oil has density <InlineMath math="800\text{ kg m}^{-3}" />, <InlineMath math="g=10\text{ N kg}^{-1}" />, and each stroke of the small piston is <InlineMath math="8.0\text{ cm}" />.
 
-<BlockMath math="p_{\text{small}}=80\,000+800\times10\times0.50=84\,000\text{ Pa}" />
+# Asked
+
+The handle force that holds the load steady, and the number of full strokes that raise the load by <InlineMath math="10\text{ cm}" />.
+
+# Solution
+
+Picture squeezing toothpaste from a thin tube into a wide jar. **A long squeeze of the thin tube barely raises the level in the jar**, yet a gentle press holds up a heavy lid. A jack trades distance for force the same way, and here the oil's own height adds a little pressure at the lower piston.
+
+> Pressure is equal along one level of a still liquid but grows by <InlineMath math="\rho gh" /> as you go deeper, and it is the volume of oil, not the force, that decides how far each piston moves.
+
+## Pressure and force at the small piston
+
+The load sets the pressure under the large piston. The small piston sits <InlineMath math="0.50\text{ m}" /> lower, so **the pressure there is larger by <InlineMath math="\rho gh" />**:
+
+<BlockMath math="\begin{aligned}
+p_{\text{large}}&=\frac{F}{A}=\frac{16\,000}{0.20}=80\,000\text{ Pa}\\
+p_{\text{small}}&=80\,000+800(10)(0.50)=84\,000\text{ Pa}
+\end{aligned}" />
+
+The chart below sets the two pressures side by side. Notice which piston needs the higher pressure.
 
 <Chart
   title={<>Pressure at each piston</>}
@@ -15,18 +34,28 @@ The load needs <InlineMath math="16\,000/0.20=80\,000\text{ Pa}" /> under the la
   valueLabel="Pressure (kPa)"
 />
 
-# Force on the handle
+The small piston must supply <InlineMath math="84\text{ kPa}" /> rather than <InlineMath math="80\text{ kPa}" />, because **the lower piston also holds up the oil above its level**. That pressure sets the force on the piston, and the lever cuts it by five:
 
-<BlockMath math="F_{\text{piston}}=84\,000\times4.0\times10^{-4}=33.6\text{ N},\qquad F_{\text{handle}}=\frac{33.6}{5}=6.7\text{ N}" />
+<BlockMath math="\begin{aligned}
+F_{\text{piston}}&=pA=84\,000\times4.0\times10^{-4}=33.6\text{ N}\\
+F_{\text{handle}}&=\frac{33.6}{5}=6.72\text{ N}\approx6.7\text{ N}
+\end{aligned}" />
 
-# Strokes
+## Counting the strokes
 
-**The oil pushed out by the small piston fills the space under the large one**.
+The oil pushed out by the small piston **fills the space under the large one**, so set the two volumes equal:
 
-<BlockMath math="n=\frac{0.20\times0.10}{4.0\times10^{-4}\times0.080}=625" />
+<BlockMath math="\begin{aligned}
+n&=\frac{A_{\text{large}}\,h}{A_{\text{small}}\,s}=\frac{0.20\times0.10}{4.0\times10^{-4}\times0.080}\\
+&=\frac{0.020}{3.2\times10^{-5}}=625
+\end{aligned}" />
 
-# Why the other options are wrong
+## Where the force or the count slips
 
-- <InlineMath math="6.4\text{ N}" /> **ignores the height difference in the oil**.
-- <InlineMath math="6.1\text{ N}" /> subtracts <InlineMath math="\rho gh" />, as if the small piston were the higher one.
-- <InlineMath math="125" /> strokes divides by the lever ratio, but the lever changes the force, not the volume of oil moved.
+- <InlineMath math="6.4\text{ N}" /> with <InlineMath math="625" /> strokes **ignores the height difference** in the oil.
+- <InlineMath math="6.1\text{ N}" /> with <InlineMath math="625" /> strokes subtracts <InlineMath math="\rho gh" />, as if the small piston were the higher one.
+- <InlineMath math="6.7\text{ N}" /> with <InlineMath math="125" /> strokes divides by the lever ratio, but the lever changes the force, not the volume of oil moved.
+
+# Answer
+
+A handle force of **<InlineMath math="6.7\text{ N}" />** holds the load steady, and **<InlineMath math="625" /> full strokes** raise the load by <InlineMath math="10\text{ cm}" />.

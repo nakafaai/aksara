@@ -1,6 +1,20 @@
-# Get the wavelength, then test each change
+# Given
 
-The slit formula gives <InlineMath math="\lambda=\dfrac{ax}{D}=\dfrac{6.0\times12.5}{50}=1.5\text{ cm}" />, so I is true, and <InlineMath math="f=\dfrac{v}{\lambda}=\dfrac{3.0\times10^8}{0.015}=2.0\times10^{10}\text{ Hz}=20\text{ GHz}" />, so II is true.
+Microwaves pass through **two slits <InlineMath math="6.0\text{ cm}" /> apart**. A detector moved along a line <InlineMath math="50\text{ cm}" /> from the slits finds **strong signals every <InlineMath math="12.5\text{ cm}" />**. The speed of microwaves is <InlineMath math="3.0\times10^8\text{ m s}^{-1}" />, and the item gives <InlineMath math="\lambda=ax/D" />.
+
+# Asked
+
+Which of the four statements about the microwave pattern are correct.
+
+# Solution
+
+Two speakers playing the same note make loud and quiet spots across a room. A loud spot sits where **the sound from one speaker arrives a whole number of wavelengths behind the other**. Switch one speaker off and nothing is left to line up with.
+
+> A strong signal beside the centre needs a path difference of one whole wavelength, and two slits can never make the paths differ by more than their separation.
+
+## Wavelength in statement I
+
+The diagram below shows the two slits, the detector line and the strong signals along it. Read off the three lengths the formula needs.
 
 <MathVisual
   title={<>Strong signals along the detector line</>}
@@ -15,8 +29,9 @@ The slit formula gives <InlineMath math="\lambda=\dfrac{ax}{D}=\dfrac{6.0\times1
     frame: { kind: "cartesian", x: { min: -8, max: 58 }, y: { min: -30, max: 30 } },
     view: { kind: "fit", padding: 0.1 },
     objects: [
-      { id: "wall", kind: "segment", appearance: "primary", from: { x: 0, y: -28 }, to: { x: 0, y: -3 } },
-      { id: "wall2", kind: "segment", appearance: "primary", from: { x: 0, y: 3 }, to: { x: 0, y: 28 } },
+      { id: "wall", kind: "segment", appearance: "primary", from: { x: 0, y: -28 }, to: { x: 0, y: -3.6 } },
+      { id: "mid", kind: "segment", appearance: "primary", from: { x: 0, y: -2.4 }, to: { x: 0, y: 2.4 } },
+      { id: "wall2", kind: "segment", appearance: "primary", from: { x: 0, y: 3.6 }, to: { x: 0, y: 28 } },
       { id: "d", kind: "segment", appearance: "construction", from: { x: 0, y: 0 }, to: { x: 50, y: 0 } },
       { id: "line", kind: "segment", appearance: "reference", from: { x: 50, y: -28 }, to: { x: 50, y: 28 } },
       { id: "m0", kind: "point", appearance: "answer", at: { x: 50, y: 0 } },
@@ -34,10 +49,44 @@ The slit formula gives <InlineMath math="\lambda=\dfrac{ax}{D}=\dfrac{6.0\times1
   }}
 />
 
-III is true because the regular pattern comes from two sources interfering, and one slit alone only spreads the waves out. **IV breaks the condition the formula rests on**: a strong signal beside the centre needs <InlineMath math="a\sin\theta=\lambda" />, and with <InlineMath math="a=1.0\text{ cm}" /> less than <InlineMath math="\lambda=1.5\text{ cm}" /> that would need <InlineMath math="\sin\theta=1.5" />. Only the central strong signal is left, so the <InlineMath math="75\text{ cm}" /> from <InlineMath math="\lambda=ax/D" /> never appears. So I, II and III are correct.
+The strong signals sit <InlineMath math="12.5\text{ cm}" /> apart on a line <InlineMath math="50\text{ cm}" /> away, so **every length is already in centimetres** and goes straight into the formula.
 
-# Why the other options are wrong
+<BlockMath math="\lambda=\frac{ax}{D}=\frac{6.0\times12.5}{50}=1.5\text{ cm}" />
+
+Statement I is true.
+
+## Frequency in statement II
+
+Change the wavelength to metres before dividing, because **the speed is in metres per second**.
+
+<BlockMath math="\begin{aligned}
+f&=\frac{v}{\lambda}=\frac{3.0\times10^8}{0.015}\\
+&=2.0\times10^{10}\text{ Hz}=20\text{ GHz}
+\end{aligned}" />
+
+Statement II is true.
+
+## One slit in statement III
+
+The evenly spaced pattern comes from **two coherent sources interfering**. With one slit covered there is only one source, which simply spreads the microwaves out by diffraction, so the regular strong and weak signals disappear and statement III is true.
+
+## Closer slits in statement IV
+
+Using the formula blindly gives <InlineMath math="75\text{ cm}" />, but **the formula hides a condition** on the path difference.
+
+<BlockMath math="\begin{aligned}
+x&=\frac{\lambda D}{a}=\frac{1.5\times50}{1.0}=75\text{ cm}\\
+\text{largest path difference}&=a=1.0\text{ cm}<\lambda=1.5\text{ cm}
+\end{aligned}" />
+
+A strong signal beside the centre needs the two paths to differ by one whole wavelength. Slits <InlineMath math="1.0\text{ cm}" /> apart can never make them differ by <InlineMath math="1.5\text{ cm}" />, so only the central strong signal remains and statement IV is false.
+
+## Where the statement choices go wrong
 
 - I and II only rejects III, but **with one slit there is nothing to interfere with**, so the regular pattern goes.
-- I, II and IV only accepts IV, which applies <InlineMath math="\lambda=ax/D" /> where no strong signal beside the centre can exist.
+- I, II and IV only accepts IV, applying <InlineMath math="\lambda=ax/D" /> where no strong signal beside the centre can exist.
 - III and IV only drops the two correct calculations and keeps the false IV.
+
+# Answer
+
+The correct statements are **I, II and III**, the wavelength of <InlineMath math="1.5\text{ cm}" />, the frequency of <InlineMath math="20\text{ GHz}" /> and the loss of the pattern with one slit covered.

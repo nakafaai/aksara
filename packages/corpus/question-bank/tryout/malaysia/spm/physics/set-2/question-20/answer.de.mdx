@@ -1,18 +1,49 @@
-# Oberer Teil: Unendlich auf den Fernpunkt bringen
+# Gegeben
 
-**Ein sehr fernes Objekt muss ein virtuelles Bild in <InlineMath math="2{,}0\text{ m}" /> erzeugen, also <InlineMath math="f=-2{,}0\text{ m}" /> und <InlineMath math="P=-0{,}5\text{ dpt}" />**.
+Eine Person sieht **nur Gegenstände zwischen <InlineMath math="50\text{ cm}" /> und <InlineMath math="2{,}0\text{ m}" />** vom Auge scharf. Eine Bifokalbrille hat **einen oberen Teil für sehr ferne Gegenstände** und **einen unteren Teil zum Lesen eines Buchs in <InlineMath math="25\text{ cm}" />**. Der Abstand zwischen Brille und Auge wird vernachlässigt.
 
-# Unterer Teil: <InlineMath math="25\text{ cm}" /> auf den Nahpunkt hinausschieben
+# Gesucht
 
-**Das Buch in <InlineMath math="25\text{ cm}" /> muss ein virtuelles Bild in <InlineMath math="50\text{ cm}" /> erzeugen**.
+Die Brechwerte von oberem und unterem Teil und die größte Entfernung, die die Person durch den unteren Teil scharf sieht.
 
-<BlockMath math="P=\frac1{0{,}25}+\frac1{-0{,}50}=+2{,}0\text{ dpt}" />
+# Lösung
 
-# Der untere Teil verschiebt auch die Ferngrenze
+Ein Brillenglas ändert das Auge selbst nicht. Es **verlegt das Bild eines Gegenstands** an eine Stelle, auf die das Auge schon scharfstellen kann, hier zwischen <InlineMath math="50\text{ cm}" /> und <InlineMath math="2{,}0\text{ m}" />. Jeder Teil der Bifokalbrille verlegt einen anderen Gegenstand in dieses Fenster.
 
-**Durch den unteren Teil ist das fernste scharfe Objekt das, dessen Bild auf den Fernpunkt in <InlineMath math="2{,}0\text{ m}" /> fällt**.
+> Eine Linse, durch die das Auge einen Gegenstand scharf sieht, erzeugt von ihm ein virtuelles Bild im scharfen Bereich des Auges, also ist die Bildweite in der Linsengleichung negativ.
 
-<BlockMath math="\frac1u=2{,}0-\frac1{-2{,}0}=2{,}5\ \Rightarrow\ u=0{,}40\text{ m}=40\text{ cm}" />
+## Oberer Teil für ferne Gegenstände
+
+Ein sehr ferner Gegenstand muss **ein virtuelles Bild im Fernpunkt von <InlineMath math="2{,}0\text{ m}" />** erzeugen, also <InlineMath math="v=-2{,}0\text{ m}" />, während <InlineMath math="1/u" /> praktisch null ist.
+
+<BlockMath math="\begin{aligned}
+P&=\frac1u+\frac1v=0+\frac1{-2{,}0}\\
+&=-0{,}5\text{ dpt}
+\end{aligned}" />
+
+Der negative Brechwert bedeutet eine Zerstreuungslinse, wie bei Kurzsichtigkeit.
+
+## Unterer Teil zum Lesen
+
+Das Buch bei <InlineMath math="u=0{,}25\text{ m}" /> muss **ein virtuelles Bild im Nahpunkt von <InlineMath math="0{,}50\text{ m}" />** erzeugen, also <InlineMath math="v=-0{,}50\text{ m}" />.
+
+<BlockMath math="\begin{aligned}
+P&=\frac1{0{,}25}+\frac1{-0{,}50}=4{,}0-2{,}0\\
+&=+2{,}0\text{ dpt}
+\end{aligned}" />
+
+Der positive Brechwert bedeutet eine Sammellinse, wie bei Weitsichtigkeit.
+
+## Ferngrenze durch den unteren Teil
+
+Der fernste scharf gesehene Gegenstand durch den unteren Teil ist der, dessen **virtuelles Bild im Fernpunkt von <InlineMath math="2{,}0\text{ m}" /> landet**.
+
+<BlockMath math="\begin{aligned}
+\frac1u&=P-\frac1v=2{,}0-\frac1{-2{,}0}=2{,}5\text{ m}^{-1}\\
+u&=0{,}40\text{ m}=40\text{ cm}
+\end{aligned}" />
+
+Das Diagramm unten vergleicht den scharfen Bereich des bloßen Auges mit dem durch den unteren Teil. Schau, wie weit der Balken für die fernste Entfernung sinkt.
 
 <Chart
   title={<>Scharfer Bereich mit jedem Teil der Brille</>}
@@ -26,8 +57,14 @@
   valueLabel="Entfernung (cm)"
 />
 
-# Warum die anderen Antworten falsch sind
+Durch den unteren Teil reicht der scharfe Bereich nur von <InlineMath math="25\text{ cm}" /> bis <InlineMath math="40\text{ cm}" />. **Die Sammellinse zieht das ganze Fenster näher heran**, deshalb hat die Brille einen eigenen oberen Teil für die Ferne.
 
-- <InlineMath math="2{,}0\text{ m}" /> **behält den Fernpunkt des bloßen Auges, doch die Sammellinse zieht den scharfen Bereich heran**.
-- <InlineMath math="+6{,}0\text{ dpt}" /> addiert <InlineMath math="1/0{,}50" />, statt es abzuziehen, als wäre das Bild reell.
-- <InlineMath math="+0{,}5\text{ dpt}" /> und <InlineMath math="-2{,}0\text{ dpt}" /> vertauschen die Vorzeichen: Eine Ferngrenze braucht eine Zerstreuungslinse, eine Nahgrenze eine Sammellinse.
+## Wo die Brechwerte der Bifokalbrille entgleisen
+
+- <InlineMath math="-0{,}5\text{ dpt}" /> und <InlineMath math="+2{,}0\text{ dpt}" /> mit <InlineMath math="2{,}0\text{ m}" /> **behält den Fernpunkt des bloßen Auges**, doch der untere Teil als Sammellinse zieht den scharfen Bereich heran.
+- <InlineMath math="-0{,}5\text{ dpt}" /> und <InlineMath math="+6{,}0\text{ dpt}" /> mit <InlineMath math="15\text{ cm}" /> addiert <InlineMath math="1/0{,}50" />, statt es abzuziehen, als wäre das Bild reell.
+- <InlineMath math="+0{,}5\text{ dpt}" /> und <InlineMath math="-2{,}0\text{ dpt}" /> mit <InlineMath math="40\text{ cm}" /> vertauscht die Vorzeichen, doch eine Ferngrenze braucht eine Zerstreuungslinse und eine Nahgrenze eine Sammellinse.
+
+# Antwort
+
+Der obere Teil hat **einen Brechwert von <InlineMath math="-0{,}5\text{ dpt}" />** und der untere **einen Brechwert von <InlineMath math="+2{,}0\text{ dpt}" />**, und durch den unteren Teil sieht die Person **bis <InlineMath math="40\text{ cm}" /> weit** scharf.

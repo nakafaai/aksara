@@ -1,12 +1,35 @@
-# Ubah rasio ketinggian menjadi rasio kelajuan
+# Diketahui
 
-Gradiennya adalah rasio ketinggian. Ketinggian sebanding dengan kuadrat kelajuan, jadi **tiap pantulan menyisakan <InlineMath math="\sqrt{0{,}64}=0{,}8" /> dari kelajuan**, dan satu lintasan naik dan turun memakan <InlineMath math="2v/g" />, jadi tiap lintasan <InlineMath math="0{,}8" /> kali lintasan sebelumnya.
+Grafik tinggi pantulan <InlineMath math="h'" /> terhadap tinggi jatuh <InlineMath math="h" /> berupa garis lurus melalui titik asal dengan **gradien <InlineMath math="0{,}64" />**, jadi tiap pantulan mencapai <InlineMath math="0{,}64" /> dari tinggi sebelumnya. Bola **dilepas dari keadaan diam <InlineMath math="2{,}00\text{ m}" /> di atas lantai**, tanpa hambatan udara dan tanpa waktu kontak. Ambil <InlineMath math="g=10\text{ m s}^{-2}" />.
+
+# Ditanyakan
+
+Waktu sejak bola dilepas sampai bola membentur lantai untuk ketiga kalinya.
+
+# Penyelesaian
+
+Hitung benturan di lantai seperti langkah kaki. Benturan pertama terjadi di akhir jatuhan, yang kedua di akhir pantulan pertama, dan **yang ketiga di akhir pantulan kedua**. Jadi jam berjalan melewati satu jatuhan dan dua lintasan penuh naik dan turun.
+
+> Ketinggian bertambah sebanding kuadrat kelajuan, jadi rasio ketinggian <InlineMath math="0{,}64" /> hanyalah rasio kelajuan <InlineMath math="0{,}8" />, dan waktu lintasan mengikuti kelajuan, bukan ketinggian.
+
+## Dari rasio ketinggian ke rasio kelajuan
+
+Bola yang meninggalkan lantai dengan kelajuan <InlineMath math="v" /> naik setinggi <InlineMath math="v^2/2g" />, jadi **rasio kelajuan adalah akar kuadrat rasio ketinggian**.
+
+<BlockMath math="\frac{v_\text{sesudah}}{v_\text{sebelum}}=\sqrt{\frac{h'}{h}}=\sqrt{0{,}64}=0{,}8" />
+
+## Waktu jatuhan dan kedua lintasan
+
+Jatuhan berawal dari keadaan diam. Tiap lintasan naik dan turun memakan waktu <InlineMath math="2v/g" />, jadi **tiap lintasan <InlineMath math="0{,}8" /> kali selama lintasan sebelumnya**.
 
 <BlockMath math="\begin{aligned}
-t_0&=\sqrt{\frac{2(2{,}00)}{10}}=0{,}632\text{ s},\quad v_0=g\,t_0=6{,}32\text{ m s}^{-1}\\
-\text{lintasan 1}&=\frac{2(0{,}8\,v_0)}{g}=1{,}6\,t_0=1{,}01\text{ s}\\
-\text{lintasan 2}&=0{,}8\times1{,}01=0{,}81\text{ s}
+t_0&=\sqrt{\frac{2h}{g}}=\sqrt{\frac{2(2{,}00)}{10}}=0{,}6325\text{ s},\quad v_0=g\,t_0=6{,}325\text{ m s}^{-1}\\
+t_1&=\frac{2(0{,}8\,v_0)}{g}=\frac{2(5{,}060)}{10}=1{,}012\text{ s}\\
+t_2&=0{,}8\,t_1=0{,}8(1{,}012)=0{,}8096\text{ s}\\
+t&=t_0+t_1+t_2=0{,}6325+1{,}012+0{,}8096=2{,}454\approx2{,}45\text{ s}
 \end{aligned}" />
+
+Grafik berikut menyandingkan ketiga tahap. Bandingkan seberapa jauh lintasan kedua menyusut dibanding yang pertama, lalu jumlahkan ketiga batang.
 
 <Chart
   title={<>Waktu tiap bagian gerak</>}
@@ -19,10 +42,14 @@ t_0&=\sqrt{\frac{2(2{,}00)}{10}}=0{,}632\text{ s},\quad v_0=g\,t_0=6{,}32\text{ 
   valueLabel="Waktu (s)"
 />
 
-Benturan ketiga mengakhiri lintasan kedua: <InlineMath math="0{,}63+1{,}01+0{,}81=2{,}45\text{ s}" />.
+Lintasan kedua lebih singkat daripada yang pertama dengan faktor <InlineMath math="0{,}8" />, bukan <InlineMath math="0{,}64" />. Benturan ketiga mengakhiri lintasan kedua itu, jadi **jam berhenti pada jumlah ketiga batang**.
 
-# Kenapa pilihan lain salah
+## Di mana hitungan benturan meleset
 
-- <InlineMath math="1{,}96\text{ s}" /> **memperkecil tiap waktu lintasan dengan <InlineMath math="0{,}64" />, seolah waktu mengikuti ketinggian**.
-- <InlineMath math="1{,}64\text{ s}" /> berhenti di benturan kedua.
+- <InlineMath math="1{,}96\text{ s}" /> memperkecil tiap lintasan dengan <InlineMath math="0{,}64" />, **memakai rasio ketinggian untuk waktu**.
+- <InlineMath math="1{,}64\text{ s}" /> berhenti di benturan kedua, setelah satu lintasan saja.
 - <InlineMath math="1{,}54\text{ s}" /> menghitung tiap lintasan satu arah saja, naik tetapi tidak turun lagi.
+
+# Jawaban
+
+Bola membentur lantai untuk ketiga kalinya **<InlineMath math="2{,}45\text{ s}" /> setelah dilepas**.

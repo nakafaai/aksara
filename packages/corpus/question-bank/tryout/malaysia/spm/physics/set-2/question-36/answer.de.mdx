@@ -1,10 +1,37 @@
-# Zeit von der Kathode zum Schirm
+# Gegeben
 
-<BlockMath math="\tfrac12mv^2=eV\ \Rightarrow\ v=\sqrt{\frac{2(1{,}6\times10^{-19})(2000)}{9{,}11\times10^{-31}}}=2{,}65\times10^7\text{ m s}^{-1}" />
+Elektronen starten aus der Ruhe und werden **auf einer Strecke von <InlineMath math="2{,}0\text{ cm}" /> durch <InlineMath math="2{,}0\text{ kV}" /> gleichmäßig beschleunigt**, dann **fliegen sie <InlineMath math="20\text{ cm}" /> mit konstanter Geschwindigkeit** zum Schirm. Der Strahlstrom beträgt <InlineMath math="0{,}32\text{ mA}" />, die Elektronenmasse <InlineMath math="9{,}11\times10^{-31}\text{ kg}" /> und die Ladung <InlineMath math="1{,}6\times10^{-19}\text{ C}" />.
 
-**In der Beschleunigungsstrecke wird das Elektron aus der Ruhe gleichmäßig schneller, seine mittlere Geschwindigkeit ist also nur <InlineMath math="v/2" />**. Hinter der Anode behält es die volle Geschwindigkeit <InlineMath math="v" />.
+# Gesucht
 
-<BlockMath math="t=\frac{0{,}020}{v/2}+\frac{0{,}20}{v}=1{,}51+7{,}55=9{,}1\text{ ns}" />
+Die Zahl der Elektronen, die zu jedem Zeitpunkt zwischen Kathode und Schirm unterwegs sind.
+
+# Lösung
+
+Um die Autos auf einem Straßenabschnitt zu zählen, multiplizierst du **die Autos, die pro Sekunde einfahren, mit der Zeit, die jedes auf dem Abschnitt bleibt**. Eine langsame Auffahrt hält Autos länger auf der Straße und erhöht so die Zahl. Der Elektronenstrahl funktioniert genauso, und die Beschleunigungsstrecke ist seine langsame Auffahrt.
+
+> Die Zahl der Elektronen unterwegs ist die Einflussrate mal der Zeit, die jedes im Inneren verbringt. Die Beschleunigungsstrecke wird im Mittel nur mit halber Endgeschwindigkeit durchquert.
+
+## Geschwindigkeit hinter der Anode
+
+Die Beschleunigungsspannung gibt jedem Elektron **die Bewegungsenergie <InlineMath math="eV" />**:
+
+<BlockMath math="\begin{aligned}
+\tfrac12mv^2&=eV\\
+v&=\sqrt{\frac{2(1{,}6\times10^{-19})(2000)}{9{,}11\times10^{-31}}}=2{,}651\times10^7\text{ m s}^{-1}
+\end{aligned}" />
+
+## Zeit von der Kathode zum Schirm
+
+In der Beschleunigungsstrecke wird das Elektron aus der Ruhe gleichmäßig schneller, also ist **seine mittlere Geschwindigkeit dort nur <InlineMath math="v/2" />**. Hinter der Anode behält es die volle Geschwindigkeit:
+
+<BlockMath math="\begin{aligned}
+t_{\text{Strecke}}&=\frac{0{,}020}{v/2}=\frac{0{,}040}{2{,}651\times10^7}=1{,}509\times10^{-9}\text{ s}\\
+t_{\text{Drift}}&=\frac{0{,}20}{2{,}651\times10^7}=7{,}544\times10^{-9}\text{ s}\\
+t&=9{,}053\times10^{-9}\text{ s}
+\end{aligned}" />
+
+Das Diagramm unten teilt die Flugzeit auf die beiden Teile der Röhre auf. Vergleich die kurze Beschleunigungsstrecke mit der langen Drift.
 
 <Chart
   title={<>Zeit in jedem Teil der Röhre</>}
@@ -17,14 +44,23 @@
   valueLabel="Zeit (ns)"
 />
 
-# Elektronen unterwegs
+Die Beschleunigungsstrecke ist nur ein Zehntel so lang, doch **bei halber Geschwindigkeit dauert sie ein Fünftel der Driftzeit**. Sie fügt etwa <InlineMath math="1{,}5\text{ ns}" /> hinzu, die eine schnelle Schätzung übersehen würde.
 
-**Der Strom gibt an, wie viele Elektronen die Kathode pro Sekunde verlassen**. Jedes verbringt <InlineMath math="9{,}1\text{ ns}" /> in der Röhre.
+## Elektronen unterwegs
 
-<BlockMath math="N=\frac{I}{e}\,t=\frac{0{,}32\times10^{-3}}{1{,}6\times10^{-19}}\times9{,}1\times10^{-9}=1{,}8\times10^{7}" />
+Der Strom gibt an, **wie viele Elektronen die Kathode pro Sekunde verlassen**, und jedes verbringt <InlineMath math="9{,}05\text{ ns}" /> in der Röhre:
 
-# Warum die anderen Antworten falsch sind
+<BlockMath math="\begin{aligned}
+N&=\frac{I}{e}\,t=\frac{0{,}32\times10^{-3}}{1{,}6\times10^{-19}}\times9{,}053\times10^{-9}\\
+&=1{,}81\times10^{7}\approx1{,}8\times10^{7}
+\end{aligned}" />
 
-- <InlineMath math="1{,}5\times10^{7}" /> **zählt nur die Elektronen auf der Driftstrecke**.
+## Zählungen mit falscher Flugzeit
+
+- <InlineMath math="1{,}5\times10^{7}" /> **zählt nur die Driftstrecke** und lässt die Elektronen in der Beschleunigungsstrecke weg.
 - <InlineMath math="1{,}7\times10^{7}" /> lässt die Elektronen die Beschleunigungsstrecke mit voller Endgeschwindigkeit durchqueren.
 - <InlineMath math="2{,}6\times10^{7}" /> lässt den Faktor ein halb in der Bewegungsenergie weg, was die Geschwindigkeit senkt und die Zeit verlängert.
+
+# Antwort
+
+Zu jedem Zeitpunkt sind etwa **<InlineMath math="1{,}8\times10^{7}" /> Elektronen** zwischen Kathode und Schirm unterwegs.

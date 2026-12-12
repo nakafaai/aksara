@@ -1,8 +1,28 @@
-# Leistung bei der niedrigeren Spannung
+# Gegeben
 
-**Die Nennwerte legen den Widerstand fest, nicht die Leistung**. Bei konstantem <InlineMath math="R" /> wächst die Leistung mit dem Quadrat der Spannung.
+Ein Heizelement **mit den Nennwerten <InlineMath math="240\text{ V}" /> und <InlineMath math="2{,}0\text{ kW}" /> läuft an <InlineMath math="220\text{ V}" />**, und sein Widerstand bleibt konstant. Es erhitzt <InlineMath math="1{,}5\text{ kg}" /> Wasser von <InlineMath math="25^\circ\text{C}" /> auf <InlineMath math="100^\circ\text{C}" />, und **nur <InlineMath math="90\%" /> seiner Wärme gelangen ins Wasser**. Wasser hat die spezifische Wärmekapazität <InlineMath math="4200\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" />.
 
-<BlockMath math="P=2000\times\left(\frac{220}{240}\right)^2=1681\text{ W},\qquad P_{\text{Wasser}}=0{,}90\times1681=1513\text{ W}" />
+# Gesucht
+
+Wie lange das Heizelement braucht, um das Wasser zu erhitzen.
+
+# Lösung
+
+Eine Taschenlampe mit schwachen Batterien leuchtet deutlich schwächer, nicht nur ein wenig. **Die Glühbirne bleibt dieselbe Glühbirne**, ihr Widerstand bleibt also fest, und eine kleinere Spannung treibt einen kleineren Strom hindurch. Die Leistung sinkt aus beiden Gründen, und das Heizelement an <InlineMath math="220\text{ V}" /> verhält sich genauso.
+
+> Nennwerte legen den Widerstand fest, nicht die Leistung. Bei jeder anderen Spannung folgt die Leistung <InlineMath math="V^2/R" />, und ein kleiner Spannungsverlust kostet einen größeren Anteil der Leistung.
+
+## Leistung bei der niedrigeren Spannung
+
+Bestimm **den Widerstand aus den Nennwerten**, nutz ihn bei <InlineMath math="220\text{ V}" /> und behalt die <InlineMath math="90\%" />, die das Wasser erreichen:
+
+<BlockMath math="\begin{aligned}
+R&=\frac{V^2}{P}=\frac{240^2}{2000}=28{,}8\,\Omega\\
+P&=\frac{220^2}{28{,}8}=1681\text{ W}\\
+P_{\text{Wasser}}&=0{,}90\times1681=1513\text{ W}
+\end{aligned}" />
+
+Das Diagramm unten verfolgt die Leistung vom Nennwert bis ins Wasser. Vergleich den letzten Balken mit dem ersten, um zu sehen, wie viel weniger Wärme das Wasser pro Sekunde bekommt.
 
 <Chart
   title={<>Leistung des Heizelements</>}
@@ -15,12 +35,23 @@
   valueLabel="Leistung (W)"
 />
 
-# Zeit zum Erhitzen des Wassers
+Das Wasser erhält nur etwa <InlineMath math="1513\text{ W}" />, rund drei Viertel der angegebenen <InlineMath math="2000\text{ W}" />. **Niedrigere Spannung und Verluste zusammen** verlängern die Heizzeit weit über das hinaus, was das Typenschild vermuten lässt.
 
-<BlockMath math="t=\frac{1{,}5\times4200\times75}{1513}=312\text{ s}=5{,}2\text{ Minuten}" />
+## Zeit zum Erhitzen des Wassers
 
-# Warum die anderen Antworten falsch sind
+Das Wasser braucht die Wärme <InlineMath math="Q=mc\Delta\vartheta" />, und **die nutzbare Leistung liefert sie gleichmäßig**:
 
-- <InlineMath math="4{,}4\text{ Minuten}" /> **rechnet mit den angegebenen <InlineMath math="2{,}0\text{ kW}" /> bei der niedrigeren Spannung**.
+<BlockMath math="\begin{aligned}
+Q&=1{,}5\times4200\times75=472\,500\text{ J}\\
+t&=\frac{Q}{P_{\text{Wasser}}}=\frac{472\,500}{1513}=312\text{ s}\approx5{,}2\text{ Minuten}
+\end{aligned}" />
+
+## Zu kurze Heizzeiten
+
+- <InlineMath math="4{,}4\text{ Minuten}" /> **behält die angegebenen <InlineMath math="2{,}0\text{ kW}" />**, obwohl die Spannung niedriger ist.
 - <InlineMath math="4{,}8\text{ Minuten}" /> skaliert die Leistung mit der Spannung statt mit ihrem Quadrat.
 - <InlineMath math="4{,}2\text{ Minuten}" /> teilt die Leistung durch <InlineMath math="0{,}90" />, statt zu multiplizieren, als brächten die Verluste Wärme hinzu.
+
+# Antwort
+
+Das Heizelement braucht etwa **<InlineMath math="5{,}2" /> Minuten**, um das Wasser von <InlineMath math="25^\circ\text{C}" /> auf <InlineMath math="100^\circ\text{C}" /> zu erhitzen.

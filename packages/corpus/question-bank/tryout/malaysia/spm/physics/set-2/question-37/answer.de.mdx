@@ -1,6 +1,36 @@
-# Den Hub ausrechnen, dann mit der Versorgung vergleichen
+# Gegeben
 
-Der Kollektorstrom schwankt um <InlineMath math="150\times10\,\mu\text{A}=1{,}5\text{ mA}" />, die Spannung am Kollektorwiderstand also um <InlineMath math="1{,}5\text{ mA}\times2{,}2\text{ k}\Omega=3{,}3\text{ V}" />. **Die Kollektor-Emitter-Spannung startet bei <InlineMath math="3{,}0\text{ V}" /> und kann sich nur zwischen <InlineMath math="0" /> und <InlineMath math="6{,}0\text{ V}" /> bewegen**, also je <InlineMath math="3{,}0\text{ V}" /> in jede Richtung.
+Der Kollektorwiderstand beträgt <InlineMath math="2{,}2\text{ k}\Omega" />, die Versorgung <InlineMath math="6{,}0\text{ V}" />, und **ohne Signal liegt die Kollektor-Emitter-Spannung bei <InlineMath math="3{,}0\text{ V}" />**. Der Basisstrom schwankt um <InlineMath math="10\,\mu\text{A}" /> nach oben und unten, und der Kollektorstrom ist <InlineMath math="150" />-mal so groß wie der Basisstrom. **Die Kollektor-Emitter-Spannung kann nie unter <InlineMath math="0" /> oder über <InlineMath math="6{,}0\text{ V}" /> gehen**.
+
+# Gesucht
+
+Die Spitzenausgangsspannung, gemessen als Änderung gegenüber <InlineMath math="3{,}0\text{ V}" />.
+
+# Lösung
+
+Wirf einen Ball in einem Raum mit niedriger Decke auf und ab. Egal wie fest du wirfst, **er stoppt an der Decke und am Boden**. Die Kollektor-Emitter-Spannung hat ihren Boden bei <InlineMath math="0" /> und ihre Decke bei der Versorgung von <InlineMath math="6{,}0\text{ V}" />, also kann der Ausgang nur so weit schwingen, wie der Raum erlaubt.
+
+> Der Ausgang eines Verstärkers kann nie über die Grenzen seiner Versorgung hinaus schwingen. Vergleich deshalb den Hub, den der Transistor verlangt, mit dem Platz auf jeder Seite des Arbeitspunkts.
+
+## Der vom Transistor verlangte Hub
+
+Der Kollektorstrom ist <InlineMath math="150" />-mal so groß wie der Basisstrom, also ist **auch sein Hub <InlineMath math="150" />-mal so groß**. Am Kollektorwiderstand wird daraus ein Spannungshub:
+
+<BlockMath math="\begin{aligned}
+\Delta I_C&=150\times10\,\mu\text{A}=1{,}5\text{ mA}\\
+\Delta V&=\Delta I_C\,R_C=(1{,}5\times10^{-3})(2200)=3{,}3\text{ V}
+\end{aligned}" />
+
+## Platz um den Arbeitspunkt
+
+Die Kollektor-Emitter-Spannung startet bei <InlineMath math="3{,}0\text{ V}" /> und **kann sich nur zwischen <InlineMath math="0" /> und <InlineMath math="6{,}0\text{ V}" /> bewegen**:
+
+<BlockMath math="\begin{aligned}
+\text{Platz nach oben}&=6{,}0-3{,}0=3{,}0\text{ V}\\
+\text{Platz nach unten}&=3{,}0-0=3{,}0\text{ V}
+\end{aligned}" />
+
+Die Abbildung unten zeigt den Hub, den der Transistor verlangt, und den Ausgang, den er tatsächlich liefert. Achte darauf, was passiert, wo die Welle die Grenzen erreicht.
 
 <MathVisual
   title={<>Der Ausgang wird abgeschnitten</>}
@@ -26,10 +56,14 @@ Der Kollektorstrom schwankt um <InlineMath math="150\times10\,\mu\text{A}=1{,}5\
   }}
 />
 
-Der Ausgang verlangt <InlineMath math="3{,}3\text{ V}" />, hat aber nur <InlineMath math="3{,}0\text{ V}" /> Platz, die Welle wird also abgeschnitten und ihr Spitzenwert ist <InlineMath math="3{,}0\text{ V}" />.
+Die ungekappte Welle würde <InlineMath math="3{,}3\text{ V}" /> erreichen, doch **der Ausgang wird bei <InlineMath math="3{,}0\text{ V}" /> flach abgeschnitten**, auf beiden Seiten. Die Spitzenausgangsspannung beträgt also <InlineMath math="3{,}0\text{ V}" />.
 
-# Warum die anderen Antworten falsch sind
+## Spitzenwerte ohne Grenzen
 
-- <InlineMath math="3{,}3\text{ V}" /> ist der Hub, den der Transistor bei größerer Versorgung liefern würde. **Der Ausgang kann <InlineMath math="0" /> und <InlineMath math="6{,}0\text{ V}" /> nicht überschreiten**.
+- <InlineMath math="3{,}3\text{ V}" /> ist der Hub, den der Transistor verlangt, doch **der Ausgang kann <InlineMath math="0" /> und <InlineMath math="6{,}0\text{ V}" /> nicht überschreiten**.
 - <InlineMath math="1{,}5\text{ V}" /> nimmt den Kollektorstromhub in Milliampere als Spannung und lässt den Widerstand weg.
-- <InlineMath math="6{,}0\text{ V}" /> nimmt die ganze Versorgung als Spitzenwert, doch der Arbeitspunkt liegt bei <InlineMath math="3{,}0\text{ V}" />, in der Mitte.
+- <InlineMath math="6{,}0\text{ V}" /> nimmt die ganze Versorgung als Spitzenwert, doch der Arbeitspunkt liegt in der Mitte bei <InlineMath math="3{,}0\text{ V}" />.
+
+# Antwort
+
+Die Spitzenausgangsspannung beträgt **<InlineMath math="3{,}0\text{ V}" />**, weil der Hub von <InlineMath math="3{,}3\text{ V}" /> an den Grenzen der Versorgung abgeschnitten wird.
