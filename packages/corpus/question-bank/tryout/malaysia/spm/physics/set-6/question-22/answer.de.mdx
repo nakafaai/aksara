@@ -1,6 +1,20 @@
-# Die Energie des ganzen Falls gleich der Energie im gedehnten Seil setzen
+# Gegeben
 
-Am tiefsten Punkt ruht der Springer, die Lageenergie, die auf der **ganzen Fallstrecke** von <InlineMath math="15 + x" /> Metern verloren geht, steckt also im Seil: <InlineMath math="686(15 + x) = 200x^2" />.
+Eine Springerin mit <InlineMath math="70\text{ kg}" /> tritt von einer Plattform an einem Bungeeseil mit der Ruhelänge <InlineMath math="15\text{ m}" />. **Gespannt wirkt das Seil wie eine Feder mit <InlineMath math="k=400\text{ N m}^{-1}" />** und speichert die Spannenergie <InlineMath math="\tfrac{1}{2}kx^2" />. Nimm <InlineMath math="g=9{,}8\text{ N kg}^{-1}" /> und vernachlässige Luftwiderstand und Seilmasse.
+
+# Gesucht
+
+Die größte Kraft des Seils auf die Springerin und ihre größte Geschwindigkeit beim Fall.
+
+# Lösung
+
+Denk an einen Ball, der auf ein Trampolin fällt. Er wird nach dem Aufsetzen noch kurz schneller, weil **der Druck des Tuchs noch schwächer ist als sein Gewicht**. Die Springerin ist an einem ähnlichen Punkt am schnellsten, nicht schon beim Spannen des Seils.
+
+> Am tiefsten Punkt steckt die ganze verlorene Energie im Seil, die größte Geschwindigkeit liegt dort, wo der Seilzug dem Gewicht gleicht.
+
+## Der tiefste Punkt
+
+Unten ruht die Springerin kurz, also **entspricht die Energie aus dem ganzen Fall** der Energie im Seil. Das Flussdiagramm unten verbindet den Fall mit der Seilkraft. Lies es von links nach rechts.
 
 <Mermaid
   title={<>Der ganze Fall geht ins Seil</>}
@@ -15,12 +29,33 @@ Am tiefsten Punkt ruht der Springer, die Lageenergie, die auf der **ganzen Falls
   `}
 />
 
-Aus <InlineMath math="200x^2 - 686x - 10\,290 = 0" /> folgt <InlineMath math="x = 9{,}1" /> m, der tiefste Punkt liegt also <InlineMath math="15 + 9{,}1 = 24" /> m tiefer. Dort zieht das Seil mit <InlineMath math="400 \times 9{,}1 = 3{,}6" /> kN, mehr als dem **Fünffachen** des Gewichts.
+**Die Dehnung folgt aus einer quadratischen Gleichung**, und der Seilzug ergibt sich daraus:
 
-**Der schnellste Moment**: Wer springt, wird nach dem Straffen des Seils weiter schneller, bis der Zug des Seils gleich dem Gewicht ist, bei <InlineMath math="x = 686 \div 400 = 1{,}7" /> m. Dort ist <InlineMath math="\tfrac{1}{2}mv^2 = 686 \times 16{,}7 - \tfrac{1}{2} \times 400 \times 1{,}7^2 = 1{,}09 \times 10^4" /> J, also <InlineMath math="v = 17{,}6" /> m/s, **schneller** als die <InlineMath math="17{,}1" /> m/s im Moment, in dem das Seil straff wird.
+<BlockMath math="\begin{aligned}
+686(15+x)&=200x^2\\
+200x^2-686x-10\,290&=0\\
+x&=9{,}09\text{ m}\\
+F&=400\times9{,}09=3{,}6\times10^3\text{ N}
+\end{aligned}" />
 
-# Warum die anderen Antworten falsch sind
+## Der schnellste Moment
 
-- <InlineMath math="17\text{ m s}^{-1}" /> ist die Geschwindigkeit, wenn das Seil **straff wird**, doch es geht weiter schneller, bis der Zug gleich dem Gewicht ist.
-- <InlineMath math="4{,}3\text{ kN}" /> addiert das Gewicht zum Zug des Seils, doch gefragt ist nur die **Kraft des Seils**.
-- <InlineMath math="0{,}69\text{ kN}" /> ist der Zug beim **ruhigen Hängen**, nicht am tiefsten Punkt des Falls.
+Die Springerin wird schneller, bis **der Seilzug ihrem Gewicht gleicht**, und die Energie liefert dort die Geschwindigkeit:
+
+<BlockMath math="\begin{aligned}
+x_0&=\tfrac{686}{400}=1{,}715\text{ m}\\
+\tfrac{1}{2}mv^2&=686\times16{,}715-200\times1{,}715^2=1{,}088\times10^4\text{ J}\\
+v&=\sqrt{\tfrac{2\times1{,}088\times10^4}{70}}=17{,}6\text{ m s}^{-1}
+\end{aligned}" />
+
+Das ist schneller als die <InlineMath math="17{,}1\text{ m s}^{-1}" /> im Moment, in dem sich das Seil spannt.
+
+## Antworten mit Fehlern
+
+- <InlineMath math="17\text{ m s}^{-1}" /> sind die Geschwindigkeit beim Spannen des Seils, doch **die Springerin wird danach noch schneller**.
+- <InlineMath math="4{,}3\text{ kN}" /> addieren das Gewicht zum Seilzug, obwohl nur nach der Kraft des Seils gefragt ist.
+- <InlineMath math="0{,}69\text{ kN}" /> sind der Zug bei ruhig hängender Springerin, obwohl sich das Seil im Fall viel weiter dehnt.
+
+# Antwort
+
+**Das Seil zieht höchstens mit etwa <InlineMath math="3{,}6\text{ kN}" />, und die größte Geschwindigkeit der Springerin beträgt etwa <InlineMath math="18\text{ m s}^{-1}" />**.
