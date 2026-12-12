@@ -1,0 +1,165 @@
+export const metadata = {
+  title: "Kurva Pertumbuhan Manusia dan Serangga",
+  description:
+    "Ukur pertumbuhan dengan parameter yang tepat, baca fase kurva sigmoid, bandingkan percepatan tumbuh manusia, dan jelaskan pertumbuhan bertahap serangga.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-20",
+  subject: "Reproduksi Seksual, Perkembangan, dan Pertumbuhan pada Manusia dan Hewan",
+};
+
+## Mengukur Pertumbuhan
+
+Kamu sekarang lebih tinggi daripada saat berumur lima tahun, dan kamu tidak akan kembali sependek itu. Itulah arti pertumbuhan. **Pertumbuhan** adalah proses yang tetap dan tidak bisa balik, yaitu bertambahnya jumlah sel, ukuran, volume, dan massa tubuh. Selama tumbuh, sel juga **berdiferensiasi dan berspesialisasi** menjadi jenis sel yang dibutuhkan, seperti sel otot dan sel saraf.
+
+> Manusia yang punya rangka dalam tumbuh dengan mulus, paling cepat saat bayi dan lagi saat pubertas, sedangkan serangga di dalam eksoskeleton yang kaku tumbuh dalam lompatan mendadak setiap kali berganti kulit, jadi bentuk kurva pertumbuhan mengungkap cara tubuh itu tersusun.
+
+Kata **tidak bisa balik** itu penting. Kalau kamu minum satu liter air, massamu naik sekitar satu kilogram untuk sementara, tetapi itu bukan pertumbuhan, karena air itu akan keluar lagi. Jadi untuk mengukur pertumbuhan, pilih satu ciri yang bisa diukur berulang kali. Ciri itu disebut **parameter pertumbuhan**:
+
+| Parameter | Kelebihan | Kekurangan |
+| :--- | :--- | :--- |
+| Tinggi atau panjang | Mudah diukur tanpa melukai makhluk hidup | Tidak menunjukkan pertambahan lebar atau massa |
+| Massa basah | Mudah ditimbang pada makhluk yang masih hidup | Berubah-ubah sesuai air yang diminum dan makanan di usus |
+| Massa kering | Paling akurat, karena semua air sudah dibuang | Makhluk hidup itu harus dikeringkan, jadi mati |
+
+## Membaca Kurva Sigmoid
+
+Untuk manusia dan hewan yang masih hidup, kita mengukur tinggi dan massa basah. Kalau kamu memplot massa seekor hewan terhadap umurnya sepanjang hidup, kamu mendapat kurva berbentuk S yang disebut **kurva pertumbuhan sigmoid**. Geser umur di grafik ini dan baca laju pertumbuhannya, yaitu seberapa cepat massa berubah.
+
+<MathVisual
+  title={<>Kurva Pertumbuhan Sigmoid Seekor Hewan</>}
+  description={
+    <>
+      Massa tubuh sebagai persentase massa terbesar, terhadap umur sebagai
+      persentase masa hidup. Geser umur dan baca massa serta laju
+      pertumbuhannya.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 100 }, y: { min: 0, max: 110 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 0, max: 100, value: 18, step: 1, label: "a" },
+    ],
+    objects: [
+      { id: "mass", kind: "function", appearance: "primary", formula: "100/(1 + exp(-(x - 18)/3.5)) - 20/(1 + exp(-(x - 100)/6))", domain: { min: 0, max: 100 } },
+      { id: "now", kind: "marker", x: "a", y: "100/(1 + exp(-(a - 18)/3.5)) - 20/(1 + exp(-(a - 100)/6))", appearance: "warning" },
+    ],
+    labels: [
+      { key: "lag", objectId: "mass", at: { x: "4", y: "100/(1 + exp(-(4 - 18)/3.5)) - 20/(1 + exp(-(4 - 100)/6))" }, placement: "above" },
+      { key: "rapid", objectId: "mass", at: { x: "18", y: "100/(1 + exp(-(18 - 18)/3.5)) - 20/(1 + exp(-(18 - 100)/6))" }, placement: "right" },
+      { key: "slow", objectId: "mass", at: { x: "27", y: "100/(1 + exp(-(27 - 18)/3.5)) - 20/(1 + exp(-(27 - 100)/6))" }, placement: "below-right" },
+      { key: "mature", objectId: "mass", at: { x: "55", y: "100/(1 + exp(-(55 - 18)/3.5)) - 20/(1 + exp(-(55 - 100)/6))" }, placement: "above" },
+      { key: "ageing", objectId: "mass", at: { x: "88", y: "100/(1 + exp(-(88 - 18)/3.5)) - 20/(1 + exp(-(88 - 100)/6))" }, placement: "above" },
+      { key: "death", objectId: "mass", at: { x: "100", y: "100/(1 + exp(-(100 - 18)/3.5)) - 20/(1 + exp(-(100 - 100)/6))" }, placement: "below-left" },
+    ],
+    readouts: [
+      { key: "mass", formula: "100/(1 + exp(-(a - 18)/3.5)) - 20/(1 + exp(-(a - 100)/6))" },
+      { key: "rate", formula: "100exp(-(a - 18)/3.5)/(3.5(1 + exp(-(a - 18)/3.5))^2) - 20exp(-(a - 100)/6)/(6(1 + exp(-(a - 100)/6))^2)" },
+    ],
+  }}
+  labels={{
+    a: <>Umur, persentase masa hidup</>,
+    lag: <>Lambat</>,
+    rapid: <>Pertumbuhan cepat</>,
+    slow: <>Pertumbuhan melambat</>,
+    mature: <>Stasioner</>,
+    ageing: <>Penuaan</>,
+    death: <>Kematian</>,
+    mass: <>Massa, persentase massa terbesar</>,
+    rate: <>Laju pertumbuhan, persen per persen masa hidup</>,
+  }}
+/>
+
+Setiap bagian kurva adalah satu fase, dan laju pertumbuhan memberi tahu fase mana yang sedang berlangsung:
+
+| Fase | Bentuk kurva | Sebabnya |
+| :--- | :--- | :--- |
+| Fase lambat | Naik pelan | Tubuh masih kecil, jadi sel yang membelah masih sedikit |
+| Fase pertumbuhan cepat | Paling curam | Banyak sel membelah dengan cepat |
+| Fase pertumbuhan melambat | Makin landai | Laju pertumbuhan turun ketika tubuh mendekati ukuran dewasa |
+| Fase stasioner | Mendatar | Sel baru yang dibuat kira-kira sama banyak dengan sel yang mati |
+| Fase penuaan | Menurun | Sel mati lebih cepat daripada sel diganti, jadi massa berkurang |
+| Fase kematian | Kurva berakhir | Makhluk hidup itu mati |
+
+## Dua Percepatan Tumbuh
+
+Kurva manusia sedikit berbeda: ada **dua fase pertumbuhan cepat**, yaitu saat bayi dan saat pubertas. Banyak orang mengira pubertas adalah masa kita tumbuh paling cepat. Bandingkan dengan data nyata. Median panjang bayi laki-laki adalah <InlineMath math="49{,}9\text{ cm}" /> saat lahir dan <InlineMath math="75{,}7\text{ cm}" /> pada umur <InlineMath math="12" /> bulan. Saat pubertas, laju tercepat anak laki-laki sekitar <InlineMath math="9{,}5\text{ cm}" /> per tahun, sekitar umur <InlineMath math="13{,}5" /> tahun:
+
+<MathContainer>
+<BlockMath math="\text{tahun pertama} = 75{,}7 - 49{,}9 = 25{,}8\text{ cm}" />
+<BlockMath math="\frac{25{,}8\text{ cm per tahun}}{9{,}5\text{ cm per tahun}} \approx 2{,}7" />
+</MathContainer>
+
+Jadi bayi tumbuh hampir tiga kali lebih cepat daripada remaja di puncak pubertas. Cek juga dengan data anak perempuan, dengan puncak pubertas sekitar <InlineMath math="8{,}3\text{ cm}" /> per tahun:
+
+<MathContainer>
+<BlockMath math="\text{tahun pertama} = 74{,}0 - 49{,}1 = 24{,}9\text{ cm}" />
+<BlockMath math="\frac{24{,}9\text{ cm per tahun}}{8{,}3\text{ cm per tahun}} = 3" />
+</MathContainer>
+
+Kesimpulannya sama: **masa bayi adalah fase tercepat**.
+
+## Serangga Tumbuh Bertahap
+
+Serangga tidak punya tulang di dalam tubuhnya. Penyangganya ada di luar, jadi **serangga tidak bisa tumbuh seperti kamu**, dan kurva pertumbuhannya sama sekali tidak mirip kurva S yang mulus di atas.
+
+### Ekdisis dan Instar
+
+Serangga tumbuh dengan cara yang sama sekali lain. Tubuh serangga dibungkus **eksoskeleton** yang keras, terbuat dari kitin. Eksoskeleton itu tidak bisa melar, seperti baju zirah yang tidak bisa dibesarkan. Jadi serangga harus melepasnya. Proses melepas eksoskeleton ini disebut **ekdisis**:
+
+1. Eksoskeleton baru yang lunak terbentuk di bawah eksoskeleton lama.
+2. Serangga mengerutkan ototnya dan menghirup udara sehingga tubuhnya menggembung, lalu eksoskeleton lama terbelah.
+3. Serangga keluar, dan tubuhnya terus menggembung selama eksoskeleton baru masih lunak.
+4. Dalam beberapa jam, eksoskeleton baru mengeras pada ukuran yang lebih besar.
+
+Masa di antara dua ekdisis disebut **instar**. Panjang tubuh melonjak di setiap ekdisis, lalu hampir tidak berubah selama satu instar. Jadi grafik panjang tubuh terhadap waktu terlihat seperti anak tangga, dan disebut **kurva pertumbuhan berbentuk tangga**.
+
+### Metamorfosis
+
+Serangga juga berubah bentuk selama tumbuh, yaitu **metamorfosis**. Belalang mengalami **metamorfosis tidak sempurna**: telur menetas menjadi nimfa yang mirip belalang dewasa tanpa sayap, lalu berganti eksoskeleton lima atau enam kali sebelum bersayap.
+
+Kupu-kupu mengalami **metamorfosis sempurna**: telur, larva atau ulat, pupa, lalu dewasa. Ulat kupu-kupu raja melewati lima instar dan bertambah panjang dari sekitar <InlineMath math="2\text{ mm}" /> sampai <InlineMath math="45\text{ mm}" />.
+
+Sebelum kamu menjalankan belalang di model, coba tebak: apakah massanya juga naik bertahap seperti panjangnya?
+
+<MetamorphosisLab
+  title={<>Belalang dan Kupu-Kupu Tumbuh Bertahap</>}
+  description={
+    <>
+      Pilih seekor serangga dan jalankan hidupnya dari telur sampai dewasa.
+      Bandingkan grafik panjang dengan grafik massa di sebelahnya.
+    </>
+  }
+  insects={["grasshopper", "butterfly"]}
+  labels={{
+    insect: "Serangga",
+    insects: { grasshopper: "Belalang", butterfly: "Kupu-kupu" },
+    time: "Waktu",
+    stage: <>Tahap</>,
+    instar: <>Instar</>,
+    moults: <>Ekdisis sejauh ini</>,
+    length: <>Panjang</>,
+    mass: <>Massa</>,
+    stages: {
+      egg: "Telur",
+      nymph: "Nimfa",
+      larva: "Larva",
+      pupa: "Pupa",
+      adult: "Dewasa",
+    },
+    parts: {
+      exoskeleton: "Eksoskeleton",
+      exuvia: "Eksoskeleton yang dilepas",
+      wingBud: "Bakal sayap",
+      wing: "Sayap",
+      headCapsule: "Kapsul kepala",
+      leaf: "Daun",
+    },
+    view: "Seekor serangga di atas daun, dengan penggaris dan grafik pertumbuhan",
+  }}
+/>
+
+Massanya **tidak** naik bertahap. Di dalam eksoskeleton, serangga terus makan dan jaringannya terus tumbuh, jadi massanya naik sepanjang setiap instar, sedangkan ukuran luarnya baru melonjak saat ekdisis.
+
+Ulat menunjukkan satu hal lagi: tubuhnya lunak dan bisa sedikit memanjang dalam satu instar, tetapi **kapsul kepalanya yang keras hanya membesar saat ekdisis**. Jadi pola tangga paling jelas terlihat pada bagian yang keras.

@@ -1,0 +1,164 @@
+export const metadata = {
+  title: "Lengkung Pertumbuhan Manusia dan Serangga",
+  description:
+    "Ukur pertumbuhan dengan parameter yang sesuai, baca fasa lengkung sigmoid, bandingkan lonjakan pertumbuhan manusia dan terangkan pertumbuhan serangga.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-20",
+  subject: "Pembiakan Seks, Perkembangan dan Pertumbuhan dalam Manusia dan Haiwan",
+};
+
+## Mengukur Pertumbuhan
+
+Kamu lebih tinggi sekarang berbanding semasa berumur lima tahun, dan kamu tidak akan kembali sependek itu. Itulah maksud pertumbuhan. **Pertumbuhan** ialah proses kekal yang tidak berbalik, yang menambah bilangan sel, saiz, isi padu dan jisim badan. Semasa membesar, sel juga **membeza dan mengkhusus** menjadi jenis sel yang diperlukan, seperti sel otot dan sel saraf.
+
+> Manusia yang mempunyai rangka dalam membesar dengan lancar, paling cepat semasa bayi dan sekali lagi semasa akil baligh, manakala serangga di dalam rangka luar yang keras membesar secara mendadak setiap kali bersalin kulit, jadi bentuk lengkung pertumbuhan mendedahkan cara badan itu dibina.
+
+Perkataan **tidak berbalik** itu penting. Jika kamu minum satu liter air, jisim kamu naik kira-kira satu kilogram buat sementara, tetapi itu bukan pertumbuhan kerana air itu akan keluar semula. Jadi untuk mengukur pertumbuhan, pilih satu ciri yang boleh diukur berulang kali. Ciri itu dipanggil **parameter pertumbuhan**:
+
+| Parameter | Kelebihan | Kelemahan |
+| :--- | :--- | :--- |
+| Ketinggian atau panjang | Mudah diukur tanpa mencederakan organisma | Tidak menunjukkan pertambahan lebar atau jisim |
+| Jisim segar | Mudah ditimbang pada organisma hidup | Berubah mengikut air yang diminum dan makanan dalam usus |
+| Jisim kering | Paling tepat, kerana semua air sudah dibuang | Organisma mesti dikeringkan, jadi organisma itu mati |
+
+## Lengkung Sigmoid
+
+Untuk manusia dan haiwan yang masih hidup, kita mengukur ketinggian dan jisim segar. Jika kamu plot jisim seekor haiwan terhadap umurnya sepanjang hayat, kamu mendapat lengkung berbentuk S yang dipanggil **lengkung pertumbuhan sigmoid**. Gerakkan umur dalam graf ini dan baca kadar pertumbuhan, iaitu berapa cepat jisim berubah.
+
+<MathVisual
+  title={<>Lengkung Pertumbuhan Sigmoid Seekor Haiwan</>}
+  description={
+    <>
+      Jisim badan sebagai peratus jisim terbesar, terhadap umur sebagai peratus
+      jangka hayat. Gerakkan umur dan baca jisim serta kadar pertumbuhannya.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 100 }, y: { min: 0, max: 110 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 0, max: 100, value: 18, step: 1, label: "a" },
+    ],
+    objects: [
+      { id: "mass", kind: "function", appearance: "primary", formula: "100/(1 + exp(-(x - 18)/3.5)) - 20/(1 + exp(-(x - 100)/6))", domain: { min: 0, max: 100 } },
+      { id: "now", kind: "marker", x: "a", y: "100/(1 + exp(-(a - 18)/3.5)) - 20/(1 + exp(-(a - 100)/6))", appearance: "warning" },
+    ],
+    labels: [
+      { key: "lag", objectId: "mass", at: { x: "4", y: "100/(1 + exp(-(4 - 18)/3.5)) - 20/(1 + exp(-(4 - 100)/6))" }, placement: "above" },
+      { key: "rapid", objectId: "mass", at: { x: "18", y: "100/(1 + exp(-(18 - 18)/3.5)) - 20/(1 + exp(-(18 - 100)/6))" }, placement: "right" },
+      { key: "slow", objectId: "mass", at: { x: "27", y: "100/(1 + exp(-(27 - 18)/3.5)) - 20/(1 + exp(-(27 - 100)/6))" }, placement: "below-right" },
+      { key: "mature", objectId: "mass", at: { x: "55", y: "100/(1 + exp(-(55 - 18)/3.5)) - 20/(1 + exp(-(55 - 100)/6))" }, placement: "above" },
+      { key: "ageing", objectId: "mass", at: { x: "88", y: "100/(1 + exp(-(88 - 18)/3.5)) - 20/(1 + exp(-(88 - 100)/6))" }, placement: "above" },
+      { key: "death", objectId: "mass", at: { x: "100", y: "100/(1 + exp(-(100 - 18)/3.5)) - 20/(1 + exp(-(100 - 100)/6))" }, placement: "below-left" },
+    ],
+    readouts: [
+      { key: "mass", formula: "100/(1 + exp(-(a - 18)/3.5)) - 20/(1 + exp(-(a - 100)/6))" },
+      { key: "rate", formula: "100exp(-(a - 18)/3.5)/(3.5(1 + exp(-(a - 18)/3.5))^2) - 20exp(-(a - 100)/6)/(6(1 + exp(-(a - 100)/6))^2)" },
+    ],
+  }}
+  labels={{
+    a: <>Umur, peratus jangka hayat</>,
+    lag: <>Permulaan</>,
+    rapid: <>Pertumbuhan pesat</>,
+    slow: <>Pertumbuhan perlahan</>,
+    mature: <>Matang</>,
+    ageing: <>Penuaan</>,
+    death: <>Kematian</>,
+    mass: <>Jisim, peratus jisim terbesar</>,
+    rate: <>Kadar pertumbuhan, peratus bagi setiap peratus hayat</>,
+  }}
+/>
+
+Setiap bahagian lengkung ialah satu fasa, dan kadar pertumbuhan memberitahu kamu fasa mana yang sedang berlaku:
+
+| Fasa | Bentuk lengkung | Sebabnya |
+| :--- | :--- | :--- |
+| Fasa permulaan | Naik perlahan | Badan masih kecil, jadi sel yang membahagi masih sedikit |
+| Fasa pertumbuhan pesat | Paling curam | Banyak sel membahagi dengan cepat |
+| Fasa pertumbuhan perlahan | Semakin landai | Kadar pertumbuhan menurun apabila badan menghampiri saiz dewasa |
+| Fasa matang | Mendatar | Sel baharu yang dihasilkan lebih kurang sama banyak dengan sel yang mati |
+| Fasa penuaan | Menurun | Sel mati lebih cepat daripada sel diganti, jadi jisim berkurang |
+| Fasa kematian | Lengkung berakhir | Organisma mati |
+
+## Dua Lonjakan Pertumbuhan
+
+Lengkung manusia ada **dua fasa pertumbuhan pesat**, iaitu semasa bayi dan akil baligh. Bandingkan data bayi lelaki: panjang median <InlineMath math="49.9\text{ cm}" /> saat lahir dan <InlineMath math="75.7\text{ cm}" /> pada <InlineMath math="12" /> bulan, berbanding puncak akil baligh sekitar <InlineMath math="9.5\text{ cm}" /> setahun pada umur <InlineMath math="13.5" /> tahun:
+
+<MathContainer>
+<BlockMath math="\text{tahun pertama} = 75.7 - 49.9 = 25.8\text{ cm}" />
+<BlockMath math="\frac{25.8\text{ cm setahun}}{9.5\text{ cm setahun}} \approx 2.7" />
+</MathContainer>
+
+Jadi bayi membesar hampir tiga kali lebih pesat daripada remaja pada puncak akil baligh. Semak juga data perempuan dengan puncak akil baligh sekitar <InlineMath math="8.3\text{ cm}" /> setahun:
+
+<MathContainer>
+<BlockMath math="\text{tahun pertama} = 74.0 - 49.1 = 24.9\text{ cm}" />
+<BlockMath math="\frac{24.9\text{ cm setahun}}{8.3\text{ cm setahun}} = 3" />
+</MathContainer>
+
+Kesimpulannya sama: **fasa bayi paling pesat**.
+
+## Pertumbuhan Serangga
+
+Serangga tidak mempunyai tulang di dalam badan. Sokongannya berada di luar, jadi **serangga tidak boleh membesar seperti kamu**, dan lengkung pertumbuhannya langsung tidak menyerupai lengkung S yang licin di atas.
+
+### Ekdisis dan Instar
+
+Serangga membesar dengan cara yang lain sama sekali. Badan serangga dibalut **rangka luar** yang keras, dibina daripada kitin. Rangka luar itu tidak boleh meregang, sama seperti baju besi yang tidak boleh dibesarkan. Jadi serangga mesti menanggalkannya. Proses menyalin rangka luar ini ialah **ekdisis**:
+
+1. Rangka luar baharu yang lembut terbentuk di bawah rangka luar lama.
+2. Serangga mengecutkan otot dan menyedut udara supaya badannya mengembang, lalu rangka luar lama terbelah.
+3. Serangga keluar, dan badannya terus mengembang sementara rangka luar baharu masih lembut.
+4. Dalam beberapa jam, rangka luar baharu mengeras pada saiz yang lebih besar.
+
+Tempoh antara dua ekdisis dipanggil **instar**. Panjang badan melonjak semasa setiap ekdisis, kemudian kekal hampir sama sepanjang instar. Jadi graf panjang badan terhadap masa kelihatan seperti anak tangga, dan dipanggil **lengkung pertumbuhan berbentuk tangga**.
+
+### Metamorfosis
+
+Serangga juga berubah bentuk semasa membesar, iaitu **metamorfosis**. Belalang mengalami **metamorfosis tidak lengkap**: telur menetas menjadi nimfa mirip dewasa tanpa sayap, yang bersalin rangka luar lima atau enam kali sebelum bersayap.
+
+Rama-rama pula mengalami **metamorfosis lengkap**: telur, larva atau beluncas, pupa, kemudian dewasa. Beluncas rama-rama raja melalui lima instar dan memanjang daripada kira-kira <InlineMath math="2\text{ mm}" /> hingga <InlineMath math="45\text{ mm}" />.
+
+Sebelum kamu memainkan belalang dalam model, cuba ramal: adakah jisimnya juga naik berperingkat seperti panjangnya?
+
+<MetamorphosisLab
+  title={<>Belalang dan Rama-rama Membesar Berperingkat</>}
+  description={
+    <>
+      Pilih seekor serangga dan mainkan hidupnya dari telur hingga dewasa.
+      Bandingkan graf panjang dan graf jisim di sebelahnya.
+    </>
+  }
+  insects={["grasshopper", "butterfly"]}
+  labels={{
+    insect: "Serangga",
+    insects: { grasshopper: "Belalang", butterfly: "Rama-rama" },
+    time: "Masa",
+    stage: <>Peringkat</>,
+    instar: <>Instar</>,
+    moults: <>Ekdisis setakat ini</>,
+    length: <>Panjang</>,
+    mass: <>Jisim</>,
+    stages: {
+      egg: "Telur",
+      nymph: "Nimfa",
+      larva: "Larva",
+      pupa: "Pupa",
+      adult: "Dewasa",
+    },
+    parts: {
+      exoskeleton: "Rangka luar",
+      exuvia: "Rangka luar yang ditanggalkan",
+      wingBud: "Tunas sayap",
+      wing: "Sayap",
+      headCapsule: "Kapsul kepala",
+      leaf: "Daun",
+    },
+    view: "Seekor serangga di atas daun, dengan pembaris dan graf pertumbuhan",
+  }}
+/>
+
+Jisimnya **tidak** naik berperingkat. Di dalam rangka luar, serangga terus makan dan tisunya terus membesar sepanjang setiap instar, manakala saiz luarnya baru melonjak semasa ekdisis.
+
+Beluncas menunjukkan satu lagi perkara: badannya lembut dan boleh memanjang sedikit dalam satu instar, tetapi **kapsul kepalanya yang keras hanya membesar semasa ekdisis**. Jadi graf tangga paling jelas pada bahagian yang keras.

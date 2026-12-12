@@ -11,23 +11,28 @@ const lesson: LessonModule = {
     id: "reproduksi-dan-pertumbuhan",
     ms: "pembiakan-dan-pertumbuhan",
   },
-  sections: ["cycle-growth"],
+  sections: [
+    "gametogenesis",
+    "menstrual-cycle",
+    "foetal-development",
+    "growth",
+  ],
   slug: "reproduction",
   translations: {
     de: {
-      description: "Erkläre Zyklus, Befruchtung und Wachstum.",
+      description: "Keimzellen, Zyklus, Embryonalentwicklung und Wachstum.",
       title: "Fortpflanzung und Wachstum",
     },
     en: {
-      description: "Explain the cycle, fertilisation and growth.",
+      description: "Gametes, menstruation, foetal development, and growth.",
       title: "Reproduction and Growth",
     },
     id: {
-      description: "Jelaskan siklus, fertilisasi, dan pertumbuhan.",
+      description: "Gamet, menstruasi, perkembangan janin, dan pertumbuhan.",
       title: "Reproduksi dan Pertumbuhan",
     },
     ms: {
-      description: "Terangkan kitar, persenyawaan dan pertumbuhan.",
+      description: "Gamet, kitar haid, perkembangan fetus dan pertumbuhan.",
       title: "Pembiakan dan Pertumbuhan",
     },
   },

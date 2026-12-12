@@ -1,0 +1,165 @@
+export const metadata = {
+  title: "Menstruationszyklus und reproduktive Gesundheit",
+  description:
+    "Verfolge vier Hormone durch den Menstruationszyklus, berechne Eisprung und fruchtbare Tage und erkenne häufige Störungen der Fortpflanzung.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-20",
+  subject: "Geschlechtliche Fortpflanzung, Entwicklung und Wachstum bei Mensch und Tier",
+};
+
+## Hormone im Menstruationszyklus
+
+Etwa einmal im Monat bereitet der Körper einer Frau eine Oozyte vor und baut eine dicke, weiche Gebärmutterschleimhaut auf. Kommt kein Embryo an, löst sich die Schleimhaut als Blutung ab und alles beginnt von vorn.
+
+Dieser **Menstruationszyklus** dauert im Schnitt <InlineMath math="28" /> Tage, meist zwischen <InlineMath math="21" /> und <InlineMath math="32" /> Tagen, beginnend am ersten Tag der Regelblutung.
+
+> Progesteron aus dem Gelbkörper hält die Gebärmutterschleimhaut, deshalb bleibt sie nur so lange erhalten, wie der Progesteronspiegel hoch ist.
+
+Vier Hormone steuern jeden Schritt. Zwei kommen aus der Hypophyse und zwei aus dem Eierstock selbst:
+
+| Hormon | Gebildet von | Wirkung |
+| :--- | :--- | :--- |
+| FSH | Hypophyse | Lässt Follikel wachsen |
+| Östrogen | Wachsender Follikel | Erneuert und verdickt die Gebärmutterschleimhaut und löst in hoher Konzentration den LH-Anstieg aus |
+| LH | Hypophyse | Sein steiler Anstieg lässt den Follikel platzen und macht aus dem leeren Follikel einen Gelbkörper |
+| Progesteron | Gelbkörper | Hält die Gebärmutterschleimhaut dick und hemmt zusammen mit Östrogen FSH und LH |
+
+## Fünf Ereignisse im Zyklus
+
+Verschiebe in diesem Modell den Tag und beobachte drei Dinge zugleich: den Follikel im Eierstock, die Schleimhaut in der Gebärmutter und die Werte der vier Hormone darunter.
+
+<MenstrualCycleLab
+  title={<>Hormone, Follikel und Schleimhaut Tag für Tag</>}
+  description={
+    <>
+      Verschiebe den Tag und verfolge Eierstock, Gebärmutterschleimhaut und
+      die vier Hormone zusammen. Ändere die Zykluslänge und wähle dann
+      Schwangerschaft oder Fehlgeburt.
+    </>
+  }
+  length={{ min: 21, max: 32, value: 28 }}
+  luteal={14}
+  outcomes={["cycle", "pregnancy", "miscarriage"]}
+  labels={{
+    length: "Zykluslänge in Tagen",
+    day: <>Tag im Zyklus</>,
+    phase: <>Was heute geschieht</>,
+    ovulation: <>Tag des Eisprungs</>,
+    outcome: "Ausgang",
+    outcomes: {
+      cycle: "Nicht schwanger",
+      pregnancy: "Schwanger",
+      miscarriage: "Fehlgeburt",
+    },
+    phases: {
+      menstruation: "Regelblutung",
+      follicle: "Follikel wächst",
+      ovulation: "Eisprung",
+      luteal: "Gelbkörper arbeitet",
+      pregnancy: "Schwangerschaft geht weiter",
+      miscarriage: "Schleimhaut löst sich ab",
+    },
+    hormones: {
+      fsh: "FSH",
+      lh: "LH",
+      oestrogen: "Östrogen",
+      progesterone: "Progesteron",
+      hcg: "HCG",
+    },
+    parts: {
+      ovary: "Eierstock",
+      follicle: "Follikel",
+      oocyte: "Sekundäre Oozyte",
+      corpusLuteum: "Gelbkörper",
+      endometrium: "Gebärmutterschleimhaut",
+      artery: "Spiralarterie",
+    },
+    view: "Ein Eierstock und die Gebärmutterwand über den Kurven von vier Hormonen",
+  }}
+/>
+
+In einem <InlineMath math="28" />-Tage-Zyklus laufen fünf Ereignisse in dieser Reihenfolge ab:
+
+1. **Menstruation**, etwa Tag <InlineMath math="1" /> bis <InlineMath math="5" />: Progesteron und Östrogen sind niedrig, also löst sich die Gebärmutterschleimhaut ab. FSH beginnt zu steigen.
+2. **Follikelreifung**: FSH lässt einen Follikel wachsen, und dieser Follikel gibt immer mehr Östrogen ab.
+3. **Aufbau der Schleimhaut**: Östrogen erneuert die Gebärmutterschleimhaut und baut sie wieder auf.
+4. **Eisprung**, um Tag <InlineMath math="14" />: Hohes Östrogen löst den LH-Anstieg aus, und der Graaf-Follikel platzt und gibt die sekundäre Oozyte frei.
+5. **Bildung des Gelbkörpers**: LH macht aus dem leeren Follikel einen Gelbkörper, der Progesteron abgibt, sodass die Schleimhaut dick und gut durchblutet bleibt.
+
+Ohne Befruchtung geht der Gelbkörper nach <InlineMath math="10" /> bis <InlineMath math="12" /> Tagen zugrunde. Progesteron fällt, **die Gebärmutterschleimhaut löst sich ab**, und FSH kann für den nächsten Zyklus wieder steigen.
+
+## Den Eisprung bestimmen
+
+Zyklen, die länger oder kürzer als <InlineMath math="28" /> Tage sind, verschieben auch den Eisprung. Zwei Rechnungen helfen dabei: Eine findet **den Tag des Eisprungs aus der Zykluslänge**, die andere alle Tage, an denen eine Befruchtung möglich ist.
+
+### Die Eisprungformel
+
+Viele Zyklen dauern nicht genau <InlineMath math="28" /> Tage. Ändere im Modell die Zykluslänge und achte darauf, welcher Abschnitt sich dehnt: die Zeit nach dem Eisprung bleibt wegen des Gelbkörpers bei rund zwei Wochen.
+
+Was sich dehnt oder verkürzt, ist die Zeit vor dem Eisprung. **Zähle den Eisprung deshalb vom Ende des Zyklus aus zurück**:
+
+<BlockMath math="\text{Tag des Eisprungs} = \text{Zykluslänge} - 14" />
+
+Zum Beispiel bei einem <InlineMath math="31" />-Tage-Zyklus:
+
+<BlockMath math="\text{Tag des Eisprungs} = 31 - 14 = 17" />
+
+Probe: nach Tag <InlineMath math="17" /> folgen die Tage <InlineMath math="18" /> bis <InlineMath math="31" />, also <InlineMath math="31 - 17 = 14" /> Tage bis zur nächsten Blutung. Der Eisprung liegt nur beim <InlineMath math="28" />-Tage-Zyklus an Tag <InlineMath math="14" />, und in über <InlineMath math="600{.}000" /> Zyklen lag der Mittelwert bei <InlineMath math="12{,}4" /> Tagen.
+
+### Fruchtbare Tage
+
+Versuch diese Aufgabe, bevor du den Lösungsweg liest. Die Zykluslänge einer Frau schwankt zwischen <InlineMath math="25" /> und <InlineMath math="31" /> Tagen. Spermien können bis zu <InlineMath math="5" /> Tage im Eileiter überleben, die Oozyte etwa <InlineMath math="1" /> Tag nach dem Eisprung. An welchen Tagen kann eine Befruchtung stattfinden?
+
+Beginne mit dem frühesten und dem spätesten Eisprung. Zieh dann die Lebensdauer der Spermien vom frühesten Tag ab und addiere die Lebensdauer der Oozyte zum spätesten Tag:
+
+<MathContainer>
+<BlockMath math="\text{frühester Eisprung} = 25 - 14 = 11, \quad \text{spätester} = 31 - 14 = 17" />
+<BlockMath math="\text{erster Tag} = 11 - 5 = 6, \quad \text{letzter Tag} = 17 + 1 = 18" />
+</MathContainer>
+
+Eine Befruchtung ist also **von Tag <InlineMath math="6" /> bis Tag <InlineMath math="18" />** möglich:
+
+<BlockMath math="18 - 6 + 1 = 13\text{ Tage}" />
+
+Probe: Spermien von Tag <InlineMath math="6" /> leben an Tag <InlineMath math="11" /> noch, und eine Oozyte von Tag <InlineMath math="17" /> lebt an Tag <InlineMath math="18" /> noch. Bei unregelmäßigen Zyklen deckt eine Kalenderrechnung fast den halben Zyklus ab und bleibt eine grobe Schätzung.
+
+## Wenn ein Embryo ankommt
+
+Wähle jetzt **Schwanger** im Modell. Etwa eine Woche nach der Befruchtung nistet sich der Embryo ein, und seine äußere Schicht gibt **HCG** (humanes Choriongonadotropin) ab. HCG hält den Gelbkörper aktiv, sodass Progesteron und Östrogen hoch bleiben und keine Regelblutung einsetzt.
+
+Ein Schwangerschaftstest für zu Hause weist HCG im Urin nach, einige Tage nach der Einnistung. Zwischen Woche <InlineMath math="12" /> und Woche <InlineMath math="17" /> der Schwangerschaft übernimmt die Plazenta die Bildung dieser Hormone.
+
+Wähle jetzt **Fehlgeburt**. Die Gebärmutterschleimhaut hält sich nur bei hohem Progesteron: sinkt es früh, weil der Gelbkörper zu zeitig abbaut, löst sich die Schleimhaut samt Embryo ab. Endet eine Schwangerschaft so von selbst, nennt man das eine **Fehlgeburt**.
+
+## Störungen der Fortpflanzung
+
+Hormone und Fortpflanzungsorgane arbeiten nicht immer reibungslos. Manche Beschwerden kommen jeden Monat, manche mit dem Alter, und **manche machen es einem Paar schwer, Kinder zu bekommen**.
+
+### Hormonbeschwerden
+
+Viele Frauen fühlen sich einige Tage vor der Regelblutung unwohl. Das **prämenstruelle Syndrom** (PMS) ist eine Gruppe körperlicher und seelischer Beschwerden, die ein bis zwei Wochen vor der Regelblutung auftreten, zum Beispiel ein aufgeblähter Bauch, schmerzende Brüste, Reizbarkeit und Stimmungsschwankungen. Die Beschwerden verschwinden wenige Tage nach Beginn der Regelblutung, wenn die Hormonwerte wieder steigen.
+
+Zwischen Mitte vierzig und Mitte fünfzig sprechen die Eierstöcke nicht mehr auf FSH und LH an, und die Regelblutung bleibt aus. Diese **Menopause** gilt nach einem ganzen Jahr ohne Blutung als sicher.
+
+Östrogen und Progesteron sinken stark, und der Östrogenmangel löst **Wechseljahresbeschwerden** wie Hitzewallungen und Schlafstörungen aus.
+
+Männer erleben keinen so plötzlichen Umbruch. Ihr Testosteronspiegel erreicht mit etwa <InlineMath math="30" /> Jahren seinen Höchstwert und sinkt dann langsam, um etwa <InlineMath math="1\%" /> pro Jahr. Diesen allmählichen Wandel nennt man **Andropause**.
+
+### Unfruchtbarkeit
+
+Ein weiteres Problem ist **Unfruchtbarkeit** oder Infertilität: Ein Paar bekommt kein Kind, obwohl es mindestens ein Jahr lang versucht hat. Die Ursache kann beim Mann, bei der Frau oder bei beiden liegen. Jede Ursache blockiert einen Schritt auf dem Weg von der Keimzellbildung bis zur Einnistung:
+
+| Blockierter Schritt | Ursache beim Mann | Ursache bei der Frau |
+| :--- | :--- | :--- |
+| Bildung der Keimzellen | Die Hoden bilden keine Spermien, oder zu wenige oder fehlgebildete | Der Eierstock gibt keine sekundäre Oozyte frei |
+| Treffen der Keimzellen | Verschlossene Samenleiter oder erektile Dysfunktion | Verschlossene Eileiter |
+| Steuerung durch Hormone | Hormonstörung | Hormonstörung |
+| Einnistung | Keine | Fehlbildung der Gebärmutter oder ein Tumor in der Gebärmutter |
+
+**Erektile Dysfunktion**, früher Impotenz genannt, bedeutet, dass ein Mann keine für den Geschlechtsverkehr ausreichende Erektion bekommt oder hält. Da eine Erektion auf Blutzufuhr ins Schwellgewebe beruht, kann jeder Gefäß- oder Nervenschaden sie auslösen.
+
+Zu den Ursachen zählen Diabetes, Gefäßkrankheiten, Bluthochdruck, Nervenschäden, niedriger Testosteronspiegel, manche Medikamente, Rauchen, Alkohol, Drogen, Angst, Stress und Depression.
+
+Erektile Dysfunktion ist nur eine Ursache von Unfruchtbarkeit. Ein Mann mit erektiler Dysfunktion kann trotzdem gesunde Spermien bilden, sie gelangen nur nicht zur Oozyte.
+
+Die Behandlung der Unfruchtbarkeit hängt von der Ursache ab: Hormontherapie, eine Operation, die verschlossene Gänge öffnet, oder **In-vitro-Fertilisation** (IVF), die künstliche Befruchtung außerhalb des Körpers. Bei der IVF bringt man Eizellen und Spermien in einer Laborschale zusammen. Der entstandene Embryo wird dann in die Gebärmutter übertragen, damit er sich dort einnistet, genau wie eine Blastozyste in der [Embryonalentwicklung](/de/faecher/biologie/fortpflanzung-und-wachstum/embryonalentwicklung).
