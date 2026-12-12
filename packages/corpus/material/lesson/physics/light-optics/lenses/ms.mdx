@@ -1,0 +1,170 @@
+export const metadata = {
+  title: "Kanta dan Formula Kanta",
+  description:
+    "Kanta cembung dan cekung, gambar rajah sinar dan ciri imej bagi setiap kedudukan objek, formula kanta nipis dengan pembesaran, serta kuasa kanta dalam diopter.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Cahaya dan Optik",
+};
+
+## Kanta Cembung dan Cekung
+
+**Kanta cembung** lebih tebal di tengah dan membengkokkan sinar selari ke dalam sehingga bertemu di **titik fokus** <InlineMath math="F" />. **Kanta cekung** lebih nipis di tengah dan menyebarkan sinar selari, jadi sinar hanya kelihatan datang dari titik fokus di sisi cahaya masuk.
+
+Jarak dari pusat optik ke titik fokus ialah **panjang fokus** <InlineMath math="f" />. Kanta yang lebih tebal dan lebih melengkung membengkokkan cahaya dengan lebih kuat dan mempunyai panjang fokus yang lebih pendek.
+
+Tiga **sinar piawai** cukup untuk menentukan imej dalam gambar rajah sinar. Sinar yang selari dengan paksi utama dibiaskan melalui titik fokus, sinar melalui pusat optik bergerak lurus, dan sinar melalui titik fokus di hadapan kanta keluar selari dengan paksi utama. Imej terbentuk di tempat sinar-sinar itu bersilang atau kelihatan bersilang.
+
+## Imej Kanta Cembung
+
+Kedudukan dan pembesaran imej mematuhi **formula kanta**, dengan <InlineMath math="u" /> sebagai jarak objek dan <InlineMath math="v" /> sebagai jarak imej.
+
+<BlockMath math="\frac{1}{f} = \frac{1}{u} + \frac{1}{v}, \qquad m = \frac{v}{u}" />
+
+Gerakkan objek dalam gambar rajah sinar dengan <InlineMath math="f = 2" /> unit di bawah untuk melihat saiz imej nyata berubah.
+
+<MathVisual
+  title={<>Rajah Sinar Kanta Cembung</>}
+  description={
+    <>
+      Objek setinggi <InlineMath math="1" /> unit berada sejauh{" "}
+      <InlineMath math="u" /> di kiri kanta. Imej nyata terbentuk pada
+      persilangan sinar selari dengan sinar pusat optik.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -9, max: 11 }, y: { min: -4.5, max: 2.5 } },
+    view: { kind: "fit", padding: 0.04 },
+    parameters: [
+      { name: "o", min: 2.5, max: 8, value: 6, step: 0.1, label: "o" },
+    ],
+    objects: [
+      { id: "lens", kind: "segment", appearance: "reference", from: { x: 0, y: -4 }, to: { x: 0, y: 2 } },
+      { id: "focus-near", kind: "point", appearance: "construction", at: { x: -2, y: 0 } },
+      { id: "focus-far", kind: "point", appearance: "construction", at: { x: 2, y: 0 } },
+      { id: "object", kind: "path", appearance: "warning", points: [{ x: "-o", y: "0" }, { x: "-o", y: "1" }] },
+      { id: "image", kind: "path", appearance: "answer", points: [{ x: "2o/(o - 2)", y: "0" }, { x: "2o/(o - 2)", y: "-2/(o - 2)" }] },
+      { id: "parallel-ray", kind: "path", appearance: "primary", points: [{ x: "-o", y: "1" }, { x: "0", y: "1" }, { x: "2o/(o - 2)", y: "-2/(o - 2)" }] },
+      { id: "centre-ray", kind: "path", appearance: "secondary", points: [{ x: "-o", y: "1" }, { x: "2o/(o - 2)", y: "-2/(o - 2)" }] },
+    ],
+    labels: [
+      { key: "focus", objectId: "focus-far", at: { x: 2, y: 0 }, placement: "above-right" },
+    ],
+    readouts: [
+      { key: "distance", formula: "2o/(o - 2)" },
+      { key: "magnification", formula: "2/(o - 2)" },
+    ],
+  }}
+  labels={{
+    o: <>Jarak objek <InlineMath math="u" /></>,
+    focus: <InlineMath math="F" />,
+    distance: <>Jarak imej <InlineMath math="v" /></>,
+    magnification: <>Pembesaran <InlineMath math="m" /></>,
+  }}
+/>
+
+Kanta cembung **tidak sentiasa membentuk imej songsang**. Apabila <InlineMath math="u < f" />, imej menjadi maya dan tegak seperti kanta pembesar. Bagi <InlineMath math="u = 15\text{ cm}" /> dan <InlineMath math="f = 10\text{ cm}" />, formula meletakkan imej di belakang kanta.
+
+<MathContainer>
+<BlockMath math="\frac{1}{v} = \frac{1}{10} - \frac{1}{15} = \frac{1}{30}" />
+<BlockMath math="v = 30\text{ cm}, \qquad m = \frac{30}{15} = 2" />
+</MathContainer>
+
+> Sebaik sahaja objek melintasi titik fokus kanta cembung, imej bertukar daripada nyata dan songsang di belakang kanta kepada maya dan tegak di hadapan kanta.
+
+## Tiga Zon Objek
+
+**Kedudukan objek** menentukan jenis imej yang dibentuk oleh kanta cembung. Uji ketiga-tiga zon itu terus pada bangku optik 3D di bawah.
+
+<ConvexLensLab
+  title={<>Kanta Cembung pada Bangku Optik</>}
+  description={
+    <>
+      Anak panah objek berdiri di hadapan kanta cembung berpanjang fokus{" "}
+      <InlineMath math="10\text{ cm}" />. Seret jarak objek atau pilih kedudukan
+      pratetap.
+    </>
+  }
+  labels={{
+    distance: <>Jarak objek <InlineMath math="u" /></>,
+    distanceName: "Jarak objek",
+    image: <>Jarak imej</>,
+    magnification: <>Pembesaran</>,
+    nature: <>Sifat imej</>,
+    noImage: <>Tiada imej</>,
+    presets: "Kedudukan objek",
+    real: <>Nyata, songsang</>,
+    viewLabel: "Kanta cembung pada bangku optik",
+    virtual: <>Maya, tegak</>,
+  }}
+  focal={10}
+  object={15}
+  presets={[6, 15, 25]}
+/>
+
+Ketiga-tiga kedudukan itu menunjukkan **tiga peranan satu kanta cembung**. Pada <InlineMath math="6\text{ cm}" /> kanta berfungsi sebagai kanta pembesar, pada <InlineMath math="15\text{ cm}" /> kanta sepadan dengan hasil projektor <InlineMath math="v = 30\text{ cm}" />, dan pada <InlineMath math="25\text{ cm}" /> kanta mengecilkan imej nyata seperti kamera.
+
+- Melebihi <InlineMath math="2f" />, imej nyata, songsang dan dikecilkan.
+- Di antara <InlineMath math="f" /> dan <InlineMath math="2f" />, imej nyata, songsang dan dibesarkan.
+- Di dalam <InlineMath math="f" />, imej maya, tegak dan dibesarkan.
+
+Kanta cekung berkelakuan lebih mudah. Di mana-mana pun objek berada, kanta cekung sentiasa membentuk imej **maya, tegak dan dikecilkan** di sisi yang sama dengan objek, dan sebab itulah kanta cekung digunakan untuk membetulkan rabun jauh.
+
+## Latihan Formula Kanta
+
+Formula yang sama menjawab setiap soalan kanta nipis sebaik sahaja kamu memilih peraturan tanda. Di sini jarak nyata bernilai positif dan kanta cekung mempunyai **panjang fokus negatif**.
+
+### Semakan Imej Nyata
+
+Sebuah objek berdiri <InlineMath math="30\text{ cm}" /> dari kanta cembung dengan <InlineMath math="f = 20\text{ cm}" />. Formula kanta memberikan **kedudukan imej** dan saiznya.
+
+<MathContainer>
+<BlockMath math="\frac{1}{v} = \frac{1}{20} - \frac{1}{30} = \frac{1}{60}" />
+<BlockMath math="v = 60\text{ cm}, \qquad m = \frac{60}{30} = 2" />
+</MathContainer>
+
+Imej itu nyata, songsang dan dua kali lebih tinggi daripada objek. Oleh sebab objek berada di antara <InlineMath math="f" /> dan <InlineMath math="2f" />, susunan inilah yang digunakan oleh projektor slaid.
+
+### Fokus daripada Graf
+
+Graf <InlineMath math="1/v" /> melawan <InlineMath math="1/u" /> ialah garis lurus dengan kecerunan <InlineMath math="-1" />. Kedua-dua pintasan sama dengan **kuasa kanta** <InlineMath math="P = 1/f" /> dalam diopter, dengan <InlineMath math="f" /> mesti dalam meter, bukan sentimeter.
+
+<MathVisual
+  title={<>Graf Formula Kanta</>}
+  description={
+    <>
+      Garis <InlineMath math="1/v = P - 1/u" /> dengan jarak dalam meter.
+      Gerakkan <InlineMath math="P" /> dan perhatikan kedua-dua pintasan
+      bergerak bersama.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 11 }, y: { min: 0, max: 11 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "p", min: 4, max: 10, value: 5, step: 0.5, label: "p" },
+    ],
+    objects: [
+      { id: "lens-line", kind: "function", appearance: "primary", formula: "p - x", domain: { min: 0, max: 10 } },
+      { id: "intercept-y", kind: "marker", x: "0", y: "p", appearance: "answer" },
+      { id: "intercept-x", kind: "marker", x: "p", y: "0", appearance: "answer" },
+    ],
+    readouts: [
+      { key: "focal", formula: "100/p" },
+    ],
+  }}
+  labels={{
+    p: <>Kuasa kanta <InlineMath math="P" /> dalam D</>,
+    focal: <>Panjang fokus dalam cm</>,
+  }}
+/>
+
+Pintasan <InlineMath math="5\text{ m}^{-1}" /> memberikan panjang fokus <InlineMath math="0.20\text{ m}" /> atau <InlineMath math="20\text{ cm}" />, manakala kanta cekung mempunyai kuasa negatif.
+
+Kanta cembung dengan panjang fokus <InlineMath math="25\text{ cm}" /> mempunyai **kuasa empat diopter**, selepas panjang fokusnya ditukar kepada <InlineMath math="0.25\text{ m}" />.
+
+<BlockMath math="P = \frac{1}{0.25} = 4\text{ D}" />
+
+Pakar optik menulis kanta cermin mata cekung dengan panjang fokus <InlineMath math="50\text{ cm}" /> sebagai <InlineMath math="-2\text{ D}" />. Kanta nipis yang bersentuhan menjumlahkan kuasanya, jadi kanta <InlineMath math="+4\text{ D}" /> yang menyentuh kanta <InlineMath math="-2\text{ D}" /> bertindak seperti satu kanta <InlineMath math="+2\text{ D}" /> dengan panjang fokus <InlineMath math="50\text{ cm}" />.

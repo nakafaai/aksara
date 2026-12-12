@@ -1,0 +1,143 @@
+export const metadata = {
+  title: "Pembiasan Cahaya",
+  description:
+    "Hukum Snell dan indeks bias, kelajuan cahaya dalam medium, contoh sudut bias, kedalaman semu pada zat cair berlapis, serta dispersi cahaya oleh prisma.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Cahaya dan Optika",
+};
+
+## Berbelok di Batas Medium
+
+**Pembiasan cahaya** adalah perubahan arah rambat cahaya saat memasuki medium dengan kerapatan optik berbeda. **Hukum Snell** menyatakan bahwa perbandingan sinus sudut datang dengan sinus sudut bias selalu tetap, dan nilai tetap itu disebut **indeks bias**:
+
+<BlockMath math="n = \frac{\sin i}{\sin r}" />
+
+Di sini <InlineMath math="i" /> adalah sudut datang dan <InlineMath math="r" /> adalah sudut bias, keduanya selalu **diukur dari garis normal**, bukan dari permukaan. Ubah sudut dan indeks bias pada model berikut.
+
+<MathVisual
+  title={<>Sinar Cahaya dari Udara ke Kaca</>}
+  description={
+    <>
+      Sinar datang dari atas dengan sudut <InlineMath math="i" /> dan dibiaskan
+      ke medium berindeks bias <InlineMath math="n" />. Garis tegak adalah garis
+      normal.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -4.5, max: 4.5 }, y: { min: -4.5, max: 4.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "i", min: 0, max: 80, value: 40, step: 1, label: "i" },
+      { name: "n", min: 1, max: 2.5, value: 1.5, step: 0.05, label: "n" },
+    ],
+    objects: [
+      { id: "boundary", kind: "segment", appearance: "reference", from: { x: -4.5, y: 0 }, to: { x: 4.5, y: 0 } },
+      { id: "normal", kind: "segment", appearance: "construction", from: { x: 0, y: -4.5 }, to: { x: 0, y: 4.5 } },
+      { id: "incident", kind: "path", appearance: "warning", points: [{ x: "-4sin(i pi/180)", y: "4cos(i pi/180)" }, { x: "0", y: "0" }] },
+      { id: "refracted", kind: "path", appearance: "primary", points: [{ x: "0", y: "0" }, { x: "4sin(i pi/180)/n", y: "-4sqrt(1 - (sin(i pi/180)/n)^2)" }] },
+    ],
+    labels: [
+      { key: "air", objectId: "boundary", at: { x: -3.5, y: 0 }, placement: "above" },
+      { key: "glass", objectId: "boundary", at: { x: 3.5, y: 0 }, placement: "below" },
+    ],
+    readouts: [
+      { key: "angle", formula: "asin(sin(i pi/180)/n) 180/pi" },
+      { key: "speed", formula: "3/n" },
+    ],
+  }}
+  labels={{
+    i: <>Sudut datang <InlineMath math="i" /> dalam derajat</>,
+    n: <>Indeks bias <InlineMath math="n" /></>,
+    air: <>Udara</>,
+    glass: <>Medium rapat</>,
+    angle: <>Sudut bias <InlineMath math="r" /> dalam derajat</>,
+    speed: <>Cepat rambat cahaya dalam <InlineMath math="10^{8}\text{ m/s}" /></>,
+  }}
+/>
+
+Naikkan indeks bias <InlineMath math="n" /> pada model dan perhatikan sudut bias serta kelajuan gelombang turun bersamaan. Selalu gambar garis normal lebih dulu agar kamu tidak keliru mengukur sudut dari permukaan.
+
+> Sinar membelok mendekati garis normal saat melambat dan menjauhi garis normal saat menjadi lebih cepat.
+
+## Indeks Bias dan Kelajuan
+
+Cahaya membelok karena kelajuannya berubah. Di ruang hampa cahaya merambat dengan <InlineMath math="c = 3{,}0 \times 10^{8}\text{ m s}^{-1}" />, dan di dalam medium cahaya melambat menjadi <InlineMath math="v" />. Indeks bias adalah perbandingan kedua **kelajuan cahaya** itu.
+
+<BlockMath math="n = \frac{c}{v}" />
+
+Cahaya merambat dengan <InlineMath math="2{,}0 \times 10^{8}\text{ m s}^{-1}" /> di dalam sejenis plastik, jadi indeks biasnya <InlineMath math="1{,}5" />. Air memiliki indeks bias <InlineMath math="1{,}33" />, kaca biasa sekitar <InlineMath math="1{,}5" />, dan intan <InlineMath math="2{,}42" />, sehingga cahaya di dalam intan merambat kurang dari setengah kelajuannya di udara.
+
+Frekuensi cahaya tidak berubah saat melewati batas medium, sehingga **panjang gelombangnya memendek** sebanding dengan kelajuannya. Cahaya dengan panjang gelombang <InlineMath math="600\text{ nm}" /> di udara memiliki panjang gelombang <InlineMath math="400\text{ nm}" /> di dalam kaca berindeks bias <InlineMath math="1{,}5" />.
+
+## Memakai Hukum Snell
+
+Setiap soal pembiasan mengikuti langkah yang sama. Gambar garis normal, tandai kedua sudut dari garis itu, lalu tentukan apakah sinar memasuki medium yang **lebih rapat atau kurang rapat** sebelum menyubstitusi angka.
+
+### Menghitung Sudut Bias
+
+Seberkas sinar memasuki kaca berindeks bias <InlineMath math="1{,}5" /> dengan sudut datang <InlineMath math="40^\circ" />. Hukum Snell langsung memberikan **sudut biasnya**.
+
+<MathContainer>
+<BlockMath math="\sin r = \frac{\sin 40^\circ}{1{,}5} = \frac{0{,}643}{1{,}5} = 0{,}429" />
+<BlockMath math="r = 25{,}4^\circ" />
+</MathContainer>
+
+Hasilnya lebih kecil daripada sudut datang karena sinar membelok mendekati garis normal saat melambat.
+
+### Cahaya Keluar dari Kaca
+
+Sekarang balik arahnya. Sinar di dalam kaca yang sama mengenai permukaan dengan sudut <InlineMath math="20^\circ" /> terhadap garis normal lalu keluar ke udara. Sinus **sudut di udara** kini <InlineMath math="1{,}5" /> kali lebih besar.
+
+<MathContainer>
+<BlockMath math="\sin r = 1{,}5 \sin 20^\circ = 1{,}5 \times 0{,}342 = 0{,}513" />
+<BlockMath math="r = 30{,}9^\circ" />
+</MathContainer>
+
+Sinar membelok menjauhi garis normal karena kelajuannya bertambah saat meninggalkan kaca.
+
+## Kedalaman Semu
+
+Bayangkan kamu menjatuhkan koin ke dalam gelas berisi air lalu menuangkan lapisan minyak di atasnya. Saat sinar keluar ke udara, sinar **membelok menjauhi garis normal**, sehingga koin tampak terangkat mendekati permukaan.
+
+<BlockMath math="n = \frac{\text{kedalaman nyata}}{\text{kedalaman semu}}" />
+
+Kolam air sedalam <InlineMath math="2{,}0\text{ m}" /> hanya tampak sedalam <InlineMath math="1{,}5\text{ m}" />, karena itu kolam renang terlihat lebih dangkal daripada kenyataannya. Sekarang tumpuk dua lapisan zat cair pada lab 3D berikut.
+
+<ApparentDepthLab
+  title={<>Koin di Bawah Lapisan Minyak dan Air</>}
+  description={
+    <>
+      Lapisan minyak setebal <InlineMath math="6{,}0\text{ cm}" /> berada di atas{" "}
+      <InlineMath math="12\text{ cm}" /> air dengan koin di dasar wadah.
+    </>
+  }
+  labels={{
+    apparent: <>Kedalaman semu</>,
+    image: <>Tinggi bayangan dari dasar</>,
+    liquids: {
+      alcohol: <>Alkohol</>,
+      glycerine: <>Gliserin</>,
+      oil: <>Minyak</>,
+      water: <>Air</>,
+    },
+    real: <>Kedalaman sebenarnya</>,
+    top: "Lapisan atas",
+    viewLabel: "Koin dilihat melalui beberapa lapisan cairan",
+  }}
+  layers={[
+    { index: 1.5, liquid: "oil", thickness: 6 },
+    { index: 4 / 3, liquid: "water", thickness: 12 },
+  ]}
+/>
+
+Minyak setebal <InlineMath math="6{,}0\text{ cm}" /> di atas <InlineMath math="12\text{ cm}" /> air memberi kedalaman semu <InlineMath math="13\text{ cm}" /> di bawah permukaan setinggi <InlineMath math="18\text{ cm}" />, sehingga koin tampak **terangkat lima sentimeter**. Zat cair atas dengan indeks bias lebih tinggi mengangkat bayangan lebih jauh lagi.
+
+## Menguraikan Cahaya Putih
+
+Cahaya putih adalah campuran berbagai warna, dan kaca membiaskan setiap warna dengan besar yang sedikit berbeda. Karena itu prisma kaca menguraikan cahaya putih menjadi **spektrum**, peristiwa yang disebut **dispersi**.
+
+Tujuh warna tradisionalnya adalah merah, jingga, kuning, hijau, biru, nila, dan ungu. Cahaya ungu memiliki frekuensi tertinggi dan panjang gelombang terpendek sehingga paling banyak dibiaskan, sedangkan merah paling sedikit. Cahaya dengan satu frekuensi saja, seperti sinar laser, disebut **monokromatik** dan tidak terurai.
+
+Pelangi terbentuk dengan cara yang sama. Cahaya Matahari dibiaskan dan diuraikan saat memasuki setiap tetes hujan, dipantulkan oleh sisi belakang tetes, lalu dibiaskan lagi saat keluar, sehingga setiap warna sampai ke matamu dari sudut yang sedikit berbeda.

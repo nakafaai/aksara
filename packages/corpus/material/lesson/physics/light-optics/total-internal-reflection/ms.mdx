@@ -1,0 +1,144 @@
+export const metadata = {
+  title: "Pantulan Dalam Penuh",
+  description:
+    "Sudut genting dan pantulan dalam penuh bagi kaca, air dan berlian, sinar yang terperangkap dalam blok kaca, serta kegunaannya dalam gentian optik, periskop dan logamaya.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Cahaya dan Optik",
+};
+
+## Dari Tumpat ke Kurang Tumpat
+
+Apabila cahaya bergerak dari medium yang lebih tumpat ke medium yang kurang tumpat, cahaya menjadi laju dan membengkok menjauhi normal, jadi sudut biasan sentiasa **lebih besar daripada sudut tuju**. Semakin besar sudut tuju, semakin dekat sinar biasan ke permukaan.
+
+Sebahagian cahaya juga sentiasa dipantulkan kembali di sempadan. Selagi sinar biasan masih keluar, bahagian pantulan ini lemah. Sinar laser yang keluar dari blok kaca pada sudut yang curam menunjukkan kedua-dua sinar serentak, sinar biasan yang terang di luar dan sinar pantulan yang malap di dalam.
+
+## Sudut Genting
+
+Pada **sudut genting** <InlineMath math="c" />, sinar biasan bergerak menyusuri permukaan pada <InlineMath math="90^\circ" />. Melepasi sudut itu tiada cahaya yang keluar dan sempadan memantulkan semua sinar kembali, iaitu **pantulan dalam penuh**.
+
+<BlockMath math="\sin c = \frac{1}{n}" />
+
+Pantulan dalam penuh hanya berlaku dari indeks biasan tinggi ke indeks biasan rendah, tidak pernah apabila cahaya memasuki kaca dari udara. Bagi kaca dengan <InlineMath math="n = 1.5" />, sudut gentingnya ialah <InlineMath math="41.8^\circ" />. Tolak sudut melepasi nilai itu dalam model di bawah.
+
+<MathVisual
+  title={<>Dari Kaca ke Udara melepasi Sudut Genting</>}
+  description={
+    <>
+      Sinar datang dari dalam kaca berindeks <InlineMath math="1.5" />. Sinar
+      biru terbias ke udara, sinar hijau toska terpantul balik ke dalam kaca.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -4.5, max: 4.5 }, y: { min: -4.5, max: 4.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "i", min: 0, max: 80, value: 30, step: 1, label: "i" },
+    ],
+    objects: [
+      { id: "surface", kind: "segment", appearance: "reference", from: { x: -4.5, y: 0 }, to: { x: 4.5, y: 0 } },
+      { id: "normal", kind: "segment", appearance: "construction", from: { x: 0, y: -4.5 }, to: { x: 0, y: 4.5 } },
+      { id: "incident", kind: "path", appearance: "warning", points: [{ x: "-4sin(i pi/180)", y: "-4cos(i pi/180)" }, { x: "0", y: "0" }] },
+      { id: "reflected", kind: "path", appearance: "secondary", points: [{ x: "0", y: "0" }, { x: "4sin(i pi/180)", y: "-4cos(i pi/180)" }] },
+      { id: "refracted", kind: "path", appearance: "primary", points: [{ x: "0", y: "0" }, { x: "4min(1, 1.5sin(i pi/180))", y: "4sqrt(1 - min(1, 1.5sin(i pi/180))^2)" }] },
+    ],
+    labels: [
+      { key: "air", objectId: "surface", at: { x: -3.5, y: 0 }, placement: "above" },
+      { key: "glass", objectId: "surface", at: { x: -3.5, y: 0 }, placement: "below" },
+    ],
+    readouts: [
+      { key: "critical", formula: "asin(1/1.5) 180/pi" },
+      { key: "out", formula: "asin(min(1, 1.5sin(i pi/180))) 180/pi" },
+    ],
+  }}
+  labels={{
+    i: <>Sudut tuju <InlineMath math="i" /> dalam darjah</>,
+    air: <>Udara</>,
+    glass: <>Kaca</>,
+    critical: <>Sudut genting <InlineMath math="c" /></>,
+    out: <>Sudut biasan dalam udara</>,
+  }}
+/>
+
+Indeks biasan yang tinggi menghasilkan sudut genting yang kecil, jadi cahaya mudah terperangkap dan berlian kelihatan **berkilauan terang**. Bandingkan tiga bahan di bawah.
+
+<Chart
+  title={<>Sudut Genting Tiga Bahan</>}
+  bars="apart"
+  categories={["Air", "Kaca", "Berlian"]}
+  series={[
+    {
+      label: "Sudut genting (°)",
+      mark: "bar",
+      values: [(Math.asin(1 / 1.33) * 180) / Math.PI, (Math.asin(1 / 1.5) * 180) / Math.PI, (Math.asin(1 / 2.42) * 180) / Math.PI],
+    },
+  ]}
+  valueLabel="Sudut genting (°)"
+  description={
+    <>
+      Daripada <InlineMath math="\sin c = 1/n" />: air{" "}
+      <InlineMath math="48.8^\circ" />, kaca <InlineMath math="41.8^\circ" />,
+      dan berlian <InlineMath math="24.4^\circ" />.
+    </>
+  }
+/>
+
+Air mempunyai sudut genting yang paling besar antara ketiga-tiganya. Sinar dalam air yang tiba di permukaan pada <InlineMath math="60^\circ" /> sudah melepasi <InlineMath math="48.8^\circ" />, jadi sinar itu dipantulkan dalam penuh kembali ke dalam air.
+
+## Terperangkap dalam Blok Kaca
+
+Sekarang halakan laser ke muka atas blok kaca segi empat. Oleh sebab muka atas dan muka sisi berserenjang, sinar biasan terus menuju ke **dinding sisi**.
+
+> Oleh sebab muka atas dan muka sisi blok kaca berserenjang, sudut tuju pada dinding sisi sentiasa sembilan puluh darjah tolak sudut biasan pertama.
+
+<GlassBlockLab
+  title={<>Laluan Sinar di Dalam Blok Kaca</>}
+  description={
+    <>
+      Seberkas sinar mengenai muka atas blok kaca berindeks biasan{" "}
+      <InlineMath math="1.50" /> lalu menuju ke muka sisinya.
+    </>
+  }
+  labels={{
+    critical: <>Sudut genting <InlineMath math="c" /></>,
+    incidence: <>Sudut tuju <InlineMath math="i" /></>,
+    incidenceName: "Sudut tuju",
+    next: <>Sudut di muka sisi</>,
+    outcome: <>Keadaan di muka sisi</>,
+    reflected: <>Pantulan dalam penuh</>,
+    refracted: <>Keluar dari kaca</>,
+    refraction: <>Sudut biasan <InlineMath math="r" /></>,
+    viewLabel: "Sinar cahaya melalui blok kaca",
+  }}
+  incidence={60}
+  index={1.5}
+/>
+
+Pada <InlineMath math="n = 1.50" />, sudut pada muka sisi sentiasa melebihi <InlineMath math="41.8^\circ" />, jadi **sinar dipantulkan sepenuhnya kembali ke dalam kaca**, walau apa pun sudut yang kamu pilih di muka atas.
+
+Semak tetapan asalnya. Sinar yang masuk di muka atas pada <InlineMath math="60^\circ" /> dibiaskan kepada <InlineMath math="35.3^\circ" />, jadi sinar tiba di dinding sisi pada <InlineMath math="54.7^\circ" />.
+
+<BlockMath math="\sin r = \frac{\sin 60^\circ}{1.5} = 0.577, \qquad 90^\circ - 35.3^\circ = 54.7^\circ" />
+
+Sudut sisi itu jauh melebihi sudut genting, jadi sinar kekal terperangkap.
+
+## Menggunakan Pantulan Penuh
+
+Pantulan dalam penuh hampir tidak kehilangan cahaya, jadi ia sering lebih baik daripada cermin bersalut perak. Jurutera menggunakannya di mana-mana sahaja cahaya perlu **dipandu atau dibelokkan** tanpa menjadi malap.
+
+### Gentian Optik
+
+**Gentian optik** ialah helaian kaca yang sangat tulen dan halus. Cahaya yang memasuki satu hujung tiba di dinding gentian melebihi sudut genting berulang kali, jadi cahaya bergerak secara zig-zag di sepanjang gentian walaupun pada lengkungan yang landai.
+
+Setiap gentian mempunyai teras kaca yang dibalut lapisan berindeks biasan lebih rendah, jadi pantulan berlaku di sempadan teras dan calar di bahagian luar tidak membocorkan cahaya. Gentian optik membawa data internet merentasi lautan dan membantu doktor melihat bahagian dalam badan dengan endoskop.
+
+### Periskop Prisma
+
+Prisma kaca bersudut tegak membelokkan sinar sebanyak <InlineMath math="90^\circ" /> kerana sinar tiba di muka condongnya pada <InlineMath math="45^\circ" />, yang lebih besar daripada sudut genting kaca. Dua prisma seperti itu dalam sebuah tiub membentuk **periskop prisma**, yang memberikan imej lebih terang daripada periskop bercermin.
+
+### Logamaya
+
+Pada hari yang panas terik, udara tepat di atas jalan lebih panas dan kurang tumpat daripada udara di atasnya. Cahaya dari langit semakin membengkok apabila melalui lapisan-lapisan itu ke bawah sehingga **dipantulkan dalam penuh** ke atas.
+
+Matamu melihat langit di bawah ufuk, dan otakmu menyangkanya sebagai lopak air di atas jalan.

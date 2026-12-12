@@ -1,0 +1,143 @@
+export const metadata = {
+  title: "Brechung des Lichts",
+  description:
+    "Brechungsgesetz und Brechzahl, Lichtgeschwindigkeit im Medium, gerechnete Brechungswinkel, scheinbare Tiefe in geschichteten Flüssigkeiten und Dispersion am Prisma.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Licht und Optik",
+};
+
+## Knick an der Grenzfläche
+
+**Brechung** ist die Richtungsänderung des Lichts beim Eintritt in ein Medium mit anderer optischer Dichte. Das **Brechungsgesetz von Snellius** besagt, dass das Verhältnis aus dem Sinus des Einfallswinkels und dem Sinus des Brechungswinkels konstant ist. Diese Konstante ist die **Brechzahl**:
+
+<BlockMath math="n = \frac{\sin \alpha}{\sin \beta}" />
+
+Dabei ist <InlineMath math="\alpha" /> der Einfallswinkel und <InlineMath math="\beta" /> der Brechungswinkel, beide immer **vom Lot aus gemessen**, nie von der Oberfläche. Verändere Winkel und Brechzahl im Modell unten.
+
+<MathVisual
+  title={<>Ein Lichtstrahl von Luft in Glas</>}
+  description={
+    <>
+      Der einfallende Strahl kommt unter dem Winkel <InlineMath math="\alpha" />{" "}
+      und wird in ein Medium der Brechzahl <InlineMath math="n" /> gebrochen.
+      Die senkrechte Linie ist das Lot.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -4.5, max: 4.5 }, y: { min: -4.5, max: 4.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "i", min: 0, max: 80, value: 40, step: 1, label: "i" },
+      { name: "n", min: 1, max: 2.5, value: 1.5, step: 0.05, label: "n" },
+    ],
+    objects: [
+      { id: "boundary", kind: "segment", appearance: "reference", from: { x: -4.5, y: 0 }, to: { x: 4.5, y: 0 } },
+      { id: "normal", kind: "segment", appearance: "construction", from: { x: 0, y: -4.5 }, to: { x: 0, y: 4.5 } },
+      { id: "incident", kind: "path", appearance: "warning", points: [{ x: "-4sin(i pi/180)", y: "4cos(i pi/180)" }, { x: "0", y: "0" }] },
+      { id: "refracted", kind: "path", appearance: "primary", points: [{ x: "0", y: "0" }, { x: "4sin(i pi/180)/n", y: "-4sqrt(1 - (sin(i pi/180)/n)^2)" }] },
+    ],
+    labels: [
+      { key: "air", objectId: "boundary", at: { x: -3.5, y: 0 }, placement: "above" },
+      { key: "glass", objectId: "boundary", at: { x: 3.5, y: 0 }, placement: "below" },
+    ],
+    readouts: [
+      { key: "angle", formula: "asin(sin(i pi/180)/n) 180/pi" },
+      { key: "speed", formula: "3/n" },
+    ],
+  }}
+  labels={{
+    i: <>Einfallswinkel <InlineMath math="\alpha" /> in Grad</>,
+    n: <>Brechzahl <InlineMath math="n" /></>,
+    air: <>Luft</>,
+    glass: <>Dichteres Medium</>,
+    angle: <>Brechungswinkel <InlineMath math="\beta" /> in Grad</>,
+    speed: <>Lichtgeschwindigkeit in <InlineMath math="10^{8}\ \text{m/s}" /></>,
+  }}
+/>
+
+Erhöhe die Brechzahl <InlineMath math="n" /> im Modell und beobachte, wie Brechungswinkel und Wellengeschwindigkeit gemeinsam sinken. Zeichne immer zuerst das Lot, damit du keinen Winkel versehentlich gegen die Oberfläche misst.
+
+> Ein Strahl wird zum Lot hin gebrochen, wenn er langsamer wird, und vom Lot weg, wenn er schneller wird.
+
+## Brechzahl und Geschwindigkeit
+
+Licht ändert seine Richtung, weil sich seine Geschwindigkeit ändert. Im Vakuum läuft es mit <InlineMath math="c = 3{,}0 \cdot 10^{8}\text{ m s}^{-1}" />, in einem Medium wird es auf <InlineMath math="v" /> abgebremst. Die Brechzahl ist das Verhältnis dieser beiden **Lichtgeschwindigkeiten**.
+
+<BlockMath math="n = \frac{c}{v}" />
+
+In einem bestimmten Kunststoff läuft Licht mit <InlineMath math="2{,}0 \cdot 10^{8}\text{ m s}^{-1}" />, seine Brechzahl ist also <InlineMath math="1{,}5" />. Wasser hat die Brechzahl <InlineMath math="1{,}33" />, gewöhnliches Glas etwa <InlineMath math="1{,}5" /> und Diamant <InlineMath math="2{,}42" />, also kriecht Licht durch Diamant mit weniger als der Hälfte seiner Geschwindigkeit in Luft.
+
+Die Frequenz des Lichts bleibt an der Grenzfläche gleich, deshalb **schrumpft die Wellenlänge** im selben Verhältnis wie die Geschwindigkeit. Licht mit <InlineMath math="600\text{ nm}" /> Wellenlänge in Luft hat in Glas der Brechzahl <InlineMath math="1{,}5" /> nur noch <InlineMath math="400\text{ nm}" />.
+
+## Das Brechungsgesetz anwenden
+
+Jede Brechungsaufgabe folgt demselben Ablauf. Zeichne das Lot, miss beide Winkel davon aus und entscheide, ob der Strahl in ein **optisch dichteres oder dünneres** Medium läuft, bevor du einsetzt.
+
+### Brechungswinkel finden
+
+Ein Lichtstrahl trifft unter einem Einfallswinkel von <InlineMath math="40^\circ" /> auf Glas mit der Brechzahl <InlineMath math="1{,}5" />. Das Brechungsgesetz liefert direkt den **Brechungswinkel**.
+
+<MathContainer>
+<BlockMath math="\sin \beta = \frac{\sin 40^\circ}{1{,}5} = \frac{0{,}643}{1{,}5} = 0{,}429" />
+<BlockMath math="\beta = 25{,}4^\circ" />
+</MathContainer>
+
+Der Winkel ist kleiner als der Einfallswinkel, weil der Strahl beim Abbremsen zum Lot hin gebrochen wird.
+
+### Licht verlässt das Glas
+
+Kehre den Weg nun um. Ein Strahl im selben Glas trifft unter <InlineMath math="20^\circ" /> zum Lot auf die Oberfläche und tritt in Luft aus. Der Sinus des **Winkels in Luft** ist jetzt um den Faktor <InlineMath math="1{,}5" /> größer.
+
+<MathContainer>
+<BlockMath math="\sin \beta = 1{,}5 \cdot \sin 20^\circ = 1{,}5 \cdot 0{,}342 = 0{,}513" />
+<BlockMath math="\beta = 30{,}9^\circ" />
+</MathContainer>
+
+Der Strahl wird vom Lot weg gebrochen, weil er beim Verlassen des Glases schneller wird.
+
+## Scheinbare Tiefe
+
+Stell dir vor, du lässt eine Münze in ein Glas Wasser fallen und gießt eine Ölschicht darüber. Wenn die Strahlen in die Luft austreten, werden sie **vom Lot weg gebrochen**, und die Münze scheint näher an der Oberfläche zu liegen.
+
+<BlockMath math="n = \frac{\text{wahre Tiefe}}{\text{scheinbare Tiefe}}" />
+
+Ein <InlineMath math="2{,}0\text{ m}" /> tiefes Wasserbecken wirkt nur <InlineMath math="1{,}5\text{ m}" /> tief, deshalb sehen Schwimmbecken flacher aus, als sie sind. Staple nun im 3D-Labor unten zwei Flüssigkeitsschichten.
+
+<ApparentDepthLab
+  title={<>Eine Münze unter Öl und Wasser</>}
+  description={
+    <>
+      Eine <InlineMath math="6{,}0\ \text{cm}" /> dicke Ölschicht schwimmt auf{" "}
+      <InlineMath math="12\ \text{cm}" /> Wasser über einer Münze am Boden.
+    </>
+  }
+  labels={{
+    apparent: <>Scheinbare Tiefe</>,
+    image: <>Bildhöhe über dem Boden</>,
+    liquids: {
+      alcohol: <>Alkohol</>,
+      glycerine: <>Glycerin</>,
+      oil: <>Öl</>,
+      water: <>Wasser</>,
+    },
+    real: <>Wahre Tiefe</>,
+    top: "Obere Schicht",
+    viewLabel: "Eine Münze unter geschichteten Flüssigkeiten",
+  }}
+  layers={[
+    { index: 1.5, liquid: "oil", thickness: 6 },
+    { index: 4 / 3, liquid: "water", thickness: 12 },
+  ]}
+/>
+
+<InlineMath math="6{,}0\text{ cm}" /> Öl über <InlineMath math="12\text{ cm}" /> Wasser ergeben eine scheinbare Tiefe von <InlineMath math="13\text{ cm}" /> unter einer <InlineMath math="18\text{ cm}" /> hohen Oberfläche, die Münze erscheint also **um fünf Zentimeter angehoben**. Eine obere Flüssigkeit mit höherer Brechzahl hebt das Bild noch weiter an.
+
+## Weißes Licht zerlegen
+
+Weißes Licht ist eine Mischung aus Farben, und Glas bricht jede Farbe ein wenig anders. Ein Glasprisma fächert weißes Licht deshalb zu einem **Spektrum** auf. Diesen Effekt nennt man **Dispersion**.
+
+Die sieben klassischen Farben sind Rot, Orange, Gelb, Grün, Blau, Indigo und Violett. Violettes Licht hat die höchste Frequenz und die kürzeste Wellenlänge und wird am stärksten gebrochen, Rot am schwächsten. Licht einer einzigen Frequenz, etwa ein Laserstrahl, heißt **monochromatisch** und wird nicht aufgefächert.
+
+Ein Regenbogen entsteht auf dieselbe Weise. Sonnenlicht wird beim Eintritt in jeden Regentropfen gebrochen und zerlegt, an der Rückseite reflektiert und beim Austritt erneut gebrochen, sodass jede Farbe unter einem etwas anderen Winkel dein Auge erreicht.

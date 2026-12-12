@@ -1,0 +1,170 @@
+export const metadata = {
+  title: "Lensa dan Persamaan Lensa",
+  description:
+    "Lensa cembung dan cekung, diagram sinar dan sifat bayangan untuk setiap letak benda, persamaan lensa tipis dengan perbesaran, serta kekuatan lensa dalam dioptri.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Cahaya dan Optika",
+};
+
+## Lensa Cembung dan Cekung
+
+**Lensa cembung** lebih tebal di bagian tengah dan membelokkan sinar sejajar ke dalam sehingga bertemu di **titik fokus** <InlineMath math="F" />. **Lensa cekung** lebih tipis di bagian tengah dan menyebarkan sinar sejajar, sehingga sinar hanya tampak berasal dari titik fokus di sisi datangnya cahaya.
+
+Jarak dari pusat optik ke titik fokus disebut **jarak fokus** <InlineMath math="f" />. Lensa yang lebih tebal dan lebih lengkung membelokkan cahaya lebih kuat dan memiliki jarak fokus lebih pendek.
+
+Tiga **sinar istimewa** cukup untuk menemukan bayangan pada diagram sinar. Sinar sejajar sumbu utama dibiaskan melalui titik fokus, sinar melalui pusat optik diteruskan lurus, dan sinar melalui titik fokus di depan lensa dibiaskan sejajar sumbu utama. Bayangan terbentuk di tempat sinar-sinar itu berpotongan atau tampak berpotongan.
+
+## Bayangan Lensa Cembung
+
+Letak dan perbesaran bayangan mengikuti **persamaan lensa**, dengan <InlineMath math="u" /> sebagai jarak benda dan <InlineMath math="v" /> sebagai jarak bayangan.
+
+<BlockMath math="\frac{1}{f} = \frac{1}{u} + \frac{1}{v}, \qquad m = \frac{v}{u}" />
+
+Geser benda pada diagram sinar dengan <InlineMath math="f = 2" /> satuan di bawah untuk melihat ukuran bayangan nyata berubah.
+
+<MathVisual
+  title={<>Diagram Sinar Lensa Cembung</>}
+  description={
+    <>
+      Benda setinggi <InlineMath math="1" /> satuan berada sejauh{" "}
+      <InlineMath math="s" /> di kiri lensa. Bayangan nyata terbentuk di
+      perpotongan sinar sejajar dan sinar pusat optik.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -9, max: 11 }, y: { min: -4.5, max: 2.5 } },
+    view: { kind: "fit", padding: 0.04 },
+    parameters: [
+      { name: "o", min: 2.5, max: 8, value: 6, step: 0.1, label: "o" },
+    ],
+    objects: [
+      { id: "lens", kind: "segment", appearance: "reference", from: { x: 0, y: -4 }, to: { x: 0, y: 2 } },
+      { id: "focus-near", kind: "point", appearance: "construction", at: { x: -2, y: 0 } },
+      { id: "focus-far", kind: "point", appearance: "construction", at: { x: 2, y: 0 } },
+      { id: "object", kind: "path", appearance: "warning", points: [{ x: "-o", y: "0" }, { x: "-o", y: "1" }] },
+      { id: "image", kind: "path", appearance: "answer", points: [{ x: "2o/(o - 2)", y: "0" }, { x: "2o/(o - 2)", y: "-2/(o - 2)" }] },
+      { id: "parallel-ray", kind: "path", appearance: "primary", points: [{ x: "-o", y: "1" }, { x: "0", y: "1" }, { x: "2o/(o - 2)", y: "-2/(o - 2)" }] },
+      { id: "centre-ray", kind: "path", appearance: "secondary", points: [{ x: "-o", y: "1" }, { x: "2o/(o - 2)", y: "-2/(o - 2)" }] },
+    ],
+    labels: [
+      { key: "focus", objectId: "focus-far", at: { x: 2, y: 0 }, placement: "above-right" },
+    ],
+    readouts: [
+      { key: "distance", formula: "2o/(o - 2)" },
+      { key: "magnification", formula: "2/(o - 2)" },
+    ],
+  }}
+  labels={{
+    o: <>Jarak benda <InlineMath math="s" /></>,
+    focus: <InlineMath math="F" />,
+    distance: <>Jarak bayangan <InlineMath math="s'" /></>,
+    magnification: <>Perbesaran <InlineMath math="M" /></>,
+  }}
+/>
+
+Lensa cembung **tidak selalu menghasilkan bayangan terbalik**. Setiap kali <InlineMath math="u < f" />, bayangannya menjadi maya dan tegak seperti pada lup. Untuk <InlineMath math="u = 15\text{ cm}" /> dan <InlineMath math="f = 10\text{ cm}" />, persamaan menempatkan bayangan di belakang lensa.
+
+<MathContainer>
+<BlockMath math="\frac{1}{v} = \frac{1}{10} - \frac{1}{15} = \frac{1}{30}" />
+<BlockMath math="v = 30\text{ cm}, \qquad m = \frac{30}{15} = 2" />
+</MathContainer>
+
+> Begitu benda melewati titik fokus lensa cembung, bayangan meloncat dari sisi belakang yang nyata dan terbalik ke sisi depan yang maya dan tegak.
+
+## Tiga Daerah Benda
+
+**Letak benda** menentukan jenis bayangan yang dibentuk lensa cembung. Uji ketiga daerah itu langsung pada bangku optik 3D berikut.
+
+<ConvexLensLab
+  title={<>Bangku Optik Lensa Cembung</>}
+  description={
+    <>
+      Benda panah berada di depan lensa cembung berjarak fokus{" "}
+      <InlineMath math="10\text{ cm}" />. Geser jarak benda atau klik posisi
+      patokan.
+    </>
+  }
+  labels={{
+    distance: <>Jarak benda <InlineMath math="s" /></>,
+    distanceName: "Jarak benda",
+    image: <>Jarak bayangan</>,
+    magnification: <>Perbesaran</>,
+    nature: <>Sifat bayangan</>,
+    noImage: <>Tidak ada bayangan</>,
+    presets: "Posisi benda",
+    real: <>Nyata, terbalik</>,
+    viewLabel: "Lensa cembung di atas bangku optik",
+    virtual: <>Maya, tegak</>,
+  }}
+  focal={10}
+  object={15}
+  presets={[6, 15, 25]}
+/>
+
+Ketiga posisi itu menunjukkan **tiga peran satu lensa cembung**. Pada <InlineMath math="6\text{ cm}" /> lensa bekerja sebagai lup, pada <InlineMath math="15\text{ cm}" /> lensa cocok dengan hasil proyektor <InlineMath math="v = 30\text{ cm}" />, dan pada <InlineMath math="25\text{ cm}" /> lensa memperkecil bayangan nyata seperti kamera.
+
+- Di luar <InlineMath math="2f" />, bayangannya nyata, terbalik, dan diperkecil.
+- Di antara <InlineMath math="f" /> dan <InlineMath math="2f" />, bayangannya nyata, terbalik, dan diperbesar.
+- Di dalam <InlineMath math="f" />, bayangannya maya, tegak, dan diperbesar.
+
+Lensa cekung berperilaku lebih sederhana. Di mana pun bendanya, lensa cekung selalu membentuk bayangan **maya, tegak, dan diperkecil** di sisi yang sama dengan benda, dan karena itu lensa cekung dipakai untuk memperbaiki rabun jauh.
+
+## Latihan Persamaan Lensa
+
+Persamaan yang sama menjawab setiap soal lensa tipis setelah kamu memilih aturan tanda. Di sini jarak nyata bernilai positif dan lensa cekung memiliki **jarak fokus negatif**.
+
+### Uji Bayangan Nyata
+
+Sebuah benda berdiri <InlineMath math="30\text{ cm}" /> dari lensa cembung dengan <InlineMath math="f = 20\text{ cm}" />. Persamaan lensa memberikan **letak bayangan** dan ukurannya.
+
+<MathContainer>
+<BlockMath math="\frac{1}{v} = \frac{1}{20} - \frac{1}{30} = \frac{1}{60}" />
+<BlockMath math="v = 60\text{ cm}, \qquad m = \frac{60}{30} = 2" />
+</MathContainer>
+
+Bayangannya nyata, terbalik, dan dua kali lebih tinggi daripada benda. Karena benda berada di antara <InlineMath math="f" /> dan <InlineMath math="2f" />, susunan inilah yang dipakai proyektor slide.
+
+### Fokus dari Grafik
+
+Grafik <InlineMath math="1/v" /> terhadap <InlineMath math="1/u" /> berupa garis lurus dengan gradien <InlineMath math="-1" />. Kedua titik potongnya sama dengan **kekuatan lensa** <InlineMath math="P = 1/f" /> dalam dioptri, dengan <InlineMath math="f" /> wajib dalam meter, bukan sentimeter.
+
+<MathVisual
+  title={<>Grafik Rumus Lensa</>}
+  description={
+    <>
+      Garis <InlineMath math="1/s' = P - 1/s" /> dengan jarak dalam meter.
+      Geser <InlineMath math="P" /> dan lihat kedua titik potong bergerak
+      bersama.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 11 }, y: { min: 0, max: 11 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "p", min: 4, max: 10, value: 5, step: 0.5, label: "p" },
+    ],
+    objects: [
+      { id: "lens-line", kind: "function", appearance: "primary", formula: "p - x", domain: { min: 0, max: 10 } },
+      { id: "intercept-y", kind: "marker", x: "0", y: "p", appearance: "answer" },
+      { id: "intercept-x", kind: "marker", x: "p", y: "0", appearance: "answer" },
+    ],
+    readouts: [
+      { key: "focal", formula: "100/p" },
+    ],
+  }}
+  labels={{
+    p: <>Kekuatan lensa <InlineMath math="P" /> dalam D</>,
+    focal: <>Jarak fokus dalam cm</>,
+  }}
+/>
+
+Titik potong <InlineMath math="5\text{ m}^{-1}" /> menghasilkan jarak fokus <InlineMath math="0{,}20\text{ m}" /> atau <InlineMath math="20\text{ cm}" />, sedangkan lensa cekung memiliki kekuatan negatif.
+
+Lensa cembung dengan jarak fokus <InlineMath math="25\text{ cm}" /> memiliki **kekuatan empat dioptri**, setelah jarak fokusnya diubah menjadi <InlineMath math="0{,}25\text{ m}" />.
+
+<BlockMath math="P = \frac{1}{0{,}25} = 4\text{ D}" />
+
+Ahli optik menuliskan lensa kacamata cekung berjarak fokus <InlineMath math="50\text{ cm}" /> sebagai <InlineMath math="-2\text{ D}" />. Lensa tipis yang saling menempel menjumlahkan kekuatannya, sehingga lensa <InlineMath math="+4\text{ D}" /> yang menempel pada lensa <InlineMath math="-2\text{ D}" /> bekerja seperti satu lensa <InlineMath math="+2\text{ D}" /> berjarak fokus <InlineMath math="50\text{ cm}" />.

@@ -1,0 +1,170 @@
+export const metadata = {
+  title: "Linsen und Linsengleichung",
+  description:
+    "Sammel- und Zerstreuungslinsen, Strahlengänge und Bildeigenschaften für jede Gegenstandsweite, die Linsengleichung mit Abbildungsmaßstab und die Brechkraft in Dioptrien.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Licht und Optik",
+};
+
+## Zwei Arten von Linsen
+
+Eine **Sammellinse** ist in der Mitte dicker und lenkt parallele Strahlen nach innen, sodass sie sich im **Brennpunkt** <InlineMath math="F" /> treffen. Eine **Zerstreuungslinse** ist in der Mitte dünner und fächert parallele Strahlen auf, die dann nur scheinbar von einem Brennpunkt auf der Seite des einfallenden Lichts kommen.
+
+Der Abstand vom optischen Mittelpunkt zum Brennpunkt ist die **Brennweite** <InlineMath math="f" />. Eine dickere, stärker gekrümmte Linse bricht Licht stärker und hat eine kürzere Brennweite.
+
+Drei **Hauptstrahlen** genügen, um jedes Bild zu konstruieren. Ein Parallelstrahl wird durch den Brennpunkt gebrochen, ein Mittelpunktstrahl geht geradeaus weiter, und ein Brennpunktstrahl verlässt die Linse parallel zur optischen Achse. Wo sich die Strahlen schneiden oder scheinbar schneiden, entsteht das Bild.
+
+## Bilder an Sammellinsen
+
+Bildlage und Abbildungsmaßstab folgen der **Linsengleichung**, mit der Gegenstandsweite <InlineMath math="g" /> und der Bildweite <InlineMath math="b" />.
+
+<BlockMath math="\frac{1}{f} = \frac{1}{g} + \frac{1}{b}, \qquad \beta = \frac{b}{g}" />
+
+Verschiebe den Gegenstand im Strahlengang mit <InlineMath math="f = 2" /> Einheiten und verfolge, wie sich das reelle Bild verändert.
+
+<MathVisual
+  title={<>Strahlengang an einer Sammellinse</>}
+  description={
+    <>
+      Ein Gegenstand der Höhe <InlineMath math="1" /> steht im Abstand{" "}
+      <InlineMath math="g" /> links der Linse. Parallel- und Mittelpunktstrahl
+      schneiden sich am reellen Bild.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -9, max: 11 }, y: { min: -4.5, max: 2.5 } },
+    view: { kind: "fit", padding: 0.04 },
+    parameters: [
+      { name: "o", min: 2.5, max: 8, value: 6, step: 0.1, label: "o" },
+    ],
+    objects: [
+      { id: "lens", kind: "segment", appearance: "reference", from: { x: 0, y: -4 }, to: { x: 0, y: 2 } },
+      { id: "focus-near", kind: "point", appearance: "construction", at: { x: -2, y: 0 } },
+      { id: "focus-far", kind: "point", appearance: "construction", at: { x: 2, y: 0 } },
+      { id: "object", kind: "path", appearance: "warning", points: [{ x: "-o", y: "0" }, { x: "-o", y: "1" }] },
+      { id: "image", kind: "path", appearance: "answer", points: [{ x: "2o/(o - 2)", y: "0" }, { x: "2o/(o - 2)", y: "-2/(o - 2)" }] },
+      { id: "parallel-ray", kind: "path", appearance: "primary", points: [{ x: "-o", y: "1" }, { x: "0", y: "1" }, { x: "2o/(o - 2)", y: "-2/(o - 2)" }] },
+      { id: "centre-ray", kind: "path", appearance: "secondary", points: [{ x: "-o", y: "1" }, { x: "2o/(o - 2)", y: "-2/(o - 2)" }] },
+    ],
+    labels: [
+      { key: "focus", objectId: "focus-far", at: { x: 2, y: 0 }, placement: "above-right" },
+    ],
+    readouts: [
+      { key: "distance", formula: "2o/(o - 2)" },
+      { key: "magnification", formula: "2/(o - 2)" },
+    ],
+  }}
+  labels={{
+    o: <>Gegenstandsweite <InlineMath math="g" /></>,
+    focus: <InlineMath math="F" />,
+    distance: <>Bildweite <InlineMath math="b" /></>,
+    magnification: <>Abbildungsmaßstab <InlineMath math="\beta" /></>,
+  }}
+/>
+
+Eine Sammellinse liefert **nicht immer ein umgekehrtes Bild**. Bei <InlineMath math="g < f" /> entsteht wie bei einer Lupe ein virtuelles, aufrechtes Bild. Für <InlineMath math="g = 15\text{ cm}" /> und <InlineMath math="f = 10\text{ cm}" /> liegt das Bild hinter der Linse.
+
+<MathContainer>
+<BlockMath math="\frac{1}{b} = \frac{1}{10} - \frac{1}{15} = \frac{1}{30}" />
+<BlockMath math="b = 30\text{ cm}, \qquad \beta = \frac{30}{15} = 2" />
+</MathContainer>
+
+> Sobald ein Gegenstand den Brennpunkt einer Sammellinse überquert, springt das Bild von reell und umgekehrt hinter der Linse zu virtuell und aufrecht davor.
+
+## Drei Gegenstandsbereiche
+
+Die **Gegenstandsweite** entscheidet, welches Bild eine Sammellinse erzeugt. Teste alle drei Bereiche direkt auf der 3D-Optikbank unten.
+
+<ConvexLensLab
+  title={<>Sammellinse auf der optischen Bank</>}
+  description={
+    <>
+      Ein Gegenstand steht vor einer Sammellinse mit der Brennweite{" "}
+      <InlineMath math="10\ \text{cm}" />. Verschiebe die Gegenstandsweite oder
+      wähle eine Vorgabe.
+    </>
+  }
+  labels={{
+    distance: <>Gegenstandsweite <InlineMath math="g" /></>,
+    distanceName: "Gegenstandsweite",
+    image: <>Bildweite</>,
+    magnification: <>Abbildungsmaßstab</>,
+    nature: <>Bildart</>,
+    noImage: <>Kein Bild</>,
+    presets: "Gegenstandsweiten",
+    real: <>Reell, umgekehrt</>,
+    viewLabel: "Eine Sammellinse auf einer optischen Bank",
+    virtual: <>Virtuell, aufrecht</>,
+  }}
+  focal={10}
+  object={15}
+  presets={[6, 15, 25]}
+/>
+
+Die drei Vorgaben zeigen **drei Rollen derselben Sammellinse**. Bei <InlineMath math="6\text{ cm}" /> wirkt sie als Lupe, bei <InlineMath math="15\text{ cm}" /> bestätigt sie den Projektorfall <InlineMath math="b = 30\text{ cm}" />, und bei <InlineMath math="25\text{ cm}" /> verkleinert sie das reelle Bild wie eine Kamera.
+
+- Jenseits von <InlineMath math="2f" /> ist das Bild reell, umgekehrt und verkleinert.
+- Zwischen <InlineMath math="f" /> und <InlineMath math="2f" /> ist das Bild reell, umgekehrt und vergrößert.
+- Innerhalb von <InlineMath math="f" /> ist das Bild virtuell, aufrecht und vergrößert.
+
+Eine Zerstreuungslinse verhält sich einfacher. Wo der Gegenstand auch steht, sie erzeugt immer ein **virtuelles, aufrechtes und verkleinertes** Bild auf derselben Seite, und deshalb korrigieren Zerstreuungslinsen Kurzsichtigkeit.
+
+## Die Linsengleichung üben
+
+Dieselbe Gleichung beantwortet jede Frage zu dünnen Linsen, sobald du eine Vorzeichenregel wählst. Hier sind reelle Weiten positiv, und eine Zerstreuungslinse hat eine **negative Brennweite**.
+
+### Ein reelles Bild prüfen
+
+Ein Gegenstand steht <InlineMath math="30\text{ cm}" /> vor einer Sammellinse mit <InlineMath math="f = 20\text{ cm}" />. Die Linsengleichung liefert **Bildlage** und Größe.
+
+<MathContainer>
+<BlockMath math="\frac{1}{b} = \frac{1}{20} - \frac{1}{30} = \frac{1}{60}" />
+<BlockMath math="b = 60\text{ cm}, \qquad \beta = \frac{60}{30} = 2" />
+</MathContainer>
+
+Das Bild ist reell, umgekehrt und doppelt so groß wie der Gegenstand. Weil der Gegenstand zwischen <InlineMath math="f" /> und <InlineMath math="2f" /> steht, ist das die Anordnung eines Diaprojektors.
+
+### Brennweite aus Graphen
+
+Trägst du <InlineMath math="1/b" /> gegen <InlineMath math="1/g" /> auf, erhältst du eine Gerade mit der Steigung <InlineMath math="-1" />. Beide Achsenabschnitte entsprechen der **Brechkraft** <InlineMath math="D = 1/f" /> in Dioptrien, wobei <InlineMath math="f" /> in Metern statt Zentimetern stehen muss.
+
+<MathVisual
+  title={<>Graph der Linsengleichung</>}
+  description={
+    <>
+      Die Gerade <InlineMath math="1/b = D - 1/g" /> mit Weiten in Metern.
+      Beweg <InlineMath math="D" /> und sieh beide Achsenabschnitte gemeinsam
+      wandern.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 11 }, y: { min: 0, max: 11 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "p", min: 4, max: 10, value: 5, step: 0.5, label: "p" },
+    ],
+    objects: [
+      { id: "lens-line", kind: "function", appearance: "primary", formula: "p - x", domain: { min: 0, max: 10 } },
+      { id: "intercept-y", kind: "marker", x: "0", y: "p", appearance: "answer" },
+      { id: "intercept-x", kind: "marker", x: "p", y: "0", appearance: "answer" },
+    ],
+    readouts: [
+      { key: "focal", formula: "100/p" },
+    ],
+  }}
+  labels={{
+    p: <>Brechkraft <InlineMath math="D" /> in dpt</>,
+    focal: <>Brennweite in cm</>,
+  }}
+/>
+
+Ein Achsenabschnitt von <InlineMath math="5\text{ m}^{-1}" /> ergibt eine Brennweite von <InlineMath math="0{,}20\text{ m}" /> oder <InlineMath math="20\text{ cm}" />, während eine Zerstreuungslinse eine negative Brechkraft hat.
+
+Eine Sammellinse mit <InlineMath math="25\text{ cm}" /> Brennweite hat eine **Brechkraft von vier Dioptrien**, nachdem die Brennweite in <InlineMath math="0{,}25\text{ m}" /> umgerechnet ist.
+
+<BlockMath math="D = \frac{1}{0{,}25} = 4\text{ dpt}" />
+
+Optiker schreiben eine Zerstreuungslinse mit <InlineMath math="50\text{ cm}" /> Brennweite als <InlineMath math="-2\text{ dpt}" />. Dünne Linsen, die sich berühren, addieren ihre Brechkräfte, also wirkt eine Linse mit <InlineMath math="+4\text{ dpt}" /> an einer Linse mit <InlineMath math="-2\text{ dpt}" /> wie eine einzige Linse mit <InlineMath math="+2\text{ dpt}" /> und <InlineMath math="50\text{ cm}" /> Brennweite.

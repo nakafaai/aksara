@@ -1,0 +1,144 @@
+export const metadata = {
+  title: "Totalreflexion",
+  description:
+    "Grenzwinkel und Totalreflexion bei Glas, Wasser und Diamant, ein im Glasblock gefangener Lichtstrahl und Anwendungen in Glasfasern, Prismen und bei Luftspiegelungen.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Licht und Optik",
+};
+
+## Ins optisch dünnere Medium
+
+Läuft Licht vom optisch dichteren ins dünnere Medium, wird es schneller und vom Lot weg gebrochen, der Brechungswinkel ist also immer **größer als der Einfallswinkel**. Je größer der Einfallswinkel wird, desto näher rückt der gebrochene Strahl an die Oberfläche.
+
+Ein Teil des Lichts wird an der Grenzfläche immer auch reflektiert. Solange der gebrochene Strahl noch austritt, ist dieser reflektierte Anteil schwach. Ein Laserstrahl, der unter steilem Winkel aus einem Glasblock austritt, zeigt beide Strahlen zugleich, einen hellen gebrochenen Strahl außen und einen schwachen reflektierten Strahl innen.
+
+## Der Grenzwinkel
+
+Beim **Grenzwinkel** <InlineMath math="\alpha_G" /> streift der gebrochene Strahl unter <InlineMath math="90^\circ" /> an der Oberfläche entlang. Darüber tritt kein Licht mehr aus, und die Grenzfläche wirft jeden Strahl zurück. Das ist **Totalreflexion**.
+
+<BlockMath math="\sin \alpha_G = \frac{1}{n}" />
+
+Totalreflexion tritt nur beim Übergang von großer zu kleiner Brechzahl auf, nie beim Eintritt von Luft in Glas. Für Glas mit <InlineMath math="n = 1{,}5" /> liegt der Grenzwinkel bei <InlineMath math="41{,}8^\circ" />. Schiebe den Winkel im Modell unten darüber hinaus.
+
+<MathVisual
+  title={<>Von Glas in Luft über den Grenzwinkel hinaus</>}
+  description={
+    <>
+      Der Strahl startet im Glas der Brechzahl <InlineMath math="1{,}5" />. Der
+      blaue Strahl tritt aus, der türkisfarbene wird zurückgeworfen.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -4.5, max: 4.5 }, y: { min: -4.5, max: 4.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "i", min: 0, max: 80, value: 30, step: 1, label: "i" },
+    ],
+    objects: [
+      { id: "surface", kind: "segment", appearance: "reference", from: { x: -4.5, y: 0 }, to: { x: 4.5, y: 0 } },
+      { id: "normal", kind: "segment", appearance: "construction", from: { x: 0, y: -4.5 }, to: { x: 0, y: 4.5 } },
+      { id: "incident", kind: "path", appearance: "warning", points: [{ x: "-4sin(i pi/180)", y: "-4cos(i pi/180)" }, { x: "0", y: "0" }] },
+      { id: "reflected", kind: "path", appearance: "secondary", points: [{ x: "0", y: "0" }, { x: "4sin(i pi/180)", y: "-4cos(i pi/180)" }] },
+      { id: "refracted", kind: "path", appearance: "primary", points: [{ x: "0", y: "0" }, { x: "4min(1, 1.5sin(i pi/180))", y: "4sqrt(1 - min(1, 1.5sin(i pi/180))^2)" }] },
+    ],
+    labels: [
+      { key: "air", objectId: "surface", at: { x: -3.5, y: 0 }, placement: "above" },
+      { key: "glass", objectId: "surface", at: { x: -3.5, y: 0 }, placement: "below" },
+    ],
+    readouts: [
+      { key: "critical", formula: "asin(1/1.5) 180/pi" },
+      { key: "out", formula: "asin(min(1, 1.5sin(i pi/180))) 180/pi" },
+    ],
+  }}
+  labels={{
+    i: <>Einfallswinkel <InlineMath math="\alpha" /> in Grad</>,
+    air: <>Luft</>,
+    glass: <>Glas</>,
+    critical: <>Grenzwinkel <InlineMath math="\alpha_G" /></>,
+    out: <>Brechungswinkel in Luft</>,
+  }}
+/>
+
+Eine große Brechzahl ergibt einen kleinen Grenzwinkel, fängt Licht leicht ein und verleiht Diamanten ihr **helles Funkeln**. Vergleiche drei Stoffe nebeneinander.
+
+<Chart
+  title={<>Grenzwinkel dreier Stoffe</>}
+  bars="apart"
+  categories={["Wasser", "Glas", "Diamant"]}
+  series={[
+    {
+      label: "Grenzwinkel (°)",
+      mark: "bar",
+      values: [(Math.asin(1 / 1.33) * 180) / Math.PI, (Math.asin(1 / 1.5) * 180) / Math.PI, (Math.asin(1 / 2.42) * 180) / Math.PI],
+    },
+  ]}
+  valueLabel="Grenzwinkel (°)"
+  description={
+    <>
+      Aus <InlineMath math="\sin \alpha_G = 1/n" />: Wasser{" "}
+      <InlineMath math="48{,}8^\circ" />, Glas <InlineMath math="41{,}8^\circ" />{" "}
+      und Diamant <InlineMath math="24{,}4^\circ" />.
+    </>
+  }
+/>
+
+Wasser hat von den dreien den größten Grenzwinkel. Ein Strahl im Wasser, der unter <InlineMath math="60^\circ" /> auf die Oberfläche trifft, liegt über <InlineMath math="48{,}8^\circ" /> und wird deshalb vollständig ins Wasser zurückgeworfen.
+
+## Gefangen im Glasblock
+
+Richte nun einen Laser auf die Deckfläche eines rechteckigen Glasblocks. Weil Deckfläche und Seitenfläche senkrecht aufeinander stehen, läuft der gebrochene Strahl direkt auf die **Seitenwand** zu.
+
+> Da Deckfläche und Seitenwand des Glasblocks senkrecht aufeinander stehen, beträgt der Einfallswinkel an der Seitenwand immer neunzig Grad minus dem ersten Brechungswinkel.
+
+<GlassBlockLab
+  title={<>Ein Lichtstrahl im Glasblock</>}
+  description={
+    <>
+      Ein schmaler Strahl trifft auf die Oberseite eines Glasblocks mit der
+      Brechzahl <InlineMath math="1{,}50" /> und erreicht dann die Seitenwand.
+    </>
+  }
+  labels={{
+    critical: <>Grenzwinkel <InlineMath math="\alpha_G" /></>,
+    incidence: <>Einfallswinkel <InlineMath math="\alpha" /></>,
+    incidenceName: "Einfallswinkel",
+    next: <>Winkel an der Seitenwand</>,
+    outcome: <>An der Seitenwand</>,
+    reflected: <>Totalreflexion</>,
+    refracted: <>Tritt aus dem Glas aus</>,
+    refraction: <>Brechungswinkel <InlineMath math="\beta" /></>,
+    viewLabel: "Ein Lichtstrahl durch einen Glasblock",
+  }}
+  incidence={60}
+  index={1.5}
+/>
+
+Bei <InlineMath math="n = 1{,}50" /> liegt der Winkel an der Seitenwand immer über <InlineMath math="41{,}8^\circ" />, also wird **der Strahl vollständig ins Glas zurückgeworfen**, ganz gleich, welchen Winkel du an der Deckfläche wählst.
+
+Prüfe die Starteinstellung. Ein Strahl, der unter <InlineMath math="60^\circ" /> auf die Deckfläche trifft, wird auf <InlineMath math="35{,}3^\circ" /> gebrochen und trifft die Seitenwand daher unter <InlineMath math="54{,}7^\circ" />.
+
+<BlockMath math="\sin \beta = \frac{\sin 60^\circ}{1{,}5} = 0{,}577, \qquad 90^\circ - 35{,}3^\circ = 54{,}7^\circ" />
+
+Dieser Winkel liegt deutlich über dem Grenzwinkel, also bleibt der Strahl gefangen.
+
+## Totalreflexion nutzen
+
+Totalreflexion verliert fast kein Licht und schlägt deshalb oft einen versilberten Spiegel. Ingenieure nutzen sie überall dort, wo Licht ohne Verluste **geführt oder umgelenkt** werden muss.
+
+### Glasfasern
+
+Eine **Glasfaser** ist ein dünner Strang aus sehr reinem Glas. Licht, das an einem Ende eintritt, trifft immer wieder über dem Grenzwinkel auf die Wand und läuft im Zickzack durch die Faser, selbst um sanfte Kurven.
+
+Jede Faser hat einen Glaskern mit einem Mantel kleinerer Brechzahl, deshalb geschehen die Reflexionen an der Kerngrenze, und Kratzer außen lassen kein Licht entweichen. Glasfasern tragen Internetdaten über Ozeane und lassen Ärztinnen und Ärzte mit einem Endoskop in den Körper schauen.
+
+### Umlenkprismen
+
+Ein rechtwinkliges Glasprisma lenkt einen Strahl um <InlineMath math="90^\circ" /> um, weil der Strahl die lange Fläche unter <InlineMath math="45^\circ" /> trifft, also über dem Grenzwinkel von Glas. Zwei solche Prismen in einem Rohr bilden ein **Prismenperiskop**, das ein helleres Bild liefert als ein Periskop mit Spiegeln.
+
+### Luftspiegelungen
+
+An heißen Tagen ist die Luft direkt über der Straße heißer und dünner als die Luft darüber. Licht vom Himmel wird beim Durchlaufen dieser Schichten immer stärker gebrochen, bis es nach oben **totalreflektiert** wird.
+
+Dein Auge sieht den Himmel unterhalb des Horizonts, und dein Gehirn hält ihn für eine Wasserpfütze auf der Straße.
