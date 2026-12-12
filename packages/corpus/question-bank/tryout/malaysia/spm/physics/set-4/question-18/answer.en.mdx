@@ -1,6 +1,29 @@
-# Refocus with the lens equation, then size the image with the magnification
+# Given
 
-The hill is focused with the sensor at <InlineMath math="v = f = 50" /> mm. For the person, <InlineMath math="\tfrac{1}{v} = \tfrac{1}{50} - \tfrac{1}{1000}" />, so <InlineMath math="v = 52.6" /> mm: the lens moves <InlineMath math="2.6" /> mm **away from** the sensor.
+A camera has a convex lens of focal length <InlineMath math="50\text{ mm}" /> and **a sensor <InlineMath math="24\text{ mm}" /> tall**. It is focused on a distant hill, then refocused on a person <InlineMath math="1.0\text{ m}" /> away. The lens obeys the relations below:
+
+<BlockMath math="\dfrac{1}{u}+\dfrac{1}{v}=\dfrac{1}{f},\qquad m=\dfrac{v}{u}" />
+
+# Asked
+
+How far and which way the lens moves to refocus, how far away a <InlineMath math="1.70\text{ m}" /> tall person must stand to fit on the sensor, and the lens to sensor distance for that person.
+
+# Solution
+
+Think of a slide projector throwing a picture on a wall. Moving the projector closer to the wall means **you must turn the focus ring the other way** to keep it sharp. A camera lens likewise sits a little farther out for a nearer subject.
+
+> Nearer objects focus farther behind the lens, so a camera lens moves away from its sensor to focus on something close.
+
+## Refocusing from the hill
+
+The hill focuses at <InlineMath math="v=f" />, while **the person focuses a little farther back**:
+
+<BlockMath math="\begin{aligned}
+\tfrac{1}{v}&=\tfrac{1}{50}-\tfrac{1}{1000}=0.019\\
+v&=52.6\text{ mm}
+\end{aligned}" />
+
+The flowchart below links focusing and framing with the same lens. Follow the upper branch for focusing and the lower branch for framing.
 
 <Mermaid
   title={<>Focusing and Framing with One Lens</>}
@@ -13,12 +36,24 @@ The hill is focused with the sensor at <InlineMath math="v = f = 50" /> mm. For 
   `}
 />
 
-To fit, <InlineMath math="m = v \div u" /> may be at most <InlineMath math="24 \div 1700 = 0.0141" />. With <InlineMath math="v = mu" /> in the lens equation, <InlineMath math="u = f\left(1 + \tfrac{1}{m}\right) = 50 \times 71.8 = 3590" /> mm, so the person must stand at least <InlineMath math="3.6" /> m away.
+**Focusing moves the lens <InlineMath math="2.6\text{ mm}" /> away from the sensor**, and framing sets the smallest distance for the person.
 
-**The lens at that distance**: with the person at <InlineMath math="3590" /> mm, <InlineMath math="v = mu = 0.0141 \times 3590 = 50.7" /> mm. The lens sits only <InlineMath math="0.7" /> mm out from its distant-hill position, much closer to <InlineMath math="f" /> than for the person at <InlineMath math="1.0" /> m.
+## Fitting the person on the sensor
 
-# Why the other options are wrong
+The magnification may be at most the sensor height over the person's height, and **putting <InlineMath math="v=mu" /> into the lens equation** gives the distance:
 
-- <InlineMath math="3.5\text{ m}" /> and <InlineMath math="50.0\text{ mm}" /> take the image as forming exactly at <InlineMath math="f" />, but a subject at a finite distance focuses **beyond** <InlineMath math="f" />.
-- A nearer object needs a larger image distance, so the lens moves away from the sensor, not towards it, and never comes closer than <InlineMath math="f" />.
-- <InlineMath math="71\text{ m}" /> scales the first distance by <InlineMath math="1700 \div 24" />, and <InlineMath math="52.6\text{ mm}" /> keeps the lens where it was for the person at <InlineMath math="1.0" /> m.
+<BlockMath math="\begin{aligned}
+m&=\tfrac{24}{1700}=0.01412\\
+u&=f\left(1+\tfrac{1}{m}\right)=50\times71.83=3592\text{ mm}\\
+v&=mu=0.01412\times3592=50.7\text{ mm}
+\end{aligned}" />
+
+## Answers that slip
+
+- <InlineMath math="3.5\text{ m}" /> and <InlineMath math="50.0\text{ mm}" /> put the image exactly at <InlineMath math="f" />, though **a subject at a finite distance focuses beyond <InlineMath math="f" />**.
+- Moving closer in gets the direction backwards, though a nearer object needs a larger image distance.
+- <InlineMath math="71\text{ m}" /> scales the first distance by <InlineMath math="1700/24" />, though the lens equation sets the distance.
+
+# Answer
+
+**The lens moves <InlineMath math="2.6\text{ mm}" /> farther from the sensor, the person must stand at least <InlineMath math="3.6\text{ m}" /> away, and the lens is then <InlineMath math="50.7\text{ mm}" /> from the sensor**.
