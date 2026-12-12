@@ -1,6 +1,29 @@
-# Beide Phasen addieren, dann durch die Nutzleistung teilen
+# Gegeben
 
-**Erwärmen**: <InlineMath math="1{,}5 \times 4200 \times 75 = 472\,500" /> J. **Sieden**: nur der Dampf nimmt latente Wärme auf, <InlineMath math="0{,}15 \times 2{,}26 \times 10^6 = 339\,000" /> J. Das Wasser braucht insgesamt <InlineMath math="811\,500" /> J.
+Der Wasserkocher hat eine **Nennleistung von <InlineMath math="2{,}0\text{ kW}" /> bei <InlineMath math="240\text{ V}" />**. Er erwärmt <InlineMath math="1{,}5\text{ kg}" /> Wasser von <InlineMath math="25^\circ\text{C}" /> auf <InlineMath math="100^\circ\text{C}" /> und lässt es dann sieden, bis <InlineMath math="0{,}15\text{ kg}" /> verdampft sind, und **nur <InlineMath math="80\,\%" /> der elektrischen Energie kommen beim Wasser an**. Die spezifische Wärmekapazität von Wasser ist <InlineMath math="4200\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" />, seine spezifische Verdampfungswärme <InlineMath math="2{,}26\times10^6\text{ J kg}^{-1}" />.
+
+# Gesucht
+
+Wie lange der Wasserkocher bei <InlineMath math="240\text{ V}" /> eingeschaltet ist und wie lange dieselbe Arbeit bei <InlineMath math="220\text{ V}" /> dauert.
+
+# Lösung
+
+Stell dir vor, du füllst einen Eimer mit einem undichten Schlauch. Nur ein Teil des Wassers landet im Eimer, also **dauert es länger, als der Wasserhahn verspricht**, und drehst du den Hahn zu, dauert es noch länger.
+
+> Erwärmen und Verdampfen sind zwei getrennte Energiestufen, die du addierst. Ein Heizelement behält seinen Widerstand, darum sinkt seine Leistung mit dem Quadrat der Spannung, wenn die Spannung fällt.
+
+## Energiebedarf des Wassers
+
+Addiere die Wärme für die Temperaturerhöhung und die Verdampfungswärme für die <InlineMath math="0{,}15\text{ kg}" /> Dampf. Nur der Dampf braucht Verdampfungswärme, **nicht die ganzen <InlineMath math="1{,}5\text{ kg}" />**, und die Steckdose muss mehr liefern, als das Wasser behält.
+
+<BlockMath math="\begin{aligned}
+Q_1 &= mc\Delta\vartheta = 1{,}5\times4200\times(100-25) = 472\,500\text{ J}\\
+Q_2 &= mr = 0{,}15\times2{,}26\times10^6 = 339\,000\text{ J}\\
+Q &= 472\,500+339\,000 = 811\,500\text{ J}\\
+E &= \frac{Q}{0{,}80} = \frac{811\,500}{0{,}80} = 1\,014\,375\text{ J}
+\end{aligned}" />
+
+Das Balkendiagramm unten vergleicht jede Stufe mit der aufgenommenen elektrischen Energie. Achte darauf, dass der letzte Balken über der Summe für das Wasser liegt, weil ein Fünftel der Energie verloren geht.
 
 <Chart
   title={<>Energie je Phase</>}
@@ -13,12 +36,34 @@
   description={<>Erwärmen <InlineMath math="472{,}5\text{ kJ}" />, Sieden <InlineMath math="339\text{ kJ}" />, Wasser gesamt <InlineMath math="811{,}5\text{ kJ}" />, elektrische Energie <InlineMath math="1014\text{ kJ}" />.</>}
 />
 
-Nur <InlineMath math="80\%" /> von <InlineMath math="2000" /> W erreichen das Wasser, die **Nutzleistung ist also <InlineMath math="1600" /> W**. Zeit: <InlineMath math="811\,500 \div 1600 = 507" /> s, etwa <InlineMath math="8{,}5" /> Minuten.
+Die Steckdose muss **etwa <InlineMath math="1014\text{ kJ}" />** liefern, obwohl das Wasser nur <InlineMath math="811{,}5\text{ kJ}" /> behält.
 
-**Bei niedrigerer Spannung**: Das Heizelement behält seinen Widerstand, <InlineMath math="R = 240^2 \div 2000 = 28{,}8\,\Omega" />, an <InlineMath math="220" /> V liefert es also nur <InlineMath math="220^2 \div 28{,}8 = 1681" /> W. Das Wasser braucht weiter <InlineMath math="811{,}5 \div 0{,}80 = 1014" /> kJ elektrische Energie, das dauert <InlineMath math="1\,014\,000 \div 1681 = 604" /> s.
+## Zeit bei Nennspannung
 
-# Warum die anderen Antworten falsch sind
+Bei <InlineMath math="240\text{ V}" /> nimmt der Wasserkocher seine **Nennleistung von <InlineMath math="2000\text{ W}" />** auf.
 
-- <InlineMath math="406\text{ s}" /> und <InlineMath math="483\text{ s}" /> vergessen, dass nur <InlineMath math="80\%" /> der Energie **das Wasser erreichen**.
-- <InlineMath math="553\text{ s}" /> senkt die Leistung im Verhältnis der Spannung, doch bei festem Widerstand geht die Leistung mit dem Quadrat der Spannung.
-- Gleichbleibende <InlineMath math="507\text{ s}" /> halten die Nennleistung von <InlineMath math="2{,}0" /> kW für fest, sie gilt aber nur bei <InlineMath math="240" /> V.
+<BlockMath math="t = \frac{E}{P} = \frac{1\,014\,375}{2000} = 507\text{ s}" />
+
+Der Wasserkocher läuft etwa <InlineMath math="507\text{ s}" />, also **rund achteinhalb Minuten**.
+
+## Zeit bei kleinerer Spannung
+
+Das Heizelement behält seinen Widerstand, also bestimm <InlineMath math="R" /> aus der Nennleistung und dann die Leistung bei <InlineMath math="220\text{ V}" />.
+
+<BlockMath math="\begin{aligned}
+R &= \frac{U^2}{P} = \frac{240^2}{2000} = 28{,}8\ \Omega\\
+P' &= \frac{220^2}{28{,}8} = 1680{,}6\text{ W}\\
+t' &= \frac{1\,014\,375}{1680{,}6} = 604\text{ s}
+\end{aligned}" />
+
+Eine um etwa <InlineMath math="8\,\%" /> kleinere Spannung senkt die Leistung um etwa <InlineMath math="16\,\%" />, also dauert die Arbeit **fast hundert Sekunden länger**.
+
+## Antworten mit falsch eingeschätzter Leistung
+
+- <InlineMath math="406\text{ s}" /> und <InlineMath math="483\text{ s}" /> vergessen, dass nur <InlineMath math="80\,\%" /> der Energie **beim Wasser ankommen**.
+- <InlineMath math="507\text{ s}" /> und <InlineMath math="553\text{ s}" /> senken die Leistung im gleichen Verhältnis wie die Spannung, doch bei festem Widerstand geht die Leistung mit dem Quadrat der Spannung.
+- <InlineMath math="507\text{ s}" /> bei beiden Spannungen hält die <InlineMath math="2{,}0\text{ kW}" /> für fest, obwohl sie nur bei <InlineMath math="240\text{ V}" /> gelten.
+
+# Antwort
+
+Der Wasserkocher ist bei <InlineMath math="240\text{ V}" /> **etwa <InlineMath math="507\text{ s}" />** eingeschaltet, und dieselbe Arbeit dauert bei <InlineMath math="220\text{ V}" /> **etwa <InlineMath math="604\text{ s}" />**.

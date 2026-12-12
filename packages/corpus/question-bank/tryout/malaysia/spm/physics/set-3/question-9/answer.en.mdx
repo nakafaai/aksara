@@ -1,6 +1,28 @@
-# Seconds in the period, the orbit radius in the mass, the Earth's radius in the volume
+# Given
 
-The Moon's mass cancels: <InlineMath math="M = \dfrac{4\pi^2 r^3}{GT^2}" />. The period **must be in seconds**: <InlineMath math="27.3 \times 86\,400 = 2.36 \times 10^6" /> s. Then <InlineMath math="M = \dfrac{4\pi^2 (3.84 \times 10^8)^3}{6.67 \times 10^{-11} \times (2.36 \times 10^6)^2} = 6.0 \times 10^{24}" /> kg.
+The Moon moves on a near-circular **orbit of radius <InlineMath math="r=3.84\times10^8\text{ m}" />** with a period of <InlineMath math="27.3" /> days, while **the Earth's own radius** is <InlineMath math="R=6.4\times10^6\text{ m}" />. The gravitational constant <InlineMath math="G" /> is <InlineMath math="6.67\times10^{-11}\text{ N m}^2\text{ kg}^{-2}" />, and gravity provides the Moon's centripetal force.
+
+# Asked
+
+The mass of the Earth and its average density.
+
+# Solution
+
+Think of a stone whirled on a string. The faster it must go round a circle of a given size, the harder the string must pull. Timing the Moon on its circle tells us how hard the Earth pulls, and **that pull reveals the Earth's mass**.
+
+> In the orbit equation the Moon's own mass cancels, so the orbit weighs only the body at the centre. Every quantity must be in SI units, which puts the period in seconds.
+
+## Mass of the Earth from the orbit
+
+Cancel the Moon's mass <InlineMath math="m" />, solve for <InlineMath math="M" />, and turn the period into seconds **before substituting**.
+
+<BlockMath math="\begin{aligned}
+\frac{GMm}{r^2} = \frac{4\pi^2 mr}{T^2} \quad&\Rightarrow\quad M = \frac{4\pi^2 r^3}{GT^2}\\
+T &= 27.3\times24\times3600 = 2.359\times10^6\text{ s}\\
+M &= \frac{4\pi^2(3.84\times10^8)^3}{(6.67\times10^{-11})(2.359\times10^6)^2} = \frac{2.235\times10^{27}}{371.2} = 6.02\times10^{24}\text{ kg}
+\end{aligned}" />
+
+The Earth has a mass of **about <InlineMath math="6.0\times10^{24}\text{ kg}" />**. The flowchart below runs from the period to the density. Notice that the orbit radius feeds the mass, while the Earth's own radius feeds the volume.
 
 <Mermaid
   title={<>From the Orbit to the Density</>}
@@ -14,10 +36,25 @@ The Moon's mass cancels: <InlineMath math="M = \dfrac{4\pi^2 r^3}{GT^2}" />. The
   `}
 />
 
-For the density, use the Earth's own radius: <InlineMath math="V = \tfrac{4}{3}\pi (6.4 \times 10^6)^3 = 1.10 \times 10^{21}\text{ m}^3" />, so <InlineMath math="\rho = 6.0 \times 10^{24} \div 1.10 \times 10^{21} = 5.5 \times 10^3\text{ kg m}^{-3}" />, about twice the density of surface rock.
+**Two different radii** appear in this item, and each belongs to one step only.
 
-# Why the other options are wrong
+## Average density of the Earth
 
-- <InlineMath math="4.5 \times 10^{34}\text{ kg}" /> puts the period in **days**, which makes the mass <InlineMath math="86\,400^2" /> times too large.
-- <InlineMath math="9.6 \times 10^{23}\text{ kg}" /> uses <InlineMath math="2\pi" /> instead of <InlineMath math="4\pi^2" />.
-- <InlineMath math="7.3 \times 10^{3}" /> leaves out the <InlineMath math="\tfrac{4}{3}" /> in the volume of a sphere.
+Divide the mass by the volume of the Earth itself, using <InlineMath math="R=6.4\times10^6\text{ m}" /> and **not the orbit radius**.
+
+<BlockMath math="\begin{aligned}
+V &= \tfrac{4}{3}\pi R^3 = \tfrac{4}{3}\pi(6.4\times10^6)^3 = 1.098\times10^{21}\text{ m}^3\\
+\rho &= \frac{M}{V} = \frac{6.02\times10^{24}}{1.098\times10^{21}} = 5.48\times10^3\text{ kg m}^{-3}
+\end{aligned}" />
+
+This is about **twice the density of surface rock**, so the deep interior of the Earth must be much denser than its crust.
+
+## Choices that slip on units or formulas
+
+- <InlineMath math="4.5\times10^{34}\text{ kg}" /> with <InlineMath math="4.1\times10^{13}\text{ kg m}^{-3}" /> keeps the period in days, which makes the mass **<InlineMath math="86\,400^2" /> times too large**.
+- <InlineMath math="9.6\times10^{23}\text{ kg}" /> with <InlineMath math="8.7\times10^{2}\text{ kg m}^{-3}" /> uses <InlineMath math="2\pi" /> in place of <InlineMath math="4\pi^2" />, so the mass comes out about six times too small.
+- <InlineMath math="6.0\times10^{24}\text{ kg}" /> with <InlineMath math="7.3\times10^{3}\text{ kg m}^{-3}" /> gets the mass right but leaves out the <InlineMath math="\tfrac{4}{3}" /> in the volume of a sphere.
+
+# Answer
+
+The Earth has a mass of **<InlineMath math="6.0\times10^{24}\text{ kg}" />** and an average density of **<InlineMath math="5.5\times10^{3}\text{ kg m}^{-3}" />**.

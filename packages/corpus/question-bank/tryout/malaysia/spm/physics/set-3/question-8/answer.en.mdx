@@ -1,8 +1,28 @@
-# Turn g and R into GM, then compare three speeds
+# Given
 
-From <InlineMath math="g = GM \div R^2" />, <InlineMath math="GM = gR^2" />. So the orbital speed just above the surface is <InlineMath math="\sqrt{GM \div R} = \sqrt{gR} = \sqrt{3.7 \times 3.4 \times 10^6} = 3.5\text{ km s}^{-1}" />.
+The planet has radius <InlineMath math="R=3.4\times10^6\text{ m}" />, a surface gravitational acceleration of <InlineMath math="3.7\text{ m s}^{-2}" /> and **no atmosphere**. The probe is **launched horizontally** from the surface at <InlineMath math="4.0\text{ km s}^{-1}" />. The question gives the formulas for <InlineMath math="g" />, the orbital speed and the escape speed.
 
-Escape speed: <InlineMath math="\sqrt{2GM \div R} = \sqrt{2gR} = 5.0\text{ km s}^{-1}" />, which is <InlineMath math="\sqrt{2}" /> times the orbital speed.
+# Asked
+
+The speed for an orbit just above the surface, the escape speed, what happens to the probe, and how long one low orbit takes.
+
+# Solution
+
+Think of rolling a marble round the inside of a bowl. Too slow and it slides to the bottom, at the right speed it circles at one height, faster and it swings higher up the wall, and fast enough it **flies out of the bowl**. A launch from the planet has the same choices, set by two speeds.
+
+> A horizontal launch between the low-orbit speed and the escape speed gives a stretched orbit that rises above the surface but stays bound to the planet. The escape speed is always <InlineMath math="\sqrt{2}" /> times the low-orbit speed.
+
+## The two critical speeds
+
+Use <InlineMath math="g=GM/R^2" /> to replace <InlineMath math="GM" /> by <InlineMath math="gR^2" />, so **both speeds depend only on <InlineMath math="g" /> and <InlineMath math="R" />**.
+
+<BlockMath math="\begin{aligned}
+GM &= gR^2\\
+v_{\text{orbit}} &= \sqrt{\frac{GM}{R}} = \sqrt{gR} = \sqrt{3.7\times3.4\times10^6} = 3.55\times10^3\text{ m s}^{-1}\\
+v_{\text{escape}} &= \sqrt{\frac{2GM}{R}} = \sqrt{2gR} = \sqrt{2\times3.7\times3.4\times10^6} = 5.02\times10^3\text{ m s}^{-1}
+\end{aligned}" />
+
+A low orbit needs about <InlineMath math="3.5\text{ km s}^{-1}" />, and escape needs about <InlineMath math="5.0\text{ km s}^{-1}" />, which is **the larger of the two**. The bar chart below sets the probe's launch speed beside both. Check on which side of each critical speed the probe's bar falls.
 
 <Chart
   title={<>Three Speeds Compared</>}
@@ -15,12 +35,25 @@ Escape speed: <InlineMath math="\sqrt{2GM \div R} = \sqrt{2gR} = 5.0\text{ km s}
   description={<>Low orbit <InlineMath math="3.5\text{ km s}^{-1}" />, probe <InlineMath math="4.0\text{ km s}^{-1}" />, escape <InlineMath math="5.0\text{ km s}^{-1}" />. The probe lies between the two.</>}
 />
 
-The probe's <InlineMath math="4.0\text{ km s}^{-1}" /> is **more than** the low-orbit speed, so it does not fall back at once and swings out above a low circular orbit. It is **less than** the escape speed, so gravity holds it, and it stays bound to the planet.
+The probe's <InlineMath math="4.0\text{ km s}^{-1}" /> is **more than the low-orbit speed but less than the escape speed**. It swings out on an elliptical orbit above a low circular orbit, then comes round again, still bound to the planet.
 
-**Period of a low orbit**: one lap is <InlineMath math="2\pi R = 2\pi \times 3.4 \times 10^6 = 2.14 \times 10^7" /> m at the orbital speed <InlineMath math="3.55 \times 10^3" /> m/s, so <InlineMath math="T = 2.14 \times 10^7 \div 3.55 \times 10^3 = 6.0 \times 10^3" /> s, about <InlineMath math="100" /> minutes.
+## Period of a low orbit
 
-# Why the other options are wrong
+One lap of a low orbit is the circumference <InlineMath math="2\pi R" />, covered at the orbital speed.
 
-- Escape speed is **always larger** than orbital speed, by a factor of <InlineMath math="\sqrt{2}" />, so the two cannot be the other way round.
-- A probe faster than the low-orbit speed does not fall straight back, because it already has more than enough speed to go round.
-- <InlineMath math="71" /> minutes divides the lap by the escape speed, but a body in a circular orbit moves at the **orbital** speed.
+<BlockMath math="\begin{aligned}
+T &= \frac{2\pi R}{v_{\text{orbit}}} = \frac{2\pi\times3.4\times10^6}{3.55\times10^3} = 6.02\times10^3\text{ s}\\
+T &= \frac{6.02\times10^3}{60} \approx 100\text{ min}
+\end{aligned}" />
+
+A low orbit takes **about <InlineMath math="100" /> minutes**, because a body in a circular orbit moves at the orbital speed and not at the escape speed.
+
+## Choices that mix up the two speeds
+
+- Orbital speed <InlineMath math="5.0\text{ km s}^{-1}" /> with escape speed <InlineMath math="3.5\text{ km s}^{-1}" /> swaps the two, but the escape speed is **always <InlineMath math="\sqrt{2}" /> times larger** than the low-orbit speed.
+- Falling straight back without going round ignores that <InlineMath math="4.0\text{ km s}^{-1}" /> already exceeds the low-orbit speed of <InlineMath math="3.5\text{ km s}^{-1}" />.
+- The right speeds with a <InlineMath math="71" /> minute orbit divide the lap by the escape speed, though a body in a circular orbit moves at the orbital speed.
+
+# Answer
+
+The low-orbit speed is **<InlineMath math="3.5\text{ km s}^{-1}" />** and the escape speed **<InlineMath math="5.0\text{ km s}^{-1}" />**, so the probe **climbs above a low orbit without escaping**, and a low orbit takes **about <InlineMath math="100" /> minutes**.
