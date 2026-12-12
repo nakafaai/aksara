@@ -1,8 +1,37 @@
-# Halbierungen des Lichts zählen und dann, wie viele bis <InlineMath math="1\%" /> nötig sind
+# Gegeben
 
-Jede Wasserschicht schluckt **denselben Anteil** des ankommenden Lichts, das Licht halbiert sich also über gleich große Tiefenschritte. <InlineMath math="1\,\%" /> zu erreichen heißt, das Licht durch <InlineMath math="100" /> zu teilen, wofür etwa <InlineMath math="6{,}64" /> Halbierungen nötig sind.
+In einem klaren See **halbiert sich das Licht, das das Wasser erreicht, alle <InlineMath math="2\text{ m}" /> Tiefe**. Schwebende Algen können nur wachsen, also durch Fotosynthese mehr gewinnen, als sie veratmen, wo sie **mindestens <InlineMath math="1\,\%" /> des Oberflächenlichts** erhalten. Eine nützliche Zweierpotenz steht unten.
 
-<BlockMath math="6\text{ m}=3\text{ Halbierungen}: \left(\tfrac{1}{2}\right)^3=12{,}5\,\%,\qquad 6{,}64\cdot2\approx13\text{ m},\qquad 6{,}64\cdot1\approx6{,}6\text{ m}" />
+<BlockMath math="2^{6{,}64} \approx 100" />
+
+# Gesucht
+
+Welche der vier Aussagen richtig sind.
+
+# Lösung
+
+Jede Sonnenbrille, die du über eine andere setzt, schluckt denselben Anteil des restlichen Lichts, also nimmt die zweite viel weniger Licht weg als die erste. **Jede Wasserschicht wirkt wie eine weitere Sonnenbrille**, die das ankommende Licht halbiert.
+
+> Das Licht halbiert sich auf jeder gleich langen Tiefenstrecke, also zählst du Halbierungen, statt gleiche Beträge abzuziehen. Bis <InlineMath math="1\,\%" /> muss das Licht durch <InlineMath math="100" /> geteilt werden, das sind etwa <InlineMath math="6{,}64" /> Halbierungen.
+
+## Licht in sechs Metern
+
+Sechs Meter sind **drei Halbierungen zu je zwei Metern**.
+
+<BlockMath math="\left(\frac{1}{2}\right)^3 = \frac{1}{8} = 12{,}5\,\%" />
+
+Die Algen erhalten <InlineMath math="12{,}5\,\%" /> des Oberflächenlichts, also ist Aussage I richtig.
+
+## Die größte Wachstumstiefe
+
+Das Licht durch <InlineMath math="100" /> zu teilen braucht <InlineMath math="6{,}64" /> Halbierungen, also multipliziere mit **der Tiefe einer Halbierung** im jeweiligen Wasser.
+
+<BlockMath math="\begin{aligned}
+\text{klares Wasser} &= 6{,}64 \cdot 2 \approx 13\text{ m}\\
+\text{trübes Wasser} &= 6{,}64 \cdot 1 \approx 6{,}6\text{ m}
+\end{aligned}" />
+
+Das Diagramm verfolgt das Licht mit der Tiefe in klarem und in trübem Wasser.
 
 <Chart
   title={<>Licht in jeder Tiefe</>}
@@ -12,18 +41,21 @@ Jede Wasserschicht schluckt **denselben Anteil** des ankommenden Lichts, das Lic
     { label: "Trübes Wasser", mark: "line", values: [100, 25, 6.25, 1.6, 0.4, 0.1, null, null] },
   ]}
   valueLabel="Licht (% der Oberfläche)"
-  description={<>In klarem Wasser halbiert sich das Licht alle <InlineMath math="2" /> m und fällt knapp unterhalb von <InlineMath math="13" /> m unter <InlineMath math="1\,\%" />. In trübem Wasser halbiert es sich jeden Meter und erreicht <InlineMath math="1\,\%" /> bei etwa <InlineMath math="6{,}6" /> m.</>}
+  description={<>In klarem Wasser halbiert sich das Licht alle <InlineMath math="2" /> m und fällt knapp jenseits von <InlineMath math="13" /> m unter <InlineMath math="1\,\%" />. In trübem Wasser halbiert es sich jeden Meter und erreicht <InlineMath math="1\,\%" /> bei etwa <InlineMath math="6{,}6" /> m.</>}
 />
 
-- I: <InlineMath math="6\text{ m}" /> sind drei Halbierungen zu <InlineMath math="2\text{ m}" />, es bleibt <InlineMath math="\tfrac{1}{8}" />, also <InlineMath math="12{,}5\,\%" />. Aussage I stimmt.
-- II: Das Teilen durch <InlineMath math="100" /> braucht <InlineMath math="6{,}64" /> Halbierungen, bei <InlineMath math="2\text{ m}" /> je Halbierung sind das etwa <InlineMath math="13\text{ m}" />. Aussage II stimmt.
-- III: Dauert jede Halbierung nur <InlineMath math="1\text{ m}" />, sind dieselben <InlineMath math="6{,}64" /> Halbierungen schon bei etwa <InlineMath math="6{,}6\text{ m}" /> erreicht, der halben Tiefe. Aussage III stimmt.
-- IV: Die ersten <InlineMath math="2\text{ m}" /> nehmen <InlineMath math="50" /> Prozentpunkte Licht weg, der Schritt von <InlineMath math="12" /> auf <InlineMath math="14\text{ m}" /> weniger als <InlineMath math="1" />. Das Licht fällt um denselben **Anteil**, nicht um denselben Betrag. Aussage IV ist falsch.
+In klarem Wasser wachsen Algen bis etwa <InlineMath math="13\text{ m}" />, also ist Aussage II richtig, und **die halbe Schrittlänge halbiert diese Tiefe**, also ist Aussage III richtig.
 
-Richtig sind also die Aussagen I, II und III.
+## Gleicher Anteil statt gleicher Betrag
 
-# Warum die anderen Antworten falsch sind
+Die ersten <InlineMath math="2\text{ m}" /> nehmen <InlineMath math="50" /> Prozentpunkte Licht weg, der Schritt von <InlineMath math="12" /> auf <InlineMath math="14\text{ m}" /> aber weniger als <InlineMath math="1" />. Das Licht sinkt um **denselben Anteil, nicht um denselben Betrag**, also ist Aussage IV falsch.
 
-- Nur I und II verwirft III, **obwohl der halbe Schritt die Tiefe halbiert**.
-- Nur II und IV verwirft I und **lässt das Licht um gleiche Beträge fallen**.
-- Nur I, III und IV akzeptiert IV und verwirft II und **übersieht die <InlineMath math="6{,}64" /> Halbierungen bis <InlineMath math="1\%" />**.
+## Antworten mit gleich großen Schritten
+
+- Nur I und II verwirft III, obwohl **die halbe Schrittlänge die Tiefe halbiert**.
+- Nur II und IV verwirft I und **lässt das Licht um gleiche Beträge sinken**.
+- Nur I, III und IV nimmt IV an und verwirft II, **ohne die <InlineMath math="6{,}64" /> Halbierungen** bis <InlineMath math="1\,\%" />.
+
+# Antwort
+
+**Die Aussagen I, II und III sind richtig**: Die Algen erhalten in <InlineMath math="6\text{ m}" /> Tiefe <InlineMath math="12{,}5\,\%" /> des Oberflächenlichts, wachsen in klarem Wasser bis etwa <InlineMath math="13\text{ m}" /> und kämen in trübem Wasser nur halb so tief.
