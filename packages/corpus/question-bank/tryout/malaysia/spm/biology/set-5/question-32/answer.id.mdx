@@ -1,6 +1,20 @@
-# Tangani kedua gen secara terpisah, lalu kalikan
+# Diketahui
 
-Kedua gen berada di kromosom yang berbeda, jadi diwariskan **secara bebas**. Hitung peluang tiap sifat di antara semua anak, lalu kalikan.
+Defisiensi G6PD disebabkan alel resesif <InlineMath math="X^g" /> pada kromosom X, dan **talasemia mayor disebabkan dua salinan alel resesif <InlineMath math="t" /> pada autosom**. Seorang perempuan sehat bergenotipe <InlineMath math="X^GX^gTt" />, dan suaminya yang sehat bergenotipe <InlineMath math="X^GYTt" />.
+
+# Ditanyakan
+
+Peluang anak berikutnya adalah putra dengan defisiensi G6PD yang tidak menderita talasemia mayor.
+
+# Penyelesaian
+
+Melempar koin dan dadu bersamaan memberi hasil yang **tidak saling memengaruhi**, jadi peluang keduanya terjadi adalah satu peluang dikali peluang lainnya. Gen di kromosom berbeda diwariskan secara bebas dengan cara yang sama.
+
+> Hitung peluang tiap sifat di antara semua anak, bukan di antara putra saja, lalu kalikan kedua peluang itu.
+
+## Dua persilangan
+
+Persilangan G6PD sudah mencakup peluang mendapat putra, dan **persilangan talasemia adalah persilangan biasa dua pembawa**:
 
 <MathContainer>
 <BlockMath math="X^GX^g\times X^GY:\quad X^GX^G,\ X^GX^g,\ X^GY,\ X^gY\ \Rightarrow\ P(\text{putra dengan defisiensi G6PD})=\tfrac{1}{4}" />
@@ -8,21 +22,27 @@ Kedua gen berada di kromosom yang berbeda, jadi diwariskan **secara bebas**. Hit
 <BlockMath math="\tfrac{1}{4}\times\tfrac{3}{4}=\tfrac{3}{16}" />
 </MathContainer>
 
+Grafik di bawah membandingkan peluang putra dengan defisiensi G6PD saja dan peluang putra dengan kedua kondisi. Bandingkan kedua batang.
+
 <Chart
   title={<>Peluang Tiap Hasil untuk Anak Berikutnya</>}
   bars="apart"
-  categories={["Putra dengan defisiensi G6PD saja", "Putra dengan kedua kondisi", "Putri dengan defisiensi G6PD"]}
+  categories={["Putra dengan defisiensi G6PD saja", "Putra dengan kedua kondisi"]}
   series={[
-    { label: "Peluang", mark: "bar", values: [18.75, 6.25, 0] },
+    { label: "Peluang", mark: "bar", values: [18.75, 6.25] },
   ]}
   valueLabel="Peluang (%)"
-  description={<>Putra dengan defisiensi G6PD saja berpeluang <InlineMath math="18{,}75\%" />, putra dengan kedua kondisi <InlineMath math="6{,}25\%" />, dan putri dengan defisiensi G6PD tidak berpeluang.</>}
+  description={<>Putra dengan defisiensi G6PD saja berpeluang <InlineMath math="18{,}75\%" />, dan putra dengan kedua kondisi <InlineMath math="6{,}25\%" />.</>}
 />
 
-Soal ini menanyakan **anak berikutnya**, yang bisa putra atau putri, jadi peluang putra dengan defisiensi G6PD sudah mencakup peluang <InlineMath math="\tfrac{1}{2}" /> untuk mendapat putra. Jawabannya <InlineMath math="\tfrac{3}{16}" />.
+**Tiga perempat putra yang terdampak lolos dari talasemia mayor**, yang memberi tiga per enam belas dari semua anak.
 
-# Mengapa pilihan lain salah
+## Pilihan yang memakai pecahan keliru
 
 - <InlineMath math="\tfrac{3}{8}" /> memakai <InlineMath math="\tfrac{1}{2}" /> untuk defisiensi G6PD, yaitu peluang **di antara putra saja**, bukan di antara semua anak.
-- <InlineMath math="\tfrac{1}{16}" /> adalah peluang putra dengan defisiensi G6PD yang **juga** menghidap talasemia major, <InlineMath math="\tfrac{1}{4}\times\tfrac{1}{4}" />.
-- <InlineMath math="\tfrac{1}{4}" /> adalah peluang putra dengan defisiensi G6PD dan **mengabaikan gen talasemia** sama sekali.
+- <InlineMath math="\tfrac{1}{16}" /> adalah peluang putra dengan defisiensi G6PD yang juga menderita talasemia mayor.
+- <InlineMath math="\tfrac{1}{4}" /> adalah peluang putra dengan defisiensi G6PD dan mengabaikan gen talasemia sama sekali.
+
+# Jawaban
+
+Peluangnya adalah **<InlineMath math="\tfrac{3}{16}" />**.

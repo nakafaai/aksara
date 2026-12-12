@@ -1,8 +1,24 @@
-# Mit einem Faktor interpolieren, nicht mit einer Differenz
+# Gegeben
 
-Zwischen den Markern mit <InlineMath math="2000" /> und <InlineMath math="1000" /> Basenpaaren liegen <InlineMath math="9\text{ mm}" />, und die Größe **halbiert sich**. Fragment X liegt <InlineMath math="4{,}5\text{ mm}" /> hinter dem <InlineMath math="2000" />er-Marker, also einen halben Schritt, seine Größe wurde daher durch **die Wurzel aus <InlineMath math="2" />** geteilt, nicht um die Hälfte von <InlineMath math="1000" /> verringert.
+Ein DNA-Fragment X läuft auf einem Gel neben einem Marker, dessen Fragmente mit <InlineMath math="10\,000" />, <InlineMath math="5000" />, <InlineMath math="2000" />, <InlineMath math="1000" /> und <InlineMath math="500" /> Basenpaaren <InlineMath math="10" />, <InlineMath math="19" />, <InlineMath math="31" />, <InlineMath math="40" /> und <InlineMath math="49\text{ mm}" /> wandern. Fragment X wandert <InlineMath math="35{,}5\text{ mm}" />, und **die Größe halbiert sich alle <InlineMath math="9\text{ mm}" />** in diesem Teil des Gels.
+
+# Gesucht
+
+Die ungefähre Größe von Fragment X in Basenpaaren.
+
+# Lösung
+
+Ein zweimal gefaltetes Blatt Papier wird viermal kleiner, also verkleinert eine halbe Faltung es um **die Wurzel aus zwei**, nicht um ein Viertel. Die Fragmentgröße auf einem Gel schrumpft genauso um einen Faktor.
+
+> Interpoliere zwischen zwei Markern mit einem Faktor, nicht mit einer Differenz, denn jeder gleiche Wegschritt teilt die Größe durch denselben Faktor.
+
+## Wo X zwischen den Markern liegt
+
+Fragment X liegt <InlineMath math="4{,}5\text{ mm}" /> hinter dem Marker mit <InlineMath math="2000" />, also **hat seine Größe eine halbe Halbierung durchlaufen**:
 
 <BlockMath math="\frac{35{,}5-31}{40-31}=\frac{4{,}5}{9}=\frac{1}{2}\text{ Halbierung},\qquad 2000:2^{1/2}=\frac{2000}{1{,}41}\approx1400\text{ Basenpaare}" />
+
+Das Diagramm unten trägt die Markergrößen gegen die Laufstrecke auf, mit Fragment X dazwischen. Suche X zwischen den Markern mit <InlineMath math="2000" /> und <InlineMath math="1000" />.
 
 <Chart
   title={<>Fragmentgröße gegen zurückgelegte Strecke</>}
@@ -15,10 +31,14 @@ Zwischen den Markern mit <InlineMath math="2000" /> und <InlineMath math="1000" 
   description={<>Die Markergrößen halbieren sich unterhalb von <InlineMath math="19" /> mm alle <InlineMath math="9" /> mm. Fragment X liegt bei <InlineMath math="35{,}5" /> mm genau zwischen den Markern mit <InlineMath math="2000" /> und <InlineMath math="1000" /> Basenpaaren und hat etwa <InlineMath math="1400" /> Basenpaare.</>}
 />
 
-Kleinere Fragmente schlüpfen leichter durch die Poren des Gels und wandern weiter, ein Fragment zwischen zwei Markern hat also eine Größe zwischen ihren. Fragment X hat etwa <InlineMath math="1400" /> Basenpaare.
+**Kleinere Fragmente schlüpfen leichter durch das Gel und wandern weiter**, also liegt X auch in der Größe zwischen den beiden Markern.
 
-# Warum die anderen Antworten falsch sind
+## Falsch interpolierte Antworten
 
-- Etwa <InlineMath math="1500" /> Basenpaare nimmt die **Mitte zwischen 2000 und <InlineMath math="1000" />** und lässt die Größe gleichmäßig mit der Strecke fallen.
-- Etwa <InlineMath math="2800" /> Basenpaare multipliziert <InlineMath math="2000" /> mit <InlineMath math="1{,}41" />, als wären Fragmente, die **weiter wandern, größer**.
-- Etwa <InlineMath math="700" /> Basenpaare halbiert <InlineMath math="1400" /> noch einmal, als wäre X **einen ganzen Schritt** von <InlineMath math="9\text{ mm}" /> weiter gewandert.
+- Etwa <InlineMath math="1500" /> Basenpaare nimmt die Mitte der beiden Markergrößen, **als fiele die Größe gleichmäßig mit der Strecke**.
+- Etwa <InlineMath math="2800" /> Basenpaare multipliziert <InlineMath math="2000" /> mit <InlineMath math="1{,}41" />, als wären weiter gewanderte Fragmente größer.
+- Etwa <InlineMath math="700" /> Basenpaare halbiert noch einmal, als wäre X einen ganzen weiteren Schritt von <InlineMath math="9\text{ mm}" /> gewandert.
+
+# Antwort
+
+Fragment X ist etwa **<InlineMath math="1400" /> Basenpaare** lang.

@@ -1,6 +1,20 @@
-# Treat the two genes separately, then multiply
+# Given
 
-The genes are on different chromosomes, so they are inherited **independently**. Work out the chance for each trait among all children, then multiply.
+G6PD deficiency is caused by a recessive allele <InlineMath math="X^g" /> on the X chromosome, and **thalassaemia major is caused by two copies of a recessive allele <InlineMath math="t" /> on an autosome**. A healthy woman has genotype <InlineMath math="X^GX^gTt" />, and her healthy husband has genotype <InlineMath math="X^GYTt" />.
+
+# Asked
+
+The probability that their next child is a son with G6PD deficiency who does not have thalassaemia major.
+
+# Solution
+
+Tossing a coin and rolling a die at the same time gives results that **do not affect each other**, so the chance of both is one chance times the other. Genes on different chromosomes are inherited in the same independent way.
+
+> Work out the chance of each trait among all the children, not among sons only, and then multiply the two chances.
+
+## The two crosses
+
+The G6PD cross already includes the chance of a son, and **the thalassaemia cross is an ordinary cross of two carriers**:
 
 <MathContainer>
 <BlockMath math="X^GX^g\times X^GY:\quad X^GX^G,\ X^GX^g,\ X^GY,\ X^gY\ \Rightarrow\ P(\text{son with G6PD deficiency})=\tfrac{1}{4}" />
@@ -8,21 +22,27 @@ The genes are on different chromosomes, so they are inherited **independently**.
 <BlockMath math="\tfrac{1}{4}\times\tfrac{3}{4}=\tfrac{3}{16}" />
 </MathContainer>
 
+The chart below compares the chance of a son with G6PD deficiency alone with the chance of a son who has both conditions. Compare the two bars.
+
 <Chart
   title={<>Chance of Each Outcome for the Next Child</>}
   bars="apart"
-  categories={["Son with G6PD deficiency only", "Son with both conditions", "Daughter with G6PD deficiency"]}
+  categories={["Son with G6PD deficiency only", "Son with both conditions"]}
   series={[
-    { label: "Chance", mark: "bar", values: [18.75, 6.25, 0] },
+    { label: "Chance", mark: "bar", values: [18.75, 6.25] },
   ]}
   valueLabel="Chance (%)"
-  description={<>A son with G6PD deficiency only has a chance of <InlineMath math="18.75\%" />, a son with both conditions <InlineMath math="6.25\%" />, and a daughter with G6PD deficiency none.</>}
+  description={<>A son with G6PD deficiency only has a chance of <InlineMath math="18.75\%" />, and a son with both conditions <InlineMath math="6.25\%" />.</>}
 />
 
-The question asks about the **next child**, who could be a son or a daughter, so the chance of a son with G6PD deficiency already includes the <InlineMath math="\tfrac{1}{2}" /> chance of a son. The answer is <InlineMath math="\tfrac{3}{16}" />.
+**Three quarters of the affected sons escape thalassaemia major**, which gives three sixteenths of all children.
 
-# Why the other options are wrong
+## Options that pick the wrong fraction
 
 - <InlineMath math="\tfrac{3}{8}" /> uses <InlineMath math="\tfrac{1}{2}" /> for G6PD deficiency, the chance **among sons only**, not among all children.
-- <InlineMath math="\tfrac{1}{16}" /> is the chance of a son with G6PD deficiency who **also** has thalassaemia major, <InlineMath math="\tfrac{1}{4}\times\tfrac{1}{4}" />.
-- <InlineMath math="\tfrac{1}{4}" /> is the chance of a son with G6PD deficiency and **ignores the thalassaemia gene** altogether.
+- <InlineMath math="\tfrac{1}{16}" /> is the chance of a son with G6PD deficiency who also has thalassaemia major.
+- <InlineMath math="\tfrac{1}{4}" /> is the chance of a son with G6PD deficiency and ignores the thalassaemia gene altogether.
+
+# Answer
+
+The probability is **<InlineMath math="\tfrac{3}{16}" />**.
