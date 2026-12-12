@@ -5,6 +5,18 @@ const lesson: LessonModule = {
   domain: "biology",
   key: "lesson.biology.reproduction",
   kind: "lesson",
+  retired: [
+    {
+      routeSlugs: {
+        en: "cycle-development-and-growth",
+        id: "siklus-perkembangan-dan-pertumbuhan",
+        de: "zyklus-entwicklung-und-wachstum",
+        ms: "kitar-perkembangan-dan-pertumbuhan",
+      },
+      slug: "cycle-growth",
+      successor: "gametogenesis",
+    },
+  ],
   routeSlugs: {
     de: "fortpflanzung-und-wachstum",
     en: "reproduction-and-growth",

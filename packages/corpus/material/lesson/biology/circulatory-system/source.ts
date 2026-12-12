@@ -5,6 +5,18 @@ const lesson: LessonModule = {
   domain: "biology",
   key: "lesson.biology.circulatory-system",
   kind: "lesson",
+  retired: [
+    {
+      routeSlugs: {
+        en: "heart-blood-and-vessels",
+        id: "jantung-darah-dan-pembuluh",
+        de: "herz-blut-und-gefaesse",
+        ms: "jantung-darah-dan-salur",
+      },
+      slug: "heart-blood",
+      successor: "blood",
+    },
+  ],
   routeSlugs: {
     de: "blutkreislauf",
     en: "circulatory-system",
