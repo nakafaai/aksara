@@ -1,0 +1,114 @@
+export const metadata = {
+  title: "Microscopes and Cell Size",
+  description:
+    "Multiply lens magnifications, turn a drawing into a real size, switch between millimetres, micrometres and nanometres, and compare cells with microbes.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Cell Biology and Cell Organisation",
+};
+
+## Magnifying with Lenses
+
+A light microscope magnifies tiny cells by **stacking two glass lenses**. Once you know the total magnification, you can measure a drawing or photo and work back to a cell's real size, then compare animal cells against much smaller microbes.
+
+Start with the lenses, then turn an image into a real length and step between length units. The organelles of the cells you measure here are explained in [cell structure and organelles](/en/subjects/biology/cell-and-organisation/cell-structure-and-organelles).
+
+Looking through one magnifying glass makes letters look larger, and stacking a second lens multiplies that boost again. In a light microscope, **total magnification** equals the eyepiece magnification multiplied by the objective magnification:
+
+<BlockMath math="\text{Magnification} = \text{eyepiece} \times \text{objective}" />
+
+Switch between the three objective lenses below while looking at cheek cells. Watch how the visible field of view behaves as the magnification climbs.
+
+<MicroscopeLab
+  title={<>A Light Microscope with Three Objective Lenses</>}
+  description={
+    <>
+      A <InlineMath math="\times 10" /> eyepiece with{" "}
+      <InlineMath math="\times 4" />, <InlineMath math="\times 10" />, and{" "}
+      <InlineMath math="\times 40" /> objectives. Pick a lens and look at the
+      specimen.
+    </>
+  }
+  specimen="cheek"
+  eyepiece={10}
+  objectives={[4, 10, 40]}
+  labels={{
+    across: <>Across the field</>,
+    cell: <>One cell</>,
+    division: <>One division</>,
+    field: <>Field of view</>,
+    magnification: <>Total magnification</>,
+    objective: "Objective lens",
+    span: <>Measured length</>,
+    view: "A light microscope and the eyepiece view",
+    views: { eyepiece: "Eyepiece", stand: "Microscope" },
+  }}
+/>
+
+As you jump from the <InlineMath math="\times 4" /> lens to the <InlineMath math="\times 40" /> lens, total magnification rises from <InlineMath math="\times 40" /> to <InlineMath math="\times 400" />. You see finer detail inside one cell, yet the **field of view shrinks**, so fewer whole cells fit across the circle.
+
+## From Image to Real Size
+
+Every microscope drawing links three numbers: the image size, the real size and the magnification. The **magnification formula** ties them together, so you can find any one of them once the other two are known:
+
+<BlockMath math="\text{Magnification} = \frac{\text{image size}}{\text{real size}}" />
+
+> A drawing is always larger than the cell it shows, so the real size comes from dividing the image size by the magnification, with both lengths in one unit.
+
+### Calculating Real Size
+
+To find a cell's real length from a microscope image, always **divide the image size by the magnification** and never multiply, because the real cell must be smaller than its magnified picture. Suppose an onion epidermal cell is drawn <InlineMath math="45\text{ mm}" /> long at <InlineMath math="\times 300" /> magnification:
+
+<MathContainer>
+<BlockMath math="\text{Real size} = \frac{\text{image size}}{\text{magnification}} = \frac{45}{300} = 0.15\text{ mm}" />
+<BlockMath math="0.15\text{ mm} \times 1{,}000 = 150\ \mu\text{m}" />
+</MathContainer>
+
+Verify it in reverse by checking <InlineMath math="0.15 \times 300 = 45\text{ mm}" />. Try the same habit on a <InlineMath math="24\text{ mm}" /> cheek cell image viewed at <InlineMath math="\times 400" />. Dividing gives <InlineMath math="0.060\text{ mm}" />, and multiplying by <InlineMath math="1{,}000" /> converts it to <InlineMath math="60\ \mu\text{m}" />.
+
+### Magnification from Sizes
+
+Turn the formula round when the real size is known and the magnification is missing. A plant cell with a real length of <InlineMath math="100\ \mu\text{m}" /> is drawn <InlineMath math="40\text{ mm}" /> long. First write both lengths in the **same unit** by turning the drawing into micrometres:
+
+<MathContainer>
+<BlockMath math="40\text{ mm} \times 1{,}000 = 40{,}000\ \mu\text{m}" />
+<BlockMath math="\text{Magnification} = \frac{40{,}000\ \mu\text{m}}{100\ \mu\text{m}} = 400" />
+</MathContainer>
+
+The units cancel, so the drawing is <InlineMath math="\times 400" /> with no unit. If you divide <InlineMath math="40" /> by <InlineMath math="100" /> without converting, you get <InlineMath math="0.4" />, which would make the drawing smaller than the cell, a sure sign the units were never matched.
+
+## The Unit Ladder
+
+Cell biology uses three length units, each **one thousand times** smaller than the one before it. Step down the ladder by multiplying by <InlineMath math="1{,}000" /> and step back up by dividing by <InlineMath math="1{,}000" />.
+
+| Unit | Symbol | Link to the next unit | Typical object |
+| :--- | :--- | :--- | :--- |
+| Millimetre | <InlineMath math="\text{mm}" /> | <InlineMath math="1\text{ mm} = 1{,}000\ \mu\text{m}" /> | A sesame seed, about <InlineMath math="3\text{ mm}" /> |
+| Micrometre | <InlineMath math="\mu\text{m}" /> | <InlineMath math="1\ \mu\text{m} = 1{,}000\text{ nm}" /> | A cheek cell, about <InlineMath math="60\ \mu\text{m}" /> |
+| Nanometre | <InlineMath math="\text{nm}" /> | Smallest unit here | A virus particle, about <InlineMath math="100\text{ nm}" /> |
+
+A virus particle of <InlineMath math="100\text{ nm}" /> is therefore <InlineMath math="100 \div 1{,}000 = 0.1\ \mu\text{m}" /> long, twenty times shorter than a <InlineMath math="2\ \mu\text{m}" /> bacterium. Viruses this small sit below what a light microscope can resolve, so they are imaged with an **electron microscope**.
+
+## Comparing Microbe Scales
+
+Even inside the microscopic world, sizes span **huge leaps in scale**. Imagine standing a football stadium beside a soccer ball and a tiny pebble. Animal cells, bacteria, and viruses differ by similar steps. Zoom through the model below to compare their true lengths.
+
+<CellScaleLab
+  title={<>A Cell, a Bacterium, and a Virus at Real Size</>}
+  description={
+    <>
+      An animal cell, an Escherichia coli bacterium, and a SARS-CoV-2 virion
+      drawn side by side at the same scale.
+    </>
+  }
+  labels={{
+    bacterium: <>Bacterium</>,
+    cell: <>Animal cell</>,
+    view: <>Display scale</>,
+    viewLabel: "A cell, a bacterium, and a virus at real scale",
+    virion: <>Virion</>,
+    zoom: "Zoom",
+  }}
+/>
+
+A bacterium measures about <InlineMath math="2\ \mu\text{m}" /> long, while a cheek cell spans roughly <InlineMath math="60\ \mu\text{m}" />. About thirty bacteria could line up end to end across a single cheek cell, since <InlineMath math="60 \div 2 = 30" />, and a virus particle is smaller still.

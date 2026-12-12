@@ -1,0 +1,137 @@
+export const metadata = {
+  title: "Spezialisierte Zellen und Organisationsebenen",
+  description:
+    "Verfolge das Leben in einer Zelle, baue Gewebe, Organe und Systeme aus Zellen auf, ordne spezialisierte Zellen ihren Aufgaben zu und sieh, warum Zellen klein bleiben.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Zellbiologie und Zellorganisation",
+};
+
+## Leben in einer Zelle
+
+Stell dir eine kleine Einraumhütte vor, die zugleich Küche, Werkstatt und Kinderzimmer ist. Genau so lebt ein **Einzeller**. Obwohl er aus einer einzigen Zelle besteht, bewegt er sich, nimmt Nahrung auf, atmet, reagiert auf Reize und vermehrt sich selbstständig.
+
+Von einer Zelle aus baust du ganze Körper auf, ordnest Zellen ihren Aufgaben zu und siehst, warum Zellen klein bleiben. Was in jeder Zelle steckt, steht bei [Zellaufbau und Organellen](/de/faecher/biologie/zelle-und-organisation/zellaufbau-und-organellen).
+
+### Eine Zelle für alles
+
+Sieh dir an, wie die *Amöbe* ihre Lebensvorgänge mit Teilen einer einzigen Zelle erledigt. Nahrung wird in einer **Nahrungsvakuole** verdaut, Sauerstoff diffundiert durch die Zellmembran hinein und Kohlenstoffdioxid hinaus, und eine **pulsierende Vakuole** pumpt das Wasser ab, das aus dem umgebenden Süßwasser ständig einströmt. Was ein Mensch mit ganzen Organen leistet, schafft die Amöbe in einer Zelle.
+
+### Teilen und Verdoppeln
+
+Die *Amöbe* kriecht und umschließt Nahrung mit Scheinfüßchen, während sich viele einfache Einzeller glatt in **zwei gleiche Tochterzellen** teilen. Weil sich jede neue Zelle wieder teilt, verdoppelt sich die Zellzahl mit jeder Generation:
+
+<BlockMath math="N = 2^n" />
+
+Dabei zählt <InlineMath math="n" /> die Generationen ab einer einzigen Ausgangszelle. Zieh unten den Regler für <InlineMath math="n" /> und verfolge, wie die Kurve anfangs flach bleibt und dann steil nach oben schießt.
+
+<MathVisual
+  title={<>Verdopplung der Zellzahl über Generationen</>}
+  description={
+    <>
+      Eine Zelle, die sich pro Generation in zwei teilt, folgt{" "}
+      <InlineMath math="N = 2^n" /> über <InlineMath math="10" /> Generationen.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10.5 }, y: { min: 0, max: 1100 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "n", min: 0, max: 10, value: 6, step: 1, label: "n" },
+    ],
+    objects: [
+      { id: "cells-curve", kind: "function", appearance: "primary", formula: "2^x", domain: { min: 0, max: 10 } },
+      { id: "current-gen", kind: "marker", x: "n", y: "2^n", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "total-cells", formula: "2^n" },
+      { key: "next-gen", formula: "2^(n + 1)" },
+    ],
+  }}
+  labels={{
+    n: <>Generationen <InlineMath math="n" /></>,
+    "total-cells": <>Zellen <InlineMath math="2^n" /></>,
+    "next-gen": <>Nächste Runde <InlineMath math="2^{n+1}" /></>,
+  }}
+/>
+
+Am rechten Rand steigt die Kurve extrem steil an. Nach sechs Generationen entstehen <InlineMath math="2^6 = 64" /> Zellen, doch nur vier weitere Teilungen führen schon auf <InlineMath math="2^{10} = 1{.}024" />. Darum verderben warme Lebensmittel bei Keimbefall so rasch.
+
+## Ebenen der Organisation
+
+In einem **Vielzeller** arbeiten Zellen nicht isoliert. Wie Ziegel eine Mauer, Mauern einen Raum und Räume ein Haus bilden, ordnen sich Lebewesen in Stufen: **Zelle, Gewebe, Organ, Organsystem und Organismus**. Merk dir die Richtung genau: Organe bestehen aus Geweben, niemals umgekehrt.
+
+Lies jede Spalte der Tabelle von oben nach unten und verfolge, wie ein Körper Stufe für Stufe entsteht.
+
+| Ebene | Beispiel Mensch | Beispiel Pflanze |
+| :--- | :--- | :--- |
+| Zelle | Herzmuskelzelle | Wurzelhaarzelle |
+| Gewebe | Herzmuskelgewebe | Wurzelepidermis |
+| Organ | Herz | Wurzel |
+| Organsystem | Herz-Kreislauf-System | Wurzelsystem |
+| Organismus | Mensch | Hibiskuspflanze |
+
+Jede Stufe besteht aus vielen Einheiten der Stufe darüber. Das Herz verbindet zum Beispiel Muskelgewebe, Nervengewebe und Bindegewebe, deshalb gilt ein Organ als Verbund aus **mehreren Geweben**, die gemeinsam eine Aufgabe erfüllen.
+
+> Zellen spezialisieren sich, ähnliche Zellen bilden Gewebe, Gewebe bilden Organe und Organe arbeiten als Systeme, so lebt ein Körper von Zusammenarbeit auf mehreren Ebenen.
+
+## Spezialisierte Zellen
+
+Jede spezialisierte Zelle trägt eine Form für ihre Aufgabe. Ein **rotes Blutkörperchen** ist eine bikonkave Scheibe ohne Kern und transportiert dadurch mehr Sauerstoff. Eine **Wurzelhaarzelle** wächst lang und dünn im dunklen Boden ohne Chloroplasten, damit viel Membran Wasser und Mineralionen berührt.
+
+Die Tabelle stellt weitere spezialisierte Zellen nebeneinander, jede mit dem **Merkmal**, das zu ihrer Aufgabe passt.
+
+| Zelle | Besonderes Merkmal | Nutzen |
+| :--- | :--- | :--- |
+| Flimmerepithelzelle | Haarfeine Wimpern an der Oberfläche | Befördert Schleim aus den Atemwegen |
+| Palisadenzelle | Viele Chloroplasten | Fängt Licht für die Fotosynthese ein |
+| Nervenzelle | Langer dünner Fortsatz | Leitet Impulse über weite Strecken |
+| Spermienzelle | Geißel und viele Mitochondrien | Schwimmt zur Eizelle |
+| Eizelle | Großer Nährstoffvorrat im Cytoplasma | Ernährt den frühen Embryo |
+
+Lies jede Zeile als Paar: Das Merkmal erklärt die Aufgabe. Eine Palisadenzelle voller Chloroplasten liegt direkt unter der Blattoberseite, wo das Licht am stärksten ist, und eine Nervenzelle kann bis zu einem Meter lang werden, um ein Signal ohne Unterbrechung weiterzuleiten.
+
+## Oberfläche und Volumen
+
+Warum nimmt eine kleine oder dünne Zelle Stoffe schneller auf? Ein kleiner Zuckerwürfel hat im Vergleich zu seinem Inneren viel mehr Außenhaut als ein großer Block. Für eine würfelförmige Zelle der Kantenlänge <InlineMath math="L" /> vereinfacht sich dieses **Verhältnis von Oberfläche zu Volumen**:
+
+<BlockMath math="\frac{O}{V} = \frac{6L^2}{L^3} = \frac{6}{L}" />
+
+Verschiebe unten die Kantenlänge <InlineMath math="L" /> und beobachte, wie rasch das Verhältnis abnimmt, wenn die Zelle wächst.
+
+<MathVisual
+  title={<>Das Verhältnis von Oberfläche zu Volumen</>}
+  description={
+    <>
+      Die Kurve <InlineMath math="6/L" /> für eine würfelförmige Zelle der
+      Kantenlänge <InlineMath math="L" /> in Mikrometern. Eine kleine Zelle hat
+      pro Volumeneinheit mehr Oberfläche.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10.5 }, y: { min: 0, max: 6.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "l", min: 1, max: 10, value: 2, step: 0.5, label: "l" },
+    ],
+    objects: [
+      { id: "ratio", kind: "function", appearance: "primary", formula: "6/x", domain: { min: 0.95, max: 10 } },
+      { id: "now", kind: "marker", x: "l", y: "6/l", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "area", formula: "6l^2" },
+      { key: "volume", formula: "l^3" },
+      { key: "value", formula: "6/l" },
+    ],
+  }}
+  labels={{
+    l: <>Kantenlänge <InlineMath math="L" /> (<InlineMath math="\mu\text{m}" />)</>,
+    area: <>Oberfläche (<InlineMath math="\mu\text{m}^2" />)</>,
+    volume: <>Volumen (<InlineMath math="\mu\text{m}^3" />)</>,
+    value: <>Verhältnis O zu V</>,
+  }}
+/>
+
+Bei <InlineMath math="L = 2\ \mu\text{m}" /> liegt das Verhältnis bei <InlineMath math="3" />, bei <InlineMath math="L = 10\ \mu\text{m}" /> fällt es um das Fünffache auf <InlineMath math="0{,}6" />. Weil der Stoffaustausch bei kleinem Verhältnis langsamer wird, bleiben Zellen winzig oder bilden dünne Fortsätze wie Wurzelhaare.
