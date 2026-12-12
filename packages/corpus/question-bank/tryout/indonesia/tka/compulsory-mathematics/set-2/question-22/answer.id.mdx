@@ -1,8 +1,24 @@
-Tabel hanya memberi lima nilai untuk setiap kelas, jadi banyak sekali susunan data yang cocok. Sebuah pernyataan **pasti benar hanya jika berlaku untuk semua susunan itu**. Untuk menunjukkan pernyataan salah, cukup satu contoh data yang cocok dengan tabel tetapi melanggar pernyataan itu.
+# Diketahui
 
-# Posisi kuartil dalam data terurut
+Kelas A berisi <InlineMath math="31" /> siswa dengan minimum <InlineMath math="40" />, <InlineMath math="Q_1=56" />, median <InlineMath math="70" />, <InlineMath math="Q_3=82" />, dan maksimum <InlineMath math="98" />. Kelas B berisi <InlineMath math="27" /> siswa dengan minimum <InlineMath math="50" />, <InlineMath math="Q_1=62" />, median <InlineMath math="68" />, <InlineMath math="Q_3=76" />, dan maksimum <InlineMath math="92" />. **Sebuah pernyataan pasti benar hanya jika berlaku untuk setiap data yang cocok dengan tabel**.
 
-Urutkan nilai kelas A sebagai <InlineMath math="a_1\le a_2\le\dots\le a_{31}" /> dan nilai kelas B sebagai <InlineMath math="b_1\le\dots\le b_{27}" />. Di kelas A, median adalah data ke-<InlineMath math="16" />, dengan <InlineMath math="15" /> data di kiri dan <InlineMath math="15" /> data di kanan. Tengah dari <InlineMath math="a_1" /> sampai <InlineMath math="a_{15}" /> adalah <InlineMath math="a_8" />, dan tengah dari <InlineMath math="a_{17}" /> sampai <InlineMath math="a_{31}" /> adalah <InlineMath math="a_{24}" />. Kelas B dikerjakan dengan cara yang sama.
+# Ditanyakan
+
+Semua pernyataan yang pasti benar.
+
+# Penyelesaian
+
+> Kuartil hanya mengunci nilai di posisi tertentu, jadi data lain boleh kembar dengan nilai itu dan hitungan lebih dari bisa berubah.
+
+Tabel hanya memberi lima nilai untuk setiap kelas, jadi banyak sekali susunan data yang cocok. **Untuk membenarkan sebuah pernyataan, buktikan untuk semua susunan, sedangkan untuk menyalahkannya cukup satu contoh data yang cocok dengan tabel**.
+
+## Posisi kuartil dalam data terurut
+
+Urutkan nilai kedua kelas dari yang terkecil, lalu **beri nomor posisi pada setiap nilai**.
+
+<BlockMath math="a_1\le a_2\le\dots\le a_{31},\qquad b_1\le b_2\le\dots\le b_{27}" />
+
+Di kelas A, median adalah data ke-<InlineMath math="16" />, dengan <InlineMath math="15" /> data di kiri dan <InlineMath math="15" /> data di kanan. Tengah dari <InlineMath math="a_1" /> sampai <InlineMath math="a_{15}" /> adalah <InlineMath math="a_8" />, dan tengah dari <InlineMath math="a_{17}" /> sampai <InlineMath math="a_{31}" /> adalah <InlineMath math="a_{24}" />. Kelas B dikerjakan dengan cara yang sama.
 
 <BlockMath math="\begin{aligned}
 \text{Kelas A}&:\ a_1=40,\quad a_8=56,\quad a_{16}=70,\quad a_{24}=82,\quad a_{31}=98 \\
@@ -11,9 +27,9 @@ Urutkan nilai kelas A sebagai <InlineMath math="a_1\le a_2\le\dots\le a_{31}" />
 
 Karena datanya terurut, kalau <InlineMath math="a_k=v" />, **semua data dari posisi <InlineMath math="k" /> ke atas paling sedikit <InlineMath math="v" />**, dan hanya data sebelum posisi <InlineMath math="k" /> yang bisa lebih kecil dari <InlineMath math="v" />. Tetapi data lain boleh sama dengan <InlineMath math="v" />, dan nilai kembar seperti ini yang membuat sebagian hitungan tidak pasti.
 
-# Menilai setiap pernyataan
+## Lima pernyataan tentang data yang mungkin
 
-**Benar**. Pernyataan pertama: <InlineMath math="a_{24}=82" />, jadi <InlineMath math="a_{24},a_{25},\dots,a_{31}" /> semuanya paling sedikit <InlineMath math="82" />. Banyaknya <InlineMath math="31-24+1=8" /> siswa, apa pun nilai yang lain.
+**Benar**. Pernyataan pertama: <InlineMath math="a_{24}=82" />, jadi <InlineMath math="a_{24},a_{25},\dots,a_{31}" /> semuanya paling sedikit <InlineMath math="82" />. Banyaknya <InlineMath math="8" /> siswa, apa pun nilai yang lain.
 
 **Salah**. Pernyataan kedua: data <InlineMath math="b_{15}" /> sampai <InlineMath math="b_{27}" /> memang <InlineMath math="13" /> buah dan paling sedikit <InlineMath math="68" />, tetapi bisa ada yang **tepat <InlineMath math="68" />**, bukan lebih dari <InlineMath math="68" />. Contoh data kelas B yang cocok dengan tabel:
 
@@ -61,7 +77,7 @@ Gambar contoh data itu sebagai tangga nilai terurut. **Posisi ke-<InlineMath mat
   }}
 />
 
-Di sini <InlineMath math="b_7=62" />, <InlineMath math="b_{14}=68" />, <InlineMath math="b_{21}=76" />, sesuai tabel. Tetapi <InlineMath math="b_{15}=68" />, sehingga yang lebih dari <InlineMath math="68" /> hanya <InlineMath math="5+1+5+1=12" /> siswa.
+Di sini <InlineMath math="b_7=62" />, <InlineMath math="b_{14}=68" />, <InlineMath math="b_{21}=76" />, sesuai tabel. Tetapi <InlineMath math="b_{15}=68" />, sehingga yang lebih dari <InlineMath math="68" /> hanya <InlineMath math="12" /> siswa.
 
 **Benar**. Pernyataan ketiga: <InlineMath math="b_{21}=76" />, jadi <InlineMath math="b_{21}" /> sampai <InlineMath math="b_{27}" />, yaitu <InlineMath math="7" /> siswa, mendapat paling sedikit <InlineMath math="76" />.
 
@@ -71,6 +87,8 @@ Anggapan bahwa tepat <InlineMath math="25\%" /> data berada di atas kuartil atas
 
 **Benar**. Pernyataan keempat: di kelas A, delapan siswa <InlineMath math="a_{24}" /> sampai <InlineMath math="a_{31}" /> mendapat paling sedikit <InlineMath math="82" />, jadi lebih dari <InlineMath math="76" />. Di kelas B, <InlineMath math="b_{21}=76" />, sehingga yang bisa lebih dari <InlineMath math="76" /> hanya <InlineMath math="b_{22}" /> sampai <InlineMath math="b_{27}" />, paling banyak <InlineMath math="6" /> siswa. Paling sedikit <InlineMath math="8" /> selalu lebih besar daripada paling banyak <InlineMath math="6" />.
 
-**Benar**. Pernyataan kelima: <InlineMath math="a_8=56" /> dan <InlineMath math="a_{24}=82" />, jadi semua data dari <InlineMath math="a_8" /> sampai <InlineMath math="a_{24}" /> terletak dari <InlineMath math="56" /> sampai <InlineMath math="82" />. Banyaknya <InlineMath math="24-8+1=17" /> siswa.
+**Benar**. Pernyataan kelima: <InlineMath math="a_8=56" /> dan <InlineMath math="a_{24}=82" />, jadi semua data dari <InlineMath math="a_8" /> sampai <InlineMath math="a_{24}" /> terletak dari <InlineMath math="56" /> sampai <InlineMath math="82" />. Banyaknya <InlineMath math="17" /> siswa.
 
-Jadi, pernyataan yang pasti benar adalah pernyataan pertama, ketiga, keempat, dan kelima.
+# Jawaban
+
+**Pernyataan yang pasti benar adalah pernyataan pertama, ketiga, keempat, dan kelima**. Pernyataan kedua bisa gagal karena data ke-<InlineMath math="15" /> kelas B boleh tepat <InlineMath math="68" />.

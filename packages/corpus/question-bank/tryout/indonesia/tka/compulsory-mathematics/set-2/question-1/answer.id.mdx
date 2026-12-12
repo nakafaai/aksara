@@ -1,6 +1,20 @@
-# Impor dan ekspor dalam satu hari
+# Diketahui
 
-Soal ini meminta jumlah tagihan Oktober dan tagihan November. Ada dua hal yang menentukan: impor dan ekspor dihitung **per hari**, lalu kredit ekspor dibatasi **setiap bulan sendiri-sendiri**.
+Panel menghasilkan <InlineMath math="14\text{ kWh}" /> pada hari cerah dan <InlineMath math="2\text{ kWh}" /> pada hari mendung, sedangkan pemakaian siang dan pemakaian malam masing-masing <InlineMath math="4\text{ kWh}" />. Oktober punya <InlineMath math="29" /> hari cerah dan <InlineMath math="2" /> hari mendung, sedangkan November punya <InlineMath math="15" /> hari cerah dan <InlineMath math="15" /> hari mendung.
+
+Tagihan bulanan adalah biaya tetap <InlineMath math="\text{Rp}30{.}000" /> ditambah impor <InlineMath math="\text{Rp}1{.}500" /> per kWh, dikurangi kredit ekspor <InlineMath math="\text{Rp}800" /> per kWh. **Kredit hanya mengurangi biaya impor pada bulan yang sama**, dan kelebihannya hangus.
+
+# Ditanyakan
+
+Total tagihan listrik bulan Oktober dan bulan November.
+
+# Penyelesaian
+
+> Batas kredit per bulan membuat tagihan tidak pernah turun di bawah biaya tetap, jadi kelebihan dari bulan yang sangat cerah tidak bisa menolong bulan yang mendung.
+
+Bayangkan meteran sebagai buku kas harian. Catatan masuk dan keluar setiap hari berdiri sendiri, dan setiap akhir bulan bukunya ditutup tanpa saldo yang dibawa ke bulan berikutnya. **Hitung satu hari dulu, lalu satu bulan, baru jumlahkan kedua tagihan**.
+
+## Impor dan ekspor dalam satu hari
 
 Mulai dari satu hari. Listrik panel siang hari dipakai dulu untuk pemakaian siang <InlineMath math="4\text{ kWh}" />. Sisanya diekspor. Kalau kurang, kekurangannya diimpor. Pemakaian malam <InlineMath math="4\text{ kWh}" /> selalu diimpor.
 
@@ -9,9 +23,9 @@ Mulai dari satu hari. Listrik panel siang hari dipakai dulu untuk pemakaian sian
 | Cerah | <InlineMath math="14-4=10\text{ kWh}" /> | <InlineMath math="4\text{ kWh}" /> (malam) |
 | Mendung | <InlineMath math="0\text{ kWh}" /> | <InlineMath math="(4-2)+4=6\text{ kWh}" /> |
 
-Pada hari mendung, panel hanya menghasilkan <InlineMath math="2\text{ kWh}" />, jadi pemakaian siangnya masih kurang <InlineMath math="2\text{ kWh}" />. Kekurangan ini ikut diimpor.
+Pada hari mendung, panel hanya menghasilkan <InlineMath math="2\text{ kWh}" />, jadi pemakaian siangnya masih kurang <InlineMath math="2\text{ kWh}" />. **Kekurangan ini ikut diimpor**, sehingga satu hari mendung mengimpor <InlineMath math="6\text{ kWh}" />.
 
-# Tagihan Oktober
+## Tagihan Oktober
 
 Oktober punya <InlineMath math="29" /> hari cerah dan <InlineMath math="2" /> hari mendung. Hitung energi sebulan, lalu biaya impor dan kreditnya.
 
@@ -24,7 +38,7 @@ Oktober punya <InlineMath math="29" /> hari cerah dan <InlineMath math="2" /> ha
 
 Kreditnya lebih besar daripada biaya impor. Menurut aturannya, **tagihan Oktober tetap sebesar biaya tetap**, yaitu <InlineMath math="\text{Rp}30{.}000" />. Kelebihan kredit <InlineMath math="\text{Rp}40{.}000" /> hangus dan tidak boleh dipakai di November.
 
-# Tagihan November
+## Tagihan November
 
 November punya <InlineMath math="15" /> hari cerah dan <InlineMath math="15" /> hari mendung.
 
@@ -56,11 +70,15 @@ Totalnya:
 
 <BlockMath math="30{.}000+135{.}000=165{.}000" />
 
-Jadi, total tagihan Oktober dan November adalah <InlineMath math="\text{Rp}165{.}000" />.
+## Jebakan menggabungkan hari dan membawa kredit
 
-# Kenapa pilihan lain salah
+Setiap pilihan yang salah muncul dari satu aturan pencatatan yang dilewatkan.
 
 - <InlineMath math="\text{Rp}144{.}000" /> muncul kalau kamu menjumlahkan produksi dan pemakaian sebulan dulu. Cara itu menganggap kelebihan listrik hari cerah bisa menutup kekurangan hari mendung, padahal **impor dan ekspor tercatat per hari**.
 - <InlineMath math="\text{Rp}135{.}000" /> menganggap tagihan Oktober <InlineMath math="\text{Rp}0" />. Kredit hanya mengurangi biaya energi impor, bukan biaya tetap.
 - <InlineMath math="\text{Rp}125{.}000" /> membawa kelebihan kredit Oktober <InlineMath math="\text{Rp}40{.}000" /> ke November. Aturannya bilang kelebihan itu hangus.
 - <InlineMath math="\text{Rp}120{.}000" /> lupa bahwa hari mendung juga mengimpor <InlineMath math="2\text{ kWh}" /> untuk pemakaian siang, sehingga impor tiap hari mendung hanya dihitung <InlineMath math="4\text{ kWh}" />.
+
+# Jawaban
+
+**Total tagihan Oktober dan November adalah <InlineMath math="\text{Rp}165{.}000" />**, yaitu <InlineMath math="\text{Rp}30{.}000" /> untuk Oktober yang kreditnya berlebih dan <InlineMath math="\text{Rp}135{.}000" /> untuk November.

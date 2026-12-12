@@ -1,33 +1,45 @@
-# The cost of each plan
+# Given
 
-The question asks how many whole weights <InlineMath math="u" /> from <InlineMath math="1" /> to <InlineMath math="40" /> make Paket Kuota **strictly cheaper**, not equally priced. Each plan has an allowance, so its cost formula changes at <InlineMath math="u=3" /> and at <InlineMath math="u=12" />. That's why you compare the plans piece by piece.
+Hemat costs <InlineMath math="\text{Rp}30{,}000" /> a month with a <InlineMath math="3\text{ kg}" /> allowance, then <InlineMath math="\text{Rp}6{,}000" /> for each kg above it. Kuota costs <InlineMath math="\text{Rp}60{,}000" /> a month with a <InlineMath math="12\text{ kg}" /> allowance, then <InlineMath math="\text{Rp}10{,}000" /> for each kg above it. **The laundry weight <InlineMath math="u" /> kg is a whole number from <InlineMath math="1" /> to <InlineMath math="40" />**.
 
-Write the costs in thousands of rupiah. Hemat charges <InlineMath math="6" /> thousand only for each kg above <InlineMath math="3" />, and Kuota charges <InlineMath math="10" /> thousand only for each kg above <InlineMath math="12" />:
+# Asked
+
+The number of values of <InlineMath math="u" /> for which Paket Kuota costs less than Paket Hemat.
+
+# Solution
+
+> A cost with an allowance switches formula at each allowance limit, so two plans can swap places more than once and every piece has to be compared on its own.
+
+Each plan changes its cost formula at its allowance limit, at <InlineMath math="u=3" /> for Hemat and at <InlineMath math="u=12" /> for Kuota. Kuota is expensive at first, wins in the middle thanks to its large allowance, then loses again because its extra rate is higher. **Compare the plans piece by piece, then count only the weights where Kuota is strictly cheaper**.
+
+## The cost of each plan
+
+Hemat charges <InlineMath math="\text{Rp}6{,}000" /> only for each kg above <InlineMath math="3" />, and Kuota charges <InlineMath math="\text{Rp}10{,}000" /> only for each kg above <InlineMath math="12" />. **In rupiah, the two costs are** as follows.
 
 <BlockMath math="\begin{aligned}
-H(u)&=\begin{cases}30, & u\le3 \\ 30+6(u-3)=6u+12, & u>3\end{cases} \\
-K(u)&=\begin{cases}60, & u\le12 \\ 60+10(u-12)=10u-60, & u>12\end{cases}
+H(u)&=\begin{cases}30{,}000, & u\le3 \\ 30{,}000+6{,}000(u-3)=6{,}000u+12{,}000, & u>3\end{cases} \\
+K(u)&=\begin{cases}60{,}000, & u\le12 \\ 60{,}000+10{,}000(u-12)=10{,}000u-60{,}000, & u>12\end{cases}
 \end{aligned}" />
 
-# Comparing piece by piece
+## Comparing piece by piece
 
-**First piece**, <InlineMath math="1\le u\le3" />: Hemat is <InlineMath math="30" /> and Kuota is <InlineMath math="60" />, so Kuota costs more.
+**First piece**, <InlineMath math="1\le u\le3" />: Hemat is <InlineMath math="\text{Rp}30{,}000" /> and Kuota is <InlineMath math="\text{Rp}60{,}000" />, so Kuota costs more.
 
-**Second piece**, <InlineMath math="3<u\le12" />: Hemat already pays for extra kilograms, while Kuota is still a flat <InlineMath math="60" />.
+**Second piece**, <InlineMath math="3<u\le12" />: Hemat already pays for extra kilograms, while Kuota is still a flat <InlineMath math="\text{Rp}60{,}000" />.
 
 <BlockMath math="\begin{aligned}
-60&<6u+12 \\
-6u&>48 \\
+60{,}000&<6{,}000u+12{,}000 \\
+6{,}000u&>48{,}000 \\
 u&>8
 \end{aligned}" />
 
-At <InlineMath math="u=8" /> both cost <InlineMath math="60" /> thousand. So Kuota is cheaper for <InlineMath math="u=9,10,11,12" />.
+At <InlineMath math="u=8" /> both cost <InlineMath math="\text{Rp}60{,}000" />. So Kuota is cheaper for <InlineMath math="u=9,10,11,12" />.
 
 **Third piece**, <InlineMath math="12<u\le40" />: both plans are past their allowance.
 
 <BlockMath math="\begin{aligned}
-10u-60&<6u+12 \\
-4u&<72 \\
+10{,}000u-60{,}000&<6{,}000u+12{,}000 \\
+4{,}000u&<72{,}000 \\
 u&<18
 \end{aligned}" />
 
@@ -35,12 +47,12 @@ Draw both cost functions. **Kuota is cheaper exactly where its graph lies below 
 
 <MathVisual
   title={<>Costs of Hemat and Kuota</>}
-  description={<>The horizontal axis is the weight <InlineMath math="u" /> in kg, and the vertical axis is the cost in thousands of rupiah. Hemat is flat at <InlineMath math="30" /> up to <InlineMath math="u=3" />, then rises <InlineMath math="6" /> per kg. Kuota is flat at <InlineMath math="60" /> up to <InlineMath math="u=12" />, then rises <InlineMath math="10" /> per kg. The graphs cross at <InlineMath math="(8,\ 60)" /> and <InlineMath math="(18,\ 120)" />, and between them the graph of Kuota lies below. The segment on the horizontal axis marks the whole weights <InlineMath math="9\le u\le17" />.</>}
+  description={<>The horizontal axis is the weight <InlineMath math="u" /> in kg, and the vertical axis is the cost in rupiah. Hemat is flat at <InlineMath math="30{,}000" /> up to <InlineMath math="u=3" />, then rises <InlineMath math="6{,}000" /> per kg. Kuota is flat at <InlineMath math="60{,}000" /> up to <InlineMath math="u=12" />, then rises <InlineMath math="10{,}000" /> per kg. The graphs cross at <InlineMath math="(8,\ 60{,}000)" /> and <InlineMath math="(18,\ 120{,}000)" />, and between them the graph of Kuota lies below. The segment on the horizontal axis marks the whole weights <InlineMath math="9\le u\le17" />.</>}
   labels={{
     saver: <>Hemat</>,
     quota: <>Kuota</>,
-    low: <InlineMath math="(8,\ 60)" />,
-    high: <InlineMath math="(18,\ 120)" />,
+    low: <InlineMath math="(8,\ 60{,}000)" />,
+    high: <InlineMath math="(18,\ 120{,}000)" />,
     cheaper: <InlineMath math="9\le u\le17" />,
   }}
   scene={{
@@ -48,29 +60,29 @@ Draw both cost functions. **Kuota is cheaper exactly where its graph lies below 
     frame: {
       kind: "cartesian",
       x: { min: -1, max: 41 },
-      y: { min: -10, max: 260 },
+      y: { min: -10000, max: 260000 },
     },
     view: { kind: "fit", padding: 0.1 },
     objects: [
-      { id: "saver-flat", kind: "function", appearance: "secondary", formula: "30", domain: { min: 0, max: 3 } },
-      { id: "saver", kind: "function", appearance: "secondary", formula: "6x + 12", domain: { min: 3, max: 40 } },
-      { id: "quota-flat", kind: "function", appearance: "primary", formula: "60", domain: { min: 0, max: 12 } },
-      { id: "quota", kind: "function", appearance: "primary", formula: "10x - 60", domain: { min: 12, max: 31 } },
-      { id: "low", kind: "point", appearance: "warning", at: { x: 8, y: 60 } },
-      { id: "high", kind: "point", appearance: "warning", at: { x: 18, y: 120 } },
+      { id: "saver-flat", kind: "function", appearance: "secondary", formula: "30000", domain: { min: 0, max: 3 } },
+      { id: "saver", kind: "function", appearance: "secondary", formula: "6000x + 12000", domain: { min: 3, max: 40 } },
+      { id: "quota-flat", kind: "function", appearance: "primary", formula: "60000", domain: { min: 0, max: 12 } },
+      { id: "quota", kind: "function", appearance: "primary", formula: "10000x - 60000", domain: { min: 12, max: 31 } },
+      { id: "low", kind: "point", appearance: "warning", at: { x: 8, y: 60000 } },
+      { id: "high", kind: "point", appearance: "warning", at: { x: 18, y: 120000 } },
       { id: "cheaper", kind: "segment", appearance: "answer", from: { x: 9, y: 0 }, to: { x: 17, y: 0 } },
     ],
     labels: [
-      { key: "saver", objectId: "saver", at: { x: 38, y: 240 }, placement: "below-right" },
-      { key: "quota", objectId: "quota", at: { x: 30, y: 240 }, placement: "left" },
-      { key: "low", objectId: "low", at: { x: 8, y: 60 }, placement: "above-left" },
-      { key: "high", objectId: "high", at: { x: 18, y: 120 }, placement: "above-left" },
+      { key: "saver", objectId: "saver", at: { x: 38, y: 240000 }, placement: "below-right" },
+      { key: "quota", objectId: "quota", at: { x: 30, y: 240000 }, placement: "left" },
+      { key: "low", objectId: "low", at: { x: 8, y: 60000 }, placement: "above-left" },
+      { key: "high", objectId: "high", at: { x: 18, y: 120000 }, placement: "above-left" },
       { key: "cheaper", objectId: "cheaper", at: { x: 13, y: 0 }, placement: "below" },
     ],
   }}
 />
 
-At <InlineMath math="u=18" /> both cost <InlineMath math="120" /> thousand. So Kuota is cheaper for <InlineMath math="u=13,14,\ldots,17" />. After <InlineMath math="18" />, Hemat wins again because its extra rate is lower.
+At <InlineMath math="u=18" /> both cost <InlineMath math="\text{Rp}120{,}000" />. So Kuota is cheaper for <InlineMath math="u=13,14,\ldots,17" />. After <InlineMath math="18" />, Hemat wins again because its extra rate is lower.
 
 | Weight | Cheaper plan |
 | --- | --- |
@@ -80,13 +92,20 @@ At <InlineMath math="u=18" /> both cost <InlineMath math="120" /> thousand. So K
 | <InlineMath math="u=18" /> | equal |
 | <InlineMath math="19\le u\le40" /> | Hemat |
 
-Check one value: for <InlineMath math="u=17" />, Hemat costs <InlineMath math="30+6\cdot14=114" /> thousand and Kuota costs <InlineMath math="60+10\cdot5=110" /> thousand, so Kuota really is cheaper.
+Check one value, say <InlineMath math="u=17" />. **Kuota really is cheaper there**.
 
-So the number of values of <InlineMath math="u" /> is <InlineMath math="17-9+1=9" />.
+<BlockMath math="\begin{aligned}
+H(17)&=30{,}000+6{,}000\cdot14=114{,}000 \\
+K(17)&=60{,}000+10{,}000\cdot5=110{,}000
+\end{aligned}" />
 
-# Why the other options are wrong
+## Traps with the allowances and the equal cost points
 
 - <InlineMath math="32" /> assumes Kuota stays cheaper for every <InlineMath math="u>8" />. It forgets that **once the <InlineMath math="12\text{ kg}" /> allowance runs out, Kuota climbs faster** and gets caught again at <InlineMath math="u=18" />.
 - <InlineMath math="29" /> counts the weights where Hemat is cheaper, <InlineMath math="7+22" />, which is the opposite of what's asked.
-- <InlineMath math="17" /> forgets Hemat's <InlineMath math="3\text{ kg}" /> allowance and charges Hemat <InlineMath math="30+6u" /> from the first kilogram.
+- <InlineMath math="17" /> forgets Hemat's <InlineMath math="3\text{ kg}" /> allowance and charges Hemat <InlineMath math="30{,}000+6{,}000u" /> from the first kilogram.
 - <InlineMath math="11" /> also counts <InlineMath math="u=8" /> and <InlineMath math="u=18" />. At those two weights the costs are equal, so Kuota isn't cheaper.
+
+# Answer
+
+**The number of values of <InlineMath math="u" /> is <InlineMath math="9" />**, the whole weights from <InlineMath math="9" /> to <InlineMath math="17" /> kg, because at <InlineMath math="u=8" /> and <InlineMath math="u=18" /> the two plans cost the same.

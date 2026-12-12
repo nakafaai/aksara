@@ -1,6 +1,18 @@
-Gezählt werden Ausschüsse aus <InlineMath math="4" /> Personen. Alle Mitglieder sind gleichberechtigt, die Reihenfolge der Auswahl spielt also keine Rolle, und du rechnest mit **Kombinationen**. Rani kann nicht mitmachen, also bleiben <InlineMath math="10" /> Kandidaten: <InlineMath math="5" /> Jungen und <InlineMath math="5" /> Mädchen.
+# Gegeben
 
-# Die Bedingung zu Jungen und Mädchen
+Eine Klasse hat <InlineMath math="5" /> Jungen, darunter Andi und Budi, und <InlineMath math="6" /> Mädchen, darunter Rani. Ein Ausschuss aus <InlineMath math="4" /> gleichberechtigten Personen muss mindestens einen Jungen und mindestens ein Mädchen enthalten, **ohne Rani**, und **darf Andi und Budi nicht beide enthalten**.
+
+# Gesucht
+
+Die Anzahl der Möglichkeiten, den Ausschuss zu bilden.
+
+# Lösung
+
+> Wenn zwei Verbote von derselben Gesamtzahl abgezogen werden, prüfe zuerst, ob einige Fälle schon durch das erste Verbot weggefallen sind, damit nichts doppelt abgezogen wird.
+
+Alle Mitglieder sind gleichberechtigt, die Reihenfolge der Auswahl spielt also keine Rolle, und du rechnest mit **Kombinationen**. Rani kann nicht mitmachen, also bleiben <InlineMath math="10" /> Kandidaten, <InlineMath math="5" /> Jungen und <InlineMath math="5" /> Mädchen. Wende zuerst die Bedingung zu Jungen und Mädchen an, dann die zu Andi und Budi.
+
+## Die Bedingung zu Jungen und Mädchen
 
 Am schnellsten geht es über das Gegenereignis: Zähle alle Ausschüsse aus den <InlineMath math="10" /> Personen und streiche die, die **nur aus Jungen** oder **nur aus Mädchen** bestehen.
 
@@ -10,7 +22,7 @@ Am schnellsten geht es über das Gegenereignis: Zähle alle Ausschüsse aus den 
 210-5-5&=200
 \end{aligned}" />
 
-# Die Bedingung zu Andi und Budi
+## Die Bedingung zu Andi und Budi
 
 Streiche von diesen <InlineMath math="200" /> Ausschüssen die, in denen Andi und Budi beide sitzen. Sind beide dabei, werden die zwei übrigen Plätze aus den restlichen <InlineMath math="8" /> Personen besetzt, also aus <InlineMath math="3" /> Jungen und <InlineMath math="5" /> Mädchen.
 
@@ -46,11 +58,13 @@ Das Diagramm unten fasst diese Probe zusammen. **Jeder Ausschuss fällt in genau
 
 In der ersten Zeile bleiben <InlineMath math="3" /> Jungen und <InlineMath math="5" /> Mädchen, und die reinen Mädchenausschüsse fallen weg. In der zweiten Zeile ist schon ein Junge dabei, die anderen drei dürfen also nur nicht alle Jungen sein.
 
-# Warum die anderen Antworten falsch sind
+## Fallen durch doppeltes Abziehen
 
 - <InlineMath math="172" /> streicht alle <InlineMath math="\binom82=28" /> Ausschüsse mit Andi und Budi. Drei davon waren als reine Jungenausschüsse schon gestrichen und werden so **doppelt abgezogen**.
 - <InlineMath math="180" /> streicht nur eine der beiden einseitigen Gruppen, <InlineMath math="210-5-25" />. Reine Jungen- und reine Mädchenausschüsse sind aber beide verboten.
 - <InlineMath math="200" /> vergisst die Bedingung zu Andi und Budi.
 - <InlineMath math="277" /> zählt Rani noch mit, also <InlineMath math="11" /> Kandidaten.
 
-Es gibt also <InlineMath math="175" /> Möglichkeiten, den Ausschuss zu bilden.
+# Antwort
+
+**Es gibt <InlineMath math="175" /> Möglichkeiten, den Ausschuss zu bilden**, nämlich <InlineMath math="200" /> gemischte Ausschüsse minus die <InlineMath math="25" />, die Andi und Budi beide enthalten.

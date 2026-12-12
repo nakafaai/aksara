@@ -1,6 +1,20 @@
-Gesucht ist die größte Höhe der Schachteln. Entscheidend ist der Satz **das Band einer Schachtel muss ein ganzes Stück von einer Rolle sein**. Ein Rest am Ende einer Rolle, der für eine Schachtel zu kurz ist, ist unbrauchbar. Du darfst die insgesamt <InlineMath math="8\text{ m}" /> Band also nicht einfach gleichmäßig aufteilen.
+# Gegeben
 
-# Band für eine Schachtel
+Sechs gleiche Schachteln haben eine Grundfläche von <InlineMath math="20\text{ cm}\times10\text{ cm}" /> und die Höhe <InlineMath math="t" /> cm, wobei <InlineMath math="t" /> ganzzahlig ist. Jede Schachtel wird einmal längs und einmal quer umwickelt, dazu kommen <InlineMath math="15\text{ cm}" /> für die Schleife.
+
+Das Band gibt es auf zwei Rollen mit <InlineMath math="5\text{ m}" /> und <InlineMath math="3\text{ m}" />, und **das Band einer Schachtel muss ein ganzes Stück von einer Rolle sein**.
+
+# Gesucht
+
+Der größte Wert von <InlineMath math="t" />, bei dem alle sechs Schachteln geschmückt werden können.
+
+# Lösung
+
+> Wenn Stücke nicht verbunden werden dürfen, kann der Rest am Ende einer Rolle verloren gehen, also zähle die ganzen Stücke pro Rolle statt der Gesamtlänge.
+
+Entscheidend ist die Regel mit dem ganzen Stück. **Ein Rest am Ende einer Rolle, der für eine Schachtel zu kurz ist, ist unbrauchbar**, also darfst du die insgesamt <InlineMath math="8\text{ m}" /> Band nicht einfach gleichmäßig aufteilen. Stelle zuerst die Bandlänge für eine Schachtel auf und suche dann die größte Länge, die noch sechs Stücke liefert.
+
+## Band für eine Schachtel
 
 Die Schlaufe in Längsrichtung läuft über den Deckel (<InlineMath math="20" />), an einer senkrechten Seite hinunter (<InlineMath math="t" />), unter dem Boden durch (<InlineMath math="20" />) und an der gegenüberliegenden Seite wieder hinauf (<InlineMath math="t" />). Die Schlaufe in Breitenrichtung ist genauso, nur mit <InlineMath math="10" />. Die Höhe kommt also **viermal** vor.
 
@@ -12,13 +26,13 @@ p&=40+20+4t+15=75+4t
 
 Dabei ist <InlineMath math="p" /> die Länge eines Stücks in cm.
 
-# Stücke aus jeder Rolle
+## Stücke aus jeder Rolle
 
 Die <InlineMath math="500\text{ cm}" />-Rolle liefert höchstens <InlineMath math="\lfloor 500/p\rfloor" /> Stücke, die <InlineMath math="300\text{ cm}" />-Rolle höchstens <InlineMath math="\lfloor 300/p\rfloor" />. **Zusammen brauchst du mindestens <InlineMath math="6" /> Stücke**. Probiere die möglichen Aufteilungen aus.
 
 | Grenze für <InlineMath math="p" /> | Rolle <InlineMath math="5\text{ m}" /> | Rolle <InlineMath math="3\text{ m}" /> | Stücke gesamt |
 | :---: | :---: | :---: | :---: |
-| <InlineMath math="p\le125" /> | <InlineMath math="4" /> | <InlineMath math="2" /> | <InlineMath math="6" /> |
+| <InlineMath math="100<p\le125" /> | <InlineMath math="4" /> | <InlineMath math="2" /> | <InlineMath math="6" /> |
 | <InlineMath math="125<p\le150" /> | <InlineMath math="3" /> | <InlineMath math="2" /> | <InlineMath math="5" /> |
 
 Zeichne die Gesamtzahl der Stücke als Funktion der Länge eines Stücks <InlineMath math="p" />. **Die Gesamtzahl fällt direkt nach <InlineMath math="p=125" /> von <InlineMath math="6" /> auf <InlineMath math="5" />**, also passt eine <InlineMath math="12\text{ cm}" /> hohe Schachtel noch und eine <InlineMath math="13\text{ cm}" /> hohe nicht mehr.
@@ -60,7 +74,7 @@ Zeichne die Gesamtzahl der Stücke als Funktion der Länge eines Stücks <Inline
 
 Sobald <InlineMath math="p" /> größer als <InlineMath math="125" /> ist, liefert die lange Rolle nur noch <InlineMath math="3" /> Stücke und die kurze <InlineMath math="2" />, also weniger als <InlineMath math="6" />. Die Bedingung lautet daher **<InlineMath math="p\le125\text{ cm}" />**.
 
-# Die größte Höhe
+## Die größte Höhe
 
 Setze jetzt <InlineMath math="p=75+4t" /> in diese Bedingung ein und löse nach <InlineMath math="t" /> auf.
 
@@ -79,11 +93,13 @@ t=13&:\ p=127,\quad 4\cdot127=508>500
 
 Bei <InlineMath math="t=13" /> liefert die <InlineMath math="5\text{ m}" />-Rolle nur <InlineMath math="3" /> Stücke, insgesamt sind es dann nur <InlineMath math="5" />.
 
-# Warum die anderen Antworten falsch sind
+## Fallen bei Gesamtlänge und Höhenumwicklung
 
 - <InlineMath math="25\text{ cm}" /> zählt die Höhe nur zweimal, <InlineMath math="75+2t\le125" />. Jede Schlaufe hat zwei senkrechte Seiten, zusammen also <InlineMath math="4t" />.
 - <InlineMath math="16\text{ cm}" /> vergisst die <InlineMath math="15\text{ cm}" /> für die Schleife, also <InlineMath math="60+4t\le125" />.
 - <InlineMath math="14\text{ cm}" /> legt beide Rollen zu <InlineMath math="800\text{ cm}" /> zusammen und teilt das auf <InlineMath math="6" /> Schachteln auf. Bei <InlineMath math="t=14" /> ist ein Stück <InlineMath math="131\text{ cm}" /> lang, und **die beiden Rollen liefern nur <InlineMath math="3+2=5" /> ganze Stücke**.
 - <InlineMath math="6\text{ cm}" /> verteilt die Schachteln gleichmäßig, drei aus jeder Rolle. Dann erzwingt die <InlineMath math="3\text{ m}" />-Rolle <InlineMath math="p\le100" />, obwohl die lange Rolle vier Stücke liefern kann.
 
-Der größte Wert von <InlineMath math="t" /> ist also <InlineMath math="12\text{ cm}" />.
+# Antwort
+
+**Der größte Wert von <InlineMath math="t" /> ist <InlineMath math="12\text{ cm}" />**, denn ein Stück von <InlineMath math="123\text{ cm}" /> liefert noch vier Stücke aus der <InlineMath math="5\text{ m}" /> Rolle und zwei aus der <InlineMath math="3\text{ m}" /> Rolle.

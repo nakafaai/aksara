@@ -1,6 +1,22 @@
-Gesucht sind alle ganzen Zahlen <InlineMath math="x" />, die zwei Bedingungen zugleich erfüllen: **Ausreißer für Klasse B, aber kein Ausreißer für Klasse A**. Jede Klasse hat ihre eigenen Ausreißergrenzen, berechnet aus ihrem Interquartilsabstand <InlineMath math="Q_3-Q_1" />. Achte auch auf die Ungleichheitszeichen: Ein Ausreißer muss **kleiner als** die untere oder **größer als** die obere Grenze sein. Ein Wert genau auf einer Grenze ist also kein Ausreißer.
+# Gegeben
 
-# Ausreißergrenzen beider Klassen
+Ein Wert ist ein Ausreißer für eine Klasse, wenn er außerhalb der folgenden Grenzen liegt, mit strengem **kleiner als** und **größer als**.
+
+<BlockMath math="x<Q_1-1{,}5\,(Q_3-Q_1)\quad\text{oder}\quad x>Q_3+1{,}5\,(Q_3-Q_1)" />
+
+Klasse A hat <InlineMath math="Q_1=56" /> und <InlineMath math="Q_3=82" />, Klasse B hat <InlineMath math="Q_1=62" /> und <InlineMath math="Q_3=76" />. Die ganze Zahl <InlineMath math="x" /> von <InlineMath math="0" /> bis <InlineMath math="100" /> soll ein Ausreißer für Klasse B sein, aber keiner für Klasse A.
+
+# Gesucht
+
+Alle möglichen Werte von <InlineMath math="x" />.
+
+# Lösung
+
+> Ein strenges kleiner als heißt, dass ein Wert genau auf der Grenze kein Ausreißer ist, also prüfe die Enden jedes Bereichs einzeln.
+
+Jede Klasse hat ihre eigenen Ausreißergrenzen, berechnet aus ihrem Interquartilsabstand. **Bestimme die Grenzen beider Klassen und schneide dann den Ausreißerbereich von Klasse B mit dem Nicht-Ausreißerbereich von Klasse A**. Denk daran, dass ein Wert genau auf einer Grenze kein Ausreißer ist.
+
+## Ausreißergrenzen beider Klassen
 
 Bestimme für jede Klasse den Interquartilsabstand, **multipliziere ihn mit <InlineMath math="1{,}5" />**, ziehe das Ergebnis von <InlineMath math="Q_1" /> ab und addiere es zu <InlineMath math="Q_3" />.
 
@@ -11,7 +27,7 @@ Bestimme für jede Klasse den Interquartilsabstand, **multipliziere ihn mit <Inl
 &\quad\ \text{untere Grenze }62-21=41,\quad\text{obere Grenze }76+21=97
 \end{aligned}" />
 
-# Werte für beide Bedingungen
+## Werte für beide Bedingungen
 
 Für Klasse B ist <InlineMath math="x" /> ein Ausreißer, wenn <InlineMath math="x<41" /> oder <InlineMath math="x>97" /> gilt. Da <InlineMath math="x" /> eine ganze Zahl von <InlineMath math="0" /> bis <InlineMath math="100" /> ist, heißt das <InlineMath math="0\le x\le40" /> oder <InlineMath math="98\le x\le100" />.
 
@@ -65,11 +81,13 @@ Markiere die Punktzahlen <InlineMath math="0" /> bis <InlineMath math="100" /> i
 
 Prüfe die Ränder: <InlineMath math="x=17" /> ist nicht kleiner als <InlineMath math="17" />, also kein Ausreißer für A, während <InlineMath math="17<41" /> den Wert zum Ausreißer für B macht. Die Werte <InlineMath math="x=41" /> und <InlineMath math="x=97" /> liegen genau auf den Grenzen von Klasse B und sind deshalb keine Ausreißer für B.
 
-# Warum die anderen Antworten falsch sind
+## Fallen bei Grenzzeichen und den Rollen der Klassen
 
 - <InlineMath math="18\le x\le41" /> oder <InlineMath math="97\le x\le100" /> zählt Werte genau auf einer Grenze als Ausreißer. Die Definition sagt **kleiner als** und **größer als**, nicht „kleiner oder gleich“.
 - <InlineMath math="0\le x\le40" /> oder <InlineMath math="98\le x\le100" /> prüft nur Klasse B. Die Werte <InlineMath math="0" /> bis <InlineMath math="16" /> sind auch für Klasse A Ausreißer und fallen deshalb weg.
 - <InlineMath math="30\le x\le47" /> oder <InlineMath math="91\le x\le100" /> vergisst, den Interquartilsabstand mit <InlineMath math="1{,}5" /> zu multiplizieren.
 - „Kein Wert passt“ entsteht, wenn du die Klassen vertauschst und Ausreißer für A suchst, die für B keine sind. Jeder Wert unter <InlineMath math="17" /> liegt auch unter <InlineMath math="41" />, diese Menge ist also wirklich leer, aber danach ist nicht gefragt.
 
-Möglich sind also genau die Werte <InlineMath math="17\le x\le40" /> oder <InlineMath math="98\le x\le100" />.
+# Antwort
+
+**Möglich sind genau die Werte <InlineMath math="17\le x\le40" /> oder <InlineMath math="98\le x\le100" />**, also die Werte außerhalb der Grenzen von Klasse B, die noch innerhalb der Grenzen von Klasse A liegen.

@@ -1,8 +1,22 @@
-# Die Energie im September
+# Gegeben
 
-Gesucht ist der kleinste Preis für exportierten Strom, bei dem die Septemberrechnung nur noch aus der Grundgebühr besteht. Das heißt: **Die Gutschrift muss die gesamten Importkosten decken**. Die Gutschrift kann die Grundgebühr nicht senken, also gehört die Grundgebühr nicht zu dem, was gedeckt werden muss.
+Der Exportpreis ändert sich auf <InlineMath math="\text{Rp}b" /> je kWh, die übrigen Regeln bleiben gleich. Der September hat <InlineMath math="20" /> sonnige und <InlineMath math="10" /> bewölkte Tage. Die Anlage erzeugt <InlineMath math="14\text{ kWh}" /> an einem sonnigen und <InlineMath math="2\text{ kWh}" /> an einem bewölkten Tag, der Verbrauch am Tag und in der Nacht beträgt jeweils <InlineMath math="4\text{ kWh}" />.
 
-Rechne zuerst die Energie pro Tag aus, denn Import und Export werden täglich erfasst. Ein sonniger Tag exportiert <InlineMath math="14-4=10\text{ kWh}" /> und importiert <InlineMath math="4\text{ kWh}" /> für die Nacht. Ein bewölkter Tag exportiert nichts und importiert <InlineMath math="(4-2)+4=6\text{ kWh}" />, weil beim Tagesverbrauch noch <InlineMath math="2\text{ kWh}" /> fehlen.
+Die Grundgebühr beträgt <InlineMath math="\text{Rp}30{.}000" />, Import kostet <InlineMath math="\text{Rp}1{.}500" /> je kWh. **Die Gutschrift senkt nur die Importkosten desselben Monats**.
+
+# Gesucht
+
+Der kleinste Wert von <InlineMath math="b" />, bei dem die Septemberrechnung nur aus der Grundgebühr besteht.
+
+# Lösung
+
+> Die Rechnung sinkt nicht weiter, sobald die Gutschrift die Importkosten deckt, also ist der kleinste Exportpreis die Stelle, an der Gutschrift und Importkosten genau gleich sind.
+
+Stell dir die Exportgutschrift als Wasser vor, das einen Eimer mit den Importkosten füllt. Die Grundgebühr steht in einem anderen Eimer, den die Gutschrift nie füllen kann, also muss das Wasser nur den Importeimer füllen. **Finde den Exportpreis, bei dem die Septembergutschrift diesen Importeimer genau füllt**.
+
+## Die Energie im September
+
+Rechne zuerst die Energie pro Tag aus, denn Import und Export werden täglich erfasst. Ein sonniger Tag exportiert seinen Tagesüberschuss von <InlineMath math="10\text{ kWh}" /> und importiert <InlineMath math="4\text{ kWh}" /> für die Nacht. **Ein bewölkter Tag exportiert nichts und importiert <InlineMath math="6\text{ kWh}" />**, nämlich die Tageslücke von <InlineMath math="2\text{ kWh}" /> plus den Nachtverbrauch von <InlineMath math="4\text{ kWh}" />.
 
 Der September hat <InlineMath math="20" /> sonnige und <InlineMath math="10" /> bewölkte Tage:
 
@@ -12,7 +26,7 @@ Der September hat <InlineMath math="20" /> sonnige und <InlineMath math="10" /> 
 \text{Importkosten}&=140\cdot1{.}500=210{.}000
 \end{aligned}" />
 
-# Wann die Rechnung nur die Grundgebühr ist
+## Wann die Rechnung nur die Grundgebühr ist
 
 Bei einem Preis von <InlineMath math="\text{Rp}b" /> pro exportierter kWh beträgt die Gutschrift <InlineMath math="200b" /> Rupiah. Die Rechnung sinkt genau dann auf die Grundgebühr, wenn die Gutschrift **mindestens so groß wie** die Importkosten ist. Ist sie größer, verfällt der Rest, und die Rechnung sinkt nicht weiter.
 
@@ -25,9 +39,9 @@ Zeichne die Septemberrechnung als Funktion des Exportpreises <InlineMath math="b
 
 <MathVisual
   title={<>Septemberrechnung nach Exportpreis</>}
-  description={<>Die waagerechte Achse ist der Exportpreis <InlineMath math="b" /> in Rupiah pro kWh, die senkrechte Achse die Septemberrechnung in tausend Rupiah. Für <InlineMath math="b\le1{.}050" /> beträgt die Rechnung <InlineMath math="30+210-0{,}2b" /> tausend Rupiah und fällt geradlinig. Der Graph erreicht die Grundgebühr <InlineMath math="30" /> bei <InlineMath math="b=1{.}050" /> und bleibt danach waagerecht. Beim jetzigen Preis <InlineMath math="b=800" /> beträgt die Rechnung <InlineMath math="80" /> tausend Rupiah.</>}
+  description={<>Die waagerechte Achse ist der Exportpreis <InlineMath math="b" /> in Rupiah pro kWh, die senkrechte Achse die Septemberrechnung in Rupiah. Für <InlineMath math="b\le1{.}050" /> beträgt die Rechnung <InlineMath math="240{.}000-200b" /> Rupiah und fällt geradlinig. Der Graph erreicht die Grundgebühr <InlineMath math="30{.}000" /> bei <InlineMath math="b=1{.}050" /> und bleibt danach waagerecht. Beim jetzigen Preis <InlineMath math="b=800" /> beträgt die Rechnung <InlineMath math="80{.}000" /> Rupiah.</>}
   labels={{
-    corner: <InlineMath math="(1{.}050,\ 30)" />,
+    corner: <InlineMath math="(1{.}050,\ 30{.}000)" />,
     now: <>jetzt: <InlineMath math="b=800" /></>,
     fixed: <>Grundgebühr</>,
   }}
@@ -36,30 +50,37 @@ Zeichne die Septemberrechnung als Funktion des Exportpreises <InlineMath math="b
     frame: {
       kind: "cartesian",
       x: { min: -60, max: 1460 },
-      y: { min: -15, max: 265 },
+      y: { min: -15000, max: 265000 },
     },
     view: { kind: "fit", padding: 0.1 },
     objects: [
-      { id: "falling", kind: "function", appearance: "primary", formula: "240 - 0.2x", domain: { min: 0, max: 1050 } },
-      { id: "fixed", kind: "function", appearance: "answer", formula: "30", domain: { min: 1050, max: 1400 } },
-      { id: "corner", kind: "point", appearance: "answer", at: { x: 1050, y: 30 } },
-      { id: "now", kind: "point", appearance: "secondary", at: { x: 800, y: 80 } },
+      { id: "falling", kind: "function", appearance: "primary", formula: "240000 - 200x", domain: { min: 0, max: 1050 } },
+      { id: "fixed", kind: "function", appearance: "answer", formula: "30000", domain: { min: 1050, max: 1400 } },
+      { id: "corner", kind: "point", appearance: "answer", at: { x: 1050, y: 30000 } },
+      { id: "now", kind: "point", appearance: "secondary", at: { x: 800, y: 80000 } },
     ],
     labels: [
-      { key: "corner", objectId: "corner", at: { x: 1050, y: 30 }, placement: "below" },
-      { key: "now", objectId: "now", at: { x: 800, y: 80 }, placement: "above-right" },
-      { key: "fixed", objectId: "fixed", at: { x: 1300, y: 30 }, placement: "above" },
+      { key: "corner", objectId: "corner", at: { x: 1050, y: 30000 }, placement: "below" },
+      { key: "now", objectId: "now", at: { x: 800, y: 80000 }, placement: "above-right" },
+      { key: "fixed", objectId: "fixed", at: { x: 1300, y: 30000 }, placement: "above" },
     ],
   }}
 />
 
-Probe mit <InlineMath math="b=1{.}050" />: Die Gutschrift ist <InlineMath math="200\cdot1{.}050=210{.}000" />, genau die Importkosten, also beträgt die Rechnung <InlineMath math="\text{Rp}30{.}000" />. Beim heutigen Preis von <InlineMath math="\text{Rp}800" /> liegt sie noch bei <InlineMath math="30{.}000+210{.}000-160{.}000=80{.}000" />.
+Probe mit <InlineMath math="b=1{.}050" />. Die Gutschrift entspricht genau den Importkosten, also besteht die Rechnung nur aus der Grundgebühr. **Beim heutigen Preis von <InlineMath math="\text{Rp}800" /> liegt die Rechnung noch bei <InlineMath math="\text{Rp}80{.}000" />**.
 
-Der kleinste Wert von <InlineMath math="b" /> ist also <InlineMath math="\text{Rp}1{.}050" /> pro kWh.
+<BlockMath math="\begin{aligned}
+200\cdot1{.}050&=210{.}000 \\
+30{.}000+210{.}000-200\cdot800&=80{.}000
+\end{aligned}" />
 
-# Warum die anderen Antworten falsch sind
+## Fallen bei den zu deckenden Kosten
 
 - <InlineMath math="\text{Rp}600" /> prüft nur einen sonnigen Tag: <InlineMath math="10b\ge4\cdot1{.}500" />. **Auch bewölkte Tage haben Importkosten**, und die Gutschrift muss sie decken.
 - <InlineMath math="\text{Rp}900" /> vergisst, dass ein bewölkter Tag seine Lücke von <InlineMath math="2\text{ kWh}" /> am Tag importiert. Dann zählt der Import nur <InlineMath math="30\cdot4=120\text{ kWh}" />.
 - <InlineMath math="\text{Rp}1{.}000" /> addiert zuerst die Monatserzeugung (<InlineMath math="300\text{ kWh}" />) und behandelt <InlineMath math="300-120=180\text{ kWh}" /> als Export. Der Überschuss sonniger Tage kann aber die Lücke bewölkter Tage nicht füllen.
 - <InlineMath math="\text{Rp}1{.}200" /> lässt die Gutschrift auch die Grundgebühr decken: <InlineMath math="200b\ge240{.}000" />. Laut Regel senkt die Gutschrift nur die Importkosten.
+
+# Antwort
+
+**Der kleinste Wert von <InlineMath math="b" /> ist <InlineMath math="\text{Rp}1{.}050" /> je kWh**, denn bei diesem Preis deckt die Gutschrift aus <InlineMath math="200\text{ kWh}" /> Export genau die Importkosten von <InlineMath math="\text{Rp}210{.}000" />.

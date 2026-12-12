@@ -1,8 +1,20 @@
-# Area as a quadratic function
+# Given
 
-The question asks for the largest area of the pen. Two details are easy to miss: **the gate gap saves wire**, and the side along the wall **can't be longer than <InlineMath math="20\text{ m}" />**.
+A rectangular pen sits against a straight wall <InlineMath math="20\text{ m}" /> long, so the side on the wall needs no fence and **can't be longer than the wall**. The other three sides use all <InlineMath math="46\text{ m}" /> of wire, except for a <InlineMath math="2\text{ m}" /> gate gap on the side parallel to the wall.
 
-Let each side perpendicular to the wall be <InlineMath math="x" /> metres and the side parallel to the wall be <InlineMath math="y" /> metres. Wire goes on both <InlineMath math="x" /> sides and on the <InlineMath math="y" /> side except for the <InlineMath math="2\text{ m}" /> gap:
+# Asked
+
+The largest possible area of the pen.
+
+# Solution
+
+> The vertex of a parabola is only the answer if it satisfies the conditions, so check the allowed region before you use the vertex.
+
+Two details are easy to miss here. **The gate gap saves wire**, and the side along the wall can't be longer than <InlineMath math="20\text{ m}" />. Build the area as a function of one variable, then check whether its vertex still lies in the allowed region.
+
+## Area as a quadratic function
+
+Let each side perpendicular to the wall be <InlineMath math="x" /> metres and the side parallel to the wall be <InlineMath math="y" /> metres. Wire goes on both <InlineMath math="x" /> sides and on the <InlineMath math="y" /> side **except for the <InlineMath math="2\text{ m}" /> gap**:
 
 <BlockMath math="\begin{aligned}
 2x+(y-2)&=46 \\
@@ -10,9 +22,9 @@ y&=48-2x \\
 L(x)&=x(48-2x)=-2x^2+48x=-2(x-12)^2+288
 \end{aligned}" />
 
-# The vertex isn't allowed
+## The vertex is off limits
 
-The last form shows the vertex at <InlineMath math="x=12" /> with area <InlineMath math="288" />. But for <InlineMath math="x=12" /> the side along the wall is <InlineMath math="y=48-24=24\text{ m}" />, longer than the wall. So that vertex **doesn't meet the condition**.
+The last form shows the vertex at <InlineMath math="x=12" /> with area <InlineMath math="288" />. But for <InlineMath math="x=12" /> the side along the wall is <InlineMath math="24\text{ m}" />, longer than the wall. So that vertex **doesn't meet the condition**.
 
 The wall limits the values of <InlineMath math="x" />:
 
@@ -58,13 +70,20 @@ Draw <InlineMath math="L(x)" /> and mark the part that satisfies the wall condit
   }}
 />
 
-Check: the wire used is <InlineMath math="2\cdot14+(20-2)=46\text{ m}" />, and the <InlineMath math="20\text{ m}" /> side fits the wall exactly. For comparison, <InlineMath math="x=15" /> gives <InlineMath math="15\cdot18=270" />, which is smaller.
+Check with <InlineMath math="x=14" />. **The wire comes to exactly <InlineMath math="46\text{ m}" /> and the <InlineMath math="20\text{ m}" /> side fits the wall exactly**, while <InlineMath math="x=15" /> gives a smaller area for comparison.
 
-So the largest area of the pen is <InlineMath math="280\text{ m}^2" />.
+<BlockMath math="\begin{aligned}
+2\cdot14+(20-2)&=46 \\
+15\cdot18&=270<280
+\end{aligned}" />
 
-# Why the other options are wrong
+## Traps with the vertex and the gate gap
 
 - <InlineMath math="288\text{ m}^2" /> is the area at the vertex. Its size is <InlineMath math="12\times24" />, but **a <InlineMath math="24\text{ m}" /> side doesn't fit along a <InlineMath math="20\text{ m}" /> wall**.
 - <InlineMath math="264.5\text{ m}^2" /> forgets the gate gap and the wall limit. From <InlineMath math="2x+y=46" /> the vertex is <InlineMath math="11.5\times23" />.
 - <InlineMath math="260\text{ m}^2" /> uses the wall limit but forgets the gap. From <InlineMath math="2x+20=46" /> you get <InlineMath math="x=13" />, so the area is <InlineMath math="13\cdot20" />.
 - <InlineMath math="252\text{ m}^2" /> takes the gap off the side length, so the side along the wall becomes <InlineMath math="18\text{ m}" />. The gap reduces the wire you need, not the length of the pen's side.
+
+# Answer
+
+**The largest area of the pen is <InlineMath math="280\text{ m}^2" />**, reached when each side perpendicular to the wall is <InlineMath math="14\text{ m}" /> and the side parallel to the wall is exactly <InlineMath math="20\text{ m}" />.
