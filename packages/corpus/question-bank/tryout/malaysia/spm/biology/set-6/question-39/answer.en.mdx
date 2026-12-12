@@ -1,11 +1,26 @@
-# Compare each zone with its own threshold
+# Given
 
-Each antibiotic has its own threshold, because antibiotics **spread through agar at different speeds**. A zone means something only when it is set against the value for that antibiotic.
+Bacteria from a patient are spread evenly over an agar plate, and **paper discs <InlineMath math="6\text{ mm}" /> across, each soaked in an antibiotic**, are placed on it. After a day the bacteria grow everywhere except in a clear zone around some discs, and **the bacteria count as sensitive only if the zone reaches the threshold**.
 
-<MathContainer>
-<BlockMath math="\text{penicillin}: 6<20,\qquad \text{tetracycline}: 24\geq19,\qquad \text{streptomycin}: 15\geq15" />
-<BlockMath math="\text{area}\propto\text{diameter}^2:\quad \left(\frac{24}{12}\right)^2=4,\qquad \frac{24^2-6^2}{6^2}=\frac{540}{36}=15" />
-</MathContainer>
+| Antibiotic | Diameter of clear zone, including the disc (mm) | Smallest zone for a sensitive result (mm) |
+| --- | --- | --- |
+| Penicillin | <InlineMath math="6" /> | <InlineMath math="20" /> |
+| Tetracycline | <InlineMath math="24" /> | <InlineMath math="19" /> |
+| Streptomycin | <InlineMath math="15" /> | <InlineMath math="15" /> |
+
+# Asked
+
+Which of the four statements are correct.
+
+# Solution
+
+Two runners on different tracks cannot be compared by distance alone if one track is softer than the other. **Each antibiotic spreads through agar at its own speed**, so a zone means something only when it is set against the threshold for that antibiotic.
+
+> Compare each zone with its own threshold, not with the other zones. Area grows with the square of the diameter, so doubling a zone gives four times the area.
+
+## Zones against their thresholds
+
+The chart shows the clear zone around each antibiotic disc.
 
 <Chart
   title={<>Clear Zone Around Each Antibiotic Disc</>}
@@ -18,15 +33,29 @@ Each antibiotic has its own threshold, because antibiotics **spread through agar
   description={<>Penicillin gives no clear zone beyond the <InlineMath math="6" /> mm disc. Tetracycline clears <InlineMath math="24" /> mm and streptomycin <InlineMath math="15" /> mm.</>}
 />
 
-- I: area grows with the square of the diameter, so the whole <InlineMath math="24\text{ mm}" /> zone has <InlineMath math="16" /> times the area of the <InlineMath math="6\text{ mm}" /> disc. Taking away the disc leaves <InlineMath math="15" /> times its area of clear agar. Penicillin, by contrast, clears nothing beyond its disc, so the bacteria resist it. Statement I is correct.
-- II: tetracycline clears <InlineMath math="24\text{ mm}" />, comfortably above its threshold of <InlineMath math="19" />, while streptomycin only just reaches its threshold. Statement II is correct.
-- III: area depends on the square of the diameter, so doubling the diameter gives **four** times the area. Statement III is wrong.
-- IV: a small molecule may spread far through agar without being more effective in the body. That is why each antibiotic has its own threshold. Statement IV is wrong.
+Penicillin clears nothing beyond its disc, while **tetracycline clears <InlineMath math="24\text{ mm}" />, well above its threshold of <InlineMath math="19" />**, and streptomycin only just reaches <InlineMath math="15" />. So tetracycline is the antibiotic the bacteria are most clearly sensitive to, and statement II is correct.
 
-So statements I and II are correct.
+## Areas of the clear zones
 
-# Why the other options are wrong
+Area grows with **the square of the diameter**, so compare squares and take away the area of the disc where needed.
+
+<BlockMath math="\begin{aligned}
+\text{clear area around tetracycline} &= \frac{24^2 - 6^2}{6^2} = \frac{540}{36} = 15\\
+\text{24 mm zone against 12 mm zone} &= \left(\frac{24}{12}\right)^2 = 4
+\end{aligned}" />
+
+The clear area around tetracycline is <InlineMath math="15" /> times the disc, so statement I is correct, but doubling the diameter gives four times the area, so statement III is wrong.
+
+## Zone width and power
+
+A small molecule may spread far through agar without being more effective in the body, which is why **each antibiotic has its own threshold**. Statement IV is wrong.
+
+## Choices that compare zones without thresholds
 
 - I, II and III only accepts III, **scaling area with the diameter instead of its square**.
-- II and IV only rejects I, **missing that the disc's own area must be taken away**, and ranks antibiotics by zone width alone.
+- II and IV only rejects I, **missing that the area of the disc must be taken away**, and ranks antibiotics by zone width alone.
 - I and IV only rejects II and **ignores the different thresholds**.
+
+# Answer
+
+**Statements I and II are correct**: the clear area around tetracycline is <InlineMath math="15" /> times the area of the disc, and the bacteria are most clearly sensitive to tetracycline.

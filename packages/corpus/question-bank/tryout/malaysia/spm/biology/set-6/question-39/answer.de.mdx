@@ -1,11 +1,26 @@
-# Jeden Hof mit seinem eigenen Grenzwert vergleichen
+# Gegeben
 
-Jedes Antibiotikum hat seinen eigenen Grenzwert, weil Antibiotika **sich unterschiedlich schnell im Agar ausbreiten**. Ein Hof sagt erst etwas aus, wenn er mit dem Wert für dieses Antibiotikum verglichen wird.
+Bakterien eines Patienten werden gleichmäßig auf einer Agarplatte verteilt, und **Papierscheiben mit <InlineMath math="6\text{ mm}" /> Durchmesser, jede mit einem Antibiotikum getränkt**, werden daraufgelegt. Nach einem Tag wachsen die Bakterien überall außer in einem klaren Hof um manche Scheiben, und **die Bakterien gelten nur als empfindlich, wenn der Hof den Grenzwert erreicht**.
 
-<MathContainer>
-<BlockMath math="\text{Penicillin}: 6<20,\qquad \text{Tetracyclin}: 24\geq19,\qquad \text{Streptomycin}: 15\geq15" />
-<BlockMath math="\text{Fläche}\propto\text{Durchmesser}^2:\quad \left(\frac{24}{12}\right)^2=4,\qquad \frac{24^2-6^2}{6^2}=\frac{540}{36}=15" />
-</MathContainer>
+| Antibiotikum | Durchmesser des klaren Hofs mit Scheibe (mm) | Kleinster Hof für ein empfindliches Ergebnis (mm) |
+| --- | --- | --- |
+| Penicillin | <InlineMath math="6" /> | <InlineMath math="20" /> |
+| Tetracyclin | <InlineMath math="24" /> | <InlineMath math="19" /> |
+| Streptomycin | <InlineMath math="15" /> | <InlineMath math="15" /> |
+
+# Gesucht
+
+Welche der vier Aussagen richtig sind.
+
+# Lösung
+
+Zwei Läufer auf verschiedenen Bahnen lassen sich nicht allein nach der Strecke vergleichen, wenn eine Bahn weicher ist. **Jedes Antibiotikum breitet sich mit eigener Geschwindigkeit im Agar aus**, also sagt ein Hof erst etwas aus, wenn er mit dem Grenzwert für dieses Antibiotikum verglichen wird.
+
+> Vergleiche jeden Hof mit seinem eigenen Grenzwert, nicht mit den anderen Höfen. Die Fläche wächst mit dem Quadrat des Durchmessers, ein doppelt so breiter Hof hat also die vierfache Fläche.
+
+## Höfe gegen ihre Grenzwerte
+
+Das Diagramm zeigt den klaren Hof um jede Antibiotikascheibe.
 
 <Chart
   title={<>Hemmhof um jedes Antibiotikaplättchen</>}
@@ -18,15 +33,29 @@ Jedes Antibiotikum hat seinen eigenen Grenzwert, weil Antibiotika **sich untersc
   description={<>Penicillin bildet keinen Hof über das <InlineMath math="6" />-mm-Plättchen hinaus. Tetracyclin klärt <InlineMath math="24" /> mm, Streptomycin <InlineMath math="15" /> mm.</>}
 />
 
-- I: Die Fläche wächst mit dem Quadrat des Durchmessers, der ganze <InlineMath math="24\text{ mm}" />-Hof hat also die <InlineMath math="16" />-fache Fläche des <InlineMath math="6\text{ mm}" />-Plättchens. Ohne das Plättchen bleiben <InlineMath math="15" /> Plättchenflächen klarer Agar. Penicillin dagegen klärt nichts über sein Plättchen hinaus, die Bakterien sind also resistent. Aussage I stimmt.
-- II: Tetracyclin klärt <InlineMath math="24\text{ mm}" />, deutlich über seinem Grenzwert von <InlineMath math="19" />, Streptomycin erreicht seinen gerade eben. Aussage II stimmt.
-- III: Die Fläche hängt vom Quadrat des Durchmessers ab, doppelter Durchmesser ergibt also die **vierfache** Fläche. Aussage III ist falsch.
-- IV: Ein kleines Molekül kann sich im Agar weit ausbreiten, ohne im Körper wirksamer zu sein. Deshalb hat jedes Antibiotikum seinen eigenen Grenzwert. Aussage IV ist falsch.
+Penicillin klärt nichts über die Scheibe hinaus, **Tetracyclin klärt <InlineMath math="24\text{ mm}" />, deutlich über seinem Grenzwert von <InlineMath math="19" />**, und Streptomycin erreicht gerade <InlineMath math="15" />. Am deutlichsten empfindlich sind die Bakterien also gegen Tetracyclin, und Aussage II ist richtig.
 
-Richtig sind also die Aussagen I und II.
+## Flächen der klaren Höfe
 
-# Warum die anderen Antworten falsch sind
+Die Fläche wächst mit **dem Quadrat des Durchmessers**, also vergleiche Quadrate und ziehe die Fläche der Scheibe ab, wo nötig.
 
-- Nur I, II und III akzeptiert III und **skaliert die Fläche mit dem Durchmesser statt mit seinem Quadrat**.
-- Nur II und IV verwirft I, **übersieht, dass die Fläche des Plättchens abzuziehen ist**, und bewertet Antibiotika allein nach der Hofbreite.
+<BlockMath math="\begin{aligned}
+\text{klare Fläche um Tetracyclin} &= \frac{24^2 - 6^2}{6^2} = \frac{540}{36} = 15\\
+\text{Hof mit 24 mm gegen 12 mm} &= \left(\frac{24}{12}\right)^2 = 4
+\end{aligned}" />
+
+Die klare Fläche um Tetracyclin ist <InlineMath math="15" />-mal so groß wie die Scheibe, also ist Aussage I richtig, doch der doppelte Durchmesser ergibt die vierfache Fläche, also ist Aussage III falsch.
+
+## Hofbreite und Wirksamkeit
+
+Ein kleines Molekül kann sich weit im Agar ausbreiten, ohne im Körper wirksamer zu sein, deshalb **hat jedes Antibiotikum seinen eigenen Grenzwert**. Aussage IV ist falsch.
+
+## Antworten ohne Grenzwerte
+
+- Nur I, II und III nimmt III an und **skaliert die Fläche mit dem Durchmesser statt mit seinem Quadrat**.
+- Nur II und IV verwirft I, **übersieht, dass die Fläche der Scheibe abzuziehen ist**, und ordnet Antibiotika nur nach der Hofbreite.
 - Nur I und IV verwirft II und **übergeht die unterschiedlichen Grenzwerte**.
+
+# Antwort
+
+**Die Aussagen I und II sind richtig**: Die klare Fläche um Tetracyclin ist <InlineMath math="15" />-mal so groß wie die Scheibe, und die Bakterien sind am deutlichsten empfindlich gegen Tetracyclin.
