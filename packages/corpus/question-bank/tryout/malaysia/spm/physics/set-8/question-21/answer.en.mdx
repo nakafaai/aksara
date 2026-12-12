@@ -1,6 +1,26 @@
-# Part of the push presses into the ramp
+# Given
 
-Push a heavy suitcase up a sloping driveway with your arms level, and you feel some of your effort squash it against the ground instead of moving it uphill. The worker's horizontal push <InlineMath math="P" /> splits the same way. The part <InlineMath math="P\cos30^\circ" /> acts up the ramp, and the part <InlineMath math="P\sin30^\circ" /> presses the crate into the ramp. So the normal force is <InlineMath math="mg\cos30^\circ+P\sin30^\circ" />, not just <InlineMath math="433\text{ N}" />, and friction is <InlineMath math="0.40" /> times that. At a steady speed the forces along the ramp balance. **The push that keeps the crate sliding steadily up is <InlineMath math="635\text{ N}" />**.
+A worker pushes a <InlineMath math="50\text{ kg}" /> crate up a ramp inclined at <InlineMath math="30^\circ" /> with a **horizontal push**, and the crate moves at a steady speed. Friction is **<InlineMath math="0.40" /> times the normal force** whenever the crate slides or is about to slide. Take <InlineMath math="g=10\text{ m s}^{-2}" />, <InlineMath math="\sin30^\circ=0.500" /> and <InlineMath math="\cos30^\circ=0.866" />.
+
+# Asked
+
+The horizontal push for steady motion up the ramp, the friction force while the crate moves, and the ramp angle above which no horizontal push can move the crate up.
+
+# Solution
+
+Push a heavy suitcase up a sloping driveway with your arms level, and you feel some of your effort **squash it against the ground** instead of moving it uphill. The worker's horizontal push splits the same way, and the part pressing into the ramp makes friction larger.
+
+> A push that is not parallel to the ramp changes the normal force as well as the drive up the ramp. Friction follows the normal force, so it grows with such a push.
+
+## Splitting the horizontal push
+
+The part <InlineMath math="P\cos30^\circ" /> acts up the ramp, and the part <InlineMath math="P\sin30^\circ" /> **presses the crate into the ramp**, so the normal force is
+
+<BlockMath math="N=mg\cos30^\circ+P\sin30^\circ=433+0.500P" />
+
+## The push and the friction
+
+At a steady speed **the forces along the ramp balance**, with friction equal to <InlineMath math="0.40" /> of this larger normal force:
 
 <BlockMath math="\begin{aligned}
 P\cos30^\circ&=mg\sin30^\circ+0.40\,(mg\cos30^\circ+P\sin30^\circ)\\
@@ -8,15 +28,19 @@ P\cos30^\circ&=mg\sin30^\circ+0.40\,(mg\cos30^\circ+P\sin30^\circ)\\
 f&=0.40\,(433+0.500\times635)=0.40\times751=300\text{ N}
 \end{aligned}" />
 
-Leaving the normal force at <InlineMath math="mg\cos30^\circ" /> gives only <InlineMath math="489\text{ N}" />, because it forgets that the push itself makes the crate rub harder. Turning <InlineMath math="P\sin30^\circ" /> the other way, as if the push lifted the crate off the ramp, gives <InlineMath math="397\text{ N}" />.
+The push adds about <InlineMath math="318\text{ N}" /> to the <InlineMath math="433\text{ N}" /> that the weight presses into the ramp. Friction of <InlineMath math="300\text{ N}" /> is therefore far more than the <InlineMath math="173\text{ N}" /> the crate would feel under a push parallel to the ramp.
 
-# Friction grows with the push
+## When pushing harder stops helping
 
-Press a book onto a table with your palm and it gets much harder to slide. Here the push adds <InlineMath math="0.500\times635=318\text{ N}" /> to the <InlineMath math="433\text{ N}" /> that the crate's weight already presses into the ramp, so the normal force is <InlineMath math="751\text{ N}" />. **Friction on the moving crate is <InlineMath math="0.40\times751=300\text{ N}" />**. That is far more than the <InlineMath math="173\text{ N}" /> the crate would feel if the worker pushed parallel to the ramp.
+Each extra newton of push gives <InlineMath math="\cos\theta" /> newton of drive up the ramp but adds <InlineMath math="0.40\sin\theta" /> newton of friction against it. Once the two are equal, **a bigger push gains nothing**:
 
-# When pushing harder stops helping
+<BlockMath math="\begin{aligned}
+\cos\theta &= 0.40\sin\theta\\
+\tan\theta &= \frac{1}{0.40}=2.5\\
+\theta &= 68.2^\circ
+\end{aligned}" />
 
-Push a toy car straight down onto the floor and it never rolls, however hard you press. On a steeper ramp, a horizontal push points more into the ramp and less along it. Each extra newton of push gives <InlineMath math="\cos\theta" /> newton of drive up the ramp but adds <InlineMath math="0.40\sin\theta" /> newton of friction against it. Once <InlineMath math="0.40\sin\theta" /> catches up with <InlineMath math="\cos\theta" />, a bigger push gains nothing, and that happens when <InlineMath math="\tan\theta=1/0.40=2.5" />. **Above <InlineMath math="68.2^\circ" />, no horizontal push can move the crate up the ramp**. The angle <InlineMath math="21.8^\circ" />, from <InlineMath math="\tan\theta=0.40" />, is a different limit. It is the slope at which the crate would start to slide down by itself with no push at all.
+The chart below shows the push needed as the ramp gets steeper. Compare the horizontal push with a push along the ramp, especially beyond <InlineMath math="50^\circ" />.
 
 <Chart
   title={<>Push needed as the ramp gets steeper</>}
@@ -28,3 +52,15 @@ Push a toy car straight down onto the floor and it never rolls, however hard you
   ]}
   valueLabel="Push (N)"
 />
+
+The horizontal push climbs ever faster and would have to be endless near <InlineMath math="68.2^\circ" />, while **a push along the ramp stays modest**. Above that angle no horizontal push can move the crate up.
+
+## Where the wrong pushes and angles come from
+
+- <InlineMath math="489\text{ N}" /> with <InlineMath math="173\text{ N}" /> leaves the normal force at <InlineMath math="mg\cos30^\circ" /> and forgets that **the push itself presses the crate into the ramp**.
+- <InlineMath math="397\text{ N}" /> with <InlineMath math="93.8\text{ N}" /> turns <InlineMath math="P\sin30^\circ" /> the other way, as if the push lifted the crate off the ramp.
+- <InlineMath math="21.8^\circ" /> comes from a tangent of <InlineMath math="0.40" />, the slope at which the crate would slide down by itself with no push.
+
+# Answer
+
+The crate needs **a horizontal push of <InlineMath math="635\text{ N}" />, friction on it is <InlineMath math="300\text{ N}" />, and above <InlineMath math="68.2^\circ" /> no horizontal push can move it up the ramp**.
