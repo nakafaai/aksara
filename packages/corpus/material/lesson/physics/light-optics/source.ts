@@ -11,7 +11,13 @@ const lesson: LessonModule = {
     de: "licht-und-optik",
     ms: "cahaya-dan-optik",
   },
-  sections: ["refraction-lens"],
+  sections: [
+    "refraction",
+    "total-internal-reflection",
+    "lenses",
+    "optical-instruments",
+    "mirrors",
+  ],
   slug: "light-optics",
   translations: {
     en: {

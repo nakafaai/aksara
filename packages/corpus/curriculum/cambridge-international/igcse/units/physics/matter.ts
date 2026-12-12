@@ -83,6 +83,7 @@ export const igcseWavesUnit = unitNode({
         { code: "3.2.1 Reflection of light", ...physicsSyllabus },
         { code: "3.2.2 Refraction of light", ...physicsSyllabus },
         { code: "3.2.3 Thin lenses", ...physicsSyllabus },
+        { code: "3.2.4 Dispersion of light", ...physicsSyllabus },
       ],
     }),
   ],
