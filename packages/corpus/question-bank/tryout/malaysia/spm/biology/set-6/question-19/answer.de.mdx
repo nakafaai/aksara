@@ -1,8 +1,34 @@
-# Frauenjahre zählen und dann auf hundert hochrechnen
+# Gegeben
 
-Eine Studie mit vielen Frauen über wenige Jahre und eine mit weniger Frauen über längere Zeit lassen sich nur **je Nutzungseinheit** vergleichen. Frauen mal Jahre ergibt die Frauenjahre, dann werden die Schwangerschaften je <InlineMath math="100" /> Frauenjahre bestimmt.
+**Der Pearl-Index zählt die Schwangerschaften je <InlineMath math="100" /> Frauenjahre Anwendung**, wobei eine Frau, die eine Methode ein Jahr lang nutzt, ein Frauenjahr ist. Methode X nutzten <InlineMath math="1200" /> Frauen <InlineMath math="1" /> Jahr lang mit <InlineMath math="6" /> Schwangerschaften, Methode Y <InlineMath math="400" /> Frauen <InlineMath math="2" /> Jahre lang mit <InlineMath math="24" /> und Methode Z <InlineMath math="500" /> Frauen <InlineMath math="2" /> Jahre lang mit <InlineMath math="90" />.
 
-<BlockMath math="X: \frac{6}{1200\cdot1}\cdot100=0{,}5,\qquad Y: \frac{24}{400\cdot2}\cdot100=3,\qquad Z: \frac{90}{500\cdot2}\cdot100=9" />
+<BlockMath math="\text{Pearl-Index}=\frac{\text{Schwangerschaften}}{\text{Frauenjahre}}\cdot100" />
+
+# Gesucht
+
+Welche der vier Aussagen über die Zuverlässigkeit der drei Methoden richtig sind.
+
+# Lösung
+
+Stell dir vor, du vergleichst zwei Busse nach ihren Pannen. Ein Bus mit zwei Pannen in einem Jahr ist schlechter als einer mit zwei Pannen in zehn Jahren, also **müssen Pannen je Betriebsjahr gezählt werden**. Ein Verhütungsmittel wird genauso beurteilt, je Anwendungsjahr.
+
+> Ein niedrigerer Pearl-Index bedeutet weniger Schwangerschaften je Anwendungsjahr, er kennzeichnet also eine zuverlässigere Verhütungsmethode.
+
+## Frauenjahre zählen
+
+Die Frauenjahre jeder Studie sind die Zahl der Frauen mal die Jahre, die jede die Methode nutzte.
+
+<BlockMath math="\begin{aligned} 1200\cdot1 &= 1200 \\ 400\cdot2 &= 800 \\ 500\cdot2 &= 1000 \end{aligned}" />
+
+Methode Y umfasst **<InlineMath math="800" /> Frauenjahre**, nicht nur <InlineMath math="400" />.
+
+## Jeden Pearl Index bestimmen
+
+Die Schwangerschaften geteilt durch die Frauenjahre und mal <InlineMath math="100" /> ergeben jeden Index.
+
+<BlockMath math="\begin{aligned} \frac{6}{1200}\cdot100 &= 0{,}5 \\ \frac{24}{800}\cdot100 &= 3 \\ \frac{90}{1000}\cdot100 &= 9 \end{aligned}" />
+
+Das Balkendiagramm unten vergleicht die drei Indizes.
 
 <Chart
   title={<>Schwangerschaften je hundert Frauenjahre</>}
@@ -15,15 +41,21 @@ Eine Studie mit vielen Frauen über wenige Jahre und eine mit weniger Frauen üb
   description={<>Methode X hat einen Index von <InlineMath math="0{,}5" />, Methode Y von <InlineMath math="3" /> und Methode Z von <InlineMath math="9" />.</>}
 />
 
-- I: <InlineMath math="6" /> Schwangerschaften in <InlineMath math="1200" /> Frauenjahren sind <InlineMath math="0{,}5" /> je <InlineMath math="100" />. Aussage I stimmt.
-- II: <InlineMath math="24" /> durch <InlineMath math="400" /> Frauen allein ergibt <InlineMath math="6" />, doch jede Frau nutzte die Methode <InlineMath math="2" /> Jahre, die <InlineMath math="24" /> Schwangerschaften stammen also aus <InlineMath math="800" /> Frauenjahren, was <InlineMath math="3" /> ergibt. Aussage II stimmt.
-- III: <InlineMath math="9" /> gegenüber <InlineMath math="3" /> je <InlineMath math="100" /> Frauenjahre ist das Dreifache. Aussage III stimmt.
-- IV: Die Dauer einer Studie macht eine Methode nicht zuverlässiger. Je Frauenjahr versagt Y <InlineMath math="3" />-mal gegenüber <InlineMath math="0{,}5" />-mal bei X, sechsmal so oft. Aussage IV ist falsch.
+Methode X ist **am zuverlässigsten**, und Methode Z versagt dreimal so oft wie Methode Y.
 
-Richtig sind also die Aussagen I, II und III.
+## Jede Aussage prüfen
 
-# Warum die anderen Antworten falsch sind
+- Aussage I stimmt, denn <InlineMath math="6" /> Schwangerschaften in <InlineMath math="1200" /> Frauenjahren sind **<InlineMath math="0{,}5" /> je <InlineMath math="100" />**.
+- Aussage II stimmt, denn die <InlineMath math="24" /> Schwangerschaften stammen aus **<InlineMath math="800" /> Frauenjahren**, was einen Index von <InlineMath math="3" /> statt <InlineMath math="6" /> ergibt.
+- Aussage III stimmt, denn <InlineMath math="9" /> gegenüber <InlineMath math="3" /> je <InlineMath math="100" /> Frauenjahre heißt **dreimal so oft ein Versagen**.
+- Aussage IV ist falsch, denn eine längere Studie macht eine Methode nicht zuverlässiger, und **Methode Y versagt je Frauenjahr sechsmal so oft** wie Methode X.
 
-- Nur I und II verwirft III, meist weil **Z nur durch die Zahl der Frauen geteilt** wird, was <InlineMath math="18" /> ergibt.
-- Nur II und IV verwirft I und III und **bewertet eine Methode nach der Dauer ihrer Studie**.
-- Nur I, III und IV verwirft II, **den Schritt mit den Frauenjahren, auf dem der ganze Vergleich ruht**.
+## Fehler beim Pearl Index
+
+- Nur I und II verwirft Aussage III, was passiert, wenn Methode Z **nur durch die Zahl der Frauen geteilt** wird und <InlineMath math="18" /> ergibt.
+- Nur II und IV verwirft die Aussagen I und III und **bewertet eine Methode nach der Dauer ihrer Studie**.
+- Nur I, III und IV verwirft Aussage II, also **den Schritt mit den Frauenjahren**, auf dem der ganze Vergleich beruht.
+
+# Antwort
+
+**Die Aussagen I, II und III sind richtig**, weil die Pearl-Indizes der Methoden X, Y und Z <InlineMath math="0{,}5" />, <InlineMath math="3" /> und <InlineMath math="9" /> betragen.
