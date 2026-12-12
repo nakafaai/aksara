@@ -1,6 +1,20 @@
-# The three seconds hold the fall and the sound, so solve for the fall time
+# Given
 
-If the stone falls for <InlineMath math="t" /> seconds, the depth is <InlineMath math="d = 5t^2" />, and the **sound comes back up** the same depth in the remaining <InlineMath math="3.0 - t" /> seconds: <InlineMath math="5t^2 = 340(3.0 - t)" />.
+A stone is dropped from rest down a well, and **the splash is heard <InlineMath math="3.0\text{ s}" /> after it is let go**. Sound travels at <InlineMath math="340\text{ m s}^{-1}" /> in the well. Take <InlineMath math="g=10\text{ m s}^{-2}" /> and ignore air resistance.
+
+# Asked
+
+The depth of the water surface below the top, and the stone's speed when it hits the water.
+
+# Solution
+
+Think of shouting across a valley and timing the echo. The time you measure covers the trip there and **the trip back**, so you cannot use all of it for one leg. The three seconds at the well also hold two trips, the stone's fall and the sound's climb.
+
+> When a measured time covers two stages, give each stage its own share and link them through the distance they share.
+
+## Splitting the three seconds
+
+The stone falls for <InlineMath math="t" /> seconds, and **the sound climbs the same depth** in the time left. The flowchart below links the two stages. Read it from left to right.
 
 <Mermaid
   title={<>Splitting the Three Seconds</>}
@@ -14,10 +28,29 @@ If the stone falls for <InlineMath math="t" /> seconds, the depth is <InlineMath
   `}
 />
 
-That is <InlineMath math="5t^2 + 340t - 1020 = 0" />, with <InlineMath math="t = 2.88" /> s, so <InlineMath math="d = 5 \times 2.88^2 = 41" /> m. The stone hits the water at <InlineMath math="10 \times 2.88 = 29" /> m/s.
+**The shared depth gives one quadratic for <InlineMath math="t" />**:
 
-# Why the other options are wrong
+<BlockMath math="\begin{aligned}
+5t^2&=340(3.0-t)\\
+5t^2+340t-1020&=0\\
+t&=\tfrac{-340+\sqrt{340^2+4\times5\times1020}}{10}=2.878\text{ s}
+\end{aligned}" />
 
-- <InlineMath math="45\text{ m}" /> lets the stone fall for the full <InlineMath math="3.0" /> s, forgetting the **sound's travel time**.
-- <InlineMath math="30\text{ m s}^{-1}" /> with the right depth still uses <InlineMath math="3.0" /> s of falling for the speed.
-- <InlineMath math="14\text{ m s}^{-1}" /> is the average speed during the fall, not the speed at the bottom.
+## Depth and impact speed
+
+The fall time gives the depth and **the speed at the bottom**:
+
+<BlockMath math="\begin{aligned}
+d&=5\times2.878^2=41\text{ m}\\
+v&=10\times2.878=29\text{ m s}^{-1}
+\end{aligned}" />
+
+## Answers that slip
+
+- <InlineMath math="45\text{ m}" /> lets the stone fall for the full <InlineMath math="3.0\text{ s}" />, though **part of that time is the sound's climb**.
+- <InlineMath math="30\text{ m s}^{-1}" /> with the right depth still uses <InlineMath math="3.0\text{ s}" /> of falling for the speed, though the fall lasts only <InlineMath math="2.88\text{ s}" />.
+- <InlineMath math="14\text{ m s}^{-1}" /> is the average speed of the fall, though the question asks for the speed at the bottom.
+
+# Answer
+
+**The water surface is about <InlineMath math="41\text{ m}" /> down, and the stone hits it at about <InlineMath math="29\text{ m s}^{-1}" />**.
