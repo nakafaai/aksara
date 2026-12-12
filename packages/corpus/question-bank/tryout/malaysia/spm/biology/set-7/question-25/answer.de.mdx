@@ -1,24 +1,42 @@
-# Finde das Signalpaar, das die Falle schließt, und zähle ab dem ersten Signal dieses Paars
+# Gegeben
 
-Die Falle reagiert auf Berührung, indem sie Signale zählt. Alles hängt also davon ab, **welches Signalpaar sie schließt**. Danach zählst du ab dem ersten Signal dieses Paars, und den Schließzeitpunkt nimmst du in die nächsten Aussagen mit.
+Eine Venusfliegenfalle **schließt, wenn ein Signal höchstens <InlineMath math="30\text{ s}" /> nach dem vorigen kommt**, und **beginnt nach insgesamt <InlineMath math="5" /> Signalen, Enzyme abzugeben**, die beiden schließenden Signale mitgezählt. Die Sinneshaare von Falle X werden bei <InlineMath math="0" />, <InlineMath math="40" />, <InlineMath math="65" />, <InlineMath math="80" />, <InlineMath math="140" />, <InlineMath math="150" />, <InlineMath math="175" /> und <InlineMath math="230\text{ s}" /> gebogen, die von Falle Y bei <InlineMath math="0" /> und <InlineMath math="20\text{ s}" />, danach liegt der Zweig still.
 
-- I: Prüf die Abstände bei Falle X. Von <InlineMath math="0" /> bis <InlineMath math="40\text{ s}" /> sind es <InlineMath math="40\text{ s}" />, mehr als <InlineMath math="30\text{ s}" />, also wird das Signal bei <InlineMath math="0" /> vergessen. Von <InlineMath math="40" /> bis <InlineMath math="65\text{ s}" /> sind es nur <InlineMath math="25\text{ s}" />, also schließt die Falle bei <InlineMath math="65\text{ s}" />. Aussage I stimmt.
-- II: Zähl ab dem ersten Signal des schließenden Paars, bei <InlineMath math="40\text{ s}" />:
+# Gesucht
+
+Welche der vier Aussagen darüber stimmen, wann die Fallen schließen und zu verdauen beginnen.
+
+# Lösung
+
+Eine Tür mit Codeschloss, die **zwei kurz aufeinanderfolgende Drücke** verlangt, übergeht einen einzelnen verirrten Druck. Ist sie offen, zählt sie weiter, bis die Zahl erreicht ist, die den nächsten Schritt startet.
+
+> Durch das Zählen von Signalen unterscheidet die Falle lebende, zappelnde Beute von einem einzelnen Stoß und verschwendet keine Enzyme an etwas, das still liegt.
+
+## Wann Falle X schließt
+
+Von <InlineMath math="0" /> bis <InlineMath math="40\text{ s}" /> ist der Abstand größer als <InlineMath math="30\text{ s}" />, also wird das erste Signal vergessen. Von <InlineMath math="40" /> bis <InlineMath math="65\text{ s}" /> sind es nur <InlineMath math="25\text{ s}" />, also **schließt Falle X bei <InlineMath math="65\text{ s}" />**.
+
+## Bis fünf Signale zählen
+
+Zähle ab <InlineMath math="40\text{ s}" />, dem ersten Signal des schließenden Paars:
 
 <BlockMath math="40\,(1),\quad 65\,(2),\quad 80\,(3),\quad 140\,(4),\quad 150\,(5)" />
 
-Das fünfte Signal kommt bei <InlineMath math="150\text{ s}" />, dann beginnt die Verdauung. Jetzt nimm den Schließzeitpunkt aus I mit:
+Das fünfte Signal kommt bei <InlineMath math="150\text{ s}" />, dann beginnt die Verdauung, **<InlineMath math="85\text{ s}" /> nach dem Schließen**:
 
 <BlockMath math="150-65=85\text{ s nach dem Schließen}" />
 
-Aussage II stimmt.
+## Falle Y und der stille Zweig
 
-- III: Bei Falle Y beträgt der Abstand <InlineMath math="20\text{ s}" />, also schließt sie bei <InlineMath math="20\text{ s}" />. Beide Signale des schließenden Paars zählen, sie hat also schon <InlineMath math="2" /> von <InlineMath math="5" />. Dann liegt der Zweig still, und kein Haar wird mehr gebogen, also verschwendet die Falle keine Enzyme an etwas, das sich nicht wie Beute bewegt. Ihr fehlen <InlineMath math="5-2=3" /> Signale, und die Abstände nach dem Schließen spielen keine Rolle, also würden <InlineMath math="3" /> weitere Biegungen zu jeder Zeit die Verdauung starten. Aussage III stimmt.
-- IV: Liegt das erste Signal bei <InlineMath math="20\text{ s}" />, beträgt der Abstand bis <InlineMath math="40\text{ s}" /> nur <InlineMath math="20\text{ s}" />. Jetzt schließt die Falle bei <InlineMath math="40\text{ s}" />, früher als bei <InlineMath math="65\text{ s}" />, und gezählt wird ab <InlineMath math="20\text{ s}" />:
+Falle Y hat einen Abstand von <InlineMath math="20\text{ s}" />, sie schließt also bei <InlineMath math="20\text{ s}" />, und **<InlineMath math="2" /> der <InlineMath math="5" /> Signale sind schon gezählt**. Danach liegt der Zweig still, kein Haar wird mehr gebogen, und <InlineMath math="3" /> weitere Biegungen zu beliebiger Zeit würden die Verdauung starten.
+
+## Die erste Biegung von Falle X verschieben
+
+Liegt die erste Biegung bei <InlineMath math="20\text{ s}" />, beträgt der Abstand bis <InlineMath math="40\text{ s}" /> nur <InlineMath math="20\text{ s}" />, die Falle schließt also bei <InlineMath math="40\text{ s}" />, und die Zählung beginnt bei <InlineMath math="20\text{ s}" />:
 
 <BlockMath math="20\,(1),\quad 40\,(2),\quad 65\,(3),\quad 80\,(4),\quad 140\,(5)" />
 
-Die Verdauung begänne bei <InlineMath math="140\text{ s}" />, nicht bei <InlineMath math="150\text{ s}" />, also ändert sich auch dieser Zeitpunkt. Aussage IV ist falsch.
+Das Diagramm unten verfolgt die Signalzählung von Falle X wie gemessen und mit der ersten Biegung bei <InlineMath math="20\text{ s}" />.
 
 <Chart
   title={<>Von Falle X gezählte Signale</>}
@@ -31,10 +49,21 @@ Die Verdauung begänne bei <InlineMath math="140\text{ s}" />, nicht bei <Inline
   description={<>Wie gemessen fällt die Zählung bei <InlineMath math="40\text{ s}" /> auf <InlineMath math="1" /> zurück, weil das Signal bei <InlineMath math="0" /> vergessen wird. Sie erreicht <InlineMath math="2" />, und die Falle schließt, bei <InlineMath math="65\text{ s}" />, und <InlineMath math="5" /> bei <InlineMath math="150\text{ s}" />, <InlineMath math="85\text{ s}" /> später. Wird das erste Haar bei <InlineMath math="20\text{ s}" /> gebogen, steht die Zählung bei <InlineMath math="40\text{ s}" /> schon auf <InlineMath math="2" /> und erreicht <InlineMath math="5" /> bei <InlineMath math="140\text{ s}" />.</>}
 />
 
-Also stimmen die Aussagen I, II und III.
+Mit der verschobenen Biegung **erreicht die Zählung fünf bei <InlineMath math="140\text{ s}" /> statt bei <InlineMath math="150\text{ s}" />**, also ändert sich auch der Beginn der Verdauung.
 
-# Warum die anderen Antworten falsch sind
+## Die vier Aussagen prüfen
 
-- Nur I, III und IV zählt die fünf Signale ab der allerersten Biegung bei <InlineMath math="0\text{ s}" />. Das ergibt <InlineMath math="140\text{ s}" />, nur <InlineMath math="75\text{ s}" /> nach dem Schließen, und nach dem Verschieben der ersten Biegung auf <InlineMath math="20\text{ s}" /> wieder <InlineMath math="140\text{ s}" />. **Das Signal bei <InlineMath math="0\text{ s}" /> wird vergessen**, also beginnt die Zählung bei <InlineMath math="40\text{ s}" />.
-- Nur I zählt fünf Signale nach dem Schließen, ohne das schließende Paar, und kommt so auf <InlineMath math="230\text{ s}" /> für Falle X und <InlineMath math="5" /> weitere Biegungen für Falle Y, **doch die zwei Signale, die die Falle schließen, zählen zu den <InlineMath math="5" /> dazu**.
-- Nur I, II, III und IV zählt nach dem Verschieben der ersten Biegung auf <InlineMath math="20\text{ s}" /> weiter ab <InlineMath math="40\text{ s}" />. **Diese Biegung wird nicht mehr vergessen**, sie bildet mit dem Signal bei <InlineMath math="40\text{ s}" /> ein Paar, und die Zählung erreicht <InlineMath math="5" /> ein Signal früher, bei <InlineMath math="140\text{ s}" />.
+- I: Das Signal bei <InlineMath math="0" /> wird vergessen, und das Paar bei <InlineMath math="40" /> und <InlineMath math="65\text{ s}" /> **schließt die Falle bei <InlineMath math="65\text{ s}" />**. Aussage I stimmt.
+- II: Das fünfte Signal bei <InlineMath math="150\text{ s}" /> kommt **<InlineMath math="85\text{ s}" /> nach dem Schließen**. Aussage II stimmt.
+- III: Falle Y hat schon <InlineMath math="2" /> Signale, also starten **<InlineMath math="3" /> weitere Biegungen zu beliebiger Zeit** die Verdauung. Aussage III stimmt.
+- IV: Mit der verschobenen Biegung **beginnt Falle X bei <InlineMath math="140\text{ s}" /> zu verdauen, nicht bei <InlineMath math="150\text{ s}" />**. Aussage IV ist falsch.
+
+## Antworten mit dem falschen Startsignal
+
+- Nur I, III und IV zählt ab der allerersten Biegung bei <InlineMath math="0\text{ s}" />, obwohl **das Signal bei <InlineMath math="0\text{ s}" /> vergessen wird**.
+- Nur I lässt das schließende Paar aus der Zählung, obwohl **die beiden schließenden Signale zu den fünf zählen**.
+- I, II, III und IV zählt nach dem Verschieben weiter ab <InlineMath math="40\text{ s}" />, obwohl **die Biegung bei <InlineMath math="20\text{ s}" /> nicht mehr vergessen wird**.
+
+# Antwort
+
+Die Aussagen **I, II und III stimmen**, weil Falle X bei <InlineMath math="65\text{ s}" /> schließt und bei <InlineMath math="150\text{ s}" /> zu verdauen beginnt, während Falle Y nur <InlineMath math="3" /> weitere Biegungen braucht.
