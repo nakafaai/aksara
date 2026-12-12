@@ -1,8 +1,23 @@
-# The clone doubles only after its waiting time, and it always stops at the same size
+# Given
 
-The waiting time before the cells divide adds days but **no doublings**. Every <InlineMath math="12" /> hours of dividing doubles the clone, so one day of dividing is two doublings.
+- Once a clone starts dividing, **every cell divides every** <InlineMath math="12" /> **hours** while the antigen is present.
+- Antibody is first detected when the clone holds <InlineMath math="20\,480" /> cells, and the antigen is cleared <InlineMath math="2" /> days later.
+- At clearance, **one cell in** <InlineMath math="512" /> survives as a memory cell.
+- The first exposure starts with <InlineMath math="20" /> cells after a wait of <InlineMath math="2" /> days, and the second starts with all the memory cells after a wait of <InlineMath math="1" /> day.
 
-## The first exposure
+# Asked
+
+Which of the four statements about the two exposures are correct.
+
+# Solution
+
+A kettle always whistles at the boiling point, whether it starts with cold or warm water, so warm water only gets there sooner. The clone works the same way, because it is **always detected at the same size** and then divides for the same two days, whatever it starts with.
+
+> In the primary response, a few B lymphocytes that fit the antigen divide by mitosis to form a clone. Memory cells left behind let the secondary response start with more cells and after a shorter wait.
+
+## Following the first exposure
+
+The two waiting days add time but no doublings, and each day of dividing gives two doublings.
 
 <BlockMath math="\begin{aligned}
 \text{to detection} &: \ \tfrac{20\,480}{20}=1024=2^{10}\ \Rightarrow\ 10\text{ doublings}=5\text{ days} \\
@@ -11,9 +26,11 @@ The waiting time before the cells divide adds days but **no doublings**. Every <
 \text{memory cells} &: \ \tfrac{327\,680}{512}=640
 \end{aligned}" />
 
-## The second exposure
+The first exposure is detected on **day seven**, clears on day nine at <InlineMath math="327\,680" /> cells, and leaves <InlineMath math="640" /> memory cells.
 
-The <InlineMath math="640" /> memory cells wait <InlineMath math="1" /> day and then double.
+## Following the second exposure
+
+The <InlineMath math="640" /> memory cells wait one day and then double.
 
 <BlockMath math="\begin{aligned}
 \text{to detection} &: \ \tfrac{20\,480}{640}=32=2^5\ \Rightarrow\ 5\text{ doublings}=2.5\text{ days} \\
@@ -21,7 +38,11 @@ The <InlineMath math="640" /> memory cells wait <InlineMath math="1" /> day and 
 \text{antigen cleared} &: \ \text{day }5.5,\ \text{again }20\,480\times2^4=327\,680\text{ cells}
 \end{aligned}" />
 
-**Every clone is detected at <InlineMath math="20\,480" /> cells and then divides for exactly <InlineMath math="2" /> days**, so it always stops at <InlineMath math="327\,680" /> cells, whatever it started with. A larger start only gets there sooner.
+The second clone **ends at the same size** as the first, because it is detected at the same size and divides for the same two days.
+
+## Comparing the two timelines
+
+The chart sets the day of detection and the day of clearance for both exposures.
 
 <Chart
   title={<>When Antibody Appears and When the Antigen Is Cleared</>}
@@ -35,17 +56,21 @@ The <InlineMath math="640" /> memory cells wait <InlineMath math="1" /> day and 
   description={<>In the first exposure, antibody is detected on day <InlineMath math="7" /> and the antigen is cleared on day <InlineMath math="9" />. In the second exposure, these are day <InlineMath math="3.5" /> and day <InlineMath math="5.5" />, <InlineMath math="3.5" /> days sooner. Both clones hold <InlineMath math="327\,680" /> cells when the antigen is cleared.</>}
 />
 
+The second exposure clears the antigen **three and a half days sooner**.
+
 ## Judging each statement
 
-- I: detection on day <InlineMath math="7" /> and <InlineMath math="327\,680" /> cells at clearance. Statement I is correct.
-- II: the first exposure leaves <InlineMath math="\tfrac{327\,680}{512}=640" /> memory cells, not <InlineMath math="10\,240" />. Statement II is wrong.
-- III: the memory cells still wait <InlineMath math="1" /> day before dividing, so antibody appears on day <InlineMath math="3.5" />, not day <InlineMath math="2.5" />. Statement III is wrong.
-- IV: **both clones hold <InlineMath math="327\,680" /> cells at clearance**, and clearance comes on day <InlineMath math="5.5" /> instead of day <InlineMath math="9" />, <InlineMath math="3.5" /> days sooner. Statement IV is correct.
+- I is correct. Antibody appears **on day** <InlineMath math="7" />, and the clone holds <InlineMath math="327\,680" /> cells when the antigen is cleared.
+- II is wrong. The first exposure leaves <InlineMath math="640" /> memory cells, **not** <InlineMath math="10\,240" />.
+- III is wrong. The memory cells still wait one day, so antibody appears **on day** <InlineMath math="3.5" />, not day <InlineMath math="2.5" />.
+- IV is correct. Both clones **hold** <InlineMath math="327\,680" /> **cells** at clearance, which comes on day <InlineMath math="5.5" /> instead of day <InlineMath math="9" />.
 
-So statements I and IV are correct.
+## Choices that miscount the doublings
 
-# Why the other options are wrong
+- II only lets the clone double through the waiting days too, which **adds four extra doublings** and gives <InlineMath math="10\,240" /> memory cells.
+- I and III only drops the one day wait in the second exposure, **as if memory cells divided at once**.
+- I only expects a larger start to give a larger clone, although **detection always happens at the same size**.
 
-- II only lets the clone double through the <InlineMath math="2" /> waiting days as well, **counting <InlineMath math="18" /> doublings over <InlineMath math="9" /> days instead of <InlineMath math="14" />**. The clone then reaches <InlineMath math="20\times2^{18}" /> cells, which leaves <InlineMath math="10\,240" /> memory cells and wrecks the other three statements.
-- I and III only drops the <InlineMath math="1" />-day wait in the second exposure, **as if memory cells divided at once**. That gives detection on day <InlineMath math="2.5" /> and clearance on day <InlineMath math="4.5" />, which is <InlineMath math="4.5" /> days sooner, not <InlineMath math="3.5" />.
-- I only expects a clone that starts with <InlineMath math="32" /> times as many cells to end <InlineMath math="32" /> times larger. **Detection always happens at the same size**, and the clone divides for the same <InlineMath math="2" /> days after it, so both clones end equal.
+# Answer
+
+The correct statements are **I and IV**, since antibody first appears on day <InlineMath math="7" /> with <InlineMath math="327\,680" /> cells at clearance, and the second clone ends at the same size <InlineMath math="3.5" /> days sooner.

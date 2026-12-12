@@ -1,20 +1,51 @@
-# Verfolge das Wasser durch einen vollen Dickdarm, denn die Hälfte jedes zusätzlichen Getränks geht auch verloren
+# Gegeben
 
-Gesucht ist der **Nettogewinn an Wasser aus dem Darm**: gegessenes und getrunkenes Wasser minus das Wasser, das mit dem Kot verloren geht. Vor der Infektion sind das
+- Täglich gelangen <InlineMath math="2{,}0\text{ dm}^3" /> Nahrung und Getränke in den Darm, dazu <InlineMath math="7{,}0\text{ dm}^3" /> **Verdauungssäfte**.
+- Vor der Infektion enthält der Kot <InlineMath math="0{,}1\text{ dm}^3" /> Wasser pro Tag.
+- Nach der Infektion nimmt der Dünndarm **nur die Hälfte** aller Flüssigkeit auf, die in den Darm gelangt.
+- Der Dickdarm nimmt alles bis auf <InlineMath math="0{,}1\text{ dm}^3" /> auf, was ihn erreicht, **höchstens aber** <InlineMath math="4{,}0\text{ dm}^3" /> pro Tag.
+
+# Gesucht
+
+Wie viel Wasser die Person täglich zusätzlich trinken muss, um netto so viel Wasser aus dem Darm zu gewinnen wie vorher.
+
+# Lösung
+
+Wer mehr Wasser in ein Sieb gießt, das schon mit voller Geschwindigkeit abläuft, bringt nur mehr Wasser zum Überlaufen. Der infizierte Darm verhält sich genauso, denn **die Hälfte jedes zusätzlichen Getränks erreicht auch den Dickdarm**, der schon an seiner Grenze arbeitet.
+
+> Dünndarm und Dickdarm nehmen Wasser aus Nahrung, Getränken und Verdauungssäften auf. Der Körper gewinnt Wasser nur aus dem, was er isst und trinkt, abzüglich des Wassers im Kot.
+
+## Den Nettogewinn vor der Infektion bestimmen
+
+Zieh das Wasser im Kot vom gegessenen und getrunkenen Wasser ab.
 
 <BlockMath math="2{,}0 - 0{,}1 = 1{,}9\text{ dm}^3 \text{ pro Tag}" />
 
-Die Verdauungssäfte zählen nicht als Gewinn. Der Körper gibt sie ab und holt sie zurück, aber nur, wenn der Darm sie wieder aufnimmt. Rechne also zuerst aus, wie viel Flüssigkeit wirklich durch den Darm läuft.
+Vor der Infektion gewinnt der Körper **eins Komma neun Kubikdezimeter pro Tag**.
+
+## Die Flüssigkeit im Darm addieren
+
+Die Verdauungssäfte fließen auch durch den Darm, also addiere sie zu Nahrung und Getränken.
 
 <BlockMath math="2{,}0 + 1{,}5 + 2{,}0 + 0{,}5 + 1{,}5 + 1{,}5 = 9{,}0\text{ dm}^3 \text{ pro Tag}" />
 
-Der geschädigte Dünndarm nimmt nur die Hälfte davon auf, also **erreicht die andere Hälfte den Dickdarm**:
+Neun Kubikdezimeter pro Tag **fließen durch den Darm**, weit mehr als Nahrung und Getränke allein.
+
+## Die Flüssigkeit bis zum Dickdarm verfolgen
+
+Der geschädigte Dünndarm nimmt nur die Hälfte dieser Flüssigkeit auf.
 
 <BlockMath math="0{,}50 \times 9{,}0 = 4{,}5\text{ dm}^3" />
 
-Der Dickdarm würde alles bis auf <InlineMath math="0{,}1\text{ dm}^3" /> aufnehmen, also <InlineMath math="4{,}4\text{ dm}^3" />. Er schafft aber **höchstens** <InlineMath math="4{,}0\text{ dm}^3" />, er arbeitet also schon an seiner Grenze.
+Der Dickdarm erhält **vier Komma fünf Kubikdezimeter**, mehr als er aufnehmen kann. Er nimmt sein Maximum auf, und der Rest geht verloren.
 
 <BlockMath math="\text{Wasser im Kot} = 4{,}5 - 4{,}0 = 0{,}5\text{ dm}^3" />
+
+Der Kot enthält jetzt **fünfmal so viel Wasser** wie vor der Infektion.
+
+## Das Wasser durch den infizierten Darm verfolgen
+
+Das Flussdiagramm zeigt, wohin das Wasser täglich ohne zusätzliches Getränk geht.
 
 <Mermaid
   title={<>Wasser im infizierten Darm an einem Tag</>}
@@ -22,9 +53,11 @@ Der Dickdarm würde alles bis auf <InlineMath math="0{,}1\text{ dm}^3" /> aufneh
   chart={"flowchart LR\n  G[Zufluss 9,0] --> S[Dünndarm nimmt 4,5 auf]\n  G --> C[Dickdarm erhält 4,5]\n  C --> A[Dickdarm nimmt sein Maximum 4,0 auf]\n  C --> F[Kot 0,5]"}
 />
 
-Jetzt beträgt der Nettogewinn <InlineMath math="2{,}0 - 0{,}5 = 1{,}5\text{ dm}^3" />, also <InlineMath math="0{,}4\text{ dm}^3" /> weniger als die <InlineMath math="1{,}9\text{ dm}^3" /> vorher.
+Der Nettogewinn beträgt jetzt <InlineMath math="1{,}5\text{ dm}^3" />, es **fehlen also** <InlineMath math="0{,}4\text{ dm}^3" />.
 
-Naheliegend wäre, einfach <InlineMath math="0{,}4\text{ dm}^3" /> mehr zu trinken. Aber **das zusätzliche Getränk läuft durch denselben geschädigten Darm**. Von einer zusätzlichen Menge <InlineMath math="V" /> nimmt der Dünndarm nur die Hälfte auf. Die andere Hälfte erreicht einen Dickdarm, der schon sein Maximum aufnimmt, also landet diese ganze Hälfte im Kot.
+## Das zusätzliche Getränk berechnen
+
+Von einem zusätzlichen Volumen <InlineMath math="V" /> nimmt der Dünndarm die Hälfte auf, die andere Hälfte erreicht den vollen Dickdarm und geht verloren.
 
 <BlockMath math="\begin{aligned}
 \text{Kot} &= 0{,}5 + 0{,}50V \\
@@ -32,6 +65,12 @@ Naheliegend wäre, einfach <InlineMath math="0{,}4\text{ dm}^3" /> mehr zu trink
 1{,}5 + 0{,}50V &= 1{,}9 \\
 V &= \frac{0{,}4}{0{,}50} = 0{,}8\text{ dm}^3
 \end{aligned}" />
+
+Die Person muss täglich **acht Zehntel Kubikdezimeter mehr** trinken.
+
+## Die Antwort prüfen
+
+Das Diagramm vergleicht das Wasser in jeder Stufe mit und ohne zusätzliches Getränk.
 
 <Chart
   title={<>Wasser pro Tag im infizierten Darm</>}
@@ -45,12 +84,14 @@ V &= \frac{0{,}4}{0{,}50} = 0{,}8\text{ dm}^3
   description={<>Ohne Zusatzgetränk fließen <InlineMath math="9{,}0\text{ dm}^3" /> zu, <InlineMath math="4{,}5\text{ dm}^3" /> erreichen den Dickdarm, er nimmt <InlineMath math="4{,}0\text{ dm}^3" /> auf und <InlineMath math="0{,}5\text{ dm}^3" /> gehen verloren. Mit <InlineMath math="0{,}8\text{ dm}^3" /> mehr fließen <InlineMath math="9{,}8\text{ dm}^3" /> zu, <InlineMath math="4{,}9\text{ dm}^3" /> erreichen den Dickdarm, er nimmt weiterhin nur <InlineMath math="4{,}0\text{ dm}^3" /> auf, und <InlineMath math="0{,}9\text{ dm}^3" /> gehen verloren.</>}
 />
 
-Probe: Mit <InlineMath math="0{,}8\text{ dm}^3" /> mehr nimmt die Person <InlineMath math="2{,}8\text{ dm}^3" /> auf und verliert <InlineMath math="0{,}9\text{ dm}^3" />, also ist der Nettogewinn <InlineMath math="2{,}8 - 0{,}9 = 1{,}9\text{ dm}^3" />, genau wie vorher.
+Mit dem zusätzlichen Getränk nimmt die Person <InlineMath math="2{,}8\text{ dm}^3" /> auf und verliert <InlineMath math="0{,}9\text{ dm}^3" />, also **liegt der Nettogewinn wieder bei** <InlineMath math="1{,}9\text{ dm}^3" />.
 
-Die Person muss also täglich <InlineMath math="0{,}8\text{ dm}^3" /> Wasser zusätzlich trinken.
+## Antworten mit übersehenem Teil des Flusses
 
-# Warum die anderen Antworten falsch sind
+- Kein zusätzliches Wasser zählt nur Nahrung und Getränke als Flüssigkeit im Darm und **vergisst die** <InlineMath math="7{,}0\text{ dm}^3" /> **Verdauungssäfte**.
+- <InlineMath math="0{,}4\text{ dm}^3" /> ersetzt das Defizit eins zu eins und **vergisst, dass die Hälfte des zusätzlichen Getränks auch verloren geht**.
+- <InlineMath math="1{,}0\text{ dm}^3" /> hält das ganze Wasser im Kot für das Defizit, obwohl **die ersten** <InlineMath math="0{,}1\text{ dm}^3" /> **schon vorher verloren gingen**.
 
-- Kein zusätzliches Wasser zählt nur die <InlineMath math="2{,}0\text{ dm}^3" /> aus Essen und Trinken als Flüssigkeit im Darm, sodass der Dickdarm scheinbar nur <InlineMath math="1{,}0\text{ dm}^3" /> erhält, **doch auch die** <InlineMath math="7{,}0\text{ dm}^3" /> **Verdauungssäfte laufen durch den Darm**.
-- <InlineMath math="0{,}4\text{ dm}^3" /> ersetzt das Defizit eins zu eins und **vergisst, dass auch die Hälfte des Zusatzgetränks** über den vollen Dickdarm verloren geht.
-- <InlineMath math="1{,}0\text{ dm}^3" /> rechnet die gesamten <InlineMath math="0{,}5\text{ dm}^3" /> Wasser im Kot als Defizit, **doch** <InlineMath math="0{,}1\text{ dm}^3" /> **gingen schon vor der Infektion verloren**.
+# Antwort
+
+Die Person muss täglich **<InlineMath math="0{,}8\text{ dm}^3" />** Wasser zusätzlich trinken.

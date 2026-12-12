@@ -1,20 +1,51 @@
-# Follow the water through a full colon, because half of every extra drink is lost too
+# Given
 
-The target is the **net water the body gains from the gut**: water eaten and drunk minus water lost in the faeces. Before the infection that's
+- Each day <InlineMath math="2.0\text{ dm}^3" /> of food and drink enters the gut, with <InlineMath math="7.0\text{ dm}^3" /> of **digestive juices**.
+- Before the infection, the faeces hold <InlineMath math="0.1\text{ dm}^3" /> of water a day.
+- After the infection, the small intestine **absorbs only half** of all the fluid that enters the gut.
+- The colon absorbs all but <InlineMath math="0.1\text{ dm}^3" /> of what reaches it, **up to at most** <InlineMath math="4.0\text{ dm}^3" /> a day.
+
+# Asked
+
+How much extra water the person must drink each day to gain the same net water from the gut as before.
+
+# Solution
+
+Pouring more water into a sieve that already drains at full speed only makes more water spill over the rim. The infected gut works the same way, because **half of every extra drink also passes to a colon** that is already absorbing its maximum.
+
+> The small intestine and the colon absorb water from food, drink and digestive juices. The body gains water only from what it eats and drinks, minus the water lost in the faeces.
+
+## Finding the net gain before the infection
+
+Subtract the water lost in the faeces from the water eaten and drunk.
 
 <BlockMath math="2.0 - 0.1 = 1.9\text{ dm}^3 \text{ a day}" />
 
-The digestive juices don't count as a gain. The body secretes them and takes them back, but only if the gut absorbs them again. So first find out how much fluid really runs through the gut.
+Before the infection the body gains **one point nine cubic decimetres a day**.
+
+## Adding up the fluid in the gut
+
+The digestive juices pass through the gut too, so add them to the food and drink.
 
 <BlockMath math="2.0 + 1.5 + 2.0 + 0.5 + 1.5 + 1.5 = 9.0\text{ dm}^3 \text{ a day}" />
 
-The damaged small intestine absorbs only half of this, so **half reaches the colon**:
+Nine cubic decimetres a day **run through the gut**, far more than the food and drink alone.
+
+## Following the fluid to the colon
+
+The damaged small intestine absorbs only half of this fluid.
 
 <BlockMath math="0.50 \times 9.0 = 4.5\text{ dm}^3" />
 
-The colon would like to absorb all but <InlineMath math="0.1\text{ dm}^3" />, which is <InlineMath math="4.4\text{ dm}^3" />. But it can absorb **at most** <InlineMath math="4.0\text{ dm}^3" />, so it's working at its limit.
+The colon receives **four and a half cubic decimetres**, more than it can absorb. It takes its maximum, and the rest is lost.
 
 <BlockMath math="\text{water in faeces} = 4.5 - 4.0 = 0.5\text{ dm}^3" />
+
+The faeces now hold **five times the water** they held before the infection.
+
+## Tracing the water through the infected gut
+
+The flowchart shows where the water goes each day before any extra drink.
 
 <Mermaid
   title={<>Water Through the Infected Gut Each Day</>}
@@ -22,9 +53,11 @@ The colon would like to absorb all but <InlineMath math="0.1\text{ dm}^3" />, wh
   chart={"flowchart LR\n  G[Gut input 9.0] --> S[Small intestine absorbs 4.5]\n  G --> C[Colon receives 4.5]\n  C --> A[Colon absorbs its maximum 4.0]\n  C --> F[Faeces 0.5]"}
 />
 
-Now the net gain is <InlineMath math="2.0 - 0.5 = 1.5\text{ dm}^3" />, which is <InlineMath math="0.4\text{ dm}^3" /> short of the <InlineMath math="1.9\text{ dm}^3" /> before.
+The net gain is now <InlineMath math="1.5\text{ dm}^3" />, which is **short by** <InlineMath math="0.4\text{ dm}^3" />.
 
-It's tempting to drink just <InlineMath math="0.4\text{ dm}^3" /> more. But **the extra drink goes through the same damaged gut**. Of an extra volume <InlineMath math="V" />, the small intestine absorbs only half. The other half reaches a colon that is already absorbing its maximum, so all of that half ends up in the faeces.
+## Working out the extra drink
+
+Of an extra volume <InlineMath math="V" />, the small intestine absorbs half, and the other half reaches a full colon and is lost.
 
 <BlockMath math="\begin{aligned}
 \text{faeces} &= 0.5 + 0.50V \\
@@ -32,6 +65,12 @@ It's tempting to drink just <InlineMath math="0.4\text{ dm}^3" /> more. But **th
 1.5 + 0.50V &= 1.9 \\
 V &= \frac{0.4}{0.50} = 0.8\text{ dm}^3
 \end{aligned}" />
+
+The person must drink **eight tenths of a cubic decimetre more** each day.
+
+## Checking the answer
+
+The chart compares the water at each stage with and without the extra drink.
 
 <Chart
   title={<>Daily Water in the Infected Gut</>}
@@ -45,12 +84,14 @@ V &= \frac{0.4}{0.50} = 0.8\text{ dm}^3
   description={<>With no extra drink, <InlineMath math="9.0\text{ dm}^3" /> enters, <InlineMath math="4.5\text{ dm}^3" /> reaches the colon, the colon absorbs <InlineMath math="4.0\text{ dm}^3" /> and <InlineMath math="0.5\text{ dm}^3" /> is lost. With <InlineMath math="0.8\text{ dm}^3" /> extra, <InlineMath math="9.8\text{ dm}^3" /> enters, <InlineMath math="4.9\text{ dm}^3" /> reaches the colon, the colon still absorbs only <InlineMath math="4.0\text{ dm}^3" />, and <InlineMath math="0.9\text{ dm}^3" /> is lost.</>}
 />
 
-Check: with <InlineMath math="0.8\text{ dm}^3" /> extra, the person takes in <InlineMath math="2.8\text{ dm}^3" /> and loses <InlineMath math="0.9\text{ dm}^3" />, so the net gain is <InlineMath math="2.8 - 0.9 = 1.9\text{ dm}^3" />, the same as before.
+With the extra drink the person takes in <InlineMath math="2.8\text{ dm}^3" /> and loses <InlineMath math="0.9\text{ dm}^3" />, so the net gain is **back to** <InlineMath math="1.9\text{ dm}^3" />.
 
-So the person must drink an extra <InlineMath math="0.8\text{ dm}^3" /> of water a day.
+## Choices that miss part of the flow
 
-# Why the other options are wrong
+- No extra water counts only food and drink as the fluid in the gut, **forgetting the** <InlineMath math="7.0\text{ dm}^3" /> **of digestive juices**.
+- <InlineMath math="0.4\text{ dm}^3" /> replaces the shortfall one for one, **forgetting that half of the extra drink is also lost**.
+- <InlineMath math="1.0\text{ dm}^3" /> treats all the water in the faeces as the shortfall, although **the first** <InlineMath math="0.1\text{ dm}^3" /> **was lost before too**.
 
-- No extra water counts only the <InlineMath math="2.0\text{ dm}^3" /> of food and drink as the gut's fluid, so the colon seems to get just <InlineMath math="1.0\text{ dm}^3" />, **but the** <InlineMath math="7.0\text{ dm}^3" /> **of digestive juices also pass through the gut**.
-- <InlineMath math="0.4\text{ dm}^3" /> replaces the shortfall one for one, **forgetting that half of the extra drink is also lost** through the full colon.
-- <InlineMath math="1.0\text{ dm}^3" /> treats all <InlineMath math="0.5\text{ dm}^3" /> of faecal water as the shortfall, **but** <InlineMath math="0.1\text{ dm}^3" /> **was lost before the infection too**.
+# Answer
+
+The person must drink an extra **<InlineMath math="0.8\text{ dm}^3" />** of water a day.
