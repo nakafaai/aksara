@@ -1,10 +1,33 @@
-# The height that counts is straight up
+# Given
 
-Tip a full bottle and the water surface stays level, however far you lean it. Mercury in a leaning tube does the same, because the air holds it up to the same height above the dish, not the same length along the tube. **Only the vertical height counts, <InlineMath math="69.3\cos30^\circ=60.0\text{ cm}" /> of mercury**, so <InlineMath math="p_0=0.600\times13600\times10=8.2\times10^{4}\text{ Pa}" />. Using the whole <InlineMath math="69.3\text{ cm}" /> gives <InlineMath math="9.4\times10^{4}\text{ Pa}" />, and every later number grows with it.
+The village barometer has a mercury thread **<InlineMath math="69.3\text{ cm}" /> long along a tube leaning at <InlineMath math="30^\circ" /> to the vertical**. The pump can lower the pressure above the water in the pipe to **<InlineMath math="12\text{ kPa}" /> at best**. The still well water is <InlineMath math="9.5\text{ m}" /> below the ground and **falls a further <InlineMath math="1.5\text{ m}" /> while pumping**. Mercury and water have densities <InlineMath math="13600" /> and <InlineMath math="1000\text{ kg m}^{-3}" />, and <InlineMath math="g=10\text{ m s}^{-2}" />.
 
-# The pump cannot empty the pipe
+# Asked
 
-However hard you suck on a straw, a little air stays in it. The pump is the same. **Only the difference, <InlineMath math="81.6-12=69.6\text{ kPa}" />, holds the water up**, so <InlineMath math="h=69600/(1000\times10)=7.0\text{ m}" />. Adding the <InlineMath math="12\text{ kPa}" /> instead of taking it away gives <InlineMath math="9.4\text{ m}" />, as if the leftover air helped to push.
+The atmospheric pressure in the village, the greatest height above the water surface to which the pump can raise water, and the least depth of the pit the pump must stand in.
+
+# Solution
+
+However hard you suck on a straw, a little air stays inside it, and the air outside does the real lifting. A suction pump works the same way: it only **lowers the pressure above the water**, and the atmosphere pushes the water up the pipe.
+
+> The pressure of a liquid column depends on its vertical height, not on its length along a sloping tube.
+
+## The atmospheric pressure
+
+Tip a bottle and its water surface stays level. In the same way the air holds the mercury up to **the same vertical height** however far the tube leans:
+
+<BlockMath math="\begin{aligned}
+h_v&=69.3\cos30^\circ=60.0\text{ cm}\\
+p_0&=\rho gh=13600\times10\times0.600=8.16\times10^{4}\text{ Pa}
+\end{aligned}" />
+
+## The highest lift
+
+Only the **difference between the air outside and the <InlineMath math="12\text{ kPa}" /> inside** holds the water column up:
+
+<BlockMath math="h=\frac{8.16\times10^{4}-1.2\times10^{4}}{1000\times10}=6.96\text{ m}\approx7.0\text{ m}" />
+
+The chart below follows the pressure inside the pipe as the water climbs. Look for the height where it meets the lowest pressure the pump can reach.
 
 <Chart
   title={<>Pressure inside the pipe as the water climbs</>}
@@ -17,12 +40,23 @@ However hard you suck on a straw, a little air stays in it. The pump is the same
   valueLabel="Pressure (kPa)"
 />
 
-# The water drops while you pump
+Each metre of water uses up <InlineMath math="10\text{ kPa}" />, so the pressure in the pipe reaches **the pump's <InlineMath math="12\text{ kPa}" /> at <InlineMath math="7.0\text{ m}" />**. The pump cannot pull the pressure any lower, so the water climbs no higher.
 
-Scoop water out of a bucket and its level sinks bit by bit. The well sinks too, by <InlineMath math="1.5\text{ m}" /> here. **While pumping, the water is <InlineMath math="9.5+1.5=11.0\text{ m}" /> below the ground, and the pump may stand at most <InlineMath math="7.0\text{ m}" /> above it**, so the pit must be at least <InlineMath math="11.0-7.0=4.0\text{ m}" /> deep. Measuring from the still water gives <InlineMath math="2.5\text{ m}" />, and the pump would lose its water as soon as it started.
+## The depth of the pit
+
+While pumping, the water surface sits **<InlineMath math="1.5\text{ m}" /> lower than in the still well**, and the pump must stay within <InlineMath math="6.96\text{ m}" /> of that surface:
 
 <BlockMath math="\begin{aligned}
-h_v&=69.3\cos30^\circ=60.0\text{ cm},\quad p_0=0.600\times13600\times10=8.16\times10^{4}\text{ Pa}\\
-h&=\frac{8.16\times10^{4}-1.2\times10^{4}}{1000\times10}=6.96\text{ m}\\
-d&=(9.5+1.5)-6.96=4.0\text{ m}
+h_{\text{water}}&=9.5+1.5=11.0\text{ m}\\
+d&=11.0-6.96=4.0\text{ m}
 \end{aligned}" />
+
+## Answers that slip on the column heights
+
+- A pressure of <InlineMath math="9.4\times10^{4}\text{ Pa}" />, with the <InlineMath math="8.2\text{ m}" /> and <InlineMath math="2.8\text{ m}" /> that follow from it, uses **the length along the tube** instead of the vertical height.
+- A lift of <InlineMath math="9.4\text{ m}" />, and the <InlineMath math="1.6\text{ m}" /> pit that follows, adds the pump's <InlineMath math="12\text{ kPa}" /> instead of taking it away, as if the leftover air helped to push.
+- A pit of <InlineMath math="2.5\text{ m}" /> measures from the still water, so the pump would lose its water soon after it started.
+
+# Answer
+
+The atmospheric pressure is **<InlineMath math="8.2\times10^{4}\text{ Pa}" />, the pump raises water at most <InlineMath math="7.0\text{ m}" />, and the pit must be at least <InlineMath math="4.0\text{ m}" /> deep**.

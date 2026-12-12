@@ -1,15 +1,59 @@
-# Alle Geschwindigkeiten in Rolltreppenlängen messen
+# Gegeben
 
-Nenn die Rolltreppe eine Länge <InlineMath math="L" />. Die Stufen schaffen <InlineMath math="L" /> in <InlineMath math="60\text{ s}" />, Aina geht relativ zu ihnen <InlineMath math="L" /> in <InlineMath math="40\text{ s}" />. Geht sie auf der laufenden Treppe hinauf, **addieren sich beide Geschwindigkeiten**, und sie ist nach <InlineMath math="24\text{ s}" /> oben. Dabei betritt sie nur <InlineMath math="24/40" /> der <InlineMath math="60" /> Stufen, also <InlineMath math="36" />, weil die Treppe einen Teil des Steigens übernimmt.
+Steht Aina still auf der aufwärts laufenden Rolltreppe, fährt sie in <InlineMath math="60\text{ s}" /> von unten nach oben. Bei ausgeschalteter Treppe geht sie in <InlineMath math="40\text{ s}" /> hinauf und **tritt auf <InlineMath math="60" /> Stufen**, immer mit demselben Tempo relativ zu den Stufen. Ihr Bruder **steigt unten auf** und geht auf der laufenden Treppe abwärts, mit einem Tempo, bei dem er die ausgeschaltete Treppe in <InlineMath math="75\text{ s}" /> schaffen würde.
 
-# Abwärts gegen die Stufen
+# Gesucht
 
-Abwärts ist ihre Geschwindigkeit gegenüber dem Boden die Differenz, <InlineMath math="L" /> in <InlineMath math="120\text{ s}" />. **Die Stufen laufen die ganzen zwei Minuten unter ihr nach oben**, und sie tritt sie in ihrem gewohnten Takt von <InlineMath math="60" /> Stufen pro <InlineMath math="40\text{ s}" />, also <InlineMath math="180" /> Stufen. Wer wieder <InlineMath math="36" /> ansetzt, übersieht, dass der Weg nach unten fünfmal so lange dauert wie der nach oben.
+Ainas Zeit für den Weg hinauf auf der laufenden Treppe, die Zahl der Stufen, auf die sie beim Hinuntergehen tritt, und was mit ihrem Bruder passiert.
+
+# Lösung
+
+Geh am Flughafen gegen die Richtung eines Laufbands. Bist du schneller als das Band, kommst du langsam voran, ist das Band schneller, **trägt es dich rückwärts**, egal wie sehr du läufst. Jede Person auf dieser Rolltreppe ist einer dieser beiden Fälle.
+
+> Geschwindigkeiten entlang der Treppe addieren sich mit Vorzeichen, die Zahl der betretenen Stufen hängt dagegen nur von deinem Tempo relativ zu den Stufen und von der Gehzeit ab.
+
+## Alle Tempi in Stufen pro Sekunde
+
+Die ausgeschaltete Treppe zeigt <InlineMath math="60" /> Stufen, also ist sie **<InlineMath math="60" /> Stufen lang**. Teile diese Länge durch jede Zeit, aufwärts positiv.
 
 <BlockMath math="\begin{aligned}
-v_{\uparrow}&=\tfrac{L}{60}+\tfrac{L}{40}=\tfrac{L}{24},\qquad v_{\downarrow}=\tfrac{L}{40}-\tfrac{L}{60}=\tfrac{L}{120}\\
-N&=\tfrac{120}{40}\times60=180,\qquad v_{b}=\tfrac{L}{60}-\tfrac{L}{75}=+\tfrac{L}{300}
+v_{\text{Stufen}}&=\frac{60}{60}=1{,}0\text{ Stufe s}^{-1}\\
+v_{\text{Aina}}&=\frac{60}{40}=1{,}5\text{ Stufen s}^{-1}\\
+v_{\text{Bruder}}&=\frac{60}{75}=0{,}80\text{ Stufe s}^{-1}
 \end{aligned}" />
+
+## Hinauf auf der laufenden Treppe
+
+Hinaufgehen auf der aufwärts laufenden Treppe **addiert die beiden Tempi**, also ist Aina schnell oben.
+
+<BlockMath math="\begin{aligned}
+v&=1{,}5+1{,}0=2{,}5\text{ Stufen s}^{-1}\\
+t&=\frac{60}{2{,}5}=24\text{ s}
+\end{aligned}" />
+
+## Hinunter gegen die steigenden Stufen
+
+Beim Hinuntergehen ist ihre Geschwindigkeit gegenüber dem Boden die Differenz der beiden Tempi und zeigt nach unten.
+
+<BlockMath math="\begin{aligned}
+v&=-1{,}5+1{,}0=-0{,}5\text{ Stufe s}^{-1}\\
+t&=\frac{60}{0{,}5}=120\text{ s}
+\end{aligned}" />
+
+**Die Stufen steigen die ganzen <InlineMath math="120\text{ s}" /> unter ihr weiter**, und sie betritt sie in ihrem gewohnten Tempo.
+
+<BlockMath math="N=1{,}5\times120=180\text{ Stufen}" />
+
+## Der zu langsame Bruder
+
+Sein Gehtempo ist kleiner als das Tempo der Stufen, also **zeigt seine Geschwindigkeit gegenüber dem Boden weiter nach oben**.
+
+<BlockMath math="\begin{aligned}
+v_{\text{B}}&=-0{,}80+1{,}0=+0{,}20\text{ Stufe s}^{-1}\\
+t&=\frac{60}{0{,}20}=300\text{ s}
+\end{aligned}" />
+
+Das Diagramm unten stellt alle Geschwindigkeiten nebeneinander, aufwärts positiv. Die Treppe hat <InlineMath math="60" /> Stufen, also ist eine Treppenlänge pro Minute eine Stufe pro Sekunde. Such den einzigen Balken unter null.
 
 <Chart
   title={<>Geschwindigkeit entlang der Rolltreppe, aufwärts positiv</>}
@@ -22,6 +66,14 @@ N&=\tfrac{120}{40}\times60=180,\qquad v_{b}=\tfrac{L}{60}-\tfrac{L}{75}=+\tfrac{
   valueLabel="Rolltreppenlängen pro Minute"
 />
 
-# Der Bruder, der zu langsam geht
+Nur Aina beim Hinuntergehen hat einen negativen Balken. Ihr Bruder geht auch abwärts, doch sein Balken bleibt **über null bei <InlineMath math="0{,}2" />**, also trägt ihn die Treppe nach <InlineMath math="300\text{ s}" /> bis nach oben.
 
-Er geht relativ zu den Stufen <InlineMath math="L" /> in <InlineMath math="75\text{ s}" />, langsamer als die Stufen steigen. Also **zeigt seine Geschwindigkeit gegenüber dem Boden weiter nach oben**, <InlineMath math="L" /> in <InlineMath math="300\text{ s}" />. Er geht die ganze Zeit abwärts und kommt trotzdem nach <InlineMath math="300\text{ s}" /> oben an. Wer erwartet, dass er unten aussteigt, hat das Vorzeichen falsch, und <InlineMath math="60\text{ s}" /> lässt seine bremsenden Schritte weg.
+## Antworten mit verlorenem Vorzeichen oder verlorener Zeit
+
+- Sofortiges Absteigen unten setzt voraus, dass sein Abwärtsgehen gewinnt, obwohl **die Stufen schneller steigen**, als er geht.
+- <InlineMath math="36" /> Stufen gilt für den Weg hinauf, der nur <InlineMath math="24\text{ s}" /> dauert, und übersieht, dass der Weg hinunter fünfmal so lang dauert.
+- <InlineMath math="60\text{ s}" /> ist die Fahrt für jemanden, der stillsteht, und lässt das Gehen weg, das ihn bremst.
+
+# Antwort
+
+Aina braucht **<InlineMath math="24\text{ s}" /> für den Weg hinauf und tritt beim Hinuntergehen auf <InlineMath math="180" /> Stufen**, und **die Treppe trägt ihren Bruder in <InlineMath math="300\text{ s}" /> nach oben**, obwohl er abwärts geht.

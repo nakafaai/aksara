@@ -1,15 +1,59 @@
-# Measure every speed in escalator lengths
+# Given
 
-Call the escalator one length <InlineMath math="L" />. The steps move at <InlineMath math="L" /> per <InlineMath math="60\text{ s}" /> and Aina walks at <InlineMath math="L" /> per <InlineMath math="40\text{ s}" /> relative to them. Walking up a rising escalator **adds the two speeds**, so she covers <InlineMath math="L" /> in <InlineMath math="24\text{ s}" />. In that time she treads only <InlineMath math="24/40" /> of the <InlineMath math="60" /> steps, <InlineMath math="36" /> steps, because the escalator does part of the climbing.
+Standing still on the rising escalator, Aina goes from bottom to top in <InlineMath math="60\text{ s}" />. With the escalator off she walks up in <InlineMath math="40\text{ s}" /> and **treads on <InlineMath math="60" /> steps**, always at the same speed relative to the steps. Her brother **steps on at the bottom** and walks down the rising escalator at a speed that would cover the switched-off escalator in <InlineMath math="75\text{ s}" />.
 
-# Walking down against the steps
+# Asked
 
-Going down, her velocity relative to the ground is the difference of the speeds, <InlineMath math="L" /> per <InlineMath math="120\text{ s}" />. **The steps keep rising under her for the whole two minutes**, and she treads them at her usual rate of <InlineMath math="60" /> steps per <InlineMath math="40\text{ s}" />, so she treads <InlineMath math="180" /> steps. Using <InlineMath math="36" /> again forgets that the downward trip lasts five times as long as the upward one.
+Aina's time to walk up the moving escalator, the number of steps she treads walking down it, and what happens to her brother.
+
+# Solution
+
+Walk the wrong way along an airport travelator. If you walk faster than the belt you slowly get somewhere, but if the belt is faster you are **carried backwards** however hard you walk. Each person on this escalator is one of those two cases.
+
+> Velocities along the escalator add with their signs, while the number of steps you tread depends only on your speed relative to the steps and how long you walk.
+
+## Every speed in steps per second
+
+The switched-off escalator shows <InlineMath math="60" /> steps, so its length is **<InlineMath math="60" /> steps**. Divide that length by each time, taking upwards as positive.
 
 <BlockMath math="\begin{aligned}
-v_{\uparrow}&=\tfrac{L}{60}+\tfrac{L}{40}=\tfrac{L}{24},\qquad v_{\downarrow}=\tfrac{L}{40}-\tfrac{L}{60}=\tfrac{L}{120}\\
-N&=\tfrac{120}{40}\times60=180,\qquad v_{b}=\tfrac{L}{60}-\tfrac{L}{75}=+\tfrac{L}{300}
+v_{\text{steps}}&=\frac{60}{60}=1.0\text{ step s}^{-1}\\
+v_{\text{Aina}}&=\frac{60}{40}=1.5\text{ steps s}^{-1}\\
+v_{\text{brother}}&=\frac{60}{75}=0.80\text{ step s}^{-1}
 \end{aligned}" />
+
+## Walking up the moving escalator
+
+Walking up a rising escalator **adds the two speeds**, so Aina gains on the top quickly.
+
+<BlockMath math="\begin{aligned}
+v&=1.5+1.0=2.5\text{ steps s}^{-1}\\
+t&=\frac{60}{2.5}=24\text{ s}
+\end{aligned}" />
+
+## Walking down against the rising steps
+
+Going down, her velocity relative to the ground is the difference of the two speeds, and it points down.
+
+<BlockMath math="\begin{aligned}
+v&=-1.5+1.0=-0.5\text{ step s}^{-1}\\
+t&=\frac{60}{0.5}=120\text{ s}
+\end{aligned}" />
+
+**The steps keep rising under her for the whole <InlineMath math="120\text{ s}" />**, and she treads them at her usual rate.
+
+<BlockMath math="N=1.5\times120=180\text{ steps}" />
+
+## The brother who walks too slowly
+
+His walking speed is smaller than the speed of the steps, so his velocity relative to the ground **still points up**.
+
+<BlockMath math="\begin{aligned}
+v_{\text{b}}&=-0.80+1.0=+0.20\text{ step s}^{-1}\\
+t&=\frac{60}{0.20}=300\text{ s}
+\end{aligned}" />
+
+The chart below sets every velocity side by side, upwards positive. The escalator has <InlineMath math="60" /> steps, so one length per minute is one step per second. Look for the only bar below zero.
 
 <Chart
   title={<>Velocity along the escalator, upwards positive</>}
@@ -22,6 +66,14 @@ N&=\tfrac{120}{40}\times60=180,\qquad v_{b}=\tfrac{L}{60}-\tfrac{L}{75}=+\tfrac{
   valueLabel="Escalator lengths per minute"
 />
 
-# The brother who walks too slowly
+Only Aina walking down has a negative bar. Her brother walks down too, yet his bar stays **above zero at <InlineMath math="0.2" />**, so the escalator carries him up to the top after <InlineMath math="300\text{ s}" />.
 
-He walks at <InlineMath math="L" /> per <InlineMath math="75\text{ s}" /> relative to the steps, slower than the steps rise. So **his velocity relative to the ground still points up**, at <InlineMath math="L" /> per <InlineMath math="300\text{ s}" />. He walks downwards the whole time and still arrives at the top after <InlineMath math="300\text{ s}" />. Expecting him to step off at the bottom gets the sign of his velocity wrong, and <InlineMath math="60\text{ s}" /> leaves out the walking that slows his ride.
+## Choices that drop a sign or a stretch of time
+
+- Stepping straight off at the bottom treats his downward walk as winning, although **the steps rise faster** than he walks.
+- <InlineMath math="36" /> steps is the count for walking up, which takes only <InlineMath math="24\text{ s}" />, so it forgets that the trip down lasts five times as long.
+- <InlineMath math="60\text{ s}" /> is the ride of someone standing still and leaves out the walking that slows him down.
+
+# Answer
+
+Aina takes **<InlineMath math="24\text{ s}" /> to walk up and treads on <InlineMath math="180" /> steps walking down**, and **the escalator carries her brother to the top in <InlineMath math="300\text{ s}" />** even though he walks downwards.

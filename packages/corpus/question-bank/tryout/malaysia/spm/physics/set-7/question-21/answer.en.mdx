@@ -1,24 +1,50 @@
-# Only part of the wind's push drives the boat
+# Given
 
-Push a shopping trolley from the side at a slant and only part of your push rolls it forward. The rest just leans on the wheels. A sail works the same way. The wind pushes at right angles to the sail, so with the sail at <InlineMath math="30^\circ" /> to the boat's path, the push points <InlineMath math="60^\circ" /> away from that path. **The forward part is <InlineMath math="400\sin30^\circ=200\text{ N}" /> and the sideways part is <InlineMath math="400\cos30^\circ=346\text{ N}" />**, which the keel soaks up. At a steady <InlineMath math="3.0\text{ m s}^{-1}" /> nothing is left over, so the water holds back with exactly <InlineMath math="200\text{ N}" />. Swap sine and cosine here and the boat seems to get <InlineMath math="346\text{ N}" /> of drive, so easing the sail would then slow it down.
+The dinghy and its crew have a **total mass of <InlineMath math="200\text{ kg}" />**. The wind pushes on the sail with <InlineMath math="400\text{ N}" /> **at right angles to the sail**, and the keel stops sideways sliding. With the sail at <InlineMath math="30^\circ" /> the dinghy moves at a **steady <InlineMath math="3.0\text{ m s}^{-1}" />**, and the water resistance is **proportional to the square of the speed**.
 
-# The first moment after easing the sail
+The sail is then eased to <InlineMath math="50^\circ" />, and the keel can hold a **sideways force of at most <InlineMath math="360\text{ N}" />**.
 
-When you start pedalling harder, your bike does not jump to a new speed. For a moment the air still pushes back just as before. Easing the sail to <InlineMath math="50^\circ" /> raises the forward part to <InlineMath math="400\sin50^\circ=306\text{ N}" />, but the boat is still at <InlineMath math="3.0\text{ m s}^{-1}" />, so **the water still holds back with the old <InlineMath math="200\text{ N}" />**. Only the <InlineMath math="106\text{ N}" /> left over speeds the boat up, so <InlineMath math="a=106/200=0.53\text{ m s}^{-2}" />. Dividing the whole <InlineMath math="306\text{ N}" /> by the mass gives <InlineMath math="1.5\text{ m s}^{-2}" />, as if the water had suddenly let go.
+# Asked
 
-# Where the speed settles
+The acceleration just after the sail is eased, the speed at which the dinghy finally moves steadily, and the smallest sail angle the keel allows.
 
-Try walking fast through a swimming pool. The water fights you much harder, not just a little harder. Here the resistance goes with the square of the speed, <InlineMath math="F=kv^2" />. **From the steady run, <InlineMath math="k=200/3.0^2=22.2\text{ N s}^2\text{ m}^{-2}" />**. The boat stops speeding up once the resistance has grown to <InlineMath math="306\text{ N}" />, so <InlineMath math="v=\sqrt{306/22.2}=3.7\text{ m s}^{-1}" />. A drive <InlineMath math="1.53" /> times bigger buys a speed only <InlineMath math="\sqrt{1.53}=1.24" /> times bigger. Scaling the speed up in step with the force lands on <InlineMath math="4.6\text{ m s}^{-1}" />, which only fits a resistance that grows in step with speed.
+# Solution
+
+Push a shopping trolley from the side at a slant and only part of your push rolls it forward, while the rest just presses the wheels sideways. The wind on a sail splits in the same way, into **a forward drive and a sideways push** that the keel has to hold.
+
+> Water resistance depends on speed, and speed cannot change in an instant, so right after any change in the drive the old resistance still acts.
+
+## Splitting the wind force
+
+With the sail at <InlineMath math="30^\circ" />, the wind force points <InlineMath math="60^\circ" /> away from the direction of motion. Resolve it **along and across the path** of the dinghy:
 
 <BlockMath math="\begin{aligned}
-400\sin30^\circ&=200\text{ N}=k(3.0)^2\ \Rightarrow\ k=22.2\text{ N s}^2\text{ m}^{-2}\\
-a&=\frac{400\sin50^\circ-200}{200}=\frac{306-200}{200}=0.53\text{ m s}^{-2}\\
-v&=\sqrt{\frac{306}{22.2}}=3.7\text{ m s}^{-1},\qquad 400\cos\alpha\le360\ \Rightarrow\ \alpha\ge25.8^\circ
+F_{\text{forward}}&=400\sin30^\circ=200\text{ N}\\
+F_{\text{side}}&=400\cos30^\circ=346\text{ N}
 \end{aligned}" />
 
-# How tight the sail may be pulled in
+At a **steady speed nothing is left over**, so the water resistance is exactly <InlineMath math="200\text{ N}" /> at <InlineMath math="3.0\text{ m s}^{-1}" />. That fixes the constant in <InlineMath math="F=kv^2" />:
 
-Think of the keel as a hand on the side of the boat that can only hold so hard. Pulling the sail in closer to the boat's path tips the wind's push more to the side. **The sideways part <InlineMath math="400\cos\alpha" /> must stay at or below <InlineMath math="360\text{ N}" />**, so <InlineMath math="\cos\alpha\le0.90" /> and <InlineMath math="\alpha\ge26^\circ" />. Any tighter and the boat starts skidding sideways. Writing the sideways part as <InlineMath math="400\sin\alpha" /> gives <InlineMath math="64^\circ" />, but that is where the forward drive reaches <InlineMath math="360\text{ N}" />, the other end of the range.
+<BlockMath math="k=\frac{200}{3.0^2}=22.2\text{ N s}^2\text{ m}^{-2}" />
+
+## The first moment after easing the sail
+
+Easing the sail raises the drive at once, but the dinghy is still moving at <InlineMath math="3.0\text{ m s}^{-1}" />. So **the water still resists with the old <InlineMath math="200\text{ N}" />**, and only the difference speeds the dinghy up:
+
+<BlockMath math="\begin{aligned}
+F_{\text{forward}}&=400\sin50^\circ=306\text{ N}\\
+a&=\frac{306-200}{200}=0.53\text{ m s}^{-2}
+\end{aligned}" />
+
+## The new steady speed
+
+The dinghy keeps speeding up until the resistance has **grown to match the new drive** of <InlineMath math="306\text{ N}" />. Because the resistance goes with <InlineMath math="v^2" />, the speed grows only with the square root of the force:
+
+<BlockMath math="v=\sqrt{\frac{306}{22.2}}=3.7\text{ m s}^{-1}" />
+
+## The tightest angle the keel allows
+
+The chart below plots the forward drive and the sideways push against the sail angle, with the keel limit as a flat line. Look for the angle where the sideways push meets that line.
 
 <Chart
   title={<>Drive and sideways push as the sail swings out</>}
@@ -31,3 +57,21 @@ Think of the keel as a hand on the side of the boat that can only hold so hard. 
   ]}
   valueLabel="Force (N)"
 />
+
+Pulling the sail in closer **tips more of the wind force sideways**. The sideways push meets the <InlineMath math="360\text{ N}" /> line near <InlineMath math="26^\circ" />, and any tighter angle would make the dinghy skid. The limit follows from the sideways part:
+
+<BlockMath math="\begin{aligned}
+400\cos\alpha&\le360\\
+\cos\alpha&\le0.90\\
+\alpha&\ge25.8^\circ\approx26^\circ
+\end{aligned}" />
+
+## Answers that misread the sail forces
+
+- An acceleration of <InlineMath math="1.5\text{ m s}^{-2}" /> divides the whole <InlineMath math="306\text{ N}" /> by the mass, as if **the water stopped resisting** the moment the sail moved.
+- A final speed of <InlineMath math="4.6\text{ m s}^{-1}" /> scales the speed in step with the force, which only fits a resistance proportional to <InlineMath math="v" />.
+- An angle of <InlineMath math="64^\circ" /> writes the sideways push as <InlineMath math="400\sin\alpha" />, but that is where the forward drive reaches <InlineMath math="360\text{ N}" />.
+
+# Answer
+
+Just after the sail is eased the dinghy accelerates at **<InlineMath math="0.53\text{ m s}^{-2}" />, it settles at <InlineMath math="3.7\text{ m s}^{-1}" />, and the keel allows a sail angle no smaller than <InlineMath math="26^\circ" />**.

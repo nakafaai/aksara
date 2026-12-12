@@ -1,14 +1,44 @@
-# Light hitting the panel at a slant
+# Given
 
-Shine a torch straight at a sheet of paper, then tilt the paper. The same beam now spreads over more paper, so each bit gets less light. **Light arriving at <InlineMath math="37^\circ" /> to the normal meets the panel as if it were only <InlineMath math="1.2\cos37^\circ=0.96\text{ m}^2" /> big**, so it catches <InlineMath math="800\times0.96=767\text{ W}" /> of light and makes <InlineMath math="0.18\times767=138\text{ W}" />. Forgetting the slant gives <InlineMath math="173\text{ W}" />, the output of a panel turned straight at the Sun.
+A solar panel of **area <InlineMath math="1.2\text{ m}^2" />** converts <InlineMath math="18\%" /> of the light falling on it into electrical energy. Sunlight of <InlineMath math="800\text{ W m}^{-2}" />, measured on a surface facing the Sun, strikes the panel **at <InlineMath math="37^\circ" /> to its normal**. The <InlineMath math="12\text{ V}" />, <InlineMath math="100\text{ A h}" /> battery **stores only <InlineMath math="75\%" />** of the energy reaching it.
 
-# Filling the top half
+The sun stays steady for <InlineMath math="6.0" /> hours, and the battery starts half full and **must never drop below half**.
 
-Filling this battery is like filling a leaky bucket. Only part of what you pour in stays. The battery holds <InlineMath math="12\text{ V}\times100\text{ A h}=1200\text{ W h}" /> and starts half full, so <InlineMath math="600\text{ W h}" /> more fills it. **Only three quarters of the panel's power is stored, <InlineMath math="0.75\times138=104\text{ W}" />, so filling up takes <InlineMath math="600/104=5.8\text{ h}" />**, just inside the <InlineMath math="6.0\text{ h}" /> of sun. Using the whole <InlineMath math="138\text{ W}" /> gets there in <InlineMath math="4.3\text{ h}" />, as if nothing leaked on the way in.
+# Asked
 
-# What the night may use
+The electrical power of the panel, how long after charging starts the battery is full, and how long that night it can run a <InlineMath math="60\text{ W}" /> refrigerator.
 
-Think of a phone you must never let drop below half. Only the top half of its charge is yours to use. **The fridge may use only the top <InlineMath math="600\text{ W h}" />, which lasts <InlineMath math="600/60=10\text{ h}" />**. The last <InlineMath math="0.2\text{ h}" /> of sunshine finds the battery already full, so that energy is lost. Counting all <InlineMath math="6.0\text{ h}" /> of charging as stored gives <InlineMath math="621\text{ W h}" /> and <InlineMath math="10.4\text{ h}" />, more than a full battery can hold.
+# Solution
+
+Shine a torch straight at a sheet of paper, then tilt the paper. The same beam now **spreads over more paper**, so a tilted panel catches less light than its full area suggests.
+
+> Every loss multiplies along the chain, so follow it in order: light caught, electrical power made, energy stored, and only then the energy the night may use.
+
+## The electrical power of the panel
+
+The light arrives at <InlineMath math="37^\circ" /> to the normal, so the panel catches it **as if its area were only <InlineMath math="1.2\cos37^\circ" />**:
+
+<BlockMath math="\begin{aligned}
+A_{\text{eff}}&=1.2\cos37^\circ=0.958\text{ m}^2\\
+P_{\text{light}}&=800\times0.958=767\text{ W}\\
+P&=0.18\times767=138\text{ W}
+\end{aligned}" />
+
+## Filling the top half
+
+The battery holds <InlineMath math="1200\text{ W h}" /> and starts half full. Only **three quarters of the panel's power is stored**, so the top half fills at the slower rate:
+
+<BlockMath math="\begin{aligned}
+E_{\text{needed}}&=\tfrac12\times12\times100=600\text{ W h}\\
+P_{\text{stored}}&=0.75\times138=103.5\text{ W}\\
+t&=\frac{600}{103.5}=5.8\text{ h}
+\end{aligned}" />
+
+That is just inside the <InlineMath math="6.0\text{ h}" /> of sunshine.
+
+## What the night may use
+
+The chart below follows the charge through the day and the night, with the lowest allowed charge as a flat line. Look at where the charge levels off and where it meets the half line again.
 
 <Chart
   title={<>Battery charge over the day and the night</>}
@@ -21,8 +51,16 @@ Think of a phone you must never let drop below half. Only the top half of its ch
   valueLabel="Charge (% of full)"
 />
 
-<BlockMath math="\begin{aligned}
-P&=0.18\times800\times1.2\cos37^\circ=138\text{ W}\\
-t&=\frac{600\text{ W h}}{0.75\times138\text{ W}}=5.8\text{ h}<6.0\text{ h}\\
-t'&=\frac{600\text{ W h}}{60\text{ W}}=10\text{ h}
-\end{aligned}" />
+The charge **levels off at full from <InlineMath math="5.8\text{ h}" />**, so the last <InlineMath math="0.2\text{ h}" /> of sunshine is wasted. At night the fridge may use only the top half:
+
+<BlockMath math="t'=\frac{600\text{ W h}}{60\text{ W}}=10\text{ h}" />
+
+## Answers that skip a step in the energy chain
+
+- A power of <InlineMath math="173\text{ W}" />, with the <InlineMath math="4.6\text{ h}" /> that follows, forgets **the slant** and treats the panel as facing the Sun.
+- A filling time of <InlineMath math="4.3\text{ h}" /> stores all <InlineMath math="138\text{ W}" />, as if nothing were lost on the way into the battery.
+- A night of <InlineMath math="10.4\text{ h}" /> counts all <InlineMath math="6.0\text{ h}" /> of charging as stored, <InlineMath math="621\text{ W h}" />, more than the top half of the battery can hold.
+
+# Answer
+
+The panel produces **<InlineMath math="138\text{ W}" />, the battery is full <InlineMath math="5.8\text{ h}" /> after charging starts, and it runs the refrigerator for <InlineMath math="10\text{ h}" />** that night.

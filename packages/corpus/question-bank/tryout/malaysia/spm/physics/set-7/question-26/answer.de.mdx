@@ -1,10 +1,51 @@
-# Der Druck kommt vom Wasser über dem Hahn
+# Gegeben
 
-Tauch auf den Grund eines Beckens, und deine Ohren spüren das ganze Wasser über dir. Ein Wasserhahn spürt dasselbe, nämlich das Wasser zwischen ihm und dem Spiegel im Turm. **Im Stockwerk <InlineMath math="3" /> ist diese Säule <InlineMath math="25-9{,}0=16\text{ m}" /> hoch, also zeigt das Manometer <InlineMath math="1000\times10\times16=1{,}6\times10^{5}\text{ Pa}" />**. Es zeigt nur den Druck über dem Luftdruck. Zählst du den Luftdruck dazu und kommst auf <InlineMath math="2{,}6\times10^{5}\text{ Pa}" />, nimmst du etwas mit, das das Gerät gar nicht misst.
+Der Wasserspiegel im vollen Turm liegt **<InlineMath math="25\text{ m}" /> über dem Boden**. Die Stockwerke liegen <InlineMath math="3{,}0\text{ m}" /> übereinander, die Hähne im Stock <InlineMath math="3" /> also <InlineMath math="9{,}0\text{ m}" /> hoch. Die Waschmaschine braucht einen **Überdruck von mindestens <InlineMath math="5{,}0\times10^{4}\text{ Pa}" />**, mit <InlineMath math="\rho=1000\text{ kg m}^{-3}" /> und <InlineMath math="g=10\text{ m s}^{-2}" />.
 
-# Fünf Meter Wasser für die Maschine
+Der Tank hat einen **Querschnitt von <InlineMath math="10\text{ m}^2" />**, sein Boden liegt <InlineMath math="20\text{ m}" /> hoch. Bis zum Abend sind <InlineMath math="30\text{ m}^3" /> entnommen.
 
-Stich zwei Löcher in eine volle Plastikflasche, eins unten und eins oben. Aus dem unteren spritzt es stärker, weil mehr Wasser darauf drückt. Die Maschine braucht <InlineMath math="5{,}0\times10^{4}\text{ Pa}" />, und das liefern <InlineMath math="5{,}0\text{ m}" /> Wasser. **Ein Stockwerk funktioniert also nur, solange der Spiegel im Turm mindestens <InlineMath math="5{,}0\text{ m}" /> über seinem Hahn steht**. Mit vollem Tank reicht das für Hähne bis <InlineMath math="20\text{ m}" /> Höhe. Stockwerk <InlineMath math="6" /> auf <InlineMath math="18\text{ m}" /> schafft es, Stockwerk <InlineMath math="7" /> auf <InlineMath math="21\text{ m}" /> nicht.
+# Gesucht
+
+Der Überdruck an einem Hahn im Stock <InlineMath math="3" /> bei vollem Tank, das höchste Stockwerk, in dem die Maschine dann und am Abend läuft, und das Wasservolumen im Tank in dem Moment, in dem die Maschine im Stock <InlineMath math="6" /> ausfällt.
+
+# Lösung
+
+Tauch zum Grund eines Beckens, und deine Ohren spüren **das ganze Wasser über dir**. Ein Hahn spürt das Wasser zwischen sich und dem Spiegel im Turm, also zählt nur diese Höhe und nicht die Länge der Rohre.
+
+> Ein Manometer zeigt nur den Druck über dem Luftdruck an, es zählt also allein die Wassersäule ohne zusätzlichen Luftdruck.
+
+## Der Druck im dritten Stock
+
+Die Säule über dem Hahn im Stock <InlineMath math="3" /> reicht **vom Hahn bis zum Spiegel im Turm**:
+
+<BlockMath math="\begin{aligned}
+h&=25-9{,}0=16\text{ m}\\
+p&=\rho gh=1000\times10\times16=1{,}6\times10^{5}\text{ Pa}
+\end{aligned}" />
+
+## Das höchste Stockwerk bei vollem Tank
+
+Rechne den nötigen Druck der Maschine in die Wasserhöhe um, die ihn liefert:
+
+<BlockMath math="h_{\min}=\frac{5{,}0\times10^{4}}{1000\times10}=5{,}0\text{ m}" />
+
+Ein Hahn funktioniert also nur, solange **der Spiegel mindestens <InlineMath math="5{,}0\text{ m}" /> über ihm liegt**. Mit dem Spiegel bei <InlineMath math="25\text{ m}" /> muss Stock <InlineMath math="n" /> in <InlineMath math="3{,}0n" /> Metern Höhe erfüllen:
+
+<BlockMath math="\begin{aligned}
+3{,}0n&\le25-5{,}0=20\\
+n&\le6{,}7\ \Rightarrow\ n=6
+\end{aligned}" />
+
+## Der Wasserstand am Abend
+
+Verteilt auf **einen Querschnitt von <InlineMath math="10\text{ m}^2" />** senken <InlineMath math="30\text{ m}^3" /> den Spiegel nur um wenige Meter:
+
+<BlockMath math="\begin{aligned}
+\Delta h&=\frac{30}{10}=3{,}0\text{ m}\\
+h_{\text{Spiegel}}&=25-3{,}0=22\text{ m}
+\end{aligned}" />
+
+Das Diagramm unten zeigt die Wasserhöhe über jedem Hahn, bei vollem Tank und am Abend. Vergleiche jeden Balken mit der Linie bei <InlineMath math="5{,}0\text{ m}" />, die die Maschine braucht.
 
 <Chart
   title={<>Wassersäule über dem Hahn jedes Stockwerks</>}
@@ -19,17 +60,24 @@ Stich zwei Löcher in eine volle Plastikflasche, eins unten und eins oben. Aus d
   valueLabel="Wasser über dem Hahn (m)"
 />
 
-# Der Wasserstand am Abend
+Am Abend fällt Stock <InlineMath math="6" /> auf <InlineMath math="4{,}0\text{ m}" /> unter die Linie, während **Stock <InlineMath math="5" /> noch <InlineMath math="7{,}0\text{ m}" /> hat**. Hähne bis <InlineMath math="17\text{ m}" /> funktionieren, also ist Stock <InlineMath math="5" /> bei <InlineMath math="15\text{ m}" /> der höchste.
 
-Schöpf Wasser aus einer breiten Wanne, und der Spiegel sinkt kaum. Je breiter die Wanne, desto kleiner der Abfall. **Hier verteilen sich <InlineMath math="30\text{ m}^3" /> auf <InlineMath math="10\text{ m}^2" />, das sind <InlineMath math="3{,}0\text{ m}" /> weniger**, also steht der Spiegel bei <InlineMath math="22\text{ m}" />, und Hähne bis <InlineMath math="17\text{ m}" /> funktionieren noch. Stockwerk <InlineMath math="5" /> auf <InlineMath math="15\text{ m}" /> ist jetzt das höchste. Liest du <InlineMath math="30\text{ m}^3" /> als <InlineMath math="30\text{ m}" /> Abfall, ist der Tank auf dem Papier leer, und kein Stockwerk funktioniert mehr.
+## Wenn der sechste Stock ausfällt
 
-# Wenn Stockwerk <InlineMath math="6" /> aufgibt
-
-Eine Teekanne hört auf zu gießen, obwohl unter der Tülle noch Tee drin ist. Der Hahn im Stockwerk <InlineMath math="6" /> auf <InlineMath math="18\text{ m}" /> braucht den Spiegel bei <InlineMath math="18+5{,}0=23\text{ m}" /> oder höher. Der Tankboden liegt bei <InlineMath math="20\text{ m}" />, also **stehen in diesem Moment noch <InlineMath math="3{,}0\text{ m}" /> Wasser im Tank, <InlineMath math="3{,}0\times10=30\text{ m}^3" />**. Die <InlineMath math="20\text{ m}^3" />, die unterwegs auftauchen, sind das bis dahin entnommene Wasser, und <InlineMath math="3{,}0\text{ m}^3" /> vergisst, die Tiefe mit der Fläche malzunehmen.
+Der Hahn im Stock <InlineMath math="6" /> bei <InlineMath math="18\text{ m}" /> braucht den Spiegel **bei <InlineMath math="23\text{ m}" /> oder höher**. Der Tankboden liegt bei <InlineMath math="20\text{ m}" />, also bleibt in diesem Moment:
 
 <BlockMath math="\begin{aligned}
-p_3&=1000\times10\times(25-9{,}0)=1{,}6\times10^{5}\text{ Pa}\\
-h_{\min}&=\frac{5{,}0\times10^{4}}{1000\times10}=5{,}0\text{ m}\ \Rightarrow\ 3{,}0n\le20\ \Rightarrow\ n=6\\
-\Delta h&=\frac{30}{10}=3{,}0\text{ m}\ \Rightarrow\ 3{,}0n\le17\ \Rightarrow\ n=5\\
+h_{\text{Spiegel}}&=18+5{,}0=23\text{ m}\\
 V&=(23-20)\times10=30\text{ m}^3
 \end{aligned}" />
+
+## Antworten mit falsch gelesenem Wasserturm
+
+- Ein Druck von <InlineMath math="2{,}6\times10^{5}\text{ Pa}" /> addiert **den Luftdruck**, den ein Manometer nicht mitzählt.
+- Kein funktionierendes Stockwerk am Abend liest <InlineMath math="30\text{ m}^3" /> als Absinken um <InlineMath math="30\text{ m}" />.
+- Ein Volumen von <InlineMath math="20\text{ m}^3" /> ist das Wasser, das beim Ausfall von Stock <InlineMath math="6" /> schon entnommen ist, nicht der Rest.
+- Ein Volumen von <InlineMath math="3{,}0\text{ m}^3" /> vergisst, die Tiefe mit der Fläche des Tanks zu multiplizieren.
+
+# Antwort
+
+Ein Hahn im Stock <InlineMath math="3" /> zeigt **<InlineMath math="1{,}6\times10^{5}\text{ Pa}" />, die Maschine läuft bei vollem Tank bis Stock <InlineMath math="6" /> und am Abend bis Stock <InlineMath math="5" />, und beim Ausfall von Stock <InlineMath math="6" /> sind noch <InlineMath math="30\text{ m}^3" /> im Tank**.

@@ -1,10 +1,36 @@
-# Turns follow the voltage
+# Given
 
-A transformer shares out voltage the way a staircase shares out height, with the same step for every turn. **<InlineMath math="240\text{ V}" /> over <InlineMath math="2400" /> turns is <InlineMath math="0.10\text{ V}" /> per turn, so <InlineMath math="16\text{ V}" /> needs <InlineMath math="160" /> turns**. Turning the ratio upside down gives <InlineMath math="36\,000" /> turns, which would step the voltage up instead.
+The primary coil has **<InlineMath math="2400" /> turns on the <InlineMath math="240\text{ V}" /> mains**. The track coil gives <InlineMath math="16\text{ V}" /> to a train drawing <InlineMath math="1.5\text{ A}" />, and the accessory coil gives <InlineMath math="12\text{ V}" /> to **six lamps of <InlineMath math="12\text{ V}" />, <InlineMath math="3.0\text{ W}" />** in parallel. With everything running the transformer is <InlineMath math="84\%" /> efficient, and **its power loss stays the same whatever the load**.
 
-# The loss that never changes
+# Asked
 
-A shop pays the same rent in a busy month and in a quiet one. The transformer's heat loss is like that rent. **With both loads the output is <InlineMath math="16\times1.5+6\times3.0=42\text{ W}" /> and the input <InlineMath math="42/0.84=50\text{ W}" />, so the transformer loses <InlineMath math="8.0\text{ W}" />**, and it still loses <InlineMath math="8.0\text{ W}" /> when the lamps go off.
+The number of turns on the track coil, the primary current with the lamps off and the train still drawing <InlineMath math="1.5\text{ A}" />, and the efficiency then.
+
+# Solution
+
+A shop pays the same rent in a busy month and in a quiet one, so in a quiet month **the rent eats a bigger share** of the takings. The heat lost in the transformer's coils and core works like that rent.
+
+> The primary current comes from the input power, which is the output power plus the loss, never the output power alone.
+
+## The turns on the track coil
+
+The turns ratio equals **the voltage ratio**, and only the track coil's own voltage matters here:
+
+<BlockMath math="N_s=2400\times\frac{16}{240}=160" />
+
+## The fixed loss
+
+With both loads running, find the output, then the input from the efficiency. The difference is **the loss that never changes**:
+
+<BlockMath math="\begin{aligned}
+P_{\text{out}}&=16\times1.5+6\times3.0=42\text{ W}\\
+P_{\text{in}}&=\frac{42}{0.84}=50\text{ W}\\
+P_{\text{loss}}&=50-42=8.0\text{ W}
+\end{aligned}" />
+
+## The lamps switched off
+
+The chart below compares the mains power, the power to the loads and the loss, with the lamps on and off. Look at the loss bar in both cases.
 
 <Chart
   title={<>Where the mains power goes</>}
@@ -19,12 +45,20 @@ A shop pays the same rent in a busy month and in a quiet one. The transformer's 
   valueLabel="Power (W)"
 />
 
-# Lamps off
-
-When fewer guests come to a party, the hall still costs the same, so more of the money goes on the hall. **The mains now supply <InlineMath math="24+8.0=32\text{ W}" />, so <InlineMath math="I_p=32/240=0.13\text{ A}" />, and the efficiency falls to <InlineMath math="24/32=75\%" />**. Keeping <InlineMath math="84\%" /> gives <InlineMath math="0.12\text{ A}" />, as if the loss shrank with the load. Leaving the input at <InlineMath math="50\text{ W}" /> gives <InlineMath math="0.21\text{ A}" /> and <InlineMath math="48\%" />, as if the dark lamps still drew power.
+The loss stays at <InlineMath math="8.0\text{ W}" /> while the useful output drops to <InlineMath math="24\text{ W}" />, so **the loss becomes a bigger share** of the input:
 
 <BlockMath math="\begin{aligned}
-N_s&=2400\times\frac{16}{240}=160\\
-P_p&=\frac{16\times1.5+6\times3.0}{0.84}=50\text{ W},\quad P_L=50-42=8.0\text{ W}\\
-I_p&=\frac{24+8.0}{240}=0.13\text{ A},\quad \eta=\frac{24}{32}=75\%
+P_{\text{in}}&=24+8.0=32\text{ W}\\
+I_p&=\frac{32}{240}=0.133\text{ A}\approx0.13\text{ A}\\
+\eta&=\frac{24}{32}\times100\%=75\%
 \end{aligned}" />
+
+## Answers that let the loss change
+
+- A coil of <InlineMath math="36\,000" /> turns inverts the ratio, which would **step the voltage up** instead of down.
+- A current of <InlineMath math="0.12\text{ A}" /> with <InlineMath math="84\%" /> keeps the efficiency fixed, as if the loss shrank with the load.
+- A current of <InlineMath math="0.21\text{ A}" /> with <InlineMath math="48\%" /> leaves the input at <InlineMath math="50\text{ W}" />, as if the dark lamps still drew power.
+
+# Answer
+
+The track coil has **<InlineMath math="160" /> turns, the primary current with the lamps off is <InlineMath math="0.13\text{ A}" />, and the efficiency falls to <InlineMath math="75\%" />**.

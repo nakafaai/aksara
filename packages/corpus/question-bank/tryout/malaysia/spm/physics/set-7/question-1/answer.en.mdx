@@ -1,6 +1,22 @@
-# Find the reading that broke the pattern
+# Given
 
-Up to <InlineMath math="4.0\text{ N}" /> every extra newton moves the pointer about <InlineMath math="2.0\text{ cm}" />. The last newton moves it <InlineMath math="3.5\text{ cm}" />, so **the <InlineMath math="5.0\text{ N}" /> reading was taken past the elastic limit** and has to go. Keep it and you get <InlineMath math="5.0\text{ N}" /> over <InlineMath math="11.5\text{ cm}" />, about <InlineMath math="43\text{ N m}^{-1}" />, a stiffness the spring never had while it obeyed Hooke's law.
+With no load the pointer reads <InlineMath math="12.0\text{ cm}" />. Loads of <InlineMath math="1.0" />, <InlineMath math="2.0" />, <InlineMath math="3.0" />, <InlineMath math="4.0" /> and <InlineMath math="5.0\text{ N}" /> give <InlineMath math="14.0" />, <InlineMath math="16.1" />, <InlineMath math="17.9" />, <InlineMath math="20.0" /> and <InlineMath math="23.5\text{ cm}" />, and **one reading was taken past the elastic limit**. Half of the spring, cut at its middle and stretched by <InlineMath math="4.0\text{ N}" />, gives **all its stored energy** to a <InlineMath math="20\text{ g}" /> ball.
+
+# Asked
+
+The spring constant, the elastic potential energy stored at <InlineMath math="4.0\text{ N}" />, and the launch speed of the ball from the half spring.
+
+# Solution
+
+Hang the same bag on a long chain of paper clips and on a short one. Every clip opens a little, so the long chain stretches more, while the short chain **shares the pull among fewer clips** and stretches less. A spring cut in half behaves like the short chain.
+
+> Only readings on the straight force-extension line obey Hooke's law, and the energy a spring stores is the triangle under that line, half of force times extension.
+
+## Finding the reading past the elastic limit
+
+Up to <InlineMath math="4.0\text{ N}" />, every extra newton moves the pointer about <InlineMath math="2.0\text{ cm}" />. The last newton moves it <InlineMath math="3.5\text{ cm}" />, which is **far more than the pattern allows**.
+
+The chart below sets the readings beside a Hooke's law line that rises <InlineMath math="2.0\text{ cm}" /> per newton. Look for the load at which the two lines part.
 
 <Chart
   title={<>Pointer readings against the Hooke line</>}
@@ -13,19 +29,49 @@ Up to <InlineMath math="4.0\text{ N}" /> every extra newton moves the pointer ab
   valueLabel="Pointer reading (cm)"
 />
 
-The clean readings give <InlineMath math="4.0\text{ N}" /> for <InlineMath math="8.0\text{ cm}" />, so <InlineMath math="k=50\text{ N m}^{-1}" />.
+The lines agree up to <InlineMath math="4.0\text{ N}" /> and part only at <InlineMath math="5.0\text{ N}" />, so **the last reading is left out**. Keeping it would give <InlineMath math="5.0\text{ N}" /> over <InlineMath math="11.5\text{ cm}" />, about <InlineMath math="43\text{ N m}^{-1}" />, a stiffness the spring never had while it obeyed Hooke's law.
 
-# The energy is a triangle, not a rectangle
-
-The force grew from zero to <InlineMath math="4.0\text{ N}" /> while the spring stretched, so the work done is the area of a triangle under the force-extension line, **half of force times extension**: <InlineMath math="0.16\text{ J}" />. Multiplying <InlineMath math="4.0\text{ N}" /> by <InlineMath math="0.080\text{ m}" /> without the half doubles it to <InlineMath math="0.32\text{ J}" />.
-
-# Half a spring is twice as stiff
-
-Each half of the spring carries the full load but has only half the coils to share the stretch, so **the half spring has <InlineMath math="k=100\text{ N m}^{-1}" />** and stretches just <InlineMath math="0.040\text{ m}" /> under <InlineMath math="4.0\text{ N}" />. It stores <InlineMath math="0.080\text{ J}" />, and that is all the ball can get.
+Use the <InlineMath math="4.0\text{ N}" /> reading, measured from the unloaded position.
 
 <BlockMath math="\begin{aligned}
-k&=\frac{4.0\text{ N}}{0.080\text{ m}}=50\text{ N m}^{-1},\qquad E=\tfrac12Fx=\tfrac12\times4.0\times0.080=0.16\text{ J}\\
-k'&=2k=100\text{ N m}^{-1},\quad x'=0.040\text{ m},\quad E'=0.080\text{ J}=\tfrac12\times0.020\times v^2\ \Rightarrow\ v=2.8\text{ m s}^{-1}
+x&=20.0-12.0=8.0\text{ cm}=0.080\text{ m}\\
+k&=\frac{F}{x}=\frac{4.0}{0.080}=50\text{ N m}^{-1}
 \end{aligned}" />
 
-Handing the ball the whole spring's <InlineMath math="0.16\text{ J}" /> would launch it at <InlineMath math="4.0\text{ m s}^{-1}" />, but the shorter spring stores only half as much at the same load.
+## Energy stored as a triangle
+
+The force grew from zero to <InlineMath math="4.0\text{ N}" /> while the spring stretched, so the work done is the **area of a triangle** under the force-extension line.
+
+<BlockMath math="\begin{aligned}
+E&=\tfrac12Fx\\
+&=\tfrac12(4.0)(0.080)\\
+&=0.16\text{ J}
+\end{aligned}" />
+
+## Half a spring is twice as stiff
+
+Each half carries the full <InlineMath math="4.0\text{ N}" /> load but has only half the coils to share the stretch. The extension halves, so **the spring constant doubles**.
+
+<BlockMath math="\begin{aligned}
+k'&=2k=100\text{ N m}^{-1}\\
+x'&=\frac{4.0}{100}=0.040\text{ m}\\
+E'&=\tfrac12(4.0)(0.040)=0.080\text{ J}
+\end{aligned}" />
+
+All of that energy becomes kinetic energy of the <InlineMath math="0.020\text{ kg}" /> ball.
+
+<BlockMath math="\begin{aligned}
+\tfrac12mv^2&=E'\\
+v&=\sqrt{\frac{2(0.080)}{0.020}}=\sqrt{8.0}\\
+&=2.8\text{ m s}^{-1}
+\end{aligned}" />
+
+## Choices built on the wrong spring or the wrong reading
+
+- <InlineMath math="43\text{ N m}^{-1}" />, <InlineMath math="0.19\text{ J}" /> and <InlineMath math="3.0\text{ m s}^{-1}" /> keep the <InlineMath math="5.0\text{ N}" /> reading taken **past the elastic limit**.
+- <InlineMath math="0.32\text{ J}" /> multiplies force by extension without the half, a rectangle instead of a triangle.
+- <InlineMath math="4.0\text{ m s}^{-1}" /> hands the ball the whole spring's <InlineMath math="0.16\text{ J}" />, although the half spring stores only <InlineMath math="0.080\text{ J}" /> at the same load.
+
+# Answer
+
+The spring has **a spring constant of <InlineMath math="50\text{ N m}^{-1}" /> and stores <InlineMath math="0.16\text{ J}" /> at <InlineMath math="4.0\text{ N}" />, and the half spring launches the ball at <InlineMath math="2.8\text{ m s}^{-1}" />**.

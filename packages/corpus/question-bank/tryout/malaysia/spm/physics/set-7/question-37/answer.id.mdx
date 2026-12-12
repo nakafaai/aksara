@@ -1,10 +1,51 @@
-# Apa yang diinginkan rangkaian
+# Diketahui
 
-Bayangkan pompa sebagai tukang kebun yang menyiram saat tanah kering dan tidak hujan, atau kapan saja tombol ditekan, tetapi tidak pernah dari tangki kosong. **Itulah <InlineMath math="P=(S\cdot\overline{R}+M)\cdot\overline{E}" />**. Dengan <InlineMath math="E=1" /> tidak ada yang menyala. Dengan <InlineMath math="E=0" /> pompa menyala untuk keempat kombinasi dengan <InlineMath math="M=1" /> dan untuk satu lagi, tanah kering tanpa hujan, jadi <InlineMath math="5" /> dari <InlineMath math="16" />. Mengabaikan <InlineMath math="E" /> saat menghitung menggandakannya menjadi <InlineMath math="10" />.
+Pompa menyala saat <InlineMath math="P=1" />. Sensor tanah <InlineMath math="S" /> dan sensor hujan <InlineMath math="R" /> **setelah gerbang NOT** masuk ke gerbang AND, keluarannya dan sakelar manual <InlineMath math="M" /> masuk ke gerbang OR, lalu keluaran itu bersama sensor tangki <InlineMath math="E" /> setelah gerbang NOT kedua masuk ke gerbang AND terakhir.
 
-# Tangki yang menentukan
+Tangki penuh berisi air untuk **tepat <InlineMath math="3" /> jam pemompaan** dan **diisi ulang di awal jam <InlineMath math="7" />**. Selama satu jam penuh, <InlineMath math="E=1" /> bila tangki kosong di awal jam itu. Tabel pada soal memberi <InlineMath math="S" />, <InlineMath math="R" />, dan <InlineMath math="M" /> untuk delapan jam.
 
-Senter yang baterainya tahan tiga jam padam setelah tiga jam dipakai, bukan setelah tiga jam di jam dinding. **Pompa ingin menyala pada jam <InlineMath math="1" />, <InlineMath math="3" />, <InlineMath math="4" />, <InlineMath math="5" />, <InlineMath math="6" />, <InlineMath math="7" />, dan <InlineMath math="8" />, tetapi jam <InlineMath math="1" />, <InlineMath math="3" />, dan <InlineMath math="4" /> menghabiskan air tangki, jadi jam <InlineMath math="5" /> dan <InlineMath math="6" /> dimulai dengan <InlineMath math="E=1" />**. Pengisian ulang mengembalikan jam <InlineMath math="7" /> dan <InlineMath math="8" />, jadi pompa menyala selama <InlineMath math="5" /> jam. Mengabaikan tangki memberi <InlineMath math="7" />.
+# Ditanyakan
+
+Pada berapa dari enam belas kombinasi masukan pompa menyala, pada berapa dari delapan jam pompa menyala, dan pada berapa jam pompa akan menyala bila gerbang NOT pada <InlineMath math="R" /> tidak ada.
+
+# Penyelesaian
+
+Bayangkan pompa sebagai tukang kebun yang menyiram saat **tanah kering dan tidak hujan**, atau kapan pun tombol ditekan, tetapi tidak pernah dari tangki kosong.
+
+> Sensor tangki bergantung pada berapa jam pompa sudah menyala, jadi telusuri jam-jamnya secara berurutan, jangan menilai tiap jam sendiri-sendiri.
+
+## Logika pompa
+
+Membaca gerbang dari sensor sampai pompa menghasilkan keluarannya:
+
+<BlockMath math="P=(S\cdot\overline{R}+M)\cdot\overline{E}" />
+
+Dengan <InlineMath math="E=1" /> tidak ada yang menyala. Dengan <InlineMath math="E=0" /> pompa menyala pada **keempat kombinasi dengan <InlineMath math="M=1" />**, dan pada satu lagi, yaitu <InlineMath math="S=1" /> dengan <InlineMath math="R=0" /> dan <InlineMath math="M=0" />. Jumlahnya <InlineMath math="5" /> dari <InlineMath math="16" /> kombinasi.
+
+## Menelusuri delapan jam
+
+Tabel di bawah mengikuti kedua rangkaian jam demi jam. Pada tiap baris, rangkaian hanya menyala saat ia mau menyala dan **tangki tidak kosong di awal jam itu**.
+
+| Jam | Rangkaian mau menyala | Rangkaian menyala | Tanpa NOT mau menyala | Tanpa NOT menyala |
+| --- | --- | --- | --- | --- |
+| <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="0" /> | <InlineMath math="0" /> |
+| <InlineMath math="2" /> | <InlineMath math="0" /> | <InlineMath math="0" /> | <InlineMath math="1" /> | <InlineMath math="1" /> |
+| <InlineMath math="3" /> | <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="1" /> |
+| <InlineMath math="4" /> | <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="0" /> | <InlineMath math="0" /> |
+| <InlineMath math="5" /> | <InlineMath math="1" /> | <InlineMath math="0" /> | <InlineMath math="1" /> | <InlineMath math="1" /> |
+| <InlineMath math="6" /> | <InlineMath math="1" /> | <InlineMath math="0" /> | <InlineMath math="0" /> | <InlineMath math="0" /> |
+| <InlineMath math="7" /> | <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="1" /> |
+| <InlineMath math="8" /> | <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="0" /> | <InlineMath math="0" /> |
+
+Jam <InlineMath math="1" />, <InlineMath math="3" />, dan <InlineMath math="4" /> menghabiskan air tangki, jadi jam <InlineMath math="5" /> dan <InlineMath math="6" /> dimulai dengan <InlineMath math="E=1" /> dan pompa tetap mati. Pengisian ulang menghidupkan lagi jam <InlineMath math="7" /> dan <InlineMath math="8" />, jadi **pompa yang normal menyala selama <InlineMath math="5" /> jam**.
+
+## Tanpa gerbang NOT
+
+Sekarang tukang kebun menyiram saat tanah kering **dan sedang hujan**, terbalik:
+
+<BlockMath math="P'=(S\cdot R+M)\cdot\overline{E}" />
+
+Grafik di bawah menunjukkan air yang tersisa di awal tiap jam, dalam jam pemompaan, untuk kedua rangkaian. Cari jam saat tiap garis pertama kali mencapai nol.
 
 <Chart
   title={<>Air di tangki pada awal tiap jam</>}
@@ -17,11 +58,14 @@ Senter yang baterainya tahan tiga jam padam setelah tiga jam dipakai, bukan sete
   valueLabel="Sisa air (jam pemompaan)"
 />
 
-# Tanpa gerbang NOT
+Rangkaian yang rusak menyala pada jam <InlineMath math="2" />, <InlineMath math="3" />, dan <InlineMath math="5" />, jadi tangkinya **belum kosong di awal jam <InlineMath math="5" />**. Tangki itu kosong satu jam lebih lambat daripada rangkaian normal, dan setelah diisi ulang hanya jam <InlineMath math="7" /> yang menyala, jadi pompa menyala selama <InlineMath math="4" /> jam.
 
-Sekarang tukang kebun menyiram saat tanah kering dan sedang hujan, terbalik sama sekali. **Jam <InlineMath math="1" /> berhenti, jam <InlineMath math="2" /> mulai, dan jam <InlineMath math="3" /> serta <InlineMath math="5" /> tetap menyala karena <InlineMath math="M" />, jadi tangki kosong setelah jam <InlineMath math="5" />. Setelah pengisian ulang hanya jam <InlineMath math="7" /> yang menyala, jadi pompa yang rusak menyala selama <InlineMath math="4" /> jam**. Menyalin jam kosong pompa yang normal, yaitu <InlineMath math="5" /> dan <InlineMath math="6" />, keliru menghentikan jam <InlineMath math="5" /> dan memberi <InlineMath math="3" />.
+## Jawaban yang mengabaikan tangki atau urutan
 
-<BlockMath math="\begin{aligned}
-P&=(S\cdot\overline{R}+M)\cdot\overline{E}\\
-P'&=(S\cdot R+M)\cdot\overline{E}
-\end{aligned}" />
+- Sepuluh kombinasi mengeluarkan **<InlineMath math="E" /> dari hitungan**, sehingga lima menjadi dua kali lipat.
+- Tujuh jam mengabaikan tangki dan membiarkan pompa menyala di setiap jam yang diinginkannya.
+- Tiga jam untuk rangkaian rusak menyalin jam kosong rangkaian normal, padahal tangki rangkaian rusak masih berisi air di awal jam <InlineMath math="5" />.
+
+# Jawaban
+
+Pompa menyala pada **<InlineMath math="5" /> dari <InlineMath math="16" /> kombinasi dan pada <InlineMath math="5" /> dari delapan jam, dan tanpa gerbang NOT pada <InlineMath math="R" /> pompa akan menyala selama <InlineMath math="4" /> jam**.

@@ -1,10 +1,29 @@
-# The first pass
+# Given
 
-Roll a ball through a patch of sand and it comes out slower, because the sand keeps some of its movement. The coil does the same. **The magnet arrives with <InlineMath math="\tfrac12\times0.040\times2.0^2=0.080\text{ J}" />, and the coil keeps <InlineMath math="30\%" /> of it, <InlineMath math="0.024\text{ J}" />**. The magnet leaves the coil with the other <InlineMath math="0.056\text{ J}" />.
+A **magnet of mass <InlineMath math="40\text{ g}" />** enters the coil at <InlineMath math="2.0\text{ m s}^{-1}" /> on the way out, bounces off the rubber stop **without losing energy**, and passes back through. Each pass stores **<InlineMath math="30\%" /> of the kinetic energy the magnet has as it enters the coil**, and friction is negligible. The LED works at <InlineMath math="3.0\text{ V}" /> and <InlineMath math="20\text{ mA}" />.
 
-# The way back starts with less
+# Asked
 
-Cut a slice of cake, then the same share of what is left, and the second slice is smaller. **The rubber stop returns all <InlineMath math="0.056\text{ J}" />, so the way back stores <InlineMath math="0.30\times0.056=0.0168\text{ J}" />, and one shake stores <InlineMath math="0.024+0.0168=0.0408\text{ J}" />**. Counting <InlineMath math="0.024\text{ J}" /> twice gives <InlineMath math="0.048\text{ J}" />, as if the coil had taken nothing on the way out. Counting one pass only gives <InlineMath math="0.024\text{ J}" /> and <InlineMath math="150" /> shakes.
+The energy stored by one shake, the power of the LED, and the least number of shakes that keeps the LED lit for <InlineMath math="1.0" /> minute.
+
+# Solution
+
+Cut a slice of cake, then cut the same share of what is left, and **the second slice is smaller**. The coil takes the same <InlineMath math="30\%" /> on each pass, but on the way back it takes it from a smaller amount.
+
+> A percentage taken on each pass applies to the energy entering that pass, never to the starting energy twice.
+
+## The first pass
+
+The magnet arrives with its kinetic energy, and the coil keeps **<InlineMath math="30\%" /> of what arrives**:
+
+<BlockMath math="\begin{aligned}
+E_k&=\tfrac12\times0.040\times2.0^2=0.080\text{ J}\\
+E_1&=0.30\times0.080=0.024\text{ J}
+\end{aligned}" />
+
+## The way back
+
+The chart below compares the energy entering the coil with the energy stored, on the way out and on the way back. Look at how the second pair of bars shrinks.
 
 <Chart
   title={<>Energy at each pass through the coil</>}
@@ -18,12 +37,31 @@ Cut a slice of cake, then the same share of what is left, and the second slice i
   valueLabel="Energy (J)"
 />
 
-# Round the shakes up
-
-If a recipe needs a little more than <InlineMath math="88" /> cups of flour, <InlineMath math="88" /> cups are not enough. **The LED uses <InlineMath math="3.0\times0.020=0.060\text{ W}" />, so one minute needs <InlineMath math="0.060\times60=3.6\text{ J}" />, which is <InlineMath math="3.6/0.0408=88.2" /> shakes, so <InlineMath math="89" /> shakes are needed**. Stopping at <InlineMath math="88" /> leaves the LED dark before the minute is up.
+The magnet leaves the coil with <InlineMath math="0.056\text{ J}" />, and the rubber stop **returns all of it**. The way back therefore starts with less and stores less:
 
 <BlockMath math="\begin{aligned}
-E_1&=0.30\times\tfrac12\times0.040\times2.0^2=0.024\text{ J}\\
-E_2&=0.30\times(0.080-0.024)=0.0168\text{ J},\quad E=0.0408\text{ J}\\
-n&=\frac{3.0\times0.020\times60}{0.0408}=88.2\ \Rightarrow\ 89
+E_2&=0.30\times(0.080-0.024)=0.0168\text{ J}\\
+E&=0.024+0.0168=0.0408\text{ J}
 \end{aligned}" />
+
+## Shakes for one minute
+
+The LED's power sets the energy one minute of light needs, and each shake supplies <InlineMath math="0.0408\text{ J}" />:
+
+<BlockMath math="\begin{aligned}
+P&=VI=3.0\times0.020=0.060\text{ W}\\
+E_{\text{LED}}&=0.060\times60=3.6\text{ J}\\
+n&=\frac{3.6}{0.0408}=88.2
+\end{aligned}" />
+
+Eighty-eight shakes fall a little short, so **the count must round up** to <InlineMath math="89" />.
+
+## Answers that take the share wrongly
+
+- An energy of <InlineMath math="0.0480\text{ J}" />, with <InlineMath math="75" /> shakes, takes <InlineMath math="30\%" /> of the starting energy twice, as if **the coil took nothing on the way out**.
+- An energy of <InlineMath math="0.0240\text{ J}" />, with <InlineMath math="150" /> shakes, counts only one pass through the coil.
+- A count of <InlineMath math="88" /> rounds down and leaves the LED dark just before the minute is up.
+
+# Answer
+
+One shake stores **<InlineMath math="0.0408\text{ J}" />, the LED uses <InlineMath math="0.060\text{ W}" />, and at least <InlineMath math="89" /> shakes keep it lit** for one minute.
