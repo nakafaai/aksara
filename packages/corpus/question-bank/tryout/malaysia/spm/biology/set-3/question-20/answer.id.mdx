@@ -1,12 +1,37 @@
-# Cari dulu bagian yang kebal, lalu bagian yang divaksin
+# Diketahui
 
-Orang terinfeksi hanya bisa menulari orang yang **tidak kebal**. Jika pecahan <InlineMath math="p" /> populasi kebal, tiap kasus menimbulkan rata-rata <InlineMath math="5(1-p)" /> kasus baru.
+Tanpa kekebalan, **tiap orang yang terkena penyakit D menulari rata-rata <InlineMath math="5" /> orang lain**. Wabah padam jika tiap kasus menulari kurang dari <InlineMath math="1" /> orang lain. Vaksin membuat <InlineMath math="90\%" /> penerimanya kebal dan tidak berpengaruh pada sisanya.
 
-<BlockMath math="5(1-p)<1\quad\Longrightarrow\quad 1-p<\tfrac{1}{5}\quad\Longrightarrow\quad p>0{,}8" />
+# Ditanyakan
 
-Jadi setidaknya <InlineMath math="80\%" /> populasi harus kebal. Vaksin hanya membuat <InlineMath math="90\%" /> penerimanya kebal, jadi pecahan yang divaksin, <InlineMath math="v" />, harus memenuhi:
+Persentase terkecil populasi yang harus divaksin agar wabah D padam.
 
-<BlockMath math="0{,}9\,v\ge0{,}8\quad\Longrightarrow\quad v\ge\frac{0{,}8}{0{,}9}\approx0{,}889" />
+# Penyelesaian
+
+Percikan api di rumput kering hanya merambat ke helai yang masih bisa terbakar. **Basahi cukup banyak lapangan itu dan tiap percikan menyalakan kurang dari satu helai baru**, lalu api padam sendiri. Orang yang kebal adalah rumput basah, dan vaksin yang tidak sempurna hanya membasahi sebagian dari yang disentuhnya.
+
+> Cari dulu bagian yang harus kebal, lalu perbesar karena vaksin hanya melindungi sembilan dari sepuluh penerimanya.
+
+## Bagian yang harus kebal
+
+Satu kasus hanya bisa menulari orang yang **tidak kebal**. Jika pecahan <InlineMath math="p" /> kebal, tiap kasus menimbulkan <InlineMath math="5(1-p)" /> kasus baru:
+
+<BlockMath math="\begin{aligned}
+5(1-p)&<1\\
+1-p&<\tfrac{1}{5}\\
+p&>0{,}8
+\end{aligned}" />
+
+## Bagian yang harus divaksin
+
+Hanya <InlineMath math="90\%" /> dari pecahan yang divaksin, <InlineMath math="v" />, menjadi kebal, jadi **bagian kebal itu tetap harus mencapai <InlineMath math="0{,}8" />**:
+
+<BlockMath math="\begin{aligned}
+0{,}9\,v&\ge0{,}8\\
+v&\ge\tfrac{0{,}8}{0{,}9}\approx0{,}889
+\end{aligned}" />
+
+Grafik garis berikut mengikuti kasus baru dari satu orang terinfeksi saat makin banyak orang divaksin. Bandingkan garis yang turun dengan garis datar di angka satu.
 
 <Chart
   title={<>Kasus Baru dari Satu Orang Terinfeksi pada Tiap Tingkat Vaksinasi</>}
@@ -19,12 +44,14 @@ Jadi setidaknya <InlineMath math="80\%" /> populasi harus kebal. Vaksin hanya me
   description={<>Satu orang terinfeksi menimbulkan <InlineMath math="5" /> kasus baru tanpa vaksinasi, turun menjadi <InlineMath math="1{,}4" /> pada cakupan <InlineMath math="80\%" />, sekitar <InlineMath math="1{,}0" /> pada <InlineMath math="89\%" />, dan <InlineMath math="0{,}5" /> pada <InlineMath math="100\%" />. Garisnya memotong satu di sekitar <InlineMath math="89\%" />.</>}
 />
 
-Grafik menunjukkan rata-rata kasus baru turun saat makin banyak orang divaksin. Nilainya baru di bawah satu saat cakupan melewati sekitar <InlineMath math="89\%" />.
+**Kasus baru turun di bawah satu hanya jika vaksinasi melewati sekitar <InlineMath math="89\%" />**.
 
-Jadi setidaknya <InlineMath math="89\%" /> populasi harus divaksin.
+## Jawaban yang meleset
 
-# Mengapa pilihan lain salah
+- <InlineMath math="80\%" /> adalah bagian yang harus kebal, padahal **satu dari sepuluh penerima vaksin tetap tidak terlindungi**.
+- <InlineMath math="72\%" /> mengalikan <InlineMath math="0{,}8\times0{,}9" />, padahal vaksin yang lebih lemah butuh lebih banyak orang divaksin, bukan lebih sedikit.
+- <InlineMath math="20\%" /> adalah <InlineMath math="\tfrac{1}{5}" />, padahal itu bagian yang boleh tetap tidak kebal.
 
-- <InlineMath math="80\%" /> adalah bagian yang harus kebal, **tetapi satu dari sepuluh penerima vaksin tetap tidak terlindungi**.
-- <InlineMath math="72\%" /> mengalikan <InlineMath math="0{,}8\times0{,}9" /> alih-alih membagi, sehingga **cakupannya malah turun** padahal vaksin yang tidak sempurna butuh cakupan lebih tinggi.
-- <InlineMath math="20\%" /> adalah <InlineMath math="\tfrac{1}{5}" />, bagian yang boleh tetap tidak kebal, **bukan bagian yang harus divaksin**.
+# Jawaban
+
+**Setidaknya <InlineMath math="89\%" /> populasi harus divaksin**.

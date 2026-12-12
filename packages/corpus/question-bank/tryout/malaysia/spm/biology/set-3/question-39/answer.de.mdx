@@ -1,6 +1,22 @@
-# Erst klären, ob W Überträgerin ist, dann ihr Kind betrachten
+# Gegeben
 
-Ein Junge bekommt sein einziges X-Chromosom von der **Mutter**. Der Bruder von W ist Bluter, ihre Mutter hat ihm also <InlineMath math="X^h" /> vererbt und muss Überträgerin sein, <InlineMath math="X^HX^h" />. Der Vater ist <InlineMath math="X^HY" />.
+- Die Bluterkrankheit wird von einem **rezessiven Allel** <InlineMath math="X^h" /> auf dem X-Chromosom verursacht.
+- W und ihre Eltern sind keine Bluter, aber **ihr Bruder ist Bluter**.
+- W heiratet einen Mann, der kein Bluter ist.
+
+# Gesucht
+
+Wie groß die Wahrscheinlichkeit ist, dass ihr erstes Kind ein Junge mit Bluterkrankheit ist.
+
+# Lösung
+
+Ein Junge bekommt sein einziges X-Chromosom von der Mutter, wie ein Paket, das nur von einem Absender kommen kann. Die Bluterkrankheit des Bruders verrät also, **woher sein** <InlineMath math="X^h" /> **stammt**, und das verrät, was W tragen könnte.
+
+> Ein rezessives Allel auf dem X-Chromosom zeigt sich bei jedem Mann, der es trägt, weil ein Mann kein zweites X hat, das es überdeckt. Eine Frau mit einer Kopie ist Überträgerin und zeigt die Krankheit nicht.
+
+## Die Eltern von W bestimmen
+
+Der Bruder ist <InlineMath math="X^hY" />, seine Mutter hat ihm also <InlineMath math="X^h" /> gegeben und ist Überträgerin, <InlineMath math="X^HX^h" />. Der Vater ist <InlineMath math="X^HY" />.
 
 <Mermaid
   title={<>Was über die Familie bekannt ist</>}
@@ -8,25 +24,41 @@ Ein Junge bekommt sein einziges X-Chromosom von der **Mutter**. Der Bruder von W
   chart={"flowchart TD\n  GF[Vater von W: XHY] --> B[Bruder von W: XhY, Bluterkrankheit]\n  GM[Mutter von W: XHXh, Überträgerin] --> B\n  GF --> W[W: XHXH oder XHXh]\n  GM --> W\n  W --> C[Erstes Kind]\n  H[Ehemann: XHY] --> C"}
 />
 
-W bekam <InlineMath math="X^H" /> vom Vater und eines der beiden X-Chromosomen der Mutter, also:
+W hat <InlineMath math="X^H" /> vom Vater und **eines der zwei X der Mutter** bekommen, also ist sie <InlineMath math="X^HX^H" /> oder <InlineMath math="X^HX^h" />.
+
+## Die Chance für eine Überträgerin W bestimmen
+
+Jedes der zwei X-Chromosomen der Mutter erreicht W mit gleicher Wahrscheinlichkeit.
 
 <BlockMath math="P(\text{W ist } X^HX^h)=\tfrac{1}{2}" />
 
-Ist W Überträgerin, fällt ihr Kind mit einem <InlineMath math="X^HY" />-Ehemann in eines von vier gleich wahrscheinlichen Feldern:
+Mit **einer Chance von eins zu zwei** trägt W das Allel für die Bluterkrankheit.
+
+## Eine Überträgerin W mit ihrem Mann kreuzen
+
+Ist W Überträgerin, fällt ihr Kind mit einem Mann <InlineMath math="X^HY" /> in eines von vier gleich wahrscheinlichen Feldern.
 
 | Keimzellen | <InlineMath math="X^H" /> vom Ehemann | <InlineMath math="Y" /> vom Ehemann |
 | --- | --- | --- |
 | <InlineMath math="X^H" /> von W | <InlineMath math="X^HX^H" /> Mädchen, gesund | <InlineMath math="X^HY" /> Junge, gesund |
 | <InlineMath math="X^h" /> von W | <InlineMath math="X^HX^h" /> Mädchen, Überträgerin | <InlineMath math="X^hY" /> Junge, Bluter |
 
-Nur eines von vier Feldern ist ein Junge mit Bluterkrankheit, also:
+Nur **ein Feld von vier** ist ein Junge mit Bluterkrankheit.
+
+## Beide Chancen verbinden
+
+Multipliziere die Chance, dass W Überträgerin ist, mit der Chance dieses Felds.
 
 <BlockMath math="P(\text{Junge mit Bluterkrankheit})=\tfrac{1}{2}\cdot\tfrac{1}{4}=\tfrac{1}{8}" />
 
-Die Wahrscheinlichkeit, dass ihr erstes Kind ein Junge mit Bluterkrankheit ist, beträgt also <InlineMath math="\tfrac{1}{8}" />.
+Beide Chancen zusammen ergeben **eins zu acht**.
 
-# Warum die anderen Antworten falsch sind
+## Antworten mit ausgelassenem oder doppeltem Schritt
 
-- <InlineMath math="\tfrac{1}{4}" /> hält W sicher für eine Überträgerin und übergeht die **Chance von einhalb**, dass sie keine ist.
-- <InlineMath math="\tfrac{1}{2}" /> ist die Chance, dass ein Sohn einer Überträgerin erkrankt, **doch das Geschlecht des Kindes ist nicht bekannt**, und W ist vielleicht keine Überträgerin.
-- <InlineMath math="\tfrac{1}{16}" /> halbiert noch einmal für das Geschlecht, **obwohl das Schema das Geschlecht schon berücksichtigt**.
+- <InlineMath math="\tfrac{1}{4}" /> nimmt W als sichere Überträgerin und übergeht die **Chance von eins zu zwei**, dass sie keine ist.
+- <InlineMath math="\tfrac{1}{2}" /> ist die Chance, dass ein Sohn einer Überträgerin Bluter ist, doch **das Geschlecht des Kindes ist nicht bekannt** und W ist vielleicht keine Überträgerin.
+- <InlineMath math="\tfrac{1}{16}" /> halbiert noch einmal dafür, dass das Kind ein Junge ist, obwohl **das Feld das Geschlecht schon berücksichtigt**.
+
+# Antwort
+
+Die Wahrscheinlichkeit, dass ihr erstes Kind ein Junge mit Bluterkrankheit ist, beträgt **<InlineMath math="\tfrac{1}{8}" />**.

@@ -1,6 +1,22 @@
-# Tentukan alel dominan sebelum mencari genotipe apa pun
+# Diketahui
 
-Dua orang tua yang terkena memiliki anak perempuan yang tidak terkena. Jika kelainannya resesif, kedua orang tua bergenotipe <InlineMath math="aa" /> dan hanya bisa memiliki anak yang terkena. Jadi kelainan itu disebabkan oleh **alel dominan** <InlineMath math="A" />, dan anak perempuan yang tidak terkena bergenotipe <InlineMath math="aa" />.
+- Satu gen autosom dengan dua alel mengatur kelainan itu.
+- Ayah yang terkena dan ibu yang terkena memiliki **seorang anak perempuan yang tidak terkena** dan dua anak laki-laki yang terkena, P dan Q.
+- Anak laki-laki P dan **istrinya yang tidak terkena** sedang menantikan anak pertama mereka.
+
+# Ditanyakan
+
+Peluang anak pertama dari anak laki-laki P dan istrinya terkena.
+
+# Penyelesaian
+
+Kalau dua tanaman kacang ercis berbunga ungu menghasilkan bibit berbunga putih, kedua tanaman induk itu pasti menyimpan alel putih. Anak perempuan yang tidak terkena berperan sama di sini, karena dia menunjukkan bahwa **kedua orang tua yang terkena membawa alel normal yang tersembunyi**.
+
+> Saat dua orang tua yang menunjukkan suatu sifat punya anak yang tidak menunjukkannya, sifat itu disebabkan alel dominan dan kedua orang tua heterozigot.
+
+## Menentukan genotipe
+
+Jika kelainannya resesif, kedua orang tua yang terkena bergenotipe <InlineMath math="aa" /> dan tidak mungkin punya anak yang tidak terkena. Jadi kelainan itu berasal dari **alel dominan** <InlineMath math="A" />, anak perempuan itu <InlineMath math="aa" />, dan tiap orang tua memberinya satu <InlineMath math="a" />.
 
 <Mermaid
   title={<>Genotipe yang Disimpulkan dari Anak Perempuan yang Tidak Terkena</>}
@@ -8,18 +24,30 @@ Dua orang tua yang terkena memiliki anak perempuan yang tidak terkena. Jika kela
   chart={"flowchart TD\n  F[Ayah Aa] --> D[Anak perempuan aa]\n  M[Ibu Aa] --> D\n  F --> P[Anak laki-laki P: AA atau Aa]\n  M --> P\n  P --> C[Anak dari P]\n  W[Istri aa] --> C"}
 />
 
-Anak perempuan itu menerima satu <InlineMath math="a" /> dari tiap orang tua, jadi kedua orang tua <InlineMath math="Aa" />. Anak-anak mereka <InlineMath math="AA" />, <InlineMath math="Aa" />, dan <InlineMath math="aa" /> dengan rasio <InlineMath math="1:2:1" />. Anak laki-laki P terkena, jadi kemungkinan <InlineMath math="aa" /> gugur, tersisa <InlineMath math="AA" /> atau <InlineMath math="Aa" /> dengan rasio <InlineMath math="1:2" />:
+Kedua orang tua bergenotipe <InlineMath math="Aa" />, dan anak laki-laki P terkena, jadi dia <InlineMath math="AA" /> atau <InlineMath math="Aa" /> tetapi **tidak mungkin** <InlineMath math="aa" />.
+
+## Menimbang dua kemungkinan untuk anak laki-laki P
+
+Persilangan <InlineMath math="Aa\times Aa" /> menghasilkan <InlineMath math="AA" />, <InlineMath math="Aa" />, dan <InlineMath math="aa" /> dengan rasio <InlineMath math="1:2:1" />. Setelah kasus <InlineMath math="aa" /> dibuang, tersisa rasio <InlineMath math="1:2" />.
 
 <BlockMath math="P(AA)=\tfrac{1}{3},\qquad P(Aa)=\tfrac{2}{3}" />
 
-Dengan istri <InlineMath math="aa" />, ayah <InlineMath math="AA" /> selalu menurunkan <InlineMath math="A" />, dan ayah <InlineMath math="Aa" /> menurunkannya separuh kemungkinan:
+Anak laki-laki P **dua kali lebih mungkin** bergenotipe <InlineMath math="Aa" /> daripada <InlineMath math="AA" />.
+
+## Menggabungkan dua jalur ke anak
+
+Dengan istri <InlineMath math="aa" />, ayah <InlineMath math="AA" /> selalu menurunkan <InlineMath math="A" />, dan ayah <InlineMath math="Aa" /> menurunkannya separuh dari waktu.
 
 <BlockMath math="P(\text{anak terkena})=\tfrac{1}{3}\times1+\tfrac{2}{3}\times\tfrac{1}{2}=\tfrac{1}{3}+\tfrac{1}{3}=\tfrac{2}{3}" />
 
-Jadi peluang anak pertama mereka terkena adalah <InlineMath math="\tfrac{2}{3}" />.
+Tiap jalur menyumbang <InlineMath math="\tfrac{1}{3}" />, jadi kedua jalur bersama memberi **dua peluang dari tiga**.
 
-# Mengapa pilihan lain salah
+## Pilihan yang mengabaikan satu jalur
 
-- <InlineMath math="\tfrac{1}{2}" /> menganggap anak laki-laki P pasti <InlineMath math="Aa" /> dan mengabaikan **satu dari tiga kemungkinan** bahwa ia <InlineMath math="AA" />.
-- <InlineMath math="\tfrac{3}{4}" /> adalah peluang anak dari dua orang tua <InlineMath math="Aa" />, **padahal istri P** <InlineMath math="aa" />.
-- <InlineMath math="\tfrac{1}{3}" /> hanya menghitung jalur lewat <InlineMath math="Aa" /> dan **melupakan jalur** <InlineMath math="AA" />, yang selalu menghasilkan anak yang terkena.
+- <InlineMath math="\tfrac{1}{2}" /> menganggap anak laki-laki P pasti <InlineMath math="Aa" /> dan mengabaikan **satu peluang dari tiga** bahwa dia <InlineMath math="AA" />.
+- <InlineMath math="\tfrac{3}{4}" /> adalah peluang untuk anak dari dua orang tua heterozigot, tetapi **istri P bergenotipe** <InlineMath math="aa" />.
+- <InlineMath math="\tfrac{1}{3}" /> hanya menghitung jalur lewat <InlineMath math="Aa" /> dan lupa jalur lewat <InlineMath math="AA" />, yang **selalu memberi anak yang terkena**.
+
+# Jawaban
+
+Peluang anak pertama dari anak laki-laki P dan istrinya terkena adalah **<InlineMath math="\tfrac{2}{3}" />**.

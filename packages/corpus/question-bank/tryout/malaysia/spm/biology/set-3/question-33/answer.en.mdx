@@ -1,6 +1,22 @@
-# Decide which allele is dominant before working out any genotype
+# Given
 
-Two affected parents have an unaffected daughter. If the condition were recessive, both parents would be <InlineMath math="aa" /> and could only have affected children. So the condition is caused by a **dominant allele** <InlineMath math="A" />, and the unaffected daughter is <InlineMath math="aa" />.
+- One autosomal gene with two alleles controls the condition.
+- An affected father and an affected mother have **an unaffected daughter** and two affected sons, P and Q.
+- Son P and his **unaffected wife** are expecting their first child.
+
+# Asked
+
+What the probability is that the first child of son P and his wife is affected.
+
+# Solution
+
+If two purple flowered pea plants give a white flowered seedling, both parent plants must be hiding a white allele. The unaffected daughter plays that role here, because she shows that **both affected parents carry a hidden normal allele**.
+
+> When two parents who show a trait have a child who does not, the trait is caused by a dominant allele and both parents are heterozygous.
+
+## Working out the genotypes
+
+If the condition were recessive, both affected parents would be <InlineMath math="aa" /> and could not have an unaffected child. So the condition comes from a **dominant allele** <InlineMath math="A" />, the daughter is <InlineMath math="aa" />, and each parent gave her one <InlineMath math="a" />.
 
 <Mermaid
   title={<>Genotypes Worked Out from the Unaffected Daughter</>}
@@ -8,18 +24,30 @@ Two affected parents have an unaffected daughter. If the condition were recessiv
   chart={"flowchart TD\n  F[Father Aa] --> D[Daughter aa]\n  M[Mother Aa] --> D\n  F --> P[Son P: AA or Aa]\n  M --> P\n  P --> C[Child of P]\n  W[Wife aa] --> C"}
 />
 
-The daughter received one <InlineMath math="a" /> from each parent, so both parents are <InlineMath math="Aa" />. Their children are <InlineMath math="AA" />, <InlineMath math="Aa" /> and <InlineMath math="aa" /> in the ratio <InlineMath math="1:2:1" />. Son P is affected, so the <InlineMath math="aa" /> case is ruled out, leaving <InlineMath math="AA" /> or <InlineMath math="Aa" /> in the ratio <InlineMath math="1:2" />:
+Both parents are <InlineMath math="Aa" />, and son P is affected, so he is <InlineMath math="AA" /> or <InlineMath math="Aa" /> but **never** <InlineMath math="aa" />.
+
+## Weighting the two possibilities for son P
+
+A cross of <InlineMath math="Aa\times Aa" /> gives <InlineMath math="AA" />, <InlineMath math="Aa" /> and <InlineMath math="aa" /> in the ratio <InlineMath math="1:2:1" />. Removing the <InlineMath math="aa" /> case leaves a ratio of <InlineMath math="1:2" />.
 
 <BlockMath math="P(AA)=\tfrac{1}{3},\qquad P(Aa)=\tfrac{2}{3}" />
 
-With an <InlineMath math="aa" /> wife, an <InlineMath math="AA" /> father always passes on <InlineMath math="A" />, and an <InlineMath math="Aa" /> father passes it on half the time:
+Son P is **twice as likely to be** <InlineMath math="Aa" /> as to be <InlineMath math="AA" />.
+
+## Combining both paths to the child
+
+With an <InlineMath math="aa" /> wife, an <InlineMath math="AA" /> father always passes on <InlineMath math="A" />, and an <InlineMath math="Aa" /> father passes it on half the time.
 
 <BlockMath math="P(\text{affected child})=\tfrac{1}{3}\times1+\tfrac{2}{3}\times\tfrac{1}{2}=\tfrac{1}{3}+\tfrac{1}{3}=\tfrac{2}{3}" />
 
-So the probability that their first child is affected is <InlineMath math="\tfrac{2}{3}" />.
+Each path adds <InlineMath math="\tfrac{1}{3}" />, so the two paths together give **two chances in three**.
 
-# Why the other options are wrong
+## Choices that drop one path
 
 - <InlineMath math="\tfrac{1}{2}" /> assumes son P is certainly <InlineMath math="Aa" /> and ignores the **one chance in three** that he is <InlineMath math="AA" />.
-- <InlineMath math="\tfrac{3}{4}" /> is the chance for a child of two <InlineMath math="Aa" /> parents, **but P's wife is** <InlineMath math="aa" />.
-- <InlineMath math="\tfrac{1}{3}" /> counts only the path through <InlineMath math="Aa" /> and **forgets the** <InlineMath math="AA" /> path, which always gives an affected child.
+- <InlineMath math="\tfrac{3}{4}" /> is the chance for a child of two heterozygous parents, but **the wife of P is** <InlineMath math="aa" />.
+- <InlineMath math="\tfrac{1}{3}" /> counts only the path through <InlineMath math="Aa" /> and forgets the path through <InlineMath math="AA" />, which **always gives an affected child**.
+
+# Answer
+
+The probability that the first child of son P and his wife is affected is **<InlineMath math="\tfrac{2}{3}" />**.
