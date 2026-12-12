@@ -1,6 +1,49 @@
-# Count the intervals, use free fall from rest, then double the timing error
+# Given
 
-The first splash is counted as "one", so <InlineMath math="101" /> splashes mark only **one hundred intervals**, each <InlineMath math="0.400" /> s. Each drop falls <InlineMath math="0.80" /> m from rest in that time, so <InlineMath math="0.80 = \tfrac{1}{2}g \times 0.400^2" /> and <InlineMath math="g = 10.0\text{ m s}^{-2}" />.
+A tap drips onto a metal plate <InlineMath math="0.80\text{ m}" /> below it, and **each drop leaves the tap just as the drop before it hits the plate**. The stopwatch starts at the splash counted as "one", stops at the splash counted as "one hundred and one", and reads <InlineMath math="40.0\text{ s}" />. **Each press may be up to <InlineMath math="0.10\text{ s}" /> early or late**. Air resistance is ignored.
+
+# Asked
+
+How large the error in <InlineMath math="g" /> caused by the presses could be, first for the timing up to splash one hundred and one and then for a timing stopped at splash twenty-one.
+
+# Solution
+
+Think of timing laps on a running track with a hand stopwatch. Your thumb is just as slow whether you time one lap or twenty, but over twenty laps that slowness is a tiny share of the total. Here too **the thumb error stays fixed while the timed span changes**.
+
+> A fixed reaction error matters only as a fraction of the whole time measured. When a result depends on the square of a time, its percentage error is twice the percentage error of that time.
+
+## Counting the falls
+
+The splash counted as "one" only starts the watch, so it does not end a timed fall. **Count the gaps between splashes**, not the splashes themselves.
+
+<BlockMath math="\begin{aligned}
+\text{number of intervals} &= 101-1 = 100\\
+t &= \frac{40.0\text{ s}}{100} = 0.400\text{ s}
+\end{aligned}" />
+
+Each drop leaves the tap as the previous one lands, so one interval is exactly **one fall time from rest**.
+
+## Finding g from one fall
+
+Each drop starts from rest and falls <InlineMath math="0.80\text{ m}" /> in <InlineMath math="0.400\text{ s}" />, so use the free fall equation with **zero initial velocity**.
+
+<BlockMath math="\begin{aligned}
+s &= \tfrac12\,g\,t^2\\
+0.80 &= \tfrac12\,g\,(0.400)^2\\
+g &= \frac{2(0.80)}{0.160} = 10.0\text{ m s}^{-2}
+\end{aligned}" />
+
+## From press error to error in g
+
+The two presses together can be off by <InlineMath math="0.20\text{ s}" />. Compare that with the whole <InlineMath math="40.0\text{ s}" />, then **double the percentage** because <InlineMath math="g" /> goes as one over the time squared.
+
+<BlockMath math="\begin{aligned}
+\frac{\Delta T}{T} &= \frac{0.20}{40.0} = 0.5\%\\
+\frac{\Delta g}{g} &= 2\times 0.5\% = 1\%\\
+\Delta g &= 1\%\times 10.0 = 0.1\text{ m s}^{-2}
+\end{aligned}" />
+
+The flowchart below follows the whole route for the long timing. Look for the step where splashes become intervals and the step where the percentage doubles.
 
 <Mermaid
   title={<>From Counted Splashes to g</>}
@@ -15,12 +58,27 @@ The first splash is counted as "one", so <InlineMath math="101" /> splashes mark
   `}
 />
 
-The two presses can together be off by <InlineMath math="0.20" /> s in <InlineMath math="40.0" /> s, which is <InlineMath math="0.5\%" />. Because <InlineMath math="g" /> goes as <InlineMath math="1 \div t^2" />, the error **doubles** to <InlineMath math="1\%" />, about <InlineMath math="0.1\text{ m s}^{-2}" />.
+Every link uses the **one hundred intervals**, not the one hundred and one splashes, and only the last link doubles the percentage.
 
-**Counting fewer splashes**: twenty-one splashes are only <InlineMath math="20" /> intervals, timed as <InlineMath math="8.0" /> s. The same <InlineMath math="0.20" /> s is then <InlineMath math="2.5\%" /> of the time and <InlineMath math="5\%" /> of <InlineMath math="g" />, about <InlineMath math="0.5\text{ m s}^{-2}" />, which is why **timing many intervals** pays.
+## Timing only twenty intervals
 
-# Why the other options are wrong
+Stopping at the splash counted as "twenty-one" leaves twenty intervals. The same <InlineMath math="0.20\text{ s}" /> is now **a much bigger share** of a much shorter time.
 
-- Still <InlineMath math="0.1" /> treats the press error as fixed in size for <InlineMath math="g" />, but it is a **fixed time** spread over a shorter total.
-- <InlineMath math="0.05" /> and <InlineMath math="0.25" /> keep the fractional error of the time, but squaring the time **doubles** it.
-- <InlineMath math="0.5" /> then <InlineMath math="0.1" /> swaps the two cases, but the **longer timing** gives the smaller error.
+<BlockMath math="\begin{aligned}
+T &= 20\times 0.400 = 8.0\text{ s}\\
+\frac{\Delta T}{T} &= \frac{0.20}{8.0} = 2.5\%\\
+\frac{\Delta g}{g} &= 2\times 2.5\% = 5\%\\
+\Delta g &= 5\%\times 10.0 = 0.5\text{ m s}^{-2}
+\end{aligned}" />
+
+Five times fewer intervals make the error five times larger, which is why **timing many intervals** pays off.
+
+## Choices that misjudge the press error
+
+- Still within <InlineMath math="0.1\text{ m s}^{-2}" /> for both treats the press error as fixed in <InlineMath math="g" />, but it is a **fixed time** spread over a total five times shorter.
+- Within <InlineMath math="0.05" /> and then <InlineMath math="0.25\text{ m s}^{-2}" /> carries the percentage error of the time straight into <InlineMath math="g" /> and forgets that **squaring the time doubles it**.
+- Within <InlineMath math="0.5" /> and then <InlineMath math="0.1\text{ m s}^{-2}" /> swaps the two cases, but the **longer timing** gives the smaller error.
+
+# Answer
+
+Timing one hundred intervals keeps <InlineMath math="g" /> **within about <InlineMath math="0.1\text{ m s}^{-2}" />**, while timing only twenty intervals leaves it **within about <InlineMath math="0.5\text{ m s}^{-2}" />**.

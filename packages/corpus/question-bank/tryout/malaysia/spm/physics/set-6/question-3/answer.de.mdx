@@ -1,6 +1,30 @@
-# Paket und Band getrennt verfolgen, dann die Arbeit des Motors aufteilen
+# Gegeben
 
-Die Reibung gibt <InlineMath math="0{,}40 \times 50 = 20" /> N, das Paket beschleunigt also mit <InlineMath math="4{,}0\text{ m s}^{-2}" /> und erreicht nach <InlineMath math="0{,}50" /> s die <InlineMath math="2{,}0" /> m/s, nach <InlineMath math="0{,}50" /> m Weg. Das Band legt in dieser Zeit <InlineMath math="1{,}0" /> m zurück, es **rutscht also <InlineMath math="0{,}50" /> m unter dem Paket durch**.
+Ein Paket von <InlineMath math="5{,}0\text{ kg}" /> wird ruhend auf ein waagerechtes Förderband gelegt, das mit konstant <InlineMath math="2{,}0\text{ m s}^{-1}" /> läuft. **Solange das Paket rutscht, beträgt die Reibung darauf das <InlineMath math="0{,}40" />-Fache seiner Gewichtskraft**. Nimm <InlineMath math="g = 10\text{ N kg}^{-1}" />.
+
+# Gesucht
+
+Wie weit das Paket auf dem Band rutscht, bevor es mit dem Band mitläuft, und wie viel zusätzliche Energie der Bandmotor wegen des Pakets liefern muss.
+
+# Lösung
+
+Wenn du am Flughafen auf ein Laufband trittst, schleifen deine Füße kurz, während der Boden vorausläuft, dann fährst du mit. Der Boden muss dich auf seine Geschwindigkeit bringen und **reibt dabei an deinen Sohlen**.
+
+> Der Motor bezahlt die Reibungskraft über den Weg des Bandes, nicht über den Weg des Pakets. Der Unterschied zwischen beiden Wegen ist das Rutschen, und Reibung über diese Strecke wird zu Wärme.
+
+## Reibung und Beschleunigung des Pakets
+
+Die Reibung ist die einzige waagerechte Kraft auf das Paket und bestimmt daher allein **die Beschleunigung während des Rutschens**.
+
+<BlockMath math="\begin{aligned}
+F &= 0{,}40\,mg = 0{,}40\times 5{,}0\times 10 = 20\text{ N}\\
+a &= \frac{F}{m} = \frac{20}{5{,}0} = 4{,}0\text{ m s}^{-2}\\
+t &= \frac{v-u}{a} = \frac{2{,}0-0}{4{,}0} = 0{,}50\text{ s}
+\end{aligned}" />
+
+## Wege von Paket und Band
+
+Das Diagramm zeigt die Geschwindigkeit von Paket und Band in den ersten <InlineMath math="0{,}75\text{ s}" />. Vergleiche die Fläche unter jeder Linie bis <InlineMath math="0{,}50\text{ s}" />.
 
 <Chart
   title={<>Das Band läuft voraus, während das Paket aufholt</>}
@@ -13,10 +37,34 @@ Die Reibung gibt <InlineMath math="0{,}40 \times 50 = 20" /> N, das Paket beschl
   description={<>Das Paket beschleunigt eine halbe Sekunde lang gleichmäßig, während das Band seine Geschwindigkeit hält. Die Fläche zwischen den Linien ist der Weg, den das Band unter dem Paket rutscht.</>}
 />
 
-Der Motor schiebt gegen die <InlineMath math="20" /> N Reibung über den <InlineMath math="1{,}0" /> m Bandweg, er liefert also <InlineMath math="20" /> J: <InlineMath math="\tfrac{1}{2} \times 5{,}0 \times 2{,}0^2 = 10" /> J Bewegungsenergie und <InlineMath math="20 \times 0{,}50 = 10" /> J Wärme aus dem Rutschen.
+Unter der Paketlinie liegt ein Dreieck, unter der Bandlinie ein Rechteck mit derselben Grundseite, also **legt das Band doppelt so viel Weg zurück**, während das Paket aufholt. Lies beide Flächen als Wege.
 
-# Warum die anderen Antworten falsch sind
+<BlockMath math="\begin{aligned}
+s_\text{Paket} &= \tfrac12(2{,}0)(0{,}50) = 0{,}50\text{ m}\\
+s_\text{Band} &= 2{,}0\times 0{,}50 = 1{,}0\text{ m}\\
+\text{Rutschweg} &= 1{,}0-0{,}50 = 0{,}50\text{ m}
+\end{aligned}" />
 
-- <InlineMath math="10\text{ J}" /> zählt nur die Bewegungsenergie und vergisst die **Wärme aus dem Rutschen**.
-- <InlineMath math="1{,}0\text{ m}" /> ist der Weg des **Bandes**, nicht wie weit es unter dem Paket rutscht.
-- <InlineMath math="30\text{ J}" /> mit <InlineMath math="0{,}50\text{ m}" /> rechnet die Wärme über den ganzen Bandweg von <InlineMath math="1{,}0" /> m, doch Wärme entsteht nur durch das **Rutschen** zwischen beiden.
+Das Paket bewegt sich <InlineMath math="0{,}50\text{ m}" /> über dem Boden, und das Band rutscht <InlineMath math="0{,}50\text{ m}" /> unter ihm durch, also **beträgt der Rutschweg in beiden Sichtweisen <InlineMath math="0{,}50\text{ m}" />**.
+
+## Energie vom Motor
+
+Die Reibung schiebt das Band mit <InlineMath math="20\text{ N}" /> nach hinten, also arbeitet der Motor gegen diese Kraft über **den ganzen Bandweg von <InlineMath math="1{,}0\text{ m}" />**. Teile diese Arbeit in das, was das Paket behält, und das, was zerrieben wird.
+
+<BlockMath math="\begin{aligned}
+W &= F\,s_\text{Band} = 20\times 1{,}0 = 20\text{ J}\\
+E_k &= \tfrac12 mv^2 = \tfrac12(5{,}0)(2{,}0)^2 = 10\text{ J}\\
+Q &= F\times\text{Rutschweg} = 20\times 0{,}50 = 10\text{ J}
+\end{aligned}" />
+
+Die <InlineMath math="20\text{ J}" /> teilen sich in <InlineMath math="10\text{ J}" /> Bewegungsenergie und **<InlineMath math="10\text{ J}" /> Wärme** an den reibenden Flächen, und beide Teile ergeben zusammen wieder die Gesamtarbeit.
+
+## Antworten ohne Wärme oder mit falschem Rutschweg
+
+- <InlineMath math="0{,}50\text{ m}" /> mit <InlineMath math="10\text{ J}" /> zählt nur die Bewegungsenergie und vergisst die **Wärme aus dem Rutschen**.
+- <InlineMath math="1{,}0\text{ m}" /> mit <InlineMath math="30\text{ J}" /> nimmt **den eigenen Weg des Bandes** als Rutschweg und rechnet dann Wärme über diesen ganzen Weg.
+- <InlineMath math="0{,}50\text{ m}" /> mit <InlineMath math="30\text{ J}" /> trifft den Rutschweg, rechnet die Wärme aber über die <InlineMath math="1{,}0\text{ m}" /> des Bandes, obwohl Wärme nur durch **das Rutschen** zwischen den Flächen entsteht.
+
+# Antwort
+
+Das Paket rutscht **<InlineMath math="0{,}50\text{ m}" />**, bevor es mit dem Band mitläuft, und der Motor muss zusätzlich **<InlineMath math="20\text{ J}" />** Energie liefern.
