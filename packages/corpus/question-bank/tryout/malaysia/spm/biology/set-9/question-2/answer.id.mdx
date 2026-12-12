@@ -1,8 +1,28 @@
-# Hitung penggandaan dengan pangkat dua, lalu ubah umur sel menjadi laju
+# Diketahui
 
-Tiap putaran mitosis menggandakan sel, jadi <InlineMath math="n" /> putaran memberi <InlineMath math="2^n" />. Tulis jumlah sel tubuh sebagai <InlineMath math="35\times10^{12}" /> dan pakai <InlineMath math="2^{10}\approx10^3" /> empat kali. Populasi yang sepenuhnya berganti tiap <InlineMath math="120" /> hari harus dibuat dengan laju **ukurannya dibagi umurnya**.
+Tubuh orang dewasa memuat sekitar **<InlineMath math="3{,}5\times10^{13}" /> sel, semuanya berasal dari satu sel telur yang dibuahi lewat mitosis**. Sekitar <InlineMath math="2{,}5\times10^{13}" /> di antaranya sel darah merah, yang **tidak berinti dan bertahan sekitar <InlineMath math="120" /> hari**. Ambil <InlineMath math="2^{10}\approx1000" />.
 
-<BlockMath math="3{,}5\times10^{13}=35\times10^{12}\approx2^5\times2^{40}=2^{45},\qquad \frac{2{,}5\times10^{13}}{120\times24\times3600}\approx\frac{2{,}5\times10^{13}}{1{,}04\times10^{7}}\approx2{,}4\times10^{6}" />
+# Ditanyakan
+
+Pernyataan I sampai IV tentang jumlah sel, pembelahan sel, dan spesialisasi sel yang benar.
+
+# Penyelesaian
+
+Lipat selembar kertas menjadi dua berulang kali, dan lapisannya berlipat ganda tiap kali sampai tumpukannya lebih tebal dari sebuah buku setelah beberapa lipatan saja. **Penggandaan menghasilkan bilangan raksasa dalam langkah yang sedikit**.
+
+> Tiap putaran mitosis menggandakan jumlah sel, jadi <InlineMath math="n" /> putaran memberi <InlineMath math="2^n" />, dan sel yang hidup <InlineMath math="120" /> hari harus diganti dengan laju jumlahnya dibagi umurnya.
+
+## Menghitung putaran penggandaan
+
+Tulis jumlah sel sebagai <InlineMath math="35\times10^{12}" /> dan **ganti tiap faktor seribu dengan <InlineMath math="2^{10}" />**.
+
+<BlockMath math="\begin{aligned}
+3{,}5\times10^{13}&=35\times10^{12}\\
+&\approx2^5\times\left(2^{10}\right)^4\\
+&=2^{45}
+\end{aligned}" />
+
+Grafik di bawah menunjukkan pertambahan jumlah sel tiap sepuluh penggandaan. Bandingkan tinggi batang terakhir dengan batang pertama.
 
 <Chart
   title={<>Sel setelah Tiap Jumlah Penggandaan</>}
@@ -15,15 +35,30 @@ Tiap putaran mitosis menggandakan sel, jadi <InlineMath math="n" /> putaran memb
   description={<>Sepuluh penggandaan memberi sekitar seribu sel, dua puluh sekitar sejuta, dan empat puluh lima sekitar <InlineMath math="3{,}5\times10^{13}" />, jumlah di tubuh orang dewasa.</>}
 />
 
-- I: <InlineMath math="10^{12}\approx2^{40}" /> dan <InlineMath math="35\approx2^5" />, jadi <InlineMath math="3{,}5\times10^{13}\approx2^{45}" />, sekitar <InlineMath math="45" /> putaran penggandaan. Pernyataan I benar.
-- II: <InlineMath math="120" /> hari sekitar <InlineMath math="1{,}04\times10^7" /> detik, dan <InlineMath math="2{,}5\times10^{13}" /> dibagi itu sekitar <InlineMath math="2{,}4\times10^6" /> sel per detik. Pernyataan II benar.
-- III: mitosis memberi tiap sel gen yang sama. Sel saraf dan sel otot berbeda karena masing-masing menyalakan set gennya sendiri saat berdiferensiasi. Pernyataan III benar.
-- IV: sel darah merah tidak berinti, jadi tidak bisa membelah. Sel darah merah baru berasal dari sel punca di sumsum tulang, yang membelah secara mitosis. Pernyataan IV salah.
+Sepuluh penggandaan memberi sekitar seribu sel dan empat puluh lima memberi sekitar <InlineMath math="3{,}5\times10^{13}" />, jadi **hanya sekitar <InlineMath math="45" /> putaran mitosis** memisahkan satu sel telur yang dibuahi dari tubuh dewasa.
 
-Jadi pernyataan I, II, dan III benar.
+## Mengubah umur menjadi laju
 
-# Mengapa pilihan lain salah
+Tiap sel darah merah diganti dalam <InlineMath math="120" /> hari, jadi **tubuh membuatnya dengan laju jumlahnya dibagi umurnya dalam detik**.
 
-- I dan III saja menolak II, **laju penggantian yang ditentukan umur <InlineMath math="120" /> hari**.
-- II, III, dan IV saja menolak I dan **membiarkan sel tanpa inti membelah**.
-- I, II, III, dan IV menerima IV, **padahal sel darah merah tidak berinti dan berasal dari sel punca sumsum tulang**.
+<BlockMath math="\begin{aligned}
+120\text{ hari}&=120\times24\times3600\approx1{,}04\times10^7\text{ s}\\
+\text{laju}&=\frac{2{,}5\times10^{13}}{1{,}04\times10^7}\approx2{,}4\times10^6\text{ per detik}
+\end{aligned}" />
+
+## Menilai tiap pernyataan
+
+- I benar. <InlineMath math="3{,}5\times10^{13}\approx2^{45}" />, jadi **sekitar <InlineMath math="45" /> putaran penggandaan** sudah cukup.
+- II benar. Tubuh harus membuat **sekitar <InlineMath math="2{,}4" /> juta sel darah merah tiap detik**.
+- III benar. Mitosis memberi tiap sel gen yang sama, tetapi **tiap jenis sel menyalakan set gennya sendiri** saat berdiferensiasi.
+- IV salah. Sel darah merah tidak berinti dan tidak bisa membelah, jadi **sel baru berasal dari sel punca di sumsum tulang**.
+
+## Tempat hitungan sel keliru
+
+- I dan III saja menolak II, **yaitu laju penggantian yang ditentukan umur <InlineMath math="120" /> hari**.
+- II, III dan IV saja menolak I dan **membiarkan sel tanpa inti membelah**.
+- I, II, III dan IV menerima IV, **padahal sel darah merah tidak berinti dan berasal dari sel punca sumsum tulang**.
+
+# Jawaban
+
+Pernyataan **I, II dan III benar**, karena sekitar <InlineMath math="45" /> penggandaan membentuk tubuh dewasa, sekitar <InlineMath math="2{,}4" /> juta sel darah merah harus dibuat tiap detik, dan sel yang terspesialisasi menyalakan gen yang berbeda.

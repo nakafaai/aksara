@@ -1,8 +1,28 @@
-# Verdopplungen mit Zweierpotenzen zählen und dann eine Lebensdauer in eine Rate umrechnen
+# Gegeben
 
-Jede Mitoserunde verdoppelt die Zellen, <InlineMath math="n" /> Runden ergeben also <InlineMath math="2^n" />. Man schreibt die Körperzellen als <InlineMath math="35\cdot10^{12}" /> und nutzt viermal <InlineMath math="2^{10}\approx10^3" />. Eine Population, die alle <InlineMath math="120" /> Tage vollständig ersetzt wird, muss mit der Rate **Größe geteilt durch Lebensdauer** gebildet werden.
+Ein erwachsener Körper enthält etwa **<InlineMath math="3{,}5\cdot10^{13}" /> Zellen, alle durch Mitose aus einer befruchteten Eizelle entstanden**. Etwa <InlineMath math="2{,}5\cdot10^{13}" /> davon sind rote Blutkörperchen, die **keinen Zellkern haben und etwa <InlineMath math="120" /> Tage leben**. Nimm <InlineMath math="2^{10}\approx1000" />.
 
-<BlockMath math="3{,}5\cdot10^{13}=35\cdot10^{12}\approx2^5\cdot2^{40}=2^{45},\qquad \frac{2{,}5\cdot10^{13}}{120\cdot24\cdot3600}\approx\frac{2{,}5\cdot10^{13}}{1{,}04\cdot10^{7}}\approx2{,}4\cdot10^{6}" />
+# Gesucht
+
+Welche der Aussagen I bis IV über Zellzahlen, Zellteilung und Zellspezialisierung richtig sind.
+
+# Lösung
+
+Falte ein Blatt Papier immer wieder in der Mitte, und die Lagen verdoppeln sich jedes Mal, bis der Stapel nach wenigen Faltungen dicker ist als ein Buch. **Verdopplung erzeugt riesige Zahlen in erstaunlich wenigen Schritten**.
+
+> Jede Mitoserunde verdoppelt die Zellen, also ergeben <InlineMath math="n" /> Runden <InlineMath math="2^n" />, und Zellen, die <InlineMath math="120" /> Tage leben, müssen mit ihrer Zahl geteilt durch ihre Lebensdauer ersetzt werden.
+
+## Die Verdopplungsrunden zählen
+
+Schreib die Zellzahl als <InlineMath math="35\cdot10^{12}" /> und **ersetze jeden Faktor tausend durch <InlineMath math="2^{10}" />**.
+
+<BlockMath math="\begin{aligned}
+3{,}5\cdot10^{13}&=35\cdot10^{12}\\
+&\approx2^5\cdot\left(2^{10}\right)^4\\
+&=2^{45}
+\end{aligned}" />
+
+Das Diagramm unten zeigt, wie die Zellzahl mit je zehn Verdopplungen wächst. Vergleiche die Höhe des letzten Balkens mit dem ersten.
 
 <Chart
   title={<>Zellen nach jeder Zahl von Verdopplungen</>}
@@ -15,15 +35,30 @@ Jede Mitoserunde verdoppelt die Zellen, <InlineMath math="n" /> Runden ergeben a
   description={<>Zehn Verdopplungen ergeben etwa tausend Zellen, zwanzig etwa eine Million und fünfundvierzig etwa <InlineMath math="3{,}5\cdot10^{13}" />, die Zahl in einem erwachsenen Körper.</>}
 />
 
-- I: <InlineMath math="10^{12}\approx2^{40}" /> und <InlineMath math="35\approx2^5" />, also <InlineMath math="3{,}5\cdot10^{13}\approx2^{45}" />, etwa <InlineMath math="45" /> Verdopplungsrunden. Aussage I stimmt.
-- II: <InlineMath math="120" /> Tage sind etwa <InlineMath math="1{,}04\cdot10^7" /> Sekunden, und <InlineMath math="2{,}5\cdot10^{13}" /> geteilt dadurch ergibt etwa <InlineMath math="2{,}4\cdot10^6" /> Zellen pro Sekunde. Aussage II stimmt.
-- III: Die Mitose gibt jeder Zelle dieselben Gene. Nerven- und Muskelzelle unterscheiden sich, weil jede bei der Differenzierung ihren eigenen Satz Gene einschaltet. Aussage III stimmt.
-- IV: Ein rotes Blutkörperchen hat keinen Zellkern und kann sich nicht teilen. Neue rote Blutkörperchen stammen von Stammzellen im Knochenmark, die sich mitotisch teilen. Aussage IV ist falsch.
+Zehn Verdopplungen ergeben etwa tausend Zellen und fünfundvierzig etwa <InlineMath math="3{,}5\cdot10^{13}" />, also **trennen nur etwa <InlineMath math="45" /> Mitoserunden** eine befruchtete Eizelle von einem erwachsenen Körper.
 
-Richtig sind also die Aussagen I, II und III.
+## Aus der Lebensdauer eine Rate machen
 
-# Warum die anderen Antworten falsch sind
+Jedes rote Blutkörperchen wird binnen <InlineMath math="120" /> Tagen ersetzt, also **bildet der Körper sie mit ihrer Zahl geteilt durch ihre Lebensdauer in Sekunden**.
 
-- Nur I und III verwirft II, **die Ersatzrate, die eine Lebensdauer von <InlineMath math="120" /> Tagen vorgibt**.
-- Nur II, III und IV verwirft I und **lässt Zellen ohne Kern sich teilen**.
-- I, II, III und IV akzeptiert IV, **obwohl rote Blutkörperchen keinen Kern haben und von Stammzellen des Knochenmarks stammen**.
+<BlockMath math="\begin{aligned}
+120\text{ Tage}&=120\cdot24\cdot3600\approx1{,}04\cdot10^7\text{ s}\\
+\text{Rate}&=\frac{2{,}5\cdot10^{13}}{1{,}04\cdot10^7}\approx2{,}4\cdot10^6\text{ pro Sekunde}
+\end{aligned}" />
+
+## Jede Aussage prüfen
+
+- I stimmt. <InlineMath math="3{,}5\cdot10^{13}\approx2^{45}" />, also **reichen etwa <InlineMath math="45" /> Verdopplungsrunden**.
+- II stimmt. Der Körper muss **etwa <InlineMath math="2{,}4" /> Millionen rote Blutkörperchen pro Sekunde** bilden.
+- III stimmt. Die Mitose gibt jeder Zelle dieselben Gene, doch **jeder Zelltyp schaltet bei der Differenzierung seinen eigenen Satz Gene ein**.
+- IV ist falsch. Ein rotes Blutkörperchen hat keinen Zellkern und kann sich nicht teilen, also **stammen neue von Stammzellen im Knochenmark**.
+
+## Wo die Zellzählung kippt
+
+- Nur I und III verwirft II, **also die Ersatzrate, die eine Lebensdauer von <InlineMath math="120" /> Tagen vorgibt**.
+- Nur II, III und IV verwirft I und **lässt Zellen ohne Zellkern sich teilen**.
+- I, II, III und IV akzeptiert IV, **obwohl rote Blutkörperchen keinen Zellkern haben und aus Stammzellen des Knochenmarks stammen**.
+
+# Antwort
+
+Die Aussagen **I, II und III sind richtig**, denn etwa <InlineMath math="45" /> Verdopplungen bilden einen erwachsenen Körper, pro Sekunde müssen etwa <InlineMath math="2{,}4" /> Millionen rote Blutkörperchen entstehen, und spezialisierte Zellen schalten verschiedene Gene ein.
