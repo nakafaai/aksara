@@ -1,10 +1,36 @@
-# Two waves meeting head on
+# Given
 
-The FM wavelength is <InlineMath math="3.0\times10^{8}/1.0\times10^{8}=3.0\text{ m}" />. The direct and reflected waves run along the road in opposite directions and set up a standing pattern, and **neighbouring fades in a standing pattern are half a wavelength apart, <InlineMath math="1.5\text{ m}" />**. A full <InlineMath math="3.0\text{ m}" /> spacing pushes the blur speed up to <InlineMath math="12\text{ m s}^{-1}" />, and <InlineMath math="0.75\text{ m}" /> is the gap from a fade to the strong signal beside it, not to the next fade.
+An FM station at <InlineMath math="100\text{ MHz}" /> broadcasts from far behind a car, and waves reflected from a building ahead meet the direct waves. Along the road **the fades lie half a wavelength apart**, and **the car waits exactly at one fade**. It then accelerates from rest at <InlineMath math="1.6\text{ m s}^{-2}" />, and the radio smooths out fading faster than <InlineMath math="4" /> times a second. Radio waves travel at <InlineMath math="3.0\times10^{8}\text{ m s}^{-1}" />.
 
-# When the fading turns into a hiss
+# Asked
 
-A car at speed <InlineMath math="v" /> crosses <InlineMath math="v/1.5" /> fades every second. **The radio blurs once that rate passes <InlineMath math="4" /> per second**, which happens at <InlineMath math="v=4\times1.5=6.0\text{ m s}^{-1}" />.
+The spacing of the fades, the speed above which the fading blurs into a steady hiss, and the number of separate fades the driver hears after moving off.
+
+# Solution
+
+Walk past a row of lamp posts and you count each one. Run past them and they flash by, and in a fast car **you stop seeing separate posts** at all. The fades along the road are lamp posts for the radio.
+
+> Waves meeting head on build a stationary pattern whose fades are half a wavelength apart, and a moving receiver meets those fades at a rate equal to its speed divided by their spacing.
+
+## Spacing of the fades
+
+The direct and reflected waves run along the road in opposite directions, so **neighbouring fades are half a wavelength apart**.
+
+<BlockMath math="\begin{aligned}
+\lambda&=\frac{c}{f}=\frac{3.0\times10^{8}}{1.0\times10^{8}}=3.0\text{ m}\\
+d&=\frac{\lambda}{2}=1.5\text{ m}
+\end{aligned}" />
+
+## When the fading turns into a hiss
+
+A car at speed <InlineMath math="v" /> crosses one fade every <InlineMath math="1.5\text{ m}" />, and **the radio blurs once it crosses more than <InlineMath math="4" /> per second**.
+
+<BlockMath math="\begin{aligned}
+\frac{v}{1.5}&=4\\
+v&=4\times1.5=6.0\text{ m s}^{-1}
+\end{aligned}" />
+
+The chart below plots the fading rate as the car speeds up, beside the blur limit of <InlineMath math="4" /> per second. Look for the moment the two lines meet.
 
 <Chart
   title={<>Fading rate as the car speeds up</>}
@@ -17,11 +43,26 @@ A car at speed <InlineMath math="v" /> crosses <InlineMath math="v/1.5" /> fades
   valueLabel="Fades per second"
 />
 
-# Fades heard on the way to the blur
+The rate climbs steadily and meets the limit at <InlineMath math="3.75\text{ s}" />, **when the car reaches <InlineMath math="6.0\text{ m s}^{-1}" />**, so only the fades crossed before that moment are heard one by one.
 
-Accelerating at <InlineMath math="1.6\text{ m s}^{-2}" />, the car needs <InlineMath math="3.75\text{ s}" /> to reach <InlineMath math="6.0\text{ m s}^{-1}" /> and covers <InlineMath math="\tfrac12\times1.6\times3.75^2=11.25\text{ m}" />. It started sitting in a fade, so **the fades heard after moving off are the ones at <InlineMath math="1.5" />, <InlineMath math="3.0" /> and so on up to <InlineMath math="10.5\text{ m}" />**, seven of them. Using the final speed for the whole <InlineMath math="3.75\text{ s}" /> pretends the car covered <InlineMath math="22.5\text{ m}" /> and gives fifteen.
+## Fades heard on the way to the blur
+
+The car speeds up from rest, so find the distance it covers before <InlineMath math="6.0\text{ m s}^{-1}" /> from **its steady acceleration**, not from the final speed.
 
 <BlockMath math="\begin{aligned}
-\lambda&=\frac{3.0\times10^{8}}{1.0\times10^{8}}=3.0\text{ m},\quad d=\frac{\lambda}{2}=1.5\text{ m},\quad v=4\times1.5=6.0\text{ m s}^{-1}\\
-t&=\frac{6.0}{1.6}=3.75\text{ s},\quad s=\tfrac12\times1.6\times3.75^2=11.25\text{ m},\quad \frac{11.25}{1.5}=7.5\ \Rightarrow\ 7
+t&=\frac{6.0}{1.6}=3.75\text{ s}\\
+s&=\tfrac12(1.6)(3.75)^2=11.25\text{ m}\\
+\frac{s}{d}&=\frac{11.25}{1.5}=7.5
 \end{aligned}" />
+
+The car started in a fade, so the fades heard after moving off lie at <InlineMath math="1.5" />, <InlineMath math="3.0" /> and so on up to <InlineMath math="10.5\text{ m}" />, **seven in all**.
+
+## Choices that misplace the fades or the distance
+
+- <InlineMath math="3.0\text{ m}" />, <InlineMath math="12\text{ m s}^{-1}" /> and fifteen fades space the fades **a whole wavelength apart**, although a stationary pattern repeats every half wavelength.
+- Fifteen fades with the right spacing use the final <InlineMath math="6.0\text{ m s}^{-1}" /> for the whole <InlineMath math="3.75\text{ s}" />, as if the car covered <InlineMath math="22.5\text{ m}" />.
+- <InlineMath math="0.75\text{ m}" />, <InlineMath math="3.0\text{ m s}^{-1}" /> and three fades take the gap from a fade to the strong signal beside it, not to the next fade.
+
+# Answer
+
+The fades are **<InlineMath math="1.5\text{ m}" /> apart and blur above <InlineMath math="6.0\text{ m s}^{-1}" />**, and the driver hears **seven separate fades** after moving off.
