@@ -1,94 +1,15 @@
 export const metadata = {
-  title: "Human Immunity and Lines of Defence",
+  title: "Immune Memory and Vaccination",
   description:
-    "The three lines of human body defence, viral neutralisation by antibodies, immune memory in booster doses, herd immunity thresholds, and HIV.",
+    "Compare primary and secondary responses, see how vaccines and boosters build memory, tell active from passive immunity, and find the herd immunity threshold.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2026-11-17",
   subject: "Immunity in Humans",
 };
 
-## Three Lines of Body Defence
-
-Think of your body as a guarded castle. Thick outer walls block strangers at the gate, patrolling guards inside grab any trespasser on sight, and trained specialists study one exact intruder so they can defeat it fast if it ever returns. **Immunity** works through those same **three lines of defence** against pathogens.
-
-The first line builds **physical and chemical barriers** that keep germs out: unbroken skin, airway mucus swept upward by cilia, lysozyme in tears and saliva, and strong hydrochloric acid in the stomach.
-
-If a pathogen slips past those barriers, the non-specific second line responds against any invader:
-
-- **Phagocytosis**, where white blood cells such as neutrophils and monocytes engulf and digest pathogens.
-- **Inflammation**, where an injured spot turns red, warm, and swollen as extra blood and phagocytes rush in.
-- **Fever**, where higher body temperature slows down how fast pathogens multiply.
-
-> The first two lines fight any germ without recognising its identity, while the third line builds specific antibodies and lasting memory against one exact antigen.
-
-Keep phagocytosis firmly inside the non-specific second line rather than the third line: a phagocyte swallows any foreign germ it meets without matching a custom antigen shape.
-
-## Antigens and Antibody Action
-
-Imagine every germ wearing a unique surface badge called an **antigen**, usually a foreign protein. In the third line of defence, B lymphocytes build Y-shaped proteins called **antibodies** whose binding tips fit just one matching badge, never random germs. Inspect the spike proteins acting as antigens on the virion surface below.
-
-<SarsCov2VirionLab
-  title={<>Spike Proteins as Antigens</>}
-  description={
-    <>
-      An enveloped SARS-CoV-2 virion with many spike proteins. Antibodies
-      recognise and bind these proteins.
-    </>
-  }
-  labels={{
-    chooseMode: "Choose a surface part",
-    focusLabel: "What to examine",
-    takeawayLabel: "Biological meaning",
-    viewLabel: "SARS-CoV-2 virion surface model",
-    items: [
-      {
-        tab: "Surface",
-        caption: <>An enveloped virion with a rough surface covered in spike proteins.</>,
-        focus: <>Spike proteins are spread across the whole envelope of the virion.</>,
-        takeaway: <>Spike proteins are antigens. A matching antibody binds them and stops the virion attaching to a cell.</>,
-      },
-    ],
-  }}
-/>
-
-Because spike proteins coat the entire outer envelope, antibodies can latch onto them before the virus touches a human cell. Depending on the pathogen, antibodies clear threats in five main ways:
-
-| Action | Description |
-| :--- | :--- |
-| Neutralisation | Antibodies cover the active site of a toxin or a virus's spike proteins |
-| Agglutination | Antibodies clump pathogens together so phagocytes engulf them easily |
-| Precipitation | Antibodies make dissolved antigens settle out of solution |
-| Lysis | Antibodies break open the pathogen's membrane |
-| Opsonisation | Antibodies tag pathogens so phagocytes spot and swallow them faster |
-
-Watch **neutralisation** unfold day by day after a vaccine dose. Slide the day forward below and see how rising antibody levels coat viral spikes before they reach cell receptors.
-
-<AntibodyNeutralizeLab
-  title={<>Antibodies Stop Virions from Docking on a Cell</>}
-  description={
-    <>
-      SARS-CoV-2 virions approach ACE2 receptors on a cell surface. The antibody
-      level rises after one dose of vaccine.
-    </>
-  }
-  mode="days"
-  labels={{
-    day: "Days after the dose",
-    level: <>Antibody level</>,
-    covered: <>Spikes covered</>,
-    blocked: <>Virions blocked</>,
-    chance: <>Chance a virion is blocked</>,
-    viewLabel: "SARS-CoV-2 virions approaching ACE2 receptors, with antibodies on their spikes",
-  }}
-/>
-
-During the first few days, antibody levels stay low and virions still reach receptors. By day <InlineMath math="7" />, each virion faces roughly a <InlineMath math="41\%" /> chance of being blocked, and by day <InlineMath math="14" /> nearly every particle is stopped. That build-up time explains why full vaccine protection takes days to appear.
-
-## Immune Memory and Boosters
+## Two Immune Responses
 
 Meeting a new antigen takes days of training, yet once your lymphocytes finish that first fight they keep **long-lived memory cells**. Those saved blueprints turn future encounters and booster shots into swift, overwhelming defences.
-
-### Primary and Secondary
 
 On first contact with an antigen, lymphocytes need several days to multiply and produce antibodies in the **primary response**. When that same antigen returns later, memory cells wake instantly and launch a faster, much stronger **secondary response**. Adjust the secondary peak <InlineMath math="m" /> below across <InlineMath math="50" /> days.
 
@@ -133,9 +54,17 @@ Compare the two peaks at <InlineMath math="m = 9" />. The primary wave tops out 
 
 Because memory cells make the response **twice as fast and three times as strong**, antibody levels cross the protective line before symptoms develop. That is why people who recover from chickenpox rarely catch it a second time.
 
-### Booster Doses and Types
+## How Vaccines Work
+
+A vaccine contains antigens from a pathogen in a form that cannot cause disease. It may hold **dead or weakened microbes**, harmless pieces such as surface proteins, or instructions that let your own cells make one viral protein for a short time.
 
 Vaccines tap directly into that memory loop. A first dose introduces harmless antigens to spark a primary response and store memory cells, and a **booster dose** triggers a secondary surge that lifts protection higher and longer.
+
+> A vaccine lets the body meet an antigen safely first, so the real infection is met by a fast secondary response instead of a slow primary one.
+
+## Active and Passive Immunity
+
+Immunity can be grouped by **who makes the antibodies** and by how the body met the antigen.
 
 | Type | Natural | Artificial |
 | :--- | :--- | :--- |
@@ -144,9 +73,11 @@ Vaccines tap directly into that memory loop. A first dose introduces harmless an
 
 Do not confuse vaccines with serum: **vaccines carry antigens** so your own body builds memory cells, while **serum carries ready-made antibodies**. Passive immunity, such as a baby receiving antibodies through breast milk, protects at once yet fades in weeks because no memory cells are made.
 
-## Outbreaks and Herd Immunity
+## Herd Immunity
 
 Picture a spark landing in a forest where most trees are soaked with rain. Because the flame struggles to jump from one dry tree to the next, the fire fizzles out. **Herd immunity** works the same way: when enough people are immune, a pathogen runs out of hosts, shielding babies and patients who cannot be vaccinated.
+
+### Stopping an Outbreak
 
 Raise the share of vaccinated people in the town square below and watch what happens to the outbreak curve.
 
@@ -171,6 +102,10 @@ Raise the share of vaccinated people in the town square below and watch what hap
     viewLabel: "Town square with people walking and a graph of the outbreak",
   }}
 />
+
+As the vaccinated share rises, each infected person meets **fewer people who can catch the germ**, so the curve flattens and the outbreak dies out sooner.
+
+### Finding the Threshold
 
 The immune share needed to halt spread depends on the **basic reproduction number** <InlineMath math="R_0" />, the average number of people one infected person passes the germ to in an unprotected population:
 
@@ -217,10 +152,4 @@ Test two real diseases on that curve. Measles spreads rapidly with <InlineMath m
 
 Measles therefore demands over <InlineMath math="93\%" /> vaccine coverage to prevent outbreaks, while an infection at <InlineMath math="R_0 = 4" /> stops spreading once <InlineMath math="75\%" /> are immune, and one at <InlineMath math="R_0 = 2" /> needs <InlineMath math="50\%" />.
 
-## How a Virus Weakens Immunity
-
-Now imagine an intruder that sneaks past the castle guards and knocks out the radio commander who coordinates every defence unit. **HIV** attacks the immune system in exactly that way by infecting **helper T cells**, the lymphocytes that activate and direct other immune cells.
-
-As helper T cell counts fall over time, the body loses its ability to fight off ordinary bacteria, fungi, and viruses that a healthy immune system clears easily. That advanced stage of immune failure is called **AIDS**.
-
-Understanding how HIV spreads prevents both infection and unfair stigma. HIV passes through infected blood, sexual contact, and from mother to baby during pregnancy, birth, or breastfeeding, never through shaking hands, sharing utensils, or everyday casual touch.
+What happens when the immune system itself is attacked, or aims at the wrong target, comes in [Immune system disorders](/en/subjects/biology/immunity/immune-system-disorders).
