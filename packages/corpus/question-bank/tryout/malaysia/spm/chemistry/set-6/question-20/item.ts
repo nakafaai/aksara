@@ -12,7 +12,7 @@ const item: ItemSource = {
       options: [
         { correct: false, label: "$$9.17\\times10^{21}$$, $$0.67\\text{ g}$$" },
         { correct: true, label: "$$9.17\\times10^{21}$$, $$8.00\\text{ g}$$" },
-        { correct: false, label: "$$2.20\\times10^{20}$$, $$8.00\\text{ g}$$" },
+        { correct: false, label: "$$2.20\\times10^{21}$$, $$8.00\\text{ g}$$" },
         { correct: false, label: "$$1.22\\times10^{22}$$, $$8.00\\text{ g}$$" },
       ],
     },
@@ -21,7 +21,7 @@ const item: ItemSource = {
       options: [
         { correct: false, label: "$$9.17\\times10^{21}$$, $$0.67\\text{ g}$$" },
         { correct: true, label: "$$9.17\\times10^{21}$$, $$8.00\\text{ g}$$" },
-        { correct: false, label: "$$2.20\\times10^{20}$$, $$8.00\\text{ g}$$" },
+        { correct: false, label: "$$2.20\\times10^{21}$$, $$8.00\\text{ g}$$" },
         { correct: false, label: "$$1.22\\times10^{22}$$, $$8.00\\text{ g}$$" },
       ],
     },
