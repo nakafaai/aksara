@@ -1,6 +1,37 @@
-# Gefilterte Glucose mit der höchstmöglichen Rückresorption vergleichen
+# Gegeben
 
-Die pro Minute gefilterte Glucose ist das Filtratvolumen mal seiner Konzentration. Glucose erscheint im Harn, sobald diese Menge **größer** ist als die <InlineMath math="375\text{ mg}" />, die die Tubuli zurückholen können.
+Jede Minute **werden <InlineMath math="125\text{ cm}^3" /> Plasma** in die Bowman-Kapseln **filtriert**, und das Filtrat hat dieselbe Glucosekonzentration wie das Plasma. Die Nierentubuli können **höchstens <InlineMath math="375\text{ mg}" /> Glucose pro Minute** rückresorbieren, und übrige Glucose gelangt in den Harn. Der zweite Teil nutzt eine Plasmaglucose von <InlineMath math="4{,}2\text{ mg cm}^{-3}" />.
+
+# Gesucht
+
+Die Plasmaglucose, bei der zuerst Glucose im Harn auftaucht, und die Glucose pro Minute im Harn bei <InlineMath math="4{,}2\text{ mg cm}^{-3}" />.
+
+# Lösung
+
+Ein Schwamm saugt verschüttetes Wasser auf, bis er voll ist, danach läuft jeder weitere Tropfen ab. **Die Tubuli saugen bis zu <InlineMath math="375\text{ mg}" /> Glucose pro Minute auf**, und alles darüber läuft in den Harn.
+
+> Die pro Minute filtrierte Glucose ist Filtratvolumen mal Plasmakonzentration. Glucose erreicht den Harn, sobald diese Menge über dem Maximum der Rückresorption liegt, und der Überschuss ist die Differenz.
+
+## Die Nierenschwelle
+
+Glucose erscheint zuerst im Harn, wenn **die filtrierte Menge genau dem Maximum** der Rückresorption entspricht.
+
+<BlockMath math="\begin{aligned}
+125 \times c &= 375\\
+c &= \frac{375}{125}\\
+&= 3{,}0\text{ mg cm}^{-3}
+\end{aligned}" />
+
+## Glucose im Harn bei höherem Spiegel
+
+Bei <InlineMath math="4{,}2\text{ mg cm}^{-3}" /> liegt die Menge über dem Maximum, also resorbieren die Tubuli volle <InlineMath math="375\text{ mg}" />, und **der Rest gelangt in den Harn**.
+
+<BlockMath math="\begin{aligned}
+\text{filtriert} &= 125 \times 4{,}2 = 525\text{ mg}\\
+\text{im Harn} &= 525 - 375 = 150\text{ mg pro Minute}
+\end{aligned}" />
+
+Das Diagramm zeigt filtrierte, rückresorbierte und verlorene Glucose bei vier Plasmawerten.
 
 <Chart
   title={<>Glucose, die die Nieren pro Minute verarbeiten</>}
@@ -14,7 +45,7 @@ Die pro Minute gefilterte Glucose ist das Filtratvolumen mal seiner Konzentratio
   description={<>Bei <InlineMath math="2{,}0" /> und <InlineMath math="3{,}0\text{ mg}" /> pro Kubikzentimeter wird alle gefilterte Glucose rückresorbiert. Bei <InlineMath math="4{,}2" /> resorbieren die Tubuli ihr Maximum von <InlineMath math="375\text{ mg}" />, und <InlineMath math="150\text{ mg}" /> gehen in den Harn, bei <InlineMath math="5{,}0" /> sind es <InlineMath math="250\text{ mg}" />.</>}
 />
 
-Verschieb die Plasmaglucose und schau, wie das Kanälchen aufhört, jedes Körnchen zurückzuholen.
+Die Linie der Rückresorption bleibt ab <InlineMath math="3{,}0\text{ mg cm}^{-3}" /> flach bei <InlineMath math="375\text{ mg}" />, also **geht jedes zusätzlich filtrierte Milligramm direkt in den Harn**. Schieb die Plasmaglucose im Nephron unten hoch und schau, wie der Tubulus nicht mehr jedes Körnchen zurückholt.
 
 <NephronLab
   title={<>Glucose über der Nierenschwelle</>}
@@ -37,18 +68,14 @@ Verschieb die Plasmaglucose und schau, wie das Kanälchen aufhört, jedes Körnc
   glucose={{ maximum: 375, plasma: 4.2 }}
 />
 
-Die Schwelle ist die Konzentration, bei der die gefilterte Menge genau dem Höchstwert entspricht:
+Oberhalb der Schwelle rutschen die Körnchen ins Sammelrohr, also **Glucose, für die der Tubulus keine Kapazität mehr hat**.
 
-<BlockMath math="125\times c=375\quad\Rightarrow\quad c=\frac{375}{125}=3.0\text{ mg cm}^{-3}." />
+## Antworten ohne Grenze der Rückresorption
 
-Bei <InlineMath math="4.2\text{ mg cm}^{-3}" /> liegt die gefilterte Menge über dem Höchstwert, die Tubuli resorbieren also ihre vollen <InlineMath math="375\text{ mg}" />, und der Rest geht in den Harn:
+- <InlineMath math="525\text{ mg}" /> ist **die filtrierte Glucose** und vergisst, dass davon noch <InlineMath math="375\text{ mg}" /> rückresorbiert werden.
+- <InlineMath math="4{,}2\text{ mg cm}^{-3}" /> und <InlineMath math="0\text{ mg}" /> nimmt an, **die Tubuli holten immer alle Glucose zurück**, was über dem Maximum nicht mehr stimmt.
+- <InlineMath math="1{,}2\text{ mg}" /> zieht die Konzentrationen ab, **multipliziert aber nie mit den <InlineMath math="125\text{ cm}^3" />**, die pro Minute filtriert werden.
 
-<BlockMath math="125\times4.2=525\text{ mg},\qquad 525-375=150\text{ mg pro Minute}." />
+# Antwort
 
-Glucose erscheint also oberhalb von <InlineMath math="3.0\text{ mg cm}^{-3}" /> im Harn, und bei <InlineMath math="4.2\text{ mg cm}^{-3}" /> gelangen <InlineMath math="150\text{ mg}" /> Glucose pro Minute in den Harn.
-
-# Warum die anderen Antworten falsch sind
-
-- <InlineMath math="525\text{ mg}" /> ist die **gefilterte** Glucose und vergisst, dass davon <InlineMath math="375\text{ mg}" /> weiterhin resorbiert werden.
-- <InlineMath math="4.2\text{ mg cm}^{-3}" /> und <InlineMath math="0\text{ mg}" /> nimmt an, die Tubuli resorbierten immer die ganze Glucose, was oberhalb ihres Höchstwerts nicht mehr gilt.
-- <InlineMath math="1.2\text{ mg}" /> zieht die Konzentrationen ab, <InlineMath math="4.2-3.0" />, multipliziert aber nie mit den <InlineMath math="125\text{ cm}^3" />, die pro Minute gefiltert werden.
+Glucose erscheint zuerst im Harn oberhalb von **<InlineMath math="3{,}0\text{ mg cm}^{-3}" />**, und bei <InlineMath math="4{,}2\text{ mg cm}^{-3}" /> **gelangen <InlineMath math="150\text{ mg}" /> Glucose pro Minute in den Harn**.
