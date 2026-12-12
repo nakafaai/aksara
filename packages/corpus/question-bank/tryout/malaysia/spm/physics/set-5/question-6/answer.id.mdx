@@ -1,29 +1,86 @@
-# Pisahkan trailer untuk mencari tegangan, lalu biarkan batas tali menentukan percepatan
+# Diketahui
 
-Untuk trailer saja, <InlineMath math="T - 200 = 800 \times 1{,}5" />, jadi <InlineMath math="T = 1400" /> N. Tali juga harus **mengatasi hambatan trailer**.
+- Sebuah mobil <InlineMath math="1200\text{ kg}" /> menarik trailer <InlineMath math="800\text{ kg}" /> dengan tali yang **putus di atas tegangan <InlineMath math="2000\text{ N}" />**.
+- Hambatan pada trailer <InlineMath math="200\text{ N}" /> dan pada mobil <InlineMath math="300\text{ N}" />, juga saat di lereng.
+- Lerengnya memiliki <InlineMath math="\sin\theta=0{,}050" />, dan <InlineMath math="g=10\text{ N kg}^{-1}" />.
+- Tali putus saat pasangan itu bergerak naik lereng dengan <InlineMath math="6{,}0\text{ m s}^{-1}" />.
+
+# Ditanyakan
+
+Percepatan terbesar naik lereng yang diizinkan tali, dan berapa lama setelah tali putus trailer meluncur turun melewati titik putusnya tali.
+
+# Penyelesaian
+
+Tarik sebuah gerobak bermuatan naik tanjakan dengan seutas tali, dan tali itu melawan **kemiringan dan gesekan** sekaligus. Lepaskan talinya, dan gerobak itu masih naik sedikit, berhenti, lalu meluncur turun lebih lambat daripada saat naik, karena gesekan kini melawan gerak turunnya.
+
+> Hambatan selalu melawan gerak. Saat trailer berbalik arah di lereng, hambatan ikut berbalik, sedangkan komponen berat tetap mengarah ke bawah lereng.
+
+## Tiga tahap gerak trailer
+
+Diagram alir ini mengikuti trailer dari tali yang tegang sampai tali putus dan trailer turun lagi. Perhatikan arah hambatan <InlineMath math="200\text{ N}" /> pada setiap tahap.
 
 <Mermaid
-  title={<>Tali Hanya Menarik Trailer</>}
-  description={<>Tali harus mempercepat trailer dan mengatasi hambatannya. Mesin mobil harus melakukan itu dan lebih untuk kedua kendaraan.</>}
+  title={<>Gaya pada Trailer Sepanjang Lereng</>}
+  description={<>Selama tali utuh, tali harus mengatasi komponen berat dan hambatan. Setelah tali putus, hambatan mula-mula mengarah ke bawah lereng bersama komponen berat, lalu berbalik mengarah ke atas lereng.</>}
   chart={`
     flowchart LR
-      N0["Trailer: T − 200 = 800 × 1,5"] --> N1["T = 1400 N"]
-      N2["Batas: 2000 − 200 = 800a"] --> N3["a maks = 2,25 m s⁻²"]
-      N3 --> N4["Mesin: F − 500 = 2000 × 2,25"]
-      N4 --> N5["F = 5,0 kN"]
+      N0["Tali pada batasnya: 2000 − 400 − 200 = 800a"] --> N1["a maks = 1,75 m s⁻²"]
+      N2["Tali putus pada 6,0 m s⁻¹"] --> N3["Masih naik: 400 + 200 = 600 N ke bawah"]
+      N3 --> N4["Berhenti setelah 8,0 s dan 24 m"]
+      N4 --> N5["Meluncur turun: 400 − 200 = 200 N ke bawah"]
+      N5 --> N6["Kembali ke titik putus 13,9 s kemudian"]
   `}
 />
 
-Pada batasnya, <InlineMath math="2000 - 200 = 800a" />, jadi <InlineMath math="a = 2{,}25\text{ m s}^{-2}" />. Untuk kedua kendaraan bersama, mesin harus memberi <InlineMath math="2000 \times 2{,}25 + 200 + 300 = 5{,}0 \times 10^3" /> N.
+Komponen berat trailer tetap **<InlineMath math="400\text{ N}" /> ke bawah lereng** di setiap tahap, dan hanya hambatan yang berganti arah.
 
-**Mendaki lereng**: tali kini juga harus menahan komponen berat trailer, <InlineMath math="800 \times 10 \times 0{,}050 = 400" /> N. Maka <InlineMath math="2000 = 800a + 200 + 400" /> memberi <InlineMath math="a = 1{,}75\text{ m s}^{-2}" />. Untuk seluruh pasangan, mobil harus memberi <InlineMath math="2000 \times 1{,}75 + 500 + 2000 \times 10 \times 0{,}050 = 5000" /> N, **termasuk kedua komponen berat**.
+<BlockMath math="\begin{aligned}
+W_{\parallel} &= mg\sin\theta\\
+&= 800\times10\times0{,}050=400\text{ N}
+\end{aligned}" />
 
-**Setelah tali putus**: hambatan dan komponen berat trailer keduanya bekerja menuruni lereng, <InlineMath math="200 + 400 = 600" /> N, jadi trailer melambat dengan <InlineMath math="600 \div 800 = 0{,}75\text{ m s}^{-2}" /> dan menempuh <InlineMath math="6{,}0^2 \div (2 \times 0{,}75) = 24" /> m, **lalu menggelinding mundur**.
+## Percepatan terbesar yang diizinkan tali
 
-**Menggelinding mundur**: pendakian butuh <InlineMath math="6{,}0 \div 0{,}75 = 8{,}0" /> s. Saat turun, hambatan **berbalik arah** dan kini melawan gelindingan, jadi gaya total <InlineMath math="400 - 200 = 200" /> N dan <InlineMath math="a = 0{,}25\text{ m s}^{-2}" />. Menggelinding <InlineMath math="24" /> m mundur butuh <InlineMath math="\sqrt{2 \times 24 \div 0{,}25} = 13{,}9" /> s, jadi sekitar <InlineMath math="22" /> s seluruhnya.
+Tali adalah satu-satunya gaya yang menarik trailer ke atas lereng. Tinjau trailer saja dan pasang tegangan pada **batasnya, <InlineMath math="2000\text{ N}" />**.
 
-# Kenapa pilihan lain salah
+<BlockMath math="\begin{aligned}
+T-W_{\parallel}-200 &= 800a\\
+2000-400-200 &= 800a\\
+a &= \frac{1400}{800}=1{,}75\text{ m s}^{-2}
+\end{aligned}" />
 
-- <InlineMath math="2{,}25\text{ m s}^{-2}" /> dan <InlineMath math="24\text{ s}" /> mengabaikan **komponen berat trailer** untuk tali dan mengabaikan hambatan di lereng.
-- Sekitar <InlineMath math="16\text{ s}" /> menganggap perjalanan turun cermin perjalanan naik, padahal hambatan **melawan gerak** di kedua arah.
-- Sekitar <InlineMath math="18\text{ s}" /> menghilangkan hambatan saat turun, padahal hambatan tetap **melawan gelindingan**.
+Hambatan <InlineMath math="300\text{ N}" /> pada mobil tidak masuk ke persamaan ini, karena tali hanya menarik trailer.
+
+## Terus naik setelah tali putus
+
+Sesaat setelah tali putus, trailer masih bergerak naik dengan <InlineMath math="6{,}0\text{ m s}^{-1}" />. Komponen berat dan hambatan **sama-sama mengarah ke bawah lereng**, jadi trailer cepat melambat.
+
+<BlockMath math="\begin{aligned}
+a_1 &= \frac{400+200}{800}=0{,}75\text{ m s}^{-2}\\
+t_1 &= \frac{6{,}0}{0{,}75}=8{,}0\text{ s}\\
+s &= \frac{6{,}0^2}{2(0{,}75)}=24\text{ m}
+\end{aligned}" />
+
+Trailer berhenti <InlineMath math="24\text{ m}" /> di atas titik putus, <InlineMath math="8{,}0\text{ s}" /> setelah tali putus.
+
+## Meluncur turun ke titik putus
+
+Saat turun, hambatan **berbalik mengarah ke atas lereng**, jadi kini ia melawan komponen berat. Trailer mulai dari diam dan meluncur turun sejauh <InlineMath math="24\text{ m}" /> yang sama.
+
+<BlockMath math="\begin{aligned}
+a_2 &= \frac{400-200}{800}=0{,}25\text{ m s}^{-2}\\
+t_2 &= \sqrt{\frac{2(24)}{0{,}25}}=\sqrt{192}=13{,}9\text{ s}\\
+t &= 8{,}0+13{,}9=21{,}9\text{ s}
+\end{aligned}" />
+
+Trailer melewati titik putus sekitar <InlineMath math="22\text{ s}" /> setelah tali putus.
+
+## Pilihan yang salah menempatkan lereng atau hambatan
+
+- <InlineMath math="2{,}25\text{ m s}^{-2}" /> dengan sekitar <InlineMath math="24\text{ s}" /> melupakan **komponen berat** dalam persamaan tali dan mengabaikan hambatan setelah tali putus.
+- Sekitar <InlineMath math="16\text{ s}" /> menjadikan gerak turun cerminan gerak naik, seolah-olah hambatan masih **mengarah ke bawah lereng**.
+- Sekitar <InlineMath math="18\text{ s}" /> membuang hambatan saat turun, padahal hambatan tetap **melawan gerak turun**.
+
+# Jawaban
+
+Tali mengizinkan **percepatan terbesar <InlineMath math="1{,}75\text{ m s}^{-2}" />** naik lereng, dan trailer meluncur turun melewati titik putus **sekitar <InlineMath math="22\text{ s}" /> setelah tali putus**.

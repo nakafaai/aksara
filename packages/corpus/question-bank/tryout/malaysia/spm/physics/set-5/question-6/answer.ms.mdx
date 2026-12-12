@@ -1,29 +1,86 @@
-# Asingkan treler untuk mencari tegangan, kemudian biar had tali menentukan pecutan
+# Diberi
 
-Bagi treler sahaja, <InlineMath math="T - 200 = 800 \times 1.5" />, jadi <InlineMath math="T = 1400" /> N. Tali juga mesti **mengatasi rintangan treler**.
+- Sebuah kereta <InlineMath math="1200\text{ kg}" /> menunda treler <InlineMath math="800\text{ kg}" /> dengan tali yang **putus melebihi tegangan <InlineMath math="2000\text{ N}" />**.
+- Rintangan pada treler ialah <InlineMath math="200\text{ N}" /> dan pada kereta <InlineMath math="300\text{ N}" />, juga semasa di cerun.
+- Cerun itu mempunyai <InlineMath math="\sin\theta=0.050" />, dan <InlineMath math="g=10\text{ N kg}^{-1}" />.
+- Tali putus semasa pasangan itu bergerak menaiki cerun pada <InlineMath math="6.0\text{ m s}^{-1}" />.
+
+# Ditanya
+
+Pecutan terbesar menaiki cerun yang dibenarkan oleh tali, dan berapa lama selepas tali putus treler bergolek turun melepasi titik tali itu putus.
+
+# Penyelesaian
+
+Tarik sebuah troli bermuatan menaiki tanjakan dengan seutas tali, dan tali itu melawan **kecerunan dan geseran** sekali gus. Lepaskan tali, dan troli itu terus naik sedikit, berhenti, kemudian bergolek turun dengan lebih perlahan daripada semasa naik, kerana geseran kini menentang golekan.
+
+> Rintangan sentiasa menentang gerakan. Apabila treler berpatah balik di cerun, rintangan turut berpatah balik, manakala komponen berat tetap menghala ke bawah cerun.
+
+## Tiga peringkat gerakan treler
+
+Carta alir ini mengikut treler dari tali yang tegang hingga tali putus dan treler turun semula. Perhatikan arah rintangan <InlineMath math="200\text{ N}" /> pada setiap peringkat.
 
 <Mermaid
-  title={<>Tali Hanya Menarik Treler</>}
-  description={<>Tali mesti memecutkan treler dan mengatasi rintangannya. Enjin kereta mesti melakukan itu dan lebih lagi bagi kedua-dua kenderaan.</>}
+  title={<>Daya pada Treler di Sepanjang Cerun</>}
+  description={<>Semasa tali masih utuh, tali mesti mengatasi komponen berat dan rintangan. Selepas tali putus, rintangan mula-mula menghala ke bawah cerun bersama komponen berat, kemudian berpatah menghala ke atas cerun.</>}
   chart={`
     flowchart LR
-      N0["Treler: T − 200 = 800 × 1.5"] --> N1["T = 1400 N"]
-      N2["Had: 2000 − 200 = 800a"] --> N3["a maks = 2.25 m s⁻²"]
-      N3 --> N4["Enjin: F − 500 = 2000 × 2.25"]
-      N4 --> N5["F = 5.0 kN"]
+      N0["Tali pada hadnya: 2000 − 400 − 200 = 800a"] --> N1["a maks = 1.75 m s⁻²"]
+      N2["Tali putus pada 6.0 m s⁻¹"] --> N3["Masih naik: 400 + 200 = 600 N ke bawah"]
+      N3 --> N4["Berhenti selepas 8.0 s dan 24 m"]
+      N4 --> N5["Bergolek turun: 400 − 200 = 200 N ke bawah"]
+      N5 --> N6["Kembali ke titik putus 13.9 s kemudian"]
   `}
 />
 
-Pada had, <InlineMath math="2000 - 200 = 800a" />, jadi <InlineMath math="a = 2.25\text{ m s}^{-2}" />. Bagi kedua-dua kenderaan bersama, enjin mesti memberi <InlineMath math="2000 \times 2.25 + 200 + 300 = 5.0 \times 10^3" /> N.
+Komponen berat treler kekal **<InlineMath math="400\text{ N}" /> ke bawah cerun** pada setiap peringkat, dan hanya rintangan yang bertukar arah.
 
-**Menaiki cerun**: tali kini juga mesti menahan komponen berat treler, <InlineMath math="800 \times 10 \times 0.050 = 400" /> N. Maka <InlineMath math="2000 = 800a + 200 + 400" /> memberi <InlineMath math="a = 1.75\text{ m s}^{-2}" />. Bagi seluruh pasangan, kereta mesti membekalkan <InlineMath math="2000 \times 1.75 + 500 + 2000 \times 10 \times 0.050 = 5000" /> N, **termasuk kedua-dua komponen berat**.
+<BlockMath math="\begin{aligned}
+W_{\parallel} &= mg\sin\theta\\
+&= 800\times10\times0.050=400\text{ N}
+\end{aligned}" />
 
-**Selepas tali putus**: rintangan dan komponen berat treler kedua-duanya bertindak ke bawah cerun, <InlineMath math="200 + 400 = 600" /> N, jadi ia nyahpecut pada <InlineMath math="600 \div 800 = 0.75\text{ m s}^{-2}" /> dan bergerak <InlineMath math="6.0^2 \div (2 \times 0.75) = 24" /> m, **kemudian bergolek ke belakang**.
+## Pecutan terbesar yang dibenarkan oleh tali
 
-**Bergolek ke belakang**: pendakian mengambil <InlineMath math="6.0 \div 0.75 = 8.0" /> s. Semasa turun, rintangan **bertukar arah** dan kini menentang golekan, jadi daya bersih <InlineMath math="400 - 200 = 200" /> N dan <InlineMath math="a = 0.25\text{ m s}^{-2}" />. Bergolek <InlineMath math="24" /> m ke belakang mengambil <InlineMath math="\sqrt{2 \times 24 \div 0.25} = 13.9" /> s, jadi kira-kira <InlineMath math="22" /> s semuanya.
+Tali ialah satu-satunya daya yang menarik treler ke atas cerun. Ambil treler sahaja dan tetapkan tegangan pada **hadnya, <InlineMath math="2000\text{ N}" />**.
 
-# Mengapa pilihan lain salah
+<BlockMath math="\begin{aligned}
+T-W_{\parallel}-200 &= 800a\\
+2000-400-200 &= 800a\\
+a &= \frac{1400}{800}=1.75\text{ m s}^{-2}
+\end{aligned}" />
 
-- <InlineMath math="2.25\text{ m s}^{-2}" /> dan <InlineMath math="24\text{ s}" /> mengabaikan **komponen berat treler** bagi tali dan mengabaikan rintangan di cerun.
-- Kira-kira <InlineMath math="16\text{ s}" /> menjadikan perjalanan turun cermin perjalanan naik, tetapi rintangan **menentang gerakan** dalam kedua-dua arah.
-- Kira-kira <InlineMath math="18\text{ s}" /> mengabaikan rintangan semasa turun, tetapi ia masih **menentang golekan**.
+Rintangan <InlineMath math="300\text{ N}" /> pada kereta tidak masuk ke dalam persamaan ini, kerana tali hanya menarik treler.
+
+## Terus naik selepas tali putus
+
+Sejurus selepas tali putus, treler masih bergerak ke atas pada <InlineMath math="6.0\text{ m s}^{-1}" />. Komponen berat dan rintangan **kedua-duanya menghala ke bawah cerun**, jadi treler cepat menjadi perlahan.
+
+<BlockMath math="\begin{aligned}
+a_1 &= \frac{400+200}{800}=0.75\text{ m s}^{-2}\\
+t_1 &= \frac{6.0}{0.75}=8.0\text{ s}\\
+s &= \frac{6.0^2}{2(0.75)}=24\text{ m}
+\end{aligned}" />
+
+Treler berhenti <InlineMath math="24\text{ m}" /> di atas titik putus, <InlineMath math="8.0\text{ s}" /> selepas tali putus.
+
+## Bergolek turun ke titik putus
+
+Semasa turun, rintangan **berpatah menghala ke atas cerun**, jadi kini ia menentang komponen berat. Treler bermula dari rehat dan bergolek <InlineMath math="24\text{ m}" /> yang sama ke bawah.
+
+<BlockMath math="\begin{aligned}
+a_2 &= \frac{400-200}{800}=0.25\text{ m s}^{-2}\\
+t_2 &= \sqrt{\frac{2(24)}{0.25}}=\sqrt{192}=13.9\text{ s}\\
+t &= 8.0+13.9=21.9\text{ s}
+\end{aligned}" />
+
+Treler melepasi titik putus lebih kurang <InlineMath math="22\text{ s}" /> selepas tali putus.
+
+## Pilihan yang tersilap meletakkan cerun atau rintangan
+
+- <InlineMath math="2.25\text{ m s}^{-2}" /> dengan kira-kira <InlineMath math="24\text{ s}" /> meninggalkan **komponen berat** daripada persamaan tali dan mengabaikan rintangan selepas tali putus.
+- Kira-kira <InlineMath math="16\text{ s}" /> menjadikan golekan turun cerminan gerakan naik, seolah-olah rintangan masih **menghala ke bawah cerun**.
+- Kira-kira <InlineMath math="18\text{ s}" /> mengabaikan rintangan semasa turun, sedangkan rintangan masih **menentang golekan**.
+
+# Jawapan
+
+Tali membenarkan **pecutan terbesar <InlineMath math="1.75\text{ m s}^{-2}" />** menaiki cerun, dan treler bergolek turun melepasi titik putus **lebih kurang <InlineMath math="22\text{ s}" /> selepas tali putus**.

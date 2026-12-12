@@ -1,6 +1,23 @@
-# Ubah alirannya menjadi kilogram per detik, lalu bagi dayanya
+# Diketahui
 
-<InlineMath math="4{,}0" /> liter per menit adalah <InlineMath math="4{,}0 \div 60 = 0{,}067" /> kg tiap detik. Pemanas memberi air itu <InlineMath math="9000" /> J tiap detik, kenaikan <InlineMath math="9000 \div (0{,}067 \times 4200) = 32^\circ\text{C}" />, jadi air keluar pada <InlineMath math="57^\circ\text{C}" />.
+- Pemanas memberi <InlineMath math="9{,}0\text{ kW}" /> kepada air yang mengalir melewatinya, dan air dingin masuk pada <InlineMath math="25^\circ\text{C}" /> dengan laju <InlineMath math="4{,}0" /> liter per menit.
+- Satu liter air bermassa <InlineMath math="1{,}0\text{ kg}" />, kalor jenisnya <InlineMath math="4200\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" />, dan kehilangan kalor diabaikan.
+- Air yang sudah dipanaskan **dicampur dengan lebih banyak air dingin** untuk memberi pancuran tepat <InlineMath math="40^\circ\text{C}" />.
+- Saat musim dingin, semua air dingin bersuhu <InlineMath math="18^\circ\text{C}" />.
+
+# Ditanyakan
+
+Aliran total dari kepala pancuran pada <InlineMath math="40^\circ\text{C}" />, dan aliran total air <InlineMath math="40^\circ\text{C}" /> yang bisa diberikan pancuran saat musim dingin.
+
+# Penyelesaian
+
+Api kompor memanaskan secangkir air dengan cepat, tetapi sepanci besar air dengan lambat. Pemanas adalah apinya, dan air yang mengalir melewatinya adalah pancinya. Mencampur air panas dengan air dingin sesudahnya **hanya membagi kalor**, dan tidak menambahnya.
+
+> Tanpa kehilangan kalor, semua energi dalam air pancuran berasal dari pemanas. Aliran total pada suhu tertentu hanya bergantung pada daya pemanas dan seberapa jauh air dingin harus dihangatkan.
+
+## Air yang keluar dari pemanas
+
+Diagram alir ini punya dua cabang. Cabang atas memanaskan aliran pemanas itu sendiri, dan cabang bawah membagi daya yang sama ke seluruh air pancuran.
 
 <Mermaid
   title={<>Daya Dibagi pada Air yang Mengalir</>}
@@ -13,14 +30,50 @@
   `}
 />
 
-Untuk <InlineMath math="40^\circ\text{C}" /> kenaikannya cukup <InlineMath math="15^\circ\text{C}" />, jadi **lebih banyak air** harus berbagi daya yang sama: <InlineMath math="9000 \div (4200 \times 15) = 0{,}143" /> kg tiap detik, yaitu <InlineMath math="8{,}6" /> liter per menit.
+Kedua cabang memakai satu aturan, yaitu **daya sama dengan massa per sekon dikali kalor jenis dikali kenaikan suhu**. Hitung cabang atas lebih dulu.
 
-**Mencampur untuk pancuran**: tiap menit air panas melepas <InlineMath math="4{,}0 \times 4200 \times (57{,}1 - 40)" /> J, dan air dingin menyerapnya dengan menghangat <InlineMath math="15" /> derajat, jadi aliran dinginnya <InlineMath math="4{,}0 \times 17{,}1 \div 15 = 4{,}6" /> L/menit. Pancuran memberi <InlineMath math="4{,}0 + 4{,}6 = 8{,}6" /> L/menit, sama dengan **memanaskan semuanya langsung**.
+<BlockMath math="\begin{aligned}
+\frac{m}{t} &= \frac{4{,}0\text{ kg}}{60\text{ s}}=0{,}0667\text{ kg s}^{-1}\\
+\Delta\theta &= \frac{P}{(m/t)\,c}=\frac{9000}{0{,}0667\times4200}=32{,}1^\circ\text{C}\\
+\theta_{\text{keluar}} &= 25+32{,}1=57{,}1^\circ\text{C}
+\end{aligned}" />
 
-**Di musim dingin**: apa pun campurannya, <InlineMath math="9{,}0" /> kW pemanas kini harus menaikkan tiap kilogram sebesar <InlineMath math="22" /> derajat, jadi alirannya <InlineMath math="9000 \div (4200 \times 22) = 0{,}097" /> kg/s, sekitar <InlineMath math="5{,}8" /> L/menit. **Energi, bukan pencampuran**, yang menentukan totalnya.
+## Mencampur sampai empat puluh derajat
 
-# Kenapa pilihan lain salah
+Air panas mendingin dari <InlineMath math="57{,}1" /> ke <InlineMath math="40^\circ\text{C}" /> sementara air dingin tambahan menghangat dari <InlineMath math="25" /> ke <InlineMath math="40^\circ\text{C}" />. **Kalor yang dilepas sama dengan kalor yang diterima**, jadi bandingkan alirannya dalam liter per menit.
 
-- <InlineMath math="4{,}6\text{ L min}^{-1}" /> dan <InlineMath math="1{,}8\text{ L min}^{-1}" /> hanya memberi **air dingin yang ditambahkan**, bukan total dari kepala pancuran.
-- Tetap <InlineMath math="8{,}6\text{ L min}^{-1}" /> mengabaikan bahwa air yang lebih dingin perlu **energi lebih** untuk tiap liter.
-- <InlineMath math="4{,}0\text{ L min}^{-1}" /> hanya memakai aliran pemanas dan lupa **air dingin yang dicampurkan**.
+<BlockMath math="\begin{aligned}
+4{,}0\,c\,(57{,}1-40) &= m_{\text{dingin}}\,c\,(40-25)\\
+m_{\text{dingin}} &= \frac{4{,}0\times17{,}1}{15}=4{,}56\text{ L min}^{-1}\\
+\text{total} &= 4{,}0+4{,}56=8{,}56\text{ L min}^{-1}
+\end{aligned}" />
+
+Total yang sama didapat langsung dari daya pemanas yang dibagi ke seluruh air yang suhunya naik <InlineMath math="15^\circ\text{C}" />.
+
+<BlockMath math="\begin{aligned}
+\frac{m}{t} &= \frac{9000}{4200\times15}=0{,}1429\text{ kg s}^{-1}\\
+&= 0{,}1429\times60=8{,}57\text{ L min}^{-1}
+\end{aligned}" />
+
+Kepala pancuran memberi sekitar <InlineMath math="8{,}6\text{ L min}^{-1}" /> pada <InlineMath math="40^\circ\text{C}" />.
+
+## Aliran total saat musim dingin
+
+Saat musim dingin, setiap kilogram air pancuran harus dihangatkan dari <InlineMath math="18" /> ke <InlineMath math="40^\circ\text{C}" />, yaitu **kenaikan yang lebih besar, <InlineMath math="22^\circ\text{C}" />**. Daya pemanas tetap menentukan totalnya.
+
+<BlockMath math="\begin{aligned}
+\frac{m}{t} &= \frac{9000}{4200\times22}=0{,}0974\text{ kg s}^{-1}\\
+&= 0{,}0974\times60=5{,}84\text{ L min}^{-1}
+\end{aligned}" />
+
+Pencampuran memberi total yang sama. Air pemanas kini keluar pada <InlineMath math="50{,}1^\circ\text{C}" />, dan hanya <InlineMath math="1{,}84\text{ L min}^{-1}" /> air dingin yang dibutuhkan untuk menurunkannya ke <InlineMath math="40^\circ\text{C}" />.
+
+## Pilihan yang hanya menghitung sebagian aliran
+
+- <InlineMath math="4{,}6\text{ L min}^{-1}" /> lalu <InlineMath math="1{,}8\text{ L min}^{-1}" /> hanya memberi **air dingin yang ditambahkan**, bukan total dari kepala pancuran.
+- Tetap <InlineMath math="8{,}6\text{ L min}^{-1}" /> mengabaikan bahwa air yang lebih dingin butuh **lebih banyak energi** untuk setiap liter.
+- <InlineMath math="4{,}0\text{ L min}^{-1}" /> saat musim dingin hanya memakai aliran melalui pemanas dan melupakan **air dingin yang dicampurkan**.
+
+# Jawaban
+
+Pada <InlineMath math="40^\circ\text{C}" />, kepala pancuran memberi **aliran total sekitar <InlineMath math="8{,}6\text{ L min}^{-1}" />**, dan saat musim dingin hanya bisa memberi **sekitar <InlineMath math="5{,}8\text{ L min}^{-1}" />** air <InlineMath math="40^\circ\text{C}" />.
