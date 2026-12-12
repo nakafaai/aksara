@@ -1,4 +1,20 @@
-# Intensitas satu bedug
+# Diketahui
+
+Satu bedug besar bertaraf intensitas <InlineMath math="100\text{ dB}" /> pada jarak <InlineMath math="1\text{ m}" />, dan intensitas satu bedug kecil <InlineMath math="\tfrac14" /> kali intensitas bedug besar. Intensitas dari beberapa bedug dijumlahkan, dan intensitas satu bedug berbanding terbalik dengan kuadrat jarak.
+
+**Panggung A berisi <InlineMath math="9" /> bedug besar dan panggung B berisi <InlineMath math="4" /> bedug kecil, keduanya berjarak <InlineMath math="20\text{ m}" />**. Titik <InlineMath math="T" /> pada ruas penghubungnya menerima intensitas yang sama dari kedua panggung. Gunakan <InlineMath math="\log2=0{,}30" />.
+
+# Ditanyakan
+
+Taraf intensitas bunyi total di titik <InlineMath math="T" /> dari kedua panggung bersama-sama.
+
+# Penyelesaian
+
+> Desibel tidak bisa dijumlahkan langsung, jadi ubah dulu ke intensitas, jumlahkan, lalu kembalikan ke desibel. Dua sumber yang sama kuat hanya menggandakan intensitas, dan itu menambah sekitar tiga desibel, bukan enam.
+
+Ubah taraf intensitas satu bedug menjadi intensitas, lalu cari letak <InlineMath math="T" /> dari syarat sumbangan yang sama. **Setelah itu, jumlahkan intensitas kedua panggung** dan ubah kembali ke desibel.
+
+## Intensitas satu bedug
 
 Menurut ketentuan pertama, **yang dijumlahkan adalah intensitas, bukan desibel**. Jadi ubah dulu desibel menjadi intensitas. Satu bedug besar pada jarak <InlineMath math="1\text{ m}" /> bertaraf <InlineMath math="100\text{ dB}" />.
 
@@ -7,7 +23,7 @@ Menurut ketentuan pertama, **yang dijumlahkan adalah intensitas, bukan desibel**
 I_{\text{kecil}}&=\tfrac14\cdot10^{-2}\ \text{W/m}^2
 \end{aligned}" />
 
-# Letak titik T
+## Letak titik T
 
 Misalkan <InlineMath math="T" /> berjarak <InlineMath math="x" /> meter dari panggung A, jadi berjarak <InlineMath math="20-x" /> meter dari panggung B. Intensitas berbanding terbalik dengan kuadrat jarak, dan syaratnya kedua panggung menyumbang sama besar.
 
@@ -18,51 +34,61 @@ Misalkan <InlineMath math="T" /> berjarak <InlineMath math="x" /> meter dari pan
 
 Karena <InlineMath math="T" /> berada di antara kedua panggung, kedua jarak positif dan akarnya diambil positif. Hasilnya <InlineMath math="x=15" />, jadi **<InlineMath math="T" /> berjarak <InlineMath math="15\text{ m}" /> dari A dan <InlineMath math="5\text{ m}" /> dari B**, lebih dekat ke panggung yang bunyinya lebih lemah.
 
-Gambar sumbangan setiap panggung sepanjang ruas <InlineMath math="AB" />, dalam satuan <InlineMath math="10^{-4}\ \text{W/m}^2" />. Kurva panggung A turun saat menjauhi A, kurva panggung B naik saat mendekati B, dan **keduanya bertemu di <InlineMath math="x=15" /> dengan nilai <InlineMath math="4" />**.
+Gambar sumbangan setiap panggung sepanjang ruas <InlineMath math="AB" />. Kurva panggung A turun saat menjauhi A, dan kurva panggung B naik saat mendekati B.
 
 <MathVisual
   title={<>Sumbangan intensitas kedua panggung sepanjang ruas AB</>}
-  description={<>Sumbu mendatar adalah jarak dari panggung A dalam meter, sumbu tegak adalah intensitas dalam satuan <InlineMath math="10^{-4}\ \text{W/m}^2" />. Kurva panggung A adalah <InlineMath math="\frac{900}{x^2}" /> dan kurva panggung B adalah <InlineMath math="\frac{100}{(20-x)^2}" />. Keduanya berpotongan di <InlineMath math="(15,\ 4)" />.</>}
+  description={<>Sumbu mendatar adalah jarak dari panggung A dalam meter, sumbu tegak adalah intensitas dalam <InlineMath math="\text{W/m}^2" />. Kurva panggung A adalah <InlineMath math="\frac{9\cdot10^{-2}}{x^2}" /> dan kurva panggung B adalah <InlineMath math="\frac{10^{-2}}{(20-x)^2}" />. Keduanya berpotongan di <InlineMath math="(15,\ 4\cdot10^{-4})" />.</>}
   labels={{
     a: <>panggung A</>,
     b: <>panggung B</>,
-    meet: <InlineMath math="(15,\ 4)" />,
+    meet: <InlineMath math="(15,\ 4\cdot10^{-4})" />,
   }}
   scene={{
     space: "plane",
     frame: {
       kind: "cartesian",
       x: { min: 0, max: 20 },
-      y: { min: 0, max: 16 },
+      y: { min: 0, max: 0.0016 },
     },
-    view: { kind: "fit", padding: 0.1 },
+    view: { kind: "fit", padding: 0.0001 },
     objects: [
-      { id: "a", kind: "function", appearance: "primary", formula: "900 / x^2", domain: { min: 7.5, max: 19.5 } },
-      { id: "b", kind: "function", appearance: "secondary", formula: "100 / (20 - x)^2", domain: { min: 1, max: 17.5 } },
-      { id: "meet", kind: "point", appearance: "answer", at: { x: 15, y: 4 } },
+      { id: "a", kind: "function", appearance: "primary", formula: "0.09 / x^2", domain: { min: 7.5, max: 19.5 } },
+      { id: "b", kind: "function", appearance: "secondary", formula: "0.01 / (20 - x)^2", domain: { min: 1, max: 17.5 } },
+      { id: "meet", kind: "point", appearance: "answer", at: { x: 15, y: 0.0004 } },
     ],
     labels: [
-      { key: "a", objectId: "a", at: { x: 8, y: 900 / 64 }, placement: "right" },
-      { key: "b", objectId: "b", at: { x: 17, y: 100 / 9 }, placement: "left" },
-      { key: "meet", objectId: "meet", at: { x: 15, y: 4 }, placement: "below-left" },
+      { key: "a", objectId: "a", at: { x: 8, y: 0.09 / 64 }, placement: "right" },
+      { key: "b", objectId: "b", at: { x: 17, y: 0.01 / 9 }, placement: "left" },
+      { key: "meet", objectId: "meet", at: { x: 15, y: 0.0004 }, placement: "below-left" },
     ],
   }}
 />
 
-# Taraf intensitas di T
+**Kedua kurva bertemu di <InlineMath math="x=15" />**, dan di sana setiap panggung menyumbang <InlineMath math="4\cdot10^{-4}\ \text{W/m}^2" />. Titik temu itu lebih dekat ke panggung B, karena bunyi panggung B lebih lemah.
 
-Setiap panggung menyumbang <InlineMath math="\frac{9\cdot10^{-2}{225}=4\cdot10^{-4}" />, jadi **intensitas totalnya dua kali lipat**.
+## Taraf intensitas di T
+
+Di titik <InlineMath math="T" />, setiap panggung menyumbang intensitas yang sama:
+
+<BlockMath math="I_A=\frac{9\cdot10^{-2}}{15^2}=\frac{9\cdot10^{-2}}{225}=4\cdot10^{-4}\ \text{W/m}^2" />
+
+Jadi **intensitas totalnya dua kali lipat**:
 
 <BlockMath math="\begin{aligned}
 I&=2\cdot4\cdot10^{-4}=8\cdot10^{-4}\ \text{W/m}^2 \\
 \mathrm{TI}&=10\log\left(8\cdot10^{8}\right)=10\,(3\cdot0{,}30+8)=89\text{ dB}
 \end{aligned}" />
 
-# Kenapa pilihan lain salah
+## Jebakan menjumlahkan desibel dan letak titik T
+
+Pilihan yang salah muncul kalau **letak <InlineMath math="T" />, faktor bedug kecil, atau cara menjumlahkan bunyi** keliru.
 
 - <InlineMath math="86\text{ dB}" /> hanya menghitung sumbangan satu panggung, <InlineMath math="4\cdot10^{-4}" />, dan lupa menjumlahkan yang lain.
 - <InlineMath math="90\text{ dB}" /> menaruh <InlineMath math="T" /> di titik tengah <InlineMath math="AB" />. **Di titik tengah sumbangan kedua panggung tidak sama**, yaitu <InlineMath math="9\cdot10^{-4}" /> dan <InlineMath math="10^{-4}" />.
 - <InlineMath math="91\text{ dB}" /> lupa faktor <InlineMath math="\tfrac14" /> untuk bedug kecil, sehingga <InlineMath math="T" /> terletak <InlineMath math="12\text{ m}" /> dari A dan setiap panggung menyumbang <InlineMath math="6{,}25\cdot10^{-4}" />.
 - <InlineMath math="92\text{ dB}" /> menambahkan <InlineMath math="6\text{ dB}" /> untuk dua sumber yang sama kuat. Menggandakan intensitas hanya menambah <InlineMath math="10\log2=3\text{ dB}" />.
 
-Jadi, taraf intensitas bunyi di titik <InlineMath math="T" /> adalah <InlineMath math="89\text{ dB}" />.
+# Jawaban
+
+**Taraf intensitas bunyi total di titik <InlineMath math="T" /> adalah <InlineMath math="89\text{ dB}" />**. Titik <InlineMath math="T" /> berjarak <InlineMath math="15\text{ m}" /> dari panggung A, setiap panggung menyumbang <InlineMath math="4\cdot10^{-4}\ \text{W/m}^2" />, dan jumlahnya <InlineMath math="8\cdot10^{-4}\ \text{W/m}^2" />.

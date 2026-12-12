@@ -1,19 +1,39 @@
-# Baris pertama dan selisih antarbaris
+# Diketahui
 
-Urutannya: cari baris pertama <InlineMath math="a" /> dan selisih <InlineMath math="b" />, lalu jumlah kursi yang tersisa setelah dua baris dibongkar, lalu banyak baris <InlineMath math="n" />, dan baru baris ke-<InlineMath math="n" />. **Setiap langkah memakai hasil langkah sebelumnya**.
+Kursi sebuah gedung disusun dalam <InlineMath math="20" /> baris, dan banyak kursi setiap baris dari depan membentuk barisan aritmetika, dengan <InlineMath math="26" /> kursi di baris ke-<InlineMath math="5" /> dan <InlineMath math="40" /> kursi di baris ke-<InlineMath math="12" />.
+
+**Dua baris terdepan dibongkar, lalu baris baru ditambahkan di belakang mengikuti pola yang sama sampai total kursi paling sedikit <InlineMath math="960" />**, dengan baris tambahan sesedikit mungkin.
+
+# Ditanyakan
+
+Banyak kursi pada baris paling belakang setelah renovasi.
+
+# Penyelesaian
+
+> Saat sebagian suku barisan dibuang, jangan menomori ulang sisa barisannya. Hitung jumlah dari suku pertama, lalu kurangkan bagian yang dibuang, supaya nomor baris dan rumus sukunya tetap cocok.
+
+Cari baris pertama dan selisihnya, lalu tulis jumlah kursi yang tersisa sebagai fungsi nomor baris terakhir. **Ambil nomor baris terkecil yang memenuhi target**, lalu hitung isi baris itu.
+
+## Baris pertama dan selisih antarbaris
+
+Dua baris yang diketahui cukup untuk mencari baris pertama <InlineMath math="a" /> dan selisih <InlineMath math="b" />, karena **baris ke-<InlineMath math="12" /> berada tujuh langkah di belakang baris ke-<InlineMath math="5" />**:
 
 <BlockMath math="\begin{aligned}
 u_{12}-u_5&=7b=40-26=14\ \Rightarrow\ b=2 \\
 a&=u_5-4b=26-8=18
 \end{aligned}" />
 
-# Kursi yang tersisa
+## Kursi yang tersisa
 
-Jika baris paling belakang adalah baris ke-<InlineMath math="n" />, kursi pada baris ke-<InlineMath math="1" /> sampai ke-<InlineMath math="n" /> berjumlah <InlineMath math="S_n=\frac n2\left(2a+(n-1)b\right)=n(n+17)" />. **Dua baris terdepan sudah dibongkar**, jadi kursinya, <InlineMath math="18+20=38" />, harus dikurangkan.
+Jika baris paling belakang adalah baris ke-<InlineMath math="n" />, kursi pada baris ke-<InlineMath math="1" /> sampai ke-<InlineMath math="n" /> berjumlah:
+
+<BlockMath math="S_n=\frac n2\left(2a+(n-1)b\right)=n(n+17)" />
+
+**Dua baris terdepan sudah dibongkar**, jadi kursinya, <InlineMath math="18+20=38" />, harus dikurangkan:
 
 <BlockMath math="n(n+17)-38\ge960\ \Leftrightarrow\ n(n+17)\ge998" />
 
-# Banyak baris
+## Banyak baris
 
 Sebanyak <InlineMath math="20" /> baris semula hanya memberi <InlineMath math="20\cdot37-38=702" /> kursi, jadi baris memang harus ditambah. Coba bilangan bulat di sekitar batasnya.
 
@@ -22,7 +42,9 @@ n=24&:\ 24\cdot41=984<998 \\
 n=25&:\ 25\cdot42=1{.}050\ge998
 \end{aligned}" />
 
-**Baris ke-<InlineMath math="24" /> belum cukup**, jadi baris paling belakang adalah baris ke-<InlineMath math="25" />. Gambar jumlah kursi yang tersisa sebagai fungsi nomor baris terakhir. Kurva itu baru melewati garis <InlineMath math="960" /> di antara <InlineMath math="n=24" /> dan <InlineMath math="n=25" />.
+**Baris ke-<InlineMath math="24" /> belum cukup**, jadi baris paling belakang adalah baris ke-<InlineMath math="25" />.
+
+Gambar jumlah kursi yang tersisa sebagai fungsi nomor baris terakhir. Kurva itu baru melewati garis <InlineMath math="960" /> di antara <InlineMath math="n=24" /> dan <InlineMath math="n=25" />.
 
 <MathVisual
   title={<>Jumlah kursi tersisa menurut nomor baris terakhir</>}
@@ -54,15 +76,23 @@ n=25&:\ 25\cdot42=1{.}050\ge998
   }}
 />
 
-# Isi baris terakhir
+Jumlah kursi naik makin cepat karena setiap baris baru berisi dua kursi lebih banyak, tetapi **titik <InlineMath math="n=24" /> masih <InlineMath math="14" /> kursi di bawah target**, sehingga satu baris lagi tetap diperlukan.
+
+## Isi baris terakhir
+
+**Baris paling belakang adalah baris ke-<InlineMath math="25" />** menurut penomoran semula:
 
 <BlockMath math="u_{25}=18+24\cdot2=66" />
 
-# Kenapa pilihan lain salah
+## Jebakan nomor baris dan kursi yang dibongkar
+
+Pilihan yang salah muncul kalau **nomor baris semula diganti, kursi yang dibongkar lupa dikurangkan, atau yang dihitung bukan baris terakhir**.
 
 - <InlineMath math="62" /> menomori ulang baris yang tersisa mulai dari <InlineMath math="1" />, sehingga baris terakhir dianggap baris ke-<InlineMath math="23" />. Padahal **pola kursi tetap mengikuti nomor baris semula**.
 - <InlineMath math="64" /> lupa mengurangkan <InlineMath math="38" /> kursi dari dua baris yang dibongkar. Syarat <InlineMath math="n(n+17)\ge960" /> sudah terpenuhi di <InlineMath math="n=24" />.
-- <InlineMath math="44" /> adalah rata-rata kursi per baris yang tersisa, <InlineMath math="\frac{22+66}{2}" />, bukan isi baris terakhir.
+- <InlineMath math="44" /> adalah rata-rata kursi per baris yang tersisa, yaitu rata-rata <InlineMath math="22" /> dan <InlineMath math="66" />, bukan isi baris terakhir.
 - <InlineMath math="70" /> menambah dua baris lagi untuk menggantikan baris yang dibongkar, padahal syarat <InlineMath math="960" /> kursi sudah terpenuhi di baris ke-<InlineMath math="25" />.
 
-Jadi, baris paling belakang memuat <InlineMath math="66" /> kursi.
+# Jawaban
+
+**Baris paling belakang memuat <InlineMath math="66" /> kursi**. Baris itu adalah baris ke-<InlineMath math="25" /> menurut penomoran semula, karena sampai baris ke-<InlineMath math="24" /> kursi yang tersisa baru <InlineMath math="946" />.

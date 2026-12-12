@@ -1,6 +1,24 @@
-# Langkah pertama di titik batas
+# Diketahui
 
-Soal ini meminta kamu menerapkan <InlineMath math="f" /> sebanyak <InlineMath math="2026" /> kali, mulai dari <InlineMath math="2" />. Tentu tidak dihitung satu per satu. Hitung beberapa langkah pertama sampai **nilainya mulai berulang**, lalu pakai pola itu.
+Fungsi <InlineMath math="f" /> didefinisikan sebagai berikut.
+
+<BlockMath math="f(x)=\begin{cases} x+1, & x<0 \\ 3-x, & 0\le x<2 \\ x-4, & x\ge2 \end{cases}" />
+
+**Komposisi berulangnya didefinisikan dengan <InlineMath math="f^{(1)}(x)=f(x)" /> dan <InlineMath math="f^{(n+1)}(x)=f\left(f^{(n)}(x)\right)" />** untuk setiap bilangan asli <InlineMath math="n" />.
+
+# Ditanyakan
+
+Nilai <InlineMath math="f^{(2026)}(2)" />.
+
+# Penyelesaian
+
+> Untuk komposisi yang diulang ribuan kali, cari dulu putarannya, lalu tentukan posisi langkah yang diminta di dalam putaran itu. Hati-hati di titik batas fungsi sepotong-sepotong, karena satu cabang yang salah mengubah seluruh putaran.
+
+Hitung beberapa langkah pertama dengan teliti di titik batas sampai nilainya berulang. **Lalu tentukan posisi langkah ke-<InlineMath math="2026" /> di dalam putaran itu**.
+
+## Langkah pertama di titik batas
+
+Hitung beberapa langkah pertama sampai **nilainya mulai berulang**, lalu pakai pola itu.
 
 Hati-hati di titik batas. Nilai <InlineMath math="x=2" /> masuk ke cabang <InlineMath math="x\ge2" />, bukan ke cabang tengah, karena cabang tengah hanya sampai <InlineMath math="x<2" />. Nilai <InlineMath math="x=0" /> masuk ke cabang tengah <InlineMath math="0\le x<2" />, bukan ke cabang <InlineMath math="x<0" />.
 
@@ -52,7 +70,9 @@ Gambar <InlineMath math="f" /> dan tandai titik-titik yang dilalui. **Setelah la
   }}
 />
 
-# Pola yang berulang
+Grafik itu juga menunjukkan alasan titik batas penting: **titik <InlineMath math="(0,\ 3)" /> ada di cabang tengah, dan titik <InlineMath math="(3,\ -1)" /> ada di cabang kanan**. Kalau <InlineMath math="x=0" /> dimasukkan ke cabang kiri, putarannya berubah sama sekali.
+
+## Pola yang berulang
 
 Mulai dari <InlineMath math="n=2" />, nilainya berputar <InlineMath math="-1,\ 0,\ 3,\ -1,\ 0,\ 3,\ \dots" /> dengan periode <InlineMath math="3" />. **Nilai <InlineMath math="-2" /> hanya muncul sekali di awal** dan tidak termasuk putaran.
 
@@ -65,11 +85,15 @@ Nilai <InlineMath math="3" /> muncul di <InlineMath math="n=4,7,10,\dots" />, ya
 
 Jadi, <InlineMath math="n=2026" /> berada di posisi yang sama dengan <InlineMath math="n=4" />, sehingga <InlineMath math="f^{(2026)}(2)=3" />.
 
-# Kenapa pilihan lain salah
+## Jebakan titik batas dan awal putaran
+
+Pilihan yang salah muncul kalau **titik batas masuk ke cabang yang salah, atau awal putaran salah dihitung**.
 
 - <InlineMath math="-2" /> muncul kalau <InlineMath math="x=0" /> dimasukkan ke cabang <InlineMath math="x+1" />. Urutannya menjadi <InlineMath math="-2,-1,0,1,2" /> lalu berulang dengan periode <InlineMath math="5" />, dan <InlineMath math="2026" /> bersisa <InlineMath math="1" /> jika dibagi <InlineMath math="5" />.
 - <InlineMath math="-1" /> muncul kalau putaran <InlineMath math="-1,0,3" /> dianggap dimulai sejak <InlineMath math="n=1" />. **Suku awal <InlineMath math="-2" /> menggeser urutan satu langkah**.
 - <InlineMath math="0" /> muncul kalau nilai awal <InlineMath math="2" /> ikut dihitung sebagai langkah pertama. Itu sama dengan menghitung <InlineMath math="f^{(2025)}(2)" />.
 - <InlineMath math="2" /> muncul kalau <InlineMath math="x=2" /> dimasukkan ke cabang tengah. Hasilnya bergantian <InlineMath math="1,2,1,2,\dots" /> dan untuk <InlineMath math="n" /> genap nilainya <InlineMath math="2" />.
 
-Jadi, nilai <InlineMath math="f^{(2026)}(2)" /> adalah <InlineMath math="3" />.
+# Jawaban
+
+**Nilai <InlineMath math="f^{(2026)}(2)" /> adalah <InlineMath math="3" />**. Mulai langkah kedua, nilainya berputar <InlineMath math="-1" />, <InlineMath math="0" />, <InlineMath math="3" /> dengan periode <InlineMath math="3" />, dan langkah ke-<InlineMath math="2026" /> menempati posisi yang sama dengan langkah keempat.

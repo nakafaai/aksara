@@ -1,6 +1,20 @@
-# Batas dalam bentuk intensitas
+# Diketahui
 
-Soal ini mencari banyak bedug besar paling banyak supaya garis depan penonton tidak terlalu bising. Batasnya ditulis dalam desibel, padahal yang bisa dijumlahkan adalah intensitas. Jadi, **ubah dulu batas <InlineMath math="90\text{ dB}" /> menjadi batas intensitas**.
+Panggung A memuat <InlineMath math="n" /> bedug besar dan panggung B memuat <InlineMath math="32" /> bedug kecil, semuanya dipukul bersamaan. Satu bedug besar bertaraf <InlineMath math="100\text{ dB}" /> pada jarak <InlineMath math="1\text{ m}" />, dan intensitas bedug kecil <InlineMath math="\tfrac14" /> kali bedug besar. **Garis depan penonton berjarak <InlineMath math="20\text{ m}" /> dari panggung A dan <InlineMath math="40\text{ m}" /> dari panggung B, dan taraf intensitas di sana harus kurang dari <InlineMath math="90\text{ dB}" />**.
+
+# Ditanyakan
+
+Nilai <InlineMath math="n" /> terbesar yang memenuhi syarat itu.
+
+# Penyelesaian
+
+> Untuk menggabungkan sumber yang jaraknya berbeda, ubah semuanya ke satu satuan setara, misalnya banyak bedug besar di panggung A. Lalu perhatikan tanda ketaksamaannya, karena nilai yang tepat di batas tidak memenuhi syarat kurang dari.
+
+Ubah batas desibel menjadi batas intensitas, lalu hitung sumbangan setiap bedug di garis depan penonton. **Dari ketaksamaan intensitasnya, ambil bilangan bulat terbesar yang masih di bawah batas**.
+
+## Batas dalam bentuk intensitas
+
+Batasnya ditulis dalam desibel, padahal yang bisa dijumlahkan adalah intensitas. Jadi, **ubah dulu batas <InlineMath math="90\text{ dB}" /> menjadi batas intensitas**.
 
 <BlockMath math="\begin{aligned}
 10\log\frac{I}{10^{-12}}&<90 \\
@@ -8,7 +22,7 @@ Soal ini mencari banyak bedug besar paling banyak supaya garis depan penonton ti
 I&<10^{-3}\ \text{W/m}^2
 \end{aligned}" />
 
-# Sumbangan setiap bedug
+## Sumbangan setiap bedug
 
 Dari bacaan, satu bedug besar pada jarak <InlineMath math="1\text{ m}" /> punya intensitas <InlineMath math="10^{-2}\ \text{W/m}^2" />, karena <InlineMath math="10\log(10^{-2}/10^{-12})=100" />. Satu bedug kecil punya seperempatnya. Sekarang bagi dengan kuadrat jarak ke garis depan penonton.
 
@@ -20,7 +34,7 @@ Dari bacaan, satu bedug besar pada jarak <InlineMath math="1\text{ m}" /> punya 
 
 Ada cara singkat untuk melihatnya. Satu bedug kecil seperempat bedug besar, dan jaraknya dua kali lebih jauh sehingga intensitasnya dibagi <InlineMath math="2^2=4" /> lagi. Jadi, **satu bedug kecil di panggung B setara <InlineMath math="\tfrac1{16}" /> bedug besar di panggung A**, dan <InlineMath math="32" /> bedug kecil setara <InlineMath math="2" /> bedug besar.
 
-# Banyak bedug besar paling banyak
+## Banyak bedug besar paling banyak
 
 Jumlahkan intensitas kedua panggung, lalu pakai batas yang ketat.
 
@@ -64,13 +78,17 @@ Gambar taraf intensitas di garis depan sebagai fungsi banyak bedug besar <Inline
   }}
 />
 
-Karena tandanya **kurang dari**, nilai <InlineMath math="n=38" /> tidak boleh. Dengan <InlineMath math="n=38" />, intensitasnya tepat <InlineMath math="40\cdot2{,}5\cdot10^{-5}=10^{-3}" />, yaitu tepat <InlineMath math="90\text{ dB}" />. Dengan <InlineMath math="n=37" />, intensitasnya <InlineMath math="39\cdot2{,}5\cdot10^{-5}=9{,}75\cdot10^{-4}" />, masih di bawah batas.
+Karena tandanya **kurang dari**, nilai <InlineMath math="n=38" /> tidak boleh. Dengan <InlineMath math="n=38" />, kedua panggung setara <InlineMath math="40" /> bedug besar, jadi intensitasnya <InlineMath math="40\cdot2{,}5\cdot10^{-5}" />, yaitu tepat <InlineMath math="10^{-3}" /> atau <InlineMath math="90\text{ dB}" />. Dengan <InlineMath math="n=37" />, intensitasnya <InlineMath math="39\cdot2{,}5\cdot10^{-5}" />, yaitu <InlineMath math="9{,}75\cdot10^{-4}" />, masih di bawah batas.
 
-# Kenapa pilihan lain salah
+## Jebakan faktor jarak dan tanda kurang dari
+
+Pilihan yang salah muncul kalau **faktor jarak, faktor bedug kecil, atau tanda kurang dari** diabaikan.
 
 - <InlineMath math="31" /> muncul kalau bedug kecil dihitung seolah-olah juga berjarak <InlineMath math="20\text{ m}" />, atau kalau faktor <InlineMath math="\tfrac14" /> terlupa. Keduanya membuat <InlineMath math="32" /> bedug kecil setara <InlineMath math="8" /> bedug besar.
 - <InlineMath math="35" /> muncul kalau perbandingan jarak <InlineMath math="\tfrac{20}{40}" /> tidak dikuadratkan. **Intensitas mengikuti kuadrat jarak**, jadi faktornya <InlineMath math="\tfrac14\cdot\tfrac14" />, bukan <InlineMath math="\tfrac14\cdot\tfrac12" />.
 - <InlineMath math="38" /> memakai tanda kurang dari atau sama dengan. Pada <InlineMath math="n=38" /> tarafnya tepat <InlineMath math="90\text{ dB}" />, dan itu belum kurang dari <InlineMath math="90\text{ dB}" />.
 - <InlineMath math="39" /> melupakan <InlineMath math="32" /> bedug kecil yang juga sedang dipukul.
 
-Jadi, nilai <InlineMath math="n" /> terbesar adalah <InlineMath math="37" />.
+# Jawaban
+
+**Nilai <InlineMath math="n" /> terbesar adalah <InlineMath math="37" />**. Bedug kecil di panggung B setara <InlineMath math="2" /> bedug besar, jadi syaratnya <InlineMath math="n+2<40" />, dan <InlineMath math="n=38" /> tepat mencapai <InlineMath math="90\text{ dB}" />.

@@ -1,15 +1,31 @@
-# The length of each tangent segment
+# Given
+
+The base of a can is a circle with centre <InlineMath math="O" /> and radius <InlineMath math="12\text{ cm}" />. A nail <InlineMath math="P" /> stands outside the can, with a shortest distance of <InlineMath math="12\text{ cm}" /> to the wall of the can.
+
+**The stretched rubber band is made of the tangent segments <InlineMath math="PA" /> and <InlineMath math="PB" /> and the arc from <InlineMath math="A" /> to <InlineMath math="B" /> that sticks to the can**. The thickness of the band and the nail is ignored.
+
+# Asked
+
+The length of the rubber band when it is stretched.
+
+# Solution
+
+> A radius to the point of tangency is always perpendicular to the tangent, so the radius, the tangent, and the line from the centre to the outside point form a right triangle. A stretched band sticks to the major arc, the arc that faces away from the outside point.
+
+First find the length of both tangent segments with the Pythagorean theorem. **Then decide which arc the band touches**, and add the three parts.
+
+## The length of each tangent segment
 
 The band has three parts: segment <InlineMath math="PA" />, segment <InlineMath math="PB" />, and the arc that sticks to the can. You need the tangent length and the central angle of that arc. The key fact is this: **a radius drawn to the point of tangency is always perpendicular to the tangent**.
 
-The shortest distance from the nail to the can is measured along the line <InlineMath math="OP" />, so <InlineMath math="OP=12+12=24\text{ cm}" />. Triangle <InlineMath math="OAP" /> has its right angle at <InlineMath math="A" />.
+The shortest distance from the nail to the can is measured along the line <InlineMath math="OP" />, so <InlineMath math="OP" /> is the radius plus that distance, which is <InlineMath math="24\text{ cm}" />. Triangle <InlineMath math="OAP" /> has its right angle at <InlineMath math="A" />.
 
 <BlockMath math="\begin{aligned}
 PA&=\sqrt{OP^2-OA^2}=\sqrt{24^2-12^2}=\sqrt{432}=12\sqrt3\text{ cm} \\
 \sin\angle OPA&=\frac{OA}{OP}=\frac{12}{24}=\frac12 \quad\Rightarrow\quad \angle OPA=30^\circ
 \end{aligned}" />
 
-By symmetry, <InlineMath math="PB=PA=12\sqrt3\text{ cm}" />, and the angle between the two tangents is <InlineMath math="\angle APB=60^\circ" />.
+The figure is symmetric about the line <InlineMath math="OP" />, so <InlineMath math="PB" /> is also <InlineMath math="12\sqrt3\text{ cm}" />, and the angle between the two tangents is <InlineMath math="\angle APB=60^\circ" />.
 
 <MathVisual
   title={<>A rubber band around the can and the nail <InlineMath math="P" /></>}
@@ -54,13 +70,15 @@ By symmetry, <InlineMath math="PB=PA=12\sqrt3\text{ cm}" />, and the angle betwe
   }}
 />
 
-# The arc the band touches
+Notice that **the band only touches the can along the arc facing away from the nail**, while the arc facing the nail is skipped by the two tangent segments.
+
+## The arc the band touches
 
 Look at the quadrilateral <InlineMath math="OAPB" />. The angles at <InlineMath math="A" /> and <InlineMath math="B" /> are each <InlineMath math="90^\circ" />, and the angle at <InlineMath math="P" /> is <InlineMath math="60^\circ" />. The angles of a quadrilateral add up to <InlineMath math="360^\circ" />, so the central angle of the minor arc is:
 
 <BlockMath math="\angle AOB=360^\circ-90^\circ-90^\circ-60^\circ=120^\circ" />
 
-The stretched band **wraps around the side of the can away from the nail**, which is the major arc <InlineMath math="AB" />. Its central angle is <InlineMath math="360^\circ-120^\circ=240^\circ" />.
+The stretched band **wraps around the side of the can away from the nail**, which is the major arc <InlineMath math="AB" />. Its central angle is a full turn minus <InlineMath math="120^\circ" />, which is <InlineMath math="240^\circ" />.
 
 <BlockMath math="\begin{aligned}
 \text{major arc }AB&=\frac{240^\circ}{360^\circ}\cdot2\pi\cdot12=16\pi\text{ cm} \\
@@ -68,11 +86,15 @@ The stretched band **wraps around the side of the can away from the nail**, whic
 &=12\sqrt3+12\sqrt3+16\pi=(24\sqrt3+16\pi)\text{ cm}
 \end{aligned}" />
 
-# Why the other options are wrong
+## Traps with the arc and the tangent
+
+The wrong options come from **using the wrong arc, mixing up the angles, or swapping the tangent length for another distance**.
 
 - <InlineMath math="(24\sqrt3+8\pi)\text{ cm}" /> uses the minor arc of <InlineMath math="120^\circ" />. The minor arc is on the side facing the nail, and the band never touches it.
 - <InlineMath math="(24\sqrt3+20\pi)\text{ cm}" /> treats the <InlineMath math="60^\circ" /> angle at <InlineMath math="P" /> as the central angle of the minor arc, so the major arc becomes <InlineMath math="300^\circ" />. **The central angle and the angle between the tangents are supplementary**: they add up to <InlineMath math="180^\circ" />.
 - <InlineMath math="(24+16\pi)\text{ cm}" /> takes the tangent length to be the shortest distance <InlineMath math="12\text{ cm}" />. That distance points towards the centre, not along the tangent.
 - <InlineMath math="(48+16\pi)\text{ cm}" /> takes the tangent length to be <InlineMath math="OP=24\text{ cm}" />. But <InlineMath math="OP" /> is the hypotenuse of the right triangle, so the tangent must be shorter.
 
-So the stretched rubber band is <InlineMath math="(24\sqrt3+16\pi)\text{ cm}" /> long.
+# Answer
+
+**The stretched rubber band is <InlineMath math="(24\sqrt3+16\pi)\text{ cm}" /> long**: two tangent segments of <InlineMath math="12\sqrt3\text{ cm}" /> each plus a major arc of <InlineMath math="16\pi\text{ cm}" />.

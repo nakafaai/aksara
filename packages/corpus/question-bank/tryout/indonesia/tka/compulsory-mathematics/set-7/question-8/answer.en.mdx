@@ -1,19 +1,39 @@
-# The first row and the step between rows
+# Given
 
-The order is: find the first row <InlineMath math="a" /> and the common difference <InlineMath math="b" />, then the seats left after two rows are removed, then the number of rows <InlineMath math="n" />, and only then row <InlineMath math="n" />. **Each step uses the result of the step before**.
+The seats in a hall are set out in <InlineMath math="20" /> rows, and the number of seats per row from the front forms an arithmetic sequence, with <InlineMath math="26" /> seats in row <InlineMath math="5" /> and <InlineMath math="40" /> seats in row <InlineMath math="12" />.
+
+**The two front rows are removed, then new rows are added at the back following the same pattern until there are at least <InlineMath math="960" /> seats in total**, using as few extra rows as possible.
+
+# Asked
+
+The number of seats in the back row after the renovation.
+
+# Solution
+
+> When some terms of a sequence are removed, don't renumber the rest. Add up from the first term and subtract the removed part, so that the row numbers and the term formula still match.
+
+Find the first row and the common difference, then write the seats left as a function of the number of the back row. **Take the smallest row number that reaches the target**, then work out how many seats that row holds.
+
+## The first row and the step between rows
+
+Two known rows are enough to find the first row <InlineMath math="a" /> and the common difference <InlineMath math="b" />, because **row <InlineMath math="12" /> is seven steps behind row <InlineMath math="5" />**:
 
 <BlockMath math="\begin{aligned}
 u_{12}-u_5&=7b=40-26=14\ \Rightarrow\ b=2 \\
 a&=u_5-4b=26-8=18
 \end{aligned}" />
 
-# The seats that are left
+## The seats that are left
 
-If the back row is row <InlineMath math="n" />, rows <InlineMath math="1" /> to <InlineMath math="n" /> hold <InlineMath math="S_n=\frac n2\left(2a+(n-1)b\right)=n(n+17)" /> seats. **The two front rows are gone**, so their seats, <InlineMath math="18+20=38" />, have to be subtracted.
+If the back row is row <InlineMath math="n" />, rows <InlineMath math="1" /> to <InlineMath math="n" /> hold this many seats:
+
+<BlockMath math="S_n=\frac n2\left(2a+(n-1)b\right)=n(n+17)" />
+
+**The two front rows are gone**, so their seats, <InlineMath math="18+20=38" />, have to be subtracted:
 
 <BlockMath math="n(n+17)-38\ge960\ \Leftrightarrow\ n(n+17)\ge998" />
 
-# The number of rows
+## The number of rows
 
 The original <InlineMath math="20" /> rows give only <InlineMath math="20\cdot37-38=702" /> seats, so rows really have to be added. Try the whole numbers near the limit.
 
@@ -22,7 +42,9 @@ n=24&:\ 24\cdot41=984<998 \\
 n=25&:\ 25\cdot42=1{,}050\ge998
 \end{aligned}" />
 
-**Row <InlineMath math="24" /> isn't enough yet**, so the back row is row <InlineMath math="25" />. Draw the seats left as a function of the number of the back row. The curve only passes the line <InlineMath math="960" /> between <InlineMath math="n=24" /> and <InlineMath math="n=25" />.
+**Row <InlineMath math="24" /> isn't enough yet**, so the back row is row <InlineMath math="25" />.
+
+Draw the seats left as a function of the number of the back row. The curve only passes the line <InlineMath math="960" /> between <InlineMath math="n=24" /> and <InlineMath math="n=25" />.
 
 <MathVisual
   title={<>Seats left by the number of the back row</>}
@@ -54,15 +76,23 @@ n=25&:\ 25\cdot42=1{,}050\ge998
   }}
 />
 
-# The last row
+The total grows faster and faster because each new row holds two more seats, but **the point <InlineMath math="n=24" /> is still <InlineMath math="14" /> seats short of the target**, so one more row is needed.
+
+## The last row
+
+**The back row is row <InlineMath math="25" />** in the original numbering:
 
 <BlockMath math="u_{25}=18+24\cdot2=66" />
 
-# Why the other options are wrong
+## Traps with row numbers and removed seats
+
+The wrong options come from **renumbering the rows, forgetting the removed seats, or computing something other than the back row**.
 
 - <InlineMath math="62" /> renumbers the remaining rows from <InlineMath math="1" />, so the back row is taken as row <InlineMath math="23" />. But **the seat pattern still follows the original row numbers**.
 - <InlineMath math="64" /> forgets to subtract the <InlineMath math="38" /> seats of the two removed rows. The condition <InlineMath math="n(n+17)\ge960" /> already holds at <InlineMath math="n=24" />.
-- <InlineMath math="44" /> is the average number of seats per remaining row, <InlineMath math="\frac{22+66}{2}" />, not the back row.
+- <InlineMath math="44" /> is the average number of seats per remaining row, the average of <InlineMath math="22" /> and <InlineMath math="66" />, not the back row.
 - <InlineMath math="70" /> adds two more rows to replace the removed ones, even though the <InlineMath math="960" />-seat condition already holds at row <InlineMath math="25" />.
 
-So the back row has <InlineMath math="66" /> seats.
+# Answer
+
+**The back row has <InlineMath math="66" /> seats**. It is row <InlineMath math="25" /> in the original numbering, because up to row <InlineMath math="24" /> only <InlineMath math="946" /> seats are left.

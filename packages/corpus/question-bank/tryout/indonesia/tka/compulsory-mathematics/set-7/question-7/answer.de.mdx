@@ -1,13 +1,29 @@
-# Die Rechnung im Mai vor dem Rabatt
+# Gegeben
 
-Diese Aufgabe hat zwei Stufen. Aus der Zahlung im Mai bestimmst du den Verbrauch im Mai, und diesen Verbrauch nimmst du dann in den Juni mit. Die <InlineMath math="25\%" /> werden von der ganzen Rechnung abgezogen, also ist **der im Mai bezahlte Betrag <InlineMath math="75\%" /> der ursprünglichen Rechnung**.
+Eine monatliche Wasserrechnung besteht aus einer Grundgebühr von <InlineMath math="\text{Rp}40{.}000" /> plus Verbrauchskosten: <InlineMath math="\text{Rp}3{.}000" /> pro <InlineMath math="\text{m}^3" /> für die ersten <InlineMath math="10\text{ m}^3" />, <InlineMath math="\text{Rp}5{.}000" /> pro <InlineMath math="\text{m}^3" /> für den Teil über <InlineMath math="10\text{ m}^3" /> bis <InlineMath math="30\text{ m}^3" /> und <InlineMath math="\text{Rp}8{.}000" /> pro <InlineMath math="\text{m}^3" /> für den Teil über <InlineMath math="30\text{ m}^3" />. Wer vor dem <InlineMath math="10" />. des Monats zahlt, erhält <InlineMath math="25\%" /> Rabatt auf die Gesamtrechnung.
+
+**Im Mai zahlt der Kunde <InlineMath math="\text{Rp}120{.}000" /> vor dem <InlineMath math="10" />. Im Juni ist der Verbrauch um <InlineMath math="50\%" /> höher, und er zahlt nach dem <InlineMath math="10" />**.
+
+# Gesucht
+
+Der Betrag, den der Kunde für die Rechnung im Juni zahlt.
+
+# Lösung
+
+> Bei einem Staffeltarif wächst die Rechnung nicht proportional zum Verbrauch, weil die Grundgebühr gleich bleibt und der Preis pro Kubikmeter in jedem Block steigt. Bestimm also zuerst den Verbrauch und bau die neue Rechnung dann aus den Tarifen neu auf.
+
+Rechne zuerst den Rabatt heraus, um die Mairechnung zu erhalten, und bestimm daraus den Verbrauch im Mai. **Danach baust du die Junirechnung aus dem neuen Verbrauch neu auf**, ohne Rabatt.
+
+## Die Rechnung im Mai vor dem Rabatt
+
+Aus der Zahlung im Mai bestimmst du den Verbrauch im Mai, und diesen Verbrauch nimmst du dann in den Juni mit. Die <InlineMath math="25\%" /> werden von der ganzen Rechnung abgezogen, also ist **der im Mai bezahlte Betrag <InlineMath math="75\%" /> der ursprünglichen Rechnung**.
 
 <BlockMath math="\begin{aligned}
 0{,}75\cdot T&=120{.}000 \\
 T&=\frac{120{.}000}{0{,}75}=160{.}000
 \end{aligned}" />
 
-# Der Verbrauch im Mai
+## Der Verbrauch im Mai
 
 Der Preis pro Kubikmeter ändert sich von Block zu Block, also suchst du zuerst den Block, in dem eine Rechnung von <InlineMath math="160{.}000" /> liegt. Berechne die Rechnung genau an den Blockgrenzen.
 
@@ -16,11 +32,11 @@ T(10)&=40{.}000+10\cdot3{.}000=70{.}000 \\
 T(30)&=70{.}000+20\cdot5{.}000=170{.}000
 \end{aligned}" />
 
-Wegen <InlineMath math="70{.}000<160{.}000<170{.}000" /> **liegt der Verbrauch im Mai im zweiten Block**.
+Die Rechnung von <InlineMath math="160{.}000" /> liegt zwischen <InlineMath math="70{.}000" /> und <InlineMath math="170{.}000" />, also **liegt der Verbrauch im Mai im zweiten Block**:
 
 <BlockMath math="70{.}000+5{.}000\,(u-10)=160{.}000\ \Rightarrow\ u-10=18\ \Rightarrow\ u=28" />
 
-# Die Rechnung im Juni
+## Die Rechnung im Juni
 
 Im Juni ist der Verbrauch um <InlineMath math="50\%" /> höher, also <InlineMath math="1{,}5\cdot28=42\text{ m}^3" />. **Dieser Verbrauch überschreitet die Grenze von <InlineMath math="30\text{ m}^3" />**, also kosten die letzten <InlineMath math="12\text{ m}^3" /> je <InlineMath math="\text{Rp}8{.}000" />.
 
@@ -29,45 +45,53 @@ T(42)&=40{.}000+10\cdot3{.}000+20\cdot5{.}000+12\cdot8{.}000 \\
 &=40{.}000+30{.}000+100{.}000+96{.}000=266{.}000
 \end{aligned}" />
 
-Die Zahlung kommt nach dem <InlineMath math="10" />. des Monats, also gibt es keinen Rabatt. Zeichne die Rechnung als Funktion des Verbrauchs. **Der Punkt für Mai liegt im zweiten Block, der Punkt für Juni schon im steileren dritten Block**, also ist die Rechnung im Juni nicht das <InlineMath math="1{,}5" />-Fache der Rechnung im Mai.
+Die Zahlung kommt nach dem <InlineMath math="10" />. des Monats, also gibt es keinen Rabatt.
+
+Zeichne die Rechnung als Funktion des Verbrauchs. **Der Punkt für Mai liegt im zweiten Block, der Punkt für Juni schon im steileren dritten Block**, also ist die Rechnung im Juni nicht das <InlineMath math="1{,}5" />-Fache der Rechnung im Mai.
 
 <MathVisual
   title={<>Die Rechnung vor dem Rabatt nach Wasserverbrauch</>}
-  description={<>Die waagerechte Achse ist der Verbrauch in Kubikmetern, die senkrechte Achse die Rechnung in Tausend Rupiah. Der Graph beginnt bei <InlineMath math="40" />, steigt um <InlineMath math="3" /> pro Kubikmeter bis <InlineMath math="70" /> bei <InlineMath math="10\text{ m}^3" />, steigt um <InlineMath math="5" /> pro Kubikmeter bis <InlineMath math="170" /> bei <InlineMath math="30\text{ m}^3" /> und steigt dann um <InlineMath math="8" /> pro Kubikmeter. Der Punkt für Mai <InlineMath math="(28,\ 160)" /> liegt im zweiten Block, der Punkt für Juni <InlineMath math="(42,\ 266)" /> im dritten Block.</>}
+  description={<>Die waagerechte Achse ist der Verbrauch in Kubikmetern, die senkrechte Achse die Rechnung in Rupiah. Der Graph beginnt bei <InlineMath math="40{.}000" />, steigt um <InlineMath math="3{.}000" /> pro Kubikmeter bis <InlineMath math="70{.}000" /> bei <InlineMath math="10\text{ m}^3" />, steigt um <InlineMath math="5{.}000" /> pro Kubikmeter bis <InlineMath math="170{.}000" /> bei <InlineMath math="30\text{ m}^3" /> und steigt dann um <InlineMath math="8{.}000" /> pro Kubikmeter. Der Punkt für Mai <InlineMath math="(28,\ 160{.}000)" /> liegt im zweiten Block, der Punkt für Juni <InlineMath math="(42,\ 266{.}000)" /> im dritten Block.</>}
   labels={{
-    may: <InlineMath math="(28,\ 160)" />,
-    june: <InlineMath math="(42,\ 266)" />,
-    edge: <InlineMath math="(30,\ 170)" />,
+    may: <InlineMath math="(28,\ 160{.}000)" />,
+    june: <InlineMath math="(42,\ 266{.}000)" />,
+    edge: <InlineMath math="(30,\ 170{.}000)" />,
   }}
   scene={{
     space: "plane",
     frame: {
       kind: "cartesian",
       x: { min: -1, max: 47 },
-      y: { min: 25, max: 300 },
+      y: { min: 25000, max: 300000 },
     },
     view: { kind: "fit", padding: 0.1 },
     objects: [
-      { id: "first", kind: "function", appearance: "primary", formula: "40 + 3x", domain: { min: 0, max: 10 } },
-      { id: "second", kind: "function", appearance: "primary", formula: "70 + 5(x - 10)", domain: { min: 10, max: 30 } },
-      { id: "third", kind: "function", appearance: "primary", formula: "170 + 8(x - 30)", domain: { min: 30, max: 45 } },
-      { id: "may", kind: "point", appearance: "secondary", at: { x: 28, y: 160 } },
-      { id: "edge", kind: "point", appearance: "reference", at: { x: 30, y: 170 } },
-      { id: "june", kind: "point", appearance: "answer", at: { x: 42, y: 266 } },
+      { id: "first", kind: "function", appearance: "primary", formula: "40000 + 3000x", domain: { min: 0, max: 10 } },
+      { id: "second", kind: "function", appearance: "primary", formula: "70000 + 5000(x - 10)", domain: { min: 10, max: 30 } },
+      { id: "third", kind: "function", appearance: "primary", formula: "170000 + 8000(x - 30)", domain: { min: 30, max: 45 } },
+      { id: "may", kind: "point", appearance: "secondary", at: { x: 28, y: 160000 } },
+      { id: "edge", kind: "point", appearance: "reference", at: { x: 30, y: 170000 } },
+      { id: "june", kind: "point", appearance: "answer", at: { x: 42, y: 266000 } },
     ],
     labels: [
-      { key: "may", objectId: "may", at: { x: 28, y: 160 }, placement: "left" },
-      { key: "edge", objectId: "edge", at: { x: 30, y: 170 }, placement: "below-right" },
-      { key: "june", objectId: "june", at: { x: 42, y: 266 }, placement: "left" },
+      { key: "may", objectId: "may", at: { x: 28, y: 160000 }, placement: "left" },
+      { key: "edge", objectId: "edge", at: { x: 30, y: 170000 }, placement: "below-right" },
+      { key: "june", objectId: "june", at: { x: 42, y: 266000 }, placement: "left" },
     ],
   }}
 />
 
-# Warum die anderen Antworten falsch sind
+Multiplizierst du die Mairechnung einfach mit <InlineMath math="1{,}5" />, erhältst du <InlineMath math="240{.}000" />. **Die echte Junirechnung, <InlineMath math="266{.}000" />, ist größer**, weil die letzten <InlineMath math="12\text{ m}^3" /> zum Tarif des dritten Blocks abgerechnet werden und die Grundgebühr nicht mitwächst.
+
+## Fallen bei Rabatt und Staffeltarif
+
+Die falschen Antworten entstehen, wenn du **den Rabatt im Mai, den Zahlungstermin im Juni oder den dritten Tarifblock** übersiehst.
 
 - <InlineMath math="\text{Rp}170{.}000" /> nimmt <InlineMath math="\text{Rp}120{.}000" /> als Rechnung im Mai, ohne den Rabatt herauszurechnen. Der Verbrauch im Mai erscheint dann als <InlineMath math="20\text{ m}^3" /> und im Juni als <InlineMath math="30\text{ m}^3" />.
 - <InlineMath math="\text{Rp}199{.}500" /> gibt auch im Juni <InlineMath math="25\%" /> Rabatt, obwohl die Zahlung nach dem <InlineMath math="10" />. kommt.
 - <InlineMath math="\text{Rp}230{.}000" /> rechnet alles über <InlineMath math="10\text{ m}^3" /> mit <InlineMath math="\text{Rp}5{.}000" /> und lässt den dritten Block aus.
 - <InlineMath math="\text{Rp}240{.}000" /> multipliziert die Rechnung im Mai mit <InlineMath math="1{,}5" />. **Die Grundgebühr wächst nicht mit, und der Preis ändert sich von Block zu Block**, also ist die Rechnung nicht proportional zum Verbrauch.
 
-Also beträgt die Zahlung für die Rechnung im Juni <InlineMath math="\text{Rp}266{.}000" />.
+# Antwort
+
+**Für die Rechnung im Juni zahlt der Kunde <InlineMath math="\text{Rp}266{.}000" />**. Der Verbrauch beträgt im Mai <InlineMath math="28\text{ m}^3" /> und im Juni <InlineMath math="42\text{ m}^3" />, und weil der Kunde im Juni nach dem <InlineMath math="10" />. zahlt, zahlt er den vollen Betrag.

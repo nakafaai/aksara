@@ -1,19 +1,39 @@
-# Baris pertama dan beza antara baris
+# Diberi
 
-Urutannya: cari baris pertama <InlineMath math="a" /> dan beza <InlineMath math="b" />, kemudian bilangan kerusi yang tinggal selepas dua baris dirobohkan, kemudian bilangan baris <InlineMath math="n" />, dan barulah baris ke-<InlineMath math="n" />. **Setiap langkah menggunakan hasil langkah sebelumnya**.
+Kerusi sebuah dewan disusun dalam <InlineMath math="20" /> baris, dan bilangan kerusi setiap baris dari hadapan membentuk janjang aritmetik, dengan <InlineMath math="26" /> kerusi di baris ke-<InlineMath math="5" /> dan <InlineMath math="40" /> kerusi di baris ke-<InlineMath math="12" />.
+
+**Dua baris hadapan dirobohkan, kemudian baris baharu ditambah di belakang mengikut corak yang sama sehingga jumlah kerusi sekurang-kurangnya <InlineMath math="960" />**, dengan baris tambahan sesedikit mungkin.
+
+# Ditanya
+
+Bilangan kerusi pada baris paling belakang selepas pengubahsuaian.
+
+# Penyelesaian
+
+> Apabila sebahagian sebutan janjang dibuang, jangan nomborkan semula baki janjang itu. Kira hasil tambah dari sebutan pertama, kemudian tolak bahagian yang dibuang, supaya nombor baris dan rumus sebutannya tetap sepadan.
+
+Cari baris pertama dan bezanya, kemudian tulis bilangan kerusi yang tinggal sebagai fungsi nombor baris terakhir. **Ambil nombor baris terkecil yang mencapai sasaran**, kemudian kira isi baris itu.
+
+## Baris pertama dan beza antara baris
+
+Dua baris yang diketahui sudah cukup untuk mencari baris pertama <InlineMath math="a" /> dan beza <InlineMath math="b" />, kerana **baris ke-<InlineMath math="12" /> berada tujuh langkah di belakang baris ke-<InlineMath math="5" />**:
 
 <BlockMath math="\begin{aligned}
 u_{12}-u_5&=7b=40-26=14\ \Rightarrow\ b=2 \\
 a&=u_5-4b=26-8=18
 \end{aligned}" />
 
-# Kerusi yang tinggal
+## Kerusi yang tinggal
 
-Jika baris paling belakang ialah baris ke-<InlineMath math="n" />, baris ke-<InlineMath math="1" /> hingga ke-<InlineMath math="n" /> memuatkan <InlineMath math="S_n=\frac n2\left(2a+(n-1)b\right)=n(n+17)" /> kerusi. **Dua baris hadapan sudah dirobohkan**, jadi kerusinya, <InlineMath math="18+20=38" />, mesti ditolak.
+Jika baris paling belakang ialah baris ke-<InlineMath math="n" />, baris ke-<InlineMath math="1" /> hingga ke-<InlineMath math="n" /> memuatkan kerusi sebanyak:
+
+<BlockMath math="S_n=\frac n2\left(2a+(n-1)b\right)=n(n+17)" />
+
+**Dua baris hadapan sudah dirobohkan**, jadi kerusinya, <InlineMath math="18+20=38" />, mesti ditolak:
 
 <BlockMath math="n(n+17)-38\ge960\ \Leftrightarrow\ n(n+17)\ge998" />
 
-# Bilangan baris
+## Bilangan baris
 
 <InlineMath math="20" /> baris asal hanya memberi <InlineMath math="20\cdot37-38=702" /> kerusi, jadi baris memang perlu ditambah. Cuba nombor bulat di sekitar hadnya.
 
@@ -22,7 +42,9 @@ n=24&:\ 24\cdot41=984<998 \\
 n=25&:\ 25\cdot42=1{,}050\ge998
 \end{aligned}" />
 
-**Baris ke-<InlineMath math="24" /> belum mencukupi**, jadi baris paling belakang ialah baris ke-<InlineMath math="25" />. Lukis bilangan kerusi yang tinggal sebagai fungsi nombor baris terakhir. Lengkung itu hanya melepasi garis <InlineMath math="960" /> di antara <InlineMath math="n=24" /> dan <InlineMath math="n=25" />.
+**Baris ke-<InlineMath math="24" /> belum mencukupi**, jadi baris paling belakang ialah baris ke-<InlineMath math="25" />.
+
+Lukis bilangan kerusi yang tinggal sebagai fungsi nombor baris terakhir. Lengkung itu hanya melepasi garis <InlineMath math="960" /> di antara <InlineMath math="n=24" /> dan <InlineMath math="n=25" />.
 
 <MathVisual
   title={<>Bilangan kerusi yang tinggal mengikut nombor baris terakhir</>}
@@ -54,15 +76,23 @@ n=25&:\ 25\cdot42=1{,}050\ge998
   }}
 />
 
-# Kerusi pada baris terakhir
+Jumlah kerusi naik semakin cepat kerana setiap baris baharu memuatkan dua kerusi lebih banyak, tetapi **titik <InlineMath math="n=24" /> masih kurang <InlineMath math="14" /> kerusi daripada sasaran**, jadi satu baris lagi tetap diperlukan.
+
+## Kerusi pada baris terakhir
+
+**Baris paling belakang ialah baris ke-<InlineMath math="25" />** mengikut penomboran asal:
 
 <BlockMath math="u_{25}=18+24\cdot2=66" />
 
-# Mengapa pilihan lain salah
+## Perangkap nombor baris dan kerusi yang dirobohkan
+
+Pilihan yang salah muncul jika **nombor baris asal ditukar, kerusi yang dirobohkan terlupa ditolak, atau yang dikira bukan baris terakhir**.
 
 - <InlineMath math="62" /> menomborkan semula baris yang tinggal bermula dari <InlineMath math="1" />, jadi baris terakhir dianggap baris ke-<InlineMath math="23" />. Sebenarnya **pola kerusi tetap mengikut nombor baris asal**.
 - <InlineMath math="64" /> terlupa menolak <InlineMath math="38" /> kerusi daripada dua baris yang dirobohkan. Syarat <InlineMath math="n(n+17)\ge960" /> sudah dipenuhi pada <InlineMath math="n=24" />.
-- <InlineMath math="44" /> ialah purata kerusi bagi setiap baris yang tinggal, <InlineMath math="\frac{22+66}{2}" />, bukan isi baris terakhir.
+- <InlineMath math="44" /> ialah purata kerusi bagi setiap baris yang tinggal, iaitu purata <InlineMath math="22" /> dan <InlineMath math="66" />, bukan isi baris terakhir.
 - <InlineMath math="70" /> menambah dua baris lagi untuk menggantikan baris yang dirobohkan, walaupun syarat <InlineMath math="960" /> kerusi sudah dipenuhi pada baris ke-<InlineMath math="25" />.
 
-Jadi, baris paling belakang memuatkan <InlineMath math="66" /> kerusi.
+# Jawapan
+
+**Baris paling belakang memuatkan <InlineMath math="66" /> kerusi**. Baris itu ialah baris ke-<InlineMath math="25" /> mengikut penomboran asal, kerana sehingga baris ke-<InlineMath math="24" /> kerusi yang tinggal baru <InlineMath math="946" />.

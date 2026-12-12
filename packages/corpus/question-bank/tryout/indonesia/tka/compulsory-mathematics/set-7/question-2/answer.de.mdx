@@ -1,6 +1,20 @@
-# Die Grenze als Intensität
+# Gegeben
 
-Gesucht ist die größte Zahl großer Trommeln, bei der die vordere Zuschauerreihe nicht zu laut beschallt wird. Die Grenze steht in Dezibel, addieren kannst du aber nur Intensitäten. Also **rechne zuerst die Grenze <InlineMath math="90\text{ dB}" /> in eine Intensitätsgrenze um**.
+Auf Bühne A stehen <InlineMath math="n" /> große Trommeln und auf Bühne B <InlineMath math="32" /> kleine, alle werden zugleich geschlagen. Eine große Trommel hat in <InlineMath math="1\text{ m}" /> Abstand einen Pegel von <InlineMath math="100\text{ dB}" />, und eine kleine Trommel hat <InlineMath math="\tfrac14" /> der Intensität einer großen. **Die vordere Zuschauerreihe ist <InlineMath math="20\text{ m}" /> von Bühne A und <InlineMath math="40\text{ m}" /> von Bühne B entfernt, und der Pegel dort muss kleiner als <InlineMath math="90\text{ dB}" /> sein**.
+
+# Gesucht
+
+Der größte Wert von <InlineMath math="n" />, der die Bedingung erfüllt.
+
+# Lösung
+
+> Um Quellen in verschiedenen Abständen zusammenzufassen, rechnest du alle in eine gleichwertige Einheit um, etwa große Trommeln auf Bühne A. Achte dann auf das Ungleichheitszeichen, denn ein Wert genau auf der Grenze erfüllt eine Kleiner-als-Bedingung nicht.
+
+Rechne die Dezibelgrenze in eine Intensitätsgrenze um und bestimm, was jede Trommel in der vorderen Reihe beiträgt. **Aus der Ungleichung für die Intensität nimmst du die größte ganze Zahl, die noch unter der Grenze bleibt**.
+
+## Die Grenze als Intensität
+
+Die Grenze steht in Dezibel, addieren kannst du aber nur Intensitäten. Also **rechne zuerst die Grenze <InlineMath math="90\text{ dB}" /> in eine Intensitätsgrenze um**.
 
 <BlockMath math="\begin{aligned}
 10\log\frac{I}{10^{-12}}&<90 \\
@@ -8,7 +22,7 @@ Gesucht ist die größte Zahl großer Trommeln, bei der die vordere Zuschauerrei
 I&<10^{-3}\ \text{W/m}^2
 \end{aligned}" />
 
-# Der Beitrag jeder Trommel
+## Der Beitrag jeder Trommel
 
 Laut Text hat eine große Trommel in <InlineMath math="1\text{ m}" /> Abstand die Intensität <InlineMath math="10^{-2}\ \text{W/m}^2" />, denn <InlineMath math="10\log(10^{-2}/10^{-12})=100" />. Eine kleine Trommel hat ein Viertel davon. Teile jetzt durch das Quadrat des Abstands zur vorderen Reihe.
 
@@ -20,7 +34,7 @@ Laut Text hat eine große Trommel in <InlineMath math="1\text{ m}" /> Abstand di
 
 Das geht auch kürzer. Eine kleine Trommel ist ein Viertel einer großen, und sie ist doppelt so weit weg, also wird ihre Intensität noch einmal durch <InlineMath math="2^2=4" /> geteilt. Damit ist **eine kleine Trommel auf Bühne B so viel wert wie <InlineMath math="\tfrac1{16}" /> einer großen Trommel auf Bühne A**, und <InlineMath math="32" /> kleine Trommeln sind so viel wert wie <InlineMath math="2" /> große.
 
-# Die größte Zahl großer Trommeln
+## Die größte Zahl großer Trommeln
 
 Addiere die Intensitäten beider Bühnen und benutze die strenge Grenze.
 
@@ -64,13 +78,17 @@ Zeichne den Pegel in der ersten Reihe als Funktion der Anzahl großer Trommeln <
   }}
 />
 
-Weil die Bedingung **kleiner als** lautet, ist <InlineMath math="n=38" /> nicht erlaubt. Bei <InlineMath math="n=38" /> ist die Intensität genau <InlineMath math="40\cdot2{,}5\cdot10^{-5}=10^{-3}" />, also genau <InlineMath math="90\text{ dB}" />. Bei <InlineMath math="n=37" /> ist sie <InlineMath math="39\cdot2{,}5\cdot10^{-5}=9{,}75\cdot10^{-4}" />, noch unter der Grenze.
+Weil die Bedingung **kleiner als** lautet, ist <InlineMath math="n=38" /> nicht erlaubt. Bei <InlineMath math="n=38" /> sind beide Bühnen so viel wert wie <InlineMath math="40" /> große Trommeln, die Intensität ist also <InlineMath math="40\cdot2{,}5\cdot10^{-5}" />, genau <InlineMath math="10^{-3}" /> oder <InlineMath math="90\text{ dB}" />. Bei <InlineMath math="n=37" /> ist sie <InlineMath math="39\cdot2{,}5\cdot10^{-5}" />, also <InlineMath math="9{,}75\cdot10^{-4}" />, noch unter der Grenze.
 
-# Warum die anderen Antworten falsch sind
+## Fallen beim Abstandsfaktor und beim Zeichen kleiner als
+
+Die falschen Antworten entstehen, wenn du **den Abstandsfaktor, den Faktor der kleinen Trommeln oder das strenge Kleiner-als-Zeichen** übersiehst.
 
 - <InlineMath math="31" /> entsteht, wenn du die kleinen Trommeln so rechnest, als wären sie auch <InlineMath math="20\text{ m}" /> entfernt, oder wenn du den Faktor <InlineMath math="\tfrac14" /> vergisst. Beides macht die <InlineMath math="32" /> kleinen Trommeln so stark wie <InlineMath math="8" /> große.
 - <InlineMath math="35" /> entsteht, wenn du das Abstandsverhältnis <InlineMath math="\tfrac{20}{40}" /> nicht quadrierst. **Die Intensität hängt vom Quadrat des Abstands ab**, der Faktor ist also <InlineMath math="\tfrac14\cdot\tfrac14" /> und nicht <InlineMath math="\tfrac14\cdot\tfrac12" />.
 - <InlineMath math="38" /> benutzt kleiner oder gleich. Bei <InlineMath math="n=38" /> ist der Pegel genau <InlineMath math="90\text{ dB}" />, und das ist nicht kleiner als <InlineMath math="90\text{ dB}" />.
 - <InlineMath math="39" /> vergisst die <InlineMath math="32" /> kleinen Trommeln, die gleichzeitig gespielt werden.
 
-Das größte mögliche <InlineMath math="n" /> ist also <InlineMath math="37" />.
+# Antwort
+
+**Das größte mögliche <InlineMath math="n" /> ist <InlineMath math="37" />**. Die kleinen Trommeln auf Bühne B sind so viel wert wie <InlineMath math="2" /> große, also lautet die Bedingung <InlineMath math="n+2<40" />, und <InlineMath math="n=38" /> erreicht genau <InlineMath math="90\text{ dB}" />.

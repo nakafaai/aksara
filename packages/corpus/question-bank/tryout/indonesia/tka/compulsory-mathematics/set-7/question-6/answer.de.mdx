@@ -1,6 +1,24 @@
-# Die ersten Schritte an den Grenzen
+# Gegeben
 
-Du sollst <InlineMath math="f" /> ab dem Startwert <InlineMath math="2" /> insgesamt <InlineMath math="2026" />-mal anwenden. Das rechnest du nicht Schritt für Schritt. Berechne die ersten Schritte, bis **sich die Werte wiederholen**, und nutze dann das Muster.
+Die Funktion <InlineMath math="f" /> ist so definiert.
+
+<BlockMath math="f(x)=\begin{cases} x+1, & x<0 \\ 3-x, & 0\le x<2 \\ x-4, & x\ge2 \end{cases}" />
+
+**Die wiederholte Verkettung ist durch <InlineMath math="f^{(1)}(x)=f(x)" /> und <InlineMath math="f^{(n+1)}(x)=f\left(f^{(n)}(x)\right)" /> definiert**, für jede natürliche Zahl <InlineMath math="n" />.
+
+# Gesucht
+
+Der Wert von <InlineMath math="f^{(2026)}(2)" />.
+
+# Lösung
+
+> Bei einer Verkettung, die tausendfach wiederholt wird, suchst du zuerst den Kreislauf und bestimmst dann, wo der gefragte Schritt darin liegt. Pass an den Grenzen einer abschnittsweise definierten Funktion auf, denn ein falscher Ast ändert den ganzen Kreislauf.
+
+Berechne die ersten Schritte sorgfältig an den Grenzen, bis sich die Werte wiederholen. **Dann bestimmst du, wo Schritt <InlineMath math="2026" /> im Kreislauf liegt**.
+
+## Die ersten Schritte an den Grenzen
+
+Berechne die ersten Schritte, bis **sich die Werte wiederholen**, und nutze dann das Muster.
 
 Pass an den Grenzstellen auf. Der Wert <InlineMath math="x=2" /> gehört zum Zweig <InlineMath math="x\ge2" />, nicht zum mittleren Zweig, denn der mittlere Zweig gilt nur für <InlineMath math="x<2" />. Der Wert <InlineMath math="x=0" /> gehört zum mittleren Zweig <InlineMath math="0\le x<2" />, nicht zu <InlineMath math="x<0" />.
 
@@ -52,7 +70,9 @@ Zeichne <InlineMath math="f" /> und markiere die Punkte, die die Iteration besuc
   }}
 />
 
-# Das wiederkehrende Muster
+Der Graph zeigt auch, warum die Grenzen wichtig sind: **Der Punkt <InlineMath math="(0,\ 3)" /> liegt auf dem mittleren Ast, der Punkt <InlineMath math="(3,\ -1)" /> auf dem rechten**. Setzt du <InlineMath math="x=0" /> in den linken Ast ein, ändert sich der Kreislauf völlig.
+
+## Das wiederkehrende Muster
 
 Ab <InlineMath math="n=2" /> laufen die Werte im Kreis <InlineMath math="-1,\ 0,\ 3,\ -1,\ 0,\ 3,\ \dots" /> mit der Periode <InlineMath math="3" />. **Der Wert <InlineMath math="-2" /> kommt nur einmal am Anfang vor** und gehört nicht zum Kreislauf.
 
@@ -65,11 +85,15 @@ Der Wert <InlineMath math="3" /> erscheint bei <InlineMath math="n=4,7,10,\dots"
 
 Also steht <InlineMath math="n=2026" /> an derselben Stelle im Kreislauf wie <InlineMath math="n=4" />, und es gilt <InlineMath math="f^{(2026)}(2)=3" />.
 
-# Warum die anderen Antworten falsch sind
+## Fallen an den Grenzen und beim Beginn des Kreislaufs
+
+Die falschen Antworten entstehen, wenn **ein Grenzpunkt im falschen Ast landet oder der Beginn des Kreislaufs falsch gezählt wird**.
 
 - <InlineMath math="-2" /> entsteht, wenn du <InlineMath math="x=0" /> in den Zweig <InlineMath math="x+1" /> steckst. Dann lautet die Folge <InlineMath math="-2,-1,0,1,2" /> und wiederholt sich mit Periode <InlineMath math="5" />, und <InlineMath math="2026" /> lässt bei Division durch <InlineMath math="5" /> den Rest <InlineMath math="1" />.
 - <InlineMath math="-1" /> entsteht, wenn du annimmst, der Kreislauf <InlineMath math="-1,0,3" /> beginne schon bei <InlineMath math="n=1" />. **Der erste Wert <InlineMath math="-2" /> verschiebt die ganze Folge um einen Schritt**.
 - <InlineMath math="0" /> entsteht, wenn du den Startwert <InlineMath math="2" /> als ersten Schritt mitzählst. Das ist dasselbe wie <InlineMath math="f^{(2025)}(2)" />.
 - <InlineMath math="2" /> entsteht, wenn du <InlineMath math="x=2" /> in den mittleren Zweig steckst. Dann wechseln die Werte <InlineMath math="1,2,1,2,\dots" />, und für gerades <InlineMath math="n" /> kommt <InlineMath math="2" /> heraus.
 
-Also ist <InlineMath math="f^{(2026)}(2)=3" />.
+# Antwort
+
+**Der Wert von <InlineMath math="f^{(2026)}(2)" /> ist <InlineMath math="3" />**. Ab dem zweiten Schritt laufen die Werte im Kreis durch <InlineMath math="-1" />, <InlineMath math="0" />, <InlineMath math="3" /> mit Periode <InlineMath math="3" />, und Schritt <InlineMath math="2026" /> steht an derselben Stelle wie Schritt vier.
