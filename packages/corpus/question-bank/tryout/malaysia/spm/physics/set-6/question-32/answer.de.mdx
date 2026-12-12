@@ -1,6 +1,20 @@
-# Die Drahtlänge im Feld addieren, dann die Kraft auf einen Leiter und das zweite Newtonsche Gesetz
+# Gegeben
 
-Im radialen Feld steht jedes Drahtstück senkrecht zum Feld, und alle Kräfte zeigen **entlang der Achse**, sie addieren sich also. Der Draht im Feld ist <InlineMath math="100 \times 2\pi \times 0{,}020 = 12{,}6" /> m lang, und <InlineMath math="F = BIL = 0{,}50 \times 0{,}20 \times 12{,}6 = 1{,}3" /> N.
+Eine Lautsprecherspule hat <InlineMath math="100" /> Windungen mit <InlineMath math="2{,}0\text{ cm}" /> Radius in einem radialen Feld von <InlineMath math="0{,}50\text{ T}" />, **überall rechtwinklig zum Draht**. Spule und Membran haben <InlineMath math="10\text{ g}" /> Masse, und ein federnder Rand mit der Federkonstante <InlineMath math="2000\text{ N m}^{-1}" /> hält die Membran. Dämpfung wird vernachlässigt.
+
+# Gesucht
+
+Der konstante Strom, der die Membran um <InlineMath math="1{,}0\text{ mm}" /> herausgedrückt hält, und die größte Auslenkung, wenn <InlineMath math="0{,}20\text{ A}" /> plötzlich eingeschaltet werden.
+
+# Lösung
+
+Lass eine Tüte Reis auf eine Küchenwaage fallen, und der Zeiger schwingt über das Gewicht hinaus, bevor er stehen bleibt. **Ein plötzlicher Schub schießt über seinen Ruhepunkt hinaus**. Die Membran an ihrem federnden Rand tut dasselbe, wenn der Strom auf einen Schlag einsetzt.
+
+> Eine plötzlich eingeschaltete Kraft gegen eine Feder trägt die Last doppelt so weit wie bis zu ihrem Ruhepunkt.
+
+## Die Kraft auf die Spule
+
+Im radialen Feld wird **jedes Drahtstück entlang der Achse gedrückt**, also addieren sich die Kräfte aller Windungen. Das Flussdiagramm unten baut erst die Drahtlänge und dann die Kraft auf. Lies es von links nach rechts.
 
 <Mermaid
   title={<>Jedes Stück Draht wird in dieselbe Richtung gedrückt</>}
@@ -14,14 +28,37 @@ Im radialen Feld steht jedes Drahtstück senkrecht zum Feld, und alle Kräfte ze
   `}
 />
 
-Mit der Masse in Kilogramm ist <InlineMath math="a = 1{,}26 \div 0{,}010 = 130\text{ m s}^{-2}" />, etwa dreizehnmal <InlineMath math="g" />, so kann die Membran schnellen Stromänderungen folgen.
+**Alle hundert Windungen teilen sich den Schub**:
 
-**Die Membran draußen halten**: Der Rand drückt bei <InlineMath math="1{,}0" /> mm mit <InlineMath math="2000 \times 0{,}0010 = 2{,}0" /> N zurück, die Spule muss also <InlineMath math="2{,}0" /> N liefern, wofür <InlineMath math="I = 2{,}0 \div (0{,}50 \times 12{,}6) = 0{,}32" /> A nötig sind, mit **derselben Drahtlänge**.
+<BlockMath math="\begin{aligned}
+L&=100\times2\pi\times0{,}020=12{,}57\text{ m}\\
+F&=BIL=0{,}50\times0{,}20\times12{,}57=1{,}257\text{ N}
+\end{aligned}" />
 
-**Plötzlich eingeschaltet**: Die Kraft von <InlineMath math="1{,}26" /> N würde die Membran bei <InlineMath math="1{,}26 \div 2000 = 0{,}63" /> mm halten, doch die Membran kommt dort in Bewegung an und schießt darüber hinaus. Ohne Dämpfung ist die Arbeit der Kraft am äußersten Punkt gleich der Energie im Rand, <InlineMath math="Fx = \tfrac{1}{2}kx^2" />, also <InlineMath math="x = 2F \div k = 1{,}3" /> mm, **das Doppelte** der Ruhelage.
+## Der konstante Strom
 
-# Warum die anderen Antworten falsch sind
+In Ruhe muss die Kraft der Spule **den Gegendruck des Randes ausgleichen**:
 
-- <InlineMath math="32\text{ A}" /> und <InlineMath math="0{,}013\text{ mm}" /> zählen den Draht **einer Windung**, nicht aller hundert.
-- <InlineMath math="0{,}16\text{ A}" /> nimmt die Kraft des Randes als <InlineMath math="1{,}0" /> N und verrutscht beim **Millimeter** um eine Zehnerpotenz.
-- <InlineMath math="0{,}63\text{ mm}" /> ist, wo die Membran **ruhen** würde, nicht wie weit sie schwingt.
+<BlockMath math="\begin{aligned}
+kx&=2000\times0{,}0010=2{,}0\text{ N}\\
+I&=\tfrac{2{,}0}{0{,}50\times12{,}57}=0{,}32\text{ A}
+\end{aligned}" />
+
+## Das plötzliche Einschalten
+
+Die Membran erreicht ihren Ruhepunkt noch in Bewegung, also **füllt die Arbeit der Kraft den Energiespeicher des Randes** am äußersten Punkt:
+
+<BlockMath math="\begin{aligned}
+Fx&=\tfrac{1}{2}kx^2\\
+x&=\tfrac{2F}{k}=\tfrac{2\times1{,}257}{2000}=1{,}3\times10^{-3}\text{ m}=1{,}3\text{ mm}
+\end{aligned}" />
+
+## Antworten mit Fehlern
+
+- <InlineMath math="32\text{ A}" /> und <InlineMath math="0{,}013\text{ mm}" /> zählen den Draht einer Windung, doch **alle hundert Windungen liegen im Feld**.
+- <InlineMath math="0{,}16\text{ A}" /> übertragen den Faktor zwei vom plötzlichen Einschalten auf das ruhige Halten, obwohl in Ruhe die Kraft einfach dem Gegendruck gleicht.
+- <InlineMath math="0{,}63\text{ mm}" /> sind der Ruhepunkt, obwohl die Membran darüber hinausschwingt.
+
+# Antwort
+
+**Ein konstanter Strom von etwa <InlineMath math="0{,}32\text{ A}" /> hält die Membran draußen, und der plötzliche Strom lenkt sie höchstens etwa <InlineMath math="1{,}3\text{ mm}" /> aus**.
