@@ -1,0 +1,151 @@
+export const metadata = {
+  title: "Addition Polymerisation",
+  description:
+    "Tell natural from synthetic polymers, open carbon double bonds into chains, name polymers and find their monomers, and calculate chain masses and lengths.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Polymer",
+};
+
+## Monomers and Polymers
+
+Look around a room and almost every flexible cable jacket, water pipe, and food container is built from giant molecular chains. A **polymer** is a large molecule formed when thousands of small reactive molecules, called **monomers**, link end to end during **polymerisation**.
+
+Some polymers grow inside living organisms, whereas synthetic polymers are engineered from petroleum or plant feedstocks to match specific strength and heat demands.
+
+| Polymer | Monomer | Type |
+| :--- | :--- | :--- |
+| Starch | Glucose | Natural |
+| Protein | Amino acids | Natural |
+| Natural rubber | Isoprene | Natural |
+| Polyethene | Ethene | Synthetic |
+| Polyvinyl chloride, PVC | Chloroethene | Synthetic |
+| Polypropene | Propene | Synthetic |
+| Nylon | Hexanedioic acid and hexane-1,6-diamine | Synthetic |
+
+## Opening Double Bonds
+
+For **addition polymerisation** to occur, every monomer must carry a carbon-carbon double bond, <InlineMath math="\mathrm{C{=}C}" />. Saturated molecules like ethane possess only single bonds, so they cannot open up to join a growing chain. During polymerisation, one bond of each double bond breaks open and links neighbouring monomers **without losing any atoms**:
+
+<BlockMath math="n\,\mathrm{CH_2{=}CH_2} \rightarrow \mathrm{-[CH_2{-}CH_2]_n-}" />
+
+A frequent slip is leaving a double bond inside the repeating unit, writing <InlineMath math="\mathrm{-CH_2{=}CH_2-}" /> instead of <InlineMath math="\mathrm{-CH_2{-}CH_2-}" />. Always count four covalent bonds around each backbone carbon to confirm the double bond has opened. For propene, <InlineMath math="\mathrm{CH_2{=}CHCH_3}" />, the methyl group stays attached as a side branch off the single-bonded carbon backbone:
+
+<BlockMath math="\mathrm{-[CH_2{-}CH(CH_3)]_n-}" />
+
+Switch between four alkene monomers and extend the chain length below to watch how each double bond unfolds into a single-bonded backbone carrying its characteristic side groups.
+
+<AdditionPolymerChainLab
+  title={<>Chain Growth in Addition Polymerisation</>}
+  description={
+    <>
+      Pick ethene, propene, chloroethene, or tetrafluoroethene and adjust the
+      number of repeating units to inspect the carbon backbone and side groups.
+    </>
+  }
+  monomers={["ethene", "propene", "chloroethene", "tetrafluoroethene"]}
+  chainLength={{ min: 2, max: 10, value: 4 }}
+  labels={{
+    chainLength: "Repeating units (n)",
+    monomer: "Alkene monomer",
+    monomers: {
+      ethene: {
+        name: "Ethene",
+        polymerName: <>Polyethene</>,
+        repeatUnit: <InlineMath math="\mathrm{-[CH_2{-}CH_2]-}" />,
+      },
+      propene: {
+        name: "Propene",
+        polymerName: <>Polypropene</>,
+        repeatUnit: <InlineMath math="\mathrm{-[CH_2{-}CH(CH_3)]-}" />,
+      },
+      chloroethene: {
+        name: "Chloroethene",
+        polymerName: <>Polyvinyl chloride, PVC</>,
+        repeatUnit: <InlineMath math="\mathrm{-[CH_2{-}CHCl]-}" />,
+      },
+      tetrafluoroethene: {
+        name: "Tetrafluoroethene",
+        polymerName: <>Polytetrafluoroethene, PTFE</>,
+        repeatUnit: <InlineMath math="\mathrm{-[CF_2{-}CF_2]-}" />,
+      },
+    },
+    parts: {
+      monomerUnit: "Monomer unit",
+      doubleBond: "Carbon double bond",
+      singleBackbone: "C-C single backbone",
+      sideGroup: "Side group",
+    },
+    polymerName: <>Polymer formed</>,
+    repeatUnit: <>Repeating unit</>,
+    view: "3D addition polymerisation chain",
+  }}
+/>
+
+Notice that changing hydrogen atoms for methyl, chlorine, or fluorine side groups leaves the central single-bonded carbon chain intact while completely transforming the material from flexible film to rigid piping or non-stick cookware.
+
+## Repeating Units
+
+Every addition polymer is written as **one repeating unit** in square brackets with a subscript <InlineMath math="n" />. The unit always holds two backbone carbons, taken straight from the double bond of the monomer.
+
+### Naming Polymers
+
+Put **poly** in front of the monomer name and add brackets when the name has more than one word. Ethene gives polyethene, propene gives polypropene, and chloroethene gives poly(chloroethene), better known as PVC.
+
+### Finding the Monomer
+
+Work backwards from the repeating unit: take its two backbone carbons, **put the double bond back** between them, and keep every side group where it was. For poly(tetrafluoroethene), the non-stick coating PTFE:
+
+<BlockMath math="\mathrm{-[CF_2{-}CF_2]_n-} \;\Rightarrow\; \mathrm{CF_2{=}CF_2}" />
+
+## Mass of Polymer Chains
+
+Because addition polymerisation discards no atoms, the **relative molecular mass** of the finished polymer equals <InlineMath math="n" /> times the mass of one repeating unit, giving an **atom economy** of <InlineMath math="100\%" />.
+
+Heavier side atoms such as chlorine in PVC make the mass line climb far more steeply than polyethene for the same degree of polymerisation. Slide <InlineMath math="n" /> below to compare how quickly the three polymer masses grow.
+
+<MathVisual
+  title={<>Relative Molecular Mass of a Polymer against Number of Repeating Units</>}
+  description={
+    <>
+      Polyethene <InlineMath math="28n" />, polypropene <InlineMath math="42n" /> and
+      PVC <InlineMath math="62.5n" />. For <InlineMath math="n = 1000" />, polyethene
+      has a relative molecular mass of <InlineMath math="28\,000" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 2000 }, y: { min: 0, max: 130000 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "n", min: 100, max: 2000, value: 1000, step: 100, label: "n" },
+    ],
+    objects: [
+      { id: "polythene", kind: "function", appearance: "primary", formula: "28x", domain: { min: 0, max: 2000 } },
+      { id: "pvc", kind: "function", appearance: "secondary", formula: "62.5x", domain: { min: 0, max: 2000 } },
+      { id: "polythene-now", kind: "marker", x: "n", y: "28n", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "polythene-mass", formula: "28n" },
+      { key: "polypropene-mass", formula: "42n" },
+      { key: "pvc-mass", formula: "62.5n" },
+    ],
+  }}
+  labels={{
+    n: <>Repeating units <InlineMath math="n" /></>,
+    "polythene-mass": <>Mass of polyethene</>,
+    "polypropene-mass": <>Mass of polypropene</>,
+    "pvc-mass": <>Mass of PVC</>,
+  }}
+/>
+
+Every line passes through the origin because polymer mass is directly proportional to the number of monomers joined. Dividing a polymer's total relative molecular mass by the mass of one monomer reveals how many units sit inside the chain. Consider a polyethene chain of mass <InlineMath math="28\,000" /> and a PVC chain of mass <InlineMath math="125\,000" /> (with relative atomic mass of Cl equal to <InlineMath math="35.5" />):
+
+<MathContainer>
+<BlockMath math="M(\mathrm{C_2H_4}) = 2 \times 12 + 4 \times 1 = 28 \Rightarrow n = \frac{28\,000}{28} = 1000" />
+<BlockMath math="M(\mathrm{C_2H_3Cl}) = 2 \times 12 + 3 \times 1 + 35.5 = 62.5 \Rightarrow n = \frac{125\,000}{62.5} = 2000" />
+</MathContainer>
+
+Verify both answers on the graph above by sliding <InlineMath math="n" /> to <InlineMath math="1000" /> for polyethene and <InlineMath math="2000" /> for PVC. Both readouts match the calculated figures exactly.
+
+> Addition polymerisation keeps every atom of every monomer, so the polymer has exactly the same empirical formula as its monomer.

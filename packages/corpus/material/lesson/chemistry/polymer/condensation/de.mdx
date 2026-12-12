@@ -1,0 +1,130 @@
+export const metadata = {
+  title: "Polykondensation",
+  description:
+    "Verknüpfe Monomere mit zwei reaktiven Enden zu Nylon und Polyester, erkenne Amid und Esterbindungen, bilanziere das Wasser und sieh Proteine als Polyamide.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Polymere",
+};
+
+## Abspaltung kleiner Moleküle
+
+Nicht jedes Polymer wächst durch das Öffnen einer Doppelbindung. Bei der **Polykondensation** trägt jedes Monomer zwei reaktive funktionelle Gruppen an entgegengesetzten Enden, und jede neu geknüpfte Bindung spaltet ein kleines Nebenprodukt wie Wasser, <InlineMath math="\mathrm{H_2O}" />, ab. Über diesen Weg entstehen reißfeste Kunstfasern für Seile, Segel und knitterfreie Kleidung.
+
+| Merkmal | Polymerisation | Polykondensation |
+| :--- | :--- | :--- |
+| Monomer braucht | Eine Doppelbindung | Zwei reaktive Gruppen |
+| Sorten Monomer | Meist eine | Meist zwei |
+| Nebenprodukt | Keines | Wasser oder ein anderes kleines Molekül |
+| Beispiele | Polyethen, PVC | Nylon, Polyester, Proteine |
+
+## Nylon und Polyester
+
+Beide Fasern entstehen aus **zwei verschiedenen Monomeren**, die an beiden Enden eine reaktive Gruppe tragen. Jede neue Bindung lässt also eine freie Gruppe übrig, die wieder reagieren kann, und die Kette wächst in beide Richtungen.
+
+### Amidbindungen im Nylon
+
+**Nylon-6,6** ist ein Polyamid aus Hexandisäure und Hexan-1,6-diamin. Jede Carboxygruppe (<InlineMath math="\mathrm{-COOH}" />) reagiert mit einer Aminogruppe (<InlineMath math="\mathrm{-NH_2}" />) zu einer **Amidbindung** (<InlineMath math="\mathrm{-CONH-}" />) unter Abspaltung von Wasser:
+
+<BlockMath math="n\,\mathrm{HOOC(CH_2)_4COOH} + n\,\mathrm{H_2N(CH_2)_6NH_2} \rightarrow \mathrm{-[OC(CH_2)_4CONH(CH_2)_6NH]_n-} + 2n\,\mathrm{H_2O}" />
+
+Dieses Nylon wurde <InlineMath math="1935" /> zum ersten Mal hergestellt und ersetzte bald Seide in Strümpfen und Fallschirmen, weil seine vielen Amidbindungen die Ketten zu **zähen, glatten Fasern** verbinden.
+
+### Esterbindungen
+
+Ersetzt man das Diamin durch ein Diol, entsteht **Terylen**, ein Polyester mit **Esterbindungen** (<InlineMath math="\mathrm{-COO-}" />), wobei an jeder Verknüpfung erneut Wasser austritt. Vergleich unten beide wechselnden Ketten und achte darauf, wo die Wassermoleküle abgespalten werden.
+
+<CondensationNylonLab
+  title={<>Amidbindungen und Esterbindungen in Polykondensaten</>}
+  description={
+    <>
+      Vergleich Nylon-6,6 mit Terylen und sieh, wie zwei bifunktionelle
+      Monomere abwechselnd verknüpfen und dabei Wassermoleküle abspalten.
+    </>
+  }
+  polymers={["nylon66", "terylene"]}
+  labels={{
+    polymer: "Polykondensat",
+    polymers: {
+      nylon66: {
+        name: "Nylon-6,6",
+        linkage: <>Amidbindung <InlineMath math="\mathrm{-CONH-}" /></>,
+        byproduct: <>Wasser, <InlineMath math="\mathrm{H_2O}" /></>,
+      },
+      terylene: {
+        name: "Terylen",
+        linkage: <>Esterbindung <InlineMath math="\mathrm{-COO-}" /></>,
+        byproduct: <>Wasser, <InlineMath math="\mathrm{H_2O}" /></>,
+      },
+    },
+    parts: {
+      monomerA: "Diamin oder Diol",
+      monomerB: "Dicarbonsäure",
+      esterOrAmideLink: "Amidbindung oder Esterbindung",
+      waterByproduct: "Abgespaltenes Wasser",
+      polymerChain: "Alternierende Kette",
+    },
+    byproduct: <>Abgespaltenes Molekül</>,
+    linkage: <>Gebildete Bindung</>,
+    view: "Dreidimensionales Modell der Polykondensation",
+  }}
+/>
+
+Schau genau auf die wechselnden Bausteine: Polykondensate verbinden stets zwei verschiedene Monomerarten über Amidbindungen oder Esterbindungen, und die austretenden Wassermoleküle erklären, warum das fertige Polymer leichter ist als die Ausgangsstoffe zusammen.
+
+## Masse und Atomökonomie
+
+Anzunehmen, dass ein Polykondensat dieselbe Masse hat wie seine Monomere, ist ein verbreiteter Rechenfehler. Ein Mol Hexandisäure wiegt <InlineMath math="146\ \text{g}" /> und ein Mol Hexan-1,6-diamin <InlineMath math="116\ \text{g}" />, zusammen <InlineMath math="262\ \text{g}" />. Weil pro Wiederholungseinheit zwei Mol Wasser (<InlineMath math="36\ \text{g}" />) abgespalten werden, verbleiben nur <InlineMath math="226\ \text{g}" /> in der Nylonkette. Vergleich unten die **Massenausbeute** beider Polyreaktionen.
+
+<MathVisual
+  title={<>Polymermasse bei Polymerisation und Polykondensation</>}
+  description={
+    <>
+      Bei der Polymerisation wird die ganze Monomermasse zu Polymer. Die
+      Polykondensation von Nylon liefert{" "}
+      <InlineMath math="\dfrac{226}{262} \approx 86{,}3\ \%" /> der Monomermasse,
+      der Rest ist Wasser.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 1000 }, y: { min: 0, max: 1050 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "m", min: 0, max: 1000, value: 524, step: 1, label: "m" },
+    ],
+    objects: [
+      { id: "addition", kind: "function", appearance: "secondary", formula: "x", domain: { min: 0, max: 1000 } },
+      { id: "condensation", kind: "function", appearance: "primary", formula: "226x/262", domain: { min: 0, max: 1000 } },
+      { id: "now", kind: "marker", x: "m", y: "226m/262", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "nylon", formula: "226m/262" },
+      { key: "water", formula: "36m/262" },
+    ],
+  }}
+  labels={{
+    m: <>Monomermasse (<InlineMath math="\text{g}" />)</>,
+    nylon: <>Nylonmasse (<InlineMath math="\text{g}" />)</>,
+    water: <>Abgespaltenes Wasser (<InlineMath math="\text{g}" />)</>,
+  }}
+/>
+
+Prüf den Startwert bei <InlineMath math="524\ \text{g}" />, entsprechend je zwei Mol beider Monomere:
+
+<MathContainer>
+<BlockMath math="m(\text{Nylon}) = 2 \cdot 226 = 452\ \text{g}, \quad m(\mathrm{H_2O}) = 2 \cdot 36 = 72\ \text{g}" />
+<BlockMath math="452\ \text{g} + 72\ \text{g} = 524\ \text{g}" />
+</MathContainer>
+
+Die Gesamtmasse bleibt erhalten, sobald das abgespaltene Wasser mitgezählt wird. Dieselbe Rechnung zur **Atomökonomie** gilt bei der Gewinnung von Ethen durch Dehydratisierung von Bioethanol aus Zuckerrohr: Weil Wasser abgespalten wird, liegt die Atomökonomie unter den <InlineMath math="100\ \%" /> der Polymerisation:
+
+<BlockMath math="\text{Atomökonomie} = \frac{28}{46} \cdot 100\ \% = 60{,}9\ \%" />
+
+## Proteine und Stärke
+
+Auch lebende Zellen bauen Kondensationspolymere. Aminosäuren verknüpfen sich über **dieselbe Amidbindung** wie im Nylon, in der Biologie Peptidbindung genannt, und setzen für jede Bindung ein Wassermolekül frei.
+
+Stärke entsteht auf dieselbe Weise aus Glucoseeinheiten. Die Verdauung kehrt die Reaktion um: Enzyme lagern an jeder Bindung Wasser an und **hydrolysieren** das Polymer wieder zu seinen Monomeren.
+
+> Bei der Polykondensation wird an jeder neuen Bindung ein kleines Molekül abgespalten. Das Polymer ist deshalb immer leichter als die Monomere, aus denen es entsteht.
