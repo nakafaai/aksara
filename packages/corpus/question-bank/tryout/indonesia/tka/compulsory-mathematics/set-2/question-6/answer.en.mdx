@@ -1,10 +1,26 @@
-# What the inverse value means
+# Given
+
+The function <InlineMath math="f" /> satisfies the rule below. **The input of <InlineMath math="f" /> in that rule is <InlineMath math="2x-1" />, not <InlineMath math="x" />**.
+
+<BlockMath math="f(2x-1)=\frac{5x}{2x+2},\qquad x\neq-1" />
+
+# Asked
+
+The value of <InlineMath math="f^{-1}(2)" />.
+
+# Solution
+
+> The inverse at a point is the input that produces that output, so set the output equal first, then convert back to the real input.
+
+Picture <InlineMath math="f" /> as a machine. You know what came out, namely <InlineMath math="2" />, and you have to work out what went in. **What goes into the machine is <InlineMath math="2x-1" />, so finding <InlineMath math="x" /> is only halfway**.
+
+## What the inverse value means
 
 The question asks for <InlineMath math="f^{-1}(2)" />, which is **the input of <InlineMath math="f" /> that gives the output <InlineMath math="2" />**. So you're looking for a number <InlineMath math="t" /> with <InlineMath math="f(t)=2" />. That number isn't <InlineMath math="1/f(2)" /> and it isn't <InlineMath math="f(2)" />.
 
-The given rule isn't written as <InlineMath math="f(t)" /> directly. The input of <InlineMath math="f" /> there is <InlineMath math="2x-1" />, and the output is <InlineMath math="\frac{5x}{2x+2}" />. So there are two steps: find the <InlineMath math="x" /> that makes the output <InlineMath math="2" />, then turn that <InlineMath math="x" /> into the input <InlineMath math="2x-1" />.
+The given rule isn't written as <InlineMath math="f(t)" /> directly. The input of <InlineMath math="f" /> there is <InlineMath math="2x-1" />, and the output is the fraction on the right. So there are two steps: find the <InlineMath math="x" /> that makes the output <InlineMath math="2" />, then turn that <InlineMath math="x" /> into the input <InlineMath math="2x-1" />.
 
-# Finding the right input
+## Finding the right input
 
 Set the output equal to <InlineMath math="2" />:
 
@@ -20,11 +36,12 @@ The value <InlineMath math="x=4" /> is allowed because <InlineMath math="x\neq-1
 
 So <InlineMath math="f(7)=2" />, which means <InlineMath math="f^{-1}(2)=7" />.
 
-# Checking with the formula
+## Checking with the formula
 
-To be sure, find the formula for <InlineMath math="f(t)" /> directly. Write <InlineMath math="t=2x-1" />, so <InlineMath math="x=\frac{t+1}{2}" />:
+To be sure, find the formula for <InlineMath math="f(t)" /> directly. Write <InlineMath math="t=2x-1" />, then **express <InlineMath math="x" /> in terms of <InlineMath math="t" />** before substituting.
 
 <BlockMath math="\begin{aligned}
+x&=\frac{t+1}{2} \\
 f(t)&=\frac{5\cdot\frac{t+1}{2}}{2\cdot\frac{t+1}{2}+2}=\frac{\frac{5(t+1)}{2}}{t+3}=\frac{5t+5}{2t+6} \\
 f(7)&=\frac{35+5}{14+6}=\frac{40}{20}=2
 \end{aligned}" />
@@ -60,11 +77,15 @@ Draw <InlineMath math="f" /> and the line <InlineMath math="y=2" />. **The value
   }}
 />
 
-**The result matches the output we wanted**. So the value of <InlineMath math="f^{-1}(2)" /> is <InlineMath math="7" />.
+**The curve and the line meet exactly once, at <InlineMath math="t=7" />**. So only one input is sent by <InlineMath math="f" /> to the output <InlineMath math="2" />, and the direct formula agrees with the earlier step.
 
-# Why the other options are wrong
+## Traps of reading the inverse as a reciprocal or swapping input and output
 
 - <InlineMath math="\frac{2}{3}" /> is <InlineMath math="\frac{1}{f(2)}" />. The <InlineMath math="-1" /> in <InlineMath math="f^{-1}" /> **isn't a negative power**, so the inverse isn't the reciprocal.
-- <InlineMath math="\frac{3}{2}" /> is <InlineMath math="f(2)=\frac{5\cdot2+5}{2\cdot2+6}" />. It feeds <InlineMath math="2" /> in as an input, but <InlineMath math="2" /> is supposed to be the output.
+- <InlineMath math="\frac{3}{2}" /> is the value <InlineMath math="f(2)" />. It feeds <InlineMath math="2" /> in as an input, but <InlineMath math="2" /> is supposed to be the output.
 - <InlineMath math="4" /> stops at the value of <InlineMath math="x" /> and forgets that the input of <InlineMath math="f" /> is <InlineMath math="2x-1" />.
-- <InlineMath math="9" /> comes from a sign slip when changing variables, <InlineMath math="x=\frac{t-1}{2}" />. From <InlineMath math="t=2x-1" /> you get <InlineMath math="x=\frac{t+1}{2}" />.
+- <InlineMath math="9" /> comes from a sign slip when changing variables, writing <InlineMath math="x" /> as <InlineMath math="t-1" /> divided by <InlineMath math="2" />. From <InlineMath math="t=2x-1" /> you get <InlineMath math="t+1" /> divided by <InlineMath math="2" />.
+
+# Answer
+
+**The value of <InlineMath math="f^{-1}(2)" /> is <InlineMath math="7" />**, because <InlineMath math="x=4" /> makes the output <InlineMath math="2" /> and the matching input is the value of <InlineMath math="2x-1" /> at <InlineMath math="x=4" />.

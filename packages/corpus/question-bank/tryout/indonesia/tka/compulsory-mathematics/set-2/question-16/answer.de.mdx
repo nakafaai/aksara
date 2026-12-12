@@ -1,8 +1,22 @@
-Gesucht ist die kleinste Anzahl Ventilatoren. Drei Bedingungen gelten gleichzeitig: Alle Ventilatoren **zusammen müssen das ganze Luftvolumen innerhalb von <InlineMath math="2" /> Minuten bewegen**, die Anzahl ist eine ganze Zahl, und beide Stirnwände bekommen gleich viele Ventilatoren.
+# Gegeben
 
-# Das Luftvolumen
+Das Gewächshaus steht auf einer Fläche von <InlineMath math="12\text{ m}\times7\text{ m}" /> mit <InlineMath math="1{,}5\text{ m}" /> hohen Backsteinmauern und einem halbzylindrischen Dach von <InlineMath math="7\text{ m}" /> Durchmesser und <InlineMath math="12\text{ m}" /> Länge. Ein Ventilator bewegt <InlineMath math="1{.}200\text{ m}^3" /> Luft pro Stunde, und <InlineMath math="\pi" /> wird durch <InlineMath math="\tfrac{22}{7}" /> angenähert.
 
-Der Luftraum besteht aus zwei übereinanderliegenden Teilen. Unten liegt ein Quader so hoch wie die Mauern. Oben liegt ein **halber Zylinder** mit dem halben Durchmesser als Radius, <InlineMath math="r=\frac{7}{2}=3{,}5\text{ m}" />, und der Länge <InlineMath math="12\text{ m}" />.
+**Die Ventilatoren müssen die ganze Luft mindestens einmal alle <InlineMath math="2" /> Minuten austauschen**, mit gleich vielen Ventilatoren an beiden Stirnwänden.
+
+# Gesucht
+
+Die kleinste Anzahl Ventilatoren, die installiert werden muss.
+
+# Lösung
+
+> Wenn ein Quotient keine ganze Zahl ist und das Ergebnis sich auch gleichmäßig aufteilen muss, rundest du zuerst auf und gehst dann weiter nach oben, bis die Aufteilung klappt.
+
+Hier gelten drei Bedingungen gleichzeitig. **Alle Ventilatoren zusammen müssen das ganze Luftvolumen innerhalb von <InlineMath math="2" /> Minuten bewegen**, die Anzahl ist eine ganze Zahl, und beide Stirnwände bekommen gleich viele Ventilatoren. Bestimme zuerst das Volumen, dann die Leistung eines Ventilators, und wende erst danach beide Rundungsbedingungen an.
+
+## Das Luftvolumen
+
+Der Luftraum besteht aus zwei übereinanderliegenden Teilen. Unten liegt ein Quader so hoch wie die Mauern. Oben liegt ein **halber Zylinder** mit dem halben Durchmesser als Radius, also <InlineMath math="3{,}5\text{ m}" />, und der Länge <InlineMath math="12\text{ m}" />.
 
 <BlockMath math="\begin{aligned}
 V_{\text{Quader}}&=12\cdot7\cdot1{,}5=126\text{ m}^3 \\
@@ -41,13 +55,15 @@ Der Querschnitt am Ende zeigt beide Teile des Luftraums. **Das Rechteck unten wi
   }}
 />
 
-# Die Luft eines Ventilators
+Der Luftraum umfasst insgesamt <InlineMath math="357\text{ m}^3" />, und fast zwei Drittel davon liegen unter dem gewölbten Dach. **Der Quader unten zählt trotzdem mit, denn auch der Raum in Mauerhöhe ist voller Luft**.
+
+## Die Luft eines Ventilators
 
 Der Luftstrom ist pro Stunde angegeben, die Bedingung aber pro <InlineMath math="2" /> Minuten. Bring zuerst die Einheiten zusammen. Eine Stunde hat <InlineMath math="60" /> Minuten, also sind **<InlineMath math="2" /> Minuten genau <InlineMath math="\frac{1}{30}" /> Stunde**.
 
 <BlockMath math="\frac{1{.}200\text{ m}^3}{30}=40\text{ m}^3\text{ alle }2\text{ Minuten}" />
 
-# Die Anzahl der Ventilatoren
+## Die Anzahl der Ventilatoren
 
 Mit <InlineMath math="n" /> Ventilatoren werden in <InlineMath math="2" /> Minuten <InlineMath math="40n" /> Kubikmeter bewegt. Das müssen mindestens <InlineMath math="357" /> sein.
 
@@ -60,11 +76,13 @@ Die kleinste passende ganze Zahl ist <InlineMath math="9" />. Die Ventilatoren w
 
 Kontrolle: <InlineMath math="10" /> Ventilatoren bewegen in <InlineMath math="2" /> Minuten <InlineMath math="400\text{ m}^3" />, genug für <InlineMath math="357\text{ m}^3" />. Die nächstkleinere gerade Zahl, <InlineMath math="8" /> Ventilatoren, bewegt nur <InlineMath math="320\text{ m}^3" />.
 
-# Warum die anderen Antworten falsch sind
+## Fallen beim Runden und Aufteilen der Ventilatoren
 
 - <InlineMath math="9" /> Ventilatoren reichen zwar für das Volumen, aber <InlineMath math="9" /> **lässt sich nicht gleichmäßig** auf zwei Stirnwände verteilen.
 - <InlineMath math="8" /> Ventilatoren entstehen, wenn du <InlineMath math="8{,}925" /> abrundest. Schon ein kleiner Mangel bedeutet, dass die Luft nicht in <InlineMath math="2" /> Minuten ausgetauscht wird, also musst du aufrunden.
 - <InlineMath math="6" /> Ventilatoren entstehen, wenn du nur das Dachvolumen <InlineMath math="231\text{ m}^3" /> zählst. Der Raum zwischen den Mauern enthält ebenfalls Luft.
 - <InlineMath math="5" /> ist die Anzahl an **einer** Stirnwand, nicht die Gesamtzahl.
 
-Mindestens zu installieren sind also <InlineMath math="10" /> Ventilatoren.
+# Antwort
+
+**Die kleinste Anzahl beträgt <InlineMath math="10" /> Ventilatoren**, also <InlineMath math="5" /> an jeder Stirnwand, die zusammen alle <InlineMath math="2" /> Minuten <InlineMath math="400\text{ m}^3" /> bewegen.

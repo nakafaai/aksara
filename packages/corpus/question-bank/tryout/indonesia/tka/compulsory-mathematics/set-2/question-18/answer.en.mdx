@@ -1,6 +1,20 @@
-The question asks for the greatest box height. The key sentence is **each box's ribbon must be one unbroken piece from one roll**. A leftover at the end of a roll that's too short for a box can't be used, so you can't just share out the total <InlineMath math="8\text{ m}" /> of ribbon evenly.
+# Given
 
-# Ribbon for one box
+Six identical boxes have a <InlineMath math="20\text{ cm}\times10\text{ cm}" /> base and height <InlineMath math="t" /> cm, with <InlineMath math="t" /> a whole number. Each box is wrapped once lengthwise and once widthwise, plus <InlineMath math="15\text{ cm}" /> for the bow.
+
+The ribbon comes on two rolls, <InlineMath math="5\text{ m}" /> and <InlineMath math="3\text{ m}" />, and **each box's ribbon must be one unbroken piece from one roll**.
+
+# Asked
+
+The greatest value of <InlineMath math="t" /> that lets all six boxes be decorated.
+
+# Solution
+
+> When pieces can't be joined, the leftover at the end of a roll can go to waste, so count the whole pieces from each roll, not the total length.
+
+The key is the one unbroken piece rule. **A leftover at the end of a roll that's too short for a box can't be used**, so you can't just share out the total <InlineMath math="8\text{ m}" /> of ribbon evenly. Write the ribbon length for one box first, then find the greatest length that still gives six pieces.
+
+## Ribbon for one box
 
 The band running lengthwise goes over the lid (<InlineMath math="20" />), down one upright side (<InlineMath math="t" />), under the base (<InlineMath math="20" />) and up the opposite side (<InlineMath math="t" />). The band running widthwise is the same with <InlineMath math="10" />. So the height gets used **four times**.
 
@@ -12,13 +26,13 @@ p&=40+20+4t+15=75+4t
 
 Here <InlineMath math="p" /> is the length of one piece in cm.
 
-# Pieces from each roll
+## Pieces from each roll
 
 The <InlineMath math="500\text{ cm}" /> roll gives at most <InlineMath math="\lfloor 500/p\rfloor" /> pieces, and the <InlineMath math="300\text{ cm}" /> roll at most <InlineMath math="\lfloor 300/p\rfloor" />. **Together they need to give at least** <InlineMath math="6" />. Try the possible splits.
 
 | Limit on <InlineMath math="p" /> | <InlineMath math="5\text{ m}" /> roll | <InlineMath math="3\text{ m}" /> roll | Total pieces |
 | :---: | :---: | :---: | :---: |
-| <InlineMath math="p\le125" /> | <InlineMath math="4" /> | <InlineMath math="2" /> | <InlineMath math="6" /> |
+| <InlineMath math="100<p\le125" /> | <InlineMath math="4" /> | <InlineMath math="2" /> | <InlineMath math="6" /> |
 | <InlineMath math="125<p\le150" /> | <InlineMath math="3" /> | <InlineMath math="2" /> | <InlineMath math="5" /> |
 
 Draw the total number of pieces as a function of the length of one piece <InlineMath math="p" />. **The total drops from <InlineMath math="6" /> to <InlineMath math="5" /> right after <InlineMath math="p=125" />**, so a box <InlineMath math="12\text{ cm}" /> tall still fits and a box <InlineMath math="13\text{ cm}" /> tall does not.
@@ -60,7 +74,7 @@ Draw the total number of pieces as a function of the length of one piece <Inline
 
 Once <InlineMath math="p" /> goes past <InlineMath math="125" />, the long roll gives only <InlineMath math="3" /> pieces and the short one <InlineMath math="2" />, fewer than <InlineMath math="6" />. So the condition is **<InlineMath math="p\le125\text{ cm}" />**.
 
-# The greatest height
+## The greatest height
 
 Now put <InlineMath math="p=75+4t" /> into that condition and solve for <InlineMath math="t" />.
 
@@ -79,11 +93,13 @@ t=13&:\ p=127,\quad 4\cdot127=508>500
 
 For <InlineMath math="t=13" />, the <InlineMath math="5\text{ m}" /> roll gives only <InlineMath math="3" /> pieces, so there are just <InlineMath math="5" /> pieces in total.
 
-# Why the other options are wrong
+## Traps with total ribbon and the height wraps
 
 - <InlineMath math="25\text{ cm}" /> counts the height only twice, <InlineMath math="75+2t\le125" />. Each band has two upright sides, so the total is <InlineMath math="4t" />.
 - <InlineMath math="16\text{ cm}" /> forgets the <InlineMath math="15\text{ cm}" /> for the bow, giving <InlineMath math="60+4t\le125" />.
 - <InlineMath math="14\text{ cm}" /> adds the rolls up to <InlineMath math="800\text{ cm}" /> and shares that among <InlineMath math="6" /> boxes. At <InlineMath math="t=14" /> one piece is <InlineMath math="131\text{ cm}" />, and **the two rolls give only <InlineMath math="3+2=5" /> whole pieces**.
 - <InlineMath math="6\text{ cm}" /> splits the boxes evenly, three from each roll. Then the <InlineMath math="3\text{ m}" /> roll forces <InlineMath math="p\le100" />, even though the long roll can give four pieces.
 
-So the greatest value of <InlineMath math="t" /> is <InlineMath math="12\text{ cm}" />.
+# Answer
+
+**The greatest value of <InlineMath math="t" /> is <InlineMath math="12\text{ cm}" />**, because a <InlineMath math="123\text{ cm}" /> piece still gives four pieces from the <InlineMath math="5\text{ m}" /> roll and two from the <InlineMath math="3\text{ m}" /> roll.

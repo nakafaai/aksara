@@ -1,6 +1,20 @@
-# Tenaga yang keluar dan masuk dalam sehari
+# Diberi
 
-Soalan ini meminta jumlah bil Oktober dan bil November. Dua peraturan menentukan jawapannya: tenaga yang diambil daripada grid dan tenaga yang dihantar ke grid dikira **hari demi hari**, dan kredit eksport dihadkan **dalam setiap bulan secara berasingan**.
+Panel menjana <InlineMath math="14\text{ kWh}" /> pada hari cerah dan <InlineMath math="2\text{ kWh}" /> pada hari mendung, manakala penggunaan siang dan penggunaan malam masing-masing <InlineMath math="4\text{ kWh}" />. Oktober ada <InlineMath math="29" /> hari cerah dan <InlineMath math="2" /> hari mendung, manakala November ada <InlineMath math="15" /> hari cerah dan <InlineMath math="15" /> hari mendung.
+
+Bil bulanan ialah caj tetap <InlineMath math="\text{Rp}30{,}000" /> ditambah import <InlineMath math="\text{Rp}1{,}500" /> setiap kWh, ditolak kredit eksport <InlineMath math="\text{Rp}800" /> setiap kWh. **Kredit hanya mengurangkan kos import dalam bulan yang sama**, dan lebihannya hangus.
+
+# Ditanya
+
+Jumlah bil elektrik bagi bulan Oktober dan bulan November.
+
+# Penyelesaian
+
+> Had kredit setiap bulan membuatkan bil tidak pernah turun di bawah caj tetap, jadi lebihan daripada bulan yang sangat cerah tidak dapat membantu bulan yang mendung.
+
+Bayangkan meter sebagai buku tunai harian. Catatan masuk dan keluar setiap hari berdiri sendiri, dan pada setiap akhir bulan buku itu ditutup tanpa baki yang dibawa ke bulan berikutnya. **Kira satu hari dahulu, kemudian satu bulan, barulah jumlahkan kedua-dua bil**.
+
+## Tenaga yang keluar dan masuk dalam sehari
 
 Mulakan dengan satu hari. Elektrik daripada panel pada waktu siang digunakan dahulu untuk penggunaan siang sebanyak <InlineMath math="4\text{ kWh}" />. Bakinya dieksport. Jika panel tidak cukup, kekurangannya diambil daripada grid. Penggunaan malam sebanyak <InlineMath math="4\text{ kWh}" /> sentiasa diambil daripada grid.
 
@@ -9,9 +23,9 @@ Mulakan dengan satu hari. Elektrik daripada panel pada waktu siang digunakan dah
 | Cerah | <InlineMath math="14-4=10\text{ kWh}" /> | <InlineMath math="4\text{ kWh}" /> (malam) |
 | Mendung | <InlineMath math="0\text{ kWh}" /> | <InlineMath math="(4-2)+4=6\text{ kWh}" /> |
 
-Pada hari mendung, panel hanya menghasilkan <InlineMath math="2\text{ kWh}" />, jadi penggunaan siang masih kurang <InlineMath math="2\text{ kWh}" />. Kekurangan itu juga diambil daripada grid.
+Pada hari mendung, panel hanya menghasilkan <InlineMath math="2\text{ kWh}" />, jadi penggunaan siang masih kurang <InlineMath math="2\text{ kWh}" />. **Kekurangan itu juga diambil daripada grid**, jadi satu hari mendung mengambil <InlineMath math="6\text{ kWh}" />.
 
-# Bil Oktober
+## Bil Oktober
 
 Oktober mempunyai <InlineMath math="29" /> hari cerah dan <InlineMath math="2" /> hari mendung. Kira tenaga sebulan, kemudian kos tenaga yang diambil serta kreditnya.
 
@@ -24,7 +38,7 @@ Oktober mempunyai <InlineMath math="29" /> hari cerah dan <InlineMath math="2" /
 
 Kreditnya lebih besar daripada kos import. Mengikut peraturan, **bil Oktober hanyalah caj tetap**, iaitu <InlineMath math="\text{Rp}30{,}000" />. Lebihan kredit sebanyak <InlineMath math="\text{Rp}40{,}000" /> hangus dan tidak boleh digunakan pada bulan November.
 
-# Bil November
+## Bil November
 
 November mempunyai <InlineMath math="15" /> hari cerah dan <InlineMath math="15" /> hari mendung, jadi kira tenaga dan bilnya dengan cara yang sama seperti bulan Oktober.
 
@@ -56,11 +70,15 @@ Jumlahnya ialah
 
 <BlockMath math="30{,}000+135{,}000=165{,}000" />
 
-Jadi, jumlah bil bagi bulan Oktober dan November ialah <InlineMath math="\text{Rp}165{,}000" />.
+## Perangkap menggabungkan hari dan membawa kredit
 
-# Mengapa pilihan lain salah
+Setiap pilihan yang salah datang daripada satu peraturan pencatatan yang terlepas pandang.
 
 - <InlineMath math="\text{Rp}144{,}000" /> terhasil jika kamu menjumlahkan pengeluaran dan penggunaan sebulan dahulu. Cara itu menganggap lebihan hari cerah boleh menampung kekurangan hari mendung, sedangkan **tenaga keluar dan masuk direkodkan setiap hari**.
 - <InlineMath math="\text{Rp}135{,}000" /> menjadikan bil Oktober <InlineMath math="\text{Rp}0" />. Kredit hanya mengurangkan kos import, bukan caj tetap.
 - <InlineMath math="\text{Rp}125{,}000" /> membawa lebihan kredit Oktober sebanyak <InlineMath math="\text{Rp}40{,}000" /> ke bulan November. Peraturan menyatakan lebihan itu hangus.
 - <InlineMath math="\text{Rp}120{,}000" /> terlupa bahawa hari mendung juga mengambil <InlineMath math="2\text{ kWh}" /> daripada grid untuk penggunaan siang, jadi setiap hari mendung dikira dengan <InlineMath math="4\text{ kWh}" /> sahaja.
+
+# Jawapan
+
+**Jumlah bil Oktober dan November ialah <InlineMath math="\text{Rp}165{,}000" />**, iaitu <InlineMath math="\text{Rp}30{,}000" /> bagi Oktober yang kreditnya berlebihan dan <InlineMath math="\text{Rp}135{,}000" /> bagi November.

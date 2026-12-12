@@ -1,8 +1,22 @@
-# Energi September
+# Diketahui
 
-Soal ini menanyakan harga ekspor paling kecil yang membuat tagihan September turun sampai biaya tetap saja. Artinya, **kredit ekspor harus menutup seluruh biaya energi impor**. Kredit tidak bisa mengurangi biaya tetap, jadi biaya tetap tidak ikut ditutup.
+Harga ekspor diubah menjadi <InlineMath math="\text{Rp}b" /> per kWh, sedangkan aturan lain tetap. September punya <InlineMath math="20" /> hari cerah dan <InlineMath math="10" /> hari mendung. Panel menghasilkan <InlineMath math="14\text{ kWh}" /> saat cerah dan <InlineMath math="2\text{ kWh}" /> saat mendung, dengan pemakaian siang dan malam masing-masing <InlineMath math="4\text{ kWh}" />.
 
-Hitung dulu energinya per hari, karena impor dan ekspor tercatat setiap hari. Hari cerah mengekspor <InlineMath math="14-4=10\text{ kWh}" /> dan mengimpor <InlineMath math="4\text{ kWh}" /> untuk malam. Hari mendung tidak mengekspor apa pun dan mengimpor <InlineMath math="(4-2)+4=6\text{ kWh}" />, karena pemakaian siangnya masih kurang <InlineMath math="2\text{ kWh}" />.
+Biaya tetapnya <InlineMath math="\text{Rp}30{.}000" /> dan impor dihargai <InlineMath math="\text{Rp}1{.}500" /> per kWh. **Kredit hanya mengurangi biaya impor pada bulan yang sama**.
+
+# Ditanyakan
+
+Nilai <InlineMath math="b" /> paling kecil agar tagihan September hanya sebesar biaya tetap.
+
+# Penyelesaian
+
+> Tagihan berhenti turun begitu kredit menutup biaya impor, jadi harga ekspor terkecil adalah titik saat kredit tepat sama dengan biaya impor.
+
+Bayangkan kredit ekspor sebagai air yang mengisi ember biaya impor. Biaya tetap berada di ember lain yang tidak bisa diisi kredit, jadi air hanya perlu memenuhi ember impor. **Cari harga ekspor yang membuat kredit September tepat memenuhi ember impor itu**.
+
+## Energi September
+
+Hitung dulu energinya per hari, karena impor dan ekspor tercatat setiap hari. Hari cerah mengekspor sisa siang <InlineMath math="10\text{ kWh}" /> dan mengimpor <InlineMath math="4\text{ kWh}" /> untuk malam. **Hari mendung tidak mengekspor apa pun dan mengimpor <InlineMath math="6\text{ kWh}" />**, yaitu kekurangan siang <InlineMath math="2\text{ kWh}" /> ditambah pemakaian malam <InlineMath math="4\text{ kWh}" />.
 
 September punya <InlineMath math="20" /> hari cerah dan <InlineMath math="10" /> hari mendung:
 
@@ -12,7 +26,7 @@ September punya <InlineMath math="20" /> hari cerah dan <InlineMath math="10" />
 \text{biaya impor}&=140\cdot1{.}500=210{.}000
 \end{aligned}" />
 
-# Syarat tagihan sama dengan biaya tetap
+## Syarat tagihan sama dengan biaya tetap
 
 Dengan harga ekspor <InlineMath math="\text{Rp}b" />, kreditnya <InlineMath math="200b" /> rupiah. Tagihan tinggal biaya tetap tepat saat kredit **paling sedikit sama dengan** biaya impor. Kalau kredit lebih besar, kelebihannya hangus dan tagihan tidak turun lagi.
 
@@ -25,9 +39,9 @@ Gambar tagihan September sebagai fungsi harga ekspor <InlineMath math="b" />. **
 
 <MathVisual
   title={<>Tagihan September menurut harga ekspor</>}
-  description={<>Sumbu mendatar adalah harga ekspor <InlineMath math="b" /> dalam rupiah per kWh, sumbu tegak adalah tagihan September dalam ribu rupiah. Untuk <InlineMath math="b\le1{.}050" /> tagihannya <InlineMath math="30+210-0{,}2b" /> ribu rupiah dan turun lurus. Grafik menyentuh biaya tetap <InlineMath math="30" /> di <InlineMath math="b=1{.}050" /> dan mendatar sesudahnya. Pada harga sekarang <InlineMath math="b=800" />, tagihannya <InlineMath math="80" /> ribu rupiah.</>}
+  description={<>Sumbu mendatar adalah harga ekspor <InlineMath math="b" /> dalam rupiah per kWh, sumbu tegak adalah tagihan September dalam rupiah. Untuk <InlineMath math="b\le1{.}050" /> tagihannya <InlineMath math="240{.}000-200b" /> rupiah dan turun lurus. Grafik menyentuh biaya tetap <InlineMath math="30{.}000" /> di <InlineMath math="b=1{.}050" /> dan mendatar sesudahnya. Pada harga sekarang <InlineMath math="b=800" />, tagihannya <InlineMath math="80{.}000" /> rupiah.</>}
   labels={{
-    corner: <InlineMath math="(1{.}050,\ 30)" />,
+    corner: <InlineMath math="(1{.}050,\ 30{.}000)" />,
     now: <>sekarang: <InlineMath math="b=800" /></>,
     fixed: <>biaya tetap</>,
   }}
@@ -36,30 +50,37 @@ Gambar tagihan September sebagai fungsi harga ekspor <InlineMath math="b" />. **
     frame: {
       kind: "cartesian",
       x: { min: -60, max: 1460 },
-      y: { min: -15, max: 265 },
+      y: { min: -15000, max: 265000 },
     },
     view: { kind: "fit", padding: 0.1 },
     objects: [
-      { id: "falling", kind: "function", appearance: "primary", formula: "240 - 0.2x", domain: { min: 0, max: 1050 } },
-      { id: "fixed", kind: "function", appearance: "answer", formula: "30", domain: { min: 1050, max: 1400 } },
-      { id: "corner", kind: "point", appearance: "answer", at: { x: 1050, y: 30 } },
-      { id: "now", kind: "point", appearance: "secondary", at: { x: 800, y: 80 } },
+      { id: "falling", kind: "function", appearance: "primary", formula: "240000 - 200x", domain: { min: 0, max: 1050 } },
+      { id: "fixed", kind: "function", appearance: "answer", formula: "30000", domain: { min: 1050, max: 1400 } },
+      { id: "corner", kind: "point", appearance: "answer", at: { x: 1050, y: 30000 } },
+      { id: "now", kind: "point", appearance: "secondary", at: { x: 800, y: 80000 } },
     ],
     labels: [
-      { key: "corner", objectId: "corner", at: { x: 1050, y: 30 }, placement: "below" },
-      { key: "now", objectId: "now", at: { x: 800, y: 80 }, placement: "above-right" },
-      { key: "fixed", objectId: "fixed", at: { x: 1300, y: 30 }, placement: "above" },
+      { key: "corner", objectId: "corner", at: { x: 1050, y: 30000 }, placement: "below" },
+      { key: "now", objectId: "now", at: { x: 800, y: 80000 }, placement: "above-right" },
+      { key: "fixed", objectId: "fixed", at: { x: 1300, y: 30000 }, placement: "above" },
     ],
   }}
 />
 
-Cek dengan <InlineMath math="b=1{.}050" />: kreditnya <InlineMath math="200\cdot1{.}050=210{.}000" />, sama persis dengan biaya impor, jadi tagihannya <InlineMath math="\text{Rp}30{.}000" />. Dengan harga sekarang <InlineMath math="\text{Rp}800" />, tagihannya masih <InlineMath math="30{.}000+210{.}000-160{.}000=80{.}000" />.
+Cek dengan <InlineMath math="b=1{.}050" />. Kreditnya sama persis dengan biaya impor, jadi tagihannya hanya biaya tetap. **Dengan harga sekarang <InlineMath math="\text{Rp}800" />, tagihannya masih <InlineMath math="\text{Rp}80{.}000" />**.
 
-Jadi, nilai <InlineMath math="b" /> paling kecil adalah <InlineMath math="\text{Rp}1{.}050" /> per kWh.
+<BlockMath math="\begin{aligned}
+200\cdot1{.}050&=210{.}000 \\
+30{.}000+210{.}000-200\cdot800&=80{.}000
+\end{aligned}" />
 
-# Kenapa pilihan lain salah
+## Jebakan dalam menghitung biaya yang harus ditutup
 
 - <InlineMath math="\text{Rp}600" /> hanya mengecek satu hari cerah: <InlineMath math="10b\ge4\cdot1{.}500" />. **Hari mendung juga punya biaya impor** yang harus ditutup.
 - <InlineMath math="\text{Rp}900" /> lupa bahwa hari mendung mengimpor kekurangan siang <InlineMath math="2\text{ kWh}" />, sehingga impornya dihitung <InlineMath math="30\cdot4=120\text{ kWh}" />.
 - <InlineMath math="\text{Rp}1{.}000" /> menjumlahkan produksi sebulan dulu (<InlineMath math="300\text{ kWh}" />) lalu menganggap ekspornya <InlineMath math="300-120=180\text{ kWh}" />. Padahal kelebihan hari cerah tidak bisa menutup kekurangan hari mendung.
 - <InlineMath math="\text{Rp}1{.}200" /> membuat kredit menutup biaya tetap juga: <InlineMath math="200b\ge240{.}000" />. Aturannya bilang kredit hanya mengurangi biaya energi impor.
+
+# Jawaban
+
+**Nilai <InlineMath math="b" /> paling kecil adalah <InlineMath math="\text{Rp}1{.}050" /> per kWh**, karena pada harga itu kredit dari <InlineMath math="200\text{ kWh}" /> ekspor tepat menutup biaya impor <InlineMath math="\text{Rp}210{.}000" />.

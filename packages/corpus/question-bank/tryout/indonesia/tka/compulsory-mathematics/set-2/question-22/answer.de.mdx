@@ -1,8 +1,24 @@
-Die Tabelle nennt nur fünf Werte pro Klasse, also passen sehr viele Datensätze dazu. Eine Aussage ist **nur dann sicher wahr, wenn sie für jeden dieser Datensätze gilt**. Um eine Aussage zu widerlegen, reicht ein einziger Datensatz, der zur Tabelle passt, die Aussage aber verletzt.
+# Gegeben
 
-# Wo die Quartile in den sortierten Daten liegen
+Klasse A hat <InlineMath math="31" /> Schüler mit Minimum <InlineMath math="40" />, <InlineMath math="Q_1=56" />, Median <InlineMath math="70" />, <InlineMath math="Q_3=82" /> und Maximum <InlineMath math="98" />. Klasse B hat <InlineMath math="27" /> Schüler mit Minimum <InlineMath math="50" />, <InlineMath math="Q_1=62" />, Median <InlineMath math="68" />, <InlineMath math="Q_3=76" /> und Maximum <InlineMath math="92" />. **Eine Aussage ist nur dann sicher wahr, wenn sie für jeden Datensatz gilt, der zur Tabelle passt**.
 
-Sortiere die Noten von Klasse A als <InlineMath math="a_1\le a_2\le\dots\le a_{31}" /> und die von Klasse B als <InlineMath math="b_1\le\dots\le b_{27}" />. In Klasse A ist der Median der <InlineMath math="16" />. Wert, mit je <InlineMath math="15" /> Werten links und rechts. Die Mitte von <InlineMath math="a_1" /> bis <InlineMath math="a_{15}" /> ist <InlineMath math="a_8" />, die Mitte von <InlineMath math="a_{17}" /> bis <InlineMath math="a_{31}" /> ist <InlineMath math="a_{24}" />. Klasse B funktioniert genauso.
+# Gesucht
+
+Alle Aussagen, die sicher wahr sind.
+
+# Lösung
+
+> Ein Quartil legt nur den Wert an einer Position fest, also dürfen andere Noten ihm gleichen, und eine Zählung von Noten darüber kann sich ändern.
+
+Die Tabelle nennt nur fünf Werte pro Klasse, also passen sehr viele Datensätze dazu. **Um eine Aussage zu bestätigen, musst du sie für alle Datensätze zeigen, zum Widerlegen reicht ein einziger passender Datensatz**.
+
+## Wo die Quartile in den sortierten Daten liegen
+
+Sortiere die Noten beider Klassen der Größe nach und **gib jeder Note eine Positionsnummer**.
+
+<BlockMath math="a_1\le a_2\le\dots\le a_{31},\qquad b_1\le b_2\le\dots\le b_{27}" />
+
+In Klasse A ist der Median der <InlineMath math="16" />. Wert, mit je <InlineMath math="15" /> Werten links und rechts. Die Mitte von <InlineMath math="a_1" /> bis <InlineMath math="a_{15}" /> ist <InlineMath math="a_8" />, die Mitte von <InlineMath math="a_{17}" /> bis <InlineMath math="a_{31}" /> ist <InlineMath math="a_{24}" />. Klasse B funktioniert genauso.
 
 <BlockMath math="\begin{aligned}
 \text{Klasse A}&:\ a_1=40,\quad a_8=56,\quad a_{16}=70,\quad a_{24}=82,\quad a_{31}=98 \\
@@ -11,9 +27,9 @@ Sortiere die Noten von Klasse A als <InlineMath math="a_1\le a_2\le\dots\le a_{3
 
 Weil die Daten sortiert sind, gilt: Ist <InlineMath math="a_k=v" />, dann ist **jeder Wert ab Position <InlineMath math="k" /> mindestens <InlineMath math="v" />**, und nur Werte vor Position <InlineMath math="k" /> können kleiner als <InlineMath math="v" /> sein. Andere Werte dürfen aber gleich <InlineMath math="v" /> sein, und genau solche gleichen Werte machen manche Anzahlen unsicher.
 
-# Jede Aussage prüfen
+## Fünf Aussagen über mögliche Daten
 
-**Richtig**. Erste Aussage: <InlineMath math="a_{24}=82" />, also sind <InlineMath math="a_{24},a_{25},\dots,a_{31}" /> alle mindestens <InlineMath math="82" />. Das sind <InlineMath math="31-24+1=8" /> Schüler, egal wie die übrigen Noten aussehen.
+**Richtig**. Erste Aussage: <InlineMath math="a_{24}=82" />, also sind <InlineMath math="a_{24},a_{25},\dots,a_{31}" /> alle mindestens <InlineMath math="82" />. Das sind <InlineMath math="8" /> Schüler, egal wie die übrigen Noten aussehen.
 
 **Falsch**. Zweite Aussage: Die Werte <InlineMath math="b_{15}" /> bis <InlineMath math="b_{27}" /> sind zwar <InlineMath math="13" /> Noten von mindestens <InlineMath math="68" />, aber einige können **genau <InlineMath math="68" />** sein statt mehr als <InlineMath math="68" />. Ein Datensatz für Klasse B, der zur Tabelle passt:
 
@@ -61,7 +77,7 @@ Zeichne diesen Beispieldatensatz als Treppe der sortierten Werte. **Die Position
   }}
 />
 
-Hier ist <InlineMath math="b_7=62" />, <InlineMath math="b_{14}=68" /> und <InlineMath math="b_{21}=76" />, wie in der Tabelle. Aber <InlineMath math="b_{15}=68" />, sodass nur <InlineMath math="5+1+5+1=12" /> Schüler mehr als <InlineMath math="68" /> haben.
+Hier ist <InlineMath math="b_7=62" />, <InlineMath math="b_{14}=68" /> und <InlineMath math="b_{21}=76" />, wie in der Tabelle. Aber <InlineMath math="b_{15}=68" />, sodass nur <InlineMath math="12" /> Schüler mehr als <InlineMath math="68" /> haben.
 
 **Richtig**. Dritte Aussage: <InlineMath math="b_{21}=76" />, also haben <InlineMath math="b_{21}" /> bis <InlineMath math="b_{27}" />, das sind <InlineMath math="7" /> Schüler, mindestens <InlineMath math="76" />.
 
@@ -71,6 +87,8 @@ Die Vorstellung, dass genau <InlineMath math="25\%" /> der Daten am oder über d
 
 **Richtig**. Vierte Aussage: In Klasse A haben die acht Schüler <InlineMath math="a_{24}" /> bis <InlineMath math="a_{31}" /> mindestens <InlineMath math="82" />, also mehr als <InlineMath math="76" />. In Klasse B ist <InlineMath math="b_{21}=76" />, also können nur <InlineMath math="b_{22}" /> bis <InlineMath math="b_{27}" /> über <InlineMath math="76" /> liegen, höchstens <InlineMath math="6" /> Schüler. Mindestens <InlineMath math="8" /> ist immer mehr als höchstens <InlineMath math="6" />.
 
-**Richtig**. Fünfte Aussage: <InlineMath math="a_8=56" /> und <InlineMath math="a_{24}=82" />, also liegen alle Werte von <InlineMath math="a_8" /> bis <InlineMath math="a_{24}" /> zwischen <InlineMath math="56" /> und <InlineMath math="82" /> einschließlich. Das sind <InlineMath math="24-8+1=17" /> Schüler.
+**Richtig**. Fünfte Aussage: <InlineMath math="a_8=56" /> und <InlineMath math="a_{24}=82" />, also liegen alle Werte von <InlineMath math="a_8" /> bis <InlineMath math="a_{24}" /> zwischen <InlineMath math="56" /> und <InlineMath math="82" /> einschließlich. Das sind <InlineMath math="17" /> Schüler.
 
-Sicher wahr sind also die erste, dritte, vierte und fünfte Aussage.
+# Antwort
+
+**Sicher wahr sind die erste, dritte, vierte und fünfte Aussage**. Die zweite kann scheitern, weil die <InlineMath math="15" />. Note in Klasse B genau <InlineMath math="68" /> sein darf.

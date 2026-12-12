@@ -1,6 +1,22 @@
-# The first statement
+# Given
 
-You can simplify <InlineMath math="\sqrt{9-4\sqrt{5}}" /> if <InlineMath math="9-4\sqrt{5}" /> turns out to be the square of something like <InlineMath math="p-q" />. Try <InlineMath math="p=\sqrt{5}" /> and <InlineMath math="q=2" />:
+The symbol <InlineMath math="\sqrt{a}" /> means **the non-negative square root** of <InlineMath math="a" />. Statement one is about the number <InlineMath math="\sqrt{9-4\sqrt{5}}+\sqrt{5}" />, and statement three is about the number <InlineMath math="\left(\sqrt{3}+\sqrt{12}\right)^{\frac{2}{3}}" />.
+
+Statement two is about pairs of integers <InlineMath math="(m,n)" />, each at least <InlineMath math="2" />, that make <InlineMath math="\left(2^m\right)^n" /> equal to <InlineMath math="2^{\left(m^n\right)}" />.
+
+# Asked
+
+Whether the first number is rational, whether there is exactly one pair <InlineMath math="(m,n)" />, and whether the third number is rational.
+
+# Solution
+
+> Roots and fractional powers only simplify through products, so first rewrite what sits under the root or inside the brackets as a single square or a single power.
+
+All three statements use the same tool: rewrite an expression until the root rules or the power rules can do their work. **In each statement, look first for the hidden perfect square or single power**, and only then decide whether the number is rational.
+
+## The first statement
+
+You can simplify <InlineMath math="\sqrt{9-4\sqrt{5}}" /> if <InlineMath math="9-4\sqrt{5}" /> turns out to be the square of a difference of two numbers. Try the difference <InlineMath math="\sqrt{5}-2" />.
 
 <BlockMath math="\left(\sqrt{5}-2\right)^2=5-4\sqrt{5}+4=9-4\sqrt{5}" />
 
@@ -10,7 +26,7 @@ Careful: <InlineMath math="\left(2-\sqrt{5}\right)^2" /> is also <InlineMath mat
 
 **False**. The result is <InlineMath math="2\sqrt{5}-2" />, and <InlineMath math="2\sqrt{5}" /> is irrational, so the result is irrational. If you use <InlineMath math="2-\sqrt{5}" />, which is actually negative, you get <InlineMath math="2" /> and think the statement is true.
 
-# The second statement
+## The second statement
 
 The power of a power rule gives <InlineMath math="\left(2^m\right)^n=2^{mn}" />. The right side is <InlineMath math="2^{\left(m^n\right)}" />, which is <InlineMath math="2" /> raised to the number <InlineMath math="m^n" />. Two powers of <InlineMath math="2" /> are equal only when their exponents are equal, so the condition is:
 
@@ -50,21 +66,34 @@ Draw both sides of the condition <InlineMath math="n=m^{n-1}" /> for <InlineMath
   }}
 />
 
-Now check every value of <InlineMath math="n" />. For <InlineMath math="n=2" /> the condition reads <InlineMath math="2=m" />, so the pair <InlineMath math="(2,2)" /> works. Check: <InlineMath math="\left(2^2\right)^2=16" /> and <InlineMath math="2^{\left(2^2\right)}=2^4=16" />.
+Now check every value of <InlineMath math="n" />. For <InlineMath math="n=2" /> the condition reads <InlineMath math="2=m" />, so the pair <InlineMath math="(2,2)" /> works, and **both sides really do equal <InlineMath math="16" />**.
 
-For <InlineMath math="n\ge3" />, the right side is smallest when <InlineMath math="m=2" />, giving <InlineMath math="2^{n-1}" />. But <InlineMath math="2^{n-1}" /> is already bigger than <InlineMath math="n" />: <InlineMath math="2^2=4>3" />, <InlineMath math="2^3=8>4" />, and each time <InlineMath math="n" /> goes up by one, the left side grows by only <InlineMath math="1" /> while <InlineMath math="2^{n-1}" /> doubles. So for <InlineMath math="n\ge3" /> **there's no other pair**.
+<BlockMath math="\left(2^2\right)^2=16,\qquad 2^{\left(2^2\right)}=2^4=16" />
+
+For <InlineMath math="n\ge3" />, the right side is smallest when <InlineMath math="m=2" />, giving <InlineMath math="2^{n-1}" />. But from <InlineMath math="n=3" /> on, <InlineMath math="2^{n-1}" /> is already bigger than <InlineMath math="n" />.
+
+<BlockMath math="2^2=4>3,\qquad 2^3=8>4,\qquad 2^4=16>5" />
+
+Each time <InlineMath math="n" /> goes up by one, the left side grows by only <InlineMath math="1" /> while <InlineMath math="2^{n-1}" /> doubles. So for <InlineMath math="n\ge3" /> **there's no other pair**.
 
 **True**. Only <InlineMath math="(m,n)=(2,2)" /> works. Thinking the two forms are never equal, or equal for many pairs, are both wrong.
 
-# The third statement
+## The third statement
 
-Simplify what's inside the brackets first. <InlineMath math="\sqrt{12}=\sqrt{4\cdot3}=2\sqrt{3}" />, so the inside can be written as a single power of <InlineMath math="3" />:
+Simplify what's inside the brackets first by pulling the square factor <InlineMath math="4" /> out of <InlineMath math="12" />. **The inside can then be written as a single power of <InlineMath math="3" />**.
 
 <BlockMath math="\begin{aligned}
+\sqrt{12}&=\sqrt{4\cdot3}=2\sqrt{3} \\
 \sqrt{3}+\sqrt{12}&=\sqrt{3}+2\sqrt{3}=3\sqrt{3}=3^{\frac{3}{2}} \\
 \left(3^{\frac{3}{2}}\right)^{\frac{2}{3}}&=3^{\frac{3}{2}\cdot\frac{2}{3}}=3^1=3
 \end{aligned}" />
 
-**True**. The result is <InlineMath math="3" />, a rational number. The trap is **spreading the power over each term**, as if <InlineMath math="(a+b)^{\frac{2}{3}}=a^{\frac{2}{3}}+b^{\frac{2}{3}}" />. That gives <InlineMath math="\sqrt[3]{3}+\sqrt[3]{12}" />, which is irrational, but the power rules don't work across a sum.
+**True**. The result is <InlineMath math="3" />, a rational number. The trap is **spreading the power over each term**, even though the two sides below are not equal in general.
 
-So the first statement is false, the second is true, and the third is true.
+<BlockMath math="(a+b)^{\frac{2}{3}}\ne a^{\frac{2}{3}}+b^{\frac{2}{3}}" />
+
+That mistaken route gives <InlineMath math="\sqrt[3]{3}+\sqrt[3]{12}" />, which is irrational, but the power rules don't work across a sum.
+
+# Answer
+
+**Statement one is False, two is True, and three is True**. The first number equals <InlineMath math="2\sqrt{5}-2" />, which is irrational, the only pair is <InlineMath math="(2,2)" />, and the third number equals <InlineMath math="3" />.

@@ -1,6 +1,22 @@
-Soal ini meminta semua nilai bulat <InlineMath math="x" /> yang memenuhi dua syarat sekaligus: **pencilan bagi kelas B, tetapi bukan pencilan bagi kelas A**. Setiap kelas punya batas pencilannya sendiri, dihitung dari jangkauan antarkuartil <InlineMath math="Q_3-Q_1" /> kelas itu. Perhatikan juga tanda ketidaksamaannya: pencilan harus **kurang dari** batas bawah atau **lebih dari** batas atas, jadi nilai yang tepat di batas bukan pencilan.
+# Diketahui
 
-# Batas pencilan kedua kelas
+Sebuah nilai disebut pencilan bagi suatu kelas jika berada di luar batas berikut, dengan tanda **kurang dari** dan **lebih dari** yang tegas.
+
+<BlockMath math="x<Q_1-1{,}5\,(Q_3-Q_1)\quad\text{atau}\quad x>Q_3+1{,}5\,(Q_3-Q_1)" />
+
+Kelas A punya <InlineMath math="Q_1=56" /> dan <InlineMath math="Q_3=82" />, sedangkan kelas B punya <InlineMath math="Q_1=62" /> dan <InlineMath math="Q_3=76" />. Nilai bulat <InlineMath math="x" /> dari <InlineMath math="0" /> sampai <InlineMath math="100" /> harus pencilan bagi kelas B tetapi bukan pencilan bagi kelas A.
+
+# Ditanyakan
+
+Semua nilai <InlineMath math="x" /> yang mungkin.
+
+# Penyelesaian
+
+> Tanda kurang dari yang tegas membuat nilai tepat di batas tidak termasuk pencilan, jadi ujung setiap rentang harus dicek satu per satu.
+
+Setiap kelas punya batas pencilannya sendiri, dihitung dari jangkauan antarkuartil kelas itu. **Cari batas kedua kelas, lalu ambil irisan antara daerah pencilan kelas B dan daerah bukan pencilan kelas A**. Perhatikan juga bahwa nilai yang tepat di batas bukan pencilan.
+
+## Batas pencilan kedua kelas
 
 Hitung jangkauan antarkuartil tiap kelas, **kalikan dengan <InlineMath math="1{,}5" />**, lalu kurangkan dari <InlineMath math="Q_1" /> dan tambahkan ke <InlineMath math="Q_3" />.
 
@@ -11,7 +27,7 @@ Hitung jangkauan antarkuartil tiap kelas, **kalikan dengan <InlineMath math="1{,
 &\quad\ \text{batas bawah }62-21=41,\quad\text{batas atas }76+21=97
 \end{aligned}" />
 
-# Nilai yang memenuhi kedua syarat
+## Nilai yang memenuhi kedua syarat
 
 Untuk kelas B, <InlineMath math="x" /> pencilan jika <InlineMath math="x<41" /> atau <InlineMath math="x>97" />. Dengan <InlineMath math="x" /> bulat dari <InlineMath math="0" /> sampai <InlineMath math="100" />, itu berarti <InlineMath math="0\le x\le40" /> atau <InlineMath math="98\le x\le100" />.
 
@@ -65,11 +81,13 @@ Tandai nilai <InlineMath math="0" /> sampai <InlineMath math="100" /> pada tiga 
 
 Cek batasnya: <InlineMath math="x=17" /> tidak kurang dari <InlineMath math="17" />, jadi bukan pencilan bagi A, sedangkan <InlineMath math="17<41" /> membuatnya pencilan bagi B. Nilai <InlineMath math="x=41" /> dan <InlineMath math="x=97" /> tepat di batas kelas B, jadi bukan pencilan bagi B.
 
-# Kenapa pilihan lain salah
+## Jebakan tanda batas dan peran kedua kelas
 
 - <InlineMath math="18\le x\le41" /> atau <InlineMath math="97\le x\le100" /> menganggap nilai yang tepat di batas ikut menjadi pencilan. Definisinya memakai **kurang dari** dan **lebih dari**, bukan "kurang dari atau sama dengan".
 - <InlineMath math="0\le x\le40" /> atau <InlineMath math="98\le x\le100" /> hanya memeriksa kelas B. Nilai <InlineMath math="0" /> sampai <InlineMath math="16" /> juga pencilan bagi kelas A, jadi harus dibuang.
 - <InlineMath math="30\le x\le47" /> atau <InlineMath math="91\le x\le100" /> lupa mengalikan jangkauan antarkuartil dengan <InlineMath math="1{,}5" />.
 - "Tidak ada nilai yang memenuhi" muncul kalau peran kedua kelas tertukar, yaitu mencari pencilan bagi A yang bukan pencilan bagi B. Setiap nilai di bawah <InlineMath math="17" /> juga di bawah <InlineMath math="41" />, jadi himpunan itu memang kosong, tetapi bukan itu yang ditanyakan.
 
-Jadi, semua nilai yang mungkin adalah <InlineMath math="17\le x\le40" /> atau <InlineMath math="98\le x\le100" />.
+# Jawaban
+
+**Semua nilai yang mungkin adalah <InlineMath math="17\le x\le40" /> atau <InlineMath math="98\le x\le100" />**, yaitu nilai yang berada di luar batas kelas B tetapi masih di dalam batas kelas A.
