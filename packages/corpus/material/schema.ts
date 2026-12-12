@@ -56,12 +56,25 @@ const LessonMaterialSectionSchema = Schema.Struct({
 });
 export type LessonMaterialSection = typeof LessonMaterialSectionSchema.Type;
 
+/**
+ * One section a lesson no longer has: the folder it lived in, the public route
+ * slugs it answered, and the live section of the lesson that continues its
+ * opening topic. Its old addresses move to that section for good, so the entry
+ * stays as long as the lesson does.
+ */
+const RetiredSectionSchema = Schema.Struct({
+  routeSlugs: localizedSourceMapSchema(PublicRouteSegmentSchema),
+  slug: MaterialSlugSchema,
+  successor: MaterialSlugSchema,
+});
+
 /** Complete authoring contract for one imported lesson material. */
 export const LessonMaterialSourceSchema = Schema.Struct({
   assetRoot: MaterialRouteSchema,
   domain: MaterialDomainSchema,
   key: MaterialKeySchema,
   kind: Schema.Literal("lesson"),
+  retired: Schema.optionalKey(Schema.Array(RetiredSectionSchema)),
   routeSlugs: localizedSourceMapSchema(PublicRouteSegmentSchema),
   sections: Schema.Array(LessonMaterialSectionSchema),
   slug: MaterialSlugSchema,

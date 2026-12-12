@@ -283,6 +283,61 @@ layer(NodeServices.layer)("material registry", (it) => {
     })
   );
 
+  it.effect(
+    "moves each retired section's old routes onto its successor and refuses one that collides or has no successor",
+    () =>
+      Effect.gen(function* () {
+        const source = lessonMaterialSource();
+        const retired = {
+          routeSlugs: { en: "old-concept", id: "konsep-lama" },
+          slug: "old-concept",
+          successor: "function-concept",
+        };
+        const entries = yield* decodeEmbeddedRegistry([
+          { ...source, retired: [retired] },
+        ]);
+        expect(
+          Arr.map(entries, ({ route }) => [route.appLocale, route.formerPaths])
+        ).toEqual([
+          [
+            "en",
+            [
+              "subjects/mathematics/function-composition-inverse-function/old-concept",
+            ],
+          ],
+          [
+            "id",
+            [
+              "materi/matematika/fungsi-komposisi-dan-fungsi-invers/konsep-lama",
+            ],
+          ],
+        ]);
+
+        const [collision, orphan] = yield* Effect.all([
+          rejectRegistry([
+            {
+              ...source,
+              retired: [{ ...retired, routeSlugs: { en: "function-concept" } }],
+            },
+          ]),
+          rejectRegistry([
+            { ...source, retired: [{ ...retired, successor: "missing" }] },
+          ]),
+        ]);
+        expect(collision).toMatchObject({
+          _tag: "MaterialRouteError",
+          appLocale: "en",
+          publicPath:
+            "subjects/mathematics/function-composition-inverse-function/function-concept",
+        });
+        expect(orphan).toMatchObject({
+          _tag: "MaterialSuccessorError",
+          retired: "old-concept",
+          successor: "missing",
+        });
+      })
+  );
+
   it.effect("allows an empty source catalog without inventing entries", () =>
     Effect.gen(function* () {
       expect(yield* decodeEmbeddedRegistry([])).toEqual([]);

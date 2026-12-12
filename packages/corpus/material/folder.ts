@@ -85,6 +85,32 @@ const listFolders = Effect.fn("AksaraCorpus.listMaterialFolders")(function* (
   return Arr.sort(folders, Order.String);
 });
 
+/**
+ * Strictly decodes the text of one typed data module of a material folder,
+ * without evaluating it, whichever revision the text comes from.
+ */
+const decodeMaterialModule = Effect.fn("AksaraCorpus.decodeMaterialModule")(
+  function* <S extends Schema.Top>(
+    folder: typeof CorpusSourcePathSchema.Type,
+    file: string,
+    source: string,
+    shape: ConstantModule,
+    schema: S
+  ) {
+    const failure = new MaterialFolderError({ folder, reason: "invalid" });
+    const literal = yield* readConstantModule(shape, {
+      fileName: `${folder}/${file}`,
+      source,
+    });
+    if (literal === undefined) {
+      return yield* failure;
+    }
+    return yield* Schema.decodeEffect(schema)(literal, {
+      onExcessProperty: "error",
+    }).pipe(Effect.mapError(() => failure));
+  }
+);
+
 /** Reads and strictly decodes one typed data module of a material folder. */
 const readMaterialModule = Effect.fn("AksaraCorpus.readMaterialModule")(
   function* <S extends Schema.Top>(
@@ -96,24 +122,50 @@ const readMaterialModule = Effect.fn("AksaraCorpus.readMaterialModule")(
   ) {
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    /** The typed refusal of this folder for one reason. */
-    const failure = (reason: typeof MaterialFolderReasonSchema.Type) =>
-      new MaterialFolderError({ folder, reason });
     const source = yield* fileSystem
       .readFileString(path.join(checkoutRoot, folder, file), "utf8")
-      .pipe(Effect.mapError(() => failure("missing")));
-    const literal = yield* readConstantModule(shape, {
-      fileName: `${folder}/${file}`,
-      source,
-    });
-    if (literal === undefined) {
-      return yield* failure("invalid");
-    }
-    return yield* Schema.decodeEffect(schema)(literal, {
-      onExcessProperty: "error",
-    }).pipe(Effect.mapError(() => failure("invalid")));
+      .pipe(
+        Effect.mapError(
+          () => new MaterialFolderError({ folder, reason: "missing" })
+        )
+      );
+    return yield* decodeMaterialModule(folder, file, source, shape, schema);
   }
 );
+
+/**
+ * Decodes the text of one lesson's `source.ts` from `folder`, such as the text
+ * an earlier revision held, without evaluating it.
+ */
+export function decodeLessonText(
+  folder: typeof CorpusSourcePathSchema.Type,
+  source: string
+) {
+  return decodeMaterialModule(
+    folder,
+    LESSON_FILE,
+    source,
+    LESSON_MODULE,
+    LessonModuleSchema
+  ).pipe(Effect.provide(TypeScriptParser.layer));
+}
+
+/**
+ * Decodes the text of one section's `section.ts` from `folder`, such as the
+ * text an earlier revision held, without evaluating it.
+ */
+export function decodeSectionText(
+  folder: typeof CorpusSourcePathSchema.Type,
+  source: string
+) {
+  return decodeMaterialModule(
+    folder,
+    SECTION_FILE,
+    source,
+    SECTION_MODULE,
+    LessonSectionModuleSchema
+  ).pipe(Effect.provide(TypeScriptParser.layer));
+}
 
 /**
  * Reads one lesson from its folder: its typed lesson module, which must name
