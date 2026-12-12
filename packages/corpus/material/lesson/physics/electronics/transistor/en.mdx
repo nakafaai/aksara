@@ -1,0 +1,163 @@
+export const metadata = {
+  title: "Transistors as Switches and Amplifiers",
+  description:
+    "Use current gain to link base and collector currents, build an automatic light switch with a potential divider, solve a bias circuit, and read logic gate truth tables.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Electronics",
+};
+
+## Small Current Controls Large
+
+A **transistor** is a three-terminal component, with an emitter, a base and a collector, in which a **tiny base current controls a much larger collector current**. The ratio is the current gain <InlineMath math="\beta" />:
+
+<BlockMath math="I_C = \beta I_B, \qquad I_E = I_B + I_C" />
+
+Picture a small tap that opens a big floodgate: one fingertip twist steers a whole river. The automatic lamp lab and the bias circuit lab further down use exactly this control.
+
+How does the collector current follow the base current? Change the current gain and the base current, and read both larger currents.
+
+<MathVisual
+  title={<>Collector Current against Base Current</>}
+  description={
+    <>
+      <InlineMath math="I_C = \beta I_B" /> with <InlineMath math="I_B" /> in
+      microamperes and <InlineMath math="I_C" /> in milliamperes. At{" "}
+      <InlineMath math="\beta = 100" /> and{" "}
+      <InlineMath math="50\ \mu\text{A}" />,{" "}
+      <InlineMath math="I_C = 5.0\text{ mA}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 100 }, y: { min: 0, max: 30 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "b", min: 50, max: 300, value: 100, step: 10, label: "b" },
+      { name: "c", min: 0, max: 100, value: 50, step: 5, label: "c" },
+    ],
+    objects: [
+      { id: "collector", kind: "function", appearance: "primary", formula: "b*x/1000", domain: { min: 0, max: 100 } },
+      { id: "now", kind: "marker", x: "c", y: "b*c/1000", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "collector-current", formula: "b*c/1000" },
+      { key: "emitter-current", formula: "b*c/1000 + c/1000" },
+    ],
+  }}
+  labels={{
+    b: <>Current gain <InlineMath math="\beta" /></>,
+    c: <>Base current <InlineMath math="I_B" /> in <InlineMath math="\mu\text{A}" /></>,
+    "collector-current": <>Collector current in <InlineMath math="\text{mA}" /></>,
+    "emitter-current": <>Emitter current in <InlineMath math="\text{mA}" /></>,
+  }}
+/>
+
+With <InlineMath math="\beta = 100" />, a base current of <InlineMath math="50\ \mu\text{A}" /> gives a collector current of <InlineMath math="5.0\text{ mA}" />. Watch the units: base currents sit in microamperes while collector currents sit in milliamperes. The emitter carries both, so **the emitter current is always the largest** of the three.
+
+This is how a transistor works as an **amplifier**: a small changing signal at the base, such as one from a microphone, becomes a large copy of itself in the collector circuit.
+
+## Automatic Light Switch
+
+A transistor can also act as a switch. Below about <InlineMath math="0.7\text{ V}" /> at the base, a silicon transistor stays off and no collector current flows. Above it, the transistor switches on and current flows through the collector load.
+
+A fixed resistor <InlineMath math="R" /> and a **light-dependent resistor** sit in series across the supply, a **potential divider** that sets the base voltage:
+
+<BlockMath math="V_B = \frac{R_{\text{LDR}}}{R + R_{\text{LDR}}} \, V" />
+
+The LDR's resistance climbs as the light fades. Predict which way to slide the light level so the lamp turns on, then try it.
+
+<TransistorSwitchLab
+  title={<>Automatic Lamp Controlled by a Transistor Switch</>}
+  description={
+    <>
+      A <InlineMath math="10\text{ k}\Omega" /> fixed resistor above an LDR sets
+      the base voltage of an <InlineMath math="npn" /> transistor on{" "}
+      <InlineMath math="6.0\text{ V}" />.
+    </>
+  }
+  labels={{
+    base: <>Base voltage</>,
+    ldr: <>LDR resistance</>,
+    light: <>Light level</>,
+    lightName: "Light level",
+    resistor: <>Fixed resistor <InlineMath math="R" /></>,
+    resistorName: "Fixed resistor",
+    switching: <>Switches on below</>,
+    viewLabel: "An automatic lamp switch circuit with a transistor",
+  }}
+  resistor={10}
+  supply={6}
+  threshold={0.7}
+/>
+
+In daylight the LDR has low resistance, so <InlineMath math="V_B" /> stays below <InlineMath math="0.7\text{ V}" /> and the lamp is off. As it gets dark, the LDR takes a larger share of the <InlineMath math="6.0\text{ V}" />. With <InlineMath math="R = 10\text{ k}\Omega" />, the base crosses <InlineMath math="0.7\text{ V}" /> once the LDR passes about <InlineMath math="1.3\text{ k}\Omega" />, and **the lamp switches on by itself**.
+
+> A potential divider with a light sensor in the lower branch raises the base voltage in darkness, so the transistor switches on automatically above its silicon threshold.
+
+## Solving a Bias Circuit
+
+When you have to find every current and voltage around a transistor, work through it in a fixed order: **base loop first**, then the gain, then the collector loop.
+
+Take a <InlineMath math="100\text{ k}\Omega" /> base resistor on <InlineMath math="4.7\text{ V}" />, a <InlineMath math="1.0\text{ k}\Omega" /> collector resistor on <InlineMath math="9.0\text{ V}" />, and <InlineMath math="\beta = 100" />. Change the base resistor in the lab and follow all three readings.
+
+<TransistorBiasLab
+  title={<>Currents and Voltages in a Biased Transistor Circuit</>}
+  description={
+    <>
+      A <InlineMath math="100\text{ k}\Omega" /> base resistor on{" "}
+      <InlineMath math="4.7\text{ V}" /> and a{" "}
+      <InlineMath math="1.0\text{ k}\Omega" /> collector resistor on{" "}
+      <InlineMath math="9.0\text{ V}" /> with <InlineMath math="\beta = 100" />.
+    </>
+  }
+  labels={{
+    base: <>Base resistor</>,
+    baseCurrent: <>Base current</>,
+    baseName: "Base resistor",
+    collectorCurrent: <>Collector current</>,
+    collectorEmitter: <>Collector-emitter voltage</>,
+    viewLabel: "A biased npn transistor circuit with two supplies",
+  }}
+  base={100}
+  baseSupply={4.7}
+  collector={1}
+  collectorSupply={9}
+  gain={100}
+  threshold={0.7}
+/>
+
+At the starting values, the base-emitter junction takes <InlineMath math="0.7\text{ V}" />, so the base resistor carries the rest:
+
+<MathContainer>
+<BlockMath math="I_B = \frac{4.7 - 0.7}{100\,000} = 40\ \mu\text{A}, \qquad I_C = 100 \times 40\ \mu\text{A} = 4.0\text{ mA}" />
+<BlockMath math="V_{CE} = 9.0 - (4.0 \times 10^{-3})(1000) = 5.0\text{ V}" />
+</MathContainer>
+
+Check the collector loop: <InlineMath math="4.0\text{ V}" /> across the resistor plus <InlineMath math="5.0\text{ V}" /> across the transistor gives back the <InlineMath math="9.0\text{ V}" /> supply. Forgetting to subtract the <InlineMath math="0.7\text{ V}" /> is the usual slip, and it makes every current too large.
+
+## Logic Gates from Switches
+
+The automatic lamp is a complete **electronic system**: an input sensor, a processor that decides, and an output device. When the processor only has to decide between on and off, we call the two states <InlineMath math="1" /> and <InlineMath math="0" />, and the switching circuits become **logic gates**.
+
+### Inverting a Signal
+
+Look at the lamp circuit as a gate. Light at the input means the lamp is off, and darkness means the lamp is on. A gate whose output is always the opposite of its input is a **NOT gate**, and a single transistor switch builds one.
+
+| Input | NOT output |
+| :---: | :---: |
+| <InlineMath math="0" /> | <InlineMath math="1" /> |
+| <InlineMath math="1" /> | <InlineMath math="0" /> |
+
+### Two Inputs at Once
+
+Gates with two inputs compare them. An **AND gate** gives <InlineMath math="1" /> only when both inputs are <InlineMath math="1" />, like a lamp that needs two switches in series. An **OR gate** gives <InlineMath math="1" /> when at least one input is <InlineMath math="1" />, like two switches in parallel.
+
+| Input A | Input B | AND | OR |
+| :---: | :---: | :---: | :---: |
+| <InlineMath math="0" /> | <InlineMath math="0" /> | <InlineMath math="0" /> | <InlineMath math="0" /> |
+| <InlineMath math="0" /> | <InlineMath math="1" /> | <InlineMath math="0" /> | <InlineMath math="1" /> |
+| <InlineMath math="1" /> | <InlineMath math="0" /> | <InlineMath math="0" /> | <InlineMath math="1" /> |
+| <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="1" /> |
+
+A NAND gate is an AND followed by a NOT, and a NOR gate is an OR followed by a NOT. An **integrated circuit** packs millions, even billions, of these transistor gates onto one small chip, which is how a phone processor makes its decisions.

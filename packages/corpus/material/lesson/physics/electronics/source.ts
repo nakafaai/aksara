@@ -11,7 +11,7 @@ const lesson: LessonModule = {
     de: "elektronik",
     ms: "elektronik",
   },
-  sections: ["diode-transistor"],
+  sections: ["electron", "diode", "transistor"],
   slug: "electronics",
   translations: {
     en: {
