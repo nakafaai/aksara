@@ -1,6 +1,24 @@
-# Count the rows from the truth table, then rewrite the circuit for NAND gates
+# Given
 
-The heater is on in the **four rows** where <InlineMath math="F = 1" />, and in one more row where <InlineMath math="T = W = 1" /> but <InlineMath math="F = 0" />: <InlineMath math="5" /> of the <InlineMath math="8" /> combinations.
+A greenhouse heater follows **the rule below**, where it is on when cold with the window shut, or whenever the frost alarm is on:
+
+<BlockMath math="H=(T\cdot W)+F" />
+
+The circuit may use only two-input NAND gates.
+
+# Asked
+
+The number of the eight combinations of <InlineMath math="T" />, <InlineMath math="W" /> and <InlineMath math="F" /> that switch the heater on, and the fewest NAND gates that make the circuit.
+
+# Solution
+
+A rule like "go out if it is sunny and you are free, or whenever a friend calls" has two routes to yes. **Either route is enough on its own**. The heater's rule works the same way, with the frost alarm as the friend who calls.
+
+> An OR of an AND becomes a NAND of two NAND outputs, so three gates do the whole job.
+
+## Counting the rows
+
+The frost alarm alone **switches the heater on in four rows**, and the cold, shut window adds one more. The bar chart below shows the heater for each combination, written in the order <InlineMath math="T" />, <InlineMath math="W" />, <InlineMath math="F" />. Read it from left to right.
 
 <Chart
   title={<>The Heater for Every Combination</>}
@@ -13,10 +31,24 @@ The heater is on in the **four rows** where <InlineMath math="F = 1" />, and in 
   description={<>Inputs are written in the order T, W, F. The heater is on in the four rows with the frost alarm on, and in one more row, when it is cold with the window shut.</>}
 />
 
-By De Morgan’s rule, <InlineMath math="H = \overline{\overline{T \cdot W} \cdot \overline{F}}" />. One NAND gate makes <InlineMath math="\overline{T \cdot W}" />, a second with both inputs joined makes <InlineMath math="\overline{F}" />, and a third NAND combines them. So **three** gates are enough.
+**Five of the eight bars stand at one**.
 
-# Why the other options are wrong
+## Building it from NAND gates
 
-- <InlineMath math="5" /> gates swaps each AND and OR for its NAND version separately, but the inverters between them **cancel**.
-- <InlineMath math="4" /> combinations counts only the frost rows and misses the **cold, shut** row.
-- <InlineMath math="2" /> gates leaves out the gate that **inverts** <InlineMath math="F" />.
+De Morgan's rule turns the OR into **a NAND of two inverted inputs**:
+
+<BlockMath math="H=(T\cdot W)+F=\overline{\overline{T\cdot W}\cdot\overline{F}}" />
+
+- The first NAND gate takes <InlineMath math="T" /> and <InlineMath math="W" /> and gives <InlineMath math="\overline{T\cdot W}" />.
+- The second has both inputs joined to <InlineMath math="F" /> and gives <InlineMath math="\overline{F}" />.
+- The third NAND takes those two outputs and gives <InlineMath math="H" />.
+
+## Answers that slip
+
+- <InlineMath math="5" /> gates swap each AND and OR for NAND versions separately, though **the inverters between them cancel**.
+- <InlineMath math="4" /> combinations count only the frost rows, though the cold, shut row also switches the heater on.
+- <InlineMath math="2" /> gates leave out the gate that inverts <InlineMath math="F" />, though the last NAND needs <InlineMath math="\overline{F}" />.
+
+# Answer
+
+**The heater is on for <InlineMath math="5" /> of the combinations, and <InlineMath math="3" /> NAND gates make the circuit**.

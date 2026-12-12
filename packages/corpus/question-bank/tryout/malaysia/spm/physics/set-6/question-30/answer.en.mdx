@@ -1,25 +1,59 @@
-# In series both the electromotive forces and the internal resistances add, in parallel only the resistance is shared
+# Given
 
-In series the cells give <InlineMath math="4.5" /> V with <InlineMath math="1.5\,\Omega" /> inside, so <InlineMath math="I = 4.5 \div 3.5 = 1.29" /> A and the lamp takes <InlineMath math="1.29^2 \times 2.0 = 3.3" /> W.
+Three identical cells, each of electromotive force <InlineMath math="1.5\text{ V}" /> and **internal resistance <InlineMath math="0.50\,\Omega" />**, light a lamp of constant resistance <InlineMath math="2.0\,\Omega" />.
+
+# Asked
+
+The lamp's power with all three cells in parallel, and with two cells in parallel joined in series with the third.
+
+# Solution
+
+Two garden pumps side by side give the same push as one, but each works less hard. **Placed one after another, their pushes add up**. Cells behave the same way: parallel shares the internal resistance, series adds the electromotive force.
+
+> The lamp's power follows the current, and the current depends on both the total push and the total resistance inside the cells.
+
+## All three in parallel
+
+Three equal paths cut **the internal resistance to a third**, while the electromotive force stays that of one cell:
+
+<BlockMath math="\begin{aligned}
+r&=\tfrac{0.50}{3}=0.167\,\Omega\\
+I&=\tfrac{1.5}{0.167+2.0}=0.692\text{ A}\\
+P&=0.692^2\times2.0=0.96\text{ W}
+\end{aligned}" />
+
+## The pair in series with the third cell
+
+The parallel pair acts as **one cell of <InlineMath math="1.5\text{ V}" /> with <InlineMath math="0.25\,\Omega" /> inside**, and the third cell adds its own push and resistance:
+
+<BlockMath math="\begin{aligned}
+E&=1.5+1.5=3.0\text{ V},\qquad r=0.25+0.50=0.75\,\Omega\\
+I&=\tfrac{3.0}{0.75+2.0}=1.09\text{ A}\\
+P&=1.09^2\times2.0=2.4\text{ W}
+\end{aligned}" />
+
+The flowchart below has two rows, parallel on top and the mixed set below. Read each row from left to right.
 
 <Mermaid
-  title={<>Series Adds Everything, Parallel Shares the Resistance</>}
-  description={<>In series both the electromotive forces and the internal resistances add. In parallel the electromotive force stays that of one cell, while the internal resistance drops to a third.</>}
+  title={<>Parallel Shares, Series Adds</>}
+  description={<>In parallel the electromotive force stays that of one cell while the internal resistance drops to a third. The mixed set puts a parallel pair in series with one cell, which doubles the electromotive force.</>}
   chart={`
     flowchart LR
-      N0["Series: 4.5 V, internal 1.5 Ω"] --> N1["I = 4.5 ÷ (1.5 + 2.0) = 1.29 A"]
-      N1 --> N2["P = 1.29² × 2.0 = 3.3 W"]
-      N3["Parallel: 1.5 V, internal 0.50 ÷ 3 = 0.17 Ω"] --> N4["I = 1.5 ÷ (0.17 + 2.0) = 0.69 A"]
-      N4 --> N5["P = 0.69² × 2.0 = 0.96 W"]
+      N0["Parallel: 1.5 V, inside 0.50 ÷ 3 = 0.17 Ω"] --> N1["I = 1.5 ÷ (0.17 + 2.0) = 0.69 A"]
+      N1 --> N2["P = 0.69² × 2.0 = 0.96 W"]
+      N3["Mixed: 3.0 V, inside 0.25 + 0.50 = 0.75 Ω"] --> N4["I = 3.0 ÷ (0.75 + 2.0) = 1.09 A"]
+      N4 --> N5["P = 1.09² × 2.0 = 2.4 W"]
   `}
 />
 
-In parallel the electromotive force stays <InlineMath math="1.5" /> V but the internal resistance **drops to a third**, <InlineMath math="0.17\,\Omega" />. Then <InlineMath math="I = 1.5 \div 2.17 = 0.69" /> A and the lamp takes <InlineMath math="0.96" /> W.
+**The mixed set gives the lamp two and a half times the power of the parallel set**.
 
-**The mixed arrangement**: the parallel pair acts as one cell of <InlineMath math="1.5" /> V with <InlineMath math="0.25\,\Omega" /> inside. In series with the third cell that makes <InlineMath math="3.0" /> V and <InlineMath math="0.75\,\Omega" />, so <InlineMath math="I = 3.0 \div 2.75 = 1.09" /> A and <InlineMath math="P = I^2 R = 2.4" /> W, between the other two.
+## Answers that slip
 
-# Why the other options are wrong
+- <InlineMath math="1.1\text{ W}" /> and <InlineMath math="4.5\text{ W}" /> leave out the internal resistance, though **every cell resists the current passing through it**.
+- <InlineMath math="0.37\text{ W}" /> and <InlineMath math="1.5\text{ W}" /> add internal resistances in parallel too, though parallel paths share the current.
+- <InlineMath math="2.0\text{ W}" /> gives the parallel pair a full <InlineMath math="0.50\,\Omega" />, though two equal paths halve it.
 
-- <InlineMath math="1.1\text{ W}" /> and <InlineMath math="4.5\text{ W}" /> leave out the **internal resistance** of the cells.
-- <InlineMath math="0.37\text{ W}" /> and <InlineMath math="1.5\text{ W}" /> add internal resistances in parallel too, but parallel paths **share** the current.
-- <InlineMath math="2.0\text{ W}" /> gives the parallel pair a full <InlineMath math="0.50\,\Omega" />, but two equal paths **halve** it.
+# Answer
+
+**The lamp takes about <InlineMath math="0.96\text{ W}" /> with the cells in parallel, and about <InlineMath math="2.4\text{ W}" /> with the mixed set**.

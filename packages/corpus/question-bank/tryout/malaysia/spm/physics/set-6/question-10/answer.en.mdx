@@ -1,6 +1,28 @@
-# Work out the input, take the waste, then the coolant’s share sets both flows
+# Given
 
-At <InlineMath math="25\%" /> efficiency the engine takes in <InlineMath math="80" /> kW, so it wastes <InlineMath math="60" /> kW, and the coolant carries <InlineMath math="0.40 \times 60 = 24" /> kW, **not the whole input**.
+A car engine gives **<InlineMath math="20\text{ kW}" /> of mechanical power at an efficiency of <InlineMath math="25\%" />**. Of the energy it wastes, <InlineMath math="40\%" /> is carried away by the coolant water, which warms by <InlineMath math="12^\circ\text{C}" /> as it passes through the engine. In the radiator, **air takes all that heat** from the water and warms by <InlineMath math="8.0^\circ\text{C}" />. The specific heat capacities are <InlineMath math="4200\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" /> for water and <InlineMath math="1000\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" /> for air.
+
+# Asked
+
+The mass of coolant water that must flow through the engine each second, and the mass of air that must pass through the radiator each second.
+
+# Solution
+
+Hold your hand behind a car's radiator grille on a hot day. The air blowing out is only warm, yet you need a great gust of it to carry away what a thin stream of water brought, because **air stores far less heat per kilogram** than water.
+
+> Efficiency compares the useful output with the total input, so the waste is the input minus the output, not a share of the output. Each second, the heat a flow carries equals its mass per second times its specific heat capacity times its temperature rise.
+
+## Input power and the coolant share
+
+The <InlineMath math="20\text{ kW}" /> is the useful output, so divide by the efficiency to get **the input power**, then subtract the output to find the waste.
+
+<BlockMath math="\begin{aligned}
+P_\text{in} &= \frac{20}{0.25} = 80\text{ kW}\\
+P_\text{waste} &= 80 - 20 = 60\text{ kW}\\
+P_\text{coolant} &= 0.40\times 60 = 24\text{ kW}
+\end{aligned}" />
+
+The flowchart follows the energy from the input to the two flows. Look at where the chain splits after the coolant's <InlineMath math="24\text{ kW}" />.
 
 <Mermaid
   title={<>Following the Wasted Energy</>}
@@ -14,10 +36,31 @@ At <InlineMath math="25\%" /> efficiency the engine takes in <InlineMath math="8
   `}
 />
 
-Warming by <InlineMath math="12" /> degrees, the water must flow at <InlineMath math="24\,000 \div (4200 \times 12) = 0.48" /> kg/s. The same <InlineMath math="24" /> kW warms the air by <InlineMath math="8.0" /> degrees, so <InlineMath math="3.0" /> kg of air must pass each second, far more mass because air holds **less heat per kilogram**.
+Both flows hang on **the same <InlineMath math="24\text{ kW}" />**, so a slip before the split spoils both answers in the same proportion.
 
-# Why the other options are wrong
+## Mass of water each second
 
-- <InlineMath math="0.63\text{ kg s}^{-1}" /> takes the coolant’s share of the **whole input**, not of the waste.
-- <InlineMath math="1.2\text{ kg s}^{-1}" /> sends **all** the waste into the coolant instead of forty per cent.
-- <InlineMath math="0.12\text{ kg s}^{-1}" /> takes the waste as three quarters of the **output** instead of the input.
+Each second the water picks up <InlineMath math="24\,000\text{ J}" /> while warming by <InlineMath math="12^\circ\text{C}" />. Divide that power by **the heat one kilogram takes** for this rise.
+
+<BlockMath math="\begin{aligned}
+\frac{m}{t} &= \frac{P}{c\,\Delta\theta} = \frac{24\,000}{4200\times 12}\\
+&= 0.476\text{ kg s}^{-1}
+\end{aligned}" />
+
+## Mass of air each second
+
+The radiator hands the same <InlineMath math="24\,000\text{ J}" /> each second to the air, which warms by only <InlineMath math="8.0^\circ\text{C}" /> and has **a much smaller specific heat capacity**.
+
+<BlockMath math="\frac{m}{t} = \frac{24\,000}{1000\times 8.0} = 3.0\text{ kg s}^{-1}" />
+
+That is more than six times the mass of the water, because **each kilogram of air takes far less heat**.
+
+## Choices that start from the wrong power
+
+- <InlineMath math="0.63\text{ kg s}^{-1}" /> with <InlineMath math="4.0\text{ kg s}^{-1}" /> takes forty per cent of the **whole <InlineMath math="80\text{ kW}" /> input** instead of forty per cent of the waste.
+- <InlineMath math="1.2\text{ kg s}^{-1}" /> with <InlineMath math="7.5\text{ kg s}^{-1}" /> sends **all <InlineMath math="60\text{ kW}" /> of waste** into the coolant instead of forty per cent of it.
+- <InlineMath math="0.12\text{ kg s}^{-1}" /> with <InlineMath math="0.75\text{ kg s}^{-1}" /> treats <InlineMath math="20\text{ kW}" /> as the input and takes the waste as **three quarters of the output**, leaving only <InlineMath math="6.0\text{ kW}" /> for the coolant.
+
+# Answer
+
+About **<InlineMath math="0.48\text{ kg}" /> of coolant water** must flow through the engine each second, and **<InlineMath math="3.0\text{ kg}" /> of air** must pass through the radiator each second.

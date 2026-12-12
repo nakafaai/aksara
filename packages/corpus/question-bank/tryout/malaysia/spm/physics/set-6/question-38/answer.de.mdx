@@ -1,6 +1,26 @@
-# Zuerst den Zerfall herausnehmen, dann gibt die Verdünnung das Volumen
+# Gegeben
 
-In <InlineMath math="15" /> Stunden, einer Halbwertszeit, ist die ganze Dosis auf <InlineMath math="4000" /> Impulse pro Sekunde gefallen, **wo auch immer sie ist**. Im Blut verteilt gibt sie <InlineMath math="0{,}80" /> pro Kubikzentimeter, das Blut füllt also <InlineMath math="4000 \div 0{,}80 = 5000" /> Kubikzentimeter, <InlineMath math="5{,}0" /> Liter.
+Eine Dosis von <InlineMath math="1{,}0\text{ cm}^3" /> Natrium-24 mit <InlineMath math="15" /> Stunden Halbwertszeit gibt <InlineMath math="8000" /> Impulse pro Sekunde. Sie wird injiziert und verteilt sich gleichmäßig im Blut eines Patienten. **Genau <InlineMath math="15" /> Stunden später** gibt eine Blutprobe von <InlineMath math="1{,}0\text{ cm}^3" /> <InlineMath math="0{,}80" /> Impulse pro Sekunde, ohne Untergrund.
+
+# Gesucht
+
+Das Blutvolumen des Patienten, und das Volumen, das dieselben Messwerte ergäben, wenn ein Zehntel des Natriums bis zur Probe das Blut verlassen hätte.
+
+# Lösung
+
+Rühr einen Löffel Sirup in einen Krug Wasser. Weißt du, wie viel Sirup hineinkam, **verrät die Süße eines Schlucks die Größe des Kruges**. Hier ist der Tracer der Sirup, und er verblasst zudem, weil er zerfällt.
+
+> Rechne zuerst den Zerfall aus der Dosis heraus, dann gibt die Verdünnung des Rests das Volumen.
+
+## Die Dosis nach einer Halbwertszeit
+
+In <InlineMath math="15" /> Stunden **halbiert sich die ganze Dosis**, wo immer sie sich verteilt hat:
+
+<BlockMath math="C_{15}=\tfrac{8000}{2}=4000\text{ Impulse pro Sekunde}" />
+
+## Das Blutvolumen
+
+Jeder Kubikzentimeter Blut trägt **einen gleichen Anteil dieser Zählrate**. Das Flussdiagramm unten verbindet die zerfallene Dosis mit einer Probe zum Volumen. Lies es von links nach rechts.
 
 <Mermaid
   title={<>Zerfall und Verdünnung zusammen</>}
@@ -14,12 +34,25 @@ In <InlineMath math="15" /> Stunden, einer Halbwertszeit, ist die ganze Dosis au
   `}
 />
 
-Dreißig Stunden später sind zwei weitere Halbwertszeiten vergangen, eine Probe gibt dann ein Viertel: <InlineMath math="0{,}80 \div 4 = 0{,}20" /> Impulse pro Sekunde.
+**Die ganze Dosis verteilt sich auf fünftausend Kubikzentimeter**:
 
-**Wenn etwas Natrium verschwunden wäre**: Nur <InlineMath math="0{,}90 \times 4000 = 3600" /> Impulse pro Sekunde wären im Blut verteilt, dieselben <InlineMath math="0{,}80" /> pro Kubikzentimeter hießen also <InlineMath math="3600 \div 0{,}80 = 4500" /> Kubikzentimeter, <InlineMath math="4{,}5" /> Liter. Wer das Leck übersieht, **überschätzt** das Volumen.
+<BlockMath math="V=\tfrac{4000}{0{,}80}=5000\text{ cm}^3=5{,}0\text{ L}" />
 
-# Warum die anderen Antworten falsch sind
+## Das Volumen mit dem Verlust
 
-- <InlineMath math="10\text{ L}" /> vergleicht die Dosis vor dem Zerfall mit dem Blut danach und übersieht die verstrichene **Halbwertszeit**.
-- <InlineMath math="2{,}5\text{ L}" /> lässt die Dosis in fünfzehn Stunden **zweimal** zerfallen.
-- <InlineMath math="5{,}5\text{ L}" /> addiert ein Zehntel, doch verlorener Tracer lässt **weniger** übrig, das sich bei denselben Werten verteilt.
+Hat ein Zehntel das Blut verlassen, **verteilt sich weniger Tracer im Blut**:
+
+<BlockMath math="\begin{aligned}
+C&=0{,}90\times4000=3600\text{ Impulse pro Sekunde}\\
+V&=\tfrac{3600}{0{,}80}=4500\text{ cm}^3=4{,}5\text{ L}
+\end{aligned}" />
+
+## Antworten mit Fehlern
+
+- <InlineMath math="10\text{ L}" /> vergleichen die Dosis vor dem Zerfall mit dem Blut danach, doch **dazwischen verging eine Halbwertszeit**.
+- <InlineMath math="2{,}5\text{ L}" /> lassen die Dosis in fünfzehn Stunden zweimal zerfallen, obwohl fünfzehn Stunden eine Halbwertszeit sind.
+- <InlineMath math="5{,}5\text{ L}" /> addieren ein Zehntel, obwohl verlorener Tracer weniger zum Verteilen übrig lässt.
+
+# Antwort
+
+**Der Patient hat etwa <InlineMath math="5{,}0\text{ L}" /> Blut, oder etwa <InlineMath math="4{,}5\text{ L}" />, wenn ein Zehntel des Natriums das Blut verlassen hätte**.

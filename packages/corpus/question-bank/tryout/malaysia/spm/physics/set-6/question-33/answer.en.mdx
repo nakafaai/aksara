@@ -1,6 +1,20 @@
-# Power and resistance give the induced current, then the voltages give the turns ratio
+# Given
 
-The heating power in the base is <InlineMath math="I^2R" />, so <InlineMath math="I = \sqrt{2000 \div 0.010} = 447" /> A, about <InlineMath math="450" /> A, driven by an induced voltage of only <InlineMath math="447 \times 0.010 = 4.47" /> V.
+An induction hob delivers <InlineMath math="2000\text{ W}" /> to a steel pan whose base acts as **a single closed turn of resistance <InlineMath math="0.010\,\Omega" />**. The hob's coil runs from the <InlineMath math="230\text{ V}" /> mains, and coil and base form an ideal transformer.
+
+# Asked
+
+The number of turns on the hob's coil, and the power reaching the pan if the coil is rewound with <InlineMath math="41" /> turns on the same mains.
+
+# Solution
+
+A lever with a long arm on one side and a short arm on the other trades a long, gentle push for a short, strong one. **A transformer trades voltage for current in the same way**. Here the pan base is a one-turn secondary that needs only a few volts but hundreds of amperes.
+
+> Fewer turns on the hob's coil give each turn of the pan more volts, and the heating grows with the square of those volts.
+
+## The current and voltage in the base
+
+The heating power and the base's resistance fix **the current and the voltage induced in it**. The flowchart below follows them to the number of turns. Read it from left to right.
 
 <Mermaid
   title={<>A Transformer with a Pan as Its Secondary</>}
@@ -13,12 +27,34 @@ The heating power in the base is <InlineMath math="I^2R" />, so <InlineMath math
   `}
 />
 
-For an ideal transformer the voltages are in the ratio of the turns. The base is **one turn**, so the coil has <InlineMath math="230 \div 4.47 = 51" /> turns. On the mains side the current is only <InlineMath math="2000 \div 230 = 8.7" /> A.
+**A large current needs only a small voltage across the base**:
 
-**Fewer turns**: with <InlineMath math="41" /> turns the pan’s voltage rises to <InlineMath math="230 \div 41 = 5.6" /> V, and the power goes as the **square** of that voltage: <InlineMath math="5.6^2 \div 0.010 = 3.1" /> kW.
+<BlockMath math="\begin{aligned}
+I&=\sqrt{\tfrac{P}{R}}=\sqrt{\tfrac{2000}{0.010}}=447.2\text{ A}\\
+V_s&=IR=447.2\times0.010=4.472\text{ V}
+\end{aligned}" />
 
-# Why the other options are wrong
+## The turns on the coil
 
-- One turn treats the coil like the pan base, but a coil on <InlineMath math="230" /> V must **step the voltage down**.
-- <InlineMath math="1.6\text{ kW}" /> lowers the power with the turns, but fewer primary turns give the pan **more** voltage.
-- <InlineMath math="2.5\text{ kW}" /> scales the power with the voltage, but power at a fixed resistance goes as the **square** of the voltage.
+For an ideal transformer **the voltages follow the turns**, and the base is one turn:
+
+<BlockMath math="N_p=N_s\times\tfrac{V_p}{V_s}=1\times\tfrac{230}{4.472}=51" />
+
+## The rewound coil
+
+With <InlineMath math="41" /> turns each turn of the coil takes more of the mains voltage, so **the pan base gets more volts**:
+
+<BlockMath math="\begin{aligned}
+V_s&=\tfrac{230}{41}=5.610\text{ V}\\
+P&=\tfrac{V_s^2}{R}=\tfrac{5.610^2}{0.010}=3.15\times10^3\text{ W}=3.1\text{ kW}
+\end{aligned}" />
+
+## Answers that slip
+
+- One turn treats the coil like the pan base, though **a coil on <InlineMath math="230\text{ V}" /> must step the voltage down**.
+- <InlineMath math="1.6\text{ kW}" /> lowers the power with the turns, though fewer turns on the coil give the pan more voltage.
+- <InlineMath math="2.5\text{ kW}" /> scales the power with the voltage, though at a fixed resistance power goes as the square of the voltage.
+
+# Answer
+
+**The hob's coil has <InlineMath math="51" /> turns, and with <InlineMath math="41" /> turns about <InlineMath math="3.1\text{ kW}" /> would reach the pan**.

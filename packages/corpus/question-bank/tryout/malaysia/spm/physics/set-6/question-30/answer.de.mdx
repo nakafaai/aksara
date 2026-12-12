@@ -1,25 +1,59 @@
-# In Reihe addieren sich Urspannungen und Innenwiderstände, parallel teilen sie nur den Widerstand
+# Gegeben
 
-In Reihe geben die Zellen <InlineMath math="4{,}5" /> V mit <InlineMath math="1{,}5\,\Omega" /> innen, also <InlineMath math="I = 4{,}5 \div 3{,}5 = 1{,}29" /> A, und die Lampe nimmt <InlineMath math="1{,}29^2 \times 2{,}0 = 3{,}3" /> W auf.
+Drei gleiche Zellen, jede mit einer Urspannung von <InlineMath math="1{,}5\text{ V}" /> und **einem Innenwiderstand von <InlineMath math="0{,}50\,\Omega" />**, betreiben eine Lampe mit konstantem Widerstand <InlineMath math="2{,}0\,\Omega" />.
+
+# Gesucht
+
+Die Leistung der Lampe mit allen drei Zellen parallel, und mit zwei parallelen Zellen in Reihe mit der dritten.
+
+# Lösung
+
+Zwei Gartenpumpen nebeneinander geben denselben Druck wie eine, aber jede arbeitet leichter. **Hintereinander addieren sich ihre Drücke**. Zellen verhalten sich genauso: Parallel teilen sie den Innenwiderstand, in Reihe addiert sich die Urspannung.
+
+> Die Leistung der Lampe folgt dem Strom, und der Strom hängt von der gesamten Urspannung und dem gesamten Innenwiderstand ab.
+
+## Alle drei parallel
+
+Drei gleiche Wege senken **den Innenwiderstand auf ein Drittel**, während die Urspannung die einer Zelle bleibt:
+
+<BlockMath math="\begin{aligned}
+r&=\tfrac{0{,}50}{3}=0{,}167\,\Omega\\
+I&=\tfrac{1{,}5}{0{,}167+2{,}0}=0{,}692\text{ A}\\
+P&=0{,}692^2\times2{,}0=0{,}96\text{ W}
+\end{aligned}" />
+
+## Das Paar in Reihe mit der dritten Zelle
+
+Das parallele Paar wirkt wie **eine Zelle mit <InlineMath math="1{,}5\text{ V}" /> und <InlineMath math="0{,}25\,\Omega" /> innen**, und die dritte Zelle fügt ihre eigene Urspannung und ihren Widerstand hinzu:
+
+<BlockMath math="\begin{aligned}
+U_0&=1{,}5+1{,}5=3{,}0\text{ V},\qquad r=0{,}25+0{,}50=0{,}75\,\Omega\\
+I&=\tfrac{3{,}0}{0{,}75+2{,}0}=1{,}09\text{ A}\\
+P&=1{,}09^2\times2{,}0=2{,}4\text{ W}
+\end{aligned}" />
+
+Das Flussdiagramm unten hat zwei Zeilen, oben parallel und unten die gemischte Schaltung. Lies jede Zeile von links nach rechts.
 
 <Mermaid
-  title={<>In Reihe addiert sich alles, parallel teilen sie den Widerstand</>}
-  description={<>In Reihe addieren sich Urspannungen und Innenwiderstände. Parallel bleibt die Urspannung die einer Zelle, der Innenwiderstand sinkt auf ein Drittel.</>}
+  title={<>Parallel teilt, Reihe addiert</>}
+  description={<>Parallel bleibt die Urspannung die einer Zelle, während der Innenwiderstand auf ein Drittel sinkt. Die gemischte Schaltung legt ein paralleles Paar in Reihe mit einer Zelle, also verdoppelt sich die Urspannung.</>}
   chart={`
     flowchart LR
-      N0["Reihe: 4,5 V, innen 1,5 Ω"] --> N1["I = 4,5 ÷ (1,5 + 2,0) = 1,29 A"]
-      N1 --> N2["P = 1,29² × 2,0 = 3,3 W"]
-      N3["Parallel: 1,5 V, innen 0,50 ÷ 3 = 0,17 Ω"] --> N4["I = 1,5 ÷ (0,17 + 2,0) = 0,69 A"]
-      N4 --> N5["P = 0,69² × 2,0 = 0,96 W"]
+      N0["Parallel: 1,5 V, innen 0,50 ÷ 3 = 0,17 Ω"] --> N1["I = 1,5 ÷ (0,17 + 2,0) = 0,69 A"]
+      N1 --> N2["P = 0,69² × 2,0 = 0,96 W"]
+      N3["Gemischt: 3,0 V, innen 0,25 + 0,50 = 0,75 Ω"] --> N4["I = 3,0 ÷ (0,75 + 2,0) = 1,09 A"]
+      N4 --> N5["P = 1,09² × 2,0 = 2,4 W"]
   `}
 />
 
-Parallel bleibt die Urspannung <InlineMath math="1{,}5" /> V, der Innenwiderstand **sinkt auf ein Drittel**, <InlineMath math="0{,}17\,\Omega" />. Dann ist <InlineMath math="I = 1{,}5 \div 2{,}17 = 0{,}69" /> A, und die Lampe nimmt <InlineMath math="0{,}96" /> W auf.
+**Die gemischte Schaltung gibt der Lampe zweieinhalbmal so viel Leistung wie die parallele**.
 
-**Die gemischte Schaltung**: Das parallele Paar wirkt wie eine Zelle von <InlineMath math="1{,}5" /> V mit <InlineMath math="0{,}25\,\Omega" /> innen. In Reihe mit der dritten Zelle ergibt das <InlineMath math="3{,}0" /> V und <InlineMath math="0{,}75\,\Omega" />, also <InlineMath math="I = 3{,}0 \div 2{,}75 = 1{,}09" /> A und <InlineMath math="P = I^2 R = 2{,}4" /> W, zwischen den beiden anderen.
+## Antworten mit Fehlern
 
-# Warum die anderen Antworten falsch sind
+- <InlineMath math="1{,}1\text{ W}" /> und <InlineMath math="4{,}5\text{ W}" /> lassen den Innenwiderstand weg, doch **jede Zelle bremst den Strom, der sie durchfließt**.
+- <InlineMath math="0{,}37\text{ W}" /> und <InlineMath math="1{,}5\text{ W}" /> addieren die Innenwiderstände auch parallel, obwohl parallele Wege den Strom teilen.
+- <InlineMath math="2{,}0\text{ W}" /> geben dem parallelen Paar die vollen <InlineMath math="0{,}50\,\Omega" />, obwohl zwei gleiche Wege ihn halbieren.
 
-- <InlineMath math="1{,}1\text{ W}" /> und <InlineMath math="4{,}5\text{ W}" /> lassen den **Innenwiderstand** der Zellen weg.
-- <InlineMath math="0{,}37\text{ W}" /> und <InlineMath math="1{,}5\text{ W}" /> addieren die Innenwiderstände auch parallel, doch parallele Wege **teilen** den Strom.
-- <InlineMath math="2{,}0\text{ W}" /> gibt dem parallelen Paar volle <InlineMath math="0{,}50\,\Omega" />, doch zwei gleiche Wege **halbieren** ihn.
+# Antwort
+
+**Die Lampe nimmt parallel etwa <InlineMath math="0{,}96\text{ W}" /> auf, und mit der gemischten Schaltung etwa <InlineMath math="2{,}4\text{ W}" />**.

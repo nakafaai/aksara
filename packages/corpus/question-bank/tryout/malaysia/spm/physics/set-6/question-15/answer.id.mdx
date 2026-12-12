@@ -1,6 +1,40 @@
-# Jeda menambahkan pergeseran fasenya sendiri, jadi salinan terbalik tidak lagi berlawanan
+# Diketahui
 
-Periode dengung <InlineMath math="5{,}0" /> ms, jadi jeda <InlineMath math="1{,}0" /> ms adalah **seperlima periode**, pergeseran fase <InlineMath math="72^\circ" />. Bersama pembalikan <InlineMath math="180^\circ" />, salinan itu berbeda <InlineMath math="108^\circ" /> dari dengungnya.
+Headphone peredam bising menangkap dengung tetap <InlineMath math="200\text{ Hz}" /> lalu memutar salinan terbaliknya, dengan amplitudo yang sama, ke telinga. **Membalik gelombang menggeser fasenya sebesar <InlineMath math="180^\circ" />**, dan **rangkaian elektroniknya menunda salinan itu <InlineMath math="1{,}0\text{ ms}" />**. Dua gelombang berfrekuensi sama dan beramplitudo <InlineMath math="A" /> dengan beda fase <InlineMath math="\phi" /> menjumlah menjadi gelombang beramplitudo seperti di bawah.
+
+<BlockMath math="A_R = 2A\cos\frac{\phi}{2}" />
+
+# Ditanyakan
+
+Apa yang didengar pendengar saat salinan terbalik yang tertunda bertemu dengan dengungnya.
+
+# Penyelesaian
+
+Dua anak yang mendorong ayunan dari arah berlawanan hanya saling meniadakan bila mereka mendorong tepat pada saat yang sama. Bila salah satu mendorong sedikit terlambat, sebagian dari tiap dorongan **justru membantu ayunan alih-alih melawannya**.
+
+> Pembalikan dan penundaan sama-sama menggeser fase salinan. Peniadaan butuh beda fase tepat <InlineMath math="180^\circ" />, jadi penundaan apa pun yang tidak sangat kecil dibanding periodenya akan merusaknya.
+
+## Pergeseran fase dari penundaan
+
+Cari dulu periode dengungnya, lalu pecahan periode yang dicakup penundaan. Satu periode penuh adalah **<InlineMath math="360^\circ" /> fase**.
+
+<BlockMath math="\begin{aligned}
+T &= \frac{1}{f} = \frac{1}{200} = 5{,}0\text{ ms}\\
+\frac{1{,}0\text{ ms}}{5{,}0\text{ ms}} &= \frac15\\
+\Delta\phi_\text{tunda} &= \frac15\times 360^\circ = 72^\circ
+\end{aligned}" />
+
+## Beda fase total dan amplitudo baru
+
+Pembalikan menggeser salinan sebesar <InlineMath math="180^\circ" /> dan penundaan mengambil kembali <InlineMath math="72^\circ" />, jadi kedua gelombang **tidak lagi tepat berlawanan**.
+
+<BlockMath math="\begin{aligned}
+\phi &= 180^\circ - 72^\circ = 108^\circ\\
+A_R &= 2A\cos\frac{108^\circ}{2} = 2A\cos 54^\circ\\
+&= 2(0{,}588)A = 1{,}18A
+\end{aligned}" />
+
+Diagram alir di bawah mengikuti dengung dari periodenya sampai yang tiba di telinga. Lihat langkah yang menggabungkan pembalikan dengan penundaan.
 
 <Mermaid
   title={<>Jeda Kecil Merusak Peniadaan</>}
@@ -14,10 +48,14 @@ Periode dengung <InlineMath math="5{,}0" /> ms, jadi jeda <InlineMath math="1{,}
   `}
 />
 
-Kedua gelombang menjumlah menjadi <InlineMath math="2A\cos 54^\circ = 1{,}18A" />, jadi dengung **lebih keras dari sebelumnya**, sekitar <InlineMath math="1{,}2" /> kali amplitudonya. Peniadaan butuh jeda yang jauh lebih singkat dari periode.
+Jumlahnya **lebih keras daripada dengung saja**, jadi penundaan ini membuat headphone menambah bising alih-alih menghilangkannya. Peniadaan butuh penundaan yang jauh lebih pendek daripada periode <InlineMath math="5{,}0\text{ ms}" />.
 
-# Kenapa pilihan lain salah
+## Pernyataan yang salah menilai fase
 
-- Salinan terbalik yang tepat hanya meniadakan bila tiba **serempak**, dan jeda membuatnya tidak serempak.
-- Seperlima amplitudo menganggap pecahan jeda sebagai **besar** hasil, padahal hasilnya berasal dari beda fase.
-- <InlineMath math="1{,}6" /> kali hanya memakai jeda dan lupa **pembalikan**, yang menambah <InlineMath math="180^\circ" />.
+- Klaim bahwa salinan terbalik yang tepat meniadakan dengung berapa pun penundaannya lupa bahwa salinan itu juga harus tiba **serempak**, dan <InlineMath math="1{,}0\text{ ms}" /> menggesernya seperlima periode.
+- Klaim bahwa dengung turun menjadi seperlima amplitudonya mengubah pecahan penundaan menjadi **besar hasilnya**, padahal besar itu berasal dari beda fase.
+- Klaim <InlineMath math="1{,}6" /> kali amplitudo hanya memakai <InlineMath math="72^\circ" /> dari penundaan dan lupa **pembalikan <InlineMath math="180^\circ" />**.
+
+# Jawaban
+
+Pendengar mendengar **dengung menjadi lebih keras, sekitar <InlineMath math="1{,}2" /> kali amplitudonya**, karena salinan terbalik yang tertunda berbeda fase <InlineMath math="108^\circ" /> dengan dengung itu.

@@ -1,6 +1,49 @@
-# Die Intervalle zählen, freien Fall aus der Ruhe ansetzen, dann den Zeitfehler verdoppeln
+# Gegeben
 
-Der erste Spritzer zählt als "eins", <InlineMath math="101" /> Spritzer markieren also nur **hundert Intervalle** zu je <InlineMath math="0{,}400" /> s. Jeder Tropfen fällt in dieser Zeit <InlineMath math="0{,}80" /> m aus der Ruhe, also <InlineMath math="0{,}80 = \tfrac{1}{2}g \times 0{,}400^2" /> und <InlineMath math="g = 10{,}0\text{ m s}^{-2}" />.
+Ein Wasserhahn tropft auf eine Metallplatte <InlineMath math="0{,}80\text{ m}" /> darunter, und **jeder Tropfen löst sich genau dann, wenn der vorige auf die Platte trifft**. Die Stoppuhr startet beim Spritzer, der als "eins" gezählt wird, stoppt beim Spritzer "hundertundeins" und zeigt <InlineMath math="40{,}0\text{ s}" />. **Jeder Druck kann bis zu <InlineMath math="0{,}10\text{ s}" /> zu früh oder zu spät sein**. Der Luftwiderstand wird vernachlässigt.
+
+# Gesucht
+
+Wie groß der Fehler in <InlineMath math="g" /> durch die Drücke sein kann, zuerst für die Messung bis Spritzer hundertundeins und dann für eine Messung, die bei Spritzer einundzwanzig stoppt.
+
+# Lösung
+
+Stell dir vor, du stoppst Runden auf einer Laufbahn mit einer Handstoppuhr. Dein Daumen ist gleich langsam, ob du eine Runde oder zwanzig stoppst, doch bei zwanzig Runden ist diese Verzögerung nur ein winziger Teil der Gesamtzeit. Auch hier **bleibt der Daumenfehler gleich, während die gemessene Zeitspanne sich ändert**.
+
+> Ein fester Reaktionsfehler zählt nur als Anteil an der gesamten gemessenen Zeit. Hängt ein Ergebnis vom Quadrat einer Zeit ab, ist sein prozentualer Fehler doppelt so groß wie der prozentuale Fehler dieser Zeit.
+
+## Die Fallvorgänge zählen
+
+Der Spritzer "eins" startet nur die Uhr und beendet keinen gemessenen Fall. **Zähle die Abstände zwischen den Spritzern**, nicht die Spritzer selbst.
+
+<BlockMath math="\begin{aligned}
+\text{Anzahl der Intervalle} &= 101-1 = 100\\
+t &= \frac{40{,}0\text{ s}}{100} = 0{,}400\text{ s}
+\end{aligned}" />
+
+Jeder Tropfen löst sich, wenn der vorige landet, also ist ein Intervall genau **eine Fallzeit aus der Ruhe**.
+
+## g aus einem Fall bestimmen
+
+Jeder Tropfen startet aus der Ruhe und fällt <InlineMath math="0{,}80\text{ m}" /> in <InlineMath math="0{,}400\text{ s}" />, also nimm die Gleichung des freien Falls mit **Anfangsgeschwindigkeit null**.
+
+<BlockMath math="\begin{aligned}
+s &= \tfrac12\,g\,t^2\\
+0{,}80 &= \tfrac12\,g\,(0{,}400)^2\\
+g &= \frac{2(0{,}80)}{0{,}160} = 10{,}0\text{ m s}^{-2}
+\end{aligned}" />
+
+## Vom Druckfehler zum Fehler in g
+
+Die beiden Drücke können zusammen um <InlineMath math="0{,}20\text{ s}" /> danebenliegen. Vergleiche das mit den gesamten <InlineMath math="40{,}0\text{ s}" /> und **verdopple dann den Prozentsatz**, weil <InlineMath math="g" /> mit eins durch die Zeit im Quadrat geht.
+
+<BlockMath math="\begin{aligned}
+\frac{\Delta T}{T} &= \frac{0{,}20}{40{,}0} = 0{,}5\%\\
+\frac{\Delta g}{g} &= 2\times 0{,}5\% = 1\%\\
+\Delta g &= 1\%\times 10{,}0 = 0{,}1\text{ m s}^{-2}
+\end{aligned}" />
+
+Das Flussdiagramm unten verfolgt den ganzen Weg für die lange Messung. Achte auf den Schritt, in dem aus Spritzern Intervalle werden, und auf den Schritt, in dem sich der Prozentsatz verdoppelt.
 
 <Mermaid
   title={<>Von gezählten Spritzern zu g</>}
@@ -15,12 +58,27 @@ Der erste Spritzer zählt als "eins", <InlineMath math="101" /> Spritzer markier
   `}
 />
 
-Die beiden Drücke können zusammen um <InlineMath math="0{,}20" /> s in <InlineMath math="40{,}0" /> s danebenliegen, das sind <InlineMath math="0{,}5\%" />. Da <InlineMath math="g" /> mit <InlineMath math="1 \div t^2" /> geht, **verdoppelt** sich der Fehler auf <InlineMath math="1\%" />, etwa <InlineMath math="0{,}1\text{ m s}^{-2}" />.
+Jeder Schritt rechnet mit **hundert Intervallen**, nicht mit hundertundeins Spritzern, und erst der letzte Schritt verdoppelt den Prozentsatz.
 
-**Weniger Spritzer zählen**: Einundzwanzig Spritzer sind nur <InlineMath math="20" /> Intervalle, gemessen als <InlineMath math="8{,}0" /> s. Dieselben <InlineMath math="0{,}20" /> s sind dann <InlineMath math="2{,}5\%" /> der Zeit und <InlineMath math="5\%" /> von <InlineMath math="g" />, etwa <InlineMath math="0{,}5\text{ m s}^{-2}" />, darum **lohnt es sich, viele Intervalle** zu messen.
+## Nur zwanzig Intervalle messen
 
-# Warum die anderen Antworten falsch sind
+Wer beim Spritzer "einundzwanzig" stoppt, misst nur zwanzig Intervalle. Dieselben <InlineMath math="0{,}20\text{ s}" /> sind nun **ein viel größerer Anteil** einer viel kürzeren Zeit.
 
-- Weiter <InlineMath math="0{,}1" /> hält den Druckfehler für <InlineMath math="g" /> für fest, doch es ist eine **feste Zeit**, die sich auf eine kürzere Gesamtzeit verteilt.
-- <InlineMath math="0{,}05" /> und <InlineMath math="0{,}25" /> behalten den relativen Zeitfehler, doch das Quadrieren der Zeit **verdoppelt** ihn.
-- <InlineMath math="0{,}5" /> dann <InlineMath math="0{,}1" /> vertauscht die beiden Fälle, doch die **längere Messung** gibt den kleineren Fehler.
+<BlockMath math="\begin{aligned}
+T &= 20\times 0{,}400 = 8{,}0\text{ s}\\
+\frac{\Delta T}{T} &= \frac{0{,}20}{8{,}0} = 2{,}5\%\\
+\frac{\Delta g}{g} &= 2\times 2{,}5\% = 5\%\\
+\Delta g &= 5\%\times 10{,}0 = 0{,}5\text{ m s}^{-2}
+\end{aligned}" />
+
+Fünfmal weniger Intervalle machen den Fehler fünfmal größer, darum **lohnt es sich, viele Intervalle** zu messen.
+
+## Antworten mit falsch eingeschätztem Druckfehler
+
+- Beide Male innerhalb <InlineMath math="0{,}1\text{ m s}^{-2}" /> hält den Druckfehler in <InlineMath math="g" /> für fest, doch er ist eine **feste Zeit**, verteilt auf eine fünfmal kürzere Gesamtzeit.
+- Innerhalb <InlineMath math="0{,}05" /> und dann <InlineMath math="0{,}25\text{ m s}^{-2}" /> überträgt den prozentualen Zeitfehler direkt auf <InlineMath math="g" /> und vergisst, dass **das Quadrieren der Zeit ihn verdoppelt**.
+- Innerhalb <InlineMath math="0{,}5" /> und dann <InlineMath math="0{,}1\text{ m s}^{-2}" /> vertauscht die beiden Fälle, doch die **längere Messung** liefert den kleineren Fehler.
+
+# Antwort
+
+Mit hundert Intervallen liegt <InlineMath math="g" /> **innerhalb von etwa <InlineMath math="0{,}1\text{ m s}^{-2}" />**, mit nur zwanzig Intervallen dagegen **innerhalb von etwa <InlineMath math="0{,}5\text{ m s}^{-2}" />**.

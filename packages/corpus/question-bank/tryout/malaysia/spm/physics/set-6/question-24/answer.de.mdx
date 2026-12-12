@@ -1,6 +1,20 @@
-# Die Quecksilbersäule in Pascal umrechnen, die Blutsäule abziehen, zurückrechnen
+# Gegeben
 
-Eine <InlineMath math="0{,}120" /> m hohe Quecksilbersäule drückt mit <InlineMath math="13\,600 \times 9{,}8 \times 0{,}120 = 16{,}0" /> kPa. Mit gehobenem Arm sitzt die Manschette oben auf einer <InlineMath math="0{,}40" /> m hohen Blutsäule, die <InlineMath math="1050 \times 9{,}8 \times 0{,}40 = 4{,}1" /> kPa wegnimmt.
+Eine Blutdruckmanschette auf Herzhöhe zeigt **einen Höchstdruck von <InlineMath math="120\text{ mmHg}" /> über dem Luftdruck**. Der Patient hebt den Arm, sodass die Manschette <InlineMath math="0{,}40\text{ m}" /> über dem Herzen liegt, bei unverändertem Druck am Herzen. Quecksilber hat die Dichte <InlineMath math="13\,600\text{ kg m}^{-3}" />, Blut <InlineMath math="1050\text{ kg m}^{-3}" />, und <InlineMath math="g=9{,}8\text{ N kg}^{-1}" />.
+
+# Gesucht
+
+Die Anzeige der Manschette in mmHg bei gehobenem Arm und die Kraft des Bluts auf <InlineMath math="2{,}0\text{ cm}^2" /> Arterienwand unter der Manschette.
+
+# Lösung
+
+Denk an einen hochgehaltenen Gartenschlauch. Am erhobenen Ende kommt das Wasser schwächer heraus als am Hahn, weil **das Wasser dazwischen einen Teil des Drucks aufbraucht**. Blut im gehobenen Arm verhält sich genauso, also zeigt die Manschette weniger an.
+
+> Der Druck sinkt um <InlineMath math="\rho gh" /> für jede Höhe <InlineMath math="h" />, die man in einer Flüssigkeit aufsteigt, also misst eine Manschette den Druck dort, wo sie sitzt.
+
+## Die Anzeige bei gehobenem Arm
+
+Die Anzeige wird zuerst in Pascal umgerechnet, **die Blutsäule wird abgezogen**, und das Ergebnis wird zurück in mmHg gerechnet. Das Flussdiagramm unten folgt diesen Schritten. Lies es von links nach rechts.
 
 <Mermaid
   title={<>Einheit wechseln, Blutsäule abziehen, zurückwechseln</>}
@@ -14,14 +28,29 @@ Eine <InlineMath math="0{,}120" /> m hohe Quecksilbersäule drückt mit <InlineM
   `}
 />
 
-Die Manschette spürt jetzt <InlineMath math="11{,}9" /> kPa, die eine Quecksilbersäule von <InlineMath math="11\,900 \div (13\,600 \times 9{,}8) = 0{,}089" /> m ausgleicht, eine Anzeige von <InlineMath math="89" /> mmHg. Darum muss die Manschette **auf Herzhöhe** sein.
+**Die gehobene Manschette zeigt etwa dreißig mmHg weniger**, wie die Schritte unten zeigen:
 
-**Eine Anzeige von <InlineMath math="100\text{ mmHg}" />**: Die Anzeige muss um <InlineMath math="20" /> mmHg fallen, das sind <InlineMath math="13\,600 \times 9{,}8 \times 0{,}020 = 2{,}67" /> kPa. Eine Blutsäule liefert das über <InlineMath math="2670 \div (1050 \times 9{,}8) = 0{,}26" /> m, die Manschette muss also <InlineMath math="0{,}26" /> m **über** dem Herzen sitzen.
+<BlockMath math="\begin{aligned}
+p_0&=13\,600\times9{,}8\times0{,}120=1{,}599\times10^4\text{ Pa}\\
+\Delta p&=1050\times9{,}8\times0{,}40=4116\text{ Pa}\\
+p&=15\,994-4116=1{,}188\times10^4\text{ Pa}\\
+h&=\tfrac{1{,}188\times10^4}{13\,600\times9{,}8}=0{,}089\text{ m}
+\end{aligned}" />
 
-**Die Kraft auf die Wand**: <InlineMath math="89" /> mmHg sind eine Quecksilbersäule von <InlineMath math="0{,}089" /> m, der Druck ist also <InlineMath math="0{,}089 \times 13\,600 \times 9{,}8 = 1{,}19 \times 10^4" /> Pa. Auf <InlineMath math="2{,}0 \times 10^{-4}\text{ m}^2" /> ergibt das <InlineMath math="F = pA = 2{,}4" /> N.
+Das ist eine Anzeige von <InlineMath math="89\text{ mmHg}" />, deshalb gehört die Manschette auf Herzhöhe.
 
-# Warum die anderen Antworten falsch sind
+## Die Kraft auf die Arterienwand
 
-- <InlineMath math="151\text{ mmHg}" /> addiert die Blutsäule, doch die gehobene Manschette liegt **über** dem Herzen, wo der Druck kleiner ist.
-- <InlineMath math="0{,}018\text{ N}" /> multipliziert den Wert in mmHg mit der Fläche, ohne ihn erst in **Pascal** umzurechnen.
-- <InlineMath math="120\text{ mmHg}" /> übersieht, dass die Manschette den Druck **dort misst, wo sie sitzt**.
+Die Kraft nutzt **den Druck in Pascal**, nicht die Anzeige in mmHg:
+
+<BlockMath math="F=pA=1{,}188\times10^4\times2{,}0\times10^{-4}=2{,}4\text{ N}" />
+
+## Antworten mit Fehlern
+
+- <InlineMath math="151\text{ mmHg}" /> addieren die Blutsäule, doch **die gehobene Manschette liegt über dem Herzen**, wo der Druck kleiner ist.
+- <InlineMath math="0{,}018\text{ N}" /> multiplizieren die Anzeige in mmHg mit der Fläche, obwohl der Druck erst in Pascal stehen muss.
+- <InlineMath math="120\text{ mmHg}" /> behalten die Anzeige auf Herzhöhe, obwohl die Manschette den Druck dort misst, wo sie sitzt.
+
+# Antwort
+
+**Die gehobene Manschette zeigt etwa <InlineMath math="89\text{ mmHg}" />, und das Blut drückt mit etwa <InlineMath math="2{,}4\text{ N}" /> auf die Arterienwand**.

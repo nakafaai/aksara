@@ -1,6 +1,27 @@
-# Wärme pro Gramm gibt die Masse, der Wirkungsgrad die elektrische Leistung, und jede Halbwertszeit halbiert sie
+# Gegeben
 
-Die Quelle gibt <InlineMath math="2240" /> W Wärme bei <InlineMath math="0{,}56" /> W pro Gramm, sie enthält also <InlineMath math="2240 \div 0{,}56 = 4000" /> g, das sind <InlineMath math="4{,}0" /> kg. Ihre elektrische Leistung beim Start ist <InlineMath math="0{,}060 \times 2240 = 134" /> W.
+Die Plutonium-238-Quelle einer Raumsonde hat eine Halbwertszeit von <InlineMath math="88" /> Jahren und gibt <InlineMath math="0{,}56\text{ W}" /> Wärme pro Gramm ab. Beim Start liefert sie <InlineMath math="2240\text{ W}" /> Wärme, und **sie wandelt <InlineMath math="6{,}0\,\%" /> der Wärme in elektrische Leistung um**.
+
+# Gesucht
+
+Die elektrische Leistung <InlineMath math="176" /> Jahre nach dem Start, und die Masse Plutonium, die beim Start nötig wäre, um dann <InlineMath math="40\text{ W}" /> elektrische Leistung zu haben.
+
+# Lösung
+
+Schneide einen Kuchen in zwei Hälften und den Rest noch einmal in zwei. **Zweimal halbieren lässt ein Viertel übrig, nicht nichts**. Plutonium zerfällt genauso, und die Wärme, die es abgibt, sinkt mit.
+
+> Die elektrische Leistung ist ein fester Anteil der Zerfallswärme, also halbiert sie sich mit dem Plutonium in jeder Halbwertszeit.
+
+## Die Leistung nach zwei Halbwertszeiten
+
+Die <InlineMath math="176" /> Jahre sind **genau zwei Halbwertszeiten**:
+
+<BlockMath math="\begin{aligned}
+P_0&=0{,}060\times2240=134{,}4\text{ W}\\
+P&=134{,}4\times\left(\tfrac{1}{2}\right)^{176/88}=\tfrac{134{,}4}{4}=34\text{ W}
+\end{aligned}" />
+
+Das Balkendiagramm unten zeigt die elektrische Leistung beim Start und nach jeder Halbwertszeit. Lies es von links nach rechts.
 
 <Chart
   title={<>Die Leistung halbiert sich mit dem Plutonium</>}
@@ -13,12 +34,24 @@ Die Quelle gibt <InlineMath math="2240" /> W Wärme bei <InlineMath math="0{,}56
   description={<>Die Wärme stammt aus dem Zerfall, sie halbiert sich also alle achtundachtzig Jahre mit dem Plutonium, und die elektrische Leistung, ein fester Anteil der Wärme, halbiert sich mit.</>}
 />
 
-Nach <InlineMath math="176" /> Jahren, **zwei Halbwertszeiten**, ist nur ein Viertel des Plutoniums übrig, Wärme und elektrische Leistung sind also ein Viertel der Startwerte: <InlineMath math="134 \div 4 = 34" /> W.
+**Jeder Balken ist halb so hoch wie der vorige**.
 
-**Genug für das Missionsende**: <InlineMath math="40" /> W elektrische Leistung bei <InlineMath math="6{,}0\%" /> verlangen nach zwei Halbwertszeiten <InlineMath math="40 \div 0{,}060 = 667" /> W Wärme, beim Start also <InlineMath math="4 \times 667 = 2670" /> W. Bei <InlineMath math="0{,}56" /> W pro Gramm sind das <InlineMath math="2670 \div 0{,}56 = 4{,}8 \times 10^3" /> g, etwa <InlineMath math="4{,}8" /> kg.
+## Das Plutonium für die spätere Leistung
 
-# Warum die anderen Antworten falsch sind
+Rechne vom Ende zurück: **die Wärme beim Start muss viermal so groß sein wie die später nötige**:
 
-- <InlineMath math="67\text{ W}" /> und <InlineMath math="2{,}4\text{ kg}" /> halbieren nur einmal, doch <InlineMath math="176" /> Jahre sind **zwei** Halbwertszeiten.
-- <InlineMath math="560\text{ W}" /> und <InlineMath math="0{,}29\text{ kg}" /> lassen den **Wirkungsgrad** von <InlineMath math="6{,}0\%" /> weg und halten Wärme für elektrische Leistung.
-- <InlineMath math="1{,}2\text{ kg}" /> legt die Quelle für <InlineMath math="40" /> W beim Start aus und vergisst, dass sie <InlineMath math="176" /> Jahre lang **zerfällt**.
+<BlockMath math="\begin{aligned}
+H_{176}&=\tfrac{40}{0{,}060}=666{,}7\text{ W}\\
+H_0&=4\times666{,}7=2667\text{ W}\\
+m&=\tfrac{2667}{0{,}56}=4{,}76\times10^3\text{ g}=4{,}8\text{ kg}
+\end{aligned}" />
+
+## Antworten mit Fehlern
+
+- <InlineMath math="67\text{ W}" /> und <InlineMath math="2{,}4\text{ kg}" /> halbieren nur einmal, doch **<InlineMath math="176" /> Jahre sind zwei Halbwertszeiten**.
+- <InlineMath math="560\text{ W}" /> und <InlineMath math="0{,}29\text{ kg}" /> lassen den Wirkungsgrad weg, obwohl nur <InlineMath math="6{,}0\,\%" /> der Wärme elektrische Leistung werden.
+- <InlineMath math="1{,}2\text{ kg}" /> legen die Quelle für <InlineMath math="40\text{ W}" /> beim Start aus, obwohl sie vorher <InlineMath math="176" /> Jahre zerfällt.
+
+# Antwort
+
+**Die Quelle liefert nach <InlineMath math="176" /> Jahren etwa <InlineMath math="34\text{ W}" />, und die Sonde bräuchte beim Start etwa <InlineMath math="4{,}8\text{ kg}" /> Plutonium**.

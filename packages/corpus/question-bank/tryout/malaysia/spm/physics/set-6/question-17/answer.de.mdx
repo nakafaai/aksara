@@ -1,6 +1,32 @@
-# Brechkräfte mit Vorzeichen addieren, dann das Paar als eine Sammellinse behandeln
+# Gegeben
 
-Die Brechkräfte addieren sich mit Vorzeichen: <InlineMath math="+5{,}0 - 2{,}0 = +3{,}0" /> D, ein **sammelndes** Paar mit <InlineMath math="f = 33{,}3" /> cm.
+Eine dünne Sammellinse mit der Brechkraft <InlineMath math="+5{,}0\text{ D}" /> und eine dünne Zerstreuungslinse mit <InlineMath math="-2{,}0\text{ D}" /> liegen aneinander, sodass **sie wie eine Linse wirken, deren Brechkraft die Summe beider Brechkräfte ist**.
+
+<BlockMath math="P = P_1 + P_2" />
+
+Eine kleine Lampe steht <InlineMath math="50\text{ cm}" /> vor dem Paar, und ein Schirm steht dort, wo ihr Bild scharf ist. **Dann wird die Zerstreuungslinse entfernt**, während der Schirm an seinem Platz bleibt.
+
+# Gesucht
+
+Wie weit von der Sammellinse die Lampe stehen muss, damit das Bild auf dem Schirm wieder scharf ist, und wie groß dieses Bild im Vergleich zur Lampe ist.
+
+# Lösung
+
+Eine Kamera stellt scharf, indem sie ihr Objektiv verschiebt. Hier kann sich der Schirm nicht bewegen, also muss bei einer stärkeren Linse **stattdessen die Lampe wandern**, damit wieder ein scharfes Bild auf dem Schirm entsteht.
+
+> Brechkräfte dünner Linsen in Kontakt addieren sich mit Vorzeichen. Steht der Schirm fest, bleibt die Bildweite gleich, und nur die Gegenstandsweite kann sich an die neue Brechkraft anpassen.
+
+## Brechkraft des Paars und Lage des Schirms
+
+Rechne in Metern, dann ist die Brechkraft in Dioptrien eins durch die Brennweite. Die Linsengleichung lautet dann **eins durch Gegenstandsweite plus eins durch Bildweite gleich Brechkraft**.
+
+<BlockMath math="\begin{aligned}
+P &= +5{,}0 + (-2{,}0) = +3{,}0\text{ D}\\
+\frac1v &= P - \frac1u = 3{,}0 - \frac{1}{0{,}50} = 1{,}0\text{ m}^{-1}\\
+v &= 1{,}0\text{ m} = 100\text{ cm}
+\end{aligned}" />
+
+Das Flussdiagramm macht denselben Schritt in Zentimetern. Achte darauf, wo es den Schirm hinsetzt.
 
 <Mermaid
   title={<>Brechkräfte addieren, dann wie eine Linse rechnen</>}
@@ -10,18 +36,36 @@ Die Brechkräfte addieren sich mit Vorzeichen: <InlineMath math="+5{,}0 - 2{,}0 
       N0["P = +5,0 − 2,0 = +3,0 D"] --> N1["f = 100 ÷ 3,0 = 33,3 cm"]
       N1 --> N2["1/v = 1/33,3 − 1/50 = 0,010"]
       N2 --> N3["v = 100 cm, reell, hinter den Linsen"]
-      N3 --> N4["m = 100 ÷ 50 = 2, umgekehrt"]
   `}
 />
 
-Mit der Lampe bei <InlineMath math="50" /> cm ist <InlineMath math="\tfrac{1}{v} = \tfrac{1}{33{,}3} - \tfrac{1}{50} = 0{,}010" />, das Bild ist also reell, <InlineMath math="100" /> cm hinter den Linsen und <InlineMath math="100 \div 50 = 2" />-mal so groß, auf dem Kopf.
+Der Schirm steht **<InlineMath math="100\text{ cm}" /> hinter den Linsen** und bleibt für den Rest der Aufgabe dort.
 
-**Neu scharf stellen mit einer Linse**: Allein hat die Sammellinse <InlineMath math="f = 20" /> cm. Mit dem Bild bei <InlineMath math="100" /> cm ist <InlineMath math="\tfrac{1}{u} = \tfrac{1}{20} - \tfrac{1}{100} = 0{,}040" />, die Lampe muss also auf <InlineMath math="25" /> cm, **viel näher**, weil die stärkere Linse das Licht stärker bricht.
+## Die Lampe für die Sammellinse allein verschieben
 
-**Die neue Bildgröße**: Das Bild ist weiter <InlineMath math="100" /> cm entfernt, die Lampe aber nur noch <InlineMath math="25" /> cm, das Bild ist also <InlineMath math="100 \div 25 = 4" />-mal so groß, **doppelt so groß** wie vorher.
+Ohne Zerstreuungslinse steigt die Brechkraft auf <InlineMath math="+5{,}0\text{ D}" />, während **die Bildweite bei <InlineMath math="1{,}0\text{ m}" /> bleibt**.
 
-# Warum die anderen Antworten falsch sind
+<BlockMath math="\begin{aligned}
+\frac1u &= P - \frac1v = 5{,}0 - \frac{1}{1{,}0} = 4{,}0\text{ m}^{-1}\\
+u &= 0{,}25\text{ m} = 25\text{ cm}
+\end{aligned}" />
 
-- <InlineMath math="50\text{ cm}" /> übersieht, dass das Entfernen einer Linse **die Brechkraft ändert**.
-- <InlineMath math="0{,}25" />-mal teilt die Lampenweite durch die Bildweite, **verkehrt herum**.
-- <InlineMath math="17\text{ cm}" /> addiert die Kehrwerte für die Lampenweite, doch ein reelles Bild verlangt, sie **abzuziehen**.
+Die stärkere Linse bricht das Licht stärker, also muss die Lampe **viel näher heran**, auf <InlineMath math="25\text{ cm}" /> vor die Sammellinse.
+
+## Größe des neuen Bildes
+
+Der Abbildungsmaßstab ist die Bildweite geteilt durch **die neue Gegenstandsweite**.
+
+<BlockMath math="m = \frac{v}{u} = \frac{100}{25} = 4" />
+
+Das Bild ist <InlineMath math="4" />-mal so groß wie die Lampe und steht auf dem Kopf, also **doppelt so stark vergrößert** wie mit dem Paar, das den Maßstab <InlineMath math="2" /> lieferte.
+
+## Antworten mit altem Aufbau oder vertauschtem Verhältnis
+
+- <InlineMath math="50\text{ cm}" /> mit dem <InlineMath math="2" />-Fachen übersieht, dass das Entfernen einer Linse **die Brechkraft ändert**, und die alte Lampenposition nicht mehr auf den Schirm abbildet.
+- <InlineMath math="25\text{ cm}" /> mit dem <InlineMath math="0{,}25" />-Fachen teilt die Lampenweite durch die Bildweite, **verkehrt herum**.
+- <InlineMath math="17\text{ cm}" /> mit dem <InlineMath math="6" />-Fachen **addiert die beiden Kehrwerte** für die Lampenweite, doch ein reelles Bild verlangt, den einen vom anderen abzuziehen.
+
+# Antwort
+
+Die Lampe muss auf **<InlineMath math="25\text{ cm}" /> vor die Sammellinse** rücken, und das Bild auf dem Schirm ist dann **<InlineMath math="4" />-mal so groß wie die Lampe**.

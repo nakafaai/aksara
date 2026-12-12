@@ -1,6 +1,26 @@
-# Find the speed, then remember the second buoy is not waiting for the same crest
+# Given
 
-A crest every <InlineMath math="5.0" /> s is <InlineMath math="0.20" /> Hz, so <InlineMath math="v = 0.20 \times 40 = 8.0" /> m/s. A given crest takes <InlineMath math="100 \div 8.0 = 12.5" /> s to reach the second buoy.
+Sea waves travel towards the shore past two buoys. Their crests are <InlineMath math="40\text{ m}" /> apart, and a crest passes each buoy every <InlineMath math="5.0\text{ s}" />. The second buoy is <InlineMath math="100\text{ m}" /> nearer the shore than the first, along the direction of travel. The buoys are then moved, **still <InlineMath math="100\text{ m}" /> apart, into shallower water** where **the same waves travel at <InlineMath math="6.0\text{ m s}^{-1}" />**.
+
+# Asked
+
+In the shallower water, how long after a crest passes the first buoy a crest next passes the second buoy, and the smallest spacing of at least <InlineMath math="100\text{ m}" /> at which the two buoys would rise and fall exactly in antiphase.
+
+# Solution
+
+Two corks bob on a pond as ripples pass. Each cork rises whenever any crest comes under it, so how the two move relative to each other depends on **how many wavelengths fit between them**, not on which crest is which.
+
+> When waves move into shallower water, the frequency stays the same and the speed changes, so the wavelength changes too. Two points bob in antiphase when they are an odd number of half wavelengths apart.
+
+## Period and wavelength in the shallow water
+
+The period is set by whatever makes the waves, so it stays at <InlineMath math="5.0\text{ s}" />. Only **the speed and the wavelength change**.
+
+<BlockMath math="\lambda = vT = 6.0\times 5.0 = 30\text{ m}" />
+
+## The same reasoning in the deep water
+
+The flowchart works the question for the deep water, where the buoys started. Follow how the travel time of one crest is cut down by whole periods.
 
 <Mermaid
   title={<>Two and a Half Wavelengths Apart</>}
@@ -14,14 +34,36 @@ A crest every <InlineMath math="5.0" /> s is <InlineMath math="0.20" /> Hz, so <
   `}
 />
 
-But **other crests** reach the second buoy every <InlineMath math="5.0" /> s, so the next one comes <InlineMath math="12.5 - 2 \times 5.0 = 2.5" /> s later. The buoys are two and a half wavelengths apart, half a period out of step.
+In the deep water the next crest arrives <InlineMath math="2.5\text{ s}" /> later, half a period, because the gap is two and a half wavelengths. **The same steps now run with the shallow water speed**.
 
-**In shallower water**: the period stays <InlineMath math="5.0" /> s, so a crest now takes <InlineMath math="100 \div 6.0 = 16.7" /> s to cross the gap, and crests still arrive every <InlineMath math="5.0" /> s. The next one at the second buoy comes <InlineMath math="16.7 - 3 \times 5.0 = 1.7" /> s later, because the gap is now <InlineMath math="3.33" /> wavelengths of **only <InlineMath math="30" /> metres**.
+## Next crest at the second buoy
 
-**Spacing for antiphase**: in the shallow water the wavelength is <InlineMath math="6.0 \times 5.0 = 30" /> m. The buoys move in antiphase when they are an odd number of half wavelengths apart, <InlineMath math="15, 45, 75, 105" /> m and so on, so the smallest spacing of at least <InlineMath math="100" /> m is <InlineMath math="105" /> m.
+One crest needs some time to cross the gap, but other crests reach the second buoy every <InlineMath math="5.0\text{ s}" />. Remove **whole periods** from the travel time.
 
-# Why the other options are wrong
+<BlockMath math="\begin{aligned}
+t &= \frac{100}{6.0} = 16.67\text{ s}\\
+t - 3T &= 16.67 - 3(5.0) = 1.67\text{ s}
+\end{aligned}" />
 
-- <InlineMath math="100\text{ m}" /> keeps the deep-water wavelength of <InlineMath math="40" /> m, but slower waves of the same period have a **shorter** wavelength.
-- <InlineMath math="2.5\text{ s}" /> is the time in the **deep water**, before the buoys were moved.
-- <InlineMath math="120\text{ m}" /> is four whole wavelengths, which puts the buoys **in phase**.
+The next crest passes the second buoy about <InlineMath math="1.7\text{ s}" /> later. The gap now holds <InlineMath math="3.33" /> wavelengths, so the second buoy lags by **a third of a period** beyond three whole waves.
+
+## Spacing for antiphase
+
+Antiphase needs an **odd number of half wavelengths**, and each half wavelength is now <InlineMath math="15\text{ m}" />.
+
+<BlockMath math="\begin{aligned}
+d &= \left(n+\tfrac12\right)\lambda = 15,\ 45,\ 75,\ 105,\ \ldots\text{ m}\\
+d_\text{min} &= 3.5\times 30 = 105\text{ m}
+\end{aligned}" />
+
+The first spacing in that list that is at least <InlineMath math="100\text{ m}" /> is **<InlineMath math="105\text{ m}" />**, three and a half wavelengths.
+
+## Choices that keep the deep water picture
+
+- <InlineMath math="1.7\text{ s}" /> with <InlineMath math="100\text{ m}" /> keeps the deep water view, where <InlineMath math="100\text{ m}" /> was two and a half wavelengths, but slower waves of the same period have **a shorter wavelength**.
+- <InlineMath math="2.5\text{ s}" /> with <InlineMath math="105\text{ m}" /> gives the time in the **deep water**, before the buoys were moved.
+- <InlineMath math="1.7\text{ s}" /> with <InlineMath math="120\text{ m}" /> uses four whole wavelengths, which puts the buoys **in phase**.
+
+# Answer
+
+In the shallower water the next crest passes the second buoy **about <InlineMath math="1.7\text{ s}" />** after a crest passes the first, and the smallest spacing for antiphase of at least <InlineMath math="100\text{ m}" /> is **<InlineMath math="105\text{ m}" />**.

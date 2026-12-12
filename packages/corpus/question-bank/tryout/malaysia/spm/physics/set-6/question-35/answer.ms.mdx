@@ -1,6 +1,24 @@
-# Kira baris daripada jadual kebenaran, kemudian tulis semula litar untuk get TAKDAN
+# Diberi
 
-Pemanas hidup dalam **empat baris** dengan <InlineMath math="F = 1" />, dan dalam satu baris lagi dengan <InlineMath math="T = W = 1" /> tetapi <InlineMath math="F = 0" />: <InlineMath math="5" /> daripada <InlineMath math="8" /> gabungan.
+Sebuah pemanas rumah hijau mengikut **petua di bawah**, iaitu hidup apabila sejuk dengan tingkap tertutup, atau bila-bila masa penggera fros hidup:
+
+<BlockMath math="H=(T\cdot W)+F" />
+
+Litar itu hanya boleh menggunakan get TAKDAN dua input.
+
+# Ditanya
+
+Bilangan daripada lapan gabungan <InlineMath math="T" />, <InlineMath math="W" /> dan <InlineMath math="F" /> yang menghidupkan pemanas, dan bilangan get TAKDAN paling sedikit untuk membina litar itu.
+
+# Penyelesaian
+
+Petua seperti "keluar jika cuaca cerah dan kamu lapang, atau bila-bila masa kawan menelefon" ada dua jalan kepada ya. **Satu jalan sahaja sudah mencukupi**. Petua pemanas berfungsi sama, dengan penggera fros sebagai kawan yang menelefon.
+
+> ATAU bagi suatu DAN menjadi TAKDAN bagi dua output TAKDAN, jadi tiga get sudah cukup.
+
+## Mengira baris
+
+Penggera fros sahaja **menghidupkan pemanas dalam empat baris**, dan keadaan sejuk dengan tingkap tertutup menambah satu lagi. Carta bar di bawah menunjukkan pemanas bagi setiap gabungan, ditulis mengikut susunan <InlineMath math="T" />, <InlineMath math="W" />, <InlineMath math="F" />. Baca dari kiri ke kanan.
 
 <Chart
   title={<>Pemanas bagi Setiap Gabungan</>}
@@ -13,10 +31,24 @@ Pemanas hidup dalam **empat baris** dengan <InlineMath math="F = 1" />, dan dala
   description={<>Input ditulis mengikut susunan T, W, F. Pemanas hidup dalam empat baris dengan penggera fros hidup, dan dalam satu baris lagi, apabila sejuk dengan tingkap tertutup.</>}
 />
 
-Menurut petua De Morgan, <InlineMath math="H = \overline{\overline{T \cdot W} \cdot \overline{F}}" />. Satu get TAKDAN membina <InlineMath math="\overline{T \cdot W}" />, get kedua dengan kedua-dua input disambung membina <InlineMath math="\overline{F}" />, dan get TAKDAN ketiga menggabungkannya. Jadi **tiga** get sudah cukup.
+**Lima daripada lapan bar berada pada satu**.
 
-# Mengapa pilihan lain salah
+## Membina litar daripada get TAKDAN
 
-- <InlineMath math="5" /> get menukar setiap DAN dan ATAU kepada versi TAKDAN secara berasingan, tetapi penyongsang di antaranya **terbatal**.
-- <InlineMath math="4" /> gabungan hanya mengira baris fros dan terlepas baris **sejuk dan tertutup**.
-- <InlineMath math="2" /> get meninggalkan get yang **menyongsangkan** <InlineMath math="F" />.
+Petua De Morgan menukar ATAU kepada **TAKDAN bagi dua input yang disongsangkan**:
+
+<BlockMath math="H=(T\cdot W)+F=\overline{\overline{T\cdot W}\cdot\overline{F}}" />
+
+- Get TAKDAN pertama menerima <InlineMath math="T" /> dan <InlineMath math="W" /> lalu memberi <InlineMath math="\overline{T\cdot W}" />.
+- Get kedua mempunyai kedua-dua input disambung kepada <InlineMath math="F" /> dan memberi <InlineMath math="\overline{F}" />.
+- Get TAKDAN ketiga menerima dua output itu dan memberi <InlineMath math="H" />.
+
+## Jawapan yang tersasar
+
+- <InlineMath math="5" /> get menukar setiap DAN dan ATAU kepada versi TAKDAN secara berasingan, sedangkan **penyongsang di antara keduanya saling membatalkan**.
+- <InlineMath math="4" /> gabungan hanya mengira baris fros, sedangkan baris sejuk dengan tingkap tertutup juga menghidupkan pemanas.
+- <InlineMath math="2" /> get meninggalkan get yang menyongsangkan <InlineMath math="F" />, sedangkan get TAKDAN terakhir memerlukan <InlineMath math="\overline{F}" />.
+
+# Jawapan
+
+**Pemanas hidup bagi <InlineMath math="5" /> gabungan, dan <InlineMath math="3" /> get TAKDAN membina litar itu**.

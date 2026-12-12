@@ -1,6 +1,28 @@
-# Den Eingang bestimmen, den Verlust nehmen, dann legt der Kühlwasseranteil beide Ströme fest
+# Gegeben
 
-Bei <InlineMath math="25\%" /> Wirkungsgrad nimmt der Motor <InlineMath math="80" /> kW auf und verschwendet <InlineMath math="60" /> kW, das Kühlwasser trägt <InlineMath math="0{,}40 \times 60 = 24" /> kW, **nicht den ganzen Eingang**.
+Ein Automotor liefert **<InlineMath math="20\text{ kW}" /> mechanische Leistung bei einem Wirkungsgrad von <InlineMath math="25\%" />**. Von der verlorenen Energie trägt das Kühlwasser <InlineMath math="40\%" /> fort, das sich beim Durchlauf durch den Motor um <InlineMath math="12^\circ\text{C}" /> erwärmt. Im Kühler **nimmt die Luft diese ganze Wärme** vom Wasser auf und erwärmt sich um <InlineMath math="8{,}0^\circ\text{C}" />. Die spezifische Wärmekapazität beträgt <InlineMath math="4200\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" /> für Wasser und <InlineMath math="1000\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" /> für Luft.
+
+# Gesucht
+
+Die Masse Kühlwasser, die pro Sekunde durch den Motor fließen muss, und die Masse Luft, die pro Sekunde durch den Kühler strömen muss.
+
+# Lösung
+
+Halte an einem heißen Tag die Hand hinter den Kühlergrill eines Autos. Die austretende Luft ist nur warm, doch es braucht einen kräftigen Luftstrom, um fortzutragen, was ein dünner Wasserstrom gebracht hat, denn **Luft speichert pro Kilogramm viel weniger Wärme** als Wasser.
+
+> Der Wirkungsgrad vergleicht die nutzbare Leistung mit der gesamten zugeführten Leistung, also ist der Verlust Zufuhr minus Nutzen und kein Anteil am Nutzen. Pro Sekunde ist die Wärme, die ein Strom fortträgt, gleich Masse pro Sekunde mal spezifischer Wärmekapazität mal Temperaturanstieg.
+
+## Zugeführte Leistung und Anteil des Kühlwassers
+
+Die <InlineMath math="20\text{ kW}" /> sind die nutzbare Leistung, also teile durch den Wirkungsgrad, um **die zugeführte Leistung** zu erhalten, und ziehe dann den Nutzen ab, um den Verlust zu finden.
+
+<BlockMath math="\begin{aligned}
+P_\text{zu} &= \frac{20}{0{,}25} = 80\text{ kW}\\
+P_\text{Verlust} &= 80 - 20 = 60\text{ kW}\\
+P_\text{Kühlwasser} &= 0{,}40\times 60 = 24\text{ kW}
+\end{aligned}" />
+
+Das Flussdiagramm verfolgt die Energie von der Zufuhr bis zu den beiden Strömen. Achte darauf, wo sich die Kette nach den <InlineMath math="24\text{ kW}" /> des Kühlwassers teilt.
 
 <Mermaid
   title={<>Der verschwendeten Energie folgen</>}
@@ -14,10 +36,31 @@ Bei <InlineMath math="25\%" /> Wirkungsgrad nimmt der Motor <InlineMath math="80
   `}
 />
 
-Bei <InlineMath math="12" /> Grad Erwärmung muss das Wasser mit <InlineMath math="24\,000 \div (4200 \times 12) = 0{,}48" /> kg/s fließen. Dieselben <InlineMath math="24" /> kW erwärmen die Luft um <InlineMath math="8{,}0" /> Grad, es müssen also <InlineMath math="3{,}0" /> kg Luft pro Sekunde durchströmen, viel mehr Masse, weil Luft **weniger Wärme pro Kilogramm** aufnimmt.
+Beide Ströme hängen an **denselben <InlineMath math="24\text{ kW}" />**, also verdirbt ein Fehler vor der Verzweigung beide Antworten im gleichen Verhältnis.
 
-# Warum die anderen Antworten falsch sind
+## Masse Wasser pro Sekunde
 
-- <InlineMath math="0{,}63\text{ kg s}^{-1}" /> nimmt den Kühlwasseranteil vom **ganzen Eingang** statt vom Verlust.
-- <InlineMath math="1{,}2\text{ kg s}^{-1}" /> schickt den **ganzen** Verlust ins Kühlwasser statt vierzig Prozent.
-- <InlineMath math="0{,}12\text{ kg s}^{-1}" /> nimmt als Verlust drei Viertel des **Ausgangs** statt des Eingangs.
+Pro Sekunde nimmt das Wasser <InlineMath math="24\,000\text{ J}" /> auf und erwärmt sich dabei um <InlineMath math="12^\circ\text{C}" />. Teile diese Leistung durch **die Wärme, die ein Kilogramm** für diesen Anstieg aufnimmt.
+
+<BlockMath math="\begin{aligned}
+\frac{m}{t} &= \frac{P}{c\,\Delta\theta} = \frac{24\,000}{4200\times 12}\\
+&= 0{,}476\text{ kg s}^{-1}
+\end{aligned}" />
+
+## Masse Luft pro Sekunde
+
+Der Kühler gibt dieselben <InlineMath math="24\,000\text{ J}" /> pro Sekunde an die Luft ab, die sich nur um <InlineMath math="8{,}0^\circ\text{C}" /> erwärmt und **eine viel kleinere spezifische Wärmekapazität** hat.
+
+<BlockMath math="\frac{m}{t} = \frac{24\,000}{1000\times 8{,}0} = 3{,}0\text{ kg s}^{-1}" />
+
+Das ist mehr als sechsmal so viel Masse wie beim Wasser, weil **jedes Kilogramm Luft viel weniger Wärme aufnimmt**.
+
+## Antworten mit falscher Ausgangsleistung
+
+- <InlineMath math="0{,}63\text{ kg s}^{-1}" /> mit <InlineMath math="4{,}0\text{ kg s}^{-1}" /> nimmt vierzig Prozent der **ganzen Zufuhr von <InlineMath math="80\text{ kW}" />** statt vierzig Prozent des Verlusts.
+- <InlineMath math="1{,}2\text{ kg s}^{-1}" /> mit <InlineMath math="7{,}5\text{ kg s}^{-1}" /> schickt **den ganzen Verlust von <InlineMath math="60\text{ kW}" />** ins Kühlwasser statt nur vierzig Prozent davon.
+- <InlineMath math="0{,}12\text{ kg s}^{-1}" /> mit <InlineMath math="0{,}75\text{ kg s}^{-1}" /> hält die <InlineMath math="20\text{ kW}" /> für die Zufuhr und nimmt als Verlust **drei Viertel davon**, sodass für das Kühlwasser nur <InlineMath math="6{,}0\text{ kW}" /> bleiben.
+
+# Antwort
+
+Etwa **<InlineMath math="0{,}48\text{ kg}" /> Kühlwasser** müssen pro Sekunde durch den Motor fließen, und **<InlineMath math="3{,}0\text{ kg}" /> Luft** müssen pro Sekunde durch den Kühler strömen.

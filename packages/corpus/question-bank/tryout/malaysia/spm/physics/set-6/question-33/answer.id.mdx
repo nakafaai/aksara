@@ -1,6 +1,20 @@
-# Daya dan hambatan memberi arus induksi, lalu tegangan memberi perbandingan lilitan
+# Diketahui
 
-Daya pemanasan di dasar adalah <InlineMath math="I^2R" />, jadi <InlineMath math="I = \sqrt{2000 \div 0{,}010} = 447" /> A, sekitar <InlineMath math="450" /> A, didorong tegangan induksi hanya <InlineMath math="447 \times 0{,}010 = 4{,}47" /> V.
+Sebuah kompor induksi memasok <InlineMath math="2000\text{ W}" /> ke panci baja yang dasarnya berlaku sebagai **satu lilitan tertutup berhambatan <InlineMath math="0{,}010\,\Omega" />**. Kumparan kompor dihubungkan ke jala-jala <InlineMath math="230\text{ V}" />, dan kumparan serta dasar panci membentuk transformator ideal.
+
+# Ditanyakan
+
+Jumlah lilitan kumparan kompor, dan daya yang sampai ke panci jika kumparan dililit ulang dengan <InlineMath math="41" /> lilitan pada jala-jala yang sama.
+
+# Penyelesaian
+
+Tuas dengan lengan panjang di satu sisi dan lengan pendek di sisi lain menukar dorongan yang panjang dan lembut menjadi dorongan pendek yang kuat. **Transformator menukar tegangan dengan arus dengan cara yang sama**. Di sini dasar panci adalah sekunder satu lilitan yang hanya butuh beberapa volt tetapi ratusan ampere.
+
+> Lilitan kumparan kompor yang lebih sedikit memberi tiap lilitan panci lebih banyak volt, dan pemanasan naik sebanding kuadrat volt itu.
+
+## Arus dan tegangan di dasar panci
+
+Daya pemanasan dan hambatan dasar menentukan **arus dan tegangan yang diinduksi di dalamnya**. Diagram alir berikut menelusurinya sampai jumlah lilitan. Baca dari kiri ke kanan.
 
 <Mermaid
   title={<>Transformator dengan Panci sebagai Sekundernya</>}
@@ -13,12 +27,34 @@ Daya pemanasan di dasar adalah <InlineMath math="I^2R" />, jadi <InlineMath math
   `}
 />
 
-Untuk transformator ideal tegangan sebanding jumlah lilitan. Dasar panci adalah **satu lilitan**, jadi kumparan punya <InlineMath math="230 \div 4{,}47 = 51" /> lilitan. Di sisi jala-jala arusnya hanya <InlineMath math="2000 \div 230 = 8{,}7" /> A.
+**Arus besar hanya butuh tegangan kecil pada dasar panci**:
 
-**Lilitan lebih sedikit**: dengan <InlineMath math="41" /> lilitan tegangan panci naik menjadi <InlineMath math="230 \div 41 = 5{,}6" /> V, dan daya sebanding **kuadrat** tegangan itu: <InlineMath math="5{,}6^2 \div 0{,}010 = 3{,}1" /> kW.
+<BlockMath math="\begin{aligned}
+I&=\sqrt{\tfrac{P}{R}}=\sqrt{\tfrac{2000}{0{,}010}}=447{,}2\text{ A}\\
+V_s&=IR=447{,}2\times0{,}010=4{,}472\text{ V}
+\end{aligned}" />
 
-# Kenapa pilihan lain salah
+## Lilitan pada kumparan
 
-- Satu lilitan menganggap kumparan seperti dasar panci, padahal kumparan pada <InlineMath math="230" /> V harus **menurunkan tegangan**.
-- <InlineMath math="1{,}6\text{ kW}" /> menurunkan daya bersama lilitan, padahal lilitan primer lebih sedikit memberi panci **lebih banyak** tegangan.
-- <InlineMath math="2{,}5\text{ kW}" /> menskalakan daya dengan tegangan, padahal daya pada hambatan tetap sebanding **kuadrat** tegangan.
+Pada transformator ideal **tegangan mengikuti jumlah lilitan**, dan dasar panci adalah satu lilitan:
+
+<BlockMath math="N_p=N_s\times\tfrac{V_p}{V_s}=1\times\tfrac{230}{4{,}472}=51" />
+
+## Kumparan yang dililit ulang
+
+Dengan <InlineMath math="41" /> lilitan tiap lilitan kumparan mengambil lebih banyak tegangan jala-jala, jadi **dasar panci mendapat lebih banyak volt**:
+
+<BlockMath math="\begin{aligned}
+V_s&=\tfrac{230}{41}=5{,}610\text{ V}\\
+P&=\tfrac{V_s^2}{R}=\tfrac{5{,}610^2}{0{,}010}=3{,}15\times10^3\text{ W}=3{,}1\text{ kW}
+\end{aligned}" />
+
+## Jawaban yang meleset
+
+- Satu lilitan menganggap kumparan seperti dasar panci, padahal **kumparan pada <InlineMath math="230\text{ V}" /> harus menurunkan tegangan**.
+- <InlineMath math="1{,}6\text{ kW}" /> menurunkan daya bersama lilitan, padahal lilitan kumparan yang lebih sedikit memberi panci tegangan lebih besar.
+- <InlineMath math="2{,}5\text{ kW}" /> mengubah daya sebanding tegangan, padahal pada hambatan tetap daya sebanding kuadrat tegangan.
+
+# Jawaban
+
+**Kumparan kompor punya <InlineMath math="51" /> lilitan, dan dengan <InlineMath math="41" /> lilitan sekitar <InlineMath math="3{,}1\text{ kW}" /> akan sampai ke panci**.
