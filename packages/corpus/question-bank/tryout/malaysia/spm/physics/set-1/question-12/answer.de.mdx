@@ -1,26 +1,20 @@
-# Die Heizleistung aus der Flüssigphase
+# Gegeben
 
-Die Leistung des Heizers ist nicht gegeben, lässt sich aber aus der Phase bestimmen, in der die Flüssigkeit K wärmer wird. **Dieselbe Leistung** wirkt dann auch beim Schmelzen. Nimm die Temperaturänderung von <InlineMath math="20^\circ\text{C}" />, nicht die Endtemperatur, und die Zeit in Sekunden.
+Ein Tauchsieder mit **konstanter Leistung** erhitzt <InlineMath math="0{,}20\text{ kg}" /> des festen Stoffes K. K **schmilzt <InlineMath math="5{,}0\text{ Minuten}" /> lang bei konstanter Temperatur**. Danach erwärmt sich die Flüssigkeit in <InlineMath math="2{,}0\text{ Minuten}" /> von <InlineMath math="80^\circ\text{C}" /> auf <InlineMath math="100^\circ\text{C}" />. Die spezifische Wärmekapazität von flüssigem K ist <InlineMath math="2000\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" />, und es geht keine Wärme verloren.
 
-Starte das Labor und achte auf den flachen Teil der Kurve. Die Leistung des Heizers folgt aus dem ansteigenden Teil, und genau diese Leistung wirkt während der ganzen Schmelzzeit.
+# Gesucht
 
-<HeatingCurveLab
-  title={<>Die Erwärmungskurve von K</>}
-  description={<><InlineMath math="0{,}20\text{ kg}" /> K schmelzen <InlineMath math="5{,}0\text{ Minuten}" /> lang, dann erwärmt sich die Flüssigkeit in <InlineMath math="2{,}0\text{ Minuten}" /> von <InlineMath math="80^\circ\text{C}" /> auf <InlineMath math="100^\circ\text{C}" />.</>}
-  labels={{
-    latent: <>Spezifische Schmelzwärme</>,
-    power: <>Leistung des Heizers</>,
-    viewLabel: "Erwärmungskurve des Stoffes K",
-  }}
-  finalTemperature={100}
-  liquidHeat={2000}
-  mass={0.2}
-  meltMinutes={5}
-  meltingPoint={80}
-  warmMinutes={2}
-/>
+Die spezifische Schmelzwärme von K.
 
-Skizziere die Heizkurve ab dem Beginn des Schmelzens. Derselbe Heizer läuft in beiden Abschnitten, also ist die Energie in jedem Abschnitt proportional zu seiner Dauer, <InlineMath math="300\text{ s}" /> gegenüber <InlineMath math="120\text{ s}" />.
+# Lösung
+
+Die Heizspirale eines Wasserkochers gibt jede Sekunde dieselbe Energie ab, ob das Wasser gerade wärmer wird oder kocht. Miss, wie lange ein Abschnitt dauert, und du weißt, **wie viel Energie hineingeflossen ist**, auch wenn das Thermometer stillsteht.
+
+> Die Leistung des Heizers verbindet die beiden Abschnitte. Bestimme sie aus dem Abschnitt, den du berechnen kannst, also dem Erwärmen der Flüssigkeit, und nutze dieselbe Leistung für das Schmelzen, bei dem sich die Temperatur nicht ändert.
+
+## Zwei Abschnitte auf einer Kurve
+
+Die Heizkurve unten beginnt mit dem Schmelzen. Achte auf den flachen und den ansteigenden Abschnitt und darauf, wie lange jeder dauert.
 
 <MathVisual
   title={<>Heizkurve von K</>}
@@ -46,16 +40,52 @@ Skizziere die Heizkurve ab dem Beginn des Schmelzens. Derselbe Heizer läuft in 
   }}
 />
 
+Der flache Abschnitt dauert <InlineMath math="300\text{ s}" />, der ansteigende <InlineMath math="120\text{ s}" />. **Derselbe Heizer läuft in beiden**, also ist die Energie jedes Abschnitts proportional zu seiner Dauer.
+
+## Leistung aus der Flüssigphase
+
+Nimm die Temperaturänderung von <InlineMath math="20^\circ\text{C}" />, **nicht die Endtemperatur**, und die Zeit von <InlineMath math="120\text{ s}" />.
+
 <BlockMath math="\begin{aligned}
-Q_1&=mc\Delta\theta=(0{,}20)(2000)(20)=8000\text{ J}\\
-P&=\frac{8000}{120}\approx66{,}7\text{ W}\\
-L&=\frac{Pt}{m}=\frac{(66{,}7)(300)}{0{,}20}=1{,}0\times10^{5}\text{ J kg}^{-1}
+Q_1 &= mc\Delta\theta = (0{,}20)(2000)(20) = 8000\text{ J}\\
+P &= \frac{Q_1}{t_1} = \frac{8000}{120} = 66{,}67\text{ W}
 \end{aligned}" />
 
-Kürzer: Das Schmelzen dauert <InlineMath math="\tfrac{5{,}0}{2{,}0}=2{,}5" />-mal so lange, nimmt also <InlineMath math="2{,}5\times8000=20{.}000\text{ J}" /> auf, und das teilst du durch <InlineMath math="0{,}20\text{ kg}" />. Die spezifische Schmelzwärme von K beträgt also <InlineMath math="1{,}0\times10^{5}\text{ J kg}^{-1}" />.
+## Schmelzwärme aus der Schmelzphase
 
-# Warum die anderen Antworten falsch sind
+Dieselbe Leistung läuft <InlineMath math="300\text{ s}" /> lang, während K schmilzt. Teile **die beim Schmelzen aufgenommene Energie** durch die Masse.
 
-- <InlineMath math="2{,}0\times10^{4}\text{ J kg}^{-1}" /> ist die gesamte Schmelzwärme, <InlineMath math="20{.}000\text{ J}" />, **noch nicht durch die Masse geteilt**.
-- <InlineMath math="1{,}6\times10^{4}\text{ J kg}^{-1}" /> dreht das Zeitverhältnis um und nimmt <InlineMath math="\tfrac{2}{5}" /> statt <InlineMath math="\tfrac{5}{2}" />.
+<BlockMath math="\begin{aligned}
+Q_2 &= Pt_2 = (66{,}67)(300) = 2{,}0\times10^{4}\text{ J}\\
+l &= \frac{Q_2}{m} = \frac{2{,}0\times10^{4}}{0{,}20} = 1{,}0\times10^{5}\text{ J kg}^{-1}
+\end{aligned}" />
+
+Starte das Labor und beobachte den flachen Teil der Kurve zusammen mit der Heizleistung und der angezeigten Schmelzwärme.
+
+<HeatingCurveLab
+  title={<>Die Erwärmungskurve von K</>}
+  description={<><InlineMath math="0{,}20\text{ kg}" /> K schmelzen <InlineMath math="5{,}0\text{ Minuten}" /> lang, dann erwärmt sich die Flüssigkeit in <InlineMath math="2{,}0\text{ Minuten}" /> von <InlineMath math="80^\circ\text{C}" /> auf <InlineMath math="100^\circ\text{C}" />.</>}
+  labels={{
+    latent: <>Spezifische Schmelzwärme</>,
+    power: <>Leistung des Heizers</>,
+    viewLabel: "Erwärmungskurve des Stoffes K",
+  }}
+  finalTemperature={100}
+  liquidHeat={2000}
+  mass={0.2}
+  meltMinutes={5}
+  meltingPoint={80}
+  warmMinutes={2}
+/>
+
+Das Schmelzen dauert zweieinhalbmal so lange wie das Erwärmen, nimmt also zweieinhalbmal die <InlineMath math="8000\text{ J}" /> auf. Dieses schnelle Verhältnis liefert **dieselben <InlineMath math="2{,}0\times10^{4}\text{ J}" /> für das Schmelzen** wie die vollständige Rechnung.
+
+## Antworten mit Fehler bei Masse oder Zeit
+
+- <InlineMath math="2{,}0\times10^{4}\text{ J kg}^{-1}" /> ist die gesamte Wärme beim Schmelzen, **noch nicht durch die Masse geteilt**.
+- <InlineMath math="1{,}6\times10^{4}\text{ J kg}^{-1}" /> dreht das Zeitverhältnis um, als dauerte das Schmelzen nur zwei Fünftel der Erwärmungszeit.
 - <InlineMath math="5{,}0\times10^{5}\text{ J kg}^{-1}" /> nimmt die Endtemperatur von <InlineMath math="100^\circ\text{C}" /> als Temperaturänderung.
+
+# Antwort
+
+Die spezifische Schmelzwärme von K beträgt **<InlineMath math="1{,}0\times10^{5}\text{ J kg}^{-1}" />, aus <InlineMath math="2{,}0\times10^{4}\text{ J}" />, die <InlineMath math="0{,}20\text{ kg}" /> K beim Schmelzen aufnehmen**.

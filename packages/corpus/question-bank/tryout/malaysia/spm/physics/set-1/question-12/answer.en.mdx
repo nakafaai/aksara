@@ -1,26 +1,20 @@
-# The heater's power from the liquid stage
+# Given
 
-The heater's power is not given, but you can find it from the stage where liquid K warms up. **The same power** then acts during melting. Use the temperature change of <InlineMath math="20^\circ\text{C}" />, not the final temperature, and the time in seconds.
+A heater of **constant power** heats <InlineMath math="0.20\text{ kg}" /> of solid K. K **melts at a constant temperature for <InlineMath math="5.0\text{ minutes}" />**. The liquid then warms from <InlineMath math="80^\circ\text{C}" /> to <InlineMath math="100^\circ\text{C}" /> in <InlineMath math="2.0\text{ minutes}" />. The specific heat capacity of liquid K is <InlineMath math="2000\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" />, and no heat is lost.
 
-Play the lab and watch the flat part of the curve. The heater's power comes from the sloping part, and that same power runs through the whole melting time.
+# Asked
 
-<HeatingCurveLab
-  title={<>The heating curve of K</>}
-  description={<><InlineMath math="0.20\text{ kg}" /> of K melts for <InlineMath math="5.0\text{ minutes}" />, then the liquid warms from <InlineMath math="80^\circ\text{C}" /> to <InlineMath math="100^\circ\text{C}" /> in <InlineMath math="2.0\text{ minutes}" />.</>}
-  labels={{
-    latent: <>Specific latent heat of fusion</>,
-    power: <>Heater power</>,
-    viewLabel: "Heating curve of substance K",
-  }}
-  finalTemperature={100}
-  liquidHeat={2000}
-  mass={0.2}
-  meltMinutes={5}
-  meltingPoint={80}
-  warmMinutes={2}
-/>
+The specific latent heat of fusion of K.
 
-Sketch the heating curve from the start of melting. The same heater runs through both stretches, so the energy in each stretch is proportional to its time, <InlineMath math="300\text{ s}" /> against <InlineMath math="120\text{ s}" />.
+# Solution
+
+A kettle element gives out the same energy every second whether the water is warming or boiling. Time how long one stage takes and you know **how much energy went in**, even when the thermometer stands still.
+
+> The heater's power is the link between the two stages. Find it from the stage you can calculate, the liquid warming up, then use the same power for the melting stage where the temperature does not change.
+
+## The two stages on one curve
+
+The heating curve below starts when melting begins. Look at the flat stretch and the sloping stretch, and at how long each one lasts.
 
 <MathVisual
   title={<>Heating curve of K</>}
@@ -46,16 +40,52 @@ Sketch the heating curve from the start of melting. The same heater runs through
   }}
 />
 
+The flat stretch lasts <InlineMath math="300\text{ s}" /> and the sloping stretch <InlineMath math="120\text{ s}" />. **The same heater runs through both**, so the energy in each stretch is proportional to its time.
+
+## Power from the liquid stage
+
+Use the temperature change of <InlineMath math="20^\circ\text{C}" />, **not the final temperature**, and the time of <InlineMath math="120\text{ s}" />.
+
 <BlockMath math="\begin{aligned}
-Q_1&=mc\Delta\theta=(0.20)(2000)(20)=8000\text{ J}\\
-P&=\frac{8000}{120}\approx66.7\text{ W}\\
-L&=\frac{Pt}{m}=\frac{(66.7)(300)}{0.20}=1.0\times10^{5}\text{ J kg}^{-1}
+Q_1 &= mc\Delta\theta = (0.20)(2000)(20) = 8000\text{ J}\\
+P &= \frac{Q_1}{t_1} = \frac{8000}{120} = 66.67\text{ W}
 \end{aligned}" />
 
-A shortcut: melting lasts <InlineMath math="\tfrac{5.0}{2.0}=2.5" /> times as long, so it absorbs <InlineMath math="2.5\times8000=20{,}000\text{ J}" />, which you then divide by <InlineMath math="0.20\text{ kg}" />. So the specific latent heat of fusion of K is <InlineMath math="1.0\times10^{5}\text{ J kg}^{-1}" />.
+## Latent heat from the melting stage
 
-# Why the other options are wrong
+The same power runs for <InlineMath math="300\text{ s}" /> while K melts. Divide **the energy absorbed during melting** by the mass.
 
-- <InlineMath math="2.0\times10^{4}\text{ J kg}^{-1}" /> is the total heat for melting, <InlineMath math="20{,}000\text{ J}" />, **not yet divided by the mass**.
-- <InlineMath math="1.6\times10^{4}\text{ J kg}^{-1}" /> inverts the time ratio, using <InlineMath math="\tfrac{2}{5}" /> instead of <InlineMath math="\tfrac{5}{2}" />.
+<BlockMath math="\begin{aligned}
+Q_2 &= Pt_2 = (66.67)(300) = 2.0\times10^{4}\text{ J}\\
+l &= \frac{Q_2}{m} = \frac{2.0\times10^{4}}{0.20} = 1.0\times10^{5}\text{ J kg}^{-1}
+\end{aligned}" />
+
+Play the lab and watch the flat part of the curve together with the heater power and the latent heat it reports.
+
+<HeatingCurveLab
+  title={<>The heating curve of K</>}
+  description={<><InlineMath math="0.20\text{ kg}" /> of K melts for <InlineMath math="5.0\text{ minutes}" />, then the liquid warms from <InlineMath math="80^\circ\text{C}" /> to <InlineMath math="100^\circ\text{C}" /> in <InlineMath math="2.0\text{ minutes}" />.</>}
+  labels={{
+    latent: <>Specific latent heat of fusion</>,
+    power: <>Heater power</>,
+    viewLabel: "Heating curve of substance K",
+  }}
+  finalTemperature={100}
+  liquidHeat={2000}
+  mass={0.2}
+  meltMinutes={5}
+  meltingPoint={80}
+  warmMinutes={2}
+/>
+
+Melting lasts two and a half times as long as warming, so it absorbs two and a half times the <InlineMath math="8000\text{ J}" />. That quick ratio gives the **same <InlineMath math="2.0\times10^{4}\text{ J}" /> for melting** as the full calculation.
+
+## Choices that slip on mass or time
+
+- <InlineMath math="2.0\times10^{4}\text{ J kg}^{-1}" /> is the total heat for melting, **not yet divided by the mass**.
+- <InlineMath math="1.6\times10^{4}\text{ J kg}^{-1}" /> inverts the time ratio, taking melting as two fifths of the warming time.
 - <InlineMath math="5.0\times10^{5}\text{ J kg}^{-1}" /> uses the final temperature of <InlineMath math="100^\circ\text{C}" /> as the temperature change.
+
+# Answer
+
+The specific latent heat of fusion of K is **<InlineMath math="1.0\times10^{5}\text{ J kg}^{-1}" />, from <InlineMath math="2.0\times10^{4}\text{ J}" /> absorbed by <InlineMath math="0.20\text{ kg}" /> while melting**.
