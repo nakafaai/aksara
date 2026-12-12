@@ -1,10 +1,31 @@
-# Das Oszillogramm ablesen
+# Gegeben
 
-Eine Welle umfasst <InlineMath math="4\times5=20\text{ ms}" />, also <InlineMath math="f=50\text{ Hz}" />, und der Scheitelwert ist <InlineMath math="3\times2=6\text{ V}" />. **I** ist richtig.
+Eine Wechselspannung erscheint auf einem Oszilloskop mit **Zeitbasis <InlineMath math="5\text{ ms/Skt}" /> und Y-Ablenkung <InlineMath math="2\text{ V/Skt}" />**. Eine volle Welle umfasst <InlineMath math="4" /> Skalenteile, die Scheitel reichen <InlineMath math="3" /> Skalenteile über die Mittellinie, und **der Schirm ist <InlineMath math="10" /> Skalenteile breit**. Die Spannung wird dann gleichgerichtet und treibt einen Widerstand.
 
-# Pulse bei jeder Einstellung zählen
+# Gesucht
 
-Die Vollweggleichrichtung liefert alle <InlineMath math="10\text{ ms}" /> einen Puls. Der Schirm umfasst <InlineMath math="10\times5=50\text{ ms}" />, also **passen genau <InlineMath math="5" /> Pulse darauf**, und **II** ist richtig.
+Welche der vier Aussagen über das Oszillogramm, die gleichgerichtete Spannung und die Glättung richtig sind.
+
+# Lösung
+
+Ein Oszilloskop liest du wie eine Landkarte mit Maßstab. **Jedes Kästchen steht für eine feste Zeit nach rechts und eine feste Spannung nach oben**, also machen Kästchenzählen und Multiplizieren mit dem Maßstab aus dem Bild echte Werte.
+
+> Das Gleichrichten ändert die Form der Welle, nicht die Zeit pro Skalenteil. Zähl die neue Wiederholzeit deshalb gegen den gerade eingestellten Maßstab.
+
+## Die Versorgung ablesen
+
+Multiplizier jede Zahl von Skalenteilen mit **ihrem eigenen Maßstab**:
+
+<BlockMath math="\begin{aligned}
+T&=4\times5\text{ ms}=20\text{ ms},\qquad f=\frac{1}{0{,}020\text{ s}}=50\text{ Hz}\\
+V_0&=3\times2\text{ V}=6\text{ V}
+\end{aligned}" />
+
+Aussage I ist also richtig.
+
+## Die gleichgerichteten Pulse zählen
+
+Die Abbildung unten zeigt oben die Versorgung und unten ihre vollweggleichgerichtete Spannung. Vergleich, wie oft sich jede Kurve wiederholt.
 
 <MathVisual
   title={<>Versorgung und ihr vollweggleichgerichteter Ausgang</>}
@@ -30,13 +51,24 @@ Die Vollweggleichrichtung liefert alle <InlineMath math="10\text{ ms}" /> einen 
   }}
 />
 
-Die Einweggleichrichtung liefert einen Puls von <InlineMath math="10\text{ ms}" /> und eine Lücke von <InlineMath math="10\text{ ms}" />, zusammen <InlineMath math="20\text{ ms}" />. Bei <InlineMath math="10\text{ ms/Skt}" /> sind das <InlineMath math="2" /> Skalenteile, also ist **III** richtig.
+Die Vollweggleichrichtung **klappt jede negative Halbwelle nach oben**, also wiederholt sich ein Puls jetzt alle <InlineMath math="10\text{ ms}" />. Zähl die Pulse über den Schirm und dann das Einwegmuster bei der neuen Zeitbasis:
 
-# Die Last bestimmt die Welligkeit
+<BlockMath math="\begin{aligned}
+\text{Vollweg: }\frac{10\times5\text{ ms}}{10\text{ ms}}&=5\text{ Pulse}\\
+\text{Einweg: }\frac{10\text{ ms}+10\text{ ms}}{10\text{ ms/Skt}}&=2\text{ Skt}
+\end{aligned}" />
 
-Zwischen den Scheiteln entlädt sich der Kondensator über den Widerstand. **Ein kleinerer Widerstand zieht einen größeren Strom, also verliert der Kondensator seine Ladung schneller**, und die Ausgangsspannung sinkt tiefer ab. **IV** ist falsch.
+Die Aussagen II und III sind beide richtig.
 
-# Warum die anderen Antworten falsch sind
+## Der Widerstand bestimmt die Welligkeit
 
-- **Nur I und II verwirft III, doch <InlineMath math="20\text{ ms}" /> bei <InlineMath math="10\text{ ms/Skt}" /> sind genau <InlineMath math="2" /> Skalenteile**.
-- Antworten mit IV drehen die Wirkung der Last um, denn ein größerer Widerstand glättet besser.
+Zwischen den Scheiteln entlädt sich der Kondensator über den Widerstand. **Ein kleinerer Widerstand zieht einen größeren Strom**, also verliert der Kondensator seine Ladung schneller, und die Ausgangsspannung sinkt zwischen den Scheiteln tiefer ab. Aussage IV ist falsch.
+
+## Antworten mit falsch gelesenem Schirm oder falscher Last
+
+- Nur I und II verwirft III, doch **<InlineMath math="20\text{ ms}" /> bei <InlineMath math="10\text{ ms/Skt}" /> sind genau <InlineMath math="2" /> Skalenteile**.
+- Nur I, II und IV sowie nur II, III und IV nehmen IV an und drehen die Wirkung der Last um, denn ein größerer Widerstand glättet besser.
+
+# Antwort
+
+**Die Aussagen I, II und III** sind richtig, und ein kleinerer Widerstand ließe die geglättete Spannung stärker einbrechen statt glatter werden.
