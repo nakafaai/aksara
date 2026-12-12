@@ -1,6 +1,30 @@
-# Find which gases are present at each temperature, then use the molar volume for that temperature
+# Given
 
-Butane is <InlineMath math="2.90\div58=0.0500\text{ mol}" /> and oxygen <InlineMath math="9.60\div24=0.400\text{ mol}" />. <InlineMath math="2\text{C}_4\text{H}_{10}+13\text{O}_2\rightarrow8\text{CO}_2+10\text{H}_2\text{O}" /> uses <InlineMath math="0.325\text{ mol}" /> of oxygen, so <InlineMath math="0.075\text{ mol}" /> is left, with <InlineMath math="0.200\text{ mol}" /> of carbon dioxide and <InlineMath math="0.250\text{ mol}" /> of steam. **At <InlineMath math="100^\circ\text{C}" /> all <InlineMath math="0.525\text{ mol}" /> are gas, and one mole fills <InlineMath math="30.6\text{ dm}^3" />**, so the gas is <InlineMath math="16.1\text{ dm}^3" />. **At room conditions the steam condenses**, leaving <InlineMath math="0.275\text{ mol}" /> of carbon dioxide and oxygen, <InlineMath math="6.60\text{ dm}^3" />.
+**<InlineMath math="2.90\text{ g}" /> of butane**, <InlineMath math="\text{C}_4\text{H}_{10}" />, burns completely in **<InlineMath math="9.60\text{ dm}^3" /> of oxygen** measured at room conditions. The products are first kept at <InlineMath math="100^\circ\text{C}" />, where one mole of gas fills <InlineMath math="30.6\text{ dm}^3" />, and then cooled to room conditions, where **the water condenses to a liquid** and one mole of gas fills <InlineMath math="24\text{ dm}^3" />. <InlineMath math="\text{H}=1" />, <InlineMath math="\text{C}=12" />.
+
+# Asked
+
+The total volume of gas at <InlineMath math="100^\circ\text{C}" />, and the volume of gas left at room conditions.
+
+# Solution
+
+Think of a bathroom after a hot shower. While the air is hot the water floats around as invisible vapour, but once the room cools it beads into drops on the mirror. In the same way, **the steam counts as gas only while the mixture is hot**.
+
+> Every gas in the container adds to the volume, including any reactant left over, and each temperature has its own molar volume.
+
+## Which reactant runs out
+
+Convert both reactants to moles and compare them with the balanced equation, because **the oxygen supplied is more than the butane needs**.
+
+<BlockMath math="\begin{aligned}
+2\text{C}_4\text{H}_{10}+13\text{O}_2&\rightarrow8\text{CO}_2+10\text{H}_2\text{O}\\
+n(\text{C}_4\text{H}_{10})&=\frac{2.90}{58}=0.0500\text{ mol}\\
+n(\text{O}_2)\text{ supplied}&=\frac{9.60}{24}=0.400\text{ mol}\\
+n(\text{O}_2)\text{ used}&=6.5\times0.0500=0.325\text{ mol}\\
+n(\text{O}_2)\text{ left}&=0.400-0.325=0.075\text{ mol}
+\end{aligned}" />
+
+Butane is used up, so it fixes the products: <InlineMath math="4\times0.0500=0.200\text{ mol}" /> of carbon dioxide and <InlineMath math="5\times0.0500=0.250\text{ mol}" /> of steam. The chart below sets these beside the leftover oxygen. Look at all three bars, since all three are gases while hot.
 
 <Chart
   title={<>Gases in the hot mixture</>}
@@ -13,13 +37,34 @@ Butane is <InlineMath math="2.90\div58=0.0500\text{ mol}" /> and oxygen <InlineM
   valueLabel="Amount (mol)"
 />
 
+The steam bar is the tallest, so **whether the water is a gas changes the answer most**. At <InlineMath math="100^\circ\text{C}" /> all three bars count, and after cooling only carbon dioxide and oxygen remain.
+
+## The hot mixture
+
+At <InlineMath math="100^\circ\text{C}" /> the water is steam, so add **all three gases** and use the molar volume for that temperature.
+
 <BlockMath math="\begin{aligned}
-n(\text{O}_2)_{\text{left}}&=0.400-6.5(0.0500)=0.075\text{ mol},\quad n_{\text{gas}}=0.200+0.250+0.075=0.525\text{ mol}\\
-V_{100^\circ\text{C}}&=0.525\times30.6=16.1\text{ dm}^3,\quad V_{\text{room}}=(0.200+0.075)\times24=6.60\text{ dm}^3
+n_\text{gas}&=0.200+0.250+0.075=0.525\text{ mol}\\
+V_{100^\circ\text{C}}&=0.525\times30.6=16.1\text{ dm}^3
 \end{aligned}" />
 
-# Why the other options are wrong
+## After cooling to room conditions
 
-- <InlineMath math="12.6\text{ dm}^3" /> uses <InlineMath math="24\text{ dm}^3" />, the molar volume at room conditions, for the hot gases. **At <InlineMath math="100^\circ\text{C}" /> one mole fills <InlineMath math="30.6\text{ dm}^3" />**.
-- <InlineMath math="12.6\text{ dm}^3" /> after cooling still counts the water as a gas, but it condenses to a liquid at room conditions.
-- <InlineMath math="13.8\text{ dm}^3" /> and <InlineMath math="4.80\text{ dm}^3" /> forget the leftover oxygen. <InlineMath math="0.400\text{ mol}" /> is supplied but only <InlineMath math="0.325\text{ mol}" /> reacts.
+The steam condenses, so **only carbon dioxide and the leftover oxygen** stay as gas, now at <InlineMath math="24\text{ dm}^3\text{ mol}^{-1}" />.
+
+<BlockMath math="\begin{aligned}
+n_\text{gas}&=0.200+0.075=0.275\text{ mol}\\
+V_\text{room}&=0.275\times24=6.60\text{ dm}^3
+\end{aligned}" />
+
+The volume falls by more than half because the largest gas, the steam, has turned into a liquid.
+
+## Where the gas count goes wrong
+
+- <InlineMath math="12.6\text{ dm}^3" /> with <InlineMath math="6.60\text{ dm}^3" /> uses <InlineMath math="24\text{ dm}^3\text{ mol}^{-1}" /> for the hot gases, **a molar volume that belongs to room conditions**.
+- <InlineMath math="16.1\text{ dm}^3" /> with <InlineMath math="12.6\text{ dm}^3" /> still counts the water as a gas after cooling, although it has condensed.
+- <InlineMath math="13.8\text{ dm}^3" /> with <InlineMath math="4.80\text{ dm}^3" /> forgets the <InlineMath math="0.075\text{ mol}" /> of oxygen that was supplied but never reacted.
+
+# Answer
+
+The gases fill **<InlineMath math="16.1\text{ dm}^3" /> at <InlineMath math="100^\circ\text{C}" />**, and **<InlineMath math="6.60\text{ dm}^3" /> of gas remains at room conditions**.
