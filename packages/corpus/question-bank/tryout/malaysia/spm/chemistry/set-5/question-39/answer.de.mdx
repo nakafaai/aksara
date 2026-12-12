@@ -1,10 +1,26 @@
-# Drei Grenzen für ein Kind
+# Gegeben
 
-Bei <InlineMath math="18\text{ kg}" /> darf das Kind <InlineMath math="270\text{ mg}" /> pro Dosis und <InlineMath math="1080\text{ mg}" /> pro Tag bekommen, in höchstens vier Dosen. **Alle drei Grenzen gelten gleichzeitig**, und die kleinste gewinnt.
+Ein Kind mit **<InlineMath math="18\text{ kg}" />** darf Paracetamol unter drei Grenzen nehmen: höchstens <InlineMath math="15\text{ mg}" /> je Kilogramm in einer Dosis, **höchstens vier Dosen beliebiger Paracetamolmittel** in <InlineMath math="24" /> Stunden und höchstens <InlineMath math="60\text{ mg}" /> je Kilogramm in <InlineMath math="24" /> Stunden. Das Kind hatte schon **zwei Dosen zu <InlineMath math="7{,}5\text{ mL}" />** eines Erkältungssafts mit <InlineMath math="80\text{ mg}" /> in jeweils <InlineMath math="5{,}0\text{ mL}" />.
 
-# Was der Erkältungssaft schon verbraucht hat
+Der einfache Sirup enthält <InlineMath math="120\text{ mg}" /> in jeweils <InlineMath math="5{,}0\text{ mL}" />, und H, C, N und O sind <InlineMath math="1" />, <InlineMath math="12" />, <InlineMath math="14" /> und <InlineMath math="16" />.
 
-Jede Dosis von <InlineMath math="7{,}5\text{ mL}" /> Erkältungssaft enthielt <InlineMath math="7{,}5/5{,}0\times80=120\text{ mg}" />, das Kind hat also <InlineMath math="240\text{ mg}" /> bekommen. **Die Zahl der Dosen gilt für jedes Paracetamolmittel**, diese zwei Dosen verbrauchen also auch die Hälfte der vier, und zwei bleiben. Wer nur von der Tagesgrenze <InlineMath math="1080\text{ mg}" /> ausgeht, als wäre noch nichts genommen, landet bei der Option mit <InlineMath math="45{,}0\text{ mL}" />.
+# Gesucht
+
+Die größte Menge einfachen Sirups, die das Kind in diesen <InlineMath math="24" /> Stunden noch nehmen darf, und die gesamte Stoffmenge Paracetamol, die es dann genommen hat.
+
+# Lösung
+
+Denk an einen Handytarif mit drei Grenzen zugleich, einer Grenze je Anruf, einer für die Zahl der Anrufe und einer Tagessumme. **Die Grenze, die du zuerst erreichst**, beendet das Telefonieren für den Tag, auch wenn die anderen noch Luft haben. Bei Arzneimitteln ist es genauso.
+
+> Gelten mehrere Grenzen zugleich, rechne aus, was jede noch erlaubt, und nimm den kleinsten Wert.
+
+## Drei Grenzen für ein Kind
+
+Bei <InlineMath math="18\text{ kg}" /> darf das Kind <InlineMath math="270\text{ mg}" /> in einer Dosis und <InlineMath math="1080\text{ mg}" /> am Tag nehmen, in höchstens vier Dosen. **Alle drei Grenzen gelten zugleich**, also muss jede geprüft werden.
+
+## Was der Erkältungssaft schon verbraucht hat
+
+Jede Dosis von <InlineMath math="7{,}5\text{ mL}" /> ist das Anderthalbfache von <InlineMath math="5{,}0\text{ mL}" />, enthielt also <InlineMath math="120\text{ mg}" />, und das Kind hat <InlineMath math="240\text{ mg}" /> genommen. **Die Zahl der Dosen gilt für alle Paracetamolmittel**, also bleiben nur zwei Dosen. Das Diagramm vergleicht, was unter jeder Grenze übrig ist. Vergleich die letzten beiden Balken.
 
 <Chart
   title={<>Paracetamol-Kontingent für den Tag</>}
@@ -17,13 +33,29 @@ Jede Dosis von <InlineMath math="7{,}5\text{ mL}" /> Erkältungssaft enthielt <I
   valueLabel="Paracetamol (mg)"
 />
 
-# Die strengere Grenze entscheidet
+Die Tagesgrenze lässt noch <InlineMath math="840\text{ mg}" /> zu, aber zwei Dosen zu höchstens <InlineMath math="270\text{ mg}" /> erlauben nur <InlineMath math="540\text{ mg}" />. **Die strengere Grenze entscheidet**.
 
-Nach der Tagesgrenze ist Platz für <InlineMath math="840\text{ mg}" />, also <InlineMath math="35{,}0\text{ mL}" /> einfachen Sirup, aber dafür bräuchte es eine Dosis über <InlineMath math="270\text{ mg}" /> oder eine fünfte Dosis. **Zwei Dosen zu <InlineMath math="270\text{ mg}" /> erlauben nur <InlineMath math="540\text{ mg}" />**, und bei <InlineMath math="120\text{ mg}" /> pro <InlineMath math="5{,}0\text{ mL}" /> sind das <InlineMath math="22{,}5\text{ mL}" />.
+## Vom Spielraum zu Sirup und Stoffmenge
+
+Die relative Molekülmasse von Paracetamol ergibt sich aus seiner Formel.
+
+<BlockMath math="M_r(\text{C}_8\text{H}_9\text{NO}_2)=8\times12+9\times1+14+2\times16=151" />
+
+Die Rechnung unten macht aus **den erlaubten <InlineMath math="540\text{ mg}" />** einfachen Sirup und summiert den Tag in Mol.
 
 <BlockMath math="\begin{aligned}
 2\times270&=540\text{ mg}<1080-240=840\text{ mg}\ \Rightarrow\ V=\tfrac{540}{120}\times5{,}0=22{,}5\text{ mL}\\
 n&=\tfrac{0{,}240+0{,}540}{151}=\tfrac{0{,}780}{151}=5{,}17\times10^{-3}\text{ mol}
 \end{aligned}" />
 
-Der Tag endet bei <InlineMath math="780\text{ mg}" /> Paracetamol mit <InlineMath math="M_r=151" />. Wer nur den einfachen Sirup zählt, kommt auf <InlineMath math="3{,}58\times10^{-3}\text{ mol}" /> und vergisst den Erkältungssaft vom Morgen.
+Das Kind darf <InlineMath math="22{,}5\text{ mL}" /> einfachen Sirup nehmen, und der Tag endet bei <InlineMath math="780\text{ mg}" /> Paracetamol.
+
+## Zeilen mit übersehener Grenze
+
+- Die Zeile mit <InlineMath math="45{,}0\text{ mL}" /> rechnet mit der **vollen Tagesgrenze**, als wäre noch nichts genommen worden.
+- Die Zeile mit <InlineMath math="35{,}0\text{ mL}" /> füllt die übrigen <InlineMath math="840\text{ mg}" /> auf, was eine Einzeldosis über <InlineMath math="270\text{ mg}" /> oder eine fünfte Dosis verlangt.
+- Die Zeile mit <InlineMath math="3{,}58\times10^{-3}\text{ mol}" /> zählt nur den einfachen Sirup und vergisst den Erkältungssaft.
+
+# Antwort
+
+Das Kind darf noch höchstens **<InlineMath math="22{,}5\text{ mL}" /> einfachen Sirup** nehmen, womit der Tag auf **<InlineMath math="5{,}17\times10^{-3}\text{ mol}" /> Paracetamol** kommt.
