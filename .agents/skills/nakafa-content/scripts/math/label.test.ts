@@ -35,6 +35,7 @@ it("preserves QR codes links code headings and metadata", () => {
     "A QR code stores a URL.",
     "Der QR-Code speichert eine URL.",
     "Kode QR menyimpan sebuah URL.",
+    "Kod QR menyimpan sebuah URL.",
     "[QR Algorithm](https://example.com/qr)",
     "Use `QR` in this code example.",
     "```text",
