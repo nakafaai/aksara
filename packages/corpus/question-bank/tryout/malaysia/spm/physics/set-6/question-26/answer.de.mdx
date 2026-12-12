@@ -1,6 +1,20 @@
-# Nur der Druckunterschied hält den Saugnapf, und er schrumpft, wo die Luft dünner ist
+# Gegeben
 
-Die Fläche des Saugnapfs ist <InlineMath math="\pi \times 0{,}030^2 = 2{,}83 \times 10^{-3}" /> Quadratmeter. Auf Meereshöhe beträgt der **Unterschied** <InlineMath math="80" /> kPa, eine Kraft von <InlineMath math="226" /> N, genug für <InlineMath math="226 \div 9{,}8 = 23" /> kg.
+Ein Saughaken an einer glatten Decke hat einen Napf mit <InlineMath math="3{,}0\text{ cm}" /> Radius, und **die im Napf verbliebene Luft hat <InlineMath math="20\text{ kPa}" />**. Der Luftdruck beträgt <InlineMath math="100\text{ kPa}" /> auf Meereshöhe und <InlineMath math="70\text{ kPa}" /> in einer Berghütte, in die der Haken unverändert gebracht wird. Nimm <InlineMath math="g=9{,}8\text{ N kg}^{-1}" /> und vernachlässige die Masse des Hakens.
+
+# Gesucht
+
+Die größte Masse, die der Haken in der Berghütte hält, und der niedrigste Luftdruck, bei dem er eine Tasche von <InlineMath math="10\text{ kg}" /> noch hält.
+
+# Lösung
+
+Denk an eine Tür, gegen die von der einen Seite eine Menge drückt und von der anderen ein paar Leute. **Nur der Unterschied beider Schübe hält sie zu**. Die Luft außerhalb des Napfs ist die Menge, und auf dem Berg ist sie kleiner.
+
+> Ein Saugnapf hält durch den Unterschied zwischen Außen- und Innendruck, also schwächt ihn dünnere Außenluft.
+
+## Der Halt auf Meereshöhe und in der Hütte
+
+Die Napffläche macht **aus jedem Druckunterschied eine Kraft**. Das Flussdiagramm unten vergleicht beide Orte. Folge beiden Zweigen ab der Fläche.
 
 <Mermaid
   title={<>Die Außenluft hält fest</>}
@@ -14,12 +28,29 @@ Die Fläche des Saugnapfs ist <InlineMath math="\pi \times 0{,}030^2 = 2{,}83 \t
   `}
 />
 
-In der Hütte drückt die Außenluft nur mit <InlineMath math="70" /> kPa, die Luft innen ist weiter bei <InlineMath math="20" /> kPa. Der Unterschied fällt auf <InlineMath math="50" /> kPa, eine Kraft von <InlineMath math="141" /> N, der Haken hält also nur <InlineMath math="14" /> kg.
+**Der Unterschied sinkt von <InlineMath math="80\text{ kPa}" /> auf <InlineMath math="50\text{ kPa}" />**, also schrumpft der Halt:
 
-**Der kleinste Druck für die Tasche**: Eine Tasche von <InlineMath math="10" /> kg wiegt <InlineMath math="98" /> N, was einen Druckunterschied von <InlineMath math="98 \div 2{,}83 \times 10^{-3} = 35" /> kPa über dem Napf verlangt. Innen bleiben <InlineMath math="20" /> kPa, außen müssen also mindestens <InlineMath math="20 + 35 = 55" /> kPa herrschen.
+<BlockMath math="\begin{aligned}
+A&=\pi\times0{,}030^2=2{,}827\times10^{-3}\text{ m}^2\\
+F&=(70-20)\times10^3\times2{,}827\times10^{-3}=141{,}4\text{ N}\\
+m&=\tfrac{141{,}4}{9{,}8}=14\text{ kg}
+\end{aligned}" />
 
-# Warum die anderen Antworten falsch sind
+## Der niedrigste Druck für die Tasche
 
-- <InlineMath math="23\text{ kg}" /> behält den Halt auf Meereshöhe, doch die dünnere Außenluft drückt den Napf **weniger stark** an.
-- <InlineMath math="20\text{ kg}" /> und <InlineMath math="35\text{ kPa}" /> übersehen die <InlineMath math="20" /> kPa **Restluft** im Napf.
-- <InlineMath math="35\text{ kPa}" /> ist der **Unterschied** im Druck, nicht der Druck außen.
+Das Gewicht der Tasche legt **den nötigen Druckunterschied fest**, und innen bleiben <InlineMath math="20\text{ kPa}" />:
+
+<BlockMath math="\begin{aligned}
+\Delta p&=\tfrac{10\times9{,}8}{2{,}827\times10^{-3}}=3{,}47\times10^4\text{ Pa}\\
+p_{\text{außen}}&=20+34{,}7=55\text{ kPa}
+\end{aligned}" />
+
+## Antworten mit Fehlern
+
+- <InlineMath math="23\text{ kg}" /> behalten den Halt auf Meereshöhe, doch **dünnere Außenluft drückt den Napf schwächer an**.
+- <InlineMath math="20\text{ kg}" /> und <InlineMath math="35\text{ kPa}" /> übersehen die Luft im Napf, obwohl sie mit <InlineMath math="20\text{ kPa}" /> zurückdrückt.
+- <InlineMath math="35\text{ kPa}" /> sind der Druckunterschied, obwohl nach dem Druck außen gefragt ist.
+
+# Antwort
+
+**Der Haken hält in der Berghütte etwa <InlineMath math="14\text{ kg}" />, und die Tasche hält er bis hinunter zu etwa <InlineMath math="55\text{ kPa}" />**.
