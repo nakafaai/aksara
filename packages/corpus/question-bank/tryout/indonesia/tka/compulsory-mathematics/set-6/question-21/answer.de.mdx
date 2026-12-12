@@ -1,12 +1,24 @@
-Diese Aufgabe läuft in drei Schritten. Die Monate werden mit den Daten von **Stadt P** ausgewählt, aber der gefragte Mittelwert benutzt die Daten von **Stadt Q** in diesen Monaten. Auch die Wörter "lebih dari" (mehr als) zählen, weil ein Monat genau auf dem Mittelwert liegt.
+# Gegeben
 
-# Der Mittelwert von Stadt P
+Der monatliche Niederschlag von Stadt P von Januar bis Juni beträgt der Reihe nach <InlineMath math="330" />, <InlineMath math="270" />, <InlineMath math="240" />, <InlineMath math="200" />, <InlineMath math="120" /> und <InlineMath math="40\text{ mm}" />. **Der Niederschlag von Stadt Q in denselben Monaten beträgt <InlineMath math="250" />, <InlineMath math="230" />, <InlineMath math="180" />, <InlineMath math="320" />, <InlineMath math="300" /> und <InlineMath math="280\text{ mm}" />**.
+
+# Gesucht
+
+Der mittlere Niederschlag von Stadt Q in den Monaten, in denen der Niederschlag von Stadt P über dem Sechsmonatsmittel von Stadt P liegt.
+
+# Lösung
+
+> Eine Aufgabe wie diese benutzt zwei Datenreihen zugleich: eine zum Auswählen und eine zum Rechnen. Halte die beiden Rollen auseinander und achte auf die Wörter mehr als, denn ein Wert genau auf der Grenze wird nicht ausgewählt.
+
+Berechne zuerst das Sechsmonatsmittel von Stadt P als Grenze. **Wähl die Monate, in denen Stadt P mehr Niederschlag als diese Grenze hat**, und bilde dann den Mittelwert der Werte von Stadt Q in diesen Monaten.
+
+## Der Mittelwert von Stadt P
 
 Die Grenze für die Auswahl ist der Sechsmonatsmittelwert von Stadt P. Addiere die sechs Werte von Stadt P aus der Tabelle und **teile durch sechs**, die Anzahl der erfassten Monate:
 
 <BlockMath math="\bar x_P=\frac{330+270+240+200+120+40}{6}=\frac{1{.}200}{6}=200\text{ mm}" />
 
-# Die Monate auswählen
+## Die Monate auswählen
 
 Vergleiche den Wert von Stadt P in jedem Monat mit <InlineMath math="200\text{ mm}" />. **Ein Monat mit genau <InlineMath math="200\text{ mm}" /> liegt nicht über dem Mittelwert** und wird deshalb nicht gewählt.
 
@@ -36,19 +48,23 @@ Zeichne die Daten mit der Linie für den Mittelwert von Stadt P neu. **Nur drei 
 
 Gewählt sind Januar, Februar und März.
 
-# Der Mittelwert von Stadt Q in diesen Monaten
+## Der Mittelwert von Stadt Q in diesen Monaten
 
 Nimm jetzt die Werte von Stadt Q in diesen drei Monaten:
 
 <BlockMath math="\frac{250+230+180}{3}=\frac{660}{3}=220\text{ mm}" />
 
-Plausibilitätsprobe: In diesen drei Monaten ist Stadt Q tatsächlich trockener als Stadt P, also passt es, dass das Ergebnis **kleiner ist als der Sechsmonatsmittelwert von Stadt Q** mit <InlineMath math="260\text{ mm}" />.
+Plausibilitätsprobe: Diese drei Monate sind die drei trockensten Monate von Stadt Q, also passt es, dass das Ergebnis **kleiner ist als der Sechsmonatsmittelwert von Stadt Q** mit <InlineMath math="260\text{ mm}" />.
 
-# Warum die anderen Antworten falsch sind
+## Fallen bei der Wahl der Monate und der Stadt
 
-- <InlineMath math="245\text{ mm}" /> nimmt April mit dazu, obwohl der Aprilwert von Stadt P genau dem Mittelwert entspricht: <InlineMath math="\frac{660+320}{4}=245" />.
+Die falschen Antworten entstehen, wenn du **die Bedingung mehr als, den Auswahlschritt oder die richtige Stadt** verwechselst.
+
+- <InlineMath math="245\text{ mm}" /> nimmt April mit dazu, obwohl der Aprilwert von Stadt P genau dem Mittelwert entspricht. Die vier Monate ergeben zusammen <InlineMath math="980" />, und <InlineMath math="980:4=245" />.
 - <InlineMath math="260\text{ mm}" /> ist der Mittelwert von Stadt Q über alle sechs Monate. **Der Auswahlschritt wurde übersprungen**.
-- <InlineMath math="280\text{ mm}" /> ist der Mittelwert von Stadt P in den gewählten Monaten, <InlineMath math="\frac{330+270+240}{3}" />. Die Städte wurden vertauscht.
+- <InlineMath math="280\text{ mm}" /> ist der Mittelwert von Stadt P in den gewählten Monaten, also <InlineMath math="840:3" />. Die Städte wurden vertauscht.
 - <InlineMath math="300\text{ mm}" /> entsteht, wenn die Monate gewählt werden, in denen Stadt Q über ihrem eigenen Mittelwert liegt, also April, Mai und Juni. Die Bedingung in der Aufgabe benutzt aber Stadt P.
 
-Der mittlere Niederschlag von Stadt Q in diesen Monaten beträgt also <InlineMath math="220\text{ mm}" />.
+# Antwort
+
+**Der mittlere Niederschlag von Stadt Q in diesen Monaten beträgt <InlineMath math="220\text{ mm}" />**. Ausgewählt sind Januar, Februar und März, weil nur dort der Niederschlag von Stadt P über <InlineMath math="200\text{ mm}" /> liegt.

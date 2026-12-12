@@ -1,6 +1,20 @@
-Gefragt ist nur ein Teil der Bildfläche, nämlich der Teil oberhalb der <InlineMath math="x" />-Achse. Die Fläche des ganzen Bildes reicht nicht, weil die Achse das Bild durchschneidet. Du brauchst also **die genaue Lage der Bildecken**.
+# Gegeben
 
-# Das Bild jeder Ecke
+Das Trapez <InlineMath math="ABCD" /> hat die Ecken <InlineMath math="A(-4,-2)" />, <InlineMath math="B(8,-2)" />, <InlineMath math="C(4,6)" /> und <InlineMath math="D(0,6)" />. **Es wird mit dem Zentrum <InlineMath math="P(2,2)" /> und dem Faktor <InlineMath math="-\tfrac{1}{2}" /> zentrisch gestreckt, danach wird das Ergebnis um <InlineMath math="T" /> verschoben**.
+
+<BlockMath math="T=\begin{pmatrix}-1\\-3\end{pmatrix}" />
+
+# Gesucht
+
+Der Flächeninhalt des Teils des Endbildes oberhalb der <InlineMath math="x" />-Achse, also des Teils mit <InlineMath math="y\ge0" />.
+
+# Lösung
+
+> Ein negativer Streckfaktor verkleinert nicht nur, er klappt die Figur auch auf die andere Seite des Zentrums. Berechne deshalb zuerst die Lage jeder Ecke, bevor du die Fläche zerschneidest, denn die Fläche des ganzen Bildes verrät nicht, welcher Teil oberhalb der Achse liegt.
+
+Bestimm das Bild jeder Ecke, zuerst mit der Streckung und dann mit der Verschiebung. **Wenn die Lage des Bildes feststeht, schneidest du das Trapez an der <InlineMath math="x" />-Achse** und berechnest die Fläche des oberen Teils.
+
+## Das Bild jeder Ecke
 
 Eine zentrische Streckung mit Zentrum <InlineMath math="P" /> und Faktor <InlineMath math="k" /> schickt einen Punkt <InlineMath math="X" /> nach <InlineMath math="P+k(X-P)" />. In Worten: Nimm den Schritt von <InlineMath math="P" /> zum Punkt, multipliziere ihn mit <InlineMath math="k" /> und setze ihn wieder bei <InlineMath math="P" /> an. Ein negativer Faktor dreht den Schritt um, das Bild liegt also auf der anderen Seite von <InlineMath math="P" />. **Die Verschiebung kommt erst nach der Streckung**, so wie es die Aufgabe vorgibt.
 
@@ -18,7 +32,7 @@ Schau dir die Seite <InlineMath math="AB" /> an. Die lange Seite lag unten, jetz
 \text{Fläche des Bildes}&=\frac{6+2}{2}\cdot4=16=\left(-\tfrac12\right)^2\cdot64
 \end{aligned}" />
 
-# Der Teil oberhalb der x-Achse
+## Der Teil oberhalb der x-Achse
 
 Die <InlineMath math="x" />-Achse liegt <InlineMath math="1" /> Einheit unter der Seite <InlineMath math="A''B''" />. Bestimme, wo die beiden Schenkel sie schneiden. Der Schenkel <InlineMath math="B''C''" /> fällt um <InlineMath math="4" /> Einheiten und rückt dabei <InlineMath math="2" /> Einheiten nach rechts, pro Einheit Abstieg also <InlineMath math="\frac12" /> nach rechts. Der Schenkel <InlineMath math="A''D''" /> rückt pro Einheit Abstieg <InlineMath math="\frac12" /> nach links.
 
@@ -71,13 +85,21 @@ Der Teil oberhalb der <InlineMath math="x" />-Achse ist ein kleines Trapez mit d
   }}
 />
 
-Probe: Der Teil unterhalb der <InlineMath math="x" />-Achse hat die Fläche <InlineMath math="\frac{5+2}{2}\cdot3=10{,}5" />, und <InlineMath math="5{,}5+10{,}5=16" />, **genau die Fläche des ganzen Bildes**.
+**Probe mit dem Teil unterhalb der <InlineMath math="x" />-Achse**, einem Trapez mit den parallelen Seiten <InlineMath math="5" /> und <InlineMath math="2" /> und der Höhe <InlineMath math="3" />:
 
-# Warum die anderen Antworten falsch sind
+<BlockMath math="\text{Fläche des unteren Teils}=\frac{5+2}{2}\cdot3=10{,}5" />
 
-- <InlineMath math="2{,}5" /> entsteht mit dem Faktor <InlineMath math="+\frac12" />. Dann steht das Bild nicht auf dem Kopf, die lange Seite bleibt unten, und oberhalb der Achse liegt nur <InlineMath math="\frac{3+2}{2}\cdot1" />.
+Zusammen ergeben beide Teile <InlineMath math="5{,}5+10{,}5=16" />, genau die Fläche des ganzen Bildes.
+
+## Fallen beim negativen Faktor und der Reihenfolge der Abbildungen
+
+Die falschen Antworten entstehen, wenn du **das Vorzeichen des Faktors, die Reihenfolge der Abbildungen oder das Zerschneiden der Fläche** übersiehst.
+
+- <InlineMath math="2{,}5" /> entsteht mit dem Faktor <InlineMath math="+\frac12" />. Dann steht das Bild nicht auf dem Kopf, die lange Seite bleibt unten, und oberhalb der Achse liegt nur ein Trapez mit den parallelen Seiten <InlineMath math="3" /> und <InlineMath math="2" /> und der Höhe <InlineMath math="1" />.
 - <InlineMath math="4" /> entsteht, wenn du die Fläche <InlineMath math="16" /> nur nach der Höhe aufteilst, <InlineMath math="1" /> von <InlineMath math="4" />. Das Trapez ist oben am breitesten, deshalb **enthält der obere Streifen mehr als ein Viertel der Fläche**.
 - <InlineMath math="10{,}5" /> entsteht, wenn du das Ausgangstrapez an der <InlineMath math="x" />-Achse schneidest und diese Fläche mit <InlineMath math="\frac14" /> multiplizierst. Weil die Figur kopfsteht, wird der ursprüngliche Teil oberhalb der Achse zum Bildteil unterhalb der Achse.
 - <InlineMath math="16" /> ist die Fläche des ganzen Bildes, ohne Schnitt. Diesen Wert bekommst du auch, wenn du zuerst verschiebst, denn dann liegt das ganze Bild oberhalb der <InlineMath math="x" />-Achse.
 
-Die Fläche des Teils des Endbildes oberhalb der <InlineMath math="x" />-Achse beträgt also <InlineMath math="5{,}5" /> Flächeneinheiten.
+# Antwort
+
+**Der Teil des Endbildes oberhalb der <InlineMath math="x" />-Achse hat den Flächeninhalt <InlineMath math="5{,}5" /> Flächeneinheiten**. Das Endbild ist ein umgedrehtes Trapez mit der langen Seite <InlineMath math="6" /> auf <InlineMath math="y=1" />, und die Achse schneidet es auf einer Länge von <InlineMath math="5" />.

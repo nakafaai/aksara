@@ -1,6 +1,22 @@
-# How fast each pump works
+# Given
 
-The question asks for the earliest time pump A can be switched off so the pond is still empty by 17:00 (5 p.m.) at the latest. What you can add up is **the fraction of the pond emptied per hour**, not the times themselves.
+Pumps A and B together empty a full pond in <InlineMath math="8" /> hours. **If A works alone for <InlineMath math="4" /> hours and B then carries on alone, B needs <InlineMath math="16" /> hours**.
+
+One day both start at 6:00, A can only be switched off exactly on the hour, B runs until the pond is empty, and the pond must be empty by 17:00 (5 p.m.) at the latest.
+
+# Asked
+
+The earliest time pump A can be switched off.
+
+# Solution
+
+> In a joint work problem, add the fraction of the job done per hour, not the times. When the answer must be a whole hour, round in the direction that still meets the condition, which is up for a minimum.
+
+First find the fraction of the pond each pump empties per hour. **Then write the condition that the pond is empty by 17:00** as an inequality for how long pump A runs.
+
+## How fast each pump works
+
+What you can add up is **the fraction of the pond emptied per hour**, not the times themselves.
 
 Say pump A empties <InlineMath math="u" /> of the pond per hour and pump B empties <InlineMath math="v" /> per hour. The two situations in the question give two equations:
 
@@ -19,7 +35,7 @@ u&=\tfrac{1}{8}-\tfrac{1}{24}=\tfrac{1}{12}
 
 So pump A alone needs <InlineMath math="12" /> hours and pump B alone needs <InlineMath math="24" /> hours.
 
-# The condition for finishing on time
+## The condition for finishing on time
 
 From 06:00 to 17:00 there are <InlineMath math="11" /> hours. Pump B runs for all <InlineMath math="11" /> hours, while pump A runs for <InlineMath math="k" /> hours and is then switched off. The pond is empty on time when **the fractions emptied add up to at least one whole pond**:
 
@@ -63,11 +79,13 @@ Draw the water left in the pool for two times of switching off pump A. **Once pu
 
 Pump A can only be switched off exactly on the hour, so <InlineMath math="k" /> has to be a whole number. The smallest whole number with <InlineMath math="k\ge6.5" /> is <InlineMath math="k=7" />, which is 13:00.
 
-# Checking both sides of the limit
+## Checking both sides of the limit
 
-If A is switched off at 13:00, the two pumps have already emptied <InlineMath math="\tfrac{7}{8}" /> of the pond. B empties the remaining <InlineMath math="\tfrac{1}{8}" /> in <InlineMath math="\tfrac{1}{8}\div\tfrac{1}{24}=3" /> hours, so the pond is empty at 16:00, before 17:00. If A is switched off at 12:00, a quarter of the pond is left and B needs <InlineMath math="6" /> hours, so the pond is only empty at 18:00. **13:00 really is the earliest whole hour that works**.
+If A is switched off at 13:00, the two pumps have already emptied <InlineMath math="\tfrac{7}{8}" /> of the pond. B empties the remaining <InlineMath math="\tfrac{1}{8}" /> in <InlineMath math="\tfrac{1}{8}\div\tfrac{1}{24}=3" /> hours, so the pond is empty at 16:00, before 17:00.
 
-# Why the other options are wrong
+If A is switched off at 12:00, a quarter of the pond is left and B needs <InlineMath math="6" /> hours, so the pond is only empty at 18:00. **13:00 really is the earliest whole hour that works**.
+
+## Traps with pump rates and rounding the hour
 
 Each wrong option comes from **one swapped or skipped step**.
 
@@ -76,4 +94,6 @@ Each wrong option comes from **one swapped or skipped step**.
 - 12:00 comes from rounding <InlineMath math="6.5" /> down. With <InlineMath math="k=6" />, the pond is only empty at 18:00.
 - 12:30 is the answer without the whole-hour rule. Pump A can't be switched off at 12:30.
 
-So the earliest time pump A can be switched off is 13:00.
+# Answer
+
+**The earliest time pump A can be switched off is 13:00**. Pump A has to run for at least <InlineMath math="6.5" /> hours, and the first whole hour that works is after <InlineMath math="7" /> hours.
