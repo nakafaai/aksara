@@ -106,12 +106,14 @@ export const igcseNuclearUnit = unitNode({
       order: 10,
       outcomes: [
         { code: "5.1.2 The nucleus", ...physicsSyllabus },
+        { code: "5.2.1 Detection of radioactivity", ...physicsSyllabus },
         {
           code: "5.2.2 The three types of nuclear emission",
           ...physicsSyllabus,
         },
         { code: "5.2.3 Radioactive decay", ...physicsSyllabus },
         { code: "5.2.4 Half-life", ...physicsSyllabus },
+        { code: "5.2.5 Safety precautions", ...physicsSyllabus },
       ],
     }),
   ],

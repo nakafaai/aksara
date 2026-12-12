@@ -1,0 +1,94 @@
+export const metadata = {
+  title: "Atomkern und Bindungsenergie",
+  description:
+    "Verfolge die Entdeckung des Atomkerns, schreibe Nuklide in Kurzschreibweise, vergleiche Isotope und berechne Massendefekt und Bindungsenergie von Helium-4.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Kernphysik",
+};
+
+## Entdeckung des Atomkerns
+
+Im Jahr <InlineMath math="1909" /> schossen Geiger und Marsden Alphateilchen auf eine sehr dünne Goldfolie. Fast alle Teilchen flogen geradeaus hindurch, doch etwa eines von mehreren Tausend prallte steil zurück. Rutherford erklärte das Ergebnis mit einem winzigen, dichten, positiv geladenen **Atomkern** im Zentrum jedes Atoms.
+
+Die Streuwinkel passen nur zu einem Kern, der die gesamte positive Ladung in einem Bereich von etwa <InlineMath math="10^{-15}\ \text{m}" /> Durchmesser bündelt, während das ganze Atom etwa <InlineMath math="10^{-10}\ \text{m}" /> groß ist.
+
+> Ein Atom besteht größtenteils aus leerem Raum. Fast seine gesamte Masse steckt in einem Kern, der rund hunderttausendmal kleiner ist als das Atom selbst.
+
+## Protonen und Neutronen
+
+Der Kern enthält zwei Arten von **Nukleonen**. Ein **Proton** trägt die relative Ladung <InlineMath math="+1" />, ein **Neutron** ist ungeladen, und die Elektronen in der Hülle tragen <InlineMath math="-1" />. Protonen und Neutronen sind fast gleich schwer, ein Elektron ist rund zweitausendmal leichter.
+
+Zwei Zahlen beschreiben jeden Kern. Die **Kernladungszahl** <InlineMath math="Z" /> zählt die Protonen und legt das Element fest. Die **Massenzahl** <InlineMath math="A" /> zählt Protonen und Neutronen zusammen. Die Nuklidschreibweise setzt beide neben das Elementsymbol:
+
+<BlockMath math="{}^{A}_{Z}\mathrm{X} \qquad \text{zum Beispiel} \qquad {}^{23}_{11}\mathrm{Na}" />
+
+Natrium-23 hat also <InlineMath math="11" /> Protonen und <InlineMath math="12" /> Neutronen, denn die Neutronenzahl ist <InlineMath math="A - Z" />. Die Ladung eines Kerns hängt nur von <InlineMath math="Z" /> ab, seine Masse vor allem von <InlineMath math="A" />. Uran-235 enthält zum Beispiel <InlineMath math="92" /> Protonen und <InlineMath math="143" /> Neutronen.
+
+## Isotope eines Elements
+
+**Isotope** sind Kerne desselben Elements mit unterschiedlicher Neutronenzahl. Kohlenstoff-12 und Kohlenstoff-14 haben beide <InlineMath math="6" /> Protonen, Kohlenstoff-14 trägt aber <InlineMath math="8" /> Neutronen. Chemisch verhalten sich Isotope gleich, denn die Chemie hängt an den Elektronen. Ihre Kerne können sich in der Stabilität dennoch stark unterscheiden, und Kohlenstoff-14 ist radioaktiv.
+
+Die meisten Elemente haben mehrere Isotope. Wasserstoff hat drei: gewöhnlichen Wasserstoff ohne Neutron, **Deuterium** mit einem und **Tritium** mit zwei Neutronen. Nur Tritium ist radioaktiv, und beide schweren Formen tauchen später als Fusionsbrennstoff wieder auf.
+
+## Massendefekt und Bindung
+
+Im Kern stoßen sich die positiven Protonen stark ab. Die **starke Kernkraft** hält die Nukleonen auf sehr kurze Entfernung zusammen. Sie ist weit stärker als die elektrische Abstoßung, verschwindet aber jenseits weniger Femtometer fast ganz. Einen Kern in einzelne Nukleonen zu zerlegen kostet deshalb Energie, und dieselbe Energie wird frei, wenn sich der Kern bildet.
+
+### Fehlende Masse
+
+Ein Helium-4-Kern ist leichter als die zwei Protonen und zwei Neutronen, aus denen er besteht. Diese fehlende Masse ist der **Massendefekt** <InlineMath math="\Delta m" />, und sie tritt als **Bindungsenergie** auf:
+
+<BlockMath math="E = \Delta m \cdot c^2" />
+
+Zwei Protonen und zwei Neutronen haben zusammen <InlineMath math="4{,}0319\ \text{u}" />, der Helium-4-Kern dagegen <InlineMath math="4{,}0015\ \text{u}" />. Der Defekt von <InlineMath math="0{,}0304\ \text{u}" /> entspricht etwa <InlineMath math="28{,}3\ \text{MeV}" />, also <InlineMath math="7{,}1\ \text{MeV}" /> pro Nukleon.
+
+### Die Bindungskurve
+
+Teilst du die Bindungsenergie durch die Zahl der Nukleonen, erhältst du die **Bindungsenergie pro Nukleon**, ein Maß dafür, wie fest jedes Nukleon gebunden ist. Erkunde sie unten für leichte Kerne, Eisen-56 und Uran-235.
+
+<NuclearBindingCurveLab
+  title={<>Kernbindungsenergie pro Nukleon</>}
+  description={
+    <>
+      Wähle Nuklide entlang der Bindungsenergiekurve und wechsle zwischen Fusion
+      und Spaltung, um den Anstieg Richtung Eisen-56 zu verfolgen.
+    </>
+  }
+  nuclides={["deuterium", "helium4", "carbon12", "iron56", "uranium235"]}
+  processes={["fusion", "fission"]}
+  labels={{
+    nuclide: "Nuklid",
+    nuclides: {
+      deuterium: "Deuterium (H-2)",
+      helium4: "Helium-4",
+      carbon12: "Kohlenstoff-12",
+      iron56: "Eisen-56",
+      uranium235: "Uran-235",
+    },
+    process: "Kernreaktionsweg",
+    processes: {
+      fusion: {
+        name: "Kernfusion",
+        detail: <>Verschmelzen leichter Kerne steigt steil auf der linken Flanke zu höherer Bindungsenergie.</>,
+      },
+      fission: {
+        name: "Kernspaltung",
+        detail: <>Spalten von Uran-235 verschiebt Bruchstücke nach links zum fester gebundenen Eisen-56.</>,
+      },
+    },
+    stability: <>Relative Stabilität</>,
+    bindingPerNucleon: <>Bindungsenergie pro Nukleon</>,
+    massDefect: <>Massendefekt</>,
+    parts: {
+      proton: "Proton",
+      neutron: "Neutron",
+      ironPeak: "Eisen-56-Maximum",
+      fusionZone: "Fusionsbereich",
+      fissionZone: "Spaltungsbereich",
+    },
+    view: "3D-Nukleonenverbund zusammen mit der Bindungsenergiekurve pro Nukleon für Fusion, Eisen-56 und Spaltung",
+  }}
+/>
+
+Die Kurve steigt von Deuterium bis Helium-4 steil an und erreicht ihr Maximum bei **Eisen-56**, dem stabilsten Kern. Leichte Kerne setzen Energie frei, wenn sie verschmelzen, schwere Kerne, wenn sie sich in Richtung des Maximums spalten.

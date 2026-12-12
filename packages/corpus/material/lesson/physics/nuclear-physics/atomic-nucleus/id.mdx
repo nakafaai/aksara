@@ -1,0 +1,94 @@
+export const metadata = {
+  title: "Inti Atom dan Energi Ikat",
+  description:
+    "Telusuri penemuan inti atom, tulis notasi nuklida, bandingkan isotop, lalu hitung defek massa dan energi ikat inti helium-4.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Fisika Inti",
+};
+
+## Penemuan Inti Atom
+
+Pada tahun <InlineMath math="1909" />, Geiger dan Marsden menembakkan partikel alfa ke lempeng emas yang sangat tipis. Hampir semua partikel menembus lurus, tetapi sekitar satu dari beberapa ribu partikel terpantul tajam. Rutherford menjelaskan hasil itu dengan **inti atom** yang sangat kecil, padat, dan bermuatan positif di pusat setiap atom.
+
+Sudut hamburan partikel hanya cocok dengan inti yang menampung seluruh muatan positif dalam daerah selebar sekitar <InlineMath math="10^{-15}\text{ m}" />, sedangkan atom secara keseluruhan selebar sekitar <InlineMath math="10^{-10}\text{ m}" />.
+
+> Sebagian besar atom berupa ruang kosong. Hampir seluruh massanya berada di inti yang sekitar seratus ribu kali lebih kecil daripada atom itu sendiri.
+
+## Proton dan Neutron
+
+Inti atom berisi dua jenis **nukleon**. **Proton** bermuatan relatif <InlineMath math="+1" />, **neutron** tidak bermuatan, dan elektron di sekitar inti bermuatan <InlineMath math="-1" />. Massa proton dan neutron hampir sama, sedangkan elektron sekitar dua ribu kali lebih ringan.
+
+Dua bilangan menggambarkan setiap inti. **Nomor atom** <InlineMath math="Z" /> menyatakan jumlah proton dan menentukan jenis unsur. **Nomor massa** <InlineMath math="A" /> menyatakan jumlah proton dan neutron. Notasi nuklida menuliskan keduanya di samping lambang unsur:
+
+<BlockMath math="{}^{A}_{Z}\mathrm{X} \qquad \text{contohnya} \qquad {}^{23}_{11}\mathrm{Na}" />
+
+Natrium-23 memiliki <InlineMath math="11" /> proton dan <InlineMath math="12" /> neutron, karena jumlah neutron sama dengan <InlineMath math="A - Z" />. Muatan inti hanya bergantung pada <InlineMath math="Z" />, sedangkan massanya terutama bergantung pada <InlineMath math="A" />. Uranium-235, misalnya, berisi <InlineMath math="92" /> proton dan <InlineMath math="143" /> neutron.
+
+## Isotop Satu Unsur
+
+**Isotop** adalah inti dari unsur yang sama dengan jumlah neutron berbeda. Karbon-12 dan karbon-14 sama-sama memiliki <InlineMath math="6" /> proton, tetapi karbon-14 membawa <InlineMath math="8" /> neutron. Isotop bereaksi kimia dengan cara yang sama, karena sifat kimia ditentukan oleh elektron. Kestabilan intinya bisa sangat berbeda, dan karbon-14 bersifat radioaktif.
+
+Sebagian besar unsur memiliki beberapa isotop. Hidrogen punya tiga: hidrogen biasa tanpa neutron, **deuterium** dengan satu neutron, dan **tritium** dengan dua neutron. Hanya tritium yang radioaktif, dan kedua bentuk berat itu nanti berperan sebagai bahan bakar fusi.
+
+## Defek Massa dan Ikatan
+
+Di dalam inti, proton yang bermuatan positif saling tolak dengan kuat. **Gaya nuklir kuat** mengikat nukleon pada jarak yang sangat pendek. Gaya ini jauh lebih kuat daripada gaya tolak listrik, tetapi hampir lenyap di luar jarak beberapa femtometer. Karena itu, memisahkan inti menjadi nukleon-nukleon bebas membutuhkan energi, dan energi yang sama dilepaskan ketika inti terbentuk.
+
+### Massa yang Hilang
+
+Inti helium-4 lebih ringan daripada dua proton dan dua neutron penyusunnya. Selisih massa itu disebut **defek massa** <InlineMath math="\Delta m" />, dan muncul sebagai **energi ikat**:
+
+<BlockMath math="E = \Delta m\,c^2" />
+
+Dua proton dan dua neutron bermassa total <InlineMath math="4{,}0319\text{ u}" />, sedangkan inti helium-4 bermassa <InlineMath math="4{,}0015\text{ u}" />. Defek <InlineMath math="0{,}0304\text{ u}" /> setara dengan sekitar <InlineMath math="28{,}3\text{ MeV}" />, atau <InlineMath math="7{,}1\text{ MeV}" /> per nukleon.
+
+### Kurva Energi Ikat
+
+Membagi energi ikat dengan jumlah nukleon menghasilkan **energi ikat per nukleon**, ukuran seberapa erat setiap nukleon terikat. Jelajahi besaran ini di bawah untuk inti ringan, besi-56, dan uranium-235.
+
+<NuclearBindingCurveLab
+  title={<>Kurva Energi Ikat Inti per Nukleon</>}
+  description={
+    <>
+      Pilih nuklida di sepanjang kurva energi ikat lalu ganti antara fusi dan
+      fisi untuk melihat mengapa kedua reaksi mendaki menuju besi-56.
+    </>
+  }
+  nuclides={["deuterium", "helium4", "carbon12", "iron56", "uranium235"]}
+  processes={["fusion", "fission"]}
+  labels={{
+    nuclide: "Nuklida",
+    nuclides: {
+      deuterium: "Deuterium (H-2)",
+      helium4: "Helium-4",
+      carbon12: "Karbon-12",
+      iron56: "Besi-56",
+      uranium235: "Uranium-235",
+    },
+    process: "Jalur reaksi inti",
+    processes: {
+      fusion: {
+        name: "Fusi Inti Ringan",
+        detail: <>Penggabungan inti ringan mendaki curam di sisi kiri menuju energi ikat lebih tinggi.</>,
+      },
+      fission: {
+        name: "Fisi Inti Berat",
+        detail: <>Pembelahan uranium-235 menggeser pecahan ke kiri mendekati puncak besi-56 yang lebih rapat.</>,
+      },
+    },
+    stability: <>Kestabilan relatif</>,
+    bindingPerNucleon: <>Energi ikat per nukleon</>,
+    massDefect: <>Defek massa</>,
+    parts: {
+      proton: "Proton",
+      neutron: "Neutron",
+      ironPeak: "Puncak besi-56",
+      fusionZone: "Zona fusi",
+      fissionZone: "Zona fisi",
+    },
+    view: "Gugus nukleon 3D bersama kurva energi ikat per nukleon yang menyorot fusi, besi-56, dan fisi",
+  }}
+/>
+
+Kurva naik curam dari deuterium ke helium-4 dan mencapai puncak di sekitar **besi-56**, inti yang paling stabil. Inti ringan melepaskan energi saat bergabung ke atas, dan inti berat melepaskan energi saat membelah menuju puncak.

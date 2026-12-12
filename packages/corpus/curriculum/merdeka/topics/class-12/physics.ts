@@ -218,7 +218,7 @@ export const merdekaClass12PhysicsTopicNodes = [
             ...merdekaLearningOutcomes,
           },
           {
-            code: "Bab 9 Fisika Inti dan Radioaktivitas",
+            code: "Bab 9 Fisika Inti dan Radioaktivitas, A sampai F",
             ...physicsBookXII,
           },
         ],
