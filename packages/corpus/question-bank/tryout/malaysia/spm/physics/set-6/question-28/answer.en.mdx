@@ -1,27 +1,59 @@
-# A shunt in parallel takes the extra current, and a resistor in series takes the extra voltage
+# Given
 
-At full scale the coil has <InlineMath math="2.0 \times 10^{-3} \times 50 = 0.10" /> V across it. For <InlineMath math="1.0" /> A, a resistor **in parallel** must carry the other <InlineMath math="0.998" /> A at that same voltage: <InlineMath math="0.10 \div 0.998 = 0.10\,\Omega" />.
+A galvanometer has a coil of <InlineMath math="50\,\Omega" /> and reads full scale at <InlineMath math="2.0\text{ mA}" />. With one series resistor it becomes **a voltmeter reading up to <InlineMath math="10\text{ V}" />**. That voltmeter is placed across one of two <InlineMath math="5.0\text{ k}\Omega" /> resistors joined in series across a <InlineMath math="10\text{ V}" /> supply.
+
+# Asked
+
+The voltmeter's reading there, and the full-scale current of a galvanometer whose <InlineMath math="10\text{ V}" /> voltmeter would read <InlineMath math="4.95\text{ V}" /> there.
+
+# Solution
+
+Dip a cold thermometer into a small cup of hot tea and the tea cools a little. **The tool changes what it measures**. A voltmeter does the same when its resistance is not much larger than the resistor it is measuring.
+
+> A voltmeter joins the circuit in parallel, so it reads true only when its resistance dwarfs the resistor.
+
+## The reading with the first meter
+
+The whole meter must drop <InlineMath math="10\text{ V}" /> at full scale, and **it then sits in parallel with one resistor**:
+
+<BlockMath math="\begin{aligned}
+R_V&=\tfrac{10}{2.0\times10^{-3}}=5000\,\Omega\\
+R_p&=\tfrac{5000\times5000}{5000+5000}=2500\,\Omega\\
+V&=10\times\tfrac{2500}{5000+2500}=3.3\text{ V}
+\end{aligned}" />
+
+The flowchart below has two rows. **The top row is this meter, the bottom row is the better meter**. Read each from left to right.
 
 <Mermaid
-  title={<>A Bypass for Current, a Brake for Voltage</>}
-  description={<>For the ammeter, a small resistor beside the coil carries almost all the current. For the voltmeter, a large resistor in line with the coil takes almost all the voltage.</>}
+  title={<>Why the Meter Reads Low</>}
+  description={<>The voltmeter's own resistance joins the resistor it measures and lowers their share of the supply. A meter with a far larger resistance barely disturbs the circuit.</>}
   chart={`
     flowchart LR
-      N0["Full scale: 2.0 mA × 50 Ω = 0.10 V across the coil"] --> N1["Ammeter: shunt carries 1.0 − 0.002 = 0.998 A"]
-      N1 --> N2["Shunt = 0.10 ÷ 0.998 = 0.10 Ω, in parallel"]
-      N0 --> N3["Voltmeter: total = 10 ÷ 0.002 = 5000 Ω"]
-      N3 --> N4["Series resistor = 5000 − 50 = 4950 Ω"]
+      N0["Meter = 10 ÷ 0.0020 = 5000 Ω"] --> N1["Meter with resistor = 2500 Ω"]
+      N1 --> N2["Reading = 10 × 2500 ÷ 7500 = 3.3 V"]
+      N3["Reading 4.95 V needs a pair of 4901 Ω"] --> N4["Meter = 2.48 × 10⁵ Ω"]
+      N4 --> N5["Full scale = 10 ÷ 2.48 × 10⁵ = 40 μA"]
   `}
 />
 
-For <InlineMath math="10" /> V, the whole meter must have <InlineMath math="10 \div 2.0 \times 10^{-3} = 5000\,\Omega" />, so a resistor of <InlineMath math="5000 - 50 = 4950\,\Omega" /> goes **in series**, because the coil supplies the rest.
+**The first meter pulls the reading down from <InlineMath math="5.0\text{ V}" /> to <InlineMath math="3.3\text{ V}" />**.
 
-**The voltmeter in use**: the whole meter is <InlineMath math="5000\,\Omega" />, so across a <InlineMath math="5.0\text{ k}\Omega" /> resistor the pair becomes <InlineMath math="2.5\text{ k}\Omega" />. The supply then divides as <InlineMath math="10 \times 2.5 \div 7.5 = 3.3" /> V, not the <InlineMath math="5.0" /> V across the resistor before the meter was added, because the meter **draws current itself**.
+## The meter with a larger resistance
 
-**A better voltmeter**: to read <InlineMath math="4.95" /> V, the meter and the resistor together must take <InlineMath math="4.95" /> of the <InlineMath math="10" /> V, so their combined resistance <InlineMath math="R_p" /> obeys <InlineMath math="R_p \div (5000 + R_p) = 0.495" />, giving <InlineMath math="R_p = 4901\,\Omega" />. Then <InlineMath math="1 \div R_V = 1 \div 4901 - 1 \div 5000" />, so <InlineMath math="R_V = 2.5 \times 10^5\,\Omega" />, and full scale at <InlineMath math="10" /> V needs <InlineMath math="10 \div 2.5 \times 10^5 = 40\ \mu\text{A}" />.
+The pair must take <InlineMath math="4.95" /> of the <InlineMath math="10\text{ V}" />, which fixes **the resistance the new meter needs**:
 
-# Why the other options are wrong
+<BlockMath math="\begin{aligned}
+\tfrac{R_p}{5000+R_p}&=0.495\;\Rightarrow\;R_p=\tfrac{0.495\times5000}{0.505}=4901\,\Omega\\
+\tfrac{1}{R_V}&=\tfrac{1}{4901}-\tfrac{1}{5000}\;\Rightarrow\;R_V=2.48\times10^5\,\Omega\\
+I&=\tfrac{10}{2.48\times10^5}=4.0\times10^{-5}\text{ A}=40\ \mu\text{A}
+\end{aligned}" />
 
-- <InlineMath math="5.0\text{ V}" /> and <InlineMath math="2.0\text{ mA}" /> treat the voltmeter as taking no current, but at <InlineMath math="5000\,\Omega" /> it **shares the current** with the resistor.
-- <InlineMath math="20\ \mu\text{A}" /> makes the meter a hundred times the resistor, which is **more** than a reading of <InlineMath math="4.95" /> V needs.
-- <InlineMath math="2.5\text{ V}" /> divides the supply by the whole <InlineMath math="10\text{ k}\Omega" /> instead of by the **new total** of <InlineMath math="7.5\text{ k}\Omega" />.
+## Answers that slip
+
+- <InlineMath math="5.0\text{ V}" /> and <InlineMath math="2.0\text{ mA}" /> treat the meter as drawing no current, though **at <InlineMath math="5000\,\Omega" /> it draws as much as the resistor**.
+- <InlineMath math="20\ \mu\text{A}" /> gives a meter twice as large as needed, which would read about <InlineMath math="4.98\text{ V}" />, though the question fixes <InlineMath math="4.95\text{ V}" />.
+- <InlineMath math="2.5\text{ V}" /> divides by the old total of <InlineMath math="10\text{ k}\Omega" />, though the circuit now totals <InlineMath math="7.5\text{ k}\Omega" />.
+
+# Answer
+
+**The voltmeter reads about <InlineMath math="3.3\text{ V}" />, and the better galvanometer needs a full-scale current of about <InlineMath math="40\ \mu\text{A}" />**.

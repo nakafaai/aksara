@@ -1,27 +1,59 @@
-# Shunt paralel mengambil arus tambahan, dan resistor seri mengambil tegangan tambahan
+# Diketahui
 
-Pada skala penuh kumparan bertegangan <InlineMath math="2{,}0 \times 10^{-3} \times 50 = 0{,}10" /> V. Untuk <InlineMath math="1{,}0" /> A, resistor **paralel** harus membawa sisa <InlineMath math="0{,}998" /> A pada tegangan yang sama: <InlineMath math="0{,}10 \div 0{,}998 = 0{,}10\,\Omega" />.
+Sebuah galvanometer punya kumparan <InlineMath math="50\,\Omega" /> dan menunjukkan skala penuh pada <InlineMath math="2{,}0\text{ mA}" />. Dengan satu resistor seri ia menjadi **voltmeter yang membaca sampai <InlineMath math="10\text{ V}" />**. Voltmeter itu dipasang pada salah satu dari dua resistor <InlineMath math="5{,}0\text{ k}\Omega" /> yang dirangkai seri pada sumber <InlineMath math="10\text{ V}" />.
+
+# Ditanyakan
+
+Bacaan voltmeter itu, dan arus skala penuh galvanometer yang, jika dijadikan voltmeter <InlineMath math="10\text{ V}" />, akan membaca <InlineMath math="4{,}95\text{ V}" /> di sana.
+
+# Penyelesaian
+
+Celupkan termometer dingin ke secangkir kecil teh panas dan tehnya sedikit mendingin. **Alat itu mengubah hal yang diukurnya**. Voltmeter berlaku sama saat hambatannya tidak jauh lebih besar dari resistor yang diukur.
+
+> Voltmeter masuk ke rangkaian secara paralel, jadi bacaannya tepat hanya jika hambatannya jauh melampaui resistor itu.
+
+## Bacaan dengan meter pertama
+
+Seluruh meter harus menurunkan <InlineMath math="10\text{ V}" /> pada skala penuh, lalu **meter itu paralel dengan satu resistor**:
+
+<BlockMath math="\begin{aligned}
+R_V&=\tfrac{10}{2{,}0\times10^{-3}}=5000\,\Omega\\
+R_p&=\tfrac{5000\times5000}{5000+5000}=2500\,\Omega\\
+V&=10\times\tfrac{2500}{5000+2500}=3{,}3\text{ V}
+\end{aligned}" />
+
+Diagram alir berikut punya dua baris. **Baris atas adalah meter ini, baris bawah adalah meter yang lebih baik**. Baca tiap baris dari kiri ke kanan.
 
 <Mermaid
-  title={<>Jalan Pintas untuk Arus, Penahan untuk Tegangan</>}
-  description={<>Untuk amperemeter, resistor kecil di samping kumparan membawa hampir seluruh arus. Untuk voltmeter, resistor besar segaris dengan kumparan mengambil hampir seluruh tegangan.</>}
+  title={<>Mengapa Bacaan Meter Rendah</>}
+  description={<>Hambatan voltmeter sendiri bergabung dengan resistor yang diukurnya dan mengurangi bagian sumber pada keduanya. Meter dengan hambatan jauh lebih besar hampir tidak mengganggu rangkaian.</>}
   chart={`
     flowchart LR
-      N0["Skala penuh: 2,0 mA × 50 Ω = 0,10 V pada kumparan"] --> N1["Amperemeter: shunt membawa 1,0 − 0,002 = 0,998 A"]
-      N1 --> N2["Shunt = 0,10 ÷ 0,998 = 0,10 Ω, paralel"]
-      N0 --> N3["Voltmeter: total = 10 ÷ 0,002 = 5000 Ω"]
-      N3 --> N4["Resistor seri = 5000 − 50 = 4950 Ω"]
+      N0["Meter = 10 ÷ 0,0020 = 5000 Ω"] --> N1["Meter dengan resistor = 2500 Ω"]
+      N1 --> N2["Bacaan = 10 × 2500 ÷ 7500 = 3,3 V"]
+      N3["Bacaan 4,95 V butuh pasangan 4901 Ω"] --> N4["Meter = 2,48 × 10⁵ Ω"]
+      N4 --> N5["Skala penuh = 10 ÷ 2,48 × 10⁵ = 40 μA"]
   `}
 />
 
-Untuk <InlineMath math="10" /> V, seluruh meter harus berhambatan <InlineMath math="10 \div 2{,}0 \times 10^{-3} = 5000\,\Omega" />, jadi resistor <InlineMath math="5000 - 50 = 4950\,\Omega" /> dipasang **seri**, karena kumparan memberi sisanya.
+**Meter pertama menurunkan bacaan dari <InlineMath math="5{,}0\text{ V}" /> menjadi <InlineMath math="3{,}3\text{ V}" />**.
 
-**Voltmeter dipakai**: seluruh meter berhambatan <InlineMath math="5000\,\Omega" />, jadi pada resistor <InlineMath math="5{,}0\text{ k}\Omega" /> pasangan itu menjadi <InlineMath math="2{,}5\text{ k}\Omega" />. Sumber lalu terbagi menjadi <InlineMath math="10 \times 2{,}5 \div 7{,}5 = 3{,}3" /> V, bukan <InlineMath math="5{,}0" /> V pada resistor sebelum meter dipasang, karena meter **ikut menarik arus**.
+## Meter dengan hambatan lebih besar
 
-**Voltmeter yang lebih baik**: agar terbaca <InlineMath math="4{,}95" /> V, meter dan resistor bersama harus mengambil <InlineMath math="4{,}95" /> dari <InlineMath math="10" /> V, jadi hambatan gabungan <InlineMath math="R_p" /> memenuhi <InlineMath math="R_p \div (5000 + R_p) = 0{,}495" />, memberi <InlineMath math="R_p = 4901\,\Omega" />. Maka <InlineMath math="1 \div R_V = 1 \div 4901 - 1 \div 5000" />, jadi <InlineMath math="R_V = 2{,}5 \times 10^5\,\Omega" />, dan skala penuh pada <InlineMath math="10" /> V butuh <InlineMath math="10 \div 2{,}5 \times 10^5 = 40\ \mu\text{A}" />.
+Pasangan itu harus mengambil <InlineMath math="4{,}95" /> dari <InlineMath math="10\text{ V}" />, dan ini menetapkan **hambatan yang dibutuhkan meter baru**:
 
-# Kenapa pilihan lain salah
+<BlockMath math="\begin{aligned}
+\tfrac{R_p}{5000+R_p}&=0{,}495\;\Rightarrow\;R_p=\tfrac{0{,}495\times5000}{0{,}505}=4901\,\Omega\\
+\tfrac{1}{R_V}&=\tfrac{1}{4901}-\tfrac{1}{5000}\;\Rightarrow\;R_V=2{,}48\times10^5\,\Omega\\
+I&=\tfrac{10}{2{,}48\times10^5}=4{,}0\times10^{-5}\text{ A}=40\ \mu\text{A}
+\end{aligned}" />
 
-- <InlineMath math="5{,}0\text{ V}" /> dan <InlineMath math="2{,}0\text{ mA}" /> menganggap voltmeter tidak mengambil arus, padahal pada <InlineMath math="5000\,\Omega" /> ia **berbagi arus** dengan resistor.
-- <InlineMath math="20\ \mu\text{A}" /> membuat meter seratus kali resistor, yang **lebih** dari kebutuhan bacaan <InlineMath math="4{,}95" /> V.
-- <InlineMath math="2{,}5\text{ V}" /> membagi sumber dengan seluruh <InlineMath math="10\text{ k}\Omega" />, bukan dengan **total baru** <InlineMath math="7{,}5\text{ k}\Omega" />.
+## Jawaban yang meleset
+
+- <InlineMath math="5{,}0\text{ V}" /> dan <InlineMath math="2{,}0\text{ mA}" /> menganggap meter tidak menarik arus, padahal **pada <InlineMath math="5000\,\Omega" /> meter menarik arus sebanyak resistor**.
+- <InlineMath math="20\ \mu\text{A}" /> memberi meter dua kali lebih besar dari yang perlu, yang akan membaca sekitar <InlineMath math="4{,}98\text{ V}" />, padahal soal menetapkan <InlineMath math="4{,}95\text{ V}" />.
+- <InlineMath math="2{,}5\text{ V}" /> membagi dengan total lama <InlineMath math="10\text{ k}\Omega" />, padahal rangkaian kini bertotal <InlineMath math="7{,}5\text{ k}\Omega" />.
+
+# Jawaban
+
+**Voltmeter itu membaca sekitar <InlineMath math="3{,}3\text{ V}" />, dan galvanometer yang lebih baik butuh arus skala penuh sekitar <InlineMath math="40\ \mu\text{A}" />**.
