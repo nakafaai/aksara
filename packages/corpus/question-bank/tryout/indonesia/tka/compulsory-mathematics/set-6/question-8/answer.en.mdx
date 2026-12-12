@@ -1,6 +1,20 @@
-# The rebound ratio and the starting height
+# Given
 
-The question asks for the total distance the ball travels, up and down, from the drop until it's caught. The starting height isn't given, so find it from the rebounds first. The rebound heights form a **geometric sequence**, because each height is the previous one times a fixed number <InlineMath math="r" />.
+A ball is dropped straight down onto the floor, and each rebound rises to a fixed fraction of the previous height. **The first rebound is <InlineMath math="162\text{ cm}" /> high and the third is <InlineMath math="72\text{ cm}" /> high**. The ball is caught at the top of the first rebound that is less than <InlineMath math="48\text{ cm}" /> high.
+
+# Asked
+
+The total distance the ball travels from the drop until it is caught.
+
+# Solution
+
+> In a bouncing ball problem, separate the pieces travelled once from those travelled twice: the first drop only goes down, the middle rebounds go up and then down, and the last rebound only goes up. Watch the words less than too, because a rebound exactly at the limit doesn't meet the condition yet.
+
+First find the rebound ratio and the starting height from the two heights you know. **Then work out which rebound the ball is caught on** before you add up the pieces of the path.
+
+## The rebound ratio and the starting height
+
+The starting height isn't given, so find it from the rebounds first. The rebound heights form a **geometric sequence**, because each height is the previous one times a fixed number <InlineMath math="r" />.
 
 <BlockMath math="\begin{aligned}
 162\cdot r^{2}&=72 \\
@@ -11,13 +25,13 @@ Heights are always positive, so <InlineMath math="r=-\tfrac{2}{3}" /> is ruled o
 
 <BlockMath math="\tfrac{2}{3}\,h=162 \quad\Rightarrow\quad h=243\text{ cm}" />
 
-# Which rebound gets caught
+## Which rebound gets caught
 
 List the rebound heights with ratio <InlineMath math="\tfrac{2}{3}" />:
 
 <BlockMath math="162,\ 108,\ 72,\ 48,\ 32,\ \ldots" />
 
-Draw the starting height and the height of every rebound. **The fourth bar is exactly as tall as the line at <InlineMath math="48" />, so it is not yet below <InlineMath math="48" />**. The fifth bar is the first below the line, and the ball is caught at that peak.
+Draw the starting height and the height of each rebound, then compare every bar with the <InlineMath math="48\text{ cm}" /> line.
 
 <Chart
   title={<>Height of the first drop and of each rebound</>}
@@ -33,7 +47,7 @@ Draw the starting height and the height of every rebound. **The fourth bar is ex
 
 The fourth rebound is exactly <InlineMath math="48\text{ cm}" />, and **exactly <InlineMath math="48\text{ cm}" /> is not less than <InlineMath math="48\text{ cm}" />**. So the ball isn't caught there. The first rebound below <InlineMath math="48\text{ cm}" /> is the fifth one, <InlineMath math="32\text{ cm}" /> high.
 
-# Adding up the path
+## Adding up the path
 
 There are three kinds of pieces. The first drop only goes down. Rebounds one to four each go up and then down, so they're **counted twice**. The fifth rebound only goes up, because the ball is caught at its top.
 
@@ -43,15 +57,19 @@ There are three kinds of pieces. The first drop only goes down. Rebounds one to 
 &=1{,}055\text{ cm}
 \end{aligned}" />
 
-You can also check <InlineMath math="162+108+72+48=390" /> with the geometric series formula: <InlineMath math="\frac{162\left(1-\left(\frac{2}{3}\right)^{4}\right)}{1-\frac{2}{3}}=162\cdot\frac{65}{81}\cdot3=390" />.
+The sum of those four rebounds, <InlineMath math="390" />, can also be checked with the geometric series formula:
 
-# Why the other options are wrong
+<BlockMath math="\frac{162\left(1-\left(\frac{2}{3}\right)^{4}\right)}{1-\frac{2}{3}}=162\cdot\frac{65}{81}\cdot3=390" />
+
+## Traps in counting the pieces of the path
 
 Each wrong option **gets one piece of the path wrong**.
 
 - <InlineMath math="812\text{ cm}" /> forgets the first drop of <InlineMath math="243\text{ cm}" />: <InlineMath math="780+32=812" />.
-- <InlineMath math="975\text{ cm}" /> catches the ball at the <InlineMath math="48\text{ cm}" /> rebound, as if the rule were at most <InlineMath math="48\text{ cm}" />: <InlineMath math="243+2\cdot342+48=975" />.
+- <InlineMath math="975\text{ cm}" /> catches the ball at the <InlineMath math="48\text{ cm}" /> rebound, as if the rule were at most <InlineMath math="48\text{ cm}" />. The first three rebounds count twice, <InlineMath math="2\cdot342=684" />, then add the <InlineMath math="243" /> drop and the final <InlineMath math="48" /> climb, for a total of <InlineMath math="975" />.
 - <InlineMath math="1{,}023\text{ cm}" /> forgets the last rise of <InlineMath math="32\text{ cm}" />: <InlineMath math="243+780=1{,}023" />.
-- <InlineMath math="1{,}298\text{ cm}" /> counts the first drop twice, as if the ball had also gone up to its starting point: <InlineMath math="2\cdot243+780+32=1{,}298" />.
+- <InlineMath math="1{,}298\text{ cm}" /> counts the first drop twice, as if the ball had also gone up to its starting point. That adds <InlineMath math="243\text{ cm}" /> to the correct answer, <InlineMath math="1{,}055+243=1{,}298" />.
 
-So the ball travels <InlineMath math="1{,}055\text{ cm}" /> in total.
+# Answer
+
+**The ball travels <InlineMath math="1{,}055\text{ cm}" /> in total**. It drops from <InlineMath math="243\text{ cm}" />, the first four rebounds are each travelled up and down, and it is caught at the top of the fifth rebound, <InlineMath math="32\text{ cm}" /> high.

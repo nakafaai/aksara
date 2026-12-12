@@ -1,6 +1,20 @@
-# Rückprallverhältnis und Starthöhe
+# Gegeben
 
-Gesucht ist die gesamte Strecke, die der Ball auf und ab zurücklegt, vom Fallenlassen bis zum Fangen. Die Starthöhe ist nicht gegeben, also bestimm sie zuerst aus den Rückprallhöhen. Diese bilden eine **geometrische Folge**, denn jede Höhe ist die vorige mal einer festen Zahl <InlineMath math="r" />.
+Ein Ball wird senkrecht auf den Boden fallen gelassen, und jeder Rückprall steigt auf einen festen Anteil der vorigen Höhe. **Der erste Rückprall ist <InlineMath math="162\text{ cm}" /> hoch, der dritte <InlineMath math="72\text{ cm}" />**. Gefangen wird der Ball am höchsten Punkt des ersten Rückpralls, der niedriger als <InlineMath math="48\text{ cm}" /> ist.
+
+# Gesucht
+
+Die gesamte Strecke des Balls vom Fallenlassen bis zum Fangen.
+
+# Lösung
+
+> Bei einem springenden Ball trennst du die Stücke, die er einmal zurücklegt, von denen, die er zweimal zurücklegt: Der erste Fall geht nur nach unten, die mittleren Rückpralle hoch und wieder runter, der letzte Rückprall nur nach oben. Achte auch auf das Wort weniger, denn ein Rückprall genau auf der Grenze erfüllt die Bedingung noch nicht.
+
+Bestimm zuerst das Rückprallverhältnis und die Starthöhe aus den zwei bekannten Höhen. **Dann klärst du, bei welchem Rückprall der Ball gefangen wird**, bevor du die Streckenteile addierst.
+
+## Rückprallverhältnis und Starthöhe
+
+Die Starthöhe ist nicht gegeben, also bestimm sie zuerst aus den Rückprallhöhen. Diese bilden eine **geometrische Folge**, denn jede Höhe ist die vorige mal einer festen Zahl <InlineMath math="r" />.
 
 <BlockMath math="\begin{aligned}
 162\cdot r^{2}&=72 \\
@@ -11,13 +25,13 @@ Höhen sind immer positiv, also fällt <InlineMath math="r=-\tfrac{2}{3}" /> weg
 
 <BlockMath math="\tfrac{2}{3}\,h=162 \quad\Rightarrow\quad h=243\text{ cm}" />
 
-# Welcher Rückprall gefangen wird
+## Welcher Rückprall gefangen wird
 
 Schreib die Rückprallhöhen mit dem Verhältnis <InlineMath math="\tfrac{2}{3}" /> auf:
 
 <BlockMath math="162,\ 108,\ 72,\ 48,\ 32,\ \ldots" />
 
-Zeichne die Anfangshöhe und die Höhe jedes Rückpralls. **Der vierte Balken ist genau so hoch wie die Linie bei <InlineMath math="48" />, also noch nicht darunter**. Der fünfte Balken ist der erste unter der Linie, und an diesem Höhepunkt wird der Ball gefangen.
+Zeichne die Starthöhe und die Höhe jedes Rückpralls und vergleich jeden Balken mit der Linie bei <InlineMath math="48\text{ cm}" />.
 
 <Chart
   title={<>Höhe des ersten Falls und jedes Rückpralls</>}
@@ -33,7 +47,7 @@ Zeichne die Anfangshöhe und die Höhe jedes Rückpralls. **Der vierte Balken is
 
 Der vierte Rückprall ist genau <InlineMath math="48\text{ cm}" /> hoch, und **genau <InlineMath math="48\text{ cm}" /> ist nicht weniger als <InlineMath math="48\text{ cm}" />**. Dort wird der Ball also noch nicht gefangen. Der erste Rückprall unter <InlineMath math="48\text{ cm}" /> ist der fünfte, <InlineMath math="32\text{ cm}" /> hoch.
 
-# Die Strecke addieren
+## Die Strecke addieren
 
 Es gibt drei Arten von Teilstrecken. Der erste Fall geht nur nach unten. Die Rückpralle eins bis vier gehen jeweils hoch und wieder runter, sie **zählen also doppelt**. Der fünfte Rückprall geht nur hoch, weil der Ball oben gefangen wird.
 
@@ -43,15 +57,19 @@ Es gibt drei Arten von Teilstrecken. Der erste Fall geht nur nach unten. Die Rü
 &=1{.}055\text{ cm}
 \end{aligned}" />
 
-Die Summe <InlineMath math="162+108+72+48=390" /> kannst du auch mit der Formel für die geometrische Reihe prüfen: <InlineMath math="\frac{162\left(1-\left(\frac{2}{3}\right)^{4}\right)}{1-\frac{2}{3}}=162\cdot\frac{65}{81}\cdot3=390" />.
+Die Summe dieser vier Rückpralle, <InlineMath math="390" />, kannst du auch mit der Formel für die geometrische Reihe prüfen:
 
-# Warum die anderen Antworten falsch sind
+<BlockMath math="\frac{162\left(1-\left(\frac{2}{3}\right)^{4}\right)}{1-\frac{2}{3}}=162\cdot\frac{65}{81}\cdot3=390" />
+
+## Fallen beim Zählen der Streckenteile
 
 Jede falsche Antwort **verrechnet sich bei einer Teilstrecke**.
 
 - <InlineMath math="812\text{ cm}" /> vergisst den ersten Fall von <InlineMath math="243\text{ cm}" />: <InlineMath math="780+32=812" />.
-- <InlineMath math="975\text{ cm}" /> fängt den Ball beim Rückprall von <InlineMath math="48\text{ cm}" />, als hieße die Regel höchstens <InlineMath math="48\text{ cm}" />: <InlineMath math="243+2\cdot342+48=975" />.
+- <InlineMath math="975\text{ cm}" /> fängt den Ball beim Rückprall von <InlineMath math="48\text{ cm}" />, als hieße die Regel höchstens <InlineMath math="48\text{ cm}" />. Die ersten drei Rückpralle zählen doppelt, <InlineMath math="2\cdot342=684" />, dazu kommen der Fall von <InlineMath math="243" /> und der letzte Anstieg von <InlineMath math="48" />, zusammen <InlineMath math="975" />.
 - <InlineMath math="1{.}023\text{ cm}" /> vergisst den letzten Anstieg von <InlineMath math="32\text{ cm}" />: <InlineMath math="243+780=1{.}023" />.
-- <InlineMath math="1{.}298\text{ cm}" /> zählt den ersten Fall doppelt, als wäre der Ball auch zur Starthöhe hochgestiegen: <InlineMath math="2\cdot243+780+32=1{.}298" />.
+- <InlineMath math="1{.}298\text{ cm}" /> zählt den ersten Fall doppelt, als wäre der Ball auch zur Starthöhe hochgestiegen. Das sind <InlineMath math="243\text{ cm}" /> mehr als die richtige Antwort, also <InlineMath math="1{.}055+243=1{.}298" />.
 
-Der Ball legt also insgesamt <InlineMath math="1{.}055\text{ cm}" /> zurück.
+# Antwort
+
+**Der Ball legt insgesamt <InlineMath math="1{.}055\text{ cm}" /> zurück**. Er fällt aus <InlineMath math="243\text{ cm}" />, die ersten vier Rückpralle legt er jeweils hoch und runter zurück, und gefangen wird er oben am fünften Rückprall, <InlineMath math="32\text{ cm}" /> hoch.
