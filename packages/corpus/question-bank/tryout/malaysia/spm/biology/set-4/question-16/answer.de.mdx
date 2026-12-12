@@ -1,6 +1,22 @@
-# Eine zweite Säule bearbeitet nur die Lactose, die die erste übrig ließ
+# Gegeben
 
-In einer Säule setzt das Enzym einen **festen Anteil** der durchfließenden Lactose um. Eine zweite Säule dahinter setzt denselben Anteil noch einmal um, aber nur von der Lactose, die noch übrig ist.
+Milch fließt durch eine Säule mit Kügelchen, die **das Enzym Lactase** tragen. Eine Säule setzt bei <InlineMath math="5" />, <InlineMath math="10" />, <InlineMath math="20" /> und <InlineMath math="40\text{ cm}^3" /> pro Minute <InlineMath math="96\,\%" />, <InlineMath math="90\,\%" />, <InlineMath math="70\,\%" /> und <InlineMath math="45\,\%" /> der Lactose um.
+
+Die Molkerei muss <InlineMath math="2400\text{ cm}^3" /> Milch so behandeln, dass **mindestens <InlineMath math="85\,\%" /> der Lactose umgesetzt werden**. Sie darf **zwei gleiche Säulen hintereinander** schalten, und die Milch tritt mit derselben Durchflussrate in die zweite ein.
+
+# Gesucht
+
+Die kürzeste Zeit für die Behandlung der Milch und der Grund dafür.
+
+# Lösung
+
+Ein Tuch, das bei jedem Wischen sieben von zehn Krümeln aufnimmt, lässt drei von zehn liegen. **Ein zweites Wischen nimmt sieben von zehn dieser restlichen Krümel auf**, sodass nach zweimal Wischen nur etwa einer von zehn übrig bleibt.
+
+> Jede Säule setzt denselben Anteil der eintretenden Lactose um, also ist der Rest nach zwei Säulen der Rest nach einer Säule mit sich selbst multipliziert.
+
+## Eine Säule bei jeder Durchflussrate
+
+Das Diagramm unten zeigt den Anteil, den eine Säule bei jeder Durchflussrate umsetzt. Vergleiche jeden Punkt mit der Linie des Minimums von <InlineMath math="85\,\%" />.
 
 <Chart
   title={<>Umgesetzte Lactose bei jeder Durchflussrate</>}
@@ -13,18 +29,33 @@ In einer Säule setzt das Enzym einen **festen Anteil** der durchfließenden Lac
   description={<>Bei <InlineMath math="5" />, <InlineMath math="10" />, <InlineMath math="20" /> und <InlineMath math="40\text{ cm}^3" /> pro Minute werden <InlineMath math="96" />, <InlineMath math="90" />, <InlineMath math="70" /> und <InlineMath math="45\,\%" /> der Lactose umgesetzt. Nur <InlineMath math="5" /> und <InlineMath math="10\text{ cm}^3" /> pro Minute erreichen das Minimum von <InlineMath math="85\,\%" />.</>}
 />
 
+Allein **erreicht nur eine Säule bei <InlineMath math="5" /> oder <InlineMath math="10\text{ cm}^3" /> pro Minute das Minimum**, und ein langsamerer Fluss bedeutet längeres Warten.
+
+## Zwei Säulen hintereinander
+
+Bei den beiden schnelleren Raten wird der Rest nach der ersten Säule mit dem Rest in der zweiten multipliziert.
+
 <MathContainer>
-<BlockMath math="\text{bei }20\text{ cm}^3/\text{min}: \text{Rest nach zwei Säulen}=0{,}30\cdot0{,}30=0{,}09,\qquad \text{umgesetzt}=91\,\%\ \ge85\,\%" />
-<BlockMath math="\text{bei }40\text{ cm}^3/\text{min}: \text{Rest}=0{,}55\cdot0{,}55\approx0{,}30,\qquad \text{umgesetzt}\approx70\,\%<85\,\%" />
-<BlockMath math="\text{Zeit bei }20\text{ cm}^3/\text{min}=\frac{2400}{20}=120\text{ Minuten}" />
+<BlockMath math="\text{bei }20\text{ cm}^3/\text{min}: 1-0{,}30\cdot0{,}30=1-0{,}09=0{,}91" />
+<BlockMath math="\text{bei }40\text{ cm}^3/\text{min}: 1-0{,}55\cdot0{,}55=1-0{,}3025\approx0{,}70" />
 </MathContainer>
 
-Zwei Säulen bei <InlineMath math="20\text{ cm}^3" /> pro Minute erreichen <InlineMath math="91\,\%" />, zwei Säulen bei <InlineMath math="40" /> reichen nicht. Eine Säule allein bräuchte <InlineMath math="10\text{ cm}^3" /> pro Minute und <InlineMath math="240" /> Minuten.
+Zwei Säulen bei <InlineMath math="20\text{ cm}^3" /> pro Minute setzen **<InlineMath math="91\,\%" /> um, mehr als das Minimum**, zwei Säulen bei <InlineMath math="40" /> dagegen nur etwa <InlineMath math="70\,\%" />.
 
-Die kürzeste Zeit beträgt also <InlineMath math="120" /> Minuten, weil die zweite Säule <InlineMath math="70\,\%" /> der Lactose umsetzt, die die erste übrig lässt.
+## Zeit für den schnellsten Weg
 
-# Warum die anderen Antworten falsch sind
+Die schnellste Rate, die das Minimum noch erreicht, ist <InlineMath math="20\text{ cm}^3" /> pro Minute durch beide Säulen, also ist die Zeit das Volumen geteilt durch diese Rate.
 
-- <InlineMath math="240" /> Minuten vergisst die **zweite Säule**, mit der die Milch doppelt so schnell fließen kann.
-- <InlineMath math="60" /> Minuten addiert die beiden Prozentwerte, **doch die zweite Säule bekommt nur die** <InlineMath math="55\,\%" />, die die erste übrig lässt.
-- <InlineMath math="140\,\%" /> hat die richtige Zeit, aber eine unmögliche Begründung, **denn keine Säule kann Lactose umsetzen, die schon weg ist**.
+<BlockMath math="t=\frac{2400}{20}=120\text{ Minuten}" />
+
+Die Milch fließt mit derselben Rate durch beide Säulen, also **verdoppelt die zweite Säule die Zeit nicht**. Eine einzelne Säule bei <InlineMath math="10\text{ cm}^3" /> pro Minute bräuchte <InlineMath math="240" /> Minuten.
+
+## Anteile lassen sich nicht addieren
+
+- Wer <InlineMath math="240" /> Minuten wählt, **bleibt bei einer einzelnen Säule**, die das Minimum zwar erreicht, aber doppelt so lange braucht wie zwei Säulen bei <InlineMath math="20\text{ cm}^3" /> pro Minute.
+- Wer <InlineMath math="60" /> Minuten wählt, addiert zweimal <InlineMath math="45\,\%" />, obwohl **die zweite Säule nur <InlineMath math="45\,\%" /> der übrigen <InlineMath math="55\,\%" /> umsetzt** und so etwa <InlineMath math="70\,\%" /> entstehen.
+- Wer <InlineMath math="120" /> Minuten mit <InlineMath math="140\,\%" /> wählt, hat die richtige Zeit aus einem falschen Grund, denn **mehr als die gesamte Lactose** kann nicht umgesetzt werden.
+
+# Antwort
+
+Die kürzeste Zeit beträgt **<InlineMath math="120" /> Minuten**, weil die zweite Säule <InlineMath math="70\,\%" /> der Lactose umsetzt, die die erste übrig lässt.
