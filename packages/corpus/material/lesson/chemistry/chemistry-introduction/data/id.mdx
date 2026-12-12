@@ -1,0 +1,136 @@
+export const metadata = {
+  title: "Menganalisis Data dan Menarik Kesimpulan",
+  description:
+    "Catat hasil dalam tabel yang rapi, uji hipotesis dengan grafik magnesium dan asam, tulis kesimpulan sesuai data, dan baca massa kristal dari kurva kelarutan.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Pengantar Kimia",
+};
+
+## Mencatat Hasil
+
+Data mentah baru menjadi bukti setelah **dicatat dengan rapi**. Tempatkan variabel bebas di kolom pertama tabel, variabel terikat di kolom berikutnya, dan tulis besaran beserta satuannya di setiap judul kolom.
+
+| Massa magnesium (<InlineMath math="\text{mg}" />) | Volume hidrogen (<InlineMath math="\text{mL}" />) |
+| :--- | :--- |
+| <InlineMath math="12" /> | <InlineMath math="12" /> |
+| <InlineMath math="24" /> | <InlineMath math="24" /> |
+| <InlineMath math="36" /> | <InlineMath math="36" /> |
+| <InlineMath math="48" /> | <InlineMath math="48" /> |
+
+Pada grafik, variabel bebas diletakkan di sumbu mendatar dan variabel terikat di sumbu tegak. Tarik **satu garis yang paling sesuai** melewati titik-titik itu alih-alih menghubungkan titik satu per satu, karena garis itu menunjukkan pola sementara setiap titik membawa sedikit kesalahan acak.
+
+Lingkari setiap **data menyimpang** yang jauh dari garis, ulangi pengukurannya bila memungkinkan, dan jangan sertakan data itu saat menghitung rata-rata.
+
+## Menguji Hipotesis
+
+Kembali ke pita magnesium yang bereaksi dengan asam klorida berlebih, dengan hipotesis bahwa **makin banyak magnesium, makin banyak hidrogen**.
+
+Hipotesis yang bisa diuji menyatakan bahwa makin besar massa magnesium, makin besar volume gas hidrogen. Dari stoikiometri, <InlineMath math="24\ \text{mg}" /> magnesium (<InlineMath math="0{,}001\ \text{mol}" />) menghasilkan <InlineMath math="0{,}001\ \text{mol}" /> hidrogen yang menempati <InlineMath math="24\ \text{mL}" /> pada kondisi kamar. Karena volume dalam mililiter sama dengan massa dalam miligram, geser penggeser di bawah untuk menguji dugaan ini.
+
+<MathVisual
+  title={<>Volume Hidrogen terhadap Massa Magnesium</>}
+  description={
+    <>
+      Sumbu mendatar adalah massa magnesium dalam miligram. Sumbu tegak adalah
+      volume hidrogen dalam <InlineMath math="\text{mL}" /> pada keadaan kamar.
+      Garis lurus melalui titik asal berarti volume sebanding dengan massa.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 100 }, y: { min: 0, max: 110 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "m", min: 0, max: 96, value: 24, step: 6, label: "m" },
+    ],
+    objects: [
+      { id: "line", kind: "function", appearance: "primary", formula: "x", domain: { min: 0, max: 96 } },
+      { id: "sample", kind: "marker", x: "m", y: "m", appearance: "answer" },
+      { id: "drop", kind: "path", appearance: "reference", points: [{ x: "m", y: "0" }, { x: "m", y: "m" }] },
+    ],
+    labels: [
+      { key: "sample", objectId: "sample", at: { x: "m", y: "m" }, placement: "above-left" },
+    ],
+    readouts: [
+      { key: "volume", formula: "m" },
+      { key: "moles", formula: "m / 24000" },
+    ],
+  }}
+  labels={{
+    m: <>Massa magnesium <InlineMath math="m" /> dalam mg</>,
+    sample: <>Hasil percobaan</>,
+    volume: <>Volume hidrogen dalam <InlineMath math="\text{mL}" /></>,
+    moles: <>Jumlah mol hidrogen</>,
+  }}
+/>
+
+Menggeser penanda dari <InlineMath math="24\ \text{mg}" /> ke <InlineMath math="48\ \text{mg}" /> menaikkan bacaan tepat dari <InlineMath math="24\ \text{mL}" /> ke <InlineMath math="48\ \text{mL}" />. Setiap titik tetap menempel pada garis lurus yang melewati titik asal.
+
+## Menulis Kesimpulan
+
+Kesimpulan hanya menyatakan hubungan yang **benar-benar ditunjukkan data**. Karena grafik magnesium membentuk garis lurus lewat titik asal, volume gas hidrogen **berbanding lurus** dengan massa magnesium selama asam tersedia berlebih. Syarat asam berlebih ini penting: begitu asam habis lebih dulu, volume gas berhenti naik meski magnesium terus ditambah.
+
+Periksa kesebandingan itu secara kuantitatif untuk <InlineMath math="72\ \text{mg}" /> magnesium dengan asam berlebih pada kondisi kamar.
+
+<MathContainer>
+<BlockMath math="n(\mathrm{Mg}) = \frac{0{,}072}{24} = 0{,}003\ \text{mol}" />
+<BlockMath math="V(\mathrm{H_2}) = 0{,}003 \times 24\,000 = 72\ \text{mL}" />
+</MathContainer>
+
+Menggeser penggeser ke <InlineMath math="m = 72" /> langsung berhenti pada <InlineMath math="72\ \text{mL}" />, cocok dengan hasil hitungan.
+
+> Kesimpulan hanya boleh menyatakan apa yang ditunjukkan data. Saat asam habis, garis lurus berakhir, dan kesimpulannya pun ikut berakhir di situ.
+
+## Data Kelarutan Melengkung
+
+Data percobaan di lapangan sering melengkung, tidak lurus seperti penggaris. Grafik berikut mencatat massa maksimum kalium nitrat yang larut dalam <InlineMath math="100\ \text{g}" /> air pada berbagai suhu. Arahkan penunjuk ke tiap titik dan lihat kemiringannya makin curam saat suhu naik.
+
+<ScatterDiagram
+  title={<>Kelarutan Kalium Nitrat dalam Air</>}
+  description={
+    <>
+      Massa kalium nitrat yang larut dalam <InlineMath math="100\ \text{g}" />{" "}
+      air, dari <InlineMath math="13{,}3\ \text{g}" /> pada{" "}
+      <InlineMath math="0^\circ\text{C}" /> sampai{" "}
+      <InlineMath math="246\ \text{g}" /> pada{" "}
+      <InlineMath math="100^\circ\text{C}" />.
+    </>
+  }
+  xAxisLabel="Suhu (°C)"
+  yAxisLabel="Massa larut dalam 100 g air (g)"
+  datasets={[
+    {
+      name: "Kalium nitrat",
+      color: "var(--chart-1)",
+      points: [
+        { x: 0, y: 13.3 },
+        { x: 20, y: 31.6 },
+        { x: 40, y: 63.9 },
+        { x: 60, y: 110 },
+        { x: 80, y: 169 },
+        { x: 100, y: 246 },
+      ],
+    },
+  ]}
+/>
+
+Di sini suhu adalah variabel bebas, massa terlarut adalah variabel terikat, dan massa air dijaga tetap <InlineMath math="100\ \text{g}" />. Karena kurva menanjak **makin cepat** di suhu tinggi, pendinginan larutan jenuh yang panas memaksa banyak kristal padat keluar dari larutan.
+
+### Massa Kristal
+
+Massa kristal yang terbentuk sama dengan **penurunan kelarutan** di antara kedua suhu.
+
+Untuk larutan jenuh dalam <InlineMath math="100\ \text{g}" /> air yang didinginkan dari <InlineMath math="60^\circ\text{C}" /> ke <InlineMath math="20^\circ\text{C}" />, kurangkan kelarutan akhir dari kelarutan awal.
+
+<BlockMath math="110 - 31{,}6 = 78{,}4\ \text{g}" />
+
+### Cek Kedua
+
+Lakukan **pengurangan yang sama** untuk suhu awal yang lebih tinggi.
+
+Mendinginkan sampel <InlineMath math="100\ \text{g}" /> air yang sama dari <InlineMath math="80^\circ\text{C}" /> (<InlineMath math="169\ \text{g}" />) ke <InlineMath math="40^\circ\text{C}" /> (<InlineMath math="63{,}9\ \text{g}" />) menghasilkan endapan kristal yang lebih besar lagi.
+
+<BlockMath math="169 - 63{,}9 = 105{,}1\ \text{g}" />
+
+Menjumlahkan kembali garam yang masih larut selalu mengembalikan massa larutan jenuh awal pada kedua kasus.
