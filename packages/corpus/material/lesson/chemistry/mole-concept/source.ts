@@ -11,7 +11,12 @@ const lesson: LessonModule = {
     de: "stoffmenge-und-mol",
     ms: "konsep-mol",
   },
-  sections: ["mole-calculation"],
+  sections: [
+    "relative-mass",
+    "the-mole",
+    "gas-concentration",
+    "formulae-equations",
+  ],
   slug: "mole-concept",
   translations: {
     en: {

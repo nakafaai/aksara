@@ -1,0 +1,134 @@
+export const metadata = {
+  title: "Formula Kimia dan Stoikiometri Tindak Balas",
+  description:
+    "Tentukan formula empirik dan molekul, guna nisbah mol daripada persamaan seimbang untuk mengira jisim dan isi padu gas, serta cari bahan pengehad dan peratus hasil.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Konsep Mol, Formula dan Persamaan Kimia",
+};
+
+## Formula Empirik dan Molekul
+
+**Formula empirik** menyatakan nisbah nombor bulat teringkas atom setiap unsur dalam sebatian, manakala **formula molekul** menyatakan bilangan sebenar atom dalam satu molekul. Glukosa mempunyai formula molekul <InlineMath math="\mathrm{C_6H_{12}O_6}" /> dan formula empirik <InlineMath math="\mathrm{CH_2O}" />.
+
+Untuk mencari formula empirik daripada data makmal, tukar jisim setiap unsur kepada mol lalu bahagi dengan nilai mol terkecil. Dalam eksperimen mangkuk pijar klasik, <InlineMath math="2.4\ \text{g}" /> pita magnesium terbakar di udara membentuk <InlineMath math="4.0\ \text{g}" /> magnesium oksida. Menolak jisim pita menunjukkan <InlineMath math="1.6\ \text{g}" /> oksigen bergabung dengan magnesium:
+
+| Unsur | Magnesium | Oksigen |
+| :--- | :--- | :--- |
+| Jisim (g) | <InlineMath math="2.4" /> | <InlineMath math="1.6" /> |
+| Bilangan mol | <InlineMath math="2.4 \div 24 = 0.10" /> | <InlineMath math="1.6 \div 16 = 0.10" /> |
+| Nisbah teringkas | <InlineMath math="1" /> | <InlineMath math="1" /> |
+
+Nisbah satu kepada satu memberi formula empirik <InlineMath math="\mathrm{MgO}" />. Dengan jisim formula <InlineMath math="40" />, mendarab <InlineMath math="0.10\ \text{mol}" /> dengan <InlineMath math="40" /> mengembalikan tepat <InlineMath math="4.0\ \text{g}" /> oksida yang ditimbang.
+
+Jadual yang sama mengendalikan data peratusan komposisi. Katakan satu sebatian mengandungi <InlineMath math="40.0\%" /> karbon, <InlineMath math="6.7\%" /> hidrogen, dan <InlineMath math="53.3\%" /> oksigen mengikut jisim, dengan jisim molekul relatif <InlineMath math="180" />. Anggap sampel berjisim <InlineMath math="100\ \text{g}" /> supaya setiap peratus terus menjadi gram:
+
+| Unsur | C | H | O |
+| :--- | :--- | :--- | :--- |
+| Bilangan mol | <InlineMath math="40.0 \div 12 = 3.33" /> | <InlineMath math="6.7 \div 1 = 6.7" /> | <InlineMath math="53.3 \div 16 = 3.33" /> |
+| Nisbah teringkas | <InlineMath math="1" /> | <InlineMath math="2" /> | <InlineMath math="1" /> |
+
+Ini memberi formula empirik <InlineMath math="\mathrm{CH_2O}" /> yang mempunyai jisim unit <InlineMath math="30" />. Membahagikan jisim molekul dengan jisim unit empirik mencari faktor pendarabnya:
+
+<BlockMath math="\frac{180}{30} = 6" />
+
+Mendarab setiap subskrip dalam <InlineMath math="\mathrm{CH_2O}" /> dengan <InlineMath math="6" /> mendedahkan formula molekul sebenar, <InlineMath math="\mathrm{C_6H_{12}O_6}" />, glukosa.
+
+## Pekali sebagai Nisbah Mol
+
+Persamaan kimia seimbang menetapkan nisbah bahan dalam unit mol, bukan gram. Nombor pekali di hadapan setiap formula memberi **nisbah mol** yang menghubungkan bahan tindak balas dengan hasil tindak balas. Kesilapan stoikiometri paling lazim ialah menggunakan pekali terus sebagai nisbah jisim. **Sentiasa lalui jambatan mol**: tukar kuantiti mula kepada mol, guna nisbah mol persamaan, kemudian tukar kepada unit sasaran.
+
+Pilih satu tindak balas di bawah dan mainkan animasi untuk melihat atom tersusun semula sementara bilangan molekul mematuhi pekali seimbang.
+
+<ReactionBalanceLab
+  title={<>Molekul di Kedua-dua Belah Persamaan</>}
+  description={
+    <>
+      Pilih tindak balas dan mainkan animasi. Setiap jenis atom kekal sama di
+      kiri dan kanan, manakala pekali melaporkan nisbah mol.
+    </>
+  }
+  reactions={[
+    { id: "methane-combustion", name: "Pembakaran metana", tab: <>Metana</> },
+    { id: "ammonia-synthesis", name: "Penghasilan ammonia", tab: <>Ammonia</> },
+    { id: "water-synthesis", name: "Pembentukan air", tab: <>Air</> },
+  ]}
+  reading="molecules"
+  labels={{
+    atoms: <>Atom setiap unsur</>,
+    choose: "Pilih tindak balas",
+    equation: <>Persamaan seimbang</>,
+    mass: <>Jumlah jisim</>,
+    molecules: <>Bilangan molekul</>,
+    products: <>Hasil tindak balas</>,
+    progress: "Kemajuan tindak balas",
+    reactants: <>Bahan tindak balas</>,
+    view: "Molekul dalam tindak balas",
+  }}
+/>
+
+Perhatikan pengira atom kekal terkunci dari awal hingga akhir walaupun jumlah molekul berubah, mengesahkan keabadian jisim dalam setiap tindak balas.
+
+## Kuantiti Bahan Bertindak
+
+Setiap soalan kuantiti bahan mengikut **tiga langkah** yang sama: tukar kuantiti yang diberi kepada mol, guna nisbah mol daripada persamaan seimbang, kemudian tukar mol kepada jisim atau isi padu yang ditanya.
+
+### Jisim Hasil
+
+Hitung **jisim karbon dioksida** yang terhasil apabila <InlineMath math="8.0\ \text{g}" /> metana terbakar lengkap dalam oksigen. Mulakan daripada persamaan seimbangnya:
+
+<BlockMath math="\mathrm{CH_4} + 2\mathrm{O_2} \rightarrow \mathrm{CO_2} + 2\mathrm{H_2O}" />
+
+Ikuti jambatan tiga langkah mol dengan kemas dan tulis unit pada setiap baris:
+
+<MathContainer>
+<BlockMath math="n(\mathrm{CH_4}) = \frac{8.0}{16} = 0.50\ \text{mol}" />
+<BlockMath math="n(\mathrm{CO_2}) = n(\mathrm{CH_4}) = 0.50\ \text{mol}" />
+<BlockMath math="m(\mathrm{CO_2}) = 0.50 \times 44 = 22\ \text{g}" />
+</MathContainer>
+
+Sahkan jawapan dengan keabadian jisim. Pembakaran <InlineMath math="0.50\ \text{mol}" /> metana menggunakan <InlineMath math="1.0\ \text{mol}" /> oksigen (<InlineMath math="32\ \text{g}" />) dan membentuk <InlineMath math="1.0\ \text{mol}" /> air (<InlineMath math="18\ \text{g}" />):
+
+<BlockMath math="8 + 32 = 40\ \text{g} = 22 + 18" />
+
+Jisim bahan dan jisim hasil sepadan tepat hingga ke gram, mengesahkan setiap langkah.
+
+### Isi Padu Gas Hasil
+
+Sekarang sambungkan nisbah persamaan kepada isi padu gas pada keadaan bilik (<InlineMath math="V_m = 24\ \text{dm}^3\text{ mol}^{-1}" />). Pertama, katakan <InlineMath math="0.10\ \text{mol}" /> nitrogen bertindak balas lengkap dengan hidrogen untuk membentuk **gas ammonia**:
+
+<MathContainer>
+<BlockMath math="\mathrm{N_2} + 3\mathrm{H_2} \rightarrow 2\mathrm{NH_3}" />
+<BlockMath math="n(\mathrm{NH_3}) = 2 \times 0.10 = 0.20\ \text{mol}" />
+<BlockMath math="V(\mathrm{NH_3}) = 0.20 \times 24 = 4.8\ \text{dm}^3" />
+</MathContainer>
+
+Hasil ini sepadan terus dengan model tindak balas: setiap satu molekul nitrogen membentuk dua molekul ammonia.
+
+Seterusnya, hubungkan jisim logam yang ditimbang kepada isi padu gas. Katakan kepingan zink seberat <InlineMath math="6.5\ \text{g}" /> (<InlineMath math="A_r = 65" />) larut lengkap dalam asid hidroklorik berlebihan, dan kamu ingin mencari isi padu hidrogen yang dibebaskan pada suhu serta tekanan bilik. Tulis persamaan seimbang dan ikut nisbah mol <InlineMath math="1 : 1" /> antara zink dengan hidrogen:
+
+<MathContainer>
+<BlockMath math="\mathrm{Zn} + 2\mathrm{HCl} \rightarrow \mathrm{ZnCl_2} + \mathrm{H_2}" />
+<BlockMath math="n(\mathrm{Zn}) = \frac{6.5}{65} = 0.10\ \text{mol} = n(\mathrm{H_2})" />
+<BlockMath math="V(\mathrm{H_2}) = 0.10 \times 24 = 2.4\ \text{dm}^3" />
+</MathContainer>
+
+Oleh sebab asid hidroklorik hadir secara berlebihan, **jisim pengehad zink menentukan tepat isi padu hidrogen yang terkumpul**.
+
+## Bahan Pengehad dan Hasil
+
+Jika tiada bahan tindak balas yang berlebihan, bahan yang habis dahulu, iaitu **bahan pengehad**, menentukan jumlah hasil. Bakar <InlineMath math="4.0\ \text{g}" /> hidrogen dalam <InlineMath math="16\ \text{g}" /> oksigen:
+
+<MathContainer>
+<BlockMath math="2\mathrm{H_2} + \mathrm{O_2} \rightarrow 2\mathrm{H_2O}" />
+<BlockMath math="n(\mathrm{H_2}) = \frac{4.0}{2} = 2.0\ \text{mol}" />
+<BlockMath math="n(\mathrm{O_2}) = \frac{16}{32} = 0.50\ \text{mol}" />
+</MathContainer>
+
+Dua mol hidrogen memerlukan satu mol oksigen, tetapi hanya ada <InlineMath math="0.50\ \text{mol}" />. Oksigen menjadi pengehad, maka <InlineMath math="1.0\ \text{mol}" /> air terbentuk, iaitu hasil teori sebanyak <InlineMath math="18\ \text{g}" />.
+
+Jika eksperimen hanya mengumpul <InlineMath math="15.3\ \text{g}" /> air, **peratus hasil** ialah:
+
+<BlockMath math="\frac{15.3}{18} \times 100\% = 85\%" />
+
+> Pekali dalam persamaan membandingkan mol, bukan gram, maka setiap pengiraan kuantiti bahan melalui mol.

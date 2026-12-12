@@ -1,0 +1,127 @@
+export const metadata = {
+  title: "Mol dan Pemalar Avogadro",
+  description:
+    "Kira zarah dengan mol, gunakan jisim molar untuk menukar gram, mol, molekul, dan atom, serta kira ion yang dibebaskan oleh sebatian ion.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Konsep Mol, Formula dan Persamaan Kimia",
+};
+
+## Mengira dengan Mol
+
+Apabila membeli telur di pasar, tiada sesiapa mengiranya satu demi satu ke dalam bakul. Kamu cuma minta sedozen dan terus mendapat dua belas biji. Ahli kimia menghadapi cabaran yang jauh lebih halus kerana atom dan molekul teramat seni, maka mereka menghimpunkan zarah ke dalam satu berkas kiraan gergasi bernama **mol**.
+
+Satu mol mana-mana bahan mengandungi **<InlineMath math="6.02 \times 10^{23}" /> zarah**, angka yang dikenali sebagai **pemalar Avogadro**, <InlineMath math="N_A" />. Zarah itu boleh jadi atom, molekul, atau ion. Oleh sebab neraca makmal mengukur jisim dan picagari mengukur isi padu gas, tiga rumus ringkas ini menyambungkan dunia zarah halus kepada bacaan yang boleh kamu ukur terus di meja makmal:
+
+<MathContainer>
+<BlockMath math="n = \frac{N}{N_A}" />
+<BlockMath math="n = \frac{m}{M}" />
+<BlockMath math="n = \frac{V}{V_m}" />
+</MathContainer>
+
+Di sini <InlineMath math="n" /> ialah bilangan mol, <InlineMath math="N" /> ialah bilangan zarah, <InlineMath math="m" /> ialah jisim dalam gram, <InlineMath math="M" /> ialah jisim molar dalam <InlineMath math="\text{g mol}^{-1}" />, dan <InlineMath math="V_m" /> ialah isi padu molar gas.
+
+> Satu mol sentiasa memuatkan bilangan zarah yang tepat sama, walaupun dua bahan berlainan mempunyai berat yang jauh berbeza pada neraca.
+
+Simpan gambaran teras ini setiap kali kamu menukar unit. Mengira mengikut mol menukar neraca timbangan kepada pengira zarah.
+
+## Jisim Molar
+
+**Jisim molar**, <InlineMath math="M" />, ialah jisim satu mol bahan dalam gram, yang nilainya sama dengan <InlineMath math="A_r" /> atau <InlineMath math="M_r" />. Satu mol karbon berjisim <InlineMath math="12\ \text{g}" />, satu mol air berjisim <InlineMath math="18\ \text{g}" />, dan satu mol karbon dioksida berjisim <InlineMath math="44\ \text{g}" />. Kesilapan klasik ialah menganggap bilangan mol yang sama bermakna jisim yang sama, sedangkan ketiga-tiganya memuatkan bilangan zarah yang serupa dengan berat yang berbeza jauh.
+
+Gerakkan gelangsar bilangan mol di bawah untuk membandingkan jisim karbon, air, dan karbon dioksida serentak. Kecerunan setiap garis ialah jisim molarnya.
+
+<MathVisual
+  title={<>Jisim Melawan Bilangan Mol</>}
+  description={
+    <>
+      Garis lurus bagi karbon (<InlineMath math="M = 12" />), air (
+      <InlineMath math="M = 18" />), dan karbon dioksida (
+      <InlineMath math="M = 44" />). Paksi mengufuk ialah mol dan paksi menegak
+      ialah jisim dalam gram.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 2.2 }, y: { min: 0, max: 92 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "n", min: 0, max: 2, value: 0.5, step: 0.05, label: "n" },
+    ],
+    objects: [
+      { id: "carbon", kind: "function", appearance: "secondary", formula: "12x", domain: { min: 0, max: 2 } },
+      { id: "water", kind: "function", appearance: "primary", formula: "18x", domain: { min: 0, max: 2 } },
+      { id: "carbon-dioxide", kind: "function", appearance: "warning", formula: "44x", domain: { min: 0, max: 2 } },
+      { id: "now", kind: "path", appearance: "reference", points: [{ x: "n", y: "0" }, { x: "n", y: "44n" }] },
+    ],
+    labels: [
+      { key: "carbon", objectId: "carbon", at: { x: 2, y: 24 }, placement: "below-left" },
+      { key: "water", objectId: "water", at: { x: 2, y: 36 }, placement: "left" },
+      { key: "carbon-dioxide", objectId: "carbon-dioxide", at: { x: 2, y: 88 }, placement: "left" },
+    ],
+    readouts: [
+      { key: "carbon-mass", formula: "12n" },
+      { key: "water-mass", formula: "18n" },
+      { key: "dioxide-mass", formula: "44n" },
+      { key: "particles", formula: "6.02n" },
+    ],
+  }}
+  labels={{
+    n: <>Bilangan mol <InlineMath math="n" /></>,
+    carbon: <InlineMath math="\mathrm{C}" />,
+    water: <InlineMath math="\mathrm{H_2O}" />,
+    "carbon-dioxide": <InlineMath math="\mathrm{CO_2}" />,
+    "carbon-mass": <>Jisim karbon dalam g</>,
+    "water-mass": <>Jisim air dalam g</>,
+    "dioxide-mass": <>Jisim karbon dioksida dalam g</>,
+    particles: <>Bilangan zarah dalam <InlineMath math="10^{23}" /></>,
+  }}
+/>
+
+Pada sebarang kedudukan gelangsar, bacaan bilangan zarah terpakai sama kepada ketiga-tiga bahan, manakala jurang jisim makin melebar kerana satu molekul karbon dioksida hampir empat kali lebih berat daripada satu atom karbon.
+
+## Menukar Unit
+
+Setiap penukaran di sini melalui **bilangan mol**. Tukar kuantiti yang diberi kepada mol dahulu, kemudian tukar mol kepada kuantiti yang ditanya, sama ada jisim, bilangan molekul, atau bilangan atom.
+
+### Atom dalam Air
+
+Katakan kamu ingin mencari **bilangan mol, molekul, dan atom** dalam <InlineMath math="9.0\ \text{g}" /> air. Tukarkan jisim kepada mol dulu, kemudian darab dengan pemalar Avogadro bagi bilangan molekul:
+
+<MathContainer>
+<BlockMath math="n = \frac{m}{M} = \frac{9.0}{18} = 0.50\ \text{mol}" />
+<BlockMath math="N(\mathrm{H_2O}) = 0.50 \times 6.02 \times 10^{23} = 3.01 \times 10^{23}" />
+</MathContainer>
+
+Awas perangkap antara molekul dengan atom. Satu molekul air mengandungi tiga atom (dua hidrogen dan satu oksigen), jadi jumlah **atom** ialah tiga kali bilangan molekul:
+
+<BlockMath math="N(\text{atom}) = 3 \times 3.01 \times 10^{23} = 9.03 \times 10^{23}" />
+
+Gunakan aturan yang sama bagi <InlineMath math="0.20\ \text{mol}" /> ammonia, <InlineMath math="\mathrm{NH_3}" />. Oleh sebab setiap molekul ammonia mengandungi empat atom, mendarab dengan empat terus memberi jumlah atom:
+
+<BlockMath math="N(\text{atom}) = 0.20 \times 4 \times 6.02 \times 10^{23} = 4.82 \times 10^{23}" />
+
+Sentiasa semak sama ada soalan meminta bilangan molekul atau bilangan atom individu sebelum menamatkan baris terakhir.
+
+### Jisim Magnesium
+
+Sekarang terbalikkan arahnya. Berapakah jisim <InlineMath math="1.204 \times 10^{24}" /> atom magnesium jika <InlineMath math="A_r(\mathrm{Mg}) = 24" />? Tukar zarah kepada mol dulu, kemudian tukar **mol kepada jisim**:
+
+<MathContainer>
+<BlockMath math="n = \frac{1.204 \times 10^{24}}{6.02 \times 10^{23}} = 2.0\ \text{mol}" />
+<BlockMath math="m = nM = 2.0 \times 24 = 48\ \text{g}" />
+</MathContainer>
+
+Semak kewajaran jawapan dengan pantas: <InlineMath math="48\ \text{g}" /> ialah tepat dua kali jisim molar magnesium, sepadan dengan dua mol penuh atom.
+
+## Mengira Ion
+
+Dalam sebatian ion, **setiap unit formula membebaskan beberapa ion**. Satu mol kalsium klorida, <InlineMath math="\mathrm{CaCl_2}" />, mengandungi satu mol ion kalsium dan dua mol ion klorida. Bagi <InlineMath math="0.10\ \text{mol}" /> kalsium klorida:
+
+<MathContainer>
+<BlockMath math="n(\mathrm{Cl^-}) = 2 \times 0.10 = 0.20\ \text{mol}" />
+<BlockMath math="n(\text{ion}) = 0.10 + 0.20 = 0.30\ \text{mol}" />
+<BlockMath math="N(\text{ion}) = 0.30 \times 6.02 \times 10^{23} = 1.81 \times 10^{23}" />
+</MathContainer>
+
+Baca formula sebelum mendarab, kerana subskripnya menunjukkan bilangan setiap jenis ion yang dibebaskan oleh satu unit formula.
