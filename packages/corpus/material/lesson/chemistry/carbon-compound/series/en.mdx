@@ -1,0 +1,138 @@
+export const metadata = {
+  title: "Homologous Series of Carbon Compounds",
+  description:
+    "Sort carbon compounds into homologous series by general formula and functional group, track the steady molar mass step, and read the prefixes that count carbon atoms.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Carbon Compound",
+};
+
+## Carbon Builds Whole Families
+
+From cooking gas in a kitchen burner to the sweet scent of ripe pears, organic molecules owe their diversity to carbon's ability to form four strong covalent bonds and build long chains. A **carbon compound** is any compound containing carbon, and a **hydrocarbon** consists exclusively of carbon and hydrogen atoms.
+
+Most carbon compounds come from living things or from fossil fuels, so chemists call them **organic compounds**. A few small ones, such as carbon dioxide and calcium carbonate, behave like minerals and are classed as **inorganic carbon compounds** instead.
+
+## One General Formula per Series
+
+Chemists organise millions of organic molecules into **homologous series**, families that share one general formula, carry the same **functional group**, and differ by exactly one <InlineMath math="\mathrm{CH_2}" /> unit between consecutive members.
+
+| Homologous series | General formula | Functional group | Example |
+| :--- | :--- | :--- | :--- |
+| Alkane | <InlineMath math="\mathrm{C_nH_{2n+2}}" /> | Single bond <InlineMath math="\mathrm{C{-}C}" /> | Ethane, <InlineMath math="\mathrm{C_2H_6}" /> |
+| Alkene | <InlineMath math="\mathrm{C_nH_{2n}}" /> | Double bond <InlineMath math="\mathrm{C{=}C}" /> | Ethene, <InlineMath math="\mathrm{C_2H_4}" /> |
+| Alkyne | <InlineMath math="\mathrm{C_nH_{2n-2}}" /> | Triple bond <InlineMath math="\mathrm{C{\equiv}C}" /> | Ethyne, <InlineMath math="\mathrm{C_2H_2}" /> |
+| Alcohol | <InlineMath math="\mathrm{C_nH_{2n+1}OH}" /> | Hydroxyl, <InlineMath math="\mathrm{-OH}" /> | Ethanol, <InlineMath math="\mathrm{C_2H_5OH}" /> |
+| Carboxylic acid | <InlineMath math="\mathrm{C_nH_{2n+1}COOH}" /> | Carboxyl, <InlineMath math="\mathrm{-COOH}" /> | Ethanoic acid, <InlineMath math="\mathrm{CH_3COOH}" /> |
+| Ester | <InlineMath math="\mathrm{C_nH_{2n+1}COOC_mH_{2m+1}}" /> | Carboxylate, <InlineMath math="\mathrm{-COO-}" /> | Ethyl ethanoate |
+
+> Every member of one homologous series carries the same functional group, so the reactions you learn for one member predict the reactions of the whole family.
+
+## Molar Mass Climbs Evenly
+
+Every step up a homologous series inserts one <InlineMath math="\mathrm{CH_2}" /> group, raising the **molar mass** by exactly <InlineMath math="14\text{ g mol}^{-1}" />. That steady step turns each series into a straight line.
+
+### Three Hydrocarbon Lines
+
+Every hydrocarbon series climbs at the same rate per carbon atom, so their molar mass lines **run strictly parallel**. They are separated only by the two hydrogen atoms lost when moving from an alkane (<InlineMath math="14n + 2" />) to an alkene (<InlineMath math="14n" />) or an alkyne (<InlineMath math="14n - 2" />). How far apart do the three families stay? Slide <InlineMath math="n" /> below to track them.
+
+<MathVisual
+  title={<>Molar Mass of Alkanes, Alkenes and Alkynes</>}
+  description={
+    <>
+      Alkanes <InlineMath math="14n + 2" />, alkenes <InlineMath math="14n" /> and
+      alkynes <InlineMath math="14n - 2" />, in <InlineMath math="\text{g mol}^{-1}" />.
+      For <InlineMath math="n = 6" />, hexane has a molar mass of{" "}
+      <InlineMath math="86" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 1, max: 10 }, y: { min: 0, max: 150 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "n", min: 2, max: 10, value: 6, step: 1, label: "n" },
+    ],
+    objects: [
+      { id: "alkane", kind: "function", appearance: "primary", formula: "14x + 2", domain: { min: 1, max: 10 } },
+      { id: "alkene", kind: "function", appearance: "secondary", formula: "14x", domain: { min: 2, max: 10 } },
+      { id: "alkane-now", kind: "marker", x: "n", y: "14n + 2", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "alkane-mass", formula: "14n + 2" },
+      { key: "alkene-mass", formula: "14n" },
+      { key: "alkyne-mass", formula: "14n - 2" },
+    ],
+  }}
+  labels={{
+    n: <>Carbon count <InlineMath math="n" /></>,
+    "alkane-mass": <>Alkane molar mass</>,
+    "alkene-mass": <>Alkene molar mass</>,
+    "alkyne-mass": <>Alkyne molar mass</>,
+  }}
+/>
+
+Look at how quickly that linear rule speeds up formula calculations. For octane (<InlineMath math="n = 8" />), substituting directly into <InlineMath math="\mathrm{C_nH_{2n+2}}" /> gives <InlineMath math="\mathrm{C_8H_{18}}" />, and both atomic summation and the linear shortcut yield the exact same molar mass:
+
+<MathContainer>
+<BlockMath math="M(\mathrm{C_8H_{18}}) = 8 \times 12 + 18 \times 1 = 114\text{ g mol}^{-1}" />
+<BlockMath math="14(8) + 2 = 114\text{ g mol}^{-1}" />
+</MathContainer>
+
+### Alcohols Sit Higher
+
+Replacing one hydrogen atom on an alkane with a **hydroxyl group**, <InlineMath math="\mathrm{-OH}" />, keeps the hydrogen count unchanged while inserting one oxygen atom of mass <InlineMath math="16\text{ g mol}^{-1}" />. As a result, alcohols follow <InlineMath math="14n + 18" />. Does that gap change as the chain grows? Adjust <InlineMath math="n" /> from <InlineMath math="1" /> to <InlineMath math="10" /> below to compare alcohols with alkanes and alkenes.
+
+<MathVisual
+  title={<>Molar Mass Shift from Alkenes and Alkanes to Alcohols</>}
+  description={
+    <>
+      Alcohols <InlineMath math="14n + 18" />, alkanes <InlineMath math="14n + 2" />,
+      and alkenes <InlineMath math="14n" /> in{" "}
+      <InlineMath math="\text{g mol}^{-1}" /> across carbon counts from{" "}
+      <InlineMath math="1" /> to <InlineMath math="10" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 1, max: 10 }, y: { min: 0, max: 170 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "n", min: 1, max: 10, value: 4, step: 1, label: "n" },
+    ],
+    objects: [
+      { id: "alcohol", kind: "function", appearance: "primary", formula: "14x + 18", domain: { min: 1, max: 10 } },
+      { id: "alkane", kind: "function", appearance: "secondary", formula: "14x + 2", domain: { min: 1, max: 10 } },
+      { id: "alkene", kind: "function", appearance: "reference", formula: "14x", domain: { min: 2, max: 10 } },
+      { id: "alcohol-now", kind: "marker", x: "n", y: "14n + 18", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "alcohol-mass", formula: "14n + 18" },
+      { key: "alkane-mass", formula: "14n + 2" },
+      { key: "alkene-mass", formula: "14n" },
+    ],
+  }}
+  labels={{
+    n: <>Carbon count <InlineMath math="n" /></>,
+    "alcohol-mass": <>Alcohol molar mass</>,
+    "alkane-mass": <>Alkane molar mass</>,
+    "alkene-mass": <>Alkene molar mass</>,
+  }}
+/>
+
+The vertical gap between the alcohol line and the alkane line stays at <InlineMath math="16\text{ g mol}^{-1}" /> as chains lengthen. Every member still grows by the same <InlineMath math="\mathrm{CH_2}" /> step, while the functional group fixes the vertical offset.
+
+## Prefixes Count the Carbons
+
+A systematic name tells you the structure before you draw it. The **prefix** counts the carbon atoms in the longest chain, and the **ending** names the homologous series, such as -ane, -ene, -ol or -oic acid.
+
+| Carbon atoms | Prefix | Alkane | Alcohol |
+| :--- | :--- | :--- | :--- |
+| <InlineMath math="1" /> | meth- | Methane | Methanol |
+| <InlineMath math="2" /> | eth- | Ethane | Ethanol |
+| <InlineMath math="3" /> | prop- | Propane | Propanol |
+| <InlineMath math="4" /> | but- | Butane | Butanol |
+| <InlineMath math="5" /> | pent- | Pentane | Pentanol |
+| <InlineMath math="6" /> | hex- | Hexane | Hexanol |
+
+Read propanoic acid with the table. The prefix prop- means three carbon atoms, and the ending names the carboxylic acid series, so the formula must be <InlineMath math="\mathrm{C_2H_5COOH}" />. Check it against the general formula with <InlineMath math="n = 2" /> for the chain attached to the carboxyl group.

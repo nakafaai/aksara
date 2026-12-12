@@ -113,6 +113,7 @@ export const singaporeSustainableUnit = unitNode({
       materialKeys: ["lesson.chemistry.carbon-compound"],
       order: 10,
       outcomes: [
+        { code: "11.1 Fuels and Crude Oil", ...chemistrySyllabus },
         { code: "11.2 Hydrocarbons", ...chemistrySyllabus },
         {
           code: "11.3 Alcohols, Carboxylic Acids and Esters",

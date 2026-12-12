@@ -1,0 +1,138 @@
+export const metadata = {
+  title: "Siri Homolog Sebatian Karbon",
+  description:
+    "Kelaskan sebatian karbon kepada siri homolog mengikut formula am dan kumpulan berfungsi, jejak pertambahan jisim molar yang sekata, dan baca awalan nama sebatiannya.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Sebatian Karbon",
+};
+
+## Karbon Membina Keluarga
+
+Daripada gas memasak di dapur hinggalah haruman manis buah pir masak, kepelbagaian molekul organik terbit daripada kebolehan karbon membentuk empat ikatan kovalen kukuh dan membina rantai panjang. **Sebatian karbon** ialah sebatian yang mengandungi karbon, manakala **hidrokarbon** terdiri daripada karbon dan hidrogen semata-mata.
+
+Kebanyakan sebatian karbon berasal daripada benda hidup atau bahan api fosil, jadi sebatian ini dipanggil **sebatian organik**. Beberapa sebatian kecil seperti karbon dioksida dan kalsium karbonat berkelakuan seperti mineral, lalu dikelaskan sebagai **sebatian karbon tak organik**.
+
+## Satu Formula Am bagi Siri
+
+Ahli kimia menyusun jutaan molekul organik dalam **siri homolog**, iaitu keluarga sebatian yang berkongsi formula am sama, **kumpulan berfungsi** sama, dan perbezaan tepat satu unit <InlineMath math="\mathrm{CH_2}" /> antara ahli berturutan.
+
+| Siri homolog | Formula am | Kumpulan berfungsi | Contoh |
+| :--- | :--- | :--- | :--- |
+| Alkana | <InlineMath math="\mathrm{C_nH_{2n+2}}" /> | Ikatan tunggal <InlineMath math="\mathrm{C{-}C}" /> | Etana, <InlineMath math="\mathrm{C_2H_6}" /> |
+| Alkena | <InlineMath math="\mathrm{C_nH_{2n}}" /> | Ikatan ganda dua <InlineMath math="\mathrm{C{=}C}" /> | Etena, <InlineMath math="\mathrm{C_2H_4}" /> |
+| Alkuna | <InlineMath math="\mathrm{C_nH_{2n-2}}" /> | Ikatan ganda tiga <InlineMath math="\mathrm{C{\equiv}C}" /> | Etuna, <InlineMath math="\mathrm{C_2H_2}" /> |
+| Alkohol | <InlineMath math="\mathrm{C_nH_{2n+1}OH}" /> | Hidroksil, <InlineMath math="\mathrm{-OH}" /> | Etanol, <InlineMath math="\mathrm{C_2H_5OH}" /> |
+| Asid karboksilik | <InlineMath math="\mathrm{C_nH_{2n+1}COOH}" /> | Karboksil, <InlineMath math="\mathrm{-COOH}" /> | Asid etanoik, <InlineMath math="\mathrm{CH_3COOH}" /> |
+| Ester | <InlineMath math="\mathrm{C_nH_{2n+1}COOC_mH_{2m+1}}" /> | Karboksilat, <InlineMath math="\mathrm{-COO-}" /> | Etil etanoat |
+
+> Setiap ahli satu siri homolog membawa kumpulan berfungsi yang sama, jadi tindak balas yang kamu pelajari bagi satu ahli meramalkan tindak balas seluruh keluarganya.
+
+## Jisim Molar Naik Sekata
+
+Setiap langkah naik dalam satu siri homolog menyisipkan satu kumpulan <InlineMath math="\mathrm{CH_2}" />, menambah **jisim molar** tepat <InlineMath math="14\text{ g mol}^{-1}" />. Langkah yang tetap ini menjadikan setiap siri satu garis lurus.
+
+### Tiga Garis Hidrokarbon
+
+Setiap siri hidrokarbon meningkat pada kadar per karbon yang sama, jadi garis jisim molarnya **berjalan selari**. Garis-garis itu hanya dipisahkan oleh dua atom hidrogen daripada alkana (<InlineMath math="14n + 2" />) kepada alkena (<InlineMath math="14n" />) dan alkuna (<InlineMath math="14n - 2" />). Sejauh mana jarak ketiga-tiga keluarga itu? Laraskan <InlineMath math="n" /> di bawah untuk menjejakinya.
+
+<MathVisual
+  title={<>Jisim Molar Alkana, Alkena dan Alkuna</>}
+  description={
+    <>
+      Alkana <InlineMath math="14n + 2" />, alkena <InlineMath math="14n" /> dan
+      alkuna <InlineMath math="14n - 2" />, dalam{" "}
+      <InlineMath math="\text{g mol}^{-1}" />. Bagi <InlineMath math="n = 6" />,
+      heksana berjisim molar <InlineMath math="86" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 1, max: 10 }, y: { min: 0, max: 150 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "n", min: 2, max: 10, value: 6, step: 1, label: "n" },
+    ],
+    objects: [
+      { id: "alkane", kind: "function", appearance: "primary", formula: "14x + 2", domain: { min: 1, max: 10 } },
+      { id: "alkene", kind: "function", appearance: "secondary", formula: "14x", domain: { min: 2, max: 10 } },
+      { id: "alkane-now", kind: "marker", x: "n", y: "14n + 2", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "alkane-mass", formula: "14n + 2" },
+      { key: "alkene-mass", formula: "14n" },
+      { key: "alkyne-mass", formula: "14n - 2" },
+    ],
+  }}
+  labels={{
+    n: <>Bilangan karbon <InlineMath math="n" /></>,
+    "alkane-mass": <>Jisim molar alkana</>,
+    "alkene-mass": <>Jisim molar alkena</>,
+    "alkyne-mass": <>Jisim molar alkuna</>,
+  }}
+/>
+
+Corak linear ini mempercepatkan pengiraan formula dengan pantas. Bagi oktana (<InlineMath math="n = 8" />), penggantian terus ke dalam <InlineMath math="\mathrm{C_nH_{2n+2}}" /> menghasilkan <InlineMath math="\mathrm{C_8H_{18}}" />, dan penjumlahan atom mahupun pintasan linear kedua-duanya memberikan jisim molar yang tepat sama:
+
+<MathContainer>
+<BlockMath math="M(\mathrm{C_8H_{18}}) = 8 \times 12 + 18 \times 1 = 114\text{ g mol}^{-1}" />
+<BlockMath math="14(8) + 2 = 114\text{ g mol}^{-1}" />
+</MathContainer>
+
+### Alkohol Lebih Tinggi
+
+Menggantikan satu atom hidrogen pada alkana dengan **kumpulan hidroksil**, <InlineMath math="\mathrm{-OH}" />, mengekalkan bilangan atom hidrogen sambil menambah satu atom oksigen berjisim <InlineMath math="16\text{ g mol}^{-1}" />. Akibatnya, alkohol mengikut <InlineMath math="14n + 18" />. Adakah jaraknya berubah apabila rantai memanjang? Ubah <InlineMath math="n" /> daripada <InlineMath math="1" /> hingga <InlineMath math="10" /> di bawah untuk membandingkan alkohol dengan alkana dan alkena.
+
+<MathVisual
+  title={<>Anjakan Jisim Molar daripada Alkena dan Alkana kepada Alkohol</>}
+  description={
+    <>
+      Alkohol <InlineMath math="14n + 18" />, alkana <InlineMath math="14n + 2" />,
+      dan alkena <InlineMath math="14n" /> dalam{" "}
+      <InlineMath math="\text{g mol}^{-1}" /> bagi bilangan karbon{" "}
+      <InlineMath math="1" /> hingga <InlineMath math="10" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 1, max: 10 }, y: { min: 0, max: 170 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "n", min: 1, max: 10, value: 4, step: 1, label: "n" },
+    ],
+    objects: [
+      { id: "alcohol", kind: "function", appearance: "primary", formula: "14x + 18", domain: { min: 1, max: 10 } },
+      { id: "alkane", kind: "function", appearance: "secondary", formula: "14x + 2", domain: { min: 1, max: 10 } },
+      { id: "alkene", kind: "function", appearance: "reference", formula: "14x", domain: { min: 2, max: 10 } },
+      { id: "alcohol-now", kind: "marker", x: "n", y: "14n + 18", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "alcohol-mass", formula: "14n + 18" },
+      { key: "alkane-mass", formula: "14n + 2" },
+      { key: "alkene-mass", formula: "14n" },
+    ],
+  }}
+  labels={{
+    n: <>Bilangan karbon <InlineMath math="n" /></>,
+    "alcohol-mass": <>Jisim molar alkohol</>,
+    "alkane-mass": <>Jisim molar alkana</>,
+    "alkene-mass": <>Jisim molar alkena</>,
+  }}
+/>
+
+Jarak menegak antara garis alkohol dengan garis alkana kekal <InlineMath math="16\text{ g mol}^{-1}" /> walaupun rantai semakin panjang. Setiap ahli masih bertambah satu langkah <InlineMath math="\mathrm{CH_2}" />, manakala kumpulan berfungsi menetapkan anjakan menegaknya.
+
+## Awalan Mengira Karbon
+
+Nama sistematik memberitahu struktur sebelum kamu melukisnya. **Awalan** mengira atom karbon dalam rantai terpanjang, dan **akhiran** menamakan siri homolognya, seperti -ana, -ena, -ol atau asid -oik.
+
+| Atom karbon | Awalan | Alkana | Alkohol |
+| :--- | :--- | :--- | :--- |
+| <InlineMath math="1" /> | met- | Metana | Metanol |
+| <InlineMath math="2" /> | et- | Etana | Etanol |
+| <InlineMath math="3" /> | prop- | Propana | Propanol |
+| <InlineMath math="4" /> | but- | Butana | Butanol |
+| <InlineMath math="5" /> | pent- | Pentana | Pentanol |
+| <InlineMath math="6" /> | heks- | Heksana | Heksanol |
+
+Baca nama asid propanoik menggunakan jadual ini. Awalan prop- bermaksud tiga atom karbon, dan akhirannya menamakan siri asid karboksilik, jadi formulanya mesti <InlineMath math="\mathrm{C_2H_5COOH}" />. Semak dengan formula am menggunakan <InlineMath math="n = 2" /> bagi rantai yang terikat pada kumpulan karboksil.

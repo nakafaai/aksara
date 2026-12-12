@@ -102,6 +102,7 @@ export const igcseOrganicUnit = unitNode({
           ...chemistrySyllabus,
         },
         { code: "11.2 Naming organic compounds", ...chemistrySyllabus },
+        { code: "11.3 Fuels", ...chemistrySyllabus },
         { code: "11.4 Alkanes", ...chemistrySyllabus },
         { code: "11.5 Alkenes", ...chemistrySyllabus },
         { code: "11.6 Alcohols", ...chemistrySyllabus },
