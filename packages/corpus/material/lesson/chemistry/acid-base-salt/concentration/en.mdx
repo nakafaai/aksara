@@ -1,0 +1,128 @@
+export const metadata = {
+  title: "Concentration and Standard Solutions",
+  description:
+    "Calculate concentration in grams and moles per cubic decimetre, prepare a standard solution in a volumetric flask, and dilute a stock solution correctly.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Acid, Base and Salt",
+};
+
+## Solute per Cubic Decimetre
+
+**Concentration** tells you how much solute is dissolved in <InlineMath math="1\text{ dm}^3" /> of solution. Chemists write it as mass concentration in <InlineMath math="\text{g dm}^{-3}" />, or as **molarity** in <InlineMath math="\text{mol dm}^{-3}" />, which counts particles instead of grams. Molarity divides the moles of solute by the volume of solution:
+
+<BlockMath math="M = \frac{n}{V}" />
+
+Here <InlineMath math="n" /> is the moles of solute and <InlineMath math="V" /> is the solution volume in <InlineMath math="\text{dm}^3" />. Convert any volume in <InlineMath math="\text{cm}^3" /> by dividing by <InlineMath math="1000" /> first, because a volume left in <InlineMath math="\text{cm}^3" /> makes the molarity a thousand times too small.
+
+## From Grams to Moles
+
+How do grams per cubic decimetre become moles per cubic decimetre? Every mole of solute weighs its molar mass in grams, so you **divide the mass concentration by the molar mass**:
+
+<BlockMath math="\text{molarity} = \frac{\text{mass concentration}}{\text{molar mass}}" />
+
+A sodium hydroxide solution holding <InlineMath math="8.0\text{ g dm}^{-3}" />, with molar mass <InlineMath math="40\text{ g mol}^{-1}" />, therefore has this molarity:
+
+<BlockMath math="M = \frac{8.0}{40} = 0.20\text{ mol dm}^{-3}" />
+
+Check it in reverse. Multiplying the moles in each cubic decimetre by the molar mass must give back the mass you started with:
+
+<BlockMath math="0.20 \times 40 = 8.0\text{ g}" />
+
+## Making a Standard Solution
+
+A **standard solution** has a precisely known concentration. You make it in a **volumetric flask**, whose single graduation mark holds one exact volume, such as <InlineMath math="250.0\text{ cm}^3" />.
+
+### Filling to the Mark
+
+Each step below protects every grain of weighed solute from being lost or diluted by the wrong amount:
+
+1. Weigh the solid accurately in a weighing bottle.
+2. Dissolve it completely in a beaker with a little distilled water.
+3. Pour the solution into the volumetric flask, then rinse the beaker and add the rinsings too.
+4. Add distilled water until the bottom of the meniscus sits on the **graduation mark**.
+5. Stopper the flask and invert it several times so the concentration is the same everywhere.
+
+> Rinsing the beaker into the flask is what keeps the solution standard. Solute left behind on the glass would make the real concentration lower than the one you calculate.
+
+### Molarity in the Flask
+
+Suppose you dissolve <InlineMath math="2.0\text{ g}" /> of sodium hydroxide, molar mass <InlineMath math="40\text{ g mol}^{-1}" />, and make the volume up to <InlineMath math="250\text{ cm}^3" />. **Convert mass into moles and volume into <InlineMath math="\text{dm}^3" /> first** so unit mix-ups cannot sneak in:
+
+<MathContainer>
+<BlockMath math="n = \frac{2.0}{40} = 0.050\text{ mol}" />
+<BlockMath math="V = \frac{250}{1000} = 0.250\text{ dm}^3" />
+<BlockMath math="M = \frac{0.050}{0.250} = 0.20\text{ mol dm}^{-3}" />
+</MathContainer>
+
+Verify the answer with mass concentration. Four portions of <InlineMath math="250\text{ cm}^3" /> fill <InlineMath math="1\text{ dm}^3" />, so the flask holds the equivalent of <InlineMath math="8.0\text{ g dm}^{-3}" />, the same solution you converted to <InlineMath math="0.20\text{ mol dm}^{-3}" /> earlier.
+
+## Diluting a Stock Solution
+
+Laboratories keep acids and alkalis as concentrated **stock solutions** and dilute them when a weaker one is needed. Adding water changes the concentration in a way you can predict exactly.
+
+When you pour distilled water into a stock solution, the **number of moles of solute stays constant** while the total volume expands. That conservation gives the **dilution equation**:
+
+<BlockMath math="M_1V_1 = M_2V_2" />
+
+What happens to the concentration as you keep adding water to <InlineMath math="50\text{ cm}^3" /> of <InlineMath math="1.0\text{ mol dm}^{-3}" /> hydrochloric acid? Slide the final volume and watch both readouts.
+
+<MathVisual
+  title={<>Diluting Hydrochloric Acid Stock</>}
+  description={
+    <>
+      Water is added to <InlineMath math="50\text{ cm}^3" /> of{" "}
+      <InlineMath math="1.0\text{ mol dm}^{-3}" /> hydrochloric acid until the
+      final volume reaches <InlineMath math="f" />, so the concentration falls
+      as <InlineMath math="50 / f" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 520 }, y: { min: 0, max: 1.1 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "f", min: 50, max: 500, value: 200, step: 10, label: "f" },
+    ],
+    objects: [
+      { id: "curve", kind: "function", appearance: "primary", formula: "50 / x", domain: { min: 50, max: 500 } },
+      { id: "stock", kind: "point", appearance: "secondary", at: { x: 50, y: 1 } },
+      { id: "target", kind: "point", appearance: "answer", at: { x: 500, y: 0.1 } },
+      { id: "now", kind: "marker", x: "f", y: "50 / f", appearance: "warning" },
+    ],
+    labels: [
+      { key: "stock", objectId: "stock", at: { x: 50, y: 1 }, placement: "right" },
+      { key: "target", objectId: "target", at: { x: 500, y: 0.1 }, placement: "above-left" },
+    ],
+    readouts: [
+      { key: "concentration", formula: "50 / f" },
+      { key: "moles", formula: "(50 / f) * (f / 1000)" },
+    ],
+  }}
+  labels={{
+    f: <>Final volume <InlineMath math="f" /> in <InlineMath math="\text{cm}^3" /></>,
+    stock: <>Stock, <InlineMath math="1.0\text{ mol dm}^{-3}" /></>,
+    target: <><InlineMath math="0.10\text{ mol dm}^{-3}" /></>,
+    concentration: <>Concentration in <InlineMath math="\text{mol dm}^{-3}" /></>,
+    moles: <>Moles of acid in <InlineMath math="\text{mol}" /></>,
+  }}
+/>
+
+The concentration falls along a curve and halves every time the volume doubles, yet the moles readout never leaves <InlineMath math="0.050\text{ mol}" />. Water spreads the same acid particles through more space and never removes any of them.
+
+To prepare <InlineMath math="500\text{ cm}^3" /> of <InlineMath math="0.10\text{ mol dm}^{-3}" /> hydrochloric acid from <InlineMath math="1.0\text{ mol dm}^{-3}" /> stock acid, solve for the **stock volume** <InlineMath math="V_1" />:
+
+<BlockMath math="V_1 = \frac{M_2V_2}{M_1} = \frac{0.10 \times 500}{1.0} = 50\text{ cm}^3" />
+
+Measure <InlineMath math="50\text{ cm}^3" /> of stock acid and top up with distilled water to <InlineMath math="500\text{ cm}^3" />, the end point of the curve above. Check the conserved moles before and after dilution:
+
+<MathContainer>
+<BlockMath math="n_1 = 1.0 \times 0.050 = 0.050\text{ mol}" />
+<BlockMath math="n_2 = 0.10 \times 0.500 = 0.050\text{ mol}" />
+</MathContainer>
+
+Try the same logic on a stock alkali. Preparing <InlineMath math="500\text{ cm}^3" /> of <InlineMath math="0.40\text{ mol dm}^{-3}" /> sodium hydroxide from <InlineMath math="2.0\text{ mol dm}^{-3}" /> stock requires this volume of stock:
+
+<BlockMath math="V_1 = \frac{0.40 \times 500}{2.0} = 100\text{ cm}^3" />
+
+Both the starting <InlineMath math="100\text{ cm}^3" /> stock and the final <InlineMath math="500\text{ cm}^3" /> diluted solution hold <InlineMath math="0.20\text{ mol}" /> of sodium hydroxide, confirming the preparation step.

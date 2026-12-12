@@ -1,0 +1,139 @@
+export const metadata = {
+  title: "Neutralisation und Titration von Säuren",
+  description:
+    "Verfolge die Ionengleichung der Neutralisation, titriere bis zum Endpunkt, lies den steilen pH-Sprung ab und berechne eine unbekannte Konzentration.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Säuren, Basen und Salze",
+};
+
+## Zwei Ionen werden zu Wasser
+
+Bei einer **Neutralisation** reagiert eine Säure mit einer Base zu einem Salz und Wasser. In jeder wässrigen Neutralisation einer Säure mit einer Lauge verbinden sich im Kern immer Wasserstoff-Ionen und Hydroxid-Ionen zu Wasser:
+
+<BlockMath math="\mathrm{H^+} + \mathrm{OH^-} \rightarrow \mathrm{H_2O}" />
+
+Wenn Salzsäure Natronlauge neutralisiert, nehmen die Natrium- und Chlorid-Ionen gar nicht teil. Sie bleiben als **Zuschauer-Ionen** gelöst und werden erst zu festem Natriumchlorid, wenn das Wasser verdampft.
+
+> Jede Neutralisation einer Säure durch eine Lauge in Wasser ist dasselbe winzige Ereignis, ein Wasserstoff-Ion trifft ein Hydroxid-Ion und beide bilden ein Wassermolekül.
+
+## Tropfen für Tropfen titrieren
+
+Eine **Titration** misst das exakte Volumen Lauge, das eine vorgelegte Säuremenge vollständig neutralisiert. Die Lauge tropft aus einer Bürette in den Erlenmeyerkolben mit Säure und Indikator, bis der plötzliche Farbumschlag den **Endpunkt** anzeigt.
+
+Bei welchem Tropfen wechselt die Farbe im Kolben endlich? Führ die Titration unten durch und achte auf das Phenolphthalein.
+
+<TitrationLab
+  title={<>Titration von Salzsäure mit Natronlauge</>}
+  description={
+    <>
+      Natronlauge mit <InlineMath math="0{,}10\ \text{mol/L}" /> tropft aus der
+      Bürette in <InlineMath math="10{,}0\ \text{mL}" /> Salzsäure mit{" "}
+      <InlineMath math="0{,}10\ \text{mol/L}" /> und Phenolphthalein.
+    </>
+  }
+  analyte={{ concentration: 0.1, solute: "hydrochloric-acid", volume: 10 }}
+  titrant={{ concentration: 0.1, solute: "sodium-hydroxide" }}
+  indicator="phenolphthalein"
+  showEndPoint
+  labels={{
+    added: "Zugegebenes Volumen",
+    analyte: <>Im Kolben</>,
+    endPoint: <>Endpunkt</>,
+    hue: <>Farbe im Kolben</>,
+    hues: {
+      colourless: <>farblos</>,
+      green: <>grün</>,
+      orange: <>orange</>,
+      "pale-green": <>hellgrün</>,
+      pink: <>rosa</>,
+      red: <>rot</>,
+      yellow: <>gelb</>,
+    },
+    ph: <>pH</>,
+    reaction: <>Reaktion</>,
+    titrant: <>In der Bürette</>,
+    view: "Titration von Salzsäure mit Natronlauge",
+  }}
+/>
+
+Bis <InlineMath math="9{,}9\ \text{mL}" /> bleibt die Flüssigkeit im Kolben völlig farblos, weil überschüssige Säure überwiegt. Der einzelne Tropfen über <InlineMath math="10{,}0\ \text{mL}" /> liefert freie <InlineMath math="\mathrm{OH^-}" />-Ionen und lässt die Farbe sofort nach Rosa umschlagen.
+
+## Der Sprung am Äquivalenzpunkt
+
+Warum löst ein winziger Tropfen einen so scharfen Umschlag aus? Verfolge den pH-Verlauf im selben Kolben während des Zutropfens und schieb den Regler über den **Äquivalenzpunkt** bei <InlineMath math="10{,}0\ \text{mL}" />.
+
+<MathVisual
+  title={<>Titrationskurve einer starken Säure mit einer starken Lauge</>}
+  description={
+    <>
+      Beim Zutropfen von Natronlauge mit <InlineMath math="0{,}10\ \text{mol/L}" />{" "}
+      zu <InlineMath math="10{,}0\ \text{mL}" /> Salzsäure derselben
+      Konzentration entsteht ein steiler Sprung durch den Neutralpunkt.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 20 }, y: { min: 0, max: 14 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 0, max: 20, value: 5, step: 0.1, label: "a" },
+    ],
+    objects: [
+      { id: "curve", kind: "function", appearance: "primary", formula: "-log_10(((1 - 0.1x)/(10 + x) + sqrt(((1 - 0.1x)/(10 + x))^2 + 4*10^(-14)))/2)", domain: { min: 0, max: 20 } },
+      { id: "equivalence", kind: "point", appearance: "answer", at: { x: 10, y: 7 } },
+      { id: "now", kind: "marker", x: "a", y: "-log_10(((1 - 0.1a)/(10 + a) + sqrt(((1 - 0.1a)/(10 + a))^2 + 4*10^(-14)))/2)", appearance: "warning" },
+    ],
+    labels: [
+      { key: "equivalence", objectId: "equivalence", at: { x: 10, y: 7 }, placement: "right" },
+    ],
+    readouts: [
+      { key: "ph", formula: "-log_10(((1 - 0.1a)/(10 + a) + sqrt(((1 - 0.1a)/(10 + a))^2 + 4*10^(-14)))/2)" },
+    ],
+  }}
+  labels={{
+    a: <>Volumen der Lauge <InlineMath math="a" /></>,
+    equivalence: <>Neutral, <InlineMath math="\mathrm{pH}\ 7" /></>,
+    ph: <>pH-Wert im Kolben</>,
+  }}
+/>
+
+Zwischen <InlineMath math="9{,}9\ \text{mL}" /> und <InlineMath math="10{,}1\ \text{mL}" /> schießt die Kurve fast senkrecht von etwa <InlineMath math="\mathrm{pH}\ 3" /> über <InlineMath math="\mathrm{pH}\ 10" /> hinaus. Weil Phenolphthalein genau innerhalb dieser steilen Flanke umschlägt, trifft der sichtbare Endpunkt den wahren Äquivalenzpunkt sehr genau.
+
+## Die Konzentration bestimmen
+
+Sobald die Titration dir ein Volumen liefert, macht die **ausgeglichene Reaktionsgleichung** daraus eine Konzentration. Geh nie automatisch von einem <InlineMath math="1 : 1" />-Verhältnis aus, denn die Stoffmengenkoeffizienten <InlineMath math="a" /> und <InlineMath math="b" /> stammen direkt aus der Chemie:
+
+<BlockMath math="\frac{c_aV_a}{c_bV_b} = \frac{a}{b}" />
+
+### Stoffmengenverhältnisse
+
+Angenommen, <InlineMath math="25{,}0\ \text{mL}" /> Natronlauge mit <InlineMath math="0{,}10\ \text{mol/L}" /> werden von <InlineMath math="12{,}50\ \text{mL}" /> Schwefelsäure neutralisiert. Schwefelsäure ist eine **zweiprotonige Säure**, sodass ein Molekül zwei Protonen abgibt:
+
+<BlockMath math="\mathrm{H_2SO_4} + 2\mathrm{NaOH} \rightarrow \mathrm{Na_2SO_4} + 2\mathrm{H_2O}" />
+
+Mit <InlineMath math="a = 1" /> und <InlineMath math="b = 2" /> erhältst du die Konzentration der Schwefelsäure sofort:
+
+<BlockMath math="c_a = \frac{1}{2} \cdot \frac{0{,}10 \cdot 25{,}0}{12{,}50} = 0{,}10\ \text{mol/L}" />
+
+Prüf das Ergebnis direkt über die Stoffmengen beider Lösungen, um das Verhältnis <InlineMath math="1 : 2" /> abzusichern:
+
+<MathContainer>
+<BlockMath math="n(\mathrm{NaOH}) = 0{,}10 \cdot 0{,}0250 = 0{,}0025\ \text{mol}" />
+<BlockMath math="n(\mathrm{H_2SO_4}) = 0{,}10 \cdot 0{,}01250 = 0{,}00125\ \text{mol}" />
+</MathContainer>
+
+Vergleich das mit einer **einprotonigen Säure** wie Salzsäure gegen Kalilauge, wenn <InlineMath math="20{,}0\ \text{mL}" /> Säure mit <InlineMath math="0{,}50\ \text{mol/L}" /> genau <InlineMath math="25{,}0\ \text{mL}" /> Lauge neutralisieren. Die ausgeglichene Gleichung legt das Verhältnis <InlineMath math="1 : 1" /> fest:
+
+<MathContainer>
+<BlockMath math="\mathrm{HCl} + \mathrm{KOH} \rightarrow \mathrm{KCl} + \mathrm{H_2O}" />
+<BlockMath math="c_b = \frac{c_aV_a}{V_b} = \frac{0{,}50 \cdot 20{,}0}{25{,}0} = 0{,}40\ \text{mol/L}" />
+</MathContainer>
+
+In beiden Lösungen stecken genau <InlineMath math="0{,}010\ \text{mol}" /> Reaktionspartner, die Neutralisation ist also vollständig.
+
+### Gleich viel Lauge
+
+Stell dir zwei Kolben mit demselben Volumen Salzsäure und Essigsäure vor, beide bei <InlineMath math="0{,}1\ \text{mol/L}" />. Viele vermuten, dass Essigsäure weniger Natronlauge verbraucht, weil ihr Startwert mit etwa <InlineMath math="\mathrm{pH}\ 2{,}9" /> deutlich höher liegt als <InlineMath math="\mathrm{pH}\ 1{,}0" />.
+
+Tatsächlich brauchen beide Kolben **exakt dasselbe Volumen Lauge**. Beide Säuren sind **einprotonig** und enthalten dieselbe Gesamtstoffmenge an Säure. Sobald die zugetropften <InlineMath math="\mathrm{OH^-}" />-Ionen freie <InlineMath math="\mathrm{H^+}" />-Ionen wegfangen, protolysieren immer weitere <InlineMath math="\mathrm{CH_3COOH}" />-Moleküle nach, bis jedes einzelne Säuremolekül neutralisiert ist.

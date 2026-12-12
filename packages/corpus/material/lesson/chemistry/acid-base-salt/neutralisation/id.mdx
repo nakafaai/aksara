@@ -1,0 +1,140 @@
+export const metadata = {
+  title: "Reaksi Penetralan dan Titrasi Asam",
+  description:
+    "Ikuti persamaan ion reaksi penetralan, jalankan titrasi sampai titik akhir, baca lonjakan pH yang curam, lalu hitung konsentrasi dari perbandingan mol.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Asam, Basa, dan Garam",
+};
+
+## Hidrogen Bertemu Hidroksida
+
+**Penetralan** terjadi saat asam bereaksi dengan basa menghasilkan garam dan air saja. Pada setiap pasangan asam dan basa alkali, reaksi inti yang berlangsung selalu penggabungan ion hidrogen dan ion hidroksida menjadi air:
+
+<BlockMath math="\mathrm{H^+} + \mathrm{OH^-} \rightarrow \mathrm{H_2O}" />
+
+Saat asam klorida menetralkan natrium hidroksida, ion natrium dan ion klorida tidak ikut bereaksi. Keduanya tetap terlarut sebagai **ion penonton** dan baru menjadi padatan natrium klorida setelah airnya diuapkan.
+
+> Setiap penetralan asam oleh basa di dalam air adalah peristiwa kecil yang sama, satu ion hidrogen bertemu satu ion hidroksida membentuk satu molekul air.
+
+## Titrasi Tetes demi Tetes
+
+**Titrasi** mengukur volume tepat basa yang dibutuhkan untuk menetralkan sejumlah asam. Basa diteteskan perlahan dari buret ke labu Erlenmeyer berisi asam dan indikator sampai perubahan warna mendadak menandai **titik akhir titrasi**.
+
+Pada tetes ke berapa warna di dalam labu akhirnya berubah? Jalankan titrasi berikut dan perhatikan warna fenolftalein.
+
+<TitrationLab
+  title={<>Titrasi Asam Klorida dengan Natrium Hidroksida</>}
+  description={
+    <>
+      Natrium hidroksida <InlineMath math="0{,}10\text{ M}" /> diteteskan dari
+      buret ke <InlineMath math="10{,}0\text{ mL}" /> asam klorida{" "}
+      <InlineMath math="0{,}10\text{ M}" /> dengan indikator fenolftalein.
+    </>
+  }
+  analyte={{ concentration: 0.1, solute: "hydrochloric-acid", volume: 10 }}
+  titrant={{ concentration: 0.1, solute: "sodium-hydroxide" }}
+  indicator="phenolphthalein"
+  showEndPoint
+  labels={{
+    added: "Volume yang ditambahkan",
+    analyte: <>Di dalam labu</>,
+    endPoint: <>Titik akhir</>,
+    hue: <>Warna di dalam labu</>,
+    hues: {
+      colourless: <>tidak berwarna</>,
+      green: <>hijau</>,
+      orange: <>jingga</>,
+      "pale-green": <>hijau pucat</>,
+      pink: <>merah muda</>,
+      red: <>merah</>,
+      yellow: <>kuning</>,
+    },
+    ph: <>pH</>,
+    reaction: <>Reaksi</>,
+    titrant: <>Di dalam buret</>,
+    view: "Titrasi asam klorida dengan natrium hidroksida",
+  }}
+/>
+
+Sampai volume <InlineMath math="9{,}9\text{ mL}" />, isi labu tetap bening karena kelebihan asam masih menguasai larutan. Satu tetes yang melampaui <InlineMath math="10{,}0\text{ mL}" /> langsung meninggalkan kelebihan ion <InlineMath math="\mathrm{OH^-}" /> dan mengubah larutan menjadi merah muda.
+
+## Lonjakan di Titik Ekuivalen
+
+Mengapa satu tetes kecil saja memicu perubahan warna setajam itu? Pantau pH di labu yang sama seiring masuknya basa, lalu geser penggeser melewati **titik ekuivalen** di <InlineMath math="10{,}0\text{ mL}" />.
+
+<MathVisual
+  title={<>Kurva pH Penetralan Asam Kuat oleh Basa Kuat</>}
+  description={
+    <>
+      Penambahan natrium hidroksida <InlineMath math="0{,}10\text{ M}" /> ke{" "}
+      <InlineMath math="10{,}0\text{ mL}" /> asam klorida{" "}
+      <InlineMath math="0{,}10\text{ M}" /> membentuk lonjakan vertikal curam
+      tepat di pH netral.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 20 }, y: { min: 0, max: 14 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 0, max: 20, value: 5, step: 0.1, label: "a" },
+    ],
+    objects: [
+      { id: "curve", kind: "function", appearance: "primary", formula: "-log_10(((1 - 0.1x)/(10 + x) + sqrt(((1 - 0.1x)/(10 + x))^2 + 4*10^(-14)))/2)", domain: { min: 0, max: 20 } },
+      { id: "equivalence", kind: "point", appearance: "answer", at: { x: 10, y: 7 } },
+      { id: "now", kind: "marker", x: "a", y: "-log_10(((1 - 0.1a)/(10 + a) + sqrt(((1 - 0.1a)/(10 + a))^2 + 4*10^(-14)))/2)", appearance: "warning" },
+    ],
+    labels: [
+      { key: "equivalence", objectId: "equivalence", at: { x: 10, y: 7 }, placement: "right" },
+    ],
+    readouts: [
+      { key: "ph", formula: "-log_10(((1 - 0.1a)/(10 + a) + sqrt(((1 - 0.1a)/(10 + a))^2 + 4*10^(-14)))/2)" },
+    ],
+  }}
+  labels={{
+    a: <>Volume basa <InlineMath math="a" /></>,
+    equivalence: <>Netral, <InlineMath math="\mathrm{pH}\ 7" /></>,
+    ph: <>pH di dalam labu</>,
+  }}
+/>
+
+Antara <InlineMath math="9{,}9\text{ mL}" /> dan <InlineMath math="10{,}1\text{ mL}" />, kurva melonjak tegak dari sekitar <InlineMath math="\mathrm{pH}\ 3" /> melampaui <InlineMath math="\mathrm{pH}\ 10" />. Karena trayek warna fenolftalein berada di dalam tebing curam ini, titik akhirnya berimpit erat dengan titik ekuivalen sebenarnya.
+
+## Menemukan Konsentrasi
+
+Begitu titrasi memberimu sebuah volume, **persamaan reaksi setara** mengubahnya menjadi konsentrasi. Jangan pernah menganggap semua asam dan basa bereaksi dalam perbandingan <InlineMath math="1 : 1" />, karena koefisien mol <InlineMath math="a" /> dan <InlineMath math="b" /> datang langsung dari kimianya:
+
+<BlockMath math="\frac{M_aV_a}{M_bV_b} = \frac{a}{b}" />
+
+### Perbandingan Mol
+
+Misalnya <InlineMath math="25{,}0\text{ mL}" /> natrium hidroksida <InlineMath math="0{,}10\text{ M}" /> dinetralkan tepat oleh <InlineMath math="12{,}50\text{ mL}" /> asam sulfat. Asam sulfat adalah **asam diprotik** yang melepas dua ion hidrogen tiap molekul:
+
+<BlockMath math="\mathrm{H_2SO_4} + 2\mathrm{NaOH} \rightarrow \mathrm{Na_2SO_4} + 2\mathrm{H_2O}" />
+
+Koefisiennya <InlineMath math="a = 1" /> dan <InlineMath math="b = 2" />, sehingga molaritas asam sulfat langsung ketemu:
+
+<BlockMath math="M_a = \frac{1}{2} \times \frac{0{,}10 \times 25{,}0}{12{,}50} = 0{,}10\text{ M}" />
+
+Periksa ulang lewat jumlah mol masing-masing pereaksi untuk memastikan perbandingan <InlineMath math="1 : 2" /> terpenuhi:
+
+<MathContainer>
+<BlockMath math="n(\mathrm{NaOH}) = 0{,}10 \times 0{,}0250 = 0{,}0025\text{ mol}" />
+<BlockMath math="n(\mathrm{H_2SO_4}) = 0{,}10 \times 0{,}01250 = 0{,}00125\text{ mol}" />
+</MathContainer>
+
+Bandingkan dengan **asam monoprotik** seperti asam klorida yang dititrasi memakai kalium hidroksida, saat <InlineMath math="20{,}0\text{ mL}" /> asam <InlineMath math="0{,}50\text{ M}" /> menetralkan <InlineMath math="25{,}0\text{ mL}" /> basa. Persamaan setaranya menetapkan perbandingan <InlineMath math="1 : 1" />:
+
+<MathContainer>
+<BlockMath math="\mathrm{HCl} + \mathrm{KOH} \rightarrow \mathrm{KCl} + \mathrm{H_2O}" />
+<BlockMath math="M_b = \frac{M_aV_a}{V_b} = \frac{0{,}50 \times 20{,}0}{25{,}0} = 0{,}40\text{ M}" />
+</MathContainer>
+
+Kedua larutan mengandung tepat <InlineMath math="0{,}010\text{ mol}" /> pereaksi pada titik netral, tanda penetralan berjalan sempurna.
+
+### Volume Basa Tetap Sama
+
+Bayangkan dua labu berisi volume sama dari asam klorida <InlineMath math="0{,}1\text{ M}" /> dan asam asetat <InlineMath math="0{,}1\text{ M}" />. Banyak siswa mengira asam asetat butuh natrium hidroksida lebih sedikit karena pH awalnya lebih tinggi, sekitar <InlineMath math="2{,}9" /> dibanding <InlineMath math="1{,}0" />.
+
+Kenyataannya, kedua labu membutuhkan **volume basa yang sama persis**. Keduanya adalah **asam monoprotik** dengan jumlah total mol asam yang sama. Begitu ion <InlineMath math="\mathrm{OH^-}" /> menghabiskan ion <InlineMath math="\mathrm{H^+}" /> bebas dalam asam asetat, molekul <InlineMath math="\mathrm{CH_3COOH}" /> yang tadinya utuh terus terionisasi menggantikannya sampai seluruh molekul habis dinetralkan.
