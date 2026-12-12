@@ -1,10 +1,29 @@
-# Apa yang disambung oleh setiap kedudukan suis
+# Diberi
 
-Orang melalui dua pintu pagar satu demi satu lebih perlahan berbanding dua pintu pagar yang bersebelahan. Arus pun begitu. **Sambungan sesiri menjumlahkan rintangan, manakala sambungan selari memberi rintangan yang lebih kecil daripada mana-mana satu gegelung**. LOW mempunyai <InlineMath math="60+40=100\,\Omega" /> dan <InlineMath math="P=240^2/100=576\text{ W}" />. MEDIUM menggunakan gegelung <InlineMath math="40\,\Omega" /> sahaja untuk <InlineMath math="1.44\text{ kW}" />, dan HIGH mempunyai <InlineMath math="24\,\Omega" /> untuk <InlineMath math="2.4\text{ kW}" />.
+Pemanas <InlineMath math="240\text{ V}" /> mempunyai **gegelung <InlineMath math="60\,\Omega" /> dan <InlineMath math="40\,\Omega" />** serta **fius <InlineMath math="13\text{ A}" />** pada palamnya. LOW menyambung kedua-dua gegelung secara sesiri, MEDIUM menggunakan gegelung <InlineMath math="40\,\Omega" /> sahaja, dan HIGH menyambung kedua-duanya secara selari. Kemudian **gegelung <InlineMath math="40\,\Omega" /> terbakar putus** dan tidak lagi mengalirkan arus.
 
-# Gegelung terbakar umpama jambatan runtuh
+# Ditanya
 
-Tiada siapa boleh menyeberangi jambatan yang sudah runtuh. Gegelung yang terbakar putus sama sahaja bagi arus. **Mana-mana kedudukan yang satu-satunya laluannya melalui gegelung <InlineMath math="40\,\Omega" /> akan mati**. LOW mempunyai kedua-dua gegelung dalam satu barisan dan MEDIUM hanya ada gegelung yang terbakar, jadi kedua-duanya tidak memberi apa-apa. HIGH masih ada cabang <InlineMath math="60\,\Omega" />, jadi kuasa terbesar pemanas ialah <InlineMath math="240^2/60=960\text{ W}" />. Nilai <InlineMath math="1.44\text{ kW}" /> bagi MEDIUM milik gegelung yang sudah tiada.
+Kuasa pada LOW sebelum kerosakan, kuasa terbesar selepas kerosakan, rintangan terkecil gegelung pengganti supaya HIGH tidak memutuskan fius, dan kuasa pada LOW dengan gegelung pengganti itu.
+
+# Penyelesaian
+
+Tiada sesiapa dapat menyeberangi jambatan yang sudah runtuh. Gegelung yang terbakar putus berbuat begitu kepada arus: **setiap laluan melaluinya menjadi mati**, dan hanya laluan yang mengelakkannya masih dapat memanaskan.
+
+> Daripada bekalan voltan yang tetap, kuasa bertambah apabila jumlah rintangan berkurang, dan arus berubah setiap kali rintangan berubah.
+
+## Kuasa pada LOW sebelum kerosakan
+
+LOW menyambung dua gegelung **secara sesiri**, jadi rintangannya dijumlahkan:
+
+<BlockMath math="\begin{aligned}
+R_L&=60+40=100\,\Omega\\
+P_L&=\frac{240^2}{100}=576\text{ W}
+\end{aligned}" />
+
+## Kuasa terbesar selepas kerosakan
+
+Carta alir di bawah mengikuti setiap kedudukan suis selepas gegelung <InlineMath math="40\,\Omega" /> rosak, dan kemudian selepas pembaikan. Cari kedudukan yang masih mempunyai laluan lengkap.
 
 <Mermaid
   title={<>Apa yang masih boleh dilakukan suis</>}
@@ -29,16 +48,32 @@ Tiada siapa boleh menyeberangi jambatan yang sudah runtuh. Gegelung yang terbaka
   `}
 />
 
-# Memilih gegelung baharu mengikut fius
+LOW mengalirkan arus melalui kedua-dua gegelung dalam satu laluan dan MEDIUM hanya menggunakan gegelung yang terbakar, jadi **kedua-duanya tidak memberi apa-apa**. HIGH masih ada cabang <InlineMath math="60\,\Omega" />, dan cabang itu sahaja menentukan kuasa terbesar:
 
-Fius ialah pengawal yang membenarkan paling banyak <InlineMath math="13\text{ A}" /> lalu. **Pada HIGH, seluruh pemanas mesti mempunyai sekurang-kurangnya <InlineMath math="240/13=18.5\,\Omega" />, iaitu kedua-dua gegelung secara selari**. Jadi <InlineMath math="\tfrac1R\le\tfrac1{18.5}-\tfrac1{60}" /> dan <InlineMath math="R\ge26.7\,\Omega" />. Memilih <InlineMath math="18.5\,\Omega" /> menganggap gegelung baharu membawa seluruh <InlineMath math="13\text{ A}" /> seorang diri, lalu <InlineMath math="4\text{ A}" /> yang melalui gegelung <InlineMath math="60\,\Omega" /> akan memutuskan fius.
+<BlockMath math="P_{\max}=\frac{240^2}{60}=960\text{ W}" />
 
-# LOW kembali lebih panas
+## Gegelung pengganti yang terkecil
 
-Tukar satu pintu pagar yang lambat dalam satu barisan dengan pintu yang lebih cepat, dan seluruh barisan bergerak lebih laju. **LOW kini mempunyai <InlineMath math="60+26.7=86.7\,\Omega" />, kurang daripada tadi, jadi lebih banyak arus mengalir dan <InlineMath math="P=240^2/86.7=665\text{ W}" />**, naik daripada <InlineMath math="576\text{ W}" />. Mengekalkan arus lama <InlineMath math="2.4\text{ A}" /> dalam <InlineMath math="I^2R" /> hanya memberi <InlineMath math="499\text{ W}" />, sedangkan arus berubah apabila rintangan berubah.
+Pada HIGH, fius membenarkan **paling banyak <InlineMath math="13\text{ A}" /> bagi kedua-dua cabang bersama**, dan cabang <InlineMath math="60\,\Omega" /> sudah mengambil sebahagiannya:
 
 <BlockMath math="\begin{aligned}
-P_L&=\frac{240^2}{60+40}=576\text{ W},\qquad P_{\max}=\frac{240^2}{60}=960\text{ W}\\
-\frac1R&\le\frac{13}{240}-\frac1{60}=0.0375\ \Rightarrow\ R\ge26.7\,\Omega\\
-P_L'&=\frac{240^2}{60+26.7}=665\text{ W}
+I_{60}&=\frac{240}{60}=4.0\text{ A}\\
+I_R&\le13-4.0=9.0\text{ A}\\
+R&\ge\frac{240}{9.0}=26.7\,\Omega
 \end{aligned}" />
+
+## LOW dengan gegelung baharu
+
+LOW kini mempunyai **jumlah rintangan yang lebih kecil daripada dahulu**, jadi lebih banyak arus mengalir dan kuasanya naik:
+
+<BlockMath math="P_L'=\frac{240^2}{60+26.7}=665\text{ W}" />
+
+## Jawapan yang terlupa arus turut berubah
+
+- Kuasa terbesar <InlineMath math="1.44\text{ kW}" /> ialah kuasa MEDIUM daripada gegelung yang **tidak lagi mengalirkan arus**.
+- Gegelung pengganti <InlineMath math="18.5\,\Omega" />, berserta <InlineMath math="734\text{ W}" /> yang terhasil daripadanya, membiarkan gegelung baharu membawa seluruh <InlineMath math="13\text{ A}" /> dan terlupa <InlineMath math="4.0\text{ A}" /> dalam gegelung yang satu lagi.
+- Kuasa LOW <InlineMath math="499\text{ W}" /> mengekalkan arus lama <InlineMath math="2.4\text{ A}" /> dalam <InlineMath math="I^2R" />, sedangkan arus naik apabila rintangan berkurang.
+
+# Jawapan
+
+LOW memberi **<InlineMath math="576\text{ W}" /> sebelum kerosakan, pemanas memberi paling banyak <InlineMath math="960\text{ W}" /> selepasnya, gegelung baharu memerlukan sekurang-kurangnya <InlineMath math="26.7\,\Omega" />, dan LOW kemudian memberi <InlineMath math="665\text{ W}" />**.

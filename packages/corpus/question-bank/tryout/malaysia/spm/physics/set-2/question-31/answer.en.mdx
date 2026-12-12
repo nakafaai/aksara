@@ -1,6 +1,20 @@
-# Each circuit picks one row of the table
+# Given
 
-**The lamp's resistance changes with current, so each circuit must be solved by finding the row that satisfies it**, not with a fixed resistance.
+The table gives a filament lamp's voltage at four currents: <InlineMath math="0.5\text{ V}" /> at <InlineMath math="0.10\text{ A}" />, <InlineMath math="1.5\text{ V}" /> at <InlineMath math="0.20\text{ A}" />, <InlineMath math="3.0\text{ V}" /> at <InlineMath math="0.30\text{ A}" /> and <InlineMath math="5.0\text{ V}" /> at <InlineMath math="0.40\text{ A}" />. **Every supply is <InlineMath math="6.0\text{ V}" /> with negligible internal resistance**, and **the lamps are identical**.
+
+# Asked
+
+Which of the four statements about the lamp and its circuits are correct.
+
+# Solution
+
+A filament lamp behaves like a runner who tires as the pace rises. **The harder you drive it, the more it resists**, so one fixed number cannot describe it. You look up how it behaved at each current instead, which is exactly what the table records.
+
+> A filament lamp has no single resistance, so solve each circuit by finding the table row whose current and voltage satisfy the whole circuit at once.
+
+## The resistance at each current
+
+The chart below turns each row of the table into a resistance <InlineMath math="V/I" />. Watch how the bars change as the current grows.
 
 <Chart
   title={<>Resistance of the lamp at each current</>}
@@ -13,12 +27,42 @@
   valueLabel="Resistance (Ω)"
 />
 
-- **I**: <InlineMath math="5.0/0.40=12.5\,\Omega" />, correct.
-- **II**: two identical lamps share <InlineMath math="6.0\text{ V}" /> equally, <InlineMath math="3.0\text{ V}" /> each, which the table pairs with <InlineMath math="0.30\text{ A}" />. Correct.
-- **III**: each lamp carries <InlineMath math="I" /> and the resistor <InlineMath math="2I" />, so <InlineMath math="V+5.0(2I)=6.0" />. The row <InlineMath math="0.30\text{ A}" />, <InlineMath math="3.0\text{ V}" /> fits, giving <InlineMath math="0.60\text{ A}" /> from the supply. Correct.
-- **IV**: at <InlineMath math="0.40\text{ A}" /> the lamp needs <InlineMath math="5.0\text{ V}" /> and the resistor <InlineMath math="4.0\text{ V}" />, which is <InlineMath math="9.0\text{ V}" />, more than the supply. The row that fits <InlineMath math="V+10I=6.0" /> is <InlineMath math="0.30\text{ A}" />. Wrong.
+The resistance climbs from <InlineMath math="5.0\,\Omega" /> to <InlineMath math="12.5\,\Omega" /> because **the filament heats up as more current flows**. Statement I reads the last bar:
 
-# Why the other options are wrong
+<BlockMath math="R=\frac{V}{I}=\frac{5.0}{0.40}=12.5\,\Omega" />
 
-- I and III only **rejects II, but equal lamps in series must share the voltage equally**.
-- Options with IV take the current at which the lamp would reach <InlineMath math="12.5\,\Omega" />, without checking the voltages add up to <InlineMath math="6.0\text{ V}" />.
+So statement I is correct.
+
+## Lamps sharing the supply
+
+In statement II, two identical lamps in series **share the <InlineMath math="6.0\text{ V}" /> equally**, <InlineMath math="3.0\text{ V}" /> each, and the table pairs <InlineMath math="3.0\text{ V}" /> with <InlineMath math="0.30\text{ A}" />. Statement II is correct.
+
+In statement III, each lamp carries <InlineMath math="I" /> and the resistor carries <InlineMath math="2I" />, so one lamp voltage and the resistor voltage must add to <InlineMath math="6.0\text{ V}" />:
+
+<BlockMath math="\begin{aligned}
+V+5.0(2I)&=6.0\\
+0.30\text{ A row}:\quad3.0+5.0(0.60)&=6.0\ \checkmark
+\end{aligned}" />
+
+The supply delivers twice the lamp current, <InlineMath math="0.60\text{ A}" />, so statement III is correct.
+
+## One lamp with the resistor
+
+In series, the lamp and the <InlineMath math="10\,\Omega" /> resistor carry the same current, and their voltages must add to <InlineMath math="6.0\text{ V}" />. **Test the <InlineMath math="0.40\text{ A}" /> row first**, then the row that fits:
+
+<BlockMath math="\begin{aligned}
+0.40\text{ A row}:\quad5.0+10(0.40)&=9.0\text{ V}\neq6.0\text{ V}\\
+0.30\text{ A row}:\quad3.0+10(0.30)&=6.0\text{ V}\ \checkmark
+\end{aligned}" />
+
+The lamp carries <InlineMath math="0.30\text{ A}" />, not <InlineMath math="0.40\text{ A}" />, so statement IV is wrong.
+
+## Choices that misjudge the lamp
+
+- I and III only **rejects statement II**, although identical lamps in series always share the voltage equally.
+- II, III and IV only drops the correct reading in statement I and accepts IV without adding up the voltages.
+- I, II, III and IV accepts IV by taking the current at which the lamp reaches <InlineMath math="12.5\,\Omega" />, without checking it against the <InlineMath math="6.0\text{ V}" /> supply.
+
+# Answer
+
+**Statements I, II and III** are correct, and statement IV fails because the lamp with the <InlineMath math="10\,\Omega" /> resistor carries only <InlineMath math="0.30\text{ A}" />.

@@ -1,4 +1,18 @@
-# Kos paling murah bagi setiap keperluan
+# Diberi
+
+Hanya kos cetak yang dikira, tanpa kos jilid. **Kos paling murah** bagi keperluan <InlineMath math="n" /> helai ialah kos cetak paling kecil untuk mendapatkan sekurang-kurangnya <InlineMath math="n" /> helai dalam satu tempahan, termasuk dengan menambah helaian kosong. Harga sehelai menurut jadual dikenakan pada semua helaian dalam tempahan.
+
+# Ditanya
+
+Betul atau salahnya tiga pernyataan tentang menggabungkan tempahan dan kos paling murah bagi keperluan kurang daripada <InlineMath math="500" /> helai.
+
+# Penyelesaian
+
+> Pernyataan tentang semua kemungkinan memerlukan gambaran penuh, bukan satu contoh. Pada kadar berperingkat, semak titik sempadan dengan teliti, kerana di situ dua cara boleh memberi kos yang sama tepat.
+
+Ketiga-tiga pernyataan melibatkan semua bilangan helaian yang mungkin. **Bina dahulu jadual kos paling murah bagi setiap keperluan <InlineMath math="n" />**, kemudian nilai setiap pernyataan dengan jadual itu.
+
+## Kos paling murah bagi setiap keperluan
 
 Ketiga-tiga pernyataan melibatkan semua bilangan helaian yang mungkin, jadi satu contoh tidak memadai. Bina gambaran penuh dahulu. Kos menempah **tepat** <InlineMath math="n" /> helai ialah <InlineMath math="500n" /> bagi <InlineMath math="n\le199" />, <InlineMath math="400n" /> bagi <InlineMath math="200\le n\le499" />, dan <InlineMath math="300n" /> bagi <InlineMath math="n\ge500" />.
 
@@ -18,14 +32,14 @@ Menambah hingga <InlineMath math="200" /> helai lebih murah apabila <InlineMath 
 | <InlineMath math="200" /> hingga <InlineMath math="375" /> | tepat <InlineMath math="n" /> helai | <InlineMath math="400n" /> |
 | <InlineMath math="376" /> hingga <InlineMath math="499" /> | <InlineMath math="500" /> helai | <InlineMath math="150{,}000" /> |
 
-Lukis kos termurah bagi setiap keperluan. **Dua bahagian mendatar ialah keperluan yang menjadi lebih murah jika helaian ditambah hingga <InlineMath math="200" /> atau <InlineMath math="500" />**, dan garis nipis di atasnya ialah kos menempah tepat <InlineMath math="n" /> helaian. Bahagian mendatar tertinggi berada pada <InlineMath math="150" />.
+Lukis kos termurah bagi setiap keperluan. **Dua bahagian mendatar ialah keperluan yang menjadi lebih murah jika helaian ditambah hingga <InlineMath math="200" /> atau <InlineMath math="500" />**, dan garis nipis di atasnya ialah kos menempah tepat <InlineMath math="n" /> helaian. Bahagian mendatar tertinggi berada pada <InlineMath math="\text{Rp}150{,}000" />.
 
 <MathVisual
   title={<>Kos termurah mengikut keperluan helaian</>}
-  description={<>Paksi mendatar ialah keperluan <InlineMath math="n" /> helaian, dan paksi tegak ialah kos dalam ribu rupiah. Kos termurah naik <InlineMath math="0.5n" /> hingga <InlineMath math="n=160" />, mendatar pada <InlineMath math="80" /> hingga <InlineMath math="n=199" />, naik <InlineMath math="0.4n" /> hingga <InlineMath math="n=375" />, kemudian mendatar pada <InlineMath math="150" /> hingga <InlineMath math="n=499" />. Garis nipis menunjukkan kos menempah tepat <InlineMath math="n" /> helaian pada kedua-dua bahagian mendatar, contohnya <InlineMath math="199.6" /> bagi <InlineMath math="499" /> helaian.</>}
+  description={<>Paksi mendatar ialah keperluan <InlineMath math="n" /> helaian, dan paksi tegak ialah kos dalam rupiah. Kos termurah naik <InlineMath math="500n" /> hingga <InlineMath math="n=160" />, mendatar pada <InlineMath math="80{,}000" /> hingga <InlineMath math="n=199" />, naik <InlineMath math="400n" /> hingga <InlineMath math="n=375" />, kemudian mendatar pada <InlineMath math="150{,}000" /> hingga <InlineMath math="n=499" />. Garis nipis menunjukkan kos menempah tepat <InlineMath math="n" /> helaian pada kedua-dua bahagian mendatar, contohnya <InlineMath math="199{,}600" /> bagi <InlineMath math="499" /> helaian.</>}
   labels={{
-    "flat-low": <InlineMath math="80" />,
-    "flat-high": <InlineMath math="150" />,
+    "flat-low": <InlineMath math="80{,}000" />,
+    "flat-high": <InlineMath math="150{,}000" />,
     "exact-high": <>tepat <InlineMath math="n" /> helaian</>,
   }}
   scene={{
@@ -33,28 +47,28 @@ Lukis kos termurah bagi setiap keperluan. **Dua bahagian mendatar ialah keperlua
     frame: {
       kind: "cartesian",
       x: { min: -10, max: 510 },
-      y: { min: -5, max: 210 },
+      y: { min: -5000, max: 210000 },
     },
     view: { kind: "fit", padding: 0.1 },
     objects: [
-      { id: "exact-low", kind: "function", appearance: "reference", formula: "0.5x", domain: { min: 160, max: 199 } },
-      { id: "exact-high", kind: "function", appearance: "reference", formula: "0.4x", domain: { min: 375, max: 499 } },
-      { id: "rise-low", kind: "function", appearance: "primary", formula: "0.5x", domain: { min: 1, max: 160 } },
-      { id: "flat-low", kind: "function", appearance: "answer", formula: "80", domain: { min: 160, max: 199 } },
-      { id: "rise-mid", kind: "function", appearance: "primary", formula: "0.4x", domain: { min: 200, max: 375 } },
-      { id: "flat-high", kind: "function", appearance: "answer", formula: "150", domain: { min: 375, max: 499 } },
+      { id: "exact-low", kind: "function", appearance: "reference", formula: "500x", domain: { min: 160, max: 199 } },
+      { id: "exact-high", kind: "function", appearance: "reference", formula: "400x", domain: { min: 375, max: 499 } },
+      { id: "rise-low", kind: "function", appearance: "primary", formula: "500x", domain: { min: 1, max: 160 } },
+      { id: "flat-low", kind: "function", appearance: "answer", formula: "80000", domain: { min: 160, max: 199 } },
+      { id: "rise-mid", kind: "function", appearance: "primary", formula: "400x", domain: { min: 200, max: 375 } },
+      { id: "flat-high", kind: "function", appearance: "answer", formula: "150000", domain: { min: 375, max: 499 } },
     ],
     labels: [
-      { key: "flat-low", objectId: "flat-low", at: { x: 180, y: 80 }, placement: "below" },
-      { key: "flat-high", objectId: "flat-high", at: { x: 437, y: 150 }, placement: "below" },
-      { key: "exact-high", objectId: "exact-high", at: { x: 499, y: 199.6 }, placement: "left" },
+      { key: "flat-low", objectId: "flat-low", at: { x: 180, y: 80000 }, placement: "below" },
+      { key: "flat-high", objectId: "flat-high", at: { x: 437, y: 150000 }, placement: "below" },
+      { key: "exact-high", objectId: "exact-high", at: { x: 499, y: 199600 }, placement: "left" },
     ],
   }}
 />
 
 Perhatikan <InlineMath math="n=160" /> dan <InlineMath math="n=375" />: pada dua nilai itu kos dengan helaian tambahan **betul-betul sama**, bukan lebih murah.
 
-# Pernyataan pertama
+## Pernyataan pertama
 
 Tempahan gabungan mempunyai lebih banyak helaian, jadi harga sehelainya tidak pernah lebih tinggi daripada harga mana-mana tempahan asal. Maksudnya, menggabungkan tempahan tidak pernah lebih mahal. Tetapi frasa **pasti lebih murah** gagal apabila gabungan itu masih dalam peringkat harga yang sama. Contohnya tempahan <InlineMath math="100" /> helai dan <InlineMath math="50" /> helai:
 
@@ -65,7 +79,7 @@ Tempahan gabungan mempunyai lebih banyak helaian, jadi harga sehelainya tidak pe
 
 Kosnya sama, jadi pernyataan ini **Salah**.
 
-# Pernyataan kedua
+## Pernyataan kedua
 
 Daripada jadual, helaian tambahan menjadikan kos **lebih kecil** tepat bagi <InlineMath math="n=161" /> hingga <InlineMath math="199" /> dan <InlineMath math="n=376" /> hingga <InlineMath math="499" />:
 
@@ -73,10 +87,12 @@ Daripada jadual, helaian tambahan menjadikan kos **lebih kecil** tepat bagi <Inl
 
 Jika kamu turut mengira <InlineMath math="n=160" /> dan <InlineMath math="n=375" />, kamu dapat <InlineMath math="165" />, sedangkan pada dua nilai itu kosnya cuma sama. Jika kamu terlupa sempadan <InlineMath math="200" /> helai, kamu dapat <InlineMath math="124" />. Bilangannya tepat <InlineMath math="163" />, jadi pernyataan ini **Betul**.
 
-# Pernyataan ketiga
+## Pernyataan ketiga
 
 Cari kos paling murah yang paling besar dalam setiap baris jadual. Baris pertama paling besar <InlineMath math="500\cdot160=80{,}000" />, baris kedua <InlineMath math="80{,}000" />, baris ketiga paling besar <InlineMath math="400\cdot375=150{,}000" />, dan baris keempat <InlineMath math="150{,}000" />. Jadi **kos paling murah tidak pernah melebihi <InlineMath math="\text{Rp}150{,}000" />**.
 
 Kos menempah tepat <InlineMath math="499" /> helai memang <InlineMath math="499\cdot400=199{,}600" />, tetapi itu bukan kos paling murah kerana <InlineMath math="500" /> helai hanya <InlineMath math="150{,}000" />. Pernyataan ini **Betul**.
 
-Jadi, jawapannya ialah Salah, Betul, Betul.
+# Jawapan
+
+**Pernyataan pertama salah, pernyataan kedua betul dan pernyataan ketiga betul**. Menggabungkan tempahan dalam peringkat harga yang sama tidak mengubah kos, helaian tambahan lebih murah bagi tepat <InlineMath math="163" /> nilai <InlineMath math="n" />, dan kos paling murah paling tinggi <InlineMath math="\text{Rp}150{,}000" />.

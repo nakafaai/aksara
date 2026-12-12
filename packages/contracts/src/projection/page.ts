@@ -19,6 +19,31 @@ export type PageKey = typeof PageKeySchema.Type;
 /** Minimum number of specific FAQs required on every marketing page. */
 export const MIN_MARKETING_FAQS = 5;
 
+/** Typed internal route destinations a marketing page's hero action resolves per locale. */
+export const MARKETING_TARGETS = [
+  "auth",
+  "chat",
+  "curricula",
+  "pricing",
+  "school",
+  "school-enter",
+  "school-new",
+  "school-pricing",
+  "security-policy",
+  "tryout",
+] as const;
+
+/** Schema of one typed Nakafa route destination for a marketing action. */
+export const MarketingTargetSchema = Schema.Literals(MARKETING_TARGETS);
+export type MarketingTarget = typeof MarketingTargetSchema.Type;
+
+/** The one primary action a marketing page's hero offers: its label and typed destination. */
+export const PageActionSchema = Schema.Struct({
+  label: Schema.Trimmed.check(Schema.isNonEmpty()),
+  target: MarketingTargetSchema,
+});
+export type PageAction = typeof PageActionSchema.Type;
+
 /** Audience funnel served by a marketing page's closing CTA and navigation context. */
 export const PageAudienceSchema = Schema.Literals(["consumer", "school"]);
 export type PageAudience = typeof PageAudienceSchema.Type;
@@ -34,8 +59,12 @@ export const PageFaqSchema = Schema.Struct({
 });
 export type PageFaq = typeof PageFaqSchema.Type;
 
-/** Checks that marketing pages supply audience, FAQ heading, and >= 5 FAQs while legal pages supply none. */
+/**
+ * Checks that marketing pages supply audience, hero action, FAQ heading, and
+ * >= 5 FAQs while legal pages supply none.
+ */
 function hasCoherentPagePresentation(input: {
+  readonly action?: PageAction | undefined;
   readonly audience?: PageAudience | undefined;
   readonly faqs?: readonly PageFaq[] | undefined;
   readonly faqTitle?: string | undefined;
@@ -43,6 +72,7 @@ function hasCoherentPagePresentation(input: {
 }) {
   if (input.presentation === "marketing") {
     return (
+      input.action !== undefined &&
       input.audience !== undefined &&
       input.faqTitle !== undefined &&
       input.faqs !== undefined &&
@@ -50,6 +80,7 @@ function hasCoherentPagePresentation(input: {
     );
   }
   return (
+    input.action === undefined &&
     input.audience === undefined &&
     input.faqTitle === undefined &&
     input.faqs === undefined
@@ -62,6 +93,7 @@ const PageFaqsSchema = Schema.Array(PageFaqSchema).pipe(
 
 /** Exact metadata consumed by human, agent, and sitemap page surfaces. */
 export const PageMetadataSchema = withPublicationDates({
+  action: Schema.optionalKey(PageActionSchema),
   audience: Schema.optionalKey(PageAudienceSchema),
   description: Schema.Trimmed.check(Schema.isNonEmpty()),
   faqs: Schema.optionalKey(PageFaqsSchema),
@@ -72,7 +104,7 @@ export const PageMetadataSchema = withPublicationDates({
   Schema.check(
     Schema.makeFilter(hasCoherentPagePresentation, {
       message:
-        "Expected marketing pages to declare audience, faqTitle, and at least 5 FAQs, and legal pages to omit them.",
+        "Expected marketing pages to declare action, audience, faqTitle, and at least 5 FAQs, and legal pages to omit them.",
     })
   )
 );
@@ -158,6 +190,14 @@ export function canonicalizePublicPageProjection(
   projection: PublicPageProjection
 ) {
   const metadata = {
+    ...(projection.metadata.action === undefined
+      ? {}
+      : {
+          action: {
+            label: projection.metadata.action.label,
+            target: projection.metadata.action.target,
+          },
+        }),
     ...(projection.metadata.audience === undefined
       ? {}
       : { audience: projection.metadata.audience }),

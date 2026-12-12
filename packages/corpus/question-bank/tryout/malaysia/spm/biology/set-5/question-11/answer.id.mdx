@@ -1,11 +1,28 @@
-# Hitung pengenceran tiap tabung, lalu bandingkan tabung terakhir yang menggumpal
+# Diketahui
 
-Tiap tabung mengencerkan serum separuh lagi, jadi bergeser **tiga tabung lebih jauh** berarti serum bisa diencerkan <InlineMath math="2^3" /> kali lagi dan tetap bekerja. Itu menunjukkan berapa banyak lagi antibodi yang dikandungnya.
+Serum diencerkan di sepanjang deretan tabung, dengan **tabung <InlineMath math="1" /> diencerkan <InlineMath math="10" /> kali dan tiap tabung berikutnya dua kali lebih encer** daripada tabung sebelumnya. Titer adalah pengenceran terbesar yang masih menggumpalkan bakteri. **Serum hari ke-<InlineMath math="2" /> menggumpalkan bakteri di tabung <InlineMath math="1" /> sampai <InlineMath math="6" />**, dan serum hari ke-<InlineMath math="16" /> di tabung <InlineMath math="1" /> sampai <InlineMath math="9" />.
 
-<MathContainer>
-<BlockMath math="\text{tabung }n: 10\times2^{\,n-1},\qquad \text{tabung }6: 10\times2^5=320,\qquad \text{tabung }9: 10\times2^8=2560" />
-<BlockMath math="\frac{2560}{320}=8" />
-</MathContainer>
+# Ditanyakan
+
+Pernyataan I sampai IV tentang titer antibodi pasien yang benar.
+
+# Penyelesaian
+
+Sirup yang kental masih terasa manis setelah ditambah banyak air, sedangkan sirup yang encer cepat menjadi hambar. **Makin banyak antibodi dalam serum, makin jauh serum bisa diencerkan** dan masih menggumpalkan bakteri.
+
+> Tiap tabung tambahan mengencerkan serum dua kali lagi, jadi serum yang masih bekerja tiga tabung lebih jauh memuat sekitar <InlineMath math="2^3=8" /> kali lebih banyak antibodi.
+
+## Menentukan pengenceran tiap tabung
+
+Tabung <InlineMath math="1" /> diencerkan <InlineMath math="10" /> kali dan **tiap tabung berikutnya menggandakan pengenceran**, jadi tabung <InlineMath math="n" /> memuat serum yang diencerkan <InlineMath math="10\times2^{n-1}" /> kali.
+
+<BlockMath math="\begin{aligned}
+\text{tabung }6&:\ 10\times2^5=320\\
+\text{tabung }9&:\ 10\times2^8=2560\\
+\text{perbandingan}&:\ \frac{2560}{320}=8
+\end{aligned}" />
+
+Grafik di bawah membandingkan titer kedua sampel. Lihat berapa kali lebih tinggi batang kedua.
 
 <Chart
   title={<>Titer Antibodi pada Dua Sampel</>}
@@ -18,15 +35,21 @@ Tiap tabung mengencerkan serum separuh lagi, jadi bergeser **tiga tabung lebih j
   description={<>Pada hari kedua serum masih menggumpalkan bakteri pada satu bagian dalam <InlineMath math="320" />. Pada hari keenam belas pada satu bagian dalam <InlineMath math="2560" />, delapan kali lebih encer.</>}
 />
 
-- I: tabung <InlineMath math="6" /> berisi serum yang diencerkan <InlineMath math="320" /> kali, jadi titernya satu bagian dalam <InlineMath math="320" />. Pernyataan I benar.
-- II: serum kedua tetap bekerja saat diencerkan <InlineMath math="8" /> kali lagi, jadi berisi sekitar <InlineMath math="8" /> kali lebih banyak antibodi. Pernyataan II benar.
-- III: antibodi naik selama sakit karena sel plasma pasien sendiri yang membuatnya, yaitu kekebalan **aktif**. Pernyataan III salah.
-- IV: antibodi punya dua sisi pengikat antigen. Terikat pada dua bakteri sekaligus, antibodi menautkan banyak bakteri menjadi gumpalan. Pernyataan IV benar.
+Serum hari ke-<InlineMath math="16" /> masih menggumpalkan bakteri saat delapan kali lebih encer, jadi **konsentrasi antibodi naik sekitar delapan kali** selama sistem imun pasien merespons.
 
-Jadi pernyataan I, II, dan IV benar.
+## Menilai tiap pernyataan
 
-# Mengapa pilihan lain salah
+- I benar. Tabung <InlineMath math="6" /> memuat serum yang diencerkan <InlineMath math="320" /> kali, jadi **titernya satu bagian dalam <InlineMath math="320" />**.
+- II benar. Serum kedua masih bekerja saat <InlineMath math="8" /> kali lebih encer, jadi memuat **sekitar delapan kali lebih banyak antibodi**.
+- III salah. Limfosit pasien sendiri yang membuat antibodi selama sakit, yaitu **kekebalan aktif**, bukan antibodi yang diterima.
+- IV benar. **Tiap antibodi punya dua sisi pengikat antigen**, jadi bisa mengikat dua bakteri sekaligus dan menautkan banyak bakteri menjadi gumpalan.
 
-- I dan IV saja menolak II, biasanya karena menganggap tiga tabung tambahan sebagai **tiga kali antibodi**, bukan <InlineMath math="2\times2\times2=8" /> kali.
+## Tempat hitungan pengenceran keliru
+
+- I dan IV saja menolak II, sering setelah menganggap tiga tabung tambahan sebagai **tiga kali lebih banyak antibodi**, bukan <InlineMath math="2\times2\times2=8" /> kali.
 - II dan III saja menolak titer dan **dua sisi pengikat**, lalu menyebut responsnya pasif.
-- I, II, dan III saja menerima III, **padahal sel pasien sendiri yang membuat antibodi itu**.
+- I, II dan III saja menerima III, **padahal sel pasien sendiri yang membuat antibodi**.
+
+# Jawaban
+
+Pernyataan **I, II dan IV benar**, karena titer naik dari satu bagian dalam <InlineMath math="320" /> menjadi satu bagian dalam <InlineMath math="2560" />, kenaikan delapan kali yang dibuat limfosit pasien sendiri, dan antibodi menggumpalkan bakteri lewat dua sisi pengikatnya.

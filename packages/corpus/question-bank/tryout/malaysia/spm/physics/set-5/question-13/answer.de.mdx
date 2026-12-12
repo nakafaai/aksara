@@ -1,6 +1,22 @@
-# Jedes Echo halbieren, dann die beiden Entfernungen vergleichen
+# Gegeben
 
-Das erste Echo ergibt <InlineMath math="3{,}0 \times 10^8 \times 120 \times 10^{-6} = 36" /> km für Hin- und Rückweg, das Flugzeug ist also <InlineMath math="18" /> km entfernt. Das zweite gibt <InlineMath math="15" /> km, **genauso halbiert**.
+- Das erste Echo kommt <InlineMath math="120\,\mu\text{s}" /> nach seinem Puls zurück, und genau <InlineMath math="10{,}0\text{ s}" /> später kommt ein Echo <InlineMath math="100\,\mu\text{s}" /> nach seinem Puls zurück.
+- Radiowellen breiten sich mit <InlineMath math="3{,}0\times10^8\text{ m s}^{-1}" /> aus, und das Flugzeug behält **dieselbe Geschwindigkeit**.
+- Ein späterer Puls wird <InlineMath math="40{,}0\text{ s}" /> nach dem zweiten Puls gesendet.
+
+# Gesucht
+
+Die Echozeit, die das Radar für den späteren Puls misst, und wie lange nach dem zweiten Puls das Flugzeug über die Station fliegt.
+
+# Lösung
+
+Ruf gegen eine Felswand und miss die Zeit bis zum Echo. Der Schall läuft **hin und zurück**, also ist die Wand nur halb so weit entfernt, wie der Schall in dieser Zeit läuft.
+
+> Eine Echozeit umfasst Hin- und Rückweg. Halbiere die Strecke, die die Welle in dieser Zeit läuft, um die Entfernung zu erhalten, und verdopple eine Entfernung wieder, um eine Echozeit zu erhalten.
+
+## Zwei Entfernungen aus zwei Echos
+
+Das Flussdiagramm halbiert jede Echostrecke und vergleicht dann die beiden Entfernungen über die <InlineMath math="10{,}0\text{ s}" /> zwischen den Pulsen.
 
 <Mermaid
   title={<>Zwei Echos, zwei Entfernungen</>}
@@ -13,14 +29,39 @@ Das erste Echo ergibt <InlineMath math="3{,}0 \times 10^8 \times 120 \times 10^{
   `}
 />
 
-Nach <InlineMath math="10{,}0" /> s ist das Flugzeug <InlineMath math="3{,}0" /> km näher, es nähert sich also mit <InlineMath math="3000 \div 10{,}0 = 300" /> m/s entlang der Linie zur Station.
+Beide Entfernungen werden **auf dieselbe Weise halbiert**, also ist ihre Differenz die wahre Strecke, die das Flugzeug in <InlineMath math="10{,}0\text{ s}" /> näher kommt.
 
-**Das spätere Echo**: In <InlineMath math="40{,}0" /> s kommt das Flugzeug weitere <InlineMath math="300 \times 40{,}0 = 12" /> km näher, es bleiben <InlineMath math="3{,}0" /> km. Der Puls muss **hin und zurück**, das Echo braucht also <InlineMath math="2 \times 3000 \div 3{,}0 \times 10^8 = 20" /> µs.
+<BlockMath math="\begin{aligned}
+d_1 &= \frac{ct_1}{2}=\frac{(3{,}0\times10^8)(120\times10^{-6})}{2}=18\,000\text{ m}\\
+d_2 &= \frac{(3{,}0\times10^8)(100\times10^{-6})}{2}=15\,000\text{ m}\\
+v &= \frac{18\,000-15\,000}{10{,}0}=300\text{ m s}^{-1}
+\end{aligned}" />
 
-**Über der Station**: Beim zweiten Puls ist das Flugzeug <InlineMath math="15" /> km entfernt, mit <InlineMath math="300" /> m/s erreicht es die Station also nach <InlineMath math="15\,000 \div 300 = 50" /> s, **zehn Sekunden nach** dem späteren Puls.
+## Echozeit für den späteren Puls
 
-# Warum die anderen Antworten falsch sind
+In weiteren <InlineMath math="40{,}0\text{ s}" /> kommt das Flugzeug noch <InlineMath math="12\,000\text{ m}" /> näher. Der neue Puls muss die verbleibende Strecke **hin und zurück** durchlaufen.
 
-- <InlineMath math="60\text{ s}" /> misst ab dem **ersten Puls**, als das Flugzeug <InlineMath math="18" /> km entfernt war.
+<BlockMath math="\begin{aligned}
+d_3 &= 15\,000-300(40{,}0)=3000\text{ m}\\
+t_3 &= \frac{2d_3}{c}=\frac{2(3000)}{3{,}0\times10^8}=2{,}0\times10^{-5}\text{ s}
+\end{aligned}" />
+
+Das Radar misst eine Echozeit von <InlineMath math="20\,\mu\text{s}" />.
+
+## Überflug über die Station
+
+Beim zweiten Puls ist das Flugzeug <InlineMath math="15\,000\text{ m}" /> entfernt und nähert sich mit **gleichbleibenden <InlineMath math="300\text{ m s}^{-1}" />**.
+
+<BlockMath math="t = \frac{15\,000}{300}=50\text{ s}" />
+
+Das Flugzeug fliegt <InlineMath math="50\text{ s}" /> nach dem zweiten Puls über die Station, also <InlineMath math="10\text{ s}" /> nach dem späteren Puls.
+
+## Antworten mit falschem Hin und Zurück oder falscher Uhr
+
+- <InlineMath math="60\text{ s}" /> misst ab dem **ersten Puls**, als das Flugzeug <InlineMath math="18\text{ km}" /> entfernt war.
 - <InlineMath math="10\,\mu\text{s}" /> rechnet für den späteren Puls **nur den Hinweg**.
-- <InlineMath math="40\,\mu\text{s}" /> zählt die <InlineMath math="40{,}0" /> s für das Echo ab dem **ersten Puls**.
+- <InlineMath math="40\,\mu\text{s}" /> zählt die <InlineMath math="40{,}0\text{ s}" /> ab dem **ersten Puls**, wodurch das Flugzeug noch <InlineMath math="6{,}0\text{ km}" /> entfernt ist.
+
+# Antwort
+
+Das Radar misst für den späteren Puls eine **Echozeit von <InlineMath math="20\,\mu\text{s}" />**, und das Flugzeug fliegt **<InlineMath math="50\text{ s}" /> nach dem zweiten Puls** über die Station.

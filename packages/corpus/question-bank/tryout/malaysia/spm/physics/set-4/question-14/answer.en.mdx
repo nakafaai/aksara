@@ -1,6 +1,20 @@
-# Turn the gap into a difference of travel times, then find the P wave's own time
+# Given
 
-Over a distance <InlineMath math="d" />, the S waves take <InlineMath math="d \div 4.5" /> and the P waves <InlineMath math="d \div 8.0" />. The gap is the **difference of the travel times**: <InlineMath math="d\left(\tfrac{1}{4.5} - \tfrac{1}{8.0}\right) = 20" />, so <InlineMath math="d = 206" /> km.
+An earthquake sends out P waves at <InlineMath math="8.0\text{ km s}^{-1}" /> and S waves at <InlineMath math="4.5\text{ km s}^{-1}" /> along the same straight path. **At a seismic station the S waves arrive <InlineMath math="20\text{ s}" /> after the P waves**. A tsunami from the same earthquake travels the same distance to the coast beside the station at <InlineMath math="200\text{ m s}^{-1}" />.
+
+# Asked
+
+The distance from the earthquake to the station, and how much warning the arrival of the P waves gives before the tsunami.
+
+# Solution
+
+Think of two runners starting a race together, one faster than the other. **The longer the course, the bigger the gap at the finish**, so the gap tells you how long the course was. A seismic station reads the gap between two kinds of wave in the same way.
+
+> The arrival gap is a difference of travel times, never a difference of speeds.
+
+## Distance from the arrival gap
+
+Each kilometre costs the S waves more time than the P waves. The flowchart below adds that extra time up over the whole distance. Read it from left to right.
 
 <Mermaid
   title={<>From the Arrival Gap to the Distance</>}
@@ -14,12 +28,31 @@ Over a distance <InlineMath math="d" />, the S waves take <InlineMath math="d \d
   `}
 />
 
-The P waves needed <InlineMath math="206 \div 8.0 = 25.7" /> s to arrive, so the earthquake happened <InlineMath math="25.7" /> s before the P waves reached the station.
+**The <InlineMath math="20\text{ s}" /> gap is the extra time per kilometre times the distance**:
 
-**Tsunami warning**: the tsunami needs <InlineMath math="206\,000 \div 200 = 1030" /> s from the earthquake. The P waves arrived <InlineMath math="25.7" /> s after the earthquake, so the warning is <InlineMath math="1030 - 25.7 = 1004" /> s, about <InlineMath math="16.7" /> minutes.
+<BlockMath math="\begin{aligned}
+d\left(\tfrac{1}{4.5}-\tfrac{1}{8.0}\right)&=20\\
+d&=\tfrac{20}{0.0972}=206\text{ km}
+\end{aligned}" />
 
-# Why the other options are wrong
+## Warning before the tsunami
 
-- <InlineMath math="70\text{ km}" /> multiplies the gap by the **difference of the speeds**, but the gap comes from the difference of the travel times.
-- <InlineMath math="16.4" /> minutes counts from the S waves, but the P waves arrive first and give the earlier warning.
-- <InlineMath math="17.2" /> minutes is the tsunami's whole travel time, but the warning only starts when the P waves arrive.
+The warning starts **when the P waves arrive**, not when the earthquake happens:
+
+<BlockMath math="\begin{aligned}
+t_P&=\tfrac{206}{8.0}=25.7\text{ s}\\
+t_T&=\tfrac{206\,000}{200}=1030\text{ s}\\
+\Delta t&=1030-25.7=1004\text{ s}
+\end{aligned}" />
+
+That is about <InlineMath math="16.7" /> minutes.
+
+## Answers that slip
+
+- <InlineMath math="70\text{ km}" /> multiplies the gap by the difference of the speeds, though **the gap comes from the difference of the travel times**.
+- <InlineMath math="16.4" /> minutes counts from the S waves, though the P waves arrive first and give the earlier warning.
+- <InlineMath math="17.2" /> minutes is the tsunami's whole travel time, though the warning only starts when the P waves arrive.
+
+# Answer
+
+**The station is about <InlineMath math="206\text{ km}" /> from the earthquake, and the P waves give about <InlineMath math="16.7" /> minutes of warning**.

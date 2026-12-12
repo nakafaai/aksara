@@ -1,0 +1,85 @@
+export const metadata = {
+  title: "Photons and Line Spectra",
+  description:
+    "Find photon energy from frequency and wavelength, work in electronvolts, count photons from a laser, and explain line spectra with energy levels.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Quantum Physics",
+};
+
+## Light in Packets
+
+Planck quantised only the oven walls. In <InlineMath math="1905" />, Einstein went further and proposed that light itself travels in discrete packets called **photons**. Each photon carries an energy fixed by its frequency <InlineMath math="f" />, or inversely by its wavelength <InlineMath math="\lambda" />:
+
+<BlockMath math="E = hf = \frac{hc}{\lambda}" />
+
+Here <InlineMath math="h" /> is the Planck constant and <InlineMath math="c" /> is the speed of light, <InlineMath math="3.00 \times 10^8\text{ m s}^{-1}" />. A photon has **no mass and no charge**, and it always travels at the speed of light. The idea explained results that waves could not, as the photoelectric effect will show.
+
+## Energy across the Spectrum
+
+Shorter wavelengths carry more energy per photon. Violet light packs almost twice the energy per photon of red light, and X ray photons carry thousands of times more. Photon energies are small, so physicists often use the **electronvolt**, where one electronvolt equals <InlineMath math="1.60 \times 10^{-19}\text{ J}" />.
+
+The energy per photon decides what light can do to matter. Radio photons carry too little energy to break chemical bonds, while ultraviolet photons can damage skin cells, which is why sunscreen matters on bright days.
+
+Move the wavelength slider below to read the photon energy in electronvolts.
+
+<MathVisual
+  title={<>Photon Energy against Wavelength</>}
+  description={
+    <>
+      Photon energy in <InlineMath math="\text{eV}" /> across visible and near
+      ultraviolet wavelengths, giving <InlineMath math="2.49\text{ eV}" /> for{" "}
+      <InlineMath math="500\text{ nm}" /> green light.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 300, max: 800 }, y: { min: 0, max: 5 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "w", min: 300, max: 800, value: 500, step: 10, label: "w" },
+    ],
+    objects: [
+      { id: "photon", kind: "function", appearance: "primary", formula: "6.63*3*100/(1.6*x)", domain: { min: 300, max: 800 } },
+      { id: "now", kind: "marker", x: "w", y: "6.63*3*100/(1.6*w)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "energy", formula: "6.63*3*100/(1.6*w)" },
+    ],
+  }}
+  labels={{
+    w: <>Wavelength <InlineMath math="\lambda" /> (<InlineMath math="\text{nm}" />)</>,
+    energy: <>Photon energy (<InlineMath math="\text{eV}" />)</>,
+  }}
+/>
+
+Green light at <InlineMath math="500\text{ nm}" /> carries about <InlineMath math="2.5\text{ eV}" /> per photon. The curve **falls steadily** with wavelength, since energy is inversely proportional to wavelength.
+
+## Counting Photons
+
+A light beam carries a huge number of photons. Its power equals the energy of one photon times the number of photons per second. A <InlineMath math="1.0\text{ mW}" /> laser pointer emitting red light at <InlineMath math="650\text{ nm}" /> sends out:
+
+<MathContainer>
+<BlockMath math="E = \frac{(6.63 \times 10^{-34})(3.00 \times 10^8)}{6.50 \times 10^{-7}} = 3.06 \times 10^{-19}\text{ J}" />
+<BlockMath math="N = \frac{1.0 \times 10^{-3}}{3.06 \times 10^{-19}} = 3.27 \times 10^{15}\text{ photons per second}" />
+</MathContainer>
+
+So many photons arrive each second that light **looks continuous** to our eyes, even though it is made of separate packets.
+
+## Atoms and Line Spectra
+
+Light from a hot solid gives a **continuous spectrum**, but light from a glowing gas gives only a few bright lines. Dark absorption lines appear when a cooler gas absorbs the same wavelengths from light passing through it. Each element has its own pattern of lines, a fingerprint that astronomers use to find out what distant stars are made of.
+
+### Energy Levels
+
+Electrons in an atom can only have certain **fixed energies**, called energy levels. In hydrogen the levels are <InlineMath math="E_n = -13.6/n^2" /> electronvolts. An electron can jump up a level by absorbing exactly the right energy, and it falls back by emitting it. The lowest level is the ground state, and an electron there needs <InlineMath math="13.6\text{ eV}" /> to escape completely.
+
+### Emission Lines
+
+When an electron drops from one level to a lower one, it emits **one photon** whose energy equals the gap between the levels:
+
+<BlockMath math="hf = E_{\text{upper}} - E_{\text{lower}}" />
+
+In hydrogen, the drop from level 3 to level 2 releases <InlineMath math="1.89\text{ eV}" />, which gives the red line at <InlineMath math="656\text{ nm}" />. Because the gaps are fixed, the lines appear at **exact wavelengths** instead of as a continuous blur.
+
+> Line spectra are direct evidence that both light and atomic energy come in fixed amounts.

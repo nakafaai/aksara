@@ -1,8 +1,32 @@
-# Treat the muscle as a mixture of two fibre types
+# Given
 
-Each fibre type keeps its own share of force, so the whole muscle keeps a **weighted average** of <InlineMath math="95\%" /> and <InlineMath math="20\%" />, weighted by how many fibres of each type it has. Let <InlineMath math="s" /> be the share of slow fibres.
+After <InlineMath math="2" /> minutes of repeated contractions, **single slow fibres keep <InlineMath math="95\%" /> of their starting force and single fast fibres keep <InlineMath math="20\%" />**. Both types give the same force per fibre at the start. **A thigh muscle sample from athlete Z keeps <InlineMath math="65\%" />** of its starting force after the same test.
 
-<BlockMath math="0.95s+0.20(1-s)=0.65\ \Rightarrow\ 0.75s=0.45\ \Rightarrow\ s=0.60" />
+# Asked
+
+What share of the fibres in the sample from Z are slow fibres.
+
+# Solution
+
+Mix a jug of juice from two cartons, one sweet and one sour, and the taste lands somewhere between them, closer to whichever carton you used more of. **A muscle keeps a force between <InlineMath math="20\%" /> and <InlineMath math="95\%" />**, set by its mix of fibres.
+
+> The force kept by the whole muscle is the average of <InlineMath math="95\%" /> and <InlineMath math="20\%" />, weighted by the share of each fibre type.
+
+## Why the two fibre types tire differently
+
+Slow fibres are rich in mitochondria, myoglobin and capillaries, so **they keep aerobic respiration going** for minutes. Fast fibres rely mostly on anaerobic respiration and tire as lactic acid builds up.
+
+## Solving for the share of slow fibres
+
+Let <InlineMath math="s" /> be the share of slow fibres, so **the fast fibres make up <InlineMath math="1-s" />**.
+
+<BlockMath math="\begin{aligned}
+0.95s+0.20(1-s)&=0.65\\
+0.75s&=0.45\\
+s&=0.60
+\end{aligned}" />
+
+The chart below shows the force kept for every share of slow fibres from none to all. Find where the line reaches <InlineMath math="65\%" />.
 
 <Chart
   title={<>Force Kept After Repeated Contractions</>}
@@ -14,10 +38,14 @@ Each fibre type keeps its own share of force, so the whole muscle keeps a **weig
   description={<>Force kept rises in a straight line from <InlineMath math="20\%" /> with no slow fibres to <InlineMath math="95\%" /> with only slow fibres. A muscle keeping <InlineMath math="65\%" /> sits at <InlineMath math="60\%" /> slow fibres.</>}
 />
 
-Z's sample is <InlineMath math="60\%" /> slow fibres. The fatigue resistance comes from the slow fibres' mitochondria, myoglobin and capillaries, which keep **aerobic respiration** going, while fast fibres run down as lactic acid builds up.
+The line climbs <InlineMath math="7.5" /> points for every <InlineMath math="10\%" /> more slow fibres, and **it reaches <InlineMath math="65\%" /> at <InlineMath math="60\%" /> slow fibres**.
 
-# Why the other options are wrong
+## Where the mixture is misread
 
 - <InlineMath math="65\%" /> takes the force kept as the share of slow fibres, forgetting that the **fast fibres still keep <InlineMath math="20\%" />**.
 - <InlineMath math="68\%" /> divides <InlineMath math="65" /> by <InlineMath math="95" />, as if the fast fibres **gave no force at all**.
 - <InlineMath math="40\%" /> is the share of **fast fibres**, the right working with the two types swapped.
+
+# Answer
+
+The sample from Z is **<InlineMath math="60\%" /> slow fibres**, because that mix of slow and fast fibres keeps exactly <InlineMath math="65\%" /> of the starting force.

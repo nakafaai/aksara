@@ -1,6 +1,27 @@
-# Put the sample on the same footing as the living value, then count halvings
+# Given
 
-Remove the background first: <InlineMath math="16 - 1.0 = 15" /> counts per minute. The living value is **per gram**, so divide by the mass: <InlineMath math="15 \div 4.0 = 3.75" /> counts per minute per gram.
+Carbon from living wood gives <InlineMath math="15" /> counts per minute **for each gram**, after the background is taken away. A <InlineMath math="4.0\text{ g}" /> sample from an ancient campfire gives <InlineMath math="16" /> counts per minute, with **a background of <InlineMath math="1.0" /> count per minute** in the same counter. A <InlineMath math="4.0\text{ g}" /> sample from an older campfire gives <InlineMath math="4.75" /> counts per minute. The half-life of carbon-14 is <InlineMath math="5730\text{ years}" />.
+
+# Asked
+
+The age of the first campfire, and how many years earlier the second one was lit.
+
+# Solution
+
+Compare two jars of sweets only after you take out the wrapper weight and **count the same amount from each**. A radioactive count works the same way: subtract the counter's own background and compare per gram, and only then does the fraction left tell you the number of halvings.
+
+> Remove the background count before comparing activities, and compare them per gram. Each half-life halves the activity that is left.
+
+## The first campfire
+
+Remove the background, then put the sample **on the same per gram footing** as living wood:
+
+<BlockMath math="\begin{aligned}
+A_1 &= \frac{16-1.0}{4.0}=3.75\text{ counts min}^{-1}\text{ g}^{-1}\\
+\frac{A_1}{A_0} &= \frac{3.75}{15}=\frac14=\left(\tfrac12\right)^2
+\end{aligned}" />
+
+The flowchart below runs the same steps for the first fire. Follow it from the raw count to the age.
 
 <Mermaid
   title={<>Correct, Scale per Gram, Then Count Halvings</>}
@@ -14,12 +35,25 @@ Remove the background first: <InlineMath math="16 - 1.0 = 15" /> counts per minu
   `}
 />
 
-The sample keeps <InlineMath math="3.75 \div 15 = \tfrac{1}{4}" /> of the living activity, which is two halvings. The campfire is <InlineMath math="2 \times 5730 = 11\,460" /> years old.
+A quarter means **two halvings**, so the first fire is <InlineMath math="2\times5730=11\,460" /> years old.
 
-**The second fire**: <InlineMath math="4.75 - 1.0 = 3.75" /> counts per minute over <InlineMath math="4.0" /> g is <InlineMath math="0.94" /> per gram, a sixteenth of the living value: four half-lives, <InlineMath math="22\,920" /> years. It was lit <InlineMath math="22\,920 - 11\,460 = 11\,460" /> years before the first fire.
+## The second campfire
 
-# Why the other options are wrong
+The same steps for the second sample give a much smaller fraction, so **more halvings have passed**:
 
-- About <InlineMath math="10\,900" /> years forgets to remove the **background**, which matters more and more as the count gets smaller.
+<BlockMath math="\begin{aligned}
+A_2 &= \frac{4.75-1.0}{4.0}=0.9375\text{ counts min}^{-1}\text{ g}^{-1}\\
+\frac{A_2}{A_0} &= \frac{0.9375}{15}=\frac1{16}=\left(\tfrac12\right)^4\\
+t_2 &= 4\times5730=22\,920\text{ years}\\
+t_2-t_1 &= 22\,920-11\,460=11\,460\text{ years}
+\end{aligned}" />
+
+## Answers that skip a step
+
+- About <InlineMath math="10\,900" /> years forgets to remove **the background**, which matters more and more as the count gets smaller.
 - About <InlineMath math="22\,900" /> years counts four half-lives for a quarter, but a quarter is two halvings.
 - About <InlineMath math="22\,920" /> years earlier is the second fire's whole age, not how much older it is than the first.
+
+# Answer
+
+The first campfire is **about <InlineMath math="11\,460" /> years old, and the second was lit about <InlineMath math="11\,460" /> years earlier**.

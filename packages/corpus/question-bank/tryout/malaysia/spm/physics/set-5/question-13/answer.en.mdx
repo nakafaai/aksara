@@ -1,6 +1,22 @@
-# Halve each echo, then compare the two distances
+# Given
 
-The first echo travels <InlineMath math="3.0 \times 10^8 \times 120 \times 10^{-6} = 36" /> km out and back, so the aircraft is <InlineMath math="18" /> km away. The second gives <InlineMath math="15" /> km, **halved the same way**.
+- The first echo returns <InlineMath math="120\,\mu\text{s}" /> after its pulse, and exactly <InlineMath math="10.0\text{ s}" /> later an echo returns <InlineMath math="100\,\mu\text{s}" /> after its pulse.
+- Radio waves travel at <InlineMath math="3.0\times10^8\text{ m s}^{-1}" />, and the aircraft keeps the **same velocity**.
+- A later pulse is sent <InlineMath math="40.0\text{ s}" /> after the second pulse.
+
+# Asked
+
+The echo time the radar records for the later pulse, and how long after the second pulse the aircraft passes over the station.
+
+# Solution
+
+Shout at a cliff and count the time until the echo. The sound goes **there and back**, so the cliff is only half as far away as the sound travels in that time.
+
+> An echo time covers the trip out and back. Halve the distance the wave travels in that time to get the range, and double a range again to get an echo time.
+
+## Two ranges from two echoes
+
+The flowchart halves each echo distance and then compares the two ranges over the <InlineMath math="10.0\text{ s}" /> between the pulses.
 
 <Mermaid
   title={<>Two Echoes, Two Distances</>}
@@ -13,14 +29,39 @@ The first echo travels <InlineMath math="3.0 \times 10^8 \times 120 \times 10^{-
   `}
 />
 
-The aircraft is <InlineMath math="3.0" /> km closer after <InlineMath math="10.0" /> s, so it approaches at <InlineMath math="3000 \div 10.0 = 300" /> m/s along the line to the station.
+Both ranges are **halved the same way**, so their difference is the true distance the aircraft closed in <InlineMath math="10.0\text{ s}" />.
 
-**The later echo**: in <InlineMath math="40.0" /> s the aircraft closes another <InlineMath math="300 \times 40.0 = 12" /> km, leaving <InlineMath math="3.0" /> km. The pulse must go **out and back**, so the echo takes <InlineMath math="2 \times 3000 \div 3.0 \times 10^8 = 20" /> µs.
+<BlockMath math="\begin{aligned}
+d_1 &= \frac{ct_1}{2}=\frac{(3.0\times10^8)(120\times10^{-6})}{2}=18\,000\text{ m}\\
+d_2 &= \frac{(3.0\times10^8)(100\times10^{-6})}{2}=15\,000\text{ m}\\
+v &= \frac{18\,000-15\,000}{10.0}=300\text{ m s}^{-1}
+\end{aligned}" />
 
-**Overhead**: at the second pulse the aircraft is <InlineMath math="15" /> km away, so at <InlineMath math="300" /> m/s it reaches the station after <InlineMath math="15\,000 \div 300 = 50" /> s, **ten seconds after** the later pulse.
+## Echo time for the later pulse
 
-# Why the other options are wrong
+In <InlineMath math="40.0\text{ s}" /> more the aircraft closes another <InlineMath math="12\,000\text{ m}" />. The new pulse must travel **out and back** across the distance that is left.
 
-- <InlineMath math="60\text{ s}" /> measures from the **first pulse**, when the aircraft was <InlineMath math="18" /> km away.
+<BlockMath math="\begin{aligned}
+d_3 &= 15\,000-300(40.0)=3000\text{ m}\\
+t_3 &= \frac{2d_3}{c}=\frac{2(3000)}{3.0\times10^8}=2.0\times10^{-5}\text{ s}
+\end{aligned}" />
+
+The radar records an echo time of <InlineMath math="20\,\mu\text{s}" />.
+
+## Passing over the station
+
+At the second pulse the aircraft is <InlineMath math="15\,000\text{ m}" /> away and closes at a **steady <InlineMath math="300\text{ m s}^{-1}" />**.
+
+<BlockMath math="t = \frac{15\,000}{300}=50\text{ s}" />
+
+The aircraft passes overhead <InlineMath math="50\text{ s}" /> after the second pulse, which is <InlineMath math="10\text{ s}" /> after the later pulse.
+
+## Choices that miscount the round trip or the clock
+
+- <InlineMath math="60\text{ s}" /> measures from the **first pulse**, when the aircraft was <InlineMath math="18\text{ km}" /> away.
 - <InlineMath math="10\,\mu\text{s}" /> times the later pulse **one way only**.
-- <InlineMath math="40\,\mu\text{s}" /> counts the <InlineMath math="40.0" /> s from the **first pulse** for the echo.
+- <InlineMath math="40\,\mu\text{s}" /> counts the <InlineMath math="40.0\text{ s}" /> from the **first pulse**, which leaves the aircraft <InlineMath math="6.0\text{ km}" /> away.
+
+# Answer
+
+The radar records an **echo time of <InlineMath math="20\,\mu\text{s}" />** for the later pulse, and the aircraft passes over the station **<InlineMath math="50\text{ s}" /> after the second pulse**.

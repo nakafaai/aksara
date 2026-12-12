@@ -1,0 +1,108 @@
+export const metadata = {
+  title: "Prinsip Pascal dan Hidraulik",
+  description:
+    "Nyatakan prinsip Pascal, gandakan daya dengan jek hidraulik, tunjukkan kerja kekal pada kedua-dua omboh, dan ikuti brek hidraulik dari pedal ke roda.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Tekanan",
+};
+
+## Tekanan yang Dipindahkan
+
+Picit botol plastik tertutup berisi air yang mempunyai lubang kecil di sekelilingnya. Air memancut keluar dari semua lubang serentak. **Prinsip Pascal** menyatakan bahawa tekanan yang dikenakan pada bendalir dalam ruang tertutup dipindahkan **sama rata ke semua arah** ke seluruh bahagian bendalir dan dinding bekasnya.
+
+Prinsip ini paling berkesan bagi cecair, kerana cecair hampir **tidak boleh dimampatkan**. Gas akan mengecut kepada isi padu yang lebih kecil, jadi kurang tolakan yang sampai ke sisi yang lain.
+
+Dua picagari yang disambung dengan tiub berisi air menunjukkan prinsip ini di atas meja. Menolak pelocok yang kecil menggerakkan pelocok yang besar keluar dengan **daya lebih besar** tetapi sesaran yang lebih kecil.
+
+## Menggandakan Daya
+
+**Sistem hidraulik** menyambung omboh kecil dan omboh besar dengan paip berisi minyak. Daya kecil pada omboh kecil menghasilkan tekanan dalam minyak, dan tekanan yang sama bertindak pada omboh besar:
+
+<BlockMath math="\frac{F_1}{A_1} = \frac{F_2}{A_2}" />
+
+Daya output bertambah mengikut luas omboh besar. Ubah luas itu di bawah dan ikuti daya outputnya.
+
+<MathVisual
+  title={<>Daya Output Jek Hidraulik melawan Luas Omboh Besar</>}
+  description={
+    <>
+      Dengan input <InlineMath math="50\text{ N}" /> pada omboh kecil{" "}
+      <InlineMath math="20\text{ cm}^2" />, omboh besar{" "}
+      <InlineMath math="1000\text{ cm}^2" /> menghasilkan{" "}
+      <InlineMath math="2500\text{ N}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 1000 }, y: { min: 0, max: 2700 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "q", min: 20, max: 1000, value: 1000, step: 20, label: "q" },
+    ],
+    objects: [
+      { id: "output", kind: "function", appearance: "primary", formula: "50x/20", domain: { min: 0, max: 1000 } },
+      { id: "now", kind: "marker", x: "q", y: "50q/20", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "force", formula: "50q/20" },
+    ],
+  }}
+  labels={{
+    q: <>Luas omboh besar <InlineMath math="A_2" /> dalam <InlineMath math="\text{cm}^2" /></>,
+    force: <>Daya output <InlineMath math="F_2" /> dalam <InlineMath math="\text{N}" /></>,
+  }}
+/>
+
+Dengan <InlineMath math="50\text{ N}" /> pada omboh <InlineMath math="20\text{ cm}^2" />, omboh <InlineMath math="1000\text{ cm}^2" /> menolak dengan <InlineMath math="2500\text{ N}" />. **Nisbah luas** sebanyak lima puluh juga menjadi nisbah daya.
+
+## Kerja Tetap Diabadikan
+
+Jek hidraulik **menggandakan daya, bukan tenaga**. Minyak yang ditolak keluar dari silinder kecil mengisi silinder besar, jadi isi padunya sama:
+
+<BlockMath math="A_1 d_1 = A_2 d_2" />
+
+Kamu perlu menolak omboh kecil jauh ke bawah, manakala omboh besar hanya naik sedikit.
+
+> Tekanan minyak yang sama dalam kedua-dua silinder menggandakan daya mengikut nisbah luas dan membahagikan jarak gerakan dengan faktor yang sama.
+
+<HydraulicJackLab
+  title={<>Mengangkat Beban Berat dengan Jek Hidraulik</>}
+  description={
+    <>
+      Omboh kecil <InlineMath math="0.0020\text{ m}^2" /> dan omboh besar{" "}
+      <InlineMath math="0.10\text{ m}^2" /> dengan daya{" "}
+      <InlineMath math="150\text{ N}" /> menolak omboh kecil sejauh{" "}
+      <InlineMath math="20\text{ cm}" />.
+    </>
+  }
+  labels={{
+    force: <>Daya pada omboh kecil</>,
+    forceName: "Daya pada omboh kecil",
+    lifted: <>Daya pada omboh besar</>,
+    mass: <>Jisim yang diangkat</>,
+    pressure: <>Tekanan dalam minyak</>,
+    rise: <>Omboh besar naik</>,
+    viewLabel: "Jek hidraulik dengan dua silinder minyak",
+  }}
+  force={150}
+  largeArea={0.1}
+  smallArea={0.002}
+  stroke={20}
+/>
+
+Oleh sebab luas omboh besar <InlineMath math="50" /> kali ganda, daya <InlineMath math="150\text{ N}" /> menjadi <InlineMath math="7500\text{ N}" />. Lejang <InlineMath math="20\text{ cm}" /> hanya mengangkat beban <InlineMath math="0.40\text{ cm}" />, jadi **kerja** pada kedua-dua omboh adalah sama. Tekanan dalam minyak kira-kira <InlineMath math="75{,}000\text{ Pa}" />, sama di bawah kedua-dua omboh.
+
+## Hidraulik dalam Kehidupan
+
+**Mesin hidraulik** ada di mana-mana. Prinsip yang sama menggerakkan pengangkat kereta, lengan jentera pengorek, kerusi doktor gigi dan kawalan pesawat. Pengangkat bengkel dengan omboh kecil <InlineMath math="4\text{ cm}^2" /> dan omboh besar <InlineMath math="200\text{ cm}^2" /> mengangkat kereta <InlineMath math="12{,}000\text{ N}" /> dengan hanya <InlineMath math="240\text{ N}" />.
+
+Minyak digunakan dan bukan air kerana minyak tidak menyebabkan silinder berkarat dan turut melincirkan omboh. Mesin tekan hidraulik menggunakan prinsip yang sama untuk meleperkan bangkai kereta atau memampatkan kapas menjadi bandela.
+
+### Brek Hidraulik
+
+Menekan pedal brek menolak omboh ke dalam **silinder induk**. Minyak brek memindahkan tekanan kepada omboh yang lebih lebar di setiap roda, lalu omboh itu menekan pad brek pada cakera dengan daya yang jauh lebih besar. Setiap roda menerima tekanan yang sama, jadi kereta berhenti dengan seimbang. Kaki pemandu hanya perlu menekan dengan ringan untuk menghentikan kereta yang berat.
+
+### Udara dalam Paip Brek
+
+Jika gelembung udara masuk ke dalam paip brek, pedal terasa lembik. Udara **termampat** dan tidak memindahkan tekanan, jadi mekanik membuang angin brek untuk mengeluarkan setiap gelembung. Minyak brek juga perlu ditukar secara berkala, kerana minyak lama menyerap air yang boleh mendidih menjadi gelembung wap apabila brek panas.

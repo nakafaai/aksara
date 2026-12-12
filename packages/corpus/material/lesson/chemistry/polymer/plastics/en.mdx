@@ -1,0 +1,78 @@
+export const metadata = {
+  title: "Plastics and the Environment",
+  description:
+    "Relate chain length and cross links to thermoplastics, thermosets, and elastomers, weigh landfill and incineration, and compare recycling with biodegradable polymers.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Polymer",
+};
+
+## Long Tangled Chains
+
+Real synthetic chains contain thousands of repeating units, stretching far beyond the size of ordinary small molecules. Each ethene repeating unit contributes about <InlineMath math="0.255\text{ nm}" /> along a fully extended **polyethene chain**. Adjust the unit count below to watch molecular scale turn into micrometre scale.
+
+<MathVisual
+  title={<>Length of a Polyethene Chain against Number of Units</>}
+  description={
+    <>
+      The chain length is <InlineMath math="0.255n" /> nanometres. A chain of{" "}
+      <InlineMath math="10\,000" /> units is about <InlineMath math="2550\text{ nm}" />{" "}
+      long, which is <InlineMath math="2.55\ \mu\text{m}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 20000 }, y: { min: 0, max: 5200 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "c", min: 1000, max: 20000, value: 10000, step: 500, label: "c" },
+    ],
+    objects: [
+      { id: "chain", kind: "function", appearance: "primary", formula: "0.255x", domain: { min: 0, max: 20000 } },
+      { id: "now", kind: "marker", x: "c", y: "0.255c", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "length", formula: "0.255c" },
+    ],
+  }}
+  labels={{
+    c: <>Number of ethene units</>,
+    length: <>Chain length (<InlineMath math="\text{nm}" />)</>,
+  }}
+/>
+
+At <InlineMath math="20\,000" /> repeating units, one single polyethene molecule exceeds <InlineMath math="5\ \mu\text{m}" />, comparable in length to a living bacterium. Long, tangled chains interlock tightly, explaining why high-density polyethene feels tough and resists tearing.
+
+Branching changes how closely chains pack. Low density polyethene has many side branches that keep its chains apart, so it is soft and flexible, while high density polyethene has straight chains that pack tightly into **a stiffer, stronger plastic**.
+
+## Three Kinds of Plastic
+
+What heat does to a plastic depends on **the links between its chains**. Chains held only by weak intermolecular forces can slide apart, while chains joined by covalent cross links cannot.
+
+### Thermoplastics
+
+Polyethene, PVC, and PET have long chains with **no cross links**. They soften when heated and harden again on cooling, so they can be melted and moulded many times.
+
+### Thermosets
+
+Melamine and epoxy resin set into **a rigid network** of many cross links the first time they are heated. Further heating cannot make the chains slide, so a thermoset chars instead of melting, which suits pan handles and electrical sockets.
+
+Vulcanised rubber sits in between, an elastomer with **only a few cross links**. Its coiled chains straighten when stretched, and the cross links pull them back once the force stops. Tyres, rubber bands, and door seals all depend on this quick elastic recovery.
+
+## Plastic Waste
+
+Because most synthetic polymers are **non-biodegradable** and burning PVC releases toxic hydrogen chloride gas, reducing, reusing, and recycling plastics remains essential alongside smart material design.
+
+Microorganisms cannot digest these chains, so **plastic in landfill can last for centuries**. Sunlight and waves only crack floating plastic into microplastics, fragments smaller than <InlineMath math="5\text{ mm}" /> that fish and seabirds swallow.
+
+Burning plastic recovers energy but releases carbon dioxide, and incomplete burning adds toxic carbon monoxide and soot.
+
+## Recycling and Biopolymers
+
+Only thermoplastics can be **melted and reshaped**, so sorted PET bottles are washed, shredded, and spun into polyester fibre for fleece clothing. Thermosets cannot be remelted and are usually ground up as filler.
+
+A number from <InlineMath math="1" /> to <InlineMath math="7" /> inside the recycling triangle tells sorters which polymer an item is made of, and PET always carries number <InlineMath math="1" />.
+
+Biodegradable polymers such as polylactic acid, PLA, are made from corn starch or sugar cane. In industrial composting, microorganisms break PLA down into carbon dioxide and water within months.
+
+> Cross links decide what heat does to a plastic: without them the chains slide and melt, and with many of them the plastic chars instead.

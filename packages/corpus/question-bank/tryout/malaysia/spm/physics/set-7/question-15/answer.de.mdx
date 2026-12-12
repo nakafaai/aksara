@@ -1,10 +1,36 @@
-# Zwei gegenläufige Wellen
+# Gegeben
 
-Die UKW-Wellenlänge ist <InlineMath math="3{,}0\times10^{8}/1{,}0\times10^{8}=3{,}0\text{ m}" />. Direkte und reflektierte Welle laufen entlang der Straße gegeneinander und bilden ein stehendes Muster, und **benachbarte Schwundstellen eines stehenden Musters liegen eine halbe Wellenlänge auseinander, <InlineMath math="1{,}5\text{ m}" />**. Ein Abstand von ganzen <InlineMath math="3{,}0\text{ m}" /> hebt die Grenzgeschwindigkeit auf <InlineMath math="12\text{ m s}^{-1}" />, und <InlineMath math="0{,}75\text{ m}" /> ist der Weg von einer Schwundstelle zum starken Signal daneben, nicht zur nächsten Schwundstelle.
+Ein UKW-Sender mit <InlineMath math="100\text{ MHz}" /> sendet weit hinter einem Auto, und Wellen von einem Gebäude vorn treffen auf die direkten. Entlang der Straße **liegen die Schwundstellen eine halbe Wellenlänge auseinander**, und **das Auto wartet genau in einer Schwundstelle**. Dann fährt es aus dem Stand mit <InlineMath math="1{,}6\text{ m s}^{-2}" /> an, und das Radio glättet Schwund, der öfter als <InlineMath math="4" />-mal pro Sekunde kommt. Radiowellen laufen mit <InlineMath math="3{,}0\times10^{8}\text{ m s}^{-1}" />.
 
-# Wann der Schwund zum Rauschen wird
+# Gesucht
 
-Ein Auto mit der Geschwindigkeit <InlineMath math="v" /> fährt pro Sekunde durch <InlineMath math="v/1{,}5" /> Schwundstellen. **Das Radio verschmiert, sobald diese Rate <InlineMath math="4" /> pro Sekunde übersteigt**, also bei <InlineMath math="v=4\times1{,}5=6{,}0\text{ m s}^{-1}" />.
+Der Abstand der Schwundstellen, die Geschwindigkeit, ab der der Schwund zu gleichmäßigem Rauschen verschmiert, und die Zahl der einzeln hörbaren Schwundstellen nach dem Anfahren.
+
+# Lösung
+
+Geh an einer Reihe Laternen vorbei, und du zählst jede einzeln. Lauf an ihnen vorbei, und sie huschen vorüber, und im schnellen Auto **siehst du gar keine einzelnen Laternen mehr**. Die Schwundstellen auf der Straße sind die Laternen des Radios.
+
+> Gegenläufige Wellen bilden ein stehendes Muster mit Schwundstellen im Abstand einer halben Wellenlänge, und ein bewegter Empfänger trifft sie mit der Rate Geschwindigkeit durch Abstand.
+
+## Abstand der Schwundstellen
+
+Direkte und reflektierte Welle laufen entlang der Straße gegeneinander, also **liegen benachbarte Schwundstellen eine halbe Wellenlänge auseinander**.
+
+<BlockMath math="\begin{aligned}
+\lambda&=\frac{c}{f}=\frac{3{,}0\times10^{8}}{1{,}0\times10^{8}}=3{,}0\text{ m}\\
+d&=\frac{\lambda}{2}=1{,}5\text{ m}
+\end{aligned}" />
+
+## Wann der Schwund zum Rauschen wird
+
+Ein Auto mit der Geschwindigkeit <InlineMath math="v" /> passiert alle <InlineMath math="1{,}5\text{ m}" /> eine Schwundstelle, und **das Radio verschmiert, sobald es mehr als <InlineMath math="4" /> pro Sekunde sind**.
+
+<BlockMath math="\begin{aligned}
+\frac{v}{1{,}5}&=4\\
+v&=4\times1{,}5=6{,}0\text{ m s}^{-1}
+\end{aligned}" />
+
+Das Diagramm unten zeigt die Schwundrate beim Anfahren neben der Grenze von <InlineMath math="4" /> pro Sekunde. Such den Moment, in dem sich die beiden Linien treffen.
 
 <Chart
   title={<>Schwundrate beim Anfahren</>}
@@ -17,11 +43,26 @@ Ein Auto mit der Geschwindigkeit <InlineMath math="v" /> fährt pro Sekunde durc
   valueLabel="Schwund pro Sekunde"
 />
 
-# Hörbare Schwundstellen bis zum Rauschen
+Die Rate steigt gleichmäßig und erreicht die Grenze nach <InlineMath math="3{,}75\text{ s}" />, **wenn das Auto <InlineMath math="6{,}0\text{ m s}^{-1}" /> fährt**, also sind nur die Schwundstellen davor einzeln hörbar.
 
-Mit <InlineMath math="1{,}6\text{ m s}^{-2}" /> braucht das Auto <InlineMath math="3{,}75\text{ s}" /> bis <InlineMath math="6{,}0\text{ m s}^{-1}" /> und legt dabei <InlineMath math="\tfrac12\times1{,}6\times3{,}75^2=11{,}25\text{ m}" /> zurück. Es stand anfangs in einer Schwundstelle, also **hört man nach dem Anfahren die Stellen bei <InlineMath math="1{,}5" />, <InlineMath math="3{,}0" /> und so weiter bis <InlineMath math="10{,}5\text{ m}" />**, sieben Stück. Wer die Endgeschwindigkeit für die ganzen <InlineMath math="3{,}75\text{ s}" /> nimmt, kommt auf <InlineMath math="22{,}5\text{ m}" /> und fünfzehn.
+## Hörbare Schwundstellen bis zum Verschmieren
+
+Das Auto beschleunigt aus dem Stand, also bestimm die Strecke bis <InlineMath math="6{,}0\text{ m s}^{-1}" /> aus **seiner gleichmäßigen Beschleunigung**, nicht aus der Endgeschwindigkeit.
 
 <BlockMath math="\begin{aligned}
-\lambda&=\frac{3{,}0\times10^{8}}{1{,}0\times10^{8}}=3{,}0\text{ m},\quad d=\frac{\lambda}{2}=1{,}5\text{ m},\quad v=4\times1{,}5=6{,}0\text{ m s}^{-1}\\
-t&=\frac{6{,}0}{1{,}6}=3{,}75\text{ s},\quad s=\tfrac12\times1{,}6\times3{,}75^2=11{,}25\text{ m},\quad \frac{11{,}25}{1{,}5}=7{,}5\ \Rightarrow\ 7
+t&=\frac{6{,}0}{1{,}6}=3{,}75\text{ s}\\
+s&=\tfrac12(1{,}6)(3{,}75)^2=11{,}25\text{ m}\\
+\frac{s}{d}&=\frac{11{,}25}{1{,}5}=7{,}5
 \end{aligned}" />
+
+Das Auto stand in einer Schwundstelle, also liegen die nach dem Anfahren hörbaren bei <InlineMath math="1{,}5" />, <InlineMath math="3{,}0" /> und so weiter bis <InlineMath math="10{,}5\text{ m}" />, **insgesamt sieben**.
+
+## Antworten mit falschen Schwundstellen oder falscher Strecke
+
+- <InlineMath math="3{,}0\text{ m}" />, <InlineMath math="12\text{ m s}^{-1}" /> und fünfzehn Schwundstellen setzen sie **eine ganze Wellenlänge auseinander**, obwohl sich ein stehendes Muster alle halbe Wellenlänge wiederholt.
+- Fünfzehn Schwundstellen mit richtigem Abstand nehmen die Endgeschwindigkeit von <InlineMath math="6{,}0\text{ m s}^{-1}" /> für die ganzen <InlineMath math="3{,}75\text{ s}" />, als hätte das Auto <InlineMath math="22{,}5\text{ m}" /> zurückgelegt.
+- <InlineMath math="0{,}75\text{ m}" />, <InlineMath math="3{,}0\text{ m s}^{-1}" /> und drei Schwundstellen nehmen den Abstand von einer Schwundstelle zum starken Signal daneben, nicht zur nächsten Schwundstelle.
+
+# Antwort
+
+Die Schwundstellen **liegen <InlineMath math="1{,}5\text{ m}" /> auseinander und verschmieren oberhalb von <InlineMath math="6{,}0\text{ m s}^{-1}" />**, und der Fahrer hört nach dem Anfahren **sieben einzelne Schwundstellen**.

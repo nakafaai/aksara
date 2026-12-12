@@ -1,28 +1,73 @@
-# Beam power is current times voltage, and a minute of it heats the target
+# Given
 
-Each coulomb gains <InlineMath math="4000" /> J, and <InlineMath math="0.50 \times 10^{-3}" /> coulombs arrive each second, so the **beam power** is <InlineMath math="2.0" /> W.
+Electrons are accelerated through <InlineMath math="4.0\text{ kV}" /> in a beam of <InlineMath math="0.50\text{ mA}" /> and stop in a <InlineMath math="5.0\text{ g}" /> metal target. **All their kinetic energy becomes heat in the target**, and no heat is lost.
+
+The metal has a specific heat capacity of <InlineMath math="400\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" /> and a specific latent heat of fusion of <InlineMath math="2.0\times10^{5}\text{ J kg}^{-1}" />. The target **starts at <InlineMath math="30\,^\circ\text{C}" /> and melts at <InlineMath math="330\,^\circ\text{C}" />**, and an electron carries <InlineMath math="1.6\times10^{-19}\text{ C}" />.
+
+# Asked
+
+The time the beam takes to melt the target completely, and the number of electrons that have struck it by then.
+
+# Solution
+
+A kettle first brings water up to <InlineMath math="100\,^\circ\text{C}" />, then needs a long time more to boil it away. **The target also needs energy in two stages**, first to warm up to its melting point and then to melt.
+
+> While the target melts, its temperature stays at <InlineMath math="330\,^\circ\text{C}" />, and all the energy goes into the latent heat of fusion.
+
+## Power of the beam
+
+Each coulomb of charge gains <InlineMath math="4000\text{ J}" /> from the accelerating voltage, and <InlineMath math="0.50\times10^{-3}\text{ C}" /> arrives every second. **The beam power is current times voltage**.
+
+<BlockMath math="P=IV=(0.50\times10^{-3})(4000)=2.0\text{ W}" />
+
+The target receives <InlineMath math="2.0\text{ J}" /> of heat **every second**.
+
+## Energy to warm and melt the target
+
+Write the mass in kilograms, <InlineMath math="0.0050\text{ kg}" />. Warming uses the specific heat capacity, and **melting uses the latent heat**.
+
+<BlockMath math="\begin{aligned}
+Q_1&=mc\Delta\theta=(0.0050)(400)(330-30)=600\text{ J}\\
+Q_2&=mL=(0.0050)(2.0\times10^{5})=1000\text{ J}\\
+Q&=Q_1+Q_2=600+1000=1600\text{ J}
+\end{aligned}" />
+
+The flowchart below joins the beam power with the two stages of heating. Follow both energy boxes into the total, then on to the time and the number of electrons.
 
 <Mermaid
   title={<>Beam Power Becomes Heat in the Target</>}
-  description={<>Each coulomb in the beam gains energy equal to the accelerating voltage, so the beam power is current times voltage. Over a minute that energy heats the small target.</>}
+  description={<>Each coulomb in the beam gains energy equal to the accelerating voltage, so the beam power is current times voltage. That power first warms the target to its melting point and then melts it.</>}
   chart={`
     flowchart LR
-      N0["P = IV = 0.50 × 10⁻³ × 4000 = 2.0 W"] --> N1["One minute: 2.0 × 60 = 120 J"]
-      N1 --> N3["Δθ = 120 ÷ (0.0050 × 400) = 60 °C"]
-      N2["Q = mcΔθ"] --> N3
+      N1["Warm: 0.0050 × 400 × 300 = 600 J"] --> N2["Total: 600 + 1000 = 1600 J"]
+      N4["Melt: 0.0050 × 2.0 × 10⁵ = 1000 J"] --> N2
+      N0["P = IV = 0.50 × 10⁻³ × 4000 = 2.0 W"] --> N3["t = 1600 ÷ 2.0 = 800 s"]
+      N2 --> N3
+      N3 --> N5["Q = 0.50 × 10⁻³ × 800 = 0.40 C"]
+      N5 --> N6["n = 0.40 ÷ 1.6 × 10⁻¹⁹ = 2.5 × 10¹⁸"]
   `}
 />
 
-In one minute the target gains <InlineMath math="2.0 \times 60 = 120" /> J. With the mass **in kilograms**, <InlineMath math="\Delta\theta = 120 \div (0.0050 \times 400) = 60" /> degrees Celsius.
+Melting needs **more energy than warming** the target through <InlineMath math="300\,^\circ\text{C}" />, so it also takes most of the time.
 
-**Time to the melting point**: the target must rise by <InlineMath math="330 - 30 = 300" /> degrees, which takes <InlineMath math="0.0050 \times 400 \times 300 = 600" /> J. At <InlineMath math="2.0" /> W that is <InlineMath math="300" /> s, **five minutes**.
+## Time and number of electrons
 
-**Melting it**: the change of state needs <InlineMath math="0.0050 \times 2.0 \times 10^5 = 1000" /> J more, another <InlineMath math="500" /> s at <InlineMath math="2.0" /> W. In all <InlineMath math="800" /> s, about <InlineMath math="13" /> minutes, **longer than the heating** itself.
+Divide the energy by the power for the time. The charge delivered in that time is current times time, and **each electron carries <InlineMath math="1.6\times10^{-19}\text{ C}" />**.
 
-**Counting electrons**: <InlineMath math="0.50 \times 10^{-3} \div 1.6 \times 10^{-19} = 3.1 \times 10^{15}" /> electrons arrive each second, so in <InlineMath math="800" /> s about <InlineMath math="2.5 \times 10^{18}" /> electrons strike, carrying <InlineMath math="0.40" /> C in all, the **charge that melts it**.
+<BlockMath math="\begin{aligned}
+t&=\frac{Q}{P}=\frac{1600}{2.0}=800\text{ s}\approx13.3\text{ min}\\
+q&=It=(0.50\times10^{-3})(800)=0.40\text{ C}\\
+n&=\frac{q}{e}=\frac{0.40}{1.6\times10^{-19}}=2.5\times10^{18}
+\end{aligned}" />
 
-# Why the other options are wrong
+The beam needs about <InlineMath math="13" /> minutes, and **about <InlineMath math="2.5\times10^{18}" /> electrons** strike the target in that time.
 
-- About <InlineMath math="0.8\text{ s}" /> uses <InlineMath math="0.50" /> A, forgetting the current is in **milliamperes**, though the electron count comes out the same.
-- About <InlineMath math="14" /> minutes heats the target from <InlineMath math="0^\circ\text{C}" />, but only the **rise** from <InlineMath math="30^\circ\text{C}" /> counts.
-- About <InlineMath math="8.3" /> minutes is the melting alone, without the **heating first**.
+## Slips with the units and the two stages
+
+- About <InlineMath math="0.8\text{ s}" /> uses <InlineMath math="0.50\text{ A}" />, forgetting the current is in **milliamperes**, though the electron count comes out the same.
+- About <InlineMath math="14" /> minutes with <InlineMath math="2.6\times10^{18}" /> electrons warms the target from <InlineMath math="0\,^\circ\text{C}" />, but only **the rise from <InlineMath math="30\,^\circ\text{C}" />** counts.
+- About <InlineMath math="8.3" /> minutes with <InlineMath math="1.6\times10^{18}" /> electrons counts the melting alone and leaves out **the warming to <InlineMath math="330\,^\circ\text{C}" />**.
+
+# Answer
+
+The beam melts the target completely in **about <InlineMath math="13" /> minutes, by which time about <InlineMath math="2.5\times10^{18}" /> electrons have struck it**.

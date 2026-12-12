@@ -1,8 +1,38 @@
-# Subtract a negative zero error, then cube the radius
+# Given
 
-The correct reading is the reading **minus the zero error**: <InlineMath math="6.38 - (-0.02) = 6.40" /> mm. A zero error below zero means every reading comes out too small.
+The micrometer screw gauge has a **negative zero error** of <InlineMath math="-0.02\text{ mm}" />, because the thimble zero sits two divisions above the datum line when the anvil and spindle are closed. With the ball bearing in place it reads <InlineMath math="6.38\text{ mm}" />. The ball has a mass of <InlineMath math="1.070\text{ g}" />, and **solid steel** has a density of <InlineMath math="7.85\text{ g cm}^{-3}" />.
 
-Radius <InlineMath math="0.320" /> cm, so <InlineMath math="V = \tfrac{4}{3}\pi (0.320)^3 = 0.1373\text{ cm}^3" /> and <InlineMath math="\rho = 1.070 \div 0.1373 = 7.80\text{ g cm}^{-3}" />, the density of steel.
+# Asked
+
+The density of the ball bearing, and what that density tells us about the inside of the ball.
+
+# Solution
+
+Picture a kitchen scale that already shows minus two grams before anything is put on it. Every weighing comes out two grams light, so you **add the missing two grams back** to each reading. A micrometer with a negative zero error behaves in the same way.
+
+> Always subtract the zero error from the reading together with its sign. The volume of a sphere depends on the cube of its radius, so a small slip in the diameter grows about three times larger in the density.
+
+## Correcting the diameter
+
+Subtract the zero error with its sign, then halve the diameter and change it to centimetres, since the density is asked in <InlineMath math="\text{g cm}^{-3}" />.
+
+<BlockMath math="\begin{aligned}
+d &= 6.38-(-0.02) = 6.40\text{ mm}\\
+r &= \frac{6.40}{2} = 3.20\text{ mm} = 0.320\text{ cm}
+\end{aligned}" />
+
+The **true diameter is larger** than the reading, because the gauge started below zero.
+
+## Volume and density of the ball
+
+Put the radius into the volume formula of a sphere, then divide the mass by that volume.
+
+<BlockMath math="\begin{aligned}
+V &= \tfrac{4}{3}\pi r^3 = \tfrac{4}{3}\pi(0.320)^3 = 0.13726\text{ cm}^3\\
+\rho &= \frac{m}{V} = \frac{1.070}{0.13726} = 7.80\text{ g cm}^{-3}
+\end{aligned}" />
+
+The ball is **less dense than solid steel**, which has <InlineMath math="7.85\text{ g cm}^{-3}" />. The flowchart below follows the reading all the way to the density. Look at its last box, which shows what happens when the zero error is left out.
 
 <Mermaid
   title={<>From the Reading to the Density</>}
@@ -16,12 +46,25 @@ Radius <InlineMath math="0.320" /> cm, so <InlineMath math="V = \tfrac{4}{3}\pi 
   `}
 />
 
-Without the correction the diameter is <InlineMath math="6.38" /> mm, the volume is smaller, and the density comes out at <InlineMath math="7.87\text{ g cm}^{-3}" />: <InlineMath math="(7.87 - 7.80) \div 7.80 = 0.9\%" /> too high. A diameter only <InlineMath math="0.3\%" /> short gives a density about three times that error, because the volume goes as the cube.
+Without the correction the density comes out at <InlineMath math="7.87\text{ g cm}^{-3}" />, about <InlineMath math="0.9\%" /> too high, although the diameter is only <InlineMath math="0.3\%" /> short. **Cubing the radius triples the error**, so the correction decides which option you land on.
 
-**Hidden cavity**: solid steel of that mass would fill <InlineMath math="1.070 \div 7.85 = 0.1363\text{ cm}^3" />. The ball fills <InlineMath math="0.1373\text{ cm}^3" />, so about <InlineMath math="0.00095\text{ cm}^3" />, or <InlineMath math="0.95\text{ mm}^3" />, is empty. With the uncorrected <InlineMath math="6.38" /> mm the ball would fill only <InlineMath math="0.1360\text{ cm}^3" />, less than its own steel, which is impossible.
+## Finding the hidden cavity
 
-# Why the other options are wrong
+Compare the volume of the ball with the volume that <InlineMath math="1.070\text{ g}" /> of solid steel would fill.
 
-- <InlineMath math="7.94\text{ g cm}^{-3}" /> adds the zero error the wrong way round, reading <InlineMath math="6.36" /> mm, which makes the ball look **denser than solid steel**.
-- <InlineMath math="0.975\text{ g cm}^{-3}" /> uses the diameter as the radius, eight times the volume, so most of the ball would seem empty.
-- <InlineMath math="7.87\text{ g cm}^{-3}" /> leaves out the zero error, and then the ball's volume is smaller than the volume of its own steel.
+<BlockMath math="\begin{aligned}
+V_{\text{steel}} &= \frac{1.070}{7.85} = 0.13631\text{ cm}^3\\
+V_{\text{cavity}} &= 0.13726-0.13631 = 0.00095\text{ cm}^3 = 0.95\text{ mm}^3
+\end{aligned}" />
+
+The ball takes up **more space than its steel needs**, so about <InlineMath math="0.95\text{ mm}^3" /> inside it is empty.
+
+## Answers that mishandle the zero error
+
+- <InlineMath math="7.94\text{ g cm}^{-3}" /> adds the zero error instead of subtracting it, so the diameter becomes <InlineMath math="6.36\text{ mm}" /> and the ball looks **denser than solid steel**.
+- <InlineMath math="0.975\text{ g cm}^{-3}" /> uses the diameter as the radius, which makes the volume eight times too large.
+- <InlineMath math="7.87\text{ g cm}^{-3}" /> ignores the zero error, and then the ball would fill less space than its own steel, which is impossible.
+
+# Answer
+
+The ball bearing has a density of **<InlineMath math="7.80\text{ g cm}^{-3}" />, lower than solid steel, so it hides a cavity of about <InlineMath math="0.95\text{ mm}^3" />**.

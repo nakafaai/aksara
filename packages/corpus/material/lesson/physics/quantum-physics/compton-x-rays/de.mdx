@@ -1,0 +1,84 @@
+export const metadata = {
+  title: "Comptoneffekt und Röntgenstrahlung",
+  description:
+    "Gib Photonen einen Impuls, berechne die Comptonverschiebung gestreuter Röntgenstrahlen und erkläre, wie eine Röntgenröhre ihr Spektrum und ihre Grenzwellenlänge erzeugt.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Quantenphysik",
+};
+
+## Photonen tragen Impuls
+
+Ein Photon hat keine Masse und trägt trotzdem einen **Impuls**. Der Impuls hängt von der Wellenlänge ab:
+
+<BlockMath math="p = \frac{h}{\lambda}" />
+
+Ein einzelnes Photon sichtbaren Lichts trägt einen winzigen Impuls von etwa <InlineMath math="10^{-27}\text{ kg m s}^{-1}" />. Sehr viele Photonen drücken dennoch messbar, und **Sonnensegel** an Raumsonden nutzen den Druck des Sonnenlichts, um ohne Treibstoff langsam zu beschleunigen. Licht, das an einem Spiegel reflektiert wird, drückt doppelt so stark wie absorbiertes Licht. Derselbe Strahlungsdruck schiebt auch die Schweife von Kometen von der Sonne weg.
+
+## Der Comptoneffekt
+
+Im Jahr <InlineMath math="1923" /> schoss Arthur Compton Röntgenstrahlen auf einen Graphitblock und maß die gestreuten Strahlen. Sie hatten eine **größere Wellenlänge** als die einfallenden Strahlen, und die Änderung wuchs mit dem Streuwinkel.
+
+Ein Wellenmodell kann eine solche Verschiebung nicht erklären, und Compton erhielt im Jahr <InlineMath math="1927" /> den Nobelpreis für seine Teilchenerklärung. Das Ergebnis war ein starker Beleg dafür, dass sich Photonen wirklich wie Teilchen verhalten.
+
+### Photon trifft Elektron
+
+Compton behandelte jedes Röntgenphoton als Teilchen, das mit einem freien Elektron zusammenstößt wie zwei Billardkugeln. Das Elektron prallt zurück und nimmt Energie und Impuls mit, deshalb hat das gestreute Photon **weniger Energie** und eine größere Wellenlänge:
+
+<BlockMath math="\Delta\lambda = \frac{h}{m_e c}\left(1 - \cos\theta\right)" />
+
+Die Konstante <InlineMath math="h/m_e c" /> beträgt <InlineMath math="2{,}43\text{ pm}" />, die Comptonwellenlänge des Elektrons.
+
+### Verschiebung und Winkel
+
+Der Graph unten zeigt die Verschiebung für jeden Streuwinkel. Verschiebe die Markierung und vergleiche kleine und große Winkel.
+
+<MathVisual
+  title={<>Comptonverschiebung und Streuwinkel</>}
+  description={
+    <>
+      Wellenlängenverschiebung in Pikometer für ein Röntgenphoton, das an einem
+      freien Elektron um den Winkel <InlineMath math="\theta" /> in Grad
+      gestreut wird.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 185 }, y: { min: 0, max: 5.3 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 0, max: 180, value: 90, step: 5, label: "a" },
+    ],
+    objects: [
+      { id: "shift", kind: "function", appearance: "primary", formula: "2.43*(1 - cos(x*pi/180))", domain: { min: 0, max: 180 } },
+      { id: "now", kind: "marker", x: "a", y: "2.43*(1 - cos(a*pi/180))", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "compton", formula: "2.43*(1 - cos(a*pi/180))" },
+    ],
+  }}
+  labels={{
+    a: <>Streuwinkel <InlineMath math="\theta" /> in Grad</>,
+    compton: <>Wellenlängenverschiebung in pm</>,
+  }}
+/>
+
+Bei <InlineMath math="90^\circ" /> beträgt die Verschiebung <InlineMath math="2{,}43\text{ pm}" />, und bei <InlineMath math="180^\circ" /> erreicht sie ihr **Maximum** von <InlineMath math="4{,}86\text{ pm}" />. Die Verschiebung fällt nur bei Röntgen und Gammastrahlen auf, deren Wellenlängen nur wenige Pikometer betragen.
+
+> Der Comptoneffekt zeigt, dass sich Photonen wie Teilchen mit Energie und Impuls verhalten.
+
+## Röntgenstrahlen erzeugen
+
+Eine **Röntgenröhre** beschleunigt Elektronen mit hoher Spannung und schießt sie auf ein Metallziel wie Wolfram. Werden die Elektronen im Ziel plötzlich abgebremst, senden sie Röntgenstrahlung mit **kontinuierlichem Spektrum** aus, die Bremsstrahlung. Elektronen, die innere Elektronen der Zielatome herausschlagen, erzeugen außerdem scharfe charakteristische Linien.
+
+Etwa neunundneunzig Prozent der Elektronenenergie werden zu Wärme, deshalb muss das Ziel gekühlt werden und dreht sich oft. Die kürzeste Wellenlänge stammt von einem Elektron, das seine ganze kinetische Energie an ein einziges Photon abgibt:
+
+<BlockMath math="\lambda_{\text{min}} = \frac{hc}{eU}" />
+
+Eine Röhre mit <InlineMath math="25\text{ kV}" /> liefert eine Grenzwellenlänge von etwa <InlineMath math="50\text{ pm}" />. Eine höhere Spannung verkürzt sie weiter und macht die Strahlung durchdringender. Röhren in Kliniken arbeiten meist mit einigen zehn bis über hundert Kilovolt.
+
+## Röntgenstrahlen sicher nutzen
+
+Wilhelm Röntgen entdeckte die Strahlen im Jahr <InlineMath math="1895" />, und schon nach wenigen Monaten suchten Ärzte damit nach Kugeln und Knochenbrüchen. Heute durchleuchten auch Flughäfen Gepäck mit Röntgenscannern, ohne es zu öffnen.
+
+Röntgenstrahlen durchdringen Weichgewebe leicht, werden aber von Knochen absorbiert und erzeugen so Schattenbilder des Skeletts. **CT Scanner** setzen viele Bilder zu Schnitten zusammen, und Kristallographen kartieren mit Röntgenbeugung die Atome in Kristallen und Proteinen. Röntgenstrahlen ionisieren Zellen, deshalb halten Radiologen die Dosis niedrig und stehen hinter Bleiwänden.

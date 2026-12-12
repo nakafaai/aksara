@@ -1,6 +1,37 @@
-# Turn the label into energy, then divide by the power that reaches the battery
+# Given
 
-The label is a **charge**: <InlineMath math="4.0" /> A h is <InlineMath math="4.0 \times 3600 = 14\,400" /> C. At <InlineMath math="3.85" /> V that stores <InlineMath math="14\,400 \times 3.85 = 55\,400" /> J, about <InlineMath math="55" /> kJ.
+A phone battery is labelled <InlineMath math="4000\text{ mA h}" /> at <InlineMath math="3.85\text{ V}" />. A fast charger takes <InlineMath math="2.0\text{ A}" /> at <InlineMath math="9.0\text{ V}" /> from its own supply side and **passes <InlineMath math="85\%" /> of that power into the battery**. The charging power stays constant.
+
+# Asked
+
+The energy stored in the full battery, the time for a full charge from empty, and the heat given off by the charger during that charge.
+
+# Solution
+
+A bucket being filled through a leaky hose fills more slowly than the tap's flow suggests, and **the leak is a share of what leaves the tap**, not of what ends up in the bucket. The charger is that leaky hose, and the battery is the bucket.
+
+> A battery label in milliampere hours is a charge, and multiplying it by the battery voltage gives the stored energy. An efficiency loss is a share of the input energy.
+
+## The energy in the full battery
+
+The label is a **charge, not an energy**, so convert it to coulombs and multiply by the battery voltage:
+
+<BlockMath math="\begin{aligned}
+Q &= 4.0\times3600=14\,400\text{ C}\\
+E &= QV=14\,400\times3.85=55\,440\text{ J}\approx55\text{ kJ}
+\end{aligned}" />
+
+## The charging time
+
+Only the power that **actually reaches the battery** fills it:
+
+<BlockMath math="\begin{aligned}
+P_{\text{in}} &= 9.0\times2.0=18\text{ W}\\
+P_{\text{battery}} &= 0.85\times18=15.3\text{ W}\\
+t &= \frac{55\,440}{15.3}=3620\text{ s}\approx1.0\text{ h}
+\end{aligned}" />
+
+The flowchart below joins the energy branch and the power branch. Follow both to the box where they meet, because the time needs one number from each.
 
 <Mermaid
   title={<>Charge Times Voltage, Then Energy Over Power</>}
@@ -8,18 +39,29 @@ The label is a **charge**: <InlineMath math="4.0" /> A h is <InlineMath math="4.
   chart={`
     flowchart LR
       N0["Charge 4.0 A h = 4.0 × 3600 = 14 400 C"] --> N1["Energy 14 400 × 3.85 = 55 kJ"]
-      N1 --> N4["t = 55 440 ÷ 15.3 = 3600 s ≈ 1.0 h"]
+      N1 --> N4["t = 55 440 ÷ 15.3 = 3620 s ≈ 1.0 h"]
       N2["Charger 9.0 × 2.0 = 18 W"] --> N3["Into battery 0.85 × 18 = 15.3 W"]
       N3 --> N4
   `}
 />
 
-The charger draws <InlineMath math="9.0 \times 2.0 = 18" /> W, of which <InlineMath math="0.85 \times 18 = 15.3" /> W reaches the battery. A full charge takes <InlineMath math="55\,400 \div 15.3 = 3600" /> s, about <InlineMath math="1.0" /> h. The battery's own current is not <InlineMath math="2.0" /> A, because the voltage is changed on the way in.
+The time comes from **the stored energy divided by the power into the battery**, not from the charger's current.
 
-**Heat in the charger**: over the <InlineMath math="3620" /> s the charger takes <InlineMath math="18 \times 3620 = 65\,200" /> J, and the <InlineMath math="15\%" /> it does not pass on is heat: <InlineMath math="0.15 \times 65\,200 = 9.8" /> kJ. The <InlineMath math="15\%" /> is a share of what goes **in**, not of what the battery stores.
+## The heat in the charger
 
-# Why the other options are wrong
+Over the same <InlineMath math="3620\text{ s}" />, the charger takes in more energy than the battery stores, and **the missing <InlineMath math="15\%" /> of the input** becomes heat:
 
-- About <InlineMath math="2.0\text{ h}" /> divides <InlineMath math="4000" /> mA h by <InlineMath math="2.0" /> A, but the charger's current is at <InlineMath math="9.0" /> V, not at the **battery's voltage**.
+<BlockMath math="\begin{aligned}
+E_{\text{in}} &= 18\times3620\approx65\,200\text{ J}\\
+H &= 0.15\times65\,200=9780\text{ J}\approx9.8\text{ kJ}
+\end{aligned}" />
+
+## Answers that confuse charge with energy
+
+- About <InlineMath math="2.0\text{ h}" /> divides <InlineMath math="4000\text{ mA h}" /> by <InlineMath math="2.0\text{ A}" />, but that current flows at <InlineMath math="9.0\text{ V}" />, not at **the battery voltage**.
 - <InlineMath math="8.3\text{ kJ}" /> takes <InlineMath math="15\%" /> of the stored energy, but the loss is a share of the energy that goes in.
 - About <InlineMath math="0.73\text{ h}" /> divides the charger's power by <InlineMath math="0.85" />, as if the losses added power instead of taking it away.
+
+# Answer
+
+The full battery stores **about <InlineMath math="55\text{ kJ}" />, a full charge takes about <InlineMath math="1.0\text{ h}" />, and the charger gives off about <InlineMath math="9.8\text{ kJ}" /> of heat**.

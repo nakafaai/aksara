@@ -1,14 +1,45 @@
-# Zuerst den Nullpunktfehler zurückgeben
+# Gegeben
 
-Eine Personenwaage, die ohne Last <InlineMath math="-1\text{ kg}" /> zeigt, wiegt jeden <InlineMath math="1\text{ kg}" /> zu leicht, also zählst du das Kilogramm wieder dazu. Der geschlossene Messschieber zeigt <InlineMath math="-0{,}02\text{ cm}" />, also ist jede Ablesung <InlineMath math="0{,}02\text{ cm}" /> zu klein. **Die Spule ist in Wahrheit <InlineMath math="2{,}86+0{,}02=2{,}88\text{ cm}" /> lang**. Die <InlineMath math="40" /> Windungen liegen dicht nebeneinander, und jede Windung bringt eine Drahtdicke dazu, also ist der Durchmesser <InlineMath math="2{,}88/40=0{,}0720\text{ cm}" />, das sind <InlineMath math="0{,}720\text{ mm}" />. Wer die <InlineMath math="0{,}02\text{ cm}" /> stattdessen abzieht, kommt auf <InlineMath math="2{,}84\text{ cm}" /> und einen Draht von <InlineMath math="0{,}710\text{ mm}" />, zu dünn.
+Eine Spule aus **<InlineMath math="40" /> dicht nebeneinander gewickelten Windungen** zeigt <InlineMath math="2{,}86\text{ cm}" /> am Messschieber, der geschlossen <InlineMath math="-0{,}02\text{ cm}" /> anzeigt. Ein <InlineMath math="2{,}00\text{ m}" /> langes Stück desselben Drahts hat den Widerstand <InlineMath math="2{,}4\,\Omega" />. **Die einzige Unsicherheit ist die Ablesung** von <InlineMath math="\pm0{,}01\text{ cm}" />, und <InlineMath math="\pi=3{,}14" />.
 
-# Vom Widerstand zum spezifischen Widerstand
+# Gesucht
 
-Wasser fließt leichter durch einen dicken Schlauch als durch einen dünnen, und es kommt auf die Größe der Öffnung an. Der Querschnitt des Drahts ist ein Kreis mit dem halben Durchmesser als Radius, <InlineMath math="0{,}360\text{ mm}" />. **Seine Fläche ist <InlineMath math="A=\pi r^2=3{,}14\times(0{,}360\times10^{-3})^2=4{,}07\times10^{-7}\text{ m}^2" />**. Der spezifische Widerstand ist der Widerstand, den das Metall als Stück von <InlineMath math="1\text{ m}" /> Länge mit <InlineMath math="1\text{ m}^2" /> Querschnitt hätte, also <InlineMath math="\rho=RA/L=2{,}4\times4{,}07\times10^{-7}/2{,}00=4{,}9\times10^{-7}\,\Omega\text{ m}" />. Wer den Durchmesser als Radius einsetzt, macht die Fläche viermal zu groß und landet bei <InlineMath math="2{,}0\times10^{-6}\,\Omega\text{ m}" />.
+Der Durchmesser des Drahts, der spezifische Widerstand seines Metalls und die kleinste Windungszahl, bei der der Anteil der Spule an der Unsicherheit des spezifischen Widerstands höchstens <InlineMath math="0{,}50\%" /> beträgt.
 
-# Mehr Windungen, kleinerer Fehler
+# Lösung
 
-Um die Dicke eines Blatts Papier zu finden, misst du einen dicken Stapel, denn dann teilen sich viele Blätter den kleinen Fehler des Lineals. Die Spule funktioniert genauso. Die <InlineMath math="\pm0{,}01\text{ cm}" /> verteilen sich auf <InlineMath math="N" /> Windungen, also ist der Durchmesser um <InlineMath math="0{,}01/(0{,}0720N)" /> seines Werts unsicher. **Der Durchmesser steht im Quadrat in der Fläche, also zählt seine prozentuale Unsicherheit im spezifischen Widerstand doppelt**. Mit <InlineMath math="40" /> Windungen sind das <InlineMath math="2\times0{,}01/2{,}88=0{,}69\%" />, zu viel. Die Bedingung <InlineMath math="2\times0{,}01/(0{,}0720N)\le0{,}0050" /> liefert <InlineMath math="N\ge55{,}6" />. Windungen gibt es nur ganz, und <InlineMath math="55" /> Windungen geben noch <InlineMath math="0{,}505\%" />, also braucht die Schülerin oder der Schüler <InlineMath math="56" />. Wer den Faktor zwei vergisst, halbiert das Ergebnis auf <InlineMath math="28" /> Windungen.
+Um die Dicke eines einzelnen Blatts Papier zu finden, misst du einen ganzen Stapel und teilst, denn der kleine Fehler des Lineals **verteilt sich auf viele Blätter**. Viele Drahtwindungen leisten dasselbe, sobald die Ablesung zuerst um den Fehler des Messschiebers selbst korrigiert ist.
+
+> Ein negativer Nullpunktfehler wird zu jeder Ablesung zurückaddiert, und eine Größe, die in einer Formel quadriert wird, zählt ihre prozentuale Unsicherheit doppelt.
+
+## Den Nullpunktfehler korrigieren
+
+Der geschlossene Messschieber zeigt <InlineMath math="-0{,}02\text{ cm}" />, also ist **jede Ablesung um <InlineMath math="0{,}02\text{ cm}" /> zu klein** und dieser Betrag kommt wieder dazu. Jede Windung trägt eine Drahtdicke bei, also ergibt die korrigierte Länge geteilt durch die Windungszahl den Durchmesser.
+
+<BlockMath math="\begin{aligned}
+L&=2{,}86-(-0{,}02)=2{,}88\text{ cm}\\
+d&=\frac{2{,}88}{40}=0{,}0720\text{ cm}=0{,}720\text{ mm}
+\end{aligned}" />
+
+## Vom Widerstand zum spezifischen Widerstand
+
+Der Strom fließt durch den **kreisförmigen Querschnitt mit dem Radius <InlineMath math="0{,}360\text{ mm}" />**, dem halben Durchmesser. Der spezifische Widerstand ist der Widerstand, umgerechnet auf ein Stück von einem Meter Länge und einem Quadratmeter Querschnitt.
+
+<BlockMath math="\begin{aligned}
+A&=\pi r^2=3{,}14\times(3{,}60\times10^{-4})^2=4{,}07\times10^{-7}\text{ m}^2\\
+\rho&=\frac{RA}{L}=\frac{2{,}4\times4{,}07\times10^{-7}}{2{,}00}=4{,}9\times10^{-7}\,\Omega\text{ m}
+\end{aligned}" />
+
+## Genug Windungen für die Grenze
+
+Die <InlineMath math="\pm0{,}01\text{ cm}" /> verteilen sich auf eine Spule der Länge <InlineMath math="0{,}0720N\text{ cm}" />. **Der Durchmesser steht quadriert in der Fläche**, also verdoppelt sich seine relative Unsicherheit im spezifischen Widerstand.
+
+<BlockMath math="\begin{aligned}
+2\times\frac{0{,}01}{0{,}0720N}&\le0{,}0050\\
+N&\ge\frac{0{,}02}{0{,}0720\times0{,}0050}=55{,}6
+\end{aligned}" />
+
+Das Diagramm unten trägt diesen Anteil gegen die Windungszahl auf. Achte auf die erste Spule, deren Kurve unter die waagerechte Grenzlinie fällt.
 
 <Chart
   title={<>Unsicherheit des spezifischen Widerstands gegen die Windungszahl</>}
@@ -21,8 +52,14 @@ Um die Dicke eines Blatts Papier zu finden, misst du einen dicken Stapel, denn d
   valueLabel="Unsicherheit (%)"
 />
 
-<BlockMath math="\begin{aligned}
-L&=2{,}86-(-0{,}02)=2{,}88\text{ cm},\quad d=\frac{2{,}88}{40}=0{,}0720\text{ cm}\\
-\rho&=\frac{RA}{L}=\frac{2{,}4\times3{,}14\times(0{,}360\times10^{-3})^2}{2{,}00}=4{,}9\times10^{-7}\,\Omega\text{ m}\\
-2\times\frac{0{,}01}{0{,}0720N}&\le0{,}0050\ \Rightarrow\ N\ge55{,}6\ \Rightarrow\ N=56
-\end{aligned}" />
+Bei den <InlineMath math="40" /> Windungen des Schülers liegt die Kurve bei <InlineMath math="0{,}69\%" />, und <InlineMath math="55" /> Windungen ergeben noch <InlineMath math="0{,}505\%" />. Windungen sind ganzzahlig, also sind **<InlineMath math="56" /> Windungen das Minimum**, das die Grenze einhält.
+
+## Fehler beim Nullpunkt und beim quadrierten Radius
+
+- Antworten mit <InlineMath math="0{,}710\text{ mm}" /> **ziehen den Nullpunktfehler ab**, wodurch die Spule auf <InlineMath math="2{,}84\text{ cm}" /> schrumpft und der dünnere Draht zu <InlineMath math="4{,}7\times10^{-7}\,\Omega\text{ m}" /> und <InlineMath math="57" /> Windungen führt.
+- Der Wert <InlineMath math="2{,}0\times10^{-6}\,\Omega\text{ m}" /> setzt den Durchmesser statt des Radius ein und macht die Fläche viermal zu groß.
+- Nur <InlineMath math="28" /> Windungen vergessen, dass der Durchmesser quadriert wird, sodass der Faktor zwei in der Unsicherheit fehlt.
+
+# Antwort
+
+Der Draht ist **<InlineMath math="0{,}720\text{ mm}" /> dick, sein Metall hat den spezifischen Widerstand <InlineMath math="4{,}9\times10^{-7}\,\Omega\text{ m}" />, und der Schüler braucht mindestens <InlineMath math="56" /> Windungen**.

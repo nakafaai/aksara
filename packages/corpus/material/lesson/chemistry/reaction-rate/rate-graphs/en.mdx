@@ -1,0 +1,117 @@
+export const metadata = {
+  title: "Rate from Graphs",
+  description:
+    "Read the shape of a product curve, tell average from instantaneous rate, draw a tangent to find the gradient, and compare curves for faster and smaller reactions.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Rate of Reaction",
+};
+
+## Reading a Rate Curve
+
+A graph of gas volume against time tells the whole story of a reaction. The curve is **steepest at the start**, when reactant particles are most crowded, then bends over as they are used up, and finally runs flat once the limiting reactant has gone.
+
+The height of the flat part shows how much product formed, while the slope at any point shows how fast it was forming at that moment.
+
+A flat line does not mean the particles have stopped moving. It means **the limiting reactant is used up**, so collisions can no longer make new gas, and the excess reactant simply stays behind in the flask.
+
+## Average and Instantaneous
+
+The **average rate** divides total change by elapsed time, while the **instantaneous rate** equals the gradient of the **tangent line** drawn at one exact moment. Move the time slider below to watch the tangent flatten as reactants get used up.
+
+<MathVisual
+  title={<>Tangent Slope Along a Gas Volume Curve</>}
+  description={
+    <>
+      Gas volume in <InlineMath math="\text{cm}^3" /> against time in seconds,
+      where the tangent gradient gives the instantaneous reaction rate at time{" "}
+      <InlineMath math="a" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 100 }, y: { min: 0, max: 55 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 10, max: 90, value: 25, step: 1, label: "a" },
+    ],
+    objects: [
+      { id: "volume", kind: "function", appearance: "primary", formula: "50(1 - exp(-x/25))", domain: { min: 0, max: 100 } },
+      { id: "tangent", kind: "path", appearance: "warning", points: [{ x: "a - 10", y: "50(1 - exp(-a/25)) - 20exp(-a/25)" }, { x: "a + 10", y: "50(1 - exp(-a/25)) + 20exp(-a/25)" }] },
+      { id: "touch", kind: "marker", x: "a", y: "50(1 - exp(-a/25))", appearance: "answer" },
+    ],
+    labels: [
+      { key: "touch", objectId: "touch", at: { x: "a", y: "50(1 - exp(-a/25))" }, placement: "below-right" },
+    ],
+    readouts: [
+      { key: "volume-now", formula: "50(1 - exp(-a/25))" },
+      { key: "rate", formula: "2exp(-a/25)" },
+    ],
+  }}
+  labels={{
+    a: <>Time <InlineMath math="a" /> (s)</>,
+    touch: <>Tangent point</>,
+    "volume-now": <>Gas volume (<InlineMath math="\text{cm}^3" />)</>,
+    rate: <>Rate (<InlineMath math="\text{cm}^3\text{ s}^{-1}" />)</>,
+  }}
+/>
+
+Never compute instantaneous rate by dividing cumulative volume by time, which gives only the average rate from the start. Grouping the same model into twenty-second slices shows the drop clearly.
+
+<Chart
+  title={<>Average Reaction Rate Across Twenty-Second Intervals</>}
+  bars="apart"
+  categories={["0 to 20 s", "20 to 40 s", "40 to 60 s", "60 to 80 s", "80 to 100 s"]}
+  series={[
+    {
+      label: "Average rate (cm³/s)",
+      mark: "bar",
+      values: [
+        (50 * (1 - Math.exp(-20 / 25)) - 50 * (1 - Math.exp(0))) / 20,
+        (50 * (1 - Math.exp(-40 / 25)) - 50 * (1 - Math.exp(-20 / 25))) / 20,
+        (50 * (1 - Math.exp(-60 / 25)) - 50 * (1 - Math.exp(-40 / 25))) / 20,
+        (50 * (1 - Math.exp(-80 / 25)) - 50 * (1 - Math.exp(-60 / 25))) / 20,
+        (50 * (1 - Math.exp(-100 / 25)) - 50 * (1 - Math.exp(-80 / 25))) / 20,
+      ],
+    },
+  ]}
+  valueLabel="Average rate (cm³/s)"
+  description={
+    <>
+      Average gas production rate falls steadily from{" "}
+      <InlineMath math="1.38\text{ cm}^3\text{ s}^{-1}" /> down to{" "}
+      <InlineMath math="0.06\text{ cm}^3\text{ s}^{-1}" /> as concentration
+      drops.
+    </>
+  }
+/>
+
+Each bar shrinks because fewer acid ions remain per cubic centimetre as the reaction progresses toward completion.
+
+For the same reaction, the average rate over the first minute is therefore always larger than the average rate over the second minute.
+
+## Drawing a Tangent
+
+The instantaneous rate is **the gradient of a tangent**, a straight line that touches the curve at one point without cutting across it. The steeper the tangent, the faster the reaction is going at that moment.
+
+### Three Steps
+
+First rest a ruler on the curve at the chosen time so that it **touches without crossing**. Then extend the line and pick two points on it far apart. Finally divide the change in volume between them by the change in time. Points far apart keep small reading errors small compared with the changes you divide.
+
+### A Worked Tangent
+
+A tangent drawn at <InlineMath math="t = 20\text{ s}" /> passes through <InlineMath math="(0,\ 10)" /> and <InlineMath math="(40,\ 50)" />, with volumes in <InlineMath math="\text{cm}^3" />. Its gradient gives **the rate at that instant**:
+
+<BlockMath math="\text{Rate} = \frac{50 - 10}{40 - 0} = 1.0\text{ cm}^3\text{ s}^{-1}" />
+
+A tangent at <InlineMath math="t = 60\text{ s}" /> on the same curve is much flatter, because by then most of the acid has been used up.
+
+## Comparing Two Curves
+
+When one change speeds a reaction up, its curve **rises more steeply** at the start but levels off at the same final height, because the amount of limiting reactant has not changed.
+
+Halving the mass of marble chips, when the chips are the limiting reactant, does the opposite: the new curve is less steep and levels off at half the final volume.
+
+Raising the temperature, using powder instead of chips, or adding a catalyst all give the steeper first kind of curve, while changing the amount of limiting reactant changes the final height.
+
+> The slope of a product curve is the rate, and the height where it levels off is the total amount of product.

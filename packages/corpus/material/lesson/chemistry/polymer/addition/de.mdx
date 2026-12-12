@@ -1,0 +1,147 @@
+export const metadata = {
+  title: "Polymerisation",
+  description:
+    "Unterscheide natürliche und synthetische Polymere, öffne Doppelbindungen zu Ketten, benenne Polymere, finde ihre Monomere und berechne Kettenmassen.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Polymere",
+};
+
+## Monomere und Polymere
+
+Schau dich im Raum um: Kabelmäntel, Wasserrohre und Lebensmittelbehälter bestehen fast alle aus riesigen Molekülketten. Ein **Polymer** ist ein großes Molekül, das entsteht, wenn sich tausende kleine Moleküle, die **Monomere**, in einer **Polyreaktion** aneinanderreihen. Manche Polymere wachsen in Lebewesen, während synthetische Polymere aus Erdöl oder pflanzlichen Rohstoffen maßgeschneidert für Festigkeit und Wärmebeständigkeit hergestellt werden.
+
+| Polymer | Monomer | Art |
+| :--- | :--- | :--- |
+| Stärke | Glucose | Natürlich |
+| Protein | Aminosäuren | Natürlich |
+| Naturkautschuk | Isopren | Natürlich |
+| Polyethen | Ethen | Synthetisch |
+| Polyvinylchlorid, PVC | Chlorethen | Synthetisch |
+| Polypropen | Propen | Synthetisch |
+| Nylon | Hexandisäure und Hexan-1,6-diamin | Synthetisch |
+
+## Doppelbindungen öffnen
+
+Für die **Polymerisation** braucht jedes Monomer eine Kohlenstoffdoppelbindung, <InlineMath math="\mathrm{C{=}C}" />. Gesättigte Moleküle wie Ethan tragen nur Einfachbindungen und können sich nicht zu einer Kette öffnen. Während der Polymerisation bricht eine Bindung jeder Doppelbindung auf und verknüpft benachbarte Monomere, **ohne ein einziges Atom zu verlieren**:
+
+<BlockMath math="n\,\mathrm{CH_2{=}CH_2} \rightarrow \mathrm{-[CH_2{-}CH_2]_n-}" />
+
+Ein häufiger Fehler ist, die Doppelbindung in der Wiederholungseinheit stehen zu lassen und <InlineMath math="\mathrm{-CH_2{=}CH_2-}" /> statt <InlineMath math="\mathrm{-CH_2{-}CH_2-}" /> zu schreiben. Zähl immer vier Bindungen an jedem Kohlenstoffatom der Hauptkette, um sicher zu sein, dass die Doppelbindung geöffnet ist. Bei Propen, <InlineMath math="\mathrm{CH_2{=}CHCH_3}" />, bleibt die Methylgruppe als Seitenkette an der einfach gebundenen Hauptkette:
+
+<BlockMath math="\mathrm{-[CH_2{-}CH(CH_3)]_n-}" />
+
+Wechsle unten zwischen vier Alkenmonomeren und verändere die Kettenlänge, um zu sehen, wie jede Doppelbindung zu einem einfach gebundenen Rückgrat mit eigenen Seitengruppen wird.
+
+<AdditionPolymerChainLab
+  title={<>Kettenwachstum bei der Polymerisation</>}
+  description={
+    <>
+      Wähl Ethen, Propen, Chlorethen oder Tetrafluorethen und stell die Zahl
+      der Wiederholungseinheiten ein, um Hauptkette und Seitengruppen zu prüfen.
+    </>
+  }
+  monomers={["ethene", "propene", "chloroethene", "tetrafluoroethene"]}
+  chainLength={{ min: 2, max: 10, value: 4 }}
+  labels={{
+    chainLength: "Wiederholungseinheiten (n)",
+    monomer: "Alkenmonomer",
+    monomers: {
+      ethene: {
+        name: "Ethen",
+        polymerName: <>Polyethen</>,
+        repeatUnit: <InlineMath math="\mathrm{-[CH_2{-}CH_2]-}" />,
+      },
+      propene: {
+        name: "Propen",
+        polymerName: <>Polypropen</>,
+        repeatUnit: <InlineMath math="\mathrm{-[CH_2{-}CH(CH_3)]-}" />,
+      },
+      chloroethene: {
+        name: "Chlorethen",
+        polymerName: <>Polyvinylchlorid, PVC</>,
+        repeatUnit: <InlineMath math="\mathrm{-[CH_2{-}CHCl]-}" />,
+      },
+      tetrafluoroethene: {
+        name: "Tetrafluorethen",
+        polymerName: <>Polytetrafluorethen, PTFE</>,
+        repeatUnit: <InlineMath math="\mathrm{-[CF_2{-}CF_2]-}" />,
+      },
+    },
+    parts: {
+      monomerUnit: "Monomereinheit",
+      doubleBond: "Kohlenstoff-Doppelbindung",
+      singleBackbone: "C-C-Hauptkette",
+      sideGroup: "Seitengruppe",
+    },
+    polymerName: <>Gebildetes Polymer</>,
+    repeatUnit: <>Wiederholungseinheit</>,
+    view: "Dreidimensionale Kette einer Polymerisation",
+  }}
+/>
+
+Achte darauf, dass der Austausch von Wasserstoffatomen gegen Methylgruppen, Chloratome oder Fluoratome das einfach gebundene Kohlenstoffrückgrat unverändert lässt, die Werkstoffeigenschaften jedoch von flexibler Folie über starre Rohre bis zur Antihaftbeschichtung völlig verändert.
+
+## Wiederholungseinheiten
+
+Jedes Polymerisat schreibt man als **eine Wiederholungseinheit** in eckigen Klammern mit dem Index <InlineMath math="n" />. Die Einheit enthält immer zwei Kohlenstoffatome der Hauptkette, direkt aus der Doppelbindung des Monomers.
+
+### Polymere benennen
+
+Setz **Poly** vor den Namen des Monomers und klammere ihn ein, wenn er aus mehreren Teilen besteht. Aus Ethen wird Polyethen, aus Propen Polypropen und aus Chlorethen Poly(chlorethen), besser bekannt als PVC.
+
+### Das Monomer finden
+
+Arbeite von der Wiederholungseinheit rückwärts: Nimm ihre zwei Kohlenstoffatome der Hauptkette, **setz die Doppelbindung wieder ein** und lass jede Seitengruppe an ihrem Platz. Für Poly(tetrafluorethen), die Antihaftschicht PTFE, gilt:
+
+<BlockMath math="\mathrm{-[CF_2{-}CF_2]_n-} \;\Rightarrow\; \mathrm{CF_2{=}CF_2}" />
+
+## Masse von Polymerketten
+
+Da bei der Polymerisation kein Atom verloren geht, ist die **relative Molekülmasse** des Polymers genau das <InlineMath math="n" />-Fache einer Wiederholungseinheit, bei einer **Atomökonomie** von <InlineMath math="100\ \%" />. Schwerere Seitenatome wie Chlor in PVC lassen die Massenkurve bei gleicher Einheitenanzahl viel steiler ansteigen als bei Polyethen. Verschieb <InlineMath math="n" /> unten und vergleich die drei Massenverläufe.
+
+<MathVisual
+  title={<>Relative Molekülmasse eines Polymers gegen die Zahl der Wiederholungseinheiten</>}
+  description={
+    <>
+      Polyethen <InlineMath math="28n" />, Polypropen <InlineMath math="42n" /> und
+      PVC <InlineMath math="62{,}5n" />. Für <InlineMath math="n = 1000" /> hat
+      Polyethen die relative Molekülmasse <InlineMath math="28\,000" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 2000 }, y: { min: 0, max: 130000 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "n", min: 100, max: 2000, value: 1000, step: 100, label: "n" },
+    ],
+    objects: [
+      { id: "polythene", kind: "function", appearance: "primary", formula: "28x", domain: { min: 0, max: 2000 } },
+      { id: "pvc", kind: "function", appearance: "secondary", formula: "62.5x", domain: { min: 0, max: 2000 } },
+      { id: "polythene-now", kind: "marker", x: "n", y: "28n", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "polythene-mass", formula: "28n" },
+      { key: "polypropene-mass", formula: "42n" },
+      { key: "pvc-mass", formula: "62.5n" },
+    ],
+  }}
+  labels={{
+    n: <>Wiederholungseinheiten <InlineMath math="n" /></>,
+    "polythene-mass": <>Masse von Polyethen</>,
+    "polypropene-mass": <>Masse von Polypropen</>,
+    "pvc-mass": <>Masse von PVC</>,
+  }}
+/>
+
+Jede Gerade verläuft durch den Ursprung, weil die Polymermasse direkt proportional zur Zahl der Monomere ist. Teilst du die relative Molekülmasse einer Kette durch die Masse eines Monomers, erhältst du sofort die Zahl der Bausteine. Vergleich eine Polyethenkette der Masse <InlineMath math="28\,000" /> mit einer PVC-Kette der Masse <InlineMath math="125\,000" /> (relative Atommasse von Cl gleich <InlineMath math="35{,}5" />):
+
+<MathContainer>
+<BlockMath math="M(\mathrm{C_2H_4}) = 2 \cdot 12 + 4 \cdot 1 = 28 \Rightarrow n = \frac{28\,000}{28} = 1000" />
+<BlockMath math="M(\mathrm{C_2H_3Cl}) = 2 \cdot 12 + 3 \cdot 1 + 35{,}5 = 62{,}5 \Rightarrow n = \frac{125\,000}{62{,}5} = 2000" />
+</MathContainer>
+
+Prüf beide Ergebnisse direkt im Graphen, indem du <InlineMath math="n" /> auf <InlineMath math="1000" /> für Polyethen und <InlineMath math="2000" /> für PVC stellst. Die angezeigten Werte stimmen exakt überein.
+
+> Bei der Polymerisation bleibt jedes Atom jedes Monomers erhalten. Das Polymer hat deshalb genau dieselbe Verhältnisformel wie sein Monomer.

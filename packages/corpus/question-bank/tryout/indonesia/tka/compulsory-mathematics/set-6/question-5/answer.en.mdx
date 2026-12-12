@@ -1,4 +1,18 @@
-# The second purchase adds no new equation
+# Given
+
+Rina pays <InlineMath math="\text{Rp}26{,}000" /> for <InlineMath math="2" /> notebooks and <InlineMath math="3" /> pens at normal prices. During a <InlineMath math="10\%" /> discount, Sari pays <InlineMath math="\text{Rp}70{,}200" /> for <InlineMath math="6" /> notebooks and <InlineMath math="9" /> pens. **A notebook costs more than a pen at normal prices, and every normal price is a multiple of <InlineMath math="\text{Rp}500" />**.
+
+# Asked
+
+Whether each of three statements about what must be true of the normal notebook and pen prices is true or false.
+
+# Solution
+
+> Two pieces of information that look different can be the same equation. When the answer is not unique, a word like certainly has to hold for every possibility, and one counterexample is enough to sink it.
+
+Write both purchases as equations and check whether they really differ. **List every price pair that meets the conditions**, then test each statement on that list.
+
+## The second purchase adds no new equation
 
 Let the normal price of one notebook be <InlineMath math="b" /> rupiah and of one pen <InlineMath math="p" /> rupiah. Rina's purchase gives one equation. Sari's purchase has a <InlineMath math="10\%" /> discount, so she pays <InlineMath math="90\%" /> of the normal price:
 
@@ -9,7 +23,7 @@ Let the normal price of one notebook be <InlineMath math="b" /> rupiah and of on
 
 The second equation is just the first one times <InlineMath math="3" />. **The two pieces of information are really one equation**, so the prices aren't fixed. The word pasti (certainly) in each statement has to be checked against every possible pair of prices.
 
-# Every possible pair of prices
+## Every possible pair of prices
 
 Write <InlineMath math="b" /> in terms of <InlineMath math="p" />, then use the two extra conditions from the question.
 
@@ -28,15 +42,15 @@ The price <InlineMath math="b" /> also has to be a multiple of <InlineMath math=
 | <InlineMath math="4{,}000" /> | <InlineMath math="7{,}000" /> | <InlineMath math="29{,}000" /> |
 | <InlineMath math="5{,}000" /> | <InlineMath math="5{,}500" /> | <InlineMath math="26{,}500" /> |
 
-Draw the five price pairs on the line <InlineMath math="2b+3p=26" />, in thousands of rupiah. **Every point lies above the line <InlineMath math="b=p" />, and the last point <InlineMath math="(5,\ 5.5)" /> nearly touches it**, so a pen can cost exactly <InlineMath math="5" /> thousand. The point <InlineMath math="(1,\ 11.5)" /> lies above the line <InlineMath math="3b+2p=35" />.
+Draw the five price pairs on the line <InlineMath math="2b+3p=26{,}000" />. **Every point lies above the line <InlineMath math="b=p" />, and the last point <InlineMath math="(5{,}000,\ 5{,}500)" /> nearly touches it**, so a pen can cost exactly <InlineMath math="\text{Rp}5{,}000" />. The point <InlineMath math="(1{,}000,\ 11{,}500)" /> lies above the line <InlineMath math="3b+2p=35{,}000" />.
 
 <MathVisual
   title={<>Possible pairs of pen and book prices</>}
-  description={<>The horizontal axis is the pen price <InlineMath math="p" />, and the vertical axis is the book price <InlineMath math="b" />, both in thousands of rupiah. The five points <InlineMath math="(1,\ 11.5)" />, <InlineMath math="(2,\ 10)" />, <InlineMath math="(3,\ 8.5)" />, <InlineMath math="(4,\ 7)" />, and <InlineMath math="(5,\ 5.5)" /> lie on the line <InlineMath math="2b+3p=26" /> and above the line <InlineMath math="b=p" />. The line <InlineMath math="3b+2p=35" /> separates the point <InlineMath math="(1,\ 11.5)" /> from the other four.</>}
+  description={<>The horizontal axis is the pen price <InlineMath math="p" />, and the vertical axis is the book price <InlineMath math="b" />, both in rupiah. The five points <InlineMath math="(1{,}000,\ 11{,}500)" />, <InlineMath math="(2{,}000,\ 10{,}000)" />, <InlineMath math="(3{,}000,\ 8{,}500)" />, <InlineMath math="(4{,}000,\ 7{,}000)" />, and <InlineMath math="(5{,}000,\ 5{,}500)" /> lie on the line <InlineMath math="2b+3p=26{,}000" /> and above the line <InlineMath math="b=p" />. The line <InlineMath math="3b+2p=35{,}000" /> separates the point <InlineMath math="(1{,}000,\ 11{,}500)" /> from the other four.</>}
   labels={{
-    budget: <InlineMath math="2b+3p=26" />,
+    budget: <InlineMath math="2b+3p=26{,}000" />,
     equal: <InlineMath math="b=p" />,
-    level: <InlineMath math="3b+2p=35" />,
+    level: <InlineMath math="3b+2p=35{,}000" />,
     cheap: <InlineMath math="(1,\ 11{,}5)" />,
     edge: <InlineMath math="(5,\ 5{,}5)" />,
   }}
@@ -44,42 +58,46 @@ Draw the five price pairs on the line <InlineMath math="2b+3p=26" />, in thousan
     space: "plane",
     frame: {
       kind: "cartesian",
-      x: { min: -0.5, max: 6.8 },
-      y: { min: 3, max: 13.5 },
+      x: { min: -500, max: 6800 },
+      y: { min: 3000, max: 13500 },
     },
     view: { kind: "fit", padding: 0.1 },
     objects: [
-      { id: "budget", kind: "function", appearance: "primary", formula: "13 - 1.5x", domain: { min: 0, max: 6 } },
-      { id: "equal", kind: "function", appearance: "reference", formula: "x", domain: { min: 3, max: 6.5 } },
-      { id: "level", kind: "function", appearance: "warning", formula: "(35 - 2x)/3", domain: { min: 0, max: 6 } },
-      { id: "cheap", kind: "point", appearance: "warning", at: { x: 1, y: 11.5 } },
-      { id: "p2", kind: "point", appearance: "primary", at: { x: 2, y: 10 } },
-      { id: "p3", kind: "point", appearance: "primary", at: { x: 3, y: 8.5 } },
-      { id: "p4", kind: "point", appearance: "primary", at: { x: 4, y: 7 } },
-      { id: "edge", kind: "point", appearance: "answer", at: { x: 5, y: 5.5 } },
+      { id: "budget", kind: "function", appearance: "primary", formula: "13000 - 1.5x", domain: { min: 0, max: 6000 } },
+      { id: "equal", kind: "function", appearance: "reference", formula: "x", domain: { min: 3000, max: 6500 } },
+      { id: "level", kind: "function", appearance: "warning", formula: "(35000 - 2x)/3", domain: { min: 0, max: 6000 } },
+      { id: "cheap", kind: "point", appearance: "warning", at: { x: 1000, y: 11500 } },
+      { id: "p2", kind: "point", appearance: "primary", at: { x: 2000, y: 10000 } },
+      { id: "p3", kind: "point", appearance: "primary", at: { x: 3000, y: 8500 } },
+      { id: "p4", kind: "point", appearance: "primary", at: { x: 4000, y: 7000 } },
+      { id: "edge", kind: "point", appearance: "answer", at: { x: 5000, y: 5500 } },
     ],
     labels: [
-      { key: "budget", objectId: "budget", at: { x: 5.8, y: 4.3 }, placement: "below-left" },
-      { key: "equal", objectId: "equal", at: { x: 6.3, y: 6.3 }, placement: "above-left" },
-      { key: "level", objectId: "level", at: { x: 0.2, y: 34.6 / 3 }, placement: "above-right" },
-      { key: "cheap", objectId: "cheap", at: { x: 1, y: 11.5 }, placement: "below-left" },
-      { key: "edge", objectId: "edge", at: { x: 5, y: 5.5 }, placement: "below-left" },
+      { key: "budget", objectId: "budget", at: { x: 5800, y: 4300 }, placement: "below-left" },
+      { key: "equal", objectId: "equal", at: { x: 6300, y: 6300 }, placement: "above-left" },
+      { key: "level", objectId: "level", at: { x: 200, y: 34600 / 3 }, placement: "above-right" },
+      { key: "cheap", objectId: "cheap", at: { x: 1000, y: 11500 }, placement: "below-left" },
+      { key: "edge", objectId: "edge", at: { x: 5000, y: 5500 }, placement: "below-left" },
     ],
   }}
 />
 
 Every row satisfies <InlineMath math="2b+3p=26{,}000" />, <InlineMath math="b>p" />, and the multiple-of-<InlineMath math="500" /> rule.
 
-# Statement one
+## Statement one
 
-From <InlineMath math="p<5{,}200" /> you get <InlineMath math="3p<15{,}600" />, so <InlineMath math="2b=26{,}000-3p>10{,}400" />, that is, <InlineMath math="b>5{,}200" />. The smallest multiple of <InlineMath math="500" /> above <InlineMath math="5{,}200" /> is <InlineMath math="5{,}500" />, and the table shows the same smallest notebook price, <InlineMath math="\text{Rp}5{,}500" />. **The notebook never costs less than <InlineMath math="\text{Rp}5{,}500" />**, so this statement is **True**.
+From <InlineMath math="p<5{,}200" /> you get <InlineMath math="3p<15{,}600" />, so <InlineMath math="2b>10{,}400" />, that is, <InlineMath math="b>5{,}200" />. The smallest multiple of <InlineMath math="500" /> above <InlineMath math="5{,}200" /> is <InlineMath math="5{,}500" />, and the table shows the same smallest notebook price, <InlineMath math="\text{Rp}5{,}500" />. **The notebook never costs less than <InlineMath math="\text{Rp}5{,}500" />**, so this statement is **True**.
 
-# Statement two
+## Statement two
 
-The condition <InlineMath math="b>p" /> gives <InlineMath math="p<5{,}200" />, not <InlineMath math="p<5{,}000" />. The pair <InlineMath math="p=5{,}000" /> and <InlineMath math="b=5{,}500" /> meets every condition: <InlineMath math="2\cdot5{,}500+3\cdot5{,}000=26{,}000" />, the notebook is dearer, and both are multiples of <InlineMath math="500" />. **A pen can cost exactly <InlineMath math="\text{Rp}5{,}000" />**, so this statement is **False**.
+The condition <InlineMath math="b>p" /> gives <InlineMath math="p<5{,}200" />, not <InlineMath math="p<5{,}000" />. The pair <InlineMath math="p=5{,}000" /> and <InlineMath math="b=5{,}500" /> meets every condition: <InlineMath math="2\cdot5{,}500+3\cdot5{,}000" /> equals <InlineMath math="26{,}000" />, the notebook is dearer, and both are multiples of <InlineMath math="500" />. **A pen can cost exactly <InlineMath math="\text{Rp}5{,}000" />**, so this statement is **False**.
 
-# Statement three
+## Statement three
 
-The value of <InlineMath math="3b+2p" /> changes from row to row, and it's largest when the pen is cheapest. At <InlineMath math="p=1{,}000" /> and <InlineMath math="b=11{,}500" /> it's <InlineMath math="36{,}500" />, which is more than <InlineMath math="35{,}000" />. **One pair that breaks the claim is enough** to rule out certainly, so this statement is **False**. If you only try one pair from the middle, say <InlineMath math="p=3{,}000" />, you get <InlineMath math="31{,}500" /> and might wrongly call it true.
+The value of <InlineMath math="3b+2p" /> changes from row to row, and it's largest when the pen is cheapest. At <InlineMath math="p=1{,}000" /> and <InlineMath math="b=11{,}500" /> it's <InlineMath math="36{,}500" />, which is more than <InlineMath math="35{,}000" />. **One pair that breaks the claim is enough** to rule out certainly, so this statement is **False**.
 
-So the answers are True, False, False.
+If you only try one pair from the middle, say <InlineMath math="p=3{,}000" />, you get <InlineMath math="31{,}500" /> and might wrongly call it true.
+
+# Answer
+
+**True, False, False**. A notebook always costs at least <InlineMath math="\text{Rp}5{,}500" />, a pen can cost exactly <InlineMath math="\text{Rp}5{,}000" />, and <InlineMath math="3" /> notebooks with <InlineMath math="2" /> pens can cost <InlineMath math="\text{Rp}36{,}500" />.

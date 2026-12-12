@@ -1,10 +1,46 @@
-# The lorry is done after two seconds
+# Given
 
-When a bus brakes hard, a bag on the seat slides forward, because the seat can only grip it so hard. The crate is that bag. The lorry loses <InlineMath math="10\text{ m s}^{-1}" /> every second, so it stops after <InlineMath math="2.0\text{ s}" />. **It travels <InlineMath math="v^2/(2a)=20^2/(2\times10)=20\text{ m}" />**, its average speed <InlineMath math="10\text{ m s}^{-1}" /> for <InlineMath math="2.0\text{ s}" />. Leaving out the <InlineMath math="2" /> in <InlineMath math="v^2/(2a)" /> doubles this to <InlineMath math="40\text{ m}" />. Friction slows the crate by only <InlineMath math="4.0\text{ m s}^{-2}" />, so after <InlineMath math="2.0\text{ s}" /> it still moves at <InlineMath math="12\text{ m s}^{-1}" /> and has gone <InlineMath math="32\text{ m}" />. It has gained <InlineMath math="12\text{ m}" /> on the lorry, short of the <InlineMath math="14\text{ m}" /> gap. A crate with no friction would gain <InlineMath math="14\text{ m}" /> already at <InlineMath math="1.7\text{ s}" /> and hit at <InlineMath math="17\text{ m s}^{-1}" />, but this one is held back.
+A lorry at <InlineMath math="20\text{ m s}^{-1}" /> **decelerates uniformly at <InlineMath math="10\text{ m s}^{-2}" /> until it stops**. An unsecured crate sits <InlineMath math="14\text{ m}" /> behind the back wall of the cab, and friction can slow it by **at most <InlineMath math="4.0\text{ m s}^{-2}" />**, its deceleration whenever it slides.
 
-# The last two metres
+# Asked
 
-A parked lorry does not start rolling backwards just because the driver keeps the brake pressed. From <InlineMath math="2.0\text{ s}" /> on, the lorry stands still and only the crate moves. **The crate must cover the last <InlineMath math="2\text{ m}" /> while slowing from <InlineMath math="12\text{ m s}^{-1}" /> at <InlineMath math="4.0\text{ m s}^{-2}" />**: <InlineMath math="12\tau-2\tau^2=2" />, so <InlineMath math="\tau=3-2\sqrt2=0.172\text{ s}" /> and it hits at <InlineMath math="2.17\text{ s}" />, about <InlineMath math="2.2\text{ s}" />. Using a relative deceleration of <InlineMath math="6\text{ m s}^{-2}" /> the whole way pretends the lorry keeps braking below zero. It also lands near <InlineMath math="2.2\text{ s}" />, but its crate speed comes out wrong.
+The stopping distance of the lorry, the time from the start of braking until the crate hits the cab, and the speed of the crate relative to the lorry at that moment.
+
+# Solution
+
+When a bus brakes hard, a bag on the seat slides forward, because **the seat can only grip it so hard**. The crate is that bag, and once the lorry has stopped, it is the only thing still moving.
+
+> A body that stops does not keep decelerating, so relative motion must be split at the moment the lorry comes to rest.
+
+## The lorry stops after two seconds
+
+The lorry loses <InlineMath math="10\text{ m s}^{-1}" /> each second, so it **stops after <InlineMath math="2.0\text{ s}" />**. In that time the crate, slowed only by friction, falls behind the lorry's deceleration.
+
+<BlockMath math="\begin{aligned}
+s_L&=\frac{u^2}{2a}=\frac{20^2}{2\times10}=20\text{ m}\\
+s_C&=20\times2.0-\tfrac12\times4.0\times2.0^2=32\text{ m}\\
+v_C&=20-4.0\times2.0=12\text{ m s}^{-1}
+\end{aligned}" />
+
+The crate has gained <InlineMath math="32-20=12\text{ m}" /> on the lorry, which is **short of the <InlineMath math="14\text{ m}" /> gap**, so it has not yet hit the cab.
+
+## The last two metres
+
+From <InlineMath math="2.0\text{ s}" /> on, the lorry stands still and **only the crate moves**. It must cover the last <InlineMath math="2\text{ m}" /> while slowing from <InlineMath math="12\text{ m s}^{-1}" />.
+
+<BlockMath math="\begin{aligned}
+12\tau-2\tau^2&=2\\
+\tau&=3-2\sqrt2=0.172\text{ s}\\
+t&=2.0+0.172=2.17\text{ s}\approx2.2\text{ s}
+\end{aligned}" />
+
+## How hard the crate hits
+
+In the last stretch the crate loses a little more speed, and **the lorry is at rest**, so the speed of the crate is also its speed relative to the lorry.
+
+<BlockMath math="v=12-4.0\times0.172=11.3\text{ m s}^{-1}\approx11\text{ m s}^{-1}" />
+
+The chart below sets the speeds of the lorry and the crate side by side. Look at the gap between the two lines after the lorry line reaches zero.
 
 <Chart
   title={<>Speeds of the lorry and the crate during the stop</>}
@@ -17,12 +53,14 @@ A parked lorry does not start rolling backwards just because the driver keeps th
   valueLabel="Speed (m/s)"
 />
 
-# How hard the crate hits
+The lorry line sits at zero from <InlineMath math="2.0\text{ s}" />, while the crate line is still at <InlineMath math="11.3\text{ m s}^{-1}" /> at <InlineMath math="2.17\text{ s}" />. **The area between the lines is the slide of <InlineMath math="14\text{ m}" />** along the bed.
 
-A sledge on sand stops sooner than one on ice, because the sand keeps taking speed away. The crate loses <InlineMath math="4.0\times0.172=0.69\text{ m s}^{-1}" /> in the last stretch. **It meets the cab at <InlineMath math="12-0.69=11\text{ m s}^{-1}" />, and since the lorry is at rest that is also its speed relative to the lorry**. The false steady <InlineMath math="6\text{ m s}^{-2}" /> would give <InlineMath math="6\times2.16=13\text{ m s}^{-1}" />.
+## Braking that never ends
 
-<BlockMath math="\begin{aligned}
-s_L&=\frac{20^2}{2\times10}=20\text{ m},\qquad s_C=20\times2.0-\tfrac12\times4.0\times2.0^2=32\text{ m}\\
-12\tau-2\tau^2&=2\ \Rightarrow\ \tau=3-2\sqrt2=0.172\text{ s},\qquad t=2.0+0.172=2.2\text{ s}\\
-v&=12-4.0\times0.172=11\text{ m s}^{-1}
-\end{aligned}" />
+- The pair <InlineMath math="2.2\text{ s}" /> and <InlineMath math="13\text{ m s}^{-1}" /> **keeps a relative deceleration of <InlineMath math="6\text{ m s}^{-2}" /> the whole way**, as if the lorry kept braking below zero speed.
+- The pair <InlineMath math="1.7\text{ s}" /> and <InlineMath math="17\text{ m s}^{-1}" /> ignores friction, as if the crate kept its full speed on the bed.
+- The distance <InlineMath math="40\text{ m}" /> leaves out the two in <InlineMath math="u^2/2a" />.
+
+# Answer
+
+The lorry stops in **<InlineMath math="20\text{ m}" />, the crate hits the cab about <InlineMath math="2.2\text{ s}" /> after braking begins, and it is then moving at <InlineMath math="11\text{ m s}^{-1}" /> relative to the lorry**.

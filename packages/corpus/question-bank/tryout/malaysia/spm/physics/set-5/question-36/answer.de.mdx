@@ -1,6 +1,24 @@
-# Die Zeilen finden, die an genau einem Gatter hängen, und davon möglichst wenige prüfen
+# Gegeben
 
-<InlineMath math="Y = 1" />, sobald **mindestens zwei** Eingänge eins sind: die drei Zeilen mit genau zwei Einsen und die Zeile mit allen dreien, also <InlineMath math="4" /> von <InlineMath math="8" /> Zeilen.
+Drei UND-Gatter verknüpfen die Eingänge <InlineMath math="A" />, <InlineMath math="B" /> und <InlineMath math="C" /> paarweise, und ein ODER-Gatter mit drei Eingängen fasst ihre Ausgänge zu <InlineMath math="Y" /> zusammen.
+
+<BlockMath math="Y=A\cdot B+B\cdot C+C\cdot A" />
+
+Später **fällt ein UND-Gatter aus, und sein Ausgang bleibt auf <InlineMath math="0" />**, doch niemand weiß, welches. Der Techniker kann jede Eingangskombination einstellen und <InlineMath math="Y" /> ablesen.
+
+# Gesucht
+
+Die Zahl der acht Eingangskombinationen mit <InlineMath math="Y=1" /> bei intakter Schaltung und die kleinste Zahl von Testkombinationen, die das defekte Gatter sicher findet.
+
+# Lösung
+
+Stell dir drei Juroren vor, die eine Abstimmung annehmen, sobald zwei von ihnen zustimmen. **Jedes Paar von Juroren hat sein eigenes UND-Gatter**, und das ODER-Gatter sagt ja, sobald irgendein Paar zustimmt. Ein defektes Gatter ist wie ein Paar, dessen Zustimmung nicht mehr zählt.
+
+> Ein Test verrät ein defektes Gatter nur dann, wenn dieses Gatter als einziges <InlineMath math="Y" /> bei dieser Kombination auf <InlineMath math="1" /> hält.
+
+## Kombinationen mit hohem Ausgang
+
+Das Diagramm unten listet alle acht Kombinationen auf, mit den Eingängen in der Reihenfolge <InlineMath math="A" />, <InlineMath math="B" />, <InlineMath math="C" />. Vergleiche die Balken für <InlineMath math="Y" /> mit den Balken, die zählen, wie viele UND-Gatter <InlineMath math="1" /> liefern.
 
 <Chart
   title={<>Welche Zeilen an einem einzigen Gatter hängen</>}
@@ -14,10 +32,24 @@
   description={<>Die Eingänge stehen in der Reihenfolge A, B, C. Die drei Zeilen mit genau zwei aktiven Eingängen hängen jeweils an einem einzigen UND-Gatter, die Zeile mit allen dreien wird von allen Gattern getragen und kann keinen Defekt zeigen.</>}
 />
 
-Die Zeile mit allen dreien behält <InlineMath math="Y = 1" />, egal welches Gatter ausfällt, sie verrät also nichts. Jede Zeile mit genau zwei Einsen hängt an **einem einzigen Gatter**. Zwei davon prüfen: eine <InlineMath math="0" /> nennt das defekte Gatter, zwei <InlineMath math="1" /> heißen, das dritte ist defekt. Ein Test kann die beiden anderen nicht trennen, es braucht also <InlineMath math="2" /> Tests.
+<InlineMath math="Y=1" /> gilt, sobald **mindestens zwei Eingänge auf <InlineMath math="1" /> stehen**, also für <InlineMath math="011" />, <InlineMath math="101" />, <InlineMath math="110" /> und <InlineMath math="111" />. Das sind <InlineMath math="4" /> der <InlineMath math="8" /> Kombinationen.
 
-# Warum die anderen Antworten falsch sind
+## Tests zur Bestimmung des defekten Gatters
 
-- <InlineMath math="3" /> Tests prüft jede Zeile mit zwei Einsen, doch das Ergebnis der letzten **folgt aus den ersten beiden**.
-- <InlineMath math="3" /> Kombinationen zählt nur genau zwei Einsen und übersieht die Zeile, in der **alle drei** eins sind.
-- Ein Test mit allen Eingängen auf eins gibt <InlineMath math="Y = 1" />, **welches Gatter** auch ausfällt, er findet also nichts.
+Bei <InlineMath math="111" /> liefern alle drei Gatter <InlineMath math="1" />, also bleibt <InlineMath math="Y" /> auf <InlineMath math="1" />, egal welches Gatter ausfällt, und **dieser Test verrät nichts**. Jede Kombination mit genau zwei Eingängen auf <InlineMath math="1" /> hängt an einem einzigen Gatter. Prüfe zwei davon, etwa <InlineMath math="110" /> und <InlineMath math="011" />.
+
+- <InlineMath math="Y=0" /> bei <InlineMath math="110" /> heißt, das Gatter <InlineMath math="A\cdot B" /> ist defekt.
+- <InlineMath math="Y=0" /> bei <InlineMath math="011" /> heißt, das Gatter <InlineMath math="B\cdot C" /> ist defekt.
+- <InlineMath math="Y=1" /> bei beiden heißt, **das Gatter <InlineMath math="C\cdot A" /> ist defekt**.
+
+Ein einzelner Test prüft nur ein Gatter und kann die anderen beiden nicht trennen, also sind <InlineMath math="2" /> Tests die kleinste Zahl, die immer reicht.
+
+## Fehler beim Gattertest
+
+- <InlineMath math="3" /> Tests prüft jede Kombination mit zwei Eingängen auf <InlineMath math="1" />, doch das dritte Ergebnis **folgt aus den ersten beiden**.
+- <InlineMath math="3" /> Kombinationen zählt nur genau zwei Eingänge auf <InlineMath math="1" /> und übersieht <InlineMath math="111" />, bei der **alle drei an sind**.
+- Ein Test mit allen drei Eingängen auf <InlineMath math="1" /> gibt <InlineMath math="Y=1" />, **egal welches Gatter ausgefallen ist**, und findet also nichts.
+
+# Antwort
+
+Der Ausgang ist <InlineMath math="1" /> bei **<InlineMath math="4" /> der <InlineMath math="8" /> Eingangskombinationen, und <InlineMath math="2" /> Tests reichen, um das defekte Gatter zu finden**.

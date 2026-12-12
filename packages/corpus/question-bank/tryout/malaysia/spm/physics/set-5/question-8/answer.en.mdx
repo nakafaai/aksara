@@ -1,6 +1,34 @@
-# Find the radius for a quarter of g, subtract the Earth, then use that radius for the orbit
+# Given
 
-A quarter of the field needs <InlineMath math="r^2" /> four times as large, so <InlineMath math="r = 2R" />. That is <InlineMath math="2R - R = 6400" /> km **above the surface**, and the astronaut there feels <InlineMath math="60 \times 9.8 \div 4 = 150" /> N.
+- The Earth has a radius <InlineMath math="R=6400\text{ km}" />, and <InlineMath math="g=9.8\text{ m s}^{-2}" /> at its surface.
+- The field strength falls as <InlineMath math="1/r^2" />, with <InlineMath math="r" /> measured from the centre of the Earth.
+- The satellite orbits above the equator **eastwards, like the spin of the Earth**, where the field is a quarter of its surface value.
+- The Earth turns once in <InlineMath math="24" /> hours.
+
+For a circular orbit of radius <InlineMath math="r" />, the period follows this formula.
+
+<BlockMath math="T = 2\pi\sqrt{\frac{r^3}{GM}},\qquad GM = gR^2" />
+
+# Asked
+
+The time for one orbit, and the number of times a day the satellite passes over the same point on the equator.
+
+# Solution
+
+Two runners on a circular track run the same way. The faster one passes the slower one only after gaining a **whole extra lap**, not every time it finishes a lap. The satellite and a point on the turning Earth behave like those two runners.
+
+> A satellite passes over the same ground point once each time it gains one full turn on the spinning Earth. For an eastward orbit, subtract the turns of the Earth from the turns of the satellite.
+
+## Radius of the orbit
+
+The field falls as <InlineMath math="1/r^2" />, so a quarter of the field needs <InlineMath math="r^2" /> to be **four times as large**.
+
+<BlockMath math="\begin{aligned}
+\frac{g}{4} &= g\,\frac{R^2}{r^2}\\
+r^2 &= 4R^2\quad\Rightarrow\quad r=2R
+\end{aligned}" />
+
+The orbit lies one Earth radius above the surface. The flowchart turns that radius into the height and into the period.
 
 <Mermaid
   title={<>A Quarter of the Field at Twice the Radius</>}
@@ -8,18 +36,42 @@ A quarter of the field needs <InlineMath math="r^2" /> four times as large, so <
   chart={`
     flowchart LR
       N0["g ∝ 1/r²: quarter at r = 2R"] --> N1["Height = 2R − R = 6400 km"]
-      N0 --> N2["Force 60 × 9.8 ÷ 4 = 150 N"]
       N0 --> N3["T = 2π√(8R³ ÷ gR²) = 2π√(8R ÷ g)"]
       N3 --> N4["T = 1.4 × 10⁴ s ≈ 4.0 h"]
   `}
 />
 
-For an orbit of radius <InlineMath math="2R" />, <InlineMath math="T = 2\pi\sqrt{\dfrac{(2R)^3}{gR^2}} = 2\pi\sqrt{\dfrac{8R}{g}} = 2\pi\sqrt{\dfrac{8 \times 6.4 \times 10^6}{9.8}} = 1.4 \times 10^4" /> s, about <InlineMath math="4.0" /> h.
+Putting <InlineMath math="r=2R" /> into the formula leaves only <InlineMath math="R" /> and <InlineMath math="g" />, so <InlineMath math="GM" /> **never needs a separate value**.
 
-**Passes over one point**: the satellite gains on the turning ground at <InlineMath math="\tfrac{1}{4.0} - \tfrac{1}{24} = \tfrac{5}{24}" /> of a turn per hour, so it laps the same point every <InlineMath math="4.8" /> hours, which is **five times a day**, not six.
+## Time for one orbit
 
-# Why the other options are wrong
+Substitute <InlineMath math="r=2R" /> and <InlineMath math="GM=gR^2" />, then put in <InlineMath math="R=6.4\times10^6\text{ m}" />.
 
-- <InlineMath math="6" /> times a day ignores that the point below **turns with the Earth** in the same direction.
-- <InlineMath math="1.4\text{ h}" /> uses the Earth’s radius for the orbit, but a quarter of the field needs **twice that radius**.
-- <InlineMath math="7" /> times a day adds the Earth’s turn, which would be right only for a satellite moving **westwards**.
+<BlockMath math="\begin{aligned}
+T &= 2\pi\sqrt{\frac{(2R)^3}{gR^2}}=2\pi\sqrt{\frac{8R}{g}}\\
+&= 2\pi\sqrt{\frac{8\times6.4\times10^6}{9.8}}=2\pi\,(2286)\\
+&= 1.436\times10^4\text{ s}=\frac{1.436\times10^4}{3600}\text{ h}=3.99\text{ h}
+\end{aligned}" />
+
+One orbit takes **about <InlineMath math="4.0\text{ h}" />**.
+
+## Passes over one point on the equator
+
+In one day the satellite goes round about six times, but the point below it also moves eastwards and makes one turn of its own. The satellite meets the point again only after **gaining a full turn** on it.
+
+<BlockMath math="\begin{aligned}
+n_{\text{satellite}} &= \frac{24}{3.99}=6.02\\
+n &= n_{\text{satellite}}-1=6.02-1=5.02
+\end{aligned}" />
+
+The satellite passes over the same point five times a day, about once every <InlineMath math="4.8\text{ h}" />.
+
+## Choices that forget the turning Earth
+
+- <InlineMath math="6" /> times a day counts the orbits and ignores that the point below **turns with the Earth** in the same direction.
+- <InlineMath math="7" /> times a day adds the turn of the Earth, which fits only a satellite moving **westwards**.
+- About <InlineMath math="1.4\text{ h}" /> with <InlineMath math="16" /> passes puts the orbit at the surface of the Earth, but a quarter of the field needs **twice that radius**.
+
+# Answer
+
+One orbit takes **about <InlineMath math="4.0\text{ h}" />**, and the satellite passes over the same point on the equator **<InlineMath math="5" /> times a day**.

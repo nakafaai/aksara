@@ -1,8 +1,24 @@
-# Jede Reihenfolge zählen, in der eines von drei Kindern betroffen ist
+# Gegeben
 
-Jedes Kind ist mit <InlineMath math="\tfrac{1}{4}" /> betroffen und mit <InlineMath math="\tfrac{3}{4}" /> nicht betroffen. **Genau eines** betroffen kann in drei Reihenfolgen eintreten: das erste, das zweite oder das dritte Kind.
+Phenylketonurie wird durch ein rezessives Allel auf einem Autosom verursacht, und **beide gesunden Eltern sind Träger**. Sie planen drei Kinder, und jedes Kind erbt die Allele unabhängig.
+
+# Gesucht
+
+Die Wahrscheinlichkeit, dass genau eines ihrer drei Kinder Phenylketonurie hat.
+
+# Lösung
+
+Einen Gewinner unter drei Freunden zu ziehen, kann den ersten, den zweiten oder den dritten treffen, also **muss jede mögliche Reihenfolge gezählt werden**. Genau ein betroffenes Kind von dreien funktioniert genauso.
+
+> Für genau ein betroffenes Kind multipliziere die Wahrscheinlichkeit einer bestimmten Reihenfolge mit der Zahl der möglichen Reihenfolgen.
+
+## Die Wahrscheinlichkeit für genau ein betroffenes Kind
+
+Jedes Kind ist mit <InlineMath math="\tfrac{1}{4}" /> betroffen und mit <InlineMath math="\tfrac{3}{4}" /> nicht betroffen, und **das betroffene Kind kann das erste, zweite oder dritte sein**:
 
 <BlockMath math="P(\text{eine Reihenfolge})=\tfrac{1}{4}\cdot\tfrac{3}{4}\cdot\tfrac{3}{4}=\tfrac{9}{64},\qquad 3\cdot\tfrac{9}{64}=\tfrac{27}{64}\approx42\,\%" />
+
+Das Diagramm unten zeigt die Wahrscheinlichkeit jeder möglichen Zahl betroffener Kinder von dreien. Vergleiche den Balken für genau eines mit den Balken daneben.
 
 <Chart
   title={<>Zahl betroffener Kinder unter drei</>}
@@ -15,10 +31,14 @@ Jedes Kind ist mit <InlineMath math="\tfrac{1}{4}" /> betroffen und mit <InlineM
   description={<>Kein betroffenes Kind und genau ein betroffenes Kind haben je eine Wahrscheinlichkeit von etwa <InlineMath math="42\,\%" />. Genau zwei liegen bei etwa <InlineMath math="14\,\%" />, alle drei unter <InlineMath math="2\,\%" />.</>}
 />
 
-Die vier Ergebnisse ergeben zusammen <InlineMath math="1" />: <InlineMath math="\tfrac{27}{64}+\tfrac{27}{64}+\tfrac{9}{64}+\tfrac{1}{64}=1" />. Die Wahrscheinlichkeit für genau ein betroffenes Kind ist <InlineMath math="\tfrac{27}{64}" />.
+**Genau ein betroffenes Kind ist so wahrscheinlich wie keines**, und die drei Balken von genau einem bis zu allen dreien ergeben zusammen <InlineMath math="\tfrac{37}{64}" />, die Wahrscheinlichkeit für mindestens eines.
 
-# Warum die anderen Antworten falsch sind
+## Antworten mit dem falschen Ergebnis
 
 - <InlineMath math="\tfrac{9}{64}" /> ist die Wahrscheinlichkeit **einer bestimmten Reihenfolge**, etwa nur das erste Kind betroffen, und übersieht die beiden anderen.
-- <InlineMath math="\tfrac{37}{64}" /> ist die Wahrscheinlichkeit für **mindestens ein** betroffenes Kind, <InlineMath math="1-\left(\tfrac{3}{4}\right)^3" />, die auch zwei oder drei Betroffene mitzählt.
-- <InlineMath math="\tfrac{1}{4}" /> ist die Wahrscheinlichkeit für **ein einzelnes Kind** und sagt nichts darüber, wie viele von drei betroffen sind.
+- <InlineMath math="\tfrac{37}{64}" /> ist die Wahrscheinlichkeit für mindestens ein betroffenes Kind und zählt auch zwei oder drei Betroffene mit.
+- <InlineMath math="\tfrac{1}{4}" /> ist die Wahrscheinlichkeit für ein einzelnes Kind und sagt nichts darüber, wie viele von dreien betroffen sind.
+
+# Antwort
+
+Die Wahrscheinlichkeit, dass genau eines der drei Kinder Phenylketonurie hat, beträgt **<InlineMath math="\tfrac{27}{64}" />**.

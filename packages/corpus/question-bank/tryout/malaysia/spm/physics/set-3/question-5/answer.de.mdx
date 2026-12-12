@@ -1,13 +1,44 @@
-# Gleiche Impulse, ungleiche Energien
+# Gegeben
 
-Das System startet in Ruhe, also **bleibt der Gesamtimpuls null**: <InlineMath math="0{,}50 \times 3{,}0 = 1{,}5 v" />, der schwerere Block fährt mit <InlineMath math="v = 1{,}0\text{ m s}^{-1}" /> in die Gegenrichtung.
+Klötze von <InlineMath math="0{,}50\text{ kg}" /> und <InlineMath math="1{,}5\text{ kg}" /> ruhen auf einer glatten, waagerechten Bahn mit einer zusammengedrückten Feder dazwischen. Nach dem Lösen der Feder fährt der leichtere Klotz mit <InlineMath math="3{,}0\text{ m s}^{-1}" /> los, und jeder Klotz fährt danach **seine eigene glatte Rampe** hinauf, mit <InlineMath math="g=10\text{ m s}^{-2}" />. Im letzten Fall ist **der schwerere Klotz festgeklemmt**, und dieselbe, gleich weit zusammengedrückte Feder stößt den leichteren Klotz allein an.
 
-Auf einer glatten Rampe wird alle kinetische Energie zu Lageenergie, <InlineMath math="h = v^2 \div 2g" />.
+# Gesucht
+
+Die Höhe, die jeder Klotz erreicht, und die Höhe des leichteren Klotzes, wenn der schwerere festgeklemmt ist.
+
+# Lösung
+
+Stell dir ein Kind und einen Erwachsenen auf Schlittschuhen vor, die sich voneinander abstoßen. Beide bekommen **gleich große, entgegengesetzte Stöße**, darum gleitet das leichte Kind viel schneller davon. Stößt sich das Kind dagegen von einer Wand ab, bewegt sich nichts zurück, und das Kind bekommt die ganze Anstrengung.
+
+> Ein System, das aus der Ruhe startet, hat auch nach dem Abstoßen den Gesamtimpuls null, also sind beide Impulse gleich groß und entgegengesetzt. Ihre kinetischen Energien sind nicht gleich, weil sich der leichtere Körper schneller bewegt.
+
+## Geschwindigkeiten nach dem Lösen der Feder
+
+Vor dem Lösen ist der Gesamtimpuls null, also muss der schwerere Klotz den gleichen Impuls wie der leichtere in Gegenrichtung tragen.
+
+<BlockMath math="\begin{aligned}
+0{,}50\times3{,}0 &= 1{,}5\,v_2\\
+v_2 &= \frac{1{,}5}{1{,}5} = 1{,}0\text{ m s}^{-1}
+\end{aligned}" />
+
+Der schwerere Klotz fährt mit **<InlineMath math="1{,}0\text{ m s}^{-1}" /> in Gegenrichtung**, also mit einem Drittel der Geschwindigkeit des leichteren.
+
+## Höhen auf den glatten Rampen
+
+Auf einer glatten Rampe wird die ganze kinetische Energie zu Lageenergie. Die Masse kürzt sich, also **hängt die Höhe nur von der Geschwindigkeit ab**.
+
+<BlockMath math="\begin{aligned}
+\tfrac{1}{2}mv^2 = mgh \quad&\Rightarrow\quad h = \frac{v^2}{2g}\\
+h_1 &= \frac{3{,}0^2}{2\times10} = 0{,}45\text{ m} = 45\text{ cm}\\
+h_2 &= \frac{1{,}0^2}{2\times10} = 0{,}05\text{ m} = 5\text{ cm}
+\end{aligned}" />
+
+Das Balkendiagramm unten vergleicht die beiden Höhen. Achte auf das Verhältnis der Balken, nicht auf ihre Differenz.
 
 <Chart
   title={<>Erreichte Höhen</>}
   bars="apart"
-  categories={["Block 0.50 kg", "Block 1.5 kg"]}
+  categories={["Block 0,50 kg", "Block 1,5 kg"]}
   series={[
     { label: "Höhe (cm)", mark: "bar", values: [45, 5] },
   ]}
@@ -15,12 +46,25 @@ Auf einer glatten Rampe wird alle kinetische Energie zu Lageenergie, <InlineMath
   description={<>Der <InlineMath math="0{,}50\text{ kg}" />-Block steigt <InlineMath math="45\text{ cm}" />, der <InlineMath math="1{,}5\text{ kg}" />-Block <InlineMath math="5\text{ cm}" />, ein Verhältnis von neun.</>}
 />
 
-Leichterer Block: <InlineMath math="3{,}0^2 \div 20 = 0{,}45" /> m, also <InlineMath math="45" /> cm. Schwererer Block: <InlineMath math="1{,}0^2 \div 20 = 0{,}05" /> m, also <InlineMath math="5" /> cm. Dreifache Geschwindigkeit gibt **neunfache** Höhe.
+Die dreifache Geschwindigkeit ergibt **die neunfache Höhe**, weil die Höhe vom Quadrat der Geschwindigkeit abhängt.
 
-**Ein Klotz festgeklemmt**: Die Feder speicherte <InlineMath math="\tfrac{1}{2}(0{,}50)(3{,}0)^2 + \tfrac{1}{2}(1{,}5)(1{,}0)^2 = 2{,}25 + 0{,}75 = 3{,}0" /> J. Ist der schwerere Klotz fest, geht die ganze Energie von <InlineMath math="3{,}0" /> J an den leichteren, der <InlineMath math="3{,}0 \div (0{,}50 \times 10) = 0{,}60" /> m steigt, höher als zuvor.
+## Die Feder stößt nur einen Klotz an
 
-# Warum die anderen Antworten falsch sind
+Bestimm die in der Feder gespeicherte Energie aus der kinetischen Energie, die sie beiden Klötzen gab. Mit festgeklemmtem schwererem Klotz geht genau diese Energie **ganz an den leichteren Klotz**.
 
-- Der leichtere Klotz behält nicht dieselbe Geschwindigkeit: Mit festem zweiten Klotz erhält er die **ganze** gespeicherte Energie.
-- <InlineMath math="50\text{ cm}" /> addiert die beiden Höhen, doch die Energie ist <InlineMath math="mgh" /> mit der Masse jedes Klotzes.
-- <InlineMath math="15\text{ cm}" /> teilt die Höhe durch drei, als folgte die Höhe der Geschwindigkeit, doch sie folgt deren Quadrat.
+<BlockMath math="\begin{aligned}
+E &= \tfrac{1}{2}(0{,}50)(3{,}0)^2+\tfrac{1}{2}(1{,}5)(1{,}0)^2 = 2{,}25+0{,}75 = 3{,}0\text{ J}\\
+h &= \frac{E}{mg} = \frac{3{,}0}{0{,}50\times10} = 0{,}60\text{ m} = 60\text{ cm}
+\end{aligned}" />
+
+Der leichtere Klotz steigt jetzt **höher als vorher**, weil er auch die <InlineMath math="0{,}75\text{ J}" /> bekommt, die vorher der schwerere Klotz mitnahm.
+
+## Antworten mit falsch verteilter Energie
+
+- Wieder <InlineMath math="45\text{ cm}" /> bei festgeklemmtem schwererem Klotz nimmt an, dass der leichtere Klotz gleich schnell startet, doch er **bekommt jetzt die ganze gespeicherte Energie**.
+- <InlineMath math="50\text{ cm}" /> addiert die beiden Höhen, doch jede Höhe folgt aus <InlineMath math="mgh" /> mit der Masse des eigenen Klotzes, also lassen sich Höhen nicht einfach addieren.
+- <InlineMath math="15\text{ cm}" /> für den schwereren Klotz teilt die Höhe durch drei, als folgte die Höhe der Geschwindigkeit, obwohl sie ihrem Quadrat folgt.
+
+# Antwort
+
+Der leichtere Klotz steigt **<InlineMath math="45\text{ cm}" />** hoch, der schwerere **<InlineMath math="5\text{ cm}" />**, und mit festgeklemmtem schwererem Klotz steigt der leichtere **<InlineMath math="60\text{ cm}" />** hoch.

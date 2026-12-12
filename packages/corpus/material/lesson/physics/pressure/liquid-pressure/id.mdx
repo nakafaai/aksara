@@ -1,0 +1,88 @@
+export const metadata = {
+  title: "Tekanan Hidrostatis",
+  description:
+    "Definisikan tekanan sebagai gaya per luas, kaitkan dengan massa jenis, dan hitung kenaikan tekanan zat cair terhadap kedalaman di kolam, bendungan, dan menara air.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Tekanan",
+};
+
+## Gaya yang Tersebar di Bidang
+
+Pisau tajam mudah memotong, sedangkan sepatu salju mencegahmu terbenam di salju lunak. Keduanya bergantung pada **tekanan**, yaitu gaya normal yang bekerja pada setiap satuan luas:
+
+<BlockMath math="p = \frac{F}{A}" />
+
+Satuannya **pascal**, satu newton per meter persegi. Siswa dengan berat <InlineMath math="600\ \text{N}" /> yang berdiri di atas kedua kaki seluas total <InlineMath math="0{,}040\ \text{m}^2" /> memberi tekanan <InlineMath math="15{.}000\ \text{Pa}" /> pada lantai. Jika berdiri di atas satu hak sepatu seluas <InlineMath math="1{,}0\ \text{cm}^2" />, berat yang sama memberi tekanan enam juta pascal.
+
+Perancang mengubah luas untuk **mengatur tekanan**. Traktor dan tank menyebarkan beratnya pada ban lebar atau rantai agar tidak terbenam di lumpur. Paku, jarum, dan paku payung dibuat runcing, sehingga dorongan kecil menghasilkan tekanan sangat besar di ujungnya.
+
+## Massa Jenis Zat Cair
+
+Tekanan zat cair bergantung pada banyaknya massa dalam setiap meter kubik zat cair itu. Besaran ini disebut **massa jenis**, yaitu massa per satuan volume:
+
+<BlockMath math="\rho = \frac{m}{V}" />
+
+Air murni bermassa jenis sekitar <InlineMath math="1000\ \text{kg/m}^3" />, air laut sekitar <InlineMath math="1030\ \text{kg/m}^3" />, dan raksa <InlineMath math="13{.}600\ \text{kg/m}^3" />. Zat cair yang lebih rapat menekan lebih kuat pada kedalaman yang sama, karena kolom di atas setiap meter persegi lebih berat.
+
+Untuk menentukan massa jenis, ukur massa dan volumenya. Balok logam bermassa <InlineMath math="2{,}7\ \text{kg}" /> dengan volume <InlineMath math="0{,}0010\ \text{m}^3" /> memiliki massa jenis <InlineMath math="2700\ \text{kg/m}^3" />, dan nilai itu menandakan aluminium.
+
+## Makin Dalam Makin Besar
+
+Bayangkan kamu menyelam ke dasar kolam. Telingamu terasa makin tertekan, karena seluruh kolom air di atasmu mendorong ke bawah. **Tekanan hidrostatis** pada kedalaman <InlineMath math="h" /> bergantung pada kedalaman, massa jenis <InlineMath math="\rho" />, dan percepatan gravitasi <InlineMath math="g" />:
+
+<BlockMath math="p = \rho g h" />
+
+Ubah kedalaman dan massa jenis di bawah, lalu amati tekanan yang naik mengikuti garis lurus.
+
+<MathVisual
+  title={<>Tekanan Hidrostatis terhadap Kedalaman</>}
+  description={
+    <>
+      <InlineMath math="P = \rho g h" /> dalam kPa dengan{" "}
+      <InlineMath math="g = 9{,}81\ \text{m/s}^2" />. Air bermassa jenis{" "}
+      <InlineMath math="1000\ \text{kg/m}^3" /> di kedalaman{" "}
+      <InlineMath math="10\ \text{m}" /> menghasilkan{" "}
+      <InlineMath math="98{,}1\ \text{kPa}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 20 }, y: { min: 0, max: 260 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "r", min: 700, max: 1300, value: 1000, step: 10, label: "r" },
+      { name: "h", min: 0, max: 20, value: 10, step: 0.5, label: "h" },
+    ],
+    objects: [
+      { id: "pressure", kind: "function", appearance: "primary", formula: "x*r*9.81/1000", domain: { min: 0, max: 20 } },
+      { id: "now", kind: "marker", x: "h", y: "h*r*9.81/1000", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "kilopascal", formula: "h*r*9.81/1000" },
+    ],
+  }}
+  labels={{
+    r: <>Massa jenis <InlineMath math="\rho" /> dalam <InlineMath math="\text{kg/m}^3" /></>,
+    h: <>Kedalaman <InlineMath math="h" /> dalam <InlineMath math="\text{m}" /></>,
+    kilopascal: <>Tekanan hidrostatis dalam <InlineMath math="\text{kPa}" /></>,
+  }}
+/>
+
+Setiap tambahan <InlineMath math="10\ \text{m}" /> air tawar menambah sekitar <InlineMath math="98\ \text{kPa}" />, **hampir satu atmosfer**. Penyelam cepat merasakannya, dan kapal selam laut dalam membutuhkan lambung yang sangat tebal.
+
+> Tekanan zat cair hanya bergantung pada kedalaman dan massa jenis, tidak pernah pada bentuk atau lebar wadahnya.
+
+## Tekanan dalam Rancangan
+
+Pada kedalaman berapa pun, zat cair menekan **sama besar ke segala arah**, ke dasar, ke dinding, dan ke benda apa pun yang tercelup. Insinyur memanfaatkan sifat ini pada banyak bangunan.
+
+### Bendungan dan Tangki
+
+Dinding bendungan dibuat **paling tebal di bagian bawah**, karena air menekan paling kuat di dasar. Lubang pada ketinggian berbeda di tangki air menunjukkan hal yang sama: air memancar paling jauh dari lubang terbawah. Di dasar waduk sedalam <InlineMath math="50\ \text{m}" />, air menekan dengan sekitar <InlineMath math="490\ \text{kPa}" />.
+
+### Menara Air
+
+Kota menyimpan air di menara tinggi atau tangki di atas bukit. **Tinggi air** di atas setiap keran menentukan tekanannya, sehingga rumah di tempat lebih rendah mendapat aliran lebih deras. Tangki <InlineMath math="20\ \text{m}" /> di atas keran memberi sekitar <InlineMath math="196\ \text{kPa}" /> tanpa pompa.
+
+Kantong infus di rumah sakit digantung tinggi di atas pasien dengan alasan yang sama. Ketinggian itu memberi cairan tekanan yang cukup untuk **mengalir ke pembuluh darah**, yang tekanannya lebih tinggi daripada tekanan udara.

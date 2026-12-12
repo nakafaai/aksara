@@ -1,11 +1,28 @@
-# Herausfinden, welcher Draht zuerst <InlineMath math="30\text{ N}" /> erreicht
+# Gegeben
 
-Bilanziere die waagerechten und senkrechten Komponenten für ein Bild der Gewichtskraft <InlineMath math="W" />.
+Ein Bild hängt an **zwei Drähten unter <InlineMath math="30^\circ" /> und <InlineMath math="60^\circ" /> zur Waagerechten** auf entgegengesetzten Seiten. **Jeder Draht reißt, sobald seine Spannkraft <InlineMath math="30\text{ N}" /> übersteigt**. Das schwerste Bild hängt danach an zwei gleichen Drähten, jeder unter demselben Winkel <InlineMath math="\theta" /> zur Waagerechten.
+
+# Gesucht
+
+Die Gewichtskraft des schwersten Bildes, das das erste Drahtpaar trägt, und der kleinste Winkel <InlineMath math="\theta" />, bei dem die zwei gleichen Drähte es noch sicher halten.
+
+# Lösung
+
+Stell dir vor, zwei Freunde tragen eine schwere Tasche an zwei Riemen. Wer seinen Riemen **fast senkrecht** hält, trägt den Großteil der Last, ein schräg gezogener Riemen zieht vor allem gegen den anderen. Hier hebt der steilere Draht Q am meisten, also erreicht Q seine Grenze zuerst.
+
+> Ein Draht hebt nur mit seiner senkrechten Komponente. Je flacher er hängt, desto größer muss seine Spannkraft für dieselbe Last sein.
+
+## Der zuerst reißende Draht
+
+Im Gleichgewicht **heben sich die waagerechten Zugkräfte auf, und die senkrechten ergeben zusammen die Gewichtskraft** <InlineMath math="W" />. Schreib beide Bedingungen auf und löse nach jeder Spannkraft:
 
 <BlockMath math="\begin{aligned}
 T_P\cos30^\circ&=T_Q\cos60^\circ\ \Rightarrow\ T_Q=\sqrt3\,T_P\\
-T_P\sin30^\circ+T_Q\sin60^\circ&=W\ \Rightarrow\ T_P=\frac{W}{2},\ T_Q=0{,}87W
+T_P\sin30^\circ+T_Q\sin60^\circ&=\tfrac12T_P+\tfrac32T_P=2T_P=W\\
+T_P&=0{,}500W,\qquad T_Q=0{,}866W
 \end{aligned}" />
+
+Das Kräftediagramm unten zeigt die drei Kräfte am Haken des Bildes. Vergleich die Längen der beiden Pfeile für die Spannkräfte.
 
 <MathVisual
   title={<>Kräfte auf das Bild</>}
@@ -33,16 +50,29 @@ T_P\sin30^\circ+T_Q\sin60^\circ&=W\ \Rightarrow\ T_P=\frac{W}{2},\ T_Q=0{,}87W
   }}
 />
 
-**Der steilere Draht trägt mehr**, also reißt Q zuerst: <InlineMath math="0{,}87W=30\text{ N}" /> ergibt <InlineMath math="W=34{,}6\text{ N}" />.
+Der Pfeil von Draht Q ist länger, denn **der steilere Draht trägt mehr**. Q bestimmt also die Grenze. Setz die Spannkraft in Q gleich <InlineMath math="30\text{ N}" />, um das schwerste Bild zu finden:
 
-# Dasselbe Bild symmetrisch aufhängen
+<BlockMath math="\begin{aligned}
+0{,}866W&=30\text{ N}\\
+W&=\frac{30}{0{,}866}=34{,}64\text{ N}\approx34{,}6\text{ N}
+\end{aligned}" />
 
-**Jeder Draht trägt jetzt mit seiner senkrechten Komponente die halbe Last**. Die Spannkraft sinkt, je steiler die Drähte sind, also ist der kleinste sichere Winkel der, bei dem die Spannkraft genau <InlineMath math="30\text{ N}" /> beträgt.
+## Die Last gleichmäßig verteilen
 
-<BlockMath math="2(30)\sin\theta=34{,}6\ \Rightarrow\ \sin\theta=0{,}577\ \Rightarrow\ \theta=35{,}3^\circ" />
+Bei zwei gleichen Drähten unter demselben Winkel **hebt jeder Draht die halbe Last** mit seiner senkrechten Komponente. Ein kleinerer Winkel <InlineMath math="\theta" /> macht die Drähte flacher und ihre Spannkraft größer, also ist der kleinste sichere Winkel der, bei dem die Spannkraft genau <InlineMath math="30\text{ N}" /> erreicht:
 
-# Warum die anderen Antworten falsch sind
+<BlockMath math="\begin{aligned}
+2T\sin\theta&=W\\
+\sin\theta&=\frac{34{,}64}{2(30)}=0{,}5773\\
+\theta&=35{,}3^\circ
+\end{aligned}" />
 
-- <InlineMath math="54{,}7^\circ" /> **löst <InlineMath math="\cos\theta=0{,}577" /> und lässt die waagerechte Komponente die Last tragen**.
-- <InlineMath math="30{,}0^\circ" /> löst <InlineMath math="\tan\theta=0{,}577" />, und bei <InlineMath math="30^\circ" /> bräuchte jeder Draht <InlineMath math="34{,}6\text{ N}" /> und risse.
-- <InlineMath math="60{,}0\text{ N}" /> lässt Draht P zuerst <InlineMath math="30\text{ N}" /> erreichen, doch Q ist schon bei <InlineMath math="34{,}6\text{ N}" /> gerissen.
+## Gewichte und Winkel aus der falschen Komponente
+
+- <InlineMath math="34{,}6\text{ N}" /> mit <InlineMath math="54{,}7^\circ" /> löst <InlineMath math="\cos\theta=0{,}577" /> und lässt damit **die waagerechte Komponente die Last tragen**.
+- <InlineMath math="34{,}6\text{ N}" /> mit <InlineMath math="30{,}0^\circ" /> löst <InlineMath math="\tan\theta=0{,}577" />, doch bei <InlineMath math="30^\circ" /> müsste jeder Draht <InlineMath math="34{,}6\text{ N}" /> halten und würde reißen.
+- <InlineMath math="60{,}0\text{ N}" /> mit <InlineMath math="35{,}3^\circ" /> prüft nur Draht P, doch Draht Q ist längst gerissen, sobald die Last <InlineMath math="34{,}6\text{ N}" /> übersteigt.
+
+# Antwort
+
+Das schwerste Bild hat eine Gewichtskraft von **<InlineMath math="34{,}6\text{ N}" />**, und die zwei gleichen Drähte halten es sicher bis zu einem kleinsten Winkel von **<InlineMath math="\theta=35{,}3^\circ" />**.

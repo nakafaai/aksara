@@ -1,15 +1,38 @@
-# Auftrieb auf Meereshöhe
+# Gegeben
+
+Auf Meereshöhe strömt die Luft **über die Flügel mit <InlineMath math="75\text{ m s}^{-1}" /> und darunter mit <InlineMath math="65\text{ m s}^{-1}" />**. Die Flügelfläche beträgt <InlineMath math="20\text{ m}^2" />, die Luftdichte <InlineMath math="1{,}2\text{ kg m}^{-3}" />. Auf dem hoch gelegenen Flugplatz **hat die Luft nur <InlineMath math="75\%" /> der Dichte auf Meereshöhe, und jede Luftgeschwindigkeit ist <InlineMath math="1{,}2" />-mal so groß**. Nutze die gegebene Formel für den Druckunterschied und <InlineMath math="g=10\text{ N kg}^{-1}" />.
+
+# Gesucht
+
+Die größte Masse, die die Flügel beim Start auf dem hoch gelegenen Flugplatz heben können.
+
+# Lösung
+
+Halt ein Blatt Papier unter deine Unterlippe und blas darüber, dann hebt sich das Blatt. **Schnellere Luft oben bedeutet geringeren Druck oben**, also drückt die langsamere Luft darunter das Papier nach oben. Ein Flügel arbeitet genauso, und seine Kraft hängt sowohl von der Luftdichte als auch von der Geschwindigkeit ab.
+
+> Der Druckunterschied wächst mit dem Quadrat der Geschwindigkeit, aber nur proportional zur Dichte. Ein schnellerer Start kann dünnere Luft deshalb mehr als ausgleichen.
+
+## Auftrieb auf Meereshöhe
+
+Bestimm den Druckunterschied mit der gegebenen Formel und **multiplizier ihn mit der Flügelfläche**, um die Auftriebskraft und die getragene Masse zu erhalten:
 
 <BlockMath math="\begin{aligned}
-\Delta P&=\tfrac12(1{,}2)\left(75^2-65^2\right)=840\text{ Pa}\\
-F&=840\times20=16\,800\text{ N}\ \Rightarrow\ m=1680\text{ kg}
+\Delta P&=\tfrac12(1{,}2)\left(75^2-65^2\right)=0{,}6\times1400=840\text{ Pa}\\
+F&=\Delta P\,A=840\times20=16\,800\text{ N}\\
+m&=\frac{F}{g}=\frac{16\,800}{10}=1680\text{ kg}
 \end{aligned}" />
 
-# Dichte und Geschwindigkeiten zugleich ändern
+## Auftrieb auf dem hoch gelegenen Flugplatz
 
-Der Druckunterschied wächst mit <InlineMath math="\rho v^2" />. **Beide Geschwindigkeiten wachsen um den Faktor <InlineMath math="1{,}2" />, also wächst die Differenz ihrer Quadrate um <InlineMath math="1{,}44" />**, während die dünnere Luft sie mit <InlineMath math="0{,}75" /> multipliziert.
+Die Luft ist dünner, <InlineMath math="\rho=0{,}90\text{ kg m}^{-3}" />, doch die Geschwindigkeiten steigen auf <InlineMath math="90\text{ m s}^{-1}" /> und <InlineMath math="78\text{ m s}^{-1}" />. Setz **beide Änderungen in dieselbe Formel** ein:
 
-<BlockMath math="m=1680\times1{,}44\times0{,}75=1814\text{ kg}\approx1810\text{ kg}" />
+<BlockMath math="\begin{aligned}
+\Delta P&=\tfrac12(0{,}90)\left(90^2-78^2\right)=0{,}45\times2016=907{,}2\text{ Pa}\\
+F&=907{,}2\times20=18\,144\text{ N}\\
+m&=\frac{18\,144}{10}=1814\text{ kg}\approx1810\text{ kg}
+\end{aligned}" />
+
+Das Diagramm unten vergleicht die gehobene Masse in drei Fällen. Stell den mittleren Balken dem letzten gegenüber, um zu sehen, wie viel die dünnere Luft zurücknimmt.
 
 <Chart
   title={<>Masse, die die Flügel heben können</>}
@@ -22,8 +45,14 @@ Der Druckunterschied wächst mit <InlineMath math="\rho v^2" />. **Beide Geschwi
   valueLabel="Masse (kg)"
 />
 
-# Warum die anderen Antworten falsch sind
+Schnellere Luft allein würde <InlineMath math="2420\text{ kg}" /> heben, denn das Quadrat von <InlineMath math="1{,}2" /> steigert den Auftrieb um den Faktor <InlineMath math="1{,}44" />. **Die dünnere Luft nimmt dann ein Viertel zurück**, und beide Faktoren zusammen ergeben <InlineMath math="1{,}08" />, also hebt der hoch gelegene Flugplatz noch <InlineMath math="8\%" /> mehr als auf Meereshöhe.
 
-- <InlineMath math="2420\text{ kg}" /> **nimmt die höheren Geschwindigkeiten, vergisst aber die dünnere Luft**.
-- <InlineMath math="1510\text{ kg}" /> skaliert den Auftrieb mit <InlineMath math="1{,}2" /> statt mit <InlineMath math="1{,}2^2" />.
+## Vergessene Faktoren
+
+- <InlineMath math="2420\text{ kg}" /> nimmt die höheren Geschwindigkeiten, **vergisst aber die dünnere Luft**.
+- <InlineMath math="1510\text{ kg}" /> skaliert den Auftrieb mit <InlineMath math="1{,}2" /> statt mit <InlineMath math="1{,}2^2" />, als wüchse der Druckunterschied im gleichen Schritt wie die Geschwindigkeit.
 - <InlineMath math="1260\text{ kg}" /> berücksichtigt die dünnere Luft, vergisst aber den schnelleren Start.
+
+# Antwort
+
+Auf dem hoch gelegenen Flugplatz können die Flügel beim Start höchstens eine Masse von **<InlineMath math="1810\text{ kg}" />** heben.

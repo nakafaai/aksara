@@ -1,6 +1,27 @@
-# Jumlahkan seluruh kelewatan, kira separuh hayat, kemudian kira ke belakang
+# Diberi
 
-Sampel mereput sepanjang masa menunggu dan perjalanan: <InlineMath math="3.0 + 24 = 27" /> j, iaitu <InlineMath math="27 \div 6.0 = 4.5" /> separuh hayat. Mengira ke belakang, keaktifan berganda sekali bagi setiap separuh hayat: <InlineMath math="A_0 = 50 \times 2^{4.5}" />.
+Teknetium-99m mempunyai **separuh hayat <InlineMath math="6.0\text{ j}" />**, dan imbasan memerlukan <InlineMath math="50\text{ MBq}" /> pada saat suntikan. Sampel **menunggu <InlineMath math="3.0\text{ j}" />, kemudian dalam perjalanan selama <InlineMath math="24\text{ j}" />** sebelum suntikan. Penyingkiran oleh badan diabaikan.
+
+# Ditanya
+
+Keaktifan yang mesti ada pada sampel semasa disediakan, dan berapa lama selepas suntikan keaktifannya kekal melebihi <InlineMath math="1\text{ MBq}" />.
+
+# Penyelesaian
+
+Sampel radioaktif ibarat seketul ais yang **kehilangan separuh daripada bakinya** dalam setiap tempoh masa yang sama. Apabila kita mengira ke belakang dari saat suntikan, setiap separuh hayat menggandakan keaktifan. Separuh daripada satu separuh hayat tidak menambah separuh lagi, kerana lengkung reputan melengkung dan bukan garis lurus.
+
+> Setiap jam sebelum suntikan dikira, termasuk masa menunggu dan masa perjalanan. Dalam pecahan separuh hayat, keaktifan berubah mengikut kuasa dua, jadi separuh daripada satu separuh hayat ialah faktor <InlineMath math="\sqrt{2}" />.
+
+## Bilangan separuh hayat sebelum suntikan
+
+Jumlahkan masa menunggu dan masa perjalanan, kemudian bahagikan dengan separuh hayat untuk melihat **berapa kali penyeparuhan** berlaku sebelum suntikan.
+
+<BlockMath math="\begin{aligned}
+t&=3.0+24=27\text{ j}\\
+n&=\frac{27}{6.0}=4.5
+\end{aligned}" />
+
+Carta di bawah menjejak keaktifan dari penyediaan hingga suntikan. Perhatikan bagaimana keaktifan menjadi separuh setiap <InlineMath math="6\text{ j}" /> dan melengkung, bukan jatuh dalam garis lurus.
 
 <Chart
   title={<>Keaktifan daripada Penyediaan hingga Suntikan</>}
@@ -12,12 +33,34 @@ Sampel mereput sepanjang masa menunggu dan perjalanan: <InlineMath math="3.0 + 2
   description={<>Dalam <InlineMath math="27\text{ j}" />, empat setengah separuh hayat, keaktifan jatuh daripada kira-kira <InlineMath math="1130\text{ MBq}" /> kepada <InlineMath math="50\text{ MBq}" />. Lengkung menjadi separuh setiap <InlineMath math="6\text{ j}" />, jadi ia bukan garis lurus. Masa dalam jam.</>}
 />
 
-<InlineMath math="2^{4.5} = 2^4 \times \sqrt{2} = 22.6" />, jadi <InlineMath math="A_0 = 50 \times 22.6 \approx 1130" /> MBq. Separuh daripada satu separuh hayat mendarab dengan <InlineMath math="\sqrt{2}" />, **bukan dengan satu setengah**.
+Lengkung itu berakhir pada <InlineMath math="50\text{ MBq}" /> selepas <InlineMath math="4.5" /> kali penyeparuhan, jadi **membacanya ke belakang** memberi keaktifan awal.
 
-**Melebihi <InlineMath math="1" /> MBq**: menyeparuhkan daripada <InlineMath math="50" /> MBq memberi <InlineMath math="25" />, <InlineMath math="12.5" />, <InlineMath math="6.25" />, <InlineMath math="3.1" /> dan <InlineMath math="1.56" /> MBq selepas lima separuh hayat, <InlineMath math="30" /> j, dan <InlineMath math="0.78" /> MBq selepas enam, <InlineMath math="36" /> j. Keaktifan jatuh melepasi <InlineMath math="1" /> MBq di antara kedua-dua masa itu.
+## Keaktifan semasa penyediaan
 
-# Mengapa pilihan lain salah
+Setiap separuh hayat ke belakang menggandakan keaktifan, dan **baki setengah daripada satu separuh hayat** mendarabnya dengan <InlineMath math="\sqrt{2}" />.
 
-- <InlineMath math="800\text{ MBq}" /> hanya mengira perjalanan <InlineMath math="24" /> j dan terlupa **masa menunggu tiga jam**.
-- <InlineMath math="1200\text{ MBq}" /> mengambil garis lurus di tengah antara <InlineMath math="800" /> dan <InlineMath math="1600" />, tetapi reputan adalah eksponen, jadi separuh daripada satu separuh hayat ialah faktor <InlineMath math="\sqrt{2}" />.
-- Antara <InlineMath math="24" /> j dengan <InlineMath math="30" /> j berhenti satu penyeparuhan terlalu awal: selepas empat separuh hayat keaktifan masih <InlineMath math="3.1" /> MBq.
+<BlockMath math="\begin{aligned}
+A_0&=50\times 2^{4.5}=50\times 2^4\times\sqrt{2}\\
+&=50\times 22.63=1131\text{ MBq}\approx 1130\text{ MBq}
+\end{aligned}" />
+
+## Masa melebihi satu megabecquerel
+
+Selepas suntikan, separuhkan <InlineMath math="50\text{ MBq}" /> setiap <InlineMath math="6.0\text{ j}" /> dan cari bila keaktifan **melepasi <InlineMath math="1\text{ MBq}" />**.
+
+<BlockMath math="\begin{aligned}
+30\text{ j}&:\ 50\times\left(\tfrac{1}{2}\right)^5=1.56\text{ MBq}\\
+36\text{ j}&:\ 50\times\left(\tfrac{1}{2}\right)^6=0.78\text{ MBq}
+\end{aligned}" />
+
+Keaktifan masih melebihi <InlineMath math="1\text{ MBq}" /> pada <InlineMath math="30\text{ j}" /> dan di bawahnya pada <InlineMath math="36\text{ j}" />, jadi keaktifan **jatuh melepasi <InlineMath math="1\text{ MBq}" /> di antara kedua-dua masa itu**.
+
+## Jawapan yang tertinggal sebahagian kelewatan atau meluruskan lengkung
+
+- <InlineMath math="800\text{ MBq}" /> hanya mengira perjalanan <InlineMath math="24\text{ j}" /> dan terlupa **masa menunggu tiga jam** sebelum sampel dihantar.
+- <InlineMath math="1200\text{ MBq}" /> mengambil garis lurus di tengah antara <InlineMath math="800" /> dan <InlineMath math="1600\text{ MBq}" />, sedangkan reputan adalah eksponen dan separuh daripada satu separuh hayat ialah faktor <InlineMath math="\sqrt{2}" />.
+- Antara <InlineMath math="24\text{ j}" /> dan <InlineMath math="30\text{ j}" /> berhenti satu penyeparuhan terlalu awal, kerana selepas empat separuh hayat keaktifan masih <InlineMath math="3.1\text{ MBq}" />.
+
+# Jawapan
+
+Sampel mesti mempunyai **kira-kira <InlineMath math="1130\text{ MBq}" /> semasa disediakan, dan selepas suntikan keaktifannya kekal melebihi <InlineMath math="1\text{ MBq}" /> selama antara <InlineMath math="30\text{ j}" /> dan <InlineMath math="36\text{ j}" />**.

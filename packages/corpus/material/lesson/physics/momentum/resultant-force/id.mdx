@@ -1,0 +1,104 @@
+export const metadata = {
+  title: "Gaya Resultan dan Percepatan",
+  description:
+    "Terapkan hukum kedua Newton pada mobil dan kotak, hitung gesekan dalam gaya resultan, dan cari tegangan tali yang menghubungkan dua balok yang ditarik.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Gaya dan Gerak I",
+};
+
+## Gaya Tak Seimbang
+
+Hukum pertama menjelaskan apa yang terjadi saat gaya seimbang. **Hukum kedua Newton** membahas keadaan sebaliknya: gaya yang tidak seimbang mengubah kecepatan, dan **percepatan** yang dihasilkannya sebanding dengan gaya resultan serta berbanding terbalik dengan massa.
+
+<BlockMath math="F = ma" />
+
+Di sini <InlineMath math="F" /> adalah gaya resultan dalam newton, <InlineMath math="m" /> adalah massa dalam kilogram, dan <InlineMath math="a" /> adalah percepatan dalam <InlineMath math="\text{m/s}^2" />. Persamaan ini juga mendefinisikan satuannya: **satu newton** adalah gaya yang memberi massa <InlineMath math="1\ \text{kg}" /> percepatan <InlineMath math="1\ \text{m/s}^2" />.
+
+Gaya dan percepatan sama-sama **besaran vektor**, dan percepatan selalu searah dengan gaya resultan. Gaya yang berlawanan arah dengan gerak menghasilkan perlambatan. Misalnya, gaya resultan <InlineMath math="12\ \text{N}" /> pada benda <InlineMath math="3{,}0\ \text{kg}" /> menghasilkan percepatan <InlineMath math="4{,}0\ \text{m/s}^2" />.
+
+## Pengaruh Massa Benda
+
+Untuk gaya yang tetap, massa dua kali lipat membuat percepatan menjadi setengahnya. Garis di bawah menggambarkan percepatan terhadap gaya, penggeser mengatur massa, dan penanda mengikuti percepatan yang dihasilkan gaya <InlineMath math="6\ \text{N}" />.
+
+<MathVisual
+  title={<>Percepatan terhadap Gaya Resultan</>}
+  description={
+    <>
+      Garis <InlineMath math="a = F/m" /> dengan gaya <InlineMath math="F" />{" "}
+      dalam N dan percepatan dalam <InlineMath math="\text{m/s}^2" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10.5 }, y: { min: 0, max: 10.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "m", min: 1, max: 5, value: 2, step: 0.5, label: "m" },
+    ],
+    objects: [
+      { id: "line", kind: "function", appearance: "primary", formula: "x/m", domain: { min: 0, max: 10 } },
+      { id: "sample", kind: "marker", x: "6", y: "6/m", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "acceleration", formula: "6/m" },
+    ],
+  }}
+  labels={{
+    m: <>Massa <InlineMath math="m" /> dalam kg</>,
+    acceleration: <>Percepatan pada <InlineMath math="F = 6\ \text{N}" /></>,
+  }}
+/>
+
+Benda yang lebih berat menghasilkan **garis yang lebih landai**, karena perlu gaya lebih besar untuk percepatan yang sama. Gagasan yang sama dipakai untuk menentukan gaya mesin mobil. Mempercepat mobil <InlineMath math="1500\ \text{kg}" /> dari diam hingga <InlineMath math="20\ \text{m/s}" /> dalam <InlineMath math="8{,}0\ \text{s}" /> membutuhkan gaya resultan berikut:
+
+<BlockMath math="a = \frac{20 - 0}{8{,}0} = 2{,}5\ \text{m/s}^2, \qquad F = 1500 \cdot 2{,}5 = 3750\ \text{N}" />
+
+## Gesekan Melawan Gerak
+
+**Gaya gesek** bekerja sepanjang bidang sentuh dan selalu melawan gerak meluncur atau kecenderungan untuk meluncur. Gesekan mengubah sebagian energi kinetik menjadi panas, itulah sebabnya rem dan ban menjadi hangat. Gesekan berguna untuk berjalan dan mengerem, tetapi memboroskan energi pada mesin, sehingga insinyur memakai pelumas dan bantalan.
+
+Saat kamu mendorong kotak <InlineMath math="5{,}0\ \text{kg}" /> dengan gaya <InlineMath math="30\ \text{N}" /> melawan gesekan <InlineMath math="10\ \text{N}" />, hanya **selisihnya** yang mempercepat kotak:
+
+<BlockMath math="a = \frac{30 - 10}{5{,}0} = 4{,}0\ \text{m/s}^2" />
+
+Sebelum kotak bergerak, **gesekan statis** membesar mengikuti doronganmu sampai batas tertentu. Begitu kotak meluncur, gesekan kinetis yang sedikit lebih kecil mengambil alih, itulah sebabnya kotak berat lebih mudah dijaga tetap bergerak daripada mulai digerakkan.
+
+> Selalu cari gaya resultan lebih dulu. Gaya dorong dikurangi gesekan, bukan gaya dorong saja, yang masuk ke hukum kedua.
+
+## Benda yang Terhubung Tali
+
+Banyak soal menghubungkan dua benda dengan tali ringan, misalnya mobil yang menarik gandengan atau rangkaian troli. Tali yang tegang membuat kedua benda bergerak bersama, sehingga keduanya **memiliki satu percepatan yang sama**. Caranya memakai hukum kedua dua kali, sekali untuk seluruh sistem dan sekali untuk satu benda. Urutan ini penting, karena tegangan tali belum diketahui sampai percepatan sistem ditemukan.
+
+### Sistem Utuh Dahulu
+
+Anggap kedua balok sebagai satu benda. Tarikan tali termasuk gaya dalam yang saling meniadakan, sehingga **massa total** dan gaya luar saja yang menentukan percepatan sistem.
+
+### Mengisolasi Satu Balok
+
+Berikutnya, gambarkan gaya pada satu balok saja. Kini tali bertindak sebagai gaya luar bagi balok itu, dan hukum kedua untuk balok ini menghasilkan **tegangan tali**. Coba kedua langkah ini dengan lab di bawah.
+
+<ConnectedBlocksLab
+  title={<>Dua Balok Terhubung Tali yang Ditarik Bersama</>}
+  description={
+    <>
+      Balok depan <InlineMath math="2{,}0\ \text{kg}" /> ditarik{" "}
+      <InlineMath math="24\ \text{N}" /> sambil menyeret balok belakang{" "}
+      <InlineMath math="6{,}0\ \text{kg}" /> yang mengalami gesekan{" "}
+      <InlineMath math="4{,}0\ \text{N}" />.
+    </>
+  }
+  back={6}
+  friction={4}
+  front={2}
+  labels={{
+    acceleration: <>Percepatan sistem</>,
+    pull: <>Gaya tarik depan</>,
+    pullName: "Gaya tarik depan",
+    tension: <>Tegangan tali</>,
+    viewLabel: "Dua balok di lantai terhubung oleh seutas tali",
+  }}
+  pull={24}
+/>
+
+Dengan tarikan <InlineMath math="24\ \text{N}" />, gesekan <InlineMath math="4{,}0\ \text{N}" />, dan massa total <InlineMath math="8{,}0\ \text{kg}" />, sistem dipercepat <InlineMath math="2{,}5\ \text{m/s}^2" />. Balok belakang butuh gaya resultan <InlineMath math="15\ \text{N}" /> ditambah <InlineMath math="4{,}0\ \text{N}" /> untuk mengatasi gesekan, sehingga **tegangan talinya** <InlineMath math="19\ \text{N}" />.

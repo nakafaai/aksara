@@ -1,0 +1,89 @@
+export const metadata = {
+  title: "Stoßtheorie und Einflussfaktoren",
+  description:
+    "Erkläre wirksame Stöße und Aktivierungsenergie, verknüpfe Oberfläche, Konzentration, Druck und Temperatur mit Stößen und wende das in Küche und Fabrik an.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Reaktionsgeschwindigkeit",
+};
+
+## Wirksame Stöße
+
+Teilchen reagieren nur bei einem **wirksamen Zusammenstoß**: Sie müssen in **günstiger räumlicher Orientierung** aufeinandertreffen und mindestens die **Aktivierungsenergie** <InlineMath math="E_a" /> aufbringen.
+
+Die meisten Stöße in einem Gas oder einer Lösung lassen die Teilchen nur auseinanderprallen. Jede Änderung, die **die Zahl wirksamer Stöße pro Sekunde** erhöht, erhöht deshalb die Geschwindigkeit.
+
+In Luft bei Raumtemperatur wird jedes Molekül milliardenfach pro Sekunde getroffen. Wie schnell eine Reaktion läuft, entscheidet deshalb der Anteil erfolgreicher Stöße, nicht die Zahl der Treffer.
+
+## Vier Einflussgrößen
+
+Jeder Faktor in der Tabelle ändert entweder, **wie oft Teilchen zusammenstoßen**, oder, **wie viele Stöße genug Energie haben**. Die Temperatur ändert beides zugleich.
+
+| Erhöhter Faktor | Mikroskopische Folge | Grund für höheres Tempo |
+| :--- | :--- | :--- |
+| Zerteilungsgrad | Größere freie Feststoffoberfläche | Mehr Stöße pro Zeit an der Grenzfläche |
+| Konzentration | Mehr Teilchen pro Volumeneinheit | Höhere Stoßhäufigkeit in der Lösung |
+| Gasdruck | Geringerer Abstand der Gasmoleküle | Höhere Stoßhäufigkeit im Gefäß |
+| Temperatur | Schnellere Teilchen und breitere Verteilung | Mehr Stöße plus größerer Anteil über der Schwelle |
+
+> Eine höhere Temperatur senkt niemals die Aktivierungsenergie, sondern befördert deutlich mehr Teilchen über die bestehende Energieschwelle.
+
+Verändere unten Feststoffform, Temperatur und Konzentration im 3D-Reaktionsgefäß samt Energieverteilung, um Stoßrate und wirksamen Flächenanteil rechts von <InlineMath math="E_a" /> zu verfolgen.
+
+<CollisionTheoryEnergyLab
+  title={<>Stoßhäufigkeit und kinetische Energieverteilung</>}
+  description={
+    <>
+      Wechsle von Brocken zu Pulver und variiere Temperatur sowie Konzentration,
+      um Teilchenstöße und den wirksamen Energieanteil wachsen zu sehen.
+    </>
+  }
+  surfaces={["lump", "granules", "powder"]}
+  temperature={{ min: 280, max: 380, value: 300 }}
+  concentration={{ min: 0.2, max: 2, value: 1 }}
+  labels={{
+    surface: "Zerteilungsgrad",
+    surfaces: {
+      lump: "Großer Brocken",
+      granules: "Granulat",
+      powder: "Feines Pulver",
+    },
+    temperature: "Temperatur",
+    concentration: "Konzentration",
+    activationEnergy: <>Aktivierungsbarriere</>,
+    collisionFreq: <>Gesamte Stoßhäufigkeit</>,
+    effectiveRate: <>Wirksame Stoßrate</>,
+    parts: {
+      reactants: "Eduktteilchen",
+      products: "Produktteilchen",
+      activationLine: "Aktivierungsschwelle",
+      shadedArea: "Teilchen über Barriere",
+      vessel: "Reaktionsgefäß",
+    },
+    view: "3D-Reaktionsgefäß kombiniert mit Energieverteilungskurve für wirksame Stöße oberhalb der Aktivierungsenergie",
+  }}
+/>
+
+Mehr Säure gleicher Stoffmengenkonzentration verändert die Teilchenzahl pro Volumen nicht, weshalb die Anfangsgeschwindigkeit unverändert bleibt, selbst wenn bei zuvor limitierter Säure mehr Endprodukt entsteht.
+
+## Faktoren im Alltag
+
+Dieselben vier Faktoren erklären Entscheidungen in Küche, Landwirtschaft und Fabrik, wo man **unerwünschte Reaktionen bremst**, etwa das Verderben von Lebensmitteln, oder nützliche beschleunigt, etwa das Kochen und das Verbrennen von Brennstoff.
+
+### Reaktionen bremsen
+
+Ein Kühlschrank hält Lebensmittel kalt, dadurch laufen die Zersetzungsreaktionen der Bakterien langsamer, und Milch bleibt Tage statt Stunden frisch. Ganzes Gemüse hält sich auch länger als geschnittenes, weil **weniger Oberfläche** an der Luft liegt.
+
+### Reaktionen beschleunigen
+
+Im Schnellkochtopf siedet Wasser bei etwa <InlineMath math="120\ {}^\circ\text{C}" />, deshalb gart Essen viel schneller als im offenen Topf. Kleine Zweige fangen leichter Feuer als ein Holzscheit, und feiner Mehlstaub in einer Mühle kann sogar explodieren, weil **seine riesige Oberfläche** ihn fast schlagartig verbrennen lässt.
+
+## Eine Temperaturregel
+
+Für viele Reaktionen nahe Raumtemperatur verdoppelt eine Erhöhung um etwa <InlineMath math="10\ \text{K}" /> **ungefähr die Geschwindigkeit**. Erwärmst du eine Reaktion von <InlineMath math="20\ {}^\circ\text{C}" /> auf <InlineMath math="40\ {}^\circ\text{C}" />, läuft sie also etwa viermal so schnell:
+
+<BlockMath math="2 \cdot 2 = 4" />
+
+Das ist nur eine Faustregel, zeigt aber, warum eine kleine Temperaturänderung so viel bewirkt: Der Anteil der Teilchen über der Aktivierungsenergie wächst viel schneller als ihre mittlere Geschwindigkeit.
+
+Dieselbe Regel erklärt, warum eine Reaktion im kalten Labor im Winter spürbar länger dauern kann als dieselbe Reaktion an einem heißen Sommertag.

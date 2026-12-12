@@ -1,10 +1,51 @@
-# What the circuit wants
+# Given
 
-Think of the pump as a gardener who waters when the soil is dry and it is not raining, or whenever you press the button, but never from an empty tank. **That is <InlineMath math="P=(S\cdot\overline{R}+M)\cdot\overline{E}" />**. With <InlineMath math="E=1" /> nothing runs. With <InlineMath math="E=0" /> the pump runs for all four combinations with <InlineMath math="M=1" /> and for one more, dry soil with no rain, so <InlineMath math="5" /> of the <InlineMath math="16" />. Leaving <InlineMath math="E" /> out of the count doubles it to <InlineMath math="10" />.
+The pump runs when <InlineMath math="P=1" />. The soil sensor <InlineMath math="S" /> and the rain sensor <InlineMath math="R" /> **after a NOT gate** feed an AND gate, its output and the manual switch <InlineMath math="M" /> feed an OR gate, and that output and the tank sensor <InlineMath math="E" /> after a second NOT gate feed the last AND gate.
 
-# The tank decides for itself
+The full tank holds **exactly <InlineMath math="3" /> hours of pumping** and is **refilled at the start of hour <InlineMath math="7" />**. For a whole hour <InlineMath math="E=1" /> if the tank is empty at the start of that hour. The table in the question gives <InlineMath math="S" />, <InlineMath math="R" /> and <InlineMath math="M" /> for eight hours.
 
-A torch whose battery lasts three hours goes dark after three hours of use, not after three hours on the clock. **The pump wants to run in hours <InlineMath math="1" />, <InlineMath math="3" />, <InlineMath math="4" />, <InlineMath math="5" />, <InlineMath math="6" />, <InlineMath math="7" /> and <InlineMath math="8" />, but hours <InlineMath math="1" />, <InlineMath math="3" /> and <InlineMath math="4" /> use up the tank, so hours <InlineMath math="5" /> and <InlineMath math="6" /> start with <InlineMath math="E=1" />**. The refill brings hours <InlineMath math="7" /> and <InlineMath math="8" /> back, so the pump runs for <InlineMath math="5" /> hours. Ignoring the tank gives <InlineMath math="7" />.
+# Asked
+
+In how many of the sixteen input combinations the pump runs, in how many of the eight hours it runs, and in how many hours it would run if the NOT gate on <InlineMath math="R" /> were missing.
+
+# Solution
+
+Think of the pump as a gardener who waters when **the soil is dry and it is not raining**, or whenever you press the button, but never from an empty tank.
+
+> The tank sensor depends on how many hours the pump has already run, so work through the hours in order instead of judging each hour on its own.
+
+## The logic of the pump
+
+Reading the gates from the sensors to the pump gives the output:
+
+<BlockMath math="P=(S\cdot\overline{R}+M)\cdot\overline{E}" />
+
+With <InlineMath math="E=1" /> nothing runs. With <InlineMath math="E=0" /> the pump runs for **all four combinations with <InlineMath math="M=1" />**, and for one more, <InlineMath math="S=1" /> with <InlineMath math="R=0" /> and <InlineMath math="M=0" />. That makes <InlineMath math="5" /> of the <InlineMath math="16" /> combinations.
+
+## Working through the eight hours
+
+The table below follows both circuits hour by hour. In each row, a circuit runs only when it wants to and **the tank was not empty at the start of the hour**.
+
+| Hour | Circuit wants to run | Circuit runs | Without NOT wants to run | Without NOT runs |
+| --- | --- | --- | --- | --- |
+| <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="0" /> | <InlineMath math="0" /> |
+| <InlineMath math="2" /> | <InlineMath math="0" /> | <InlineMath math="0" /> | <InlineMath math="1" /> | <InlineMath math="1" /> |
+| <InlineMath math="3" /> | <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="1" /> |
+| <InlineMath math="4" /> | <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="0" /> | <InlineMath math="0" /> |
+| <InlineMath math="5" /> | <InlineMath math="1" /> | <InlineMath math="0" /> | <InlineMath math="1" /> | <InlineMath math="1" /> |
+| <InlineMath math="6" /> | <InlineMath math="1" /> | <InlineMath math="0" /> | <InlineMath math="0" /> | <InlineMath math="0" /> |
+| <InlineMath math="7" /> | <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="1" /> |
+| <InlineMath math="8" /> | <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="0" /> | <InlineMath math="0" /> |
+
+Hours <InlineMath math="1" />, <InlineMath math="3" /> and <InlineMath math="4" /> use up the tank, so hours <InlineMath math="5" /> and <InlineMath math="6" /> start with <InlineMath math="E=1" /> and stay off. The refill brings hours <InlineMath math="7" /> and <InlineMath math="8" /> back, so **the working pump runs for <InlineMath math="5" /> hours**.
+
+## Without the NOT gate
+
+Now the gardener waters when the soil is dry **and it is raining**, the wrong way round:
+
+<BlockMath math="P'=(S\cdot R+M)\cdot\overline{E}" />
+
+The chart below shows the water left at the start of each hour, in hours of pumping, for both circuits. Look for the hour where each line first reaches zero.
 
 <Chart
   title={<>Water left in the tank at the start of each hour</>}
@@ -17,11 +58,14 @@ A torch whose battery lasts three hours goes dark after three hours of use, not 
   valueLabel="Water left (hours of pumping)"
 />
 
-# Without the NOT gate
+The faulty circuit runs in hours <InlineMath math="2" />, <InlineMath math="3" /> and <InlineMath math="5" />, so its tank **is still not empty at the start of hour <InlineMath math="5" />**. It empties one hour later than the working one, and after the refill only hour <InlineMath math="7" /> runs, so it runs for <InlineMath math="4" /> hours.
 
-Now the gardener waters when the soil is dry and it is raining, the wrong way round. **Hour <InlineMath math="1" /> stops, hour <InlineMath math="2" /> starts, and hours <InlineMath math="3" /> and <InlineMath math="5" /> still run on <InlineMath math="M" />, so the tank is empty after hour <InlineMath math="5" />. After the refill only hour <InlineMath math="7" /> runs, so the faulty pump runs for <InlineMath math="4" /> hours**. Copying the empty hours of the working pump, <InlineMath math="5" /> and <InlineMath math="6" />, wrongly stops hour <InlineMath math="5" /> and gives <InlineMath math="3" />.
+## Answers that skip the tank or the order
 
-<BlockMath math="\begin{aligned}
-P&=(S\cdot\overline{R}+M)\cdot\overline{E}\\
-P'&=(S\cdot R+M)\cdot\overline{E}
-\end{aligned}" />
+- Ten combinations leaves **<InlineMath math="E" /> out of the count**, which doubles the five.
+- Seven hours ignores the tank and lets the pump run in every hour it wants to.
+- Three hours for the faulty circuit copies the empty hours of the working circuit, although the faulty tank still holds water at the start of hour <InlineMath math="5" />.
+
+# Answer
+
+The pump runs in **<InlineMath math="5" /> of the <InlineMath math="16" /> combinations and in <InlineMath math="5" /> of the eight hours, and without the NOT gate on <InlineMath math="R" /> it would run in <InlineMath math="4" /> hours**.

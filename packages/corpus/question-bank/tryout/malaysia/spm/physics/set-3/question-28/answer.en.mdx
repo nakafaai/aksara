@@ -1,6 +1,27 @@
-# A voltmeter in parallel changes the resistance it measures
+# Given
 
-Without a meter, each resistor would take half the supply, <InlineMath math="6.0" /> V. But the <InlineMath math="10\text{ k}\Omega" /> voltmeter is **in parallel** with the lower resistor: <InlineMath math="(10 \times 10) \div (10 + 10) = 5\text{ k}\Omega" />.
+Two <InlineMath math="10\text{ k}\Omega" /> resistors are in series across a <InlineMath math="12\text{ V}" /> supply with negligible internal resistance. A voltmeter of **<InlineMath math="10\text{ k}\Omega" />** is connected across the lower resistor and then replaced by one of **<InlineMath math="1\text{ M}\Omega" />**. The reading must come **within <InlineMath math="1\%" /> of the true <InlineMath math="6.0\text{ V}" />**.
+
+# Asked
+
+The reading of each voltmeter, and the least resistance a voltmeter may have to read within <InlineMath math="1\%" /> of <InlineMath math="6.0\text{ V}" />.
+
+# Solution
+
+Measuring the depth of a puddle with a big sponge changes the depth you measure. A voltmeter in parallel is like that sponge, because it **opens a second path for the current** around the resistor it measures. Only a meter with a far higher resistance leaves the circuit almost as it was.
+
+> A voltmeter joins the circuit in parallel with what it measures. The smaller its resistance compared with that resistor, the more it lowers the voltage it is trying to read.
+
+## Reading of the ten kilohm meter
+
+The meter and the lower resistor form a **parallel pair**, and that pair is in series with the upper resistor.
+
+<BlockMath math="\begin{aligned}
+R_{\text{pair}}&=\frac{10\times 10}{10+10}=5.0\text{ k}\Omega\\
+V&=12\times\frac{5.0}{10+5.0}=4.0\text{ V}
+\end{aligned}" />
+
+The flowchart below runs the same divider twice, once with each meter. Look at how much the lower half of the divider shrinks in each case.
 
 <Mermaid
   title={<>The Meter Becomes Part of the Circuit</>}
@@ -13,12 +34,43 @@ Without a meter, each resistor would take half the supply, <InlineMath math="6.0
   `}
 />
 
-Now the divider is <InlineMath math="10\text{ k}\Omega" /> and <InlineMath math="5\text{ k}\Omega" />, so the lower part gets <InlineMath math="12 \times 5 \div 15 = 4.0" /> V. With the <InlineMath math="1\text{ M}\Omega" /> meter the lower part is about <InlineMath math="9.9\text{ k}\Omega" />, and the reading is about <InlineMath math="6.0" /> V, because a meter much larger than the resistor draws almost no current.
+The <InlineMath math="10\text{ k}\Omega" /> meter halves the lower resistance, so the lower half takes only a third of the supply. The <InlineMath math="1\text{ M}\Omega" /> meter **barely changes the lower half**.
 
-**Least resistance for <InlineMath math="1\%" />**: the reading must be at least <InlineMath math="5.94" /> V, so the lower pair needs <InlineMath math="12 R_p \div (10\,000 + R_p) \ge 5.94" />, which gives <InlineMath math="R_p \ge 9802\,\Omega" />. In parallel with <InlineMath math="10\text{ k}\Omega" /> that needs <InlineMath math="R_V \ge 9802 \times 10\,000 \div 198 = 4.95 \times 10^5\,\Omega" />, about <InlineMath math="0.50\text{ M}\Omega" />.
+## Reading of the one megohm meter
 
-# Why the other options are wrong
+The second meter is a hundred times larger than the resistor, so the parallel pair stays close to <InlineMath math="10\text{ k}\Omega" /> and the reading stays **close to the true value**.
 
-- <InlineMath math="6.0\text{ V}" /> with either meter treats both voltmeters as **ideal**, but the first one is no larger than the resistor it is across.
-- <InlineMath math="1.0\text{ M}\Omega" /> is safe but not the least: a meter of half that resistance is already within <InlineMath math="1\%" />.
-- <InlineMath math="8.0\text{ V}" /> is the voltage across the **upper** resistor when the first meter is connected.
+<BlockMath math="\begin{aligned}
+R_{\text{pair}}&=\frac{10\times 1000}{10+1000}=9.90\text{ k}\Omega\\
+V&=12\times\frac{9.90}{10+9.90}=5.97\text{ V}\approx 6.0\text{ V}
+\end{aligned}" />
+
+## Least resistance for a one percent error
+
+The reading must be at least <InlineMath math="0.99\times 6.0=5.94\text{ V}" />. First find the **smallest parallel pair** that gives this reading, then the meter that makes that pair.
+
+<BlockMath math="\begin{aligned}
+12\times\frac{R_p}{10\,000+R_p}&\ge 5.94\\
+6.06\,R_p&\ge 59\,400\\
+R_p&\ge 9802\,\Omega
+\end{aligned}" />
+
+The pair is the lower resistor and the meter in parallel, so solve that relation for the meter.
+
+<BlockMath math="\begin{aligned}
+\frac{1}{R_V}&=\frac{1}{R_p}-\frac{1}{10\,000}\\
+R_V&=\frac{9802\times 10\,000}{10\,000-9802}\\
+&=4.95\times 10^5\,\Omega\approx 0.50\text{ M}\Omega
+\end{aligned}" />
+
+A meter of about **fifty times the resistance** it measures keeps the error within <InlineMath math="1\%" />.
+
+## Answers that treat the meter as ideal or swap the resistor
+
+- <InlineMath math="6.0\text{ V}" /> with either meter treats both voltmeters as **ideal**, although the first one is no larger than the resistor it measures.
+- <InlineMath math="1.0\text{ M}\Omega" /> is safe but not the least, because a meter of half that resistance is already within <InlineMath math="1\%" />.
+- <InlineMath math="8.0\text{ V}" /> is the voltage across the upper resistor when the first meter is connected, not the reading across the lower one.
+
+# Answer
+
+The <InlineMath math="10\text{ k}\Omega" /> meter reads **<InlineMath math="4.0\text{ V}" />, the <InlineMath math="1\text{ M}\Omega" /> meter reads about <InlineMath math="6.0\text{ V}" />, and the voltmeter needs at least <InlineMath math="0.50\text{ M}\Omega" />** to stay within <InlineMath math="1\%" />.

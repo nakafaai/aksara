@@ -1,0 +1,94 @@
+export const metadata = {
+  title: "Radiasi Inti dan Persamaan Peluruhan",
+  description:
+    "Bandingkan radiasi alfa, beta, dan gamma, setarakan persamaan peluruhan, ukur radiasi latar, dan tangani sumber radioaktif dengan aman.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Fisika Inti",
+};
+
+## Spontan dan Acak
+
+Inti yang tidak stabil dapat berubah menjadi inti yang lebih stabil dengan memancarkan radiasi. **Peluruhan radioaktif** ini terjadi secara spontan dan acak. Tidak ada yang bisa menebak inti mana yang meluruh berikutnya, dan pemanasan, tekanan, atau reaksi kimia tidak dapat mempercepatnya. Radiasinya juga keluar dari inti ke arah yang acak.
+
+Henri Becquerel menemukan gejala ini pada tahun <InlineMath math="1896" />, ketika garam uranium menghitamkan pelat foto yang terbungkus rapat.
+
+Inti biasanya tidak stabil karena memiliki **terlalu banyak neutron** atau memang terlalu berat. Setiap peluruhan menggeser inti menuju susunan proton dan neutron yang lebih stabil.
+
+## Tiga Jenis Pancaran
+
+Inti radioaktif memancarkan tiga jenis radiasi utama. Ketiganya berbeda dalam penyusunnya, seberapa kuat mengionkan atom yang dilewati, dan seberapa jauh menembus materi:
+
+- **Partikel alfa** adalah inti helium bermuatan <InlineMath math="+2" />. Daya ionisasinya kuat dan dapat dihentikan oleh kertas atau beberapa sentimeter udara.
+- **Partikel beta** adalah elektron cepat bermuatan <InlineMath math="-1" />. Daya ionisasinya sedang dan dapat dihentikan oleh aluminium setebal beberapa milimeter.
+- **Sinar gamma** adalah gelombang elektromagnetik tanpa muatan. Daya ionisasinya lemah dan hanya dapat dikurangi oleh timbal atau beton yang tebal.
+
+### Mengion dan Menembus
+
+Partikel alfa membawa muatan dan energi kinetik yang besar, sehingga melepaskan elektron dari banyak atom dan cepat kehilangan energinya. Sinar gamma jarang berinteraksi, sehingga **daya tembusnya jauh**. Lempeng timbal mengurangi intensitas gamma menjadi setengahnya untuk setiap tebal paruh, seperti terlihat pada grafik di bawah.
+
+<MathVisual
+  title={<>Sinar Gamma Menembus Timbal</>}
+  description={
+    <>
+      Persentase sinar gamma yang menembus lempeng timbal setebal{" "}
+      <InlineMath math="x" /> cm untuk tebal paruh yang dipilih.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 6.5 }, y: { min: 0, max: 105 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "d", min: 0.5, max: 2, value: 1.2, step: 0.1, label: "d" },
+      { name: "s", min: 0, max: 6, value: 3.6, step: 0.2, label: "s" },
+    ],
+    objects: [
+      { id: "curve", kind: "function", appearance: "primary", formula: "100*0.5^(x/d)", domain: { min: 0, max: 6 } },
+      { id: "now", kind: "marker", x: "s", y: "100*0.5^(s/d)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "passing", formula: "100*0.5^(s/d)" },
+      { key: "halvings", formula: "s/d" },
+    ],
+  }}
+  labels={{
+    d: <>Tebal paruh dalam cm</>,
+    s: <>Tebal timbal dalam cm</>,
+    passing: <>Persentase yang menembus</>,
+    halvings: <>Jumlah pengurangan setengah</>,
+  }}
+/>
+
+Dengan tebal paruh <InlineMath math="1{,}2\text{ cm}" />, timbal setebal <InlineMath math="3{,}6\text{ cm}" /> hanya meloloskan <InlineMath math="12{,}5\%" /> sinar gamma. Intensitasnya **tidak pernah mencapai nol**, itulah sebabnya sumber gamma memerlukan perisai tebal.
+
+### Belok dalam Medan
+
+Medan listrik dan medan magnet mendorong partikel bermuatan ke samping. Partikel alfa dan beta membelok ke **arah berlawanan** karena tanda muatannya berlawanan. Partikel beta membelok lebih tajam karena ribuan kali lebih ringan. Sinar gamma tidak bermuatan sehingga lewat lurus. Arah dan besar pembelokan ini membantu ilmuwan mengenali jenis radiasi dari suatu sumber.
+
+## Menulis Persamaan Peluruhan
+
+Setiap persamaan peluruhan mempertahankan **nomor massa** pada baris atas dan **nomor atom** pada baris bawah.
+
+Pada peluruhan alfa, nomor massa turun <InlineMath math="4" /> dan nomor atom turun <InlineMath math="2" />. Pada peluruhan beta, sebuah neutron berubah menjadi proton dan elektron, sehingga nomor atom naik <InlineMath math="1" />:
+
+<MathContainer>
+<BlockMath math="{}^{226}_{88}\mathrm{Ra} \rightarrow {}^{222}_{86}\mathrm{Rn} + {}^{4}_{2}\mathrm{He}" />
+<BlockMath math="{}^{14}_{6}\mathrm{C} \rightarrow {}^{14}_{7}\mathrm{N} + {}^{0}_{-1}e" />
+</MathContainer>
+
+Peluruhan alfa dan beta sama-sama mengubah inti menjadi **unsur lain**. Pancaran gamma hanya melepaskan kelebihan energi dari inti yang tereksitasi, sehingga kedua bilangan tidak berubah.
+
+## Mendeteksi Radiasi
+
+**Tabung Geiger-Muller** yang terhubung ke pencacah mendeteksi radiasi pengion dan menampilkan laju cacah dalam cacah per sekon atau per menit.
+
+Walaupun tidak ada sumber di dekatnya, pencacah tetap berbunyi karena **radiasi latar**. Sumber utamanya adalah gas radon di udara, batuan dan bangunan, makanan dan minuman, serta sinar kosmik dari luar angkasa. Untuk mendapatkan laju cacah sumber saja, ukur radiasi latar lebih dulu lalu kurangkan.
+
+## Tetap Aman
+
+Radiasi pengion dapat membunuh sel, menyebabkan **mutasi**, dan memicu kanker. Petugas memegang sumber dengan penjepit panjang, menyimpannya di kotak berlapis timbal, dan tidak pernah mengarahkannya ke orang.
+
+Paparan berkurang jika kamu **mempersingkat waktu** di dekat sumber, **memperbesar jarak** darinya, dan memasang **perisai** di antara sumber dan tubuh. Sumber alfa paling berbahaya bila masuk ke tubuh, misalnya saat gas radon terhirup, karena daya ionisasinya yang kuat merusak sel di sekitarnya.
+
+> Waktu yang singkat, jarak yang jauh, dan perisai yang tepat adalah tiga cara mengurangi dosis dari sumber radioaktif apa pun.

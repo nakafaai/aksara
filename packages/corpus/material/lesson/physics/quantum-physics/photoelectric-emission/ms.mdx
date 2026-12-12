@@ -1,0 +1,118 @@
+export const metadata = {
+  title: "Kesan Fotoelektrik",
+  description:
+    "Terangkan frekuensi ambang dan keamatan dalam kesan fotoelektrik, guna persamaan Einstein dengan fungsi kerja, dan tentukan keupayaan henti.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Fizik Kuantum",
+};
+
+## Cahaya Membebaskan Elektron
+
+Apabila cahaya yang sesuai jatuh pada plat logam bersih di dalam tiub vakum, elektron terlepas dari permukaannya. Inilah **kesan fotoelektrik**, dan elektron yang terlepas dipanggil **fotoelektron**. Arus kecil kemudian mengalir merentasi tiub ke elektrod pengumpul.
+
+Heinrich Hertz mula-mula melihat kesan ini pada tahun <InlineMath math="1887" />, apabila cahaya ultraungu membantu percikan api melompat merentasi celah. Plat logam bercas negatif juga kehilangan casnya lebih cepat apabila disinari ultraungu.
+
+## Masalah bagi Teori Gelombang
+
+Jika cahaya hanya gelombang, cahaya terang dengan sebarang warna lama-kelamaan sepatutnya memberi elektron tenaga yang cukup untuk terlepas. Eksperimen menunjukkan **tiga keputusan** yang tidak dapat diterangkan oleh model gelombang. Ketiga-tiganya menunjukkan bahawa cahaya datang dalam paket berasingan, bukan sebagai gelombang yang licin.
+
+### Frekuensi Ambang
+
+Setiap logam mempunyai **frekuensi ambang** <InlineMath math="f_0" />. Di bawahnya, tiada elektron terlepas, walau seterang mana pun cahaya itu. Cahaya merah yang terang tidak membebaskan elektron daripada zink, manakala cahaya ultraungu yang malap terus membebaskannya.
+
+### Keamatan dan Laju
+
+Di atas ambang, cahaya yang lebih terang membebaskan **lebih banyak elektron**, tetapi bukan elektron yang lebih laju. Tenaga kinetik maksimum elektron hanya bergantung pada frekuensi. Pancaran juga bermula serta-merta, tanpa lengah untuk mengumpul tenaga.
+
+> Frekuensi menentukan tenaga setiap foton, manakala keamatan hanya menentukan bilangan foton yang tiba setiap saat.
+
+Uji peraturan ini di bawah. Alihkan panjang gelombang melepasi ambang logam, kemudian ubah keamatannya.
+
+<PhotoelectricLab
+  title={<>Pemancaran Fotoelektron dari Plat Logam</>}
+  description={
+    <>
+      Cahaya menyinari plat logam dengan fungsi kerja{" "}
+      <InlineMath math="2.3\text{ eV}" />. Bandingkan cahaya ungu{" "}
+      <InlineMath math="400\text{ nm}" /> dengan jingga{" "}
+      <InlineMath math="600\text{ nm}" /> pada keamatan berbeza.
+    </>
+  }
+  labels={{
+    energy: <>Tenaga foton</>,
+    intensity: <>Keamatan cahaya</>,
+    intensityName: "Keamatan",
+    kinetic: <>Tenaga kinetik maksimum</>,
+    none: <>Tiada elektron dipancarkan</>,
+    viewLabel: "Fotosel vakum menunjukkan cahaya mengenai katod logam dan memancarkan fotoelektron",
+    wavelength: <>Panjang gelombang</>,
+    wavelengthName: "Panjang gelombang",
+  }}
+  charge={1.6e-19}
+  lightSpeed={3e8}
+  planck={6.63e-34}
+  wavelength={400}
+  workFunction={2.3}
+/>
+
+Pada <InlineMath math="400\text{ nm}" />, setiap foton membawa <InlineMath math="3.1\text{ eV}" />, lebih daripada <InlineMath math="2.3\text{ eV}" /> yang diperlukan. Pada <InlineMath math="600\text{ nm}" />, setiap foton hanya membawa <InlineMath math="2.1\text{ eV}" />, jadi **tiada elektron terlepas** walau seterang mana pun cahaya itu.
+
+## Persamaan Einstein
+
+Einstein menerangkan kesan ini dengan keabadian tenaga bagi **satu foton** yang diserap oleh **satu elektron**. Sebahagian tenaga foton membayar **fungsi kerja** <InlineMath math="W" />, iaitu tenaga minimum untuk keluar dari logam. Bakinya menjadi tenaga kinetik maksimum elektron. Einstein menerima Hadiah Nobel pada tahun <InlineMath math="1921" /> untuk penjelasan ini:
+
+<BlockMath math="hf = W + K_{\text{maks}}" />
+
+Pada ambang, tenaga kinetiknya sifar, jadi <InlineMath math="W = hf_0" />. Ubah frekuensi dan fungsi kerja di bawah untuk melihat garis lurus yang memotong paksi pada <InlineMath math="f_0" />.
+
+<MathVisual
+  title={<>Tenaga Kinetik Fotoelektron Melawan Frekuensi</>}
+  description={
+    <>
+      Tenaga kinetik maksimum dalam <InlineMath math="\text{eV}" /> melawan
+      frekuensi cahaya dalam unit <InlineMath math="10^{14}\text{ Hz}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 16 }, y: { min: -5, max: 5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "f", min: 0, max: 16, value: 7.5, step: 0.1, label: "f" },
+      { name: "w", min: 1.5, max: 5, value: 2.28, step: 0.01, label: "w" },
+    ],
+    objects: [
+      { id: "line", kind: "function", appearance: "primary", formula: "0.414x - w", domain: { min: 0, max: 16 } },
+      { id: "now", kind: "marker", x: "f", y: "0.414f - w", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "kinetic", formula: "0.414f - w" },
+      { key: "threshold", formula: "w/0.414" },
+    ],
+  }}
+  labels={{
+    f: <>Frekuensi <InlineMath math="f" /> (<InlineMath math="10^{14}\text{ Hz}" />)</>,
+    w: <>Fungsi kerja <InlineMath math="W" /> (<InlineMath math="\text{eV}" />)</>,
+    kinetic: <>Tenaga kinetik (<InlineMath math="\text{eV}" />)</>,
+    threshold: <>Ambang (<InlineMath math="10^{14}\text{ Hz}" />)</>,
+  }}
+/>
+
+**Kecerunan garis** ialah pemalar Planck bagi setiap logam, manakala pintasannya bergantung pada logam. Logam dengan fungsi kerja kecil, seperti sesium, sudah membebaskan elektron di bawah cahaya nampak. Di atas ambang, keamatan dua kali ganda menggandakan arus, tetapi <InlineMath math="K_{\text{maks}}" /> kekal sama.
+
+## Keupayaan Henti
+
+Tenaga kinetik fotoelektron terpantas dapat diukur dengan voltan songsang. Voltan yang tepat menghentikannya dipanggil **keupayaan henti** <InlineMath math="V_s" />:
+
+<BlockMath math="eV_s = K_{\text{maks}}" />
+
+Bagi cahaya <InlineMath math="400\text{ nm}" /> pada logam dengan fungsi kerja <InlineMath math="2.3\text{ eV}" />, elektron keluar dengan tenaga sehingga <InlineMath math="0.8\text{ eV}" />, jadi voltan songsang <InlineMath math="0.8\text{ V}" /> menghentikan arus. Elektron lain keluar lebih perlahan kerana kehilangan sebahagian tenaga di dalam logam sebelum sampai ke permukaan.
+
+Memplot keupayaan henti melawan frekuensi bagi beberapa warna menghasilkan garis dengan kecerunan <InlineMath math="h/e" />, cara klasik untuk mengukur pemalar Planck.
+
+## Peranti Fotoelektrik
+
+Kesan ini digunakan di mana sahaja cahaya perlu ditukar menjadi isyarat elektrik. **Sel suria** menukar cahaya matahari kepada arus, penderia kamera merakam imej piksel demi piksel, dan penderia cahaya menghidupkan lampu jalan pada waktu senja atau membuka pintu automatik. Tiub pendarab foto mengesan foton tunggal dalam pengimbas perubatan dan eksperimen fizik zarah.
+
+Dalam sel suria, setiap foton mesti membawa tenaga yang lebih besar daripada jurang jalur semikonduktor. Foton di bawah tenaga itu hanya menyumbang haba, dan itulah salah satu sebab sel suria hanya menukar sebahagian cahaya matahari kepada elektrik.

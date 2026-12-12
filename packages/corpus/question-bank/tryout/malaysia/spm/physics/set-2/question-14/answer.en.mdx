@@ -1,16 +1,47 @@
-# Energy falls faster than amplitude
+# Given
 
-The energy of an oscillation goes with the square of its amplitude. **Each oscillation keeps <InlineMath math="0.9" /> of the amplitude but only <InlineMath math="0.9^2=0.81" /> of the energy**.
+A simple pendulum swings through small angles, and air resistance makes **its amplitude fall by <InlineMath math="10\%" /> in each complete oscillation**. Four statements about its energy, period and amplitude are to be judged.
 
-<BlockMath math="0.81^3=0.53,\qquad 0.81^4=0.43" />
+# Asked
 
-So the energy is below half after <InlineMath math="4" /> oscillations, and **I** is correct. It first drops below half there, not after <InlineMath math="7" />, so **IV** is wrong.
+Which of the four statements about the damped pendulum are correct.
 
-# Amplitude
+# Solution
 
-<BlockMath math="0.9^6=0.53,\qquad 0.9^7=0.48" />
+Leave a playground swing to coast. Each swing is a little narrower than the last, but **the energy drains faster than the width shrinks**, because a swing twice as wide carries four times the energy.
 
-The amplitude is below half after <InlineMath math="7" /> oscillations, so **III** is correct.
+> The energy of an oscillation is proportional to the square of its amplitude, so a factor kept on the amplitude must be squared for the energy.
+
+## Fractions kept after each oscillation
+
+Each oscillation keeps <InlineMath math="0.9" /> of the amplitude, so **the energy keeps only <InlineMath math="0.81" />** each time. After <InlineMath math="n" /> oscillations the fractions left are these.
+
+<BlockMath math="\begin{aligned}
+\frac{A_n}{A_0}&=0.9^n\\
+\frac{E_n}{E_0}&=\left(0.9^2\right)^n=0.81^n
+\end{aligned}" />
+
+## Energy in statements I and IV
+
+Find **where the energy fraction first drops below one half**.
+
+<BlockMath math="\begin{aligned}
+0.81^3&=0.531>0.5\\
+0.81^4&=0.430<0.5
+\end{aligned}" />
+
+The energy is below half after <InlineMath math="4" /> oscillations, so statement I is true. It first drops below half after the fourth oscillation, not the seventh, so statement IV is false.
+
+## Amplitude in statement III
+
+The amplitude shrinks more slowly than the energy, so **it needs more oscillations to reach half**.
+
+<BlockMath math="\begin{aligned}
+0.9^6&=0.531>0.5\\
+0.9^7&=0.478<0.5
+\end{aligned}" />
+
+After <InlineMath math="7" /> oscillations the amplitude is below half, so statement III is true. The chart below sets the energy and amplitude fractions near the halfway mark side by side. Compare where each pair of bars crosses one half.
 
 <Chart
   title={<>Amplitude and energy after each oscillation</>}
@@ -23,11 +54,22 @@ The amplitude is below half after <InlineMath math="7" /> oscillations, so **III
   valueLabel="Fraction of start"
 />
 
-# Period
+The energy crosses one half between the third and fourth oscillations, the amplitude only between the sixth and seventh. **Seven oscillations belongs to the amplitude**, and statement IV wrongly gives that count to the energy.
 
-For small swings the period of a simple pendulum depends only on its length and <InlineMath math="g" />, not on its amplitude, so **II** is wrong.
+## Period in statement II
 
-# Why the other options are wrong
+For small swings the period of a simple pendulum depends only on its length <InlineMath math="l" /> and on <InlineMath math="g" />, **not on its amplitude**, as its formula shows.
 
-- **Options with IV confuse the energy with the amplitude, which halves after <InlineMath math="7" />**.
-- I, II and III only assumes that a smaller swing is quicker.
+<BlockMath math="T=2\pi\sqrt{\frac{l}{g}}" />
+
+The fading swing keeps the same period, so statement II is false.
+
+## Where the statement choices go wrong
+
+- I, III and IV only accepts IV, **giving the energy the amplitude's count** of seven oscillations.
+- III and IV only rejects the true statement I and accepts IV, again swapping energy and amplitude.
+- I, II and III only assumes that a smaller swing takes less time, although the period does not depend on the amplitude.
+
+# Answer
+
+The correct statements are **I and III**, since the energy falls below half after <InlineMath math="4" /> oscillations and the amplitude after <InlineMath math="7" />.

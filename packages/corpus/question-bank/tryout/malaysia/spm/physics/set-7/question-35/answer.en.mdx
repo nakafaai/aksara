@@ -1,14 +1,41 @@
-# From the screen to the cups
+# Given
 
-A merry-go-round that turns ten times a second carries its riders a long way every second. **One wave covers <InlineMath math="5.0" /> divisions of <InlineMath math="20\text{ ms}" />, so one turn takes <InlineMath math="0.10\text{ s}" /> and the cups turn <InlineMath math="10" /> times a second**. Each turn carries a cup centre round <InlineMath math="2\pi\times0.070=0.44\text{ m}" />, so the cups move at <InlineMath math="0.44\times10=4.4\text{ m s}^{-1}" />.
+The generator's magnet makes **one turn for each turn of the cups**, and each turn gives one complete wave. The cup centres move in a **circle of radius <InlineMath math="7.0\text{ cm}" /> at one third of the wind speed**. The time-base is <InlineMath math="20\text{ ms}" /> per division and the Y-gain <InlineMath math="1.0\text{ V}" /> per division. The screen is <InlineMath math="8" /> divisions high with **the zero line across its middle**.
 
-# The wind is faster than the cups
+On the trace one wave spans <InlineMath math="5.0" /> divisions and the peaks reach <InlineMath math="3.0" /> divisions. The peak voltage is **proportional to how fast the generator turns**.
 
-A leaf floating down a stream never quite keeps up with the water that carries it. The cups and the wind are the same. **The cups move at one third of the wind speed, so the wind blows at <InlineMath math="3\times4.4=13\text{ m s}^{-1}" />**. Stopping at <InlineMath math="4.4\text{ m s}^{-1}" /> gives the cups' speed, not the wind's.
+# Asked
 
-# A faster wind makes a taller wave
+The wind speed, the peak voltage when the wind blows twice as fast, and the smallest Y-gain setting that then keeps the whole trace on the screen.
 
-Pedal a bicycle faster and its dynamo lamp glows brighter. **Twice the wind turns the magnet twice as fast, so the peaks double from <InlineMath math="3.0\text{ V}" /> to <InlineMath math="6.0\text{ V}" />**. Only <InlineMath math="4" /> divisions lie above the zero line, so the Y-gain must be at least <InlineMath math="6.0/4=1.5\text{ V}" /> per division, which means the <InlineMath math="2.0\text{ V}" /> setting. Treating all <InlineMath math="8" /> divisions as room for the peak lets <InlineMath math="1.0\text{ V}" /> through, but then the peaks sit <InlineMath math="6" /> divisions up, off the top of the screen. Sticking with the old <InlineMath math="3.0\text{ V}" /> forgets that a faster magnet makes a bigger voltage.
+# Solution
+
+A leaf floating down a stream never quite keeps up with the water that carries it. The cups are the same: they **move at only a third of the wind speed**, so the wind comes out of the cups' speed, not the other way round.
+
+> The time-base gives the period, and the period sets how many turns the cups make each second, so read the time axis before the voltage axis.
+
+## The speed of the cups
+
+One wave covers <InlineMath math="5.0" /> divisions of <InlineMath math="20\text{ ms}" />, so **one turn of the cups takes <InlineMath math="0.10\text{ s}" />**. Each turn carries a cup centre once round its circle:
+
+<BlockMath math="\begin{aligned}
+T&=5.0\times20\text{ ms}=0.10\text{ s},\quad f=10\text{ Hz}\\
+v_c&=2\pi\times0.070\times10=4.40\text{ m s}^{-1}
+\end{aligned}" />
+
+## The wind speed
+
+The cups move at one third of the wind speed, so the wind is **three times faster than the cups**:
+
+<BlockMath math="v_w=3\times4.40=13.2\text{ m s}^{-1}\approx13\text{ m s}^{-1}" />
+
+## The peak and the screen in the stronger wind
+
+Twice the wind turns the magnet **twice as fast**, and the peak voltage doubles with it:
+
+<BlockMath math="V_0=2\times3.0=6.0\text{ V}" />
+
+The chart below shows how many divisions the <InlineMath math="6.0\text{ V}" /> peak would rise at each Y-gain setting, with the <InlineMath math="4" /> divisions of room above the zero line. Look for the smallest setting whose bar stays under the line.
 
 <Chart
   title={<>Height of the peaks at each Y-gain setting</>}
@@ -22,8 +49,16 @@ Pedal a bicycle faster and its dynamo lamp glows brighter. **Twice the wind turn
   valueLabel="Height (div)"
 />
 
-<BlockMath math="\begin{aligned}
-T&=5.0\times20\text{ ms}=0.10\text{ s},\quad f=10\text{ Hz}\\
-v_c&=2\pi\times0.070\times10=4.4\text{ m s}^{-1},\quad v_w=3\times4.4=13\text{ m s}^{-1}\\
-V_0&=2\times3.0=6.0\text{ V},\quad \frac{6.0}{4}=1.5\text{ V}\ \Rightarrow\ 2.0\text{ V}
-\end{aligned}" />
+At <InlineMath math="1.0\text{ V}" /> per division the peak would sit <InlineMath math="6" /> divisions up, **off the top of the screen**, while <InlineMath math="2.0\text{ V}" /> per division puts it <InlineMath math="3" /> divisions up. The limit is:
+
+<BlockMath math="\text{Y-gain}\ge\frac{6.0\text{ V}}{4\text{ div}}=1.5\text{ V/div}\ \Rightarrow\ 2.0\text{ V/div}" />
+
+## Answers that misread the trace
+
+- A wind speed of <InlineMath math="4.4\text{ m s}^{-1}" /> is **the speed of the cups**, not the speed of the wind.
+- A peak of <InlineMath math="3.0\text{ V}" /> with <InlineMath math="1.0\text{ V}" /> per division forgets that a faster magnet makes a bigger voltage.
+- A peak of <InlineMath math="6.0\text{ V}" /> with <InlineMath math="1.0\text{ V}" /> per division counts all <InlineMath math="8" /> divisions as room, but the zero line sits in the middle of the screen.
+
+# Answer
+
+The wind blows at **<InlineMath math="13\text{ m s}^{-1}" />, the peak in the doubled wind is <InlineMath math="6.0\text{ V}" />, and the smallest Y-gain that keeps the trace on the screen is <InlineMath math="2.0\text{ V}" /> per division**.

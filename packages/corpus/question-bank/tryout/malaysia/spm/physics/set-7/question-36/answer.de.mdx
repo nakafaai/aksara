@@ -1,24 +1,51 @@
-# Ein Finger ist nur ein weiterer Widerstand
+# Gegeben
 
-Deine Haut lässt ein wenig Strom durch, und mehr, wenn sie nass ist. Der Finger ist also einfach **ein weiterer Widerstand im Basiskreis**, in Reihe mit den <InlineMath math="22\text{ k}\Omega" />. Die Basis-Emitter-Strecke behält <InlineMath math="0{,}70\text{ V}" /> für sich, also bleiben <InlineMath math="8{,}3\text{ V}" />, um Strom durch die beiden Widerstände zu treiben.
+Der Finger liegt in Reihe mit einem **Widerstand von <InlineMath math="22\text{ k}\Omega" />** zwischen der Versorgung mit <InlineMath math="9{,}0\text{ V}" /> und der Basis, der Emitter liegt am Minuspol. Die LED, die <InlineMath math="2{,}0\text{ V}" /> braucht, liegt mit **<InlineMath math="350\,\Omega" />** in Reihe zwischen Versorgung und Kollektor. Die Basis-Emitter-Spannung ist <InlineMath math="0{,}70\text{ V}" />.
 
-<BlockMath math="\begin{aligned}
-I_B&=\frac{9{,}0-0{,}70}{(50+22)\times10^{3}}=1{,}15\times10^{-4}\text{ A},\qquad 200\,I_B=23\text{ mA}
-\end{aligned}" />
+Der Kollektorstrom ist **das <InlineMath math="200" />-Fache des Basisstroms, bis der Transistor voll durchschaltet**, und dann ist die Kollektor-Emitter-Spannung null. Ein nasser Finger hat <InlineMath math="50\text{ k}\Omega" />, ein trockener <InlineMath math="2{,}0\text{ M}\Omega" />.
 
-Vergisst du die <InlineMath math="0{,}70\text{ V}" /> am Übergang, wird jeder Basisstrom ein bisschen zu groß.
+# Gesucht
 
-# Die LED-Seite setzt eine Obergrenze
+Der Kollektorstrom mit nassem Finger, der Kollektorstrom mit trockenem Finger und der größte Fingerwiderstand, bei dem die LED noch voll leuchtet.
 
-Ein Transistor vervielfacht den Basisstrom, aber nur so weit, wie die Kollektorseite tragen kann. Das ist wie ein Wasserhahn, den du ganz aufdrehst: Ist er weit offen, **entscheidet das Rohr, wie viel Wasser fließt**, nicht der Hahn. Voll durchgeschaltet liegt am Transistor keine Spannung, also bekommt der <InlineMath math="350\,\Omega" /> Widerstand <InlineMath math="9{,}0-2{,}0=7{,}0\text{ V}" />.
+# Lösung
+
+Dreh einen Wasserhahn ganz auf, und sobald er weit offen ist, **bestimmt das Rohr, wie viel Wasser fließt**, nicht mehr der Hahn. Ein Transistor verstärkt den Basisstrom genauso, aber nur bis zu dem, was die Kollektorseite tragen kann.
+
+> Die Basis-Emitter-Strecke behält immer ihre <InlineMath math="0{,}70\text{ V}" />, also treibt nur der Rest der Versorgung den Strom durch Finger und Basiswiderstand.
+
+## Die Obergrenze des Kollektorstroms
+
+Voll durchgeschaltet hat der Transistor **keine Spannung mehr über sich**, also bekommt der Widerstand mit <InlineMath math="350\,\Omega" /> alles, was die LED übrig lässt:
 
 <BlockMath math="\begin{aligned}
 I_{C,\max}&=\frac{9{,}0-2{,}0}{350}=0{,}020\text{ A}=20\text{ mA}
 \end{aligned}" />
 
-Der nasse Finger liefert also <InlineMath math="20\text{ mA}" />. Wer <InlineMath math="23\text{ mA}" /> schreibt, verlangt mehr Strom, als der Kollektorkreis je tragen kann.
+## Der nasse Finger
 
-Mit dem trockenen Finger ist der Basisstrom winzig, <InlineMath math="8{,}3\text{ V}\div2{,}022\text{ M}\Omega=4{,}1\ \mu\text{A}" />. Der Kollektor bekommt das <InlineMath math="200" />-Fache, <InlineMath math="0{,}82\text{ mA}" />, und die LED glimmt nur schwach. Ohne die <InlineMath math="0{,}70\text{ V}" /> kämen <InlineMath math="0{,}89\text{ mA}" /> heraus.
+Der Finger ist einfach **ein weiterer Widerstand im Basiskreis**, in Reihe mit den <InlineMath math="22\text{ k}\Omega" />:
+
+<BlockMath math="\begin{aligned}
+I_B&=\frac{9{,}0-0{,}70}{(50+22)\times10^{3}}=1{,}15\times10^{-4}\text{ A},\qquad 200\,I_B=23\text{ mA}
+\end{aligned}" />
+
+Die verlangten <InlineMath math="23\text{ mA}" /> liegen über der Grenze von <InlineMath math="20\text{ mA}" />, also ist der Transistor **voll durchgeschaltet**, und der Kollektorstrom beträgt <InlineMath math="20\text{ mA}" />.
+
+## Der trockene Finger
+
+Mit trockenem Finger liegen <InlineMath math="2{,}022\text{ M}\Omega" /> im Basiskreis, also ist **der Basisstrom winzig**:
+
+<BlockMath math="\begin{aligned}
+I_B&=\frac{8{,}3}{2{,}022\times10^{6}}=4{,}10\times10^{-6}\text{ A}\\
+I_C&=200\times4{,}10\times10^{-6}=8{,}2\times10^{-4}\text{ A}=0{,}82\text{ mA}
+\end{aligned}" />
+
+Das liegt weit unter der Grenze, also glimmt die LED nur schwach.
+
+## Der trockenste Finger mit voller Helligkeit
+
+Das Diagramm unten zeigt den Kollektorstrom über dem Fingerwiderstand, mit und ohne Obergrenze. Achte auf die Stelle, an der sich die beiden Linien trennen.
 
 <Chart
   title={<>Kollektorstrom gegen Fingerwiderstand</>}
@@ -31,13 +58,21 @@ Mit dem trockenen Finger ist der Basisstrom winzig, <InlineMath math="8{,}3\text
   valueLabel="Kollektorstrom (mA)"
 />
 
-# Der trockenste Finger, der noch reicht
-
-Volle Helligkeit braucht <InlineMath math="20\text{ mA}" /> am Kollektor, die Basis also <InlineMath math="200" />-mal weniger. Das legt den **gesamten** Widerstand im Basiskreis fest, und der Finger bekommt nur, was nach dem festen Widerstand übrig bleibt.
+Bis <InlineMath math="61\text{ k}\Omega" /> bleibt der Strom **an der Grenze von <InlineMath math="20\text{ mA}" />**, trockenere Finger lassen ihn absinken. Der Knick folgt aus dem Basisstrom, der gerade volle Helligkeit erreicht:
 
 <BlockMath math="\begin{aligned}
 I_B&=\frac{20\text{ mA}}{200}=100\ \mu\text{A},\qquad R=\frac{8{,}3}{100\times10^{-6}}=83\text{ k}\Omega\\
 R_f&=83-22=61\text{ k}\Omega
 \end{aligned}" />
 
-Wer bei <InlineMath math="83\text{ k}\Omega" /> aufhört, schenkt dem Finger auch den Anteil des Basiswiderstands.
+Die <InlineMath math="83\text{ k}\Omega" /> sind der ganze Basiskreis, also bleibt für den Finger nur der Rest nach dem festen Widerstand.
+
+## Antworten ohne Grenze oder Basisspannung
+
+- Ein Strom von <InlineMath math="23\text{ mA}" /> beim nassen Finger verlangt mehr, als **der Kollektorkreis tragen kann**.
+- Ein Strom von <InlineMath math="0{,}89\text{ mA}" /> beim trockenen Finger lässt die <InlineMath math="0{,}70\text{ V}" /> der Basis-Emitter-Strecke weg.
+- Ein größter Widerstand von <InlineMath math="83\text{ k}\Omega" /> schlägt dem Finger auch den Anteil des Widerstands mit <InlineMath math="22\text{ k}\Omega" /> zu.
+
+# Antwort
+
+Der Kollektorstrom beträgt **<InlineMath math="20\text{ mA}" /> mit nassem und <InlineMath math="0{,}82\text{ mA}" /> mit trockenem Finger, und volle Helligkeit hält bis zu einem Fingerwiderstand von <InlineMath math="61\text{ k}\Omega" />**.

@@ -11,7 +11,13 @@ const lesson: LessonModule = {
     de: "impuls-und-newtonsche-gesetze",
     ms: "momentum-dan-hukum-newton",
   },
-  sections: ["newton-laws"],
+  sections: [
+    "inertia",
+    "resultant-force",
+    "weight",
+    "momentum-conservation",
+    "impulse",
+  ],
   slug: "momentum",
   translations: {
     en: {

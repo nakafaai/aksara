@@ -1,0 +1,92 @@
+export const metadata = {
+  title: "Naturkautschuk und Synthesekautschuk",
+  description:
+    "Verfolge Naturkautschuk von Latex und Isopren, steuere die Gerinnung mit Säure und Ammoniak, härte Kautschuk durch Vulkanisation und vergleiche Synthesekautschuk.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Polymere",
+};
+
+## Latex aus dem Gummibaum
+
+Direkt aus der Rinde von *Hevea brasiliensis* gezapft, tritt **Naturkautschuk** als milchiger **Latex** aus, ein Polymer aus Isopren (<InlineMath math="\mathrm{C_5H_8}" />). Rohkautschuk wird in der Wärme weich und klebrig, doch das Zusammenspiel aus Säuregerinnung und Erhitzen mit Schwefel verwandelt ihn in belastbare Autoreifen.
+
+Naturkautschuk ist **ein Polymerisat** aus Isopren, 2-Methylbuta-1,3-dien. Eine seiner zwei Doppelbindungen öffnet sich für die Kette, die andere bleibt in jeder Wiederholungseinheit erhalten:
+
+<BlockMath math="n\,\mathrm{CH_2{=}C(CH_3){-}CH{=}CH_2} \rightarrow \mathrm{-[CH_2{-}C(CH_3){=}CH{-}CH_2]_n-}" />
+
+An diesen verbliebenen Doppelbindungen greift später bei der Vulkanisation der Schwefel an.
+
+## Gerinnung von Latex
+
+Ob Latex flüssig bleibt oder fest wird, hängt von **der Ladung seiner Kautschukteilchen** ab. Die zwei Chemikalien, die man auf der Plantage zugibt, wirken deshalb in entgegengesetzte Richtungen.
+
+### Gerinnung durch Säure
+
+Frischer Latex bleibt flüssig, weil jedes mikroskopische Kautschukteilchen von einer **negativ geladenen Proteinhülle** umschlossen ist. Gleiche Ladungen stoßen einander ab und halten die Teilchen im Wasser getrennt.
+
+Gibt man eine Säure wie Essigsäure hinzu, neutralisieren <InlineMath math="\mathrm{H^+}" />-Ionen diese negativen Hüllen, sodass die Teilchen zusammenstoßen, aufplatzen und zu **geronnenem Kautschuk** verklumpen. An warmer Luft wandeln Bakterien Zucker im Latex von selbst in Milchsäure um und lassen ihn langsam gerinnen.
+
+### Ammoniak als Schutz
+
+Damit frisch gezapfter Latex beim Transport flüssig bleibt, rühren Erzeuger **Ammoniaklösung** ein. Viele Lernende verwechseln Säure und Ammoniak, also merk dir die Ionenwirkung: Ammoniak ist eine Base, deren <InlineMath math="\mathrm{OH^-}" />-Ionen bakterielle Säure abfangen, bevor sie die Proteinhüllen neutralisieren kann.
+
+> Säure neutralisiert die negativ geladenen Proteinhüllen und lässt Latex gerinnen, während Ammoniak Säure neutralisiert und den Latex flüssig hält.
+
+## Vulkanisation
+
+Selbst nach der Gerinnung bleibt unvulkanisierter Kautschuk weich, weil seine langen Polyisoprenketten bei Zug leicht aneinander vorbeigleiten und nicht vollständig zurückschnellen. Beim Erhitzen mit Schwefel läuft die **Vulkanisation** ab: Schwefelatome reagieren an den Kohlenstoffdoppelbindungen und schlagen feste **Schwefelbrücken** zwischen benachbarten Ketten.
+
+| Eigenschaft | Unvulkanisierter Kautschuk | Vulkanisierter Kautschuk, Gummi |
+| :--- | :--- | :--- |
+| Elastizität | Weniger elastisch, bleibt gedehnt | Elastischer, kehrt in seine Form zurück |
+| Festigkeit | Schwach und weich | Fester und härter |
+| Wärmebeständigkeit | Wird warm klebrig | Hält Wärme aus |
+| Oxidationsbeständigkeit | Oxidiert leicht | Beständiger |
+
+Wechsle unten zwischen unvulkanisiertem und vulkanisiertem Kautschuk und zieh am Dehnungsregler, um zu beobachten, wie Schwefelbrücken das Kettenbündel sichern.
+
+<RubberVulcanizationLab
+  title={<>Schwefelbrücken und Elastizität von Kautschuk</>}
+  description={
+    <>
+      Vergleich unvernetzte Polyisoprenketten im Naturkautschuk mit
+      schwefelvernetzten Ketten im vulkanisierten Gummi unter Zugbelastung.
+    </>
+  }
+  states={["naturalLatex", "vulcanisedRubber"]}
+  stretch={{ min: 0, max: 100, value: 40 }}
+  labels={{
+    state: "Kautschukzustand",
+    states: {
+      naturalLatex: {
+        name: "Unvulkanisierter Kautschuk",
+        elasticityNote: <>Die Ketten gleiten unter Zug dauerhaft aneinander vorbei.</>,
+        heatNote: <>Wird beim Erwärmen weich und klebrig.</>,
+      },
+      vulcanisedRubber: {
+        name: "Vulkanisierter Kautschuk",
+        elasticityNote: <>Schwefelbrücken ziehen die Ketten in die Ausgangslage zurück.</>,
+        heatNote: <>Bleibt auch bei hoher Temperatur formstabil und fest.</>,
+      },
+    },
+    parts: {
+      isopreneChain: "Polyisoprenkette",
+      sulfurCrosslink: "Schwefelbrücke (-S-S-)",
+      doubleBond: "Kohlenstoff-Doppelbindung",
+      tensionArrow: "Zugkraft",
+    },
+    stretch: "Dehnung (%)",
+    elasticityNote: <>Elastisches Verhalten</>,
+    heatNote: <>Wärmebeständigkeit</>,
+    view: "Dreidimensionales Kettenbündel bei der Vulkanisation",
+  }}
+/>
+
+Schau dir an, wie die Schwefelbrücken wie winzige Rückholfedern wirken: Statt Kautschuk weicher zu machen, blockiert die Vulkanisation dauerhaftes Abgleiten und verleiht Reifen auf heißem Asphalt Festigkeit und Wärmebeständigkeit.
+
+## Synthesekautschuk
+
+**Synthesekautschuk** wie Neopren widersteht zusätzlich Öl in Kraftstoffschläuchen und Neoprenanzügen.
+
+Neopren entsteht aus Chloropren, und Styrol-Butadien-Kautschuk, der wichtigste Kautschuk in Autoreifen, ist ein **Copolymer** aus zwei verschiedenen Monomeren. Beide stammen aus Erdöl. Ihre Eigenschaften lassen sich einstellen, aber sie kommen nicht aus einer nachwachsenden Quelle wie Latex.

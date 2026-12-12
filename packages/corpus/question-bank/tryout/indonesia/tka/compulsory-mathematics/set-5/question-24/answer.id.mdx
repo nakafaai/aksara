@@ -1,10 +1,22 @@
-# Tiga kemungkinan bola yang dipindah
+# Diketahui
 
-Isi kotak B saat dua bola diambil bergantung pada warna bola yang dipindah dari kotak A, dan warna itu tidak diketahui. Jadi **pisahkan kasusnya menurut warna bola yang dipindah**, hitung peluang sewarna di setiap kasus, lalu gabungkan.
+Kotak A berisi <InlineMath math="2" /> bola merah, <InlineMath math="1" /> bola biru, dan <InlineMath math="1" /> bola hijau. Kotak B berisi <InlineMath math="2" /> bola merah, <InlineMath math="2" /> bola biru, dan <InlineMath math="1" /> bola hijau. **Satu bola acak dari A dimasukkan ke B tanpa dilihat warnanya**, lalu dua bola diambil acak dari B satu per satu tanpa pengembalian.
 
-Kotak A berisi <InlineMath math="4" /> bola, jadi peluang bola yang dipindah berwarna merah, biru, dan hijau berturut-turut <InlineMath math="\tfrac24=\tfrac12" />, <InlineMath math="\tfrac14" />, dan <InlineMath math="\tfrac14" />. Peluangnya tidak sama karena bola merah ada dua.
+# Ditanyakan
 
-# Peluang sewarna di setiap kasus
+Peluang kedua bola yang terambil dari kotak B berwarna sama.
+
+# Penyelesaian
+
+> Kalau satu langkah acak mengubah isi kotak, pisahkan kasus menurut hasil langkah itu. Bobot setiap kasus adalah peluangnya sendiri, jadi kasus yang lebih mungkin harus menyumbang lebih banyak.
+
+Isi kotak B bergantung pada warna bola yang dipindah, dan warna itu tidak diketahui. **Pisahkan kasusnya menurut warna bola yang dipindah**, hitung peluang sewarna di setiap kasus, lalu gabungkan dengan bobotnya.
+
+## Tiga kemungkinan bola yang dipindah
+
+Kotak A berisi <InlineMath math="4" /> bola, jadi peluang bola yang dipindah berwarna merah, biru, dan hijau berturut-turut <InlineMath math="\tfrac24=\tfrac12" />, <InlineMath math="\tfrac14" />, dan <InlineMath math="\tfrac14" />. **Peluangnya tidak sama karena bola merah ada dua**.
+
+## Peluang sewarna di setiap kasus
 
 Setelah pemindahan, kotak B berisi <InlineMath math="6" /> bola. Dua bola yang diambil satu per satu tanpa pengembalian membentuk satu pasangan, dan urutan tidak memengaruhi sama atau tidaknya warna. Banyak pasangan yang mungkin <InlineMath math="\binom62=15" />. **Pasangan sewarna hanya bisa diambil dari warna yang punya paling sedikit dua bola**.
 
@@ -33,7 +45,7 @@ Pohon berikut menggabungkan ketiga kasus. **Setiap cabang dikali peluang kasusny
 
 Contohnya pada kasus merah, tiga bola merah memberi <InlineMath math="\binom32=3" /> pasangan, dua bola biru memberi <InlineMath math="1" /> pasangan, dan satu bola hijau tidak bisa membentuk pasangan.
 
-# Menggabungkan ketiga kasus
+## Menggabungkan ketiga kasus
 
 Kalikan peluang setiap kasus dengan peluang sewarna di kasus itu, lalu jumlahkan:
 
@@ -42,13 +54,21 @@ P&=\tfrac12\cdot\tfrac{4}{15}+\tfrac14\cdot\tfrac{4}{15}+\tfrac14\cdot\tfrac{3}{
 &=\tfrac{8}{60}+\tfrac{4}{60}+\tfrac{3}{60}=\tfrac{15}{60}=\tfrac14
 \end{aligned}" />
 
-Cek kasus merah dengan cara berurutan: <InlineMath math="\frac{3\cdot2+2\cdot1}{6\cdot5}=\frac{8}{30}=\frac{4}{15}" />. **Hasilnya sama dengan cara pasangan**, jadi tabelnya benar.
+Cek kasus merah dengan cara berurutan:
 
-Jadi, peluang kedua bola yang terambil dari kotak B berwarna sama adalah <InlineMath math="\frac14" />.
+<BlockMath math="\frac{3\cdot2+2\cdot1}{6\cdot5}=\frac{8}{30}=\frac{4}{15}" />
 
-# Kenapa pilihan lain salah
+**Hasilnya sama dengan cara pasangan**, jadi tabelnya benar.
 
-- <InlineMath math="\frac15" /> mengabaikan pemindahan dan memakai kotak B yang lama, <InlineMath math="\frac{1+1}{10}" />.
+## Jebakan bobot kasus dan cara pengambilan
+
+Setiap pilihan lain **salah memberi bobot pada kasus atau salah membaca cara pengambilan bola**.
+
+- <InlineMath math="\frac15" /> mengabaikan pemindahan dan memakai kotak B yang lama, yaitu <InlineMath math="2" /> pasangan sewarna dari <InlineMath math="10" /> pasangan.
 - <InlineMath math="\frac{11}{45}" /> menganggap ketiga warna bola yang dipindah **sama mungkin**, masing-masing <InlineMath math="\tfrac13" />, padahal bola merah di kotak A ada dua.
 - <InlineMath math="\frac{4}{15}" /> menganggap bola yang dipindah pasti merah karena merah paling mungkin. Kasus biru dan hijau terlewat.
-- <InlineMath math="\frac38" /> menghitung pengambilan dengan pengembalian, misalnya <InlineMath math="\frac{9+4+1}{36}" /> pada kasus merah, padahal bola diambil tanpa pengembalian.
+- <InlineMath math="\frac38" /> menghitung pengambilan dengan pengembalian, misalnya <InlineMath math="14" /> dari <InlineMath math="36" /> kemungkinan pada kasus merah, padahal bola diambil tanpa pengembalian.
+
+# Jawaban
+
+**Peluang kedua bola berwarna sama adalah <InlineMath math="\frac14" />**, yaitu jumlah peluang sewarna ketiga kasus yang masing-masing dikali peluang kasusnya.

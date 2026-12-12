@@ -1,10 +1,29 @@
-# One gap is really two
+# Given
 
-Picture stepping stones for a child whose strides grow by the same amount each time. If one stone is missing, one jump looks far too long. The gaps between the images seen are <InlineMath math="19.6" />, <InlineMath math="68.6" />, <InlineMath math="49.0" /> and <InlineMath math="58.8\text{ cm}" />. The last two differ by <InlineMath math="9.8\text{ cm}" />, so steady falling makes each gap <InlineMath math="9.8\text{ cm}" /> longer than the one before. **The <InlineMath math="68.6\text{ cm}" /> gap covers two flashes, <InlineMath math="29.4+39.2=68.6\text{ cm}" />**. The full list is <InlineMath math="19.6" />, <InlineMath math="29.4" />, <InlineMath math="39.2" />, <InlineMath math="49.0" /> and <InlineMath math="58.8\text{ cm}" />, and the growth <InlineMath math="\Delta s=aT^2" /> gives <InlineMath math="a=0.098/0.10^2=9.8\text{ m s}^{-2}" />.
+A ball is released from rest and photographed by a lamp that **flashes every <InlineMath math="0.10\text{ s}" />**, starting a short time after release. At one flash the ball was behind the clamp, so **that flash left no image**. The images seen lie <InlineMath math="0" />, <InlineMath math="19.6" />, <InlineMath math="88.2" />, <InlineMath math="137.2" /> and <InlineMath math="196.0\text{ cm}" /> below image <InlineMath math="1" />.
 
-# Where the hidden ball was
+# Asked
 
-The short part always comes first, because the ball is still speeding up. **At the hidden flash the ball was <InlineMath math="19.6+29.4=49.0\text{ cm}" /> below image <InlineMath math="1" />**. Putting the longer <InlineMath math="39.2\text{ cm}" /> part first gives <InlineMath math="58.8" />, about <InlineMath math="59\text{ cm}" />, and cutting the long gap in half gives <InlineMath math="54\text{ cm}" />, as if the ball had moved at a steady speed there.
+The acceleration of the ball, the time from release to image <InlineMath math="1" />, and the distance below image <InlineMath math="1" /> at the hidden flash.
+
+# Solution
+
+Watch a child climb a staircase whose steps grow by one block each time, two blocks, then three, then four. If you suddenly see a jump of seven blocks, **two steps are hiding inside it**. The photograph has one jump like that.
+
+> Under uniform acceleration the gaps between equally timed flashes grow by the same amount, aT squared, and the average velocity across one gap is the velocity at the middle of that gap.
+
+## Finding the hidden flash
+
+The gaps between the images seen are <InlineMath math="19.6" />, <InlineMath math="68.6" />, <InlineMath math="49.0" /> and <InlineMath math="58.8\text{ cm}" />. The last two differ by <InlineMath math="9.8\text{ cm}" />, so each gap is **<InlineMath math="9.8\text{ cm}" /> longer than the one before**. The <InlineMath math="68.6\text{ cm}" /> gap is far too long for second place, so it covers two flashes.
+
+<BlockMath math="\begin{aligned}
+68.6&=29.4+39.2\\
+s_{\text{hidden}}&=19.6+29.4=49.0\text{ cm}
+\end{aligned}" />
+
+The ball is still speeding up, so the shorter <InlineMath math="29.4\text{ cm}" /> part comes first and the full list of gaps is <InlineMath math="19.6" />, <InlineMath math="29.4" />, <InlineMath math="39.2" />, <InlineMath math="49.0" /> and <InlineMath math="58.8\text{ cm}" />.
+
+The chart below plots the ball's position at all six flashes beside the images in the photograph. Look for the flash where the image line breaks.
 
 <Chart
   title={<>Where the ball was at each flash</>}
@@ -17,9 +36,28 @@ The short part always comes first, because the ball is still speeding up. **At t
   valueLabel="Distance below the first image (cm)"
 />
 
-# Back to the release
+The position line runs smoothly through the third flash while the image line breaks there, so **the hidden ball was <InlineMath math="49.0\text{ cm}" /> below image <InlineMath math="1" />**.
 
-Think of a car passing two lamp posts. Its average speed between them is its speed halfway along. **Half a flash after image <InlineMath math="1" /> the ball moved at <InlineMath math="0.196/0.10=1.96\text{ m s}^{-1}" />, so at image <InlineMath math="1" /> itself it moved at <InlineMath math="1.96-9.8\times0.05=1.47\text{ m s}^{-1}" />**. From rest, gaining <InlineMath math="9.8\text{ m s}^{-1}" /> every second, it needed <InlineMath math="1.47/9.8=0.15\text{ s}" />. Pinning the <InlineMath math="1.96\text{ m s}^{-1}" /> average on image <InlineMath math="1" /> gives <InlineMath math="0.20\text{ s}" />, half a flash too late.
+## The acceleration from the growing gaps
+
+Each gap grows by the same <InlineMath math="9.8\text{ cm}" />, and that growth is **the acceleration times the flash interval squared**.
+
+<BlockMath math="\begin{aligned}
+\Delta s&=aT^2\\
+a&=\frac{0.098}{0.10^2}=9.8\text{ m s}^{-2}
+\end{aligned}" />
+
+## Back to the release
+
+The average velocity over the first gap is the velocity **halfway through it**, <InlineMath math="0.05\text{ s}" /> after image <InlineMath math="1" />. Step back half a flash to image <InlineMath math="1" />, then back to rest.
+
+<BlockMath math="\begin{aligned}
+v_{\text{mid}}&=\frac{0.196}{0.10}=1.96\text{ m s}^{-1}\\
+v_1&=1.96-9.8(0.05)=1.47\text{ m s}^{-1}\\
+t_1&=\frac{1.47}{9.8}=0.15\text{ s}
+\end{aligned}" />
+
+The lab below builds a strobe photograph of a dropped ball flash by flash, counted from the release. Watch how the gaps grow from the very first flash.
 
 <StrobePhotoMotionLab
   shot="drop"
@@ -34,8 +72,14 @@ Think of a car passing two lamp posts. Its average speed between them is its spe
   }}
 />
 
-<BlockMath math="\begin{aligned}
-\Delta s&=39.2-29.4=9.8\text{ cm},\quad a=\frac{0.098}{0.10^2}=9.8\text{ m s}^{-2}\\
-s_3&=19.6+29.4=49.0\text{ cm}\\
-v_1&=\frac{0.196}{0.10}-9.8\times0.05=1.47\text{ m s}^{-1},\quad t_1=\frac{1.47}{9.8}=0.15\text{ s}
-\end{aligned}" />
+Counted from release, every gap grows by the same step, so the photograph in the question simply **starts <InlineMath math="0.15\text{ s}" /> into the fall**, when the first gap is already <InlineMath math="19.6\text{ cm}" /> long.
+
+## Choices that misplace the hidden ball or the release
+
+- <InlineMath math="54\text{ cm}" /> halves the long gap, as if the ball moved **at a steady speed** across it.
+- <InlineMath math="59\text{ cm}" /> puts the longer <InlineMath math="39.2\text{ cm}" /> part first, although a ball that speeds up covers the shorter part first.
+- <InlineMath math="0.20\text{ s}" /> pins the <InlineMath math="1.96\text{ m s}^{-1}" /> average on image <InlineMath math="1" /> itself, half a flash too late.
+
+# Answer
+
+The ball **accelerates at <InlineMath math="9.8\text{ m s}^{-2}" /> and image <InlineMath math="1" /> was taken <InlineMath math="0.15\text{ s}" /> after release**, and at the hidden flash the ball was **<InlineMath math="49\text{ cm}" /> below image <InlineMath math="1" />**.

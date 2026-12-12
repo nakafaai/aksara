@@ -1,6 +1,41 @@
-# Das Luftvolumen bestimmen, bei dem der Taucher gerade noch schwimmt, dann den Druck mit Boyle-Mariotte
+# Gegeben
 
-Der Taucher sinkt, sobald sein **Auftrieb unter sein Gewicht fällt**, also sobald er weniger als <InlineMath math="6{,}0" /> Kubikzentimeter Wasser verdrängt. Das Glas verdrängt selbst immer <InlineMath math="2{,}4" />, die Luft muss also auf <InlineMath math="6{,}0 - 2{,}4 = 3{,}6" /> Kubikzentimeter schrumpfen.
+Das Glas des Tauchers hat eine Masse von <InlineMath math="6{,}0\text{ g}" /> und ein Volumen von <InlineMath math="2{,}4\text{ cm}^3" />. Es schließt <InlineMath math="6{,}0\text{ cm}^3" /> Luft bei <InlineMath math="100\text{ kPa}" /> ein, und **die Temperatur bleibt beim Drücken konstant**. Wasser hat die Dichte <InlineMath math="1{,}0\text{ g cm}^{-3}" />.
+
+Der Flaschenboden liegt <InlineMath math="0{,}30\text{ m}" /> tiefer als der Taucher nahe der Oberfläche, und es gilt <InlineMath math="g=9{,}81\text{ N kg}^{-1}" />. **Die Masse der Luft wird vernachlässigt**, ebenso die Tiefe des Tauchers nahe der Oberfläche.
+
+# Gesucht
+
+Der Druckanstieg über den Luftdruck oben in der Flasche, bei dem der Taucher nahe der Oberfläche gerade zu sinken beginnt, und der Anstieg, der ihn am Boden im Gleichgewicht hält.
+
+# Lösung
+
+Ein Schwimmer mit voller Lunge treibt leicht, dann atmet er aus und beginnt zu sinken. Der Taucher funktioniert genauso, denn **das Drücken der Flasche lässt seine Luftblase schrumpfen**, also verdrängt er weniger Wasser, während seine Masse gleich bleibt.
+
+> Nur die eingeschlossene Luft ändert beim Drücken ihr Volumen. Das Glas behält seine <InlineMath math="2{,}4\text{ cm}^3" />, also gilt das Gesetz von Boyle-Mariotte nur für die Luft.
+
+## Luftvolumen beim gerade noch schwimmenden Taucher
+
+Der Taucher schwimmt, solange **der Auftrieb mindestens so groß ist wie sein Gewicht**. Bei Wasser mit <InlineMath math="1{,}0\text{ g cm}^{-3}" /> braucht eine Masse von <InlineMath math="6{,}0\text{ g}" /> genau <InlineMath math="6{,}0\text{ cm}^3" /> verdrängtes Wasser, und das Glas liefert einen Teil dieses Volumens.
+
+<BlockMath math="\begin{aligned}
+V_{\text{verdrängt}}&=\frac{m}{\rho}=\frac{6{,}0}{1{,}0}=6{,}0\text{ cm}^3\\
+V_{\text{Luft}}&=6{,}0-2{,}4=3{,}6\text{ cm}^3
+\end{aligned}" />
+
+Sobald die Luft unter <InlineMath math="3{,}6\text{ cm}^3" /> schrumpft, verdrängt der Taucher **weniger Wasser, als er selbst Masse hat**, und beginnt zu sinken.
+
+## Nötiger Druck auf die Luft
+
+Bei konstanter Temperatur **bleibt das Produkt aus Druck und Volumen** der eingeschlossenen Luft gleich. Bestimme mit Boyle-Mariotte den Druck, der die Luft auf <InlineMath math="3{,}6\text{ cm}^3" /> bringt.
+
+<BlockMath math="\begin{aligned}
+p_1V_1&=p_2V_2\\
+p_2&=\frac{(100)(6{,}0)}{3{,}6}=166{,}7\text{ kPa}\\
+\Delta p&=166{,}7-100=66{,}7\text{ kPa}\approx67\text{ kPa}
+\end{aligned}" />
+
+Das Diagramm unten zeigt das vom Taucher verdrängte Volumen bei steigendem Druck, zusammen mit den <InlineMath math="6{,}0\text{ cm}^3" />, die er zum Schwimmen braucht. Such den Druck, bei dem sich die beiden Linien treffen.
 
 <Chart
   title={<>Drücken lässt die Blase schrumpfen, bis der Taucher sinkt</>}
@@ -13,12 +48,26 @@ Der Taucher sinkt, sobald sein **Auftrieb unter sein Gewicht fällt**, also soba
   description={<>Das Glas verdrängt immer dasselbe Volumen, die eingeschlossene Luft schrumpft mit steigendem Druck. Die Summe fällt bei etwa hundertsiebenundsechzig Kilopascal auf das Wasservolumen, das so viel wiegt wie der Taucher.</>}
 />
 
-Bei konstanter Temperatur bleibt <InlineMath math="pV" /> gleich: <InlineMath math="100 \times 6{,}0 = p \times 3{,}6" /> gibt <InlineMath math="p = 167" /> kPa. Das Drücken muss <InlineMath math="167 - 100 = 67" /> kPa **über dem Luftdruck** hinzufügen.
+Die Linien treffen sich bei etwa <InlineMath math="167\text{ kPa}" />, also muss das Drücken **etwa <InlineMath math="67\text{ kPa}" /> über den Luftdruck** bringen, damit der Taucher nahe der Oberfläche zu sinken beginnt.
 
-**Am Boden**: Das Wasser dort fügt <InlineMath math="1000 \times 9{,}81 \times 0{,}30 = 2940" /> Pa hinzu, die Luft erreicht ihre nötigen <InlineMath math="167" /> kPa also schon, wenn oben in der Flasche nur <InlineMath math="167 - 2{,}9 = 164" /> kPa herrschen. Das Drücken muss <InlineMath math="64" /> kPa bringen, **etwas weniger** als nahe der Oberfläche.
+## Nötiges Drücken am Boden
 
-# Warum die anderen Antworten falsch sind
+Am Boden muss die Luft im Taucher weiterhin <InlineMath math="166{,}7\text{ kPa}" /> haben. **Die Wassersäule darüber liefert einen Teil dieses Drucks**, also braucht es oben in der Flasche weniger.
 
-- <InlineMath math="70\text{ kPa}" /> addiert die Tiefe zum Drücken, doch die Wassersäule **hilft**, die Luft am Boden zu komprimieren.
-- <InlineMath math="40\text{ kPa}" /> wendet Boyle-Mariotte auf Glas und Luft zusammen an, doch das **Glas wird nicht zusammengedrückt**.
-- <InlineMath math="167\text{ kPa}" /> ist der volle Druck der Luft, nicht der **Anstieg über den Luftdruck**.
+<BlockMath math="\begin{aligned}
+h\rho g&=(0{,}30)(1000)(9{,}81)=2943\text{ Pa}\approx2{,}94\text{ kPa}\\
+p_{\text{oben}}&=166{,}7-2{,}94=163{,}7\text{ kPa}\\
+\Delta p&=163{,}7-100=63{,}7\text{ kPa}\approx64\text{ kPa}
+\end{aligned}" />
+
+Das Wasser über dem Taucher drückt mit, also **braucht es am Boden etwa <InlineMath math="3\text{ kPa}" /> weniger**, als nötig ist, um ihn nahe der Oberfläche sinken zu lassen.
+
+## Fehler beim Drücken und bei der Tiefe
+
+- <InlineMath math="67\text{ kPa}" /> dann <InlineMath math="70\text{ kPa}" /> addiert den Druck der Tiefe zum Drücken, doch die Wassersäule **hilft, die Luft zusammenzudrücken**.
+- <InlineMath math="40\text{ kPa}" /> dann <InlineMath math="37\text{ kPa}" /> wendet Boyle-Mariotte auf Glas und Luft zusammen an, doch **das Glas lässt sich nicht zusammendrücken**.
+- <InlineMath math="167\text{ kPa}" /> dann <InlineMath math="164\text{ kPa}" /> nennt den vollen Druck der Luft, nicht **den Anstieg über den Luftdruck**.
+
+# Antwort
+
+Der Druck oben in der Flasche muss **um etwa <InlineMath math="67\text{ kPa}" /> steigen, damit der Taucher nahe der Oberfläche zu sinken beginnt, und um etwa <InlineMath math="64\text{ kPa}" />, um ihn am Boden im Gleichgewicht zu halten**.

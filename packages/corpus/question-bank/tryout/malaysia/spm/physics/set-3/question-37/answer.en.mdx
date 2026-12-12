@@ -1,6 +1,24 @@
-# Build the expression gate by gate, then count the rows
+# Given
 
-The circuit gives <InlineMath math="X = (A \cdot \overline{B}) + C" />. Whenever <InlineMath math="C = 1" /> the OR gate outputs <InlineMath math="1" />, which covers **four rows**.
+Input <InlineMath math="A" /> is <InlineMath math="1" /> for an open door, <InlineMath math="B" /> for the key in the ignition, and <InlineMath math="C" /> for movement inside. **<InlineMath math="B" /> passes through a NOT gate**, its output and <InlineMath math="A" /> enter an AND gate, and that output and <InlineMath math="C" /> enter an OR gate giving <InlineMath math="X" />. An output of <InlineMath math="1" /> is <InlineMath math="5.0\text{ V}" />, the base-emitter voltage is <InlineMath math="0.70\text{ V}" />, and the transistor needs a **base current of at least <InlineMath math="0.50\text{ mA}" />**.
+
+# Asked
+
+Whether the alarm sounds with the door open, the key in the ignition and movement detected, and what condition the base resistor must meet.
+
+# Solution
+
+The alarm has two separate ways to go off. One path is a **door opened without the key**, the other is movement inside. The key only blocks the door path, so a thief moving inside the car still trips the alarm through the second path.
+
+> Follow the signals gate by gate before you decide. A larger base resistor gives a smaller base current, so a minimum base current sets a maximum resistor.
+
+## Following the signals through the gates
+
+The three gates combine the inputs into one **Boolean expression for the alarm**.
+
+<BlockMath math="X=(A\cdot\overline{B})+C" />
+
+The flowchart below traces each input to the output. Look at where the key signal is inverted and where motion joins the circuit.
 
 <Mermaid
   title={<>The Alarm Circuit as Logic</>}
@@ -16,12 +34,36 @@ The circuit gives <InlineMath math="X = (A \cdot \overline{B}) + C" />. Whenever
   `}
 />
 
-With <InlineMath math="C = 0" />, the alarm needs <InlineMath math="A = 1" /> and <InlineMath math="\overline{B} = 1" />, so only the row <InlineMath math="A = 1, B = 0" /> adds one more. That makes <InlineMath math="5" /> of the <InlineMath math="8" />. With the door open and the key in, <InlineMath math="\overline{B} = 0" /> blocks the AND gate, so only motion can sound the alarm.
+Motion reaches the OR gate **directly**, so <InlineMath math="C=1" /> sounds the alarm in all four of its input rows. Without motion, only the row with the door open and no key can sound it.
 
-**This case, then the transistor**: with the key in, <InlineMath math="\overline{B} = 0" /> and the AND gate gives <InlineMath math="0" />, but <InlineMath math="C = 1" /> makes the OR output <InlineMath math="1" />, so the siren must sound. The base resistor then has <InlineMath math="5.0 - 0.70 = 4.3" /> V across it, and the base current <InlineMath math="4.3 \div R" /> must be at least <InlineMath math="0.50" /> mA, so <InlineMath math="R \le 4.3 \div 0.00050 = 8.6\text{ k}\Omega" />.
+## This case with the key in
 
-# Why the other options are wrong
+Put in <InlineMath math="A=1" />, <InlineMath math="B=1" /> and <InlineMath math="C=1" />. The NOT gate turns the key signal into <InlineMath math="0" />, which **closes the AND branch**, but the OR gate still receives <InlineMath math="1" /> from the motion sensor.
 
-- <InlineMath math="10\text{ k}\Omega" /> divides the full <InlineMath math="5.0" /> V by the current and forgets the <InlineMath math="0.70" /> V **base-emitter drop**.
-- The key in the ignition blocks only the AND branch: motion reaches the OR gate directly and still sounds the alarm.
-- A larger resistor gives a **smaller** base current, so <InlineMath math="8.6\text{ k}\Omega" /> is the most the resistor may be, not the least.
+<BlockMath math="\begin{aligned}
+\overline{B}&=0\\
+A\cdot\overline{B}&=1\cdot 0=0\\
+X&=0+1=1
+\end{aligned}" />
+
+## Largest base resistor
+
+The base resistor has the output voltage minus the **base-emitter drop** across it, and that voltage must drive at least <InlineMath math="0.50\text{ mA}" />.
+
+<BlockMath math="\begin{aligned}
+V_R&=5.0-0.70=4.3\text{ V}\\
+I_B&=\frac{4.3}{R}\ge 0.50\times 10^{-3}\text{ A}\\
+R&\le\frac{4.3}{0.50\times 10^{-3}}=8600\,\Omega=8.6\text{ k}\Omega
+\end{aligned}" />
+
+Any resistor up to <InlineMath math="8.6\text{ k}\Omega" /> switches the transistor fully on. A **larger one starves the base** of current.
+
+## Answers that misread a gate or the inequality
+
+- At most <InlineMath math="10\text{ k}\Omega" /> divides the full <InlineMath math="5.0\text{ V}" /> by the current and forgets the **<InlineMath math="0.70\text{ V}" /> base-emitter drop**.
+- A silent alarm assumes the key blocks everything, although it blocks only the AND branch and motion reaches the OR gate directly.
+- At least <InlineMath math="8.6\text{ k}\Omega" /> turns the inequality around, although a larger resistor gives a smaller base current.
+
+# Answer
+
+The **alarm sounds, and the base resistor may be at most <InlineMath math="8.6\text{ k}\Omega" />** so that the transistor switches fully on.

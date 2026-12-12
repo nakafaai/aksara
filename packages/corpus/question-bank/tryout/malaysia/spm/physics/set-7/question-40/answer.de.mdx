@@ -1,13 +1,50 @@
-# Ein Photon, eine Bindung
+# Gegeben
 
-Licht kommt in winzigen Päckchen, den **Photonen**. Jedes Päckchen hat entweder genug Energie, um eine Bindung zu knacken, oder eben nicht, und schwache Päckchen können sich dafür nicht zusammentun.
+Die Lampe sendet Ultraviolett der **Wellenlänge <InlineMath math="254\text{ nm}" />** aus, und das Aufbrechen von Kohlenstoff-Kohlenstoff-Bindungen braucht **<InlineMath math="348\text{ kJ}" /> pro Mol Bindungen**. **Ein Photon bricht höchstens eine Bindung**, und die Konstanten sind:
+
+<BlockMath math="\begin{aligned}
+h&=6{,}63\times10^{-34}\text{ J s}\\
+c&=3{,}0\times10^{8}\text{ m s}^{-1}\\
+N_A&=6{,}02\times10^{23}\text{ mol}^{-1}
+\end{aligned}" />
+
+Die Lampe strahlt <InlineMath math="5{,}0\text{ W}" /> dieses Lichts ab, und **<InlineMath math="2{,}0\%" /> ihrer Photonen** brechen je eine Bindung.
+
+# Gesucht
+
+Die Energie eines Photons, die größte Wellenlänge, die noch eine Bindung brechen kann, die Stoffmenge gebrochener Bindungen pro Stunde, die Minuten für <InlineMath math="1{,}0\times10^{-3}\text{ mol}" /> und die Zeit, die eine Lampe mit <InlineMath math="5{,}0\text{ W}" /> bei <InlineMath math="365\text{ nm}" /> bräuchte.
+
+# Lösung
+
+Stell dir einen Automaten vor, der nur einzelne Münzen ab einem bestimmten Wert annimmt. Eine größere Münze geht, aber **ein Haufen kleiner Münzen nie**. Photon und Bindung verhalten sich wie diese Münze und dieser Automat.
+
+> Ob eine Bindung überhaupt bricht, entscheidet die Energie eines Photons, nicht die Leistung der Lampe, und die Leistung legt nur fest, wie viele Photonen pro Sekunde ankommen.
+
+## Photon und Bindung
+
+Bestimme die Energie eines Photons bei <InlineMath math="254\text{ nm}" /> und **die Energie, die eine Bindung braucht**, dann die Wellenlänge, deren Photonen genau dazu passen:
 
 <BlockMath math="\begin{aligned}
 E&=\frac{hc}{\lambda}=\frac{6{,}63\times10^{-34}\times3{,}0\times10^{8}}{254\times10^{-9}}=7{,}83\times10^{-19}\text{ J}\\
 E_b&=\frac{348\times10^{3}}{6{,}02\times10^{23}}=5{,}78\times10^{-19}\text{ J},\qquad \lambda_{\max}=\frac{hc}{E_b}=3{,}44\times10^{-7}\text{ m}\approx340\text{ nm}
 \end{aligned}" />
 
-Längere Wellen tragen weniger Energie, die Grenze muss also über <InlineMath math="254\text{ nm}" /> liegen. Wer die Wellenlänge falsch herum umrechnet, <InlineMath math="254\times5{,}78/7{,}83" />, kommt auf <InlineMath math="190\text{ nm}" />.
+Längere Wellen tragen weniger Energie, also liegt die Grenze oberhalb von <InlineMath math="254\text{ nm}" />, bei etwa <InlineMath math="340\text{ nm}" />.
+
+## Die gebrochenen Bindungen
+
+Die Lampe gibt <InlineMath math="5{,}0\text{ J}" /> pro Sekunde ab, also zählt die Division durch die Energie eines Photons die Photonen. **Nur eines von fünfzig Photonen bricht eine Bindung**:
+
+<BlockMath math="\begin{aligned}
+N&=\frac{5{,}0}{7{,}83\times10^{-19}}=6{,}39\times10^{18}\text{ s}^{-1}\\
+N_{\text{Stunde}}&=0{,}020\times6{,}39\times10^{18}\times3600=4{,}60\times10^{20}\\
+n&=\frac{4{,}60\times10^{20}}{6{,}02\times10^{23}}=7{,}64\times10^{-4}\text{ mol}\approx7{,}6\times10^{-4}\text{ mol}\\
+t&=\frac{1{,}0\times10^{-3}}{7{,}64\times10^{-4}}\times60=78{,}5\text{ min}\approx79\text{ min}
+\end{aligned}" />
+
+## Die Lampe bei dreihundertfünfundsechzig Nanometern
+
+Das Diagramm unten vergleicht die Energie jeder Photonensorte mit der Energie, die eine Bindung braucht. Achte darauf, welcher Photonenbalken über den Bindungsbalken reicht.
 
 <Chart
   title={<>Photonenenergien gegen die Bindungsenergie</>}
@@ -20,17 +57,16 @@ Längere Wellen tragen weniger Energie, die Grenze muss also über <InlineMath m
   valueLabel="Energie (10⁻¹⁹ J)"
 />
 
-# Von Watt zu Mol Bindungen
+Ein Photon bei <InlineMath math="365\text{ nm}" /> bleibt **knapp unter der Bindungsenergie**. Keines dieser Photonen kann eine Bindung brechen, und mehr davon pro Sekunde helfen nicht, also bricht diese Lampe die Bindungen nie. Die Energieprüfung bestätigt das:
 
-Die Lampe gibt jede Sekunde <InlineMath math="5{,}0" /> Joule ab, und jedes Photon trägt <InlineMath math="7{,}83\times10^{-19}\text{ J}" />, also sagt dir das Teilen, wie viele Photonen pro Sekunde hinausgehen. **Nur eines von fünfzig Photonen knackt wirklich eine Bindung**.
+<BlockMath math="E_{365}=\frac{6{,}63\times10^{-34}\times3{,}0\times10^{8}}{365\times10^{-9}}=5{,}45\times10^{-19}\text{ J}<5{,}78\times10^{-19}\text{ J}" />
 
-<BlockMath math="\begin{aligned}
-N&=\frac{5{,}0}{7{,}83\times10^{-19}}=6{,}39\times10^{18}\text{ s}^{-1},\qquad 0{,}020\times6{,}39\times10^{18}\times3600=4{,}60\times10^{20}\\
-n&=\frac{4{,}60\times10^{20}}{6{,}02\times10^{23}}=7{,}6\times10^{-4}\text{ mol},\qquad t=\frac{1{,}0\times10^{-3}}{7{,}64\times10^{-4}}\times60=79\text{ min}
-\end{aligned}" />
+## Antworten mit vermischter Photonenenergie und Lampenleistung
 
-Vergisst du die <InlineMath math="2{,}0\%" />, wird die Lampe fünfzigmal schneller: <InlineMath math="3{,}8\times10^{-2}\text{ mol}" /> pro Stunde und keine zwei Minuten für die Aufgabe.
+- Eine Grenze von <InlineMath math="190\text{ nm}" /> skaliert die Wellenlänge **in die falsche Richtung**, obwohl längere Wellen weniger Energie tragen.
+- Eine Stoffmenge von <InlineMath math="3{,}8\times10^{-2}\text{ mol}" /> mit <InlineMath math="1{,}6" /> Minuten vergisst, dass nur <InlineMath math="2{,}0\%" /> der Photonen Bindungen brechen.
+- Eine Zeit von <InlineMath math="55" /> Minuten für die Lampe bei <InlineMath math="365\text{ nm}" /> zählt ihre größere Photonenzahl und vergisst, dass jedes Photon allein eine Bindung brechen muss.
 
-# Warum die andere Lampe es nie schafft
+# Antwort
 
-Ein <InlineMath math="365\text{ nm}" /> Photon trägt <InlineMath math="5{,}45\times10^{-19}\text{ J}" />, knapp unter den <InlineMath math="5{,}78\times10^{-19}\text{ J}" />, die eine Bindung braucht. **Kein einziges ist stark genug**, und mehr davon pro Sekunde hilft nicht. Die Antwort ist also nie. Wer aus der größeren Photonenzahl <InlineMath math="55" /> Minuten ausrechnet, vergisst, dass jedes Photon die Arbeit allein schaffen muss.
+Ein Photon bei <InlineMath math="254\text{ nm}" /> trägt **<InlineMath math="7{,}8\times10^{-19}\text{ J}" />, Licht bis etwa <InlineMath math="340\text{ nm}" /> kann die Bindung brechen, die Lampe bricht <InlineMath math="7{,}6\times10^{-4}\text{ mol}" /> Bindungen pro Stunde und <InlineMath math="1{,}0\times10^{-3}\text{ mol}" /> in <InlineMath math="79" /> Minuten, und die Lampe bei <InlineMath math="365\text{ nm}" /> bricht sie nie**.

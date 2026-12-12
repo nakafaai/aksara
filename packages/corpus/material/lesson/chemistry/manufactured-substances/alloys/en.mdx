@@ -1,0 +1,189 @@
+export const metadata = {
+  title: "Alloys and Their Properties",
+  description:
+    "Explain why foreign atoms stop metal layers sliding, compare bronze, brass, steel, and duralumin, work out alloy masses, and see how chromium stops rust.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Manufactured Substances in Industry",
+};
+
+## Engineered Materials
+
+A **manufactured substance** is engineered in industry to achieve properties that raw materials lack. Four major classes stand out: **alloys**, **glass**, **ceramics**, and **composite materials**, supported by bulk industrial chemicals such as sulfuric acid.
+
+> Every engineered property traces back to particle size, bond strength, and layer arrangement.
+
+## Why Alloys Are Harder
+
+An **alloy** is a mixture of two or more elements in which the primary element is a metal. In a pure metal, identical atoms sit in orderly planes that **slide past one another** smoothly under force, making pure metals soft, ductile, and malleable.
+
+In an alloy, foreign atoms of a different size **disrupt those regular planes**. Do not claim that alloys are harder simply because the foreign atoms are stronger. Hardness rises because mismatched atom sizes lock the planes against sliding. Slide <InlineMath math="s" /> and enlarge the foreign atom <InlineMath math="f" /> below to watch the upper layer lift over the obstacle.
+
+<MathVisual
+  title={<>Layers of Atoms in a Pure Metal and an Alloy</>}
+  description={
+    <>
+      Circles represent metal atoms, with a foreign atom of radius{" "}
+      <InlineMath math="f" /> in the bottom row. At{" "}
+      <InlineMath math="f = 0.5" />, all atoms match like a pure metal.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 8.5 }, y: { min: -0.75, max: 3.75 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "s", min: 0, max: 1, value: 0, step: 0.05, label: "s" },
+      { name: "f", min: 0.5, max: 0.8, value: 0.5, step: 0.05, label: "f" },
+    ],
+    objects: [
+      { id: "bottom-1", kind: "circle", appearance: "reference", center: { x: 0.5, y: 0.5 }, radius: 0.5 },
+      { id: "bottom-2", kind: "circle", appearance: "reference", center: { x: 1.5, y: 0.5 }, radius: 0.5 },
+      { id: "bottom-3", kind: "circle", appearance: "reference", center: { x: 2.5, y: 0.5 }, radius: 0.5 },
+      { id: "foreign", kind: "parametric", appearance: "warning", x: "3.5 + f cos(t)", y: "0.5 + f sin(t)", parameter: { min: 0, max: 2 * Math.PI } },
+      { id: "bottom-5", kind: "circle", appearance: "reference", center: { x: 4.5, y: 0.5 }, radius: 0.5 },
+      { id: "bottom-6", kind: "circle", appearance: "reference", center: { x: 5.5, y: 0.5 }, radius: 0.5 },
+      { id: "bottom-7", kind: "circle", appearance: "reference", center: { x: 6.5, y: 0.5 }, radius: 0.5 },
+      { id: "bottom-8", kind: "circle", appearance: "reference", center: { x: 7.5, y: 0.5 }, radius: 0.5 },
+      { id: "top-1", kind: "parametric", appearance: "primary", x: "0.5 + s + 0.5cos(t)", y: "1.5 + 2max(0, f - 0.5)exp(-(s - 3)^2/0.3) + 0.5sin(t)", parameter: { min: 0, max: 2 * Math.PI } },
+      { id: "top-2", kind: "parametric", appearance: "primary", x: "1.5 + s + 0.5cos(t)", y: "1.5 + 2max(0, f - 0.5)exp(-(s - 2)^2/0.3) + 0.5sin(t)", parameter: { min: 0, max: 2 * Math.PI } },
+      { id: "top-3", kind: "parametric", appearance: "primary", x: "2.5 + s + 0.5cos(t)", y: "1.5 + 2max(0, f - 0.5)exp(-(s - 1)^2/0.3) + 0.5sin(t)", parameter: { min: 0, max: 2 * Math.PI } },
+      { id: "top-4", kind: "parametric", appearance: "primary", x: "3.5 + s + 0.5cos(t)", y: "1.5 + 2max(0, f - 0.5)exp(-s^2/0.3) + 0.5sin(t)", parameter: { min: 0, max: 2 * Math.PI } },
+      { id: "top-5", kind: "parametric", appearance: "primary", x: "4.5 + s + 0.5cos(t)", y: "1.5 + 2max(0, f - 0.5)exp(-(s + 1)^2/0.3) + 0.5sin(t)", parameter: { min: 0, max: 2 * Math.PI } },
+      { id: "top-6", kind: "parametric", appearance: "primary", x: "5.5 + s + 0.5cos(t)", y: "1.5 + 2max(0, f - 0.5)exp(-(s + 2)^2/0.3) + 0.5sin(t)", parameter: { min: 0, max: 2 * Math.PI } },
+      { id: "top-7", kind: "parametric", appearance: "primary", x: "6.5 + s + 0.5cos(t)", y: "1.5 + 2max(0, f - 0.5)exp(-(s + 3)^2/0.3) + 0.5sin(t)", parameter: { min: 0, max: 2 * Math.PI } },
+    ],
+    readouts: [
+      { key: "lift", formula: "2max(0, f - 0.5)" },
+    ],
+  }}
+  labels={{
+    s: <>Top layer shift <InlineMath math="s" /></>,
+    f: <>Foreign atom radius <InlineMath math="f" /></>,
+    lift: <>Top layer lift height</>,
+  }}
+/>
+
+Now compare pure iron against steel, bronze, and brass in three dimensions by applying shear force across the crystal slip planes below.
+
+<AlloySlipPlaneLab
+  title={<>Three Dimensional Slip Planes in Pure Metals and Alloys</>}
+  description={
+    <>
+      Pick pure iron or an alloy and increase shear force to see how interstitial
+      carbon or substitutional tin and zinc atoms pin atomic planes.
+    </>
+  }
+  metals={["pureIron", "steel", "bronze", "brass"]}
+  shearForce={{ min: 0, max: 100, value: 45 }}
+  labels={{
+    metal: "Select metal or alloy",
+    shearForce: "Applied shear force (%)",
+    structureNote: <>Lattice arrangement</>,
+    hardnessNote: <>Mechanical hardness</>,
+    view: "Three dimensional alloy slip plane model",
+    metals: {
+      pureIron: {
+        name: "Pure iron",
+        structureNote: <>Uniform <InlineMath math="\mathrm{Fe}" /> atoms aligned in smooth slip planes.</>,
+        hardnessNote: <>Layers glide under low shear force, leaving the metal soft.</>,
+      },
+      steel: {
+        name: "Carbon steel",
+        structureNote: <>Small carbon atoms sit in gaps between iron layers.</>,
+        hardnessNote: <>Distorted iron planes resist sliding and boost tensile strength.</>,
+      },
+      bronze: {
+        name: "Bronze",
+        structureNote: <>Larger tin atoms replace copper atoms in the host lattice.</>,
+        hardnessNote: <>Locked layers make bronze hard and wear-resistant.</>,
+      },
+      brass: {
+        name: "Brass",
+        structureNote: <>Zinc atoms of different radius disrupt copper rows.</>,
+        hardnessNote: <>Harder than pure copper while remaining easy to machine.</>,
+      },
+    },
+    parts: {
+      hostAtom: "Host metal atom",
+      foreignAtom: "Foreign alloying atom",
+      slipPlane: "Atomic slip plane",
+      shearArrow: "Shear force direction",
+    },
+  }}
+/>
+
+A complete explanation of alloy hardness always connects three facts: **atoms of different sizes**, a **disrupted crystal arrangement**, and **layers that cannot slide easily**.
+
+## Common Alloys
+
+Industrial alloys tune **strength, mass, and corrosion resistance** by adjusting the balance between the main metal and added elements.
+
+<Chart
+  title={<>Composition of Six Alloys</>}
+  bars="apart"
+  categories={["Bronze", "Brass", "Steel", "Stainless steel", "Duralumin", "Pewter"]}
+  series={[
+    { label: "Main metal (%)", mark: "bar", values: [90, 70, 99, 74, 93, 96] },
+    { label: "Other elements (%)", mark: "bar", values: [10, 30, 1, 26, 7, 4] },
+  ]}
+  valueLabel="Percentage by mass (%)"
+  valueRange={{ min: 0, max: 100 }}
+  description={
+    <>
+      Bronze: <InlineMath math="90\%" /> copper and <InlineMath math="10\%" />{" "}
+      tin. Brass: <InlineMath math="70\%" /> copper and{" "}
+      <InlineMath math="30\%" /> zinc. Steel: <InlineMath math="99\%" /> iron
+      and <InlineMath math="1\%" /> carbon. Stainless steel:{" "}
+      <InlineMath math="74\%" /> iron, <InlineMath math="18\%" /> chromium and{" "}
+      <InlineMath math="8\%" /> nickel. Duralumin: <InlineMath math="93\%" />{" "}
+      aluminium with copper, magnesium and manganese. Pewter:{" "}
+      <InlineMath math="96\%" /> tin with copper and antimony.
+    </>
+  }
+/>
+
+Match each alloy to its improved property and industrial role:
+
+| Alloy | Improved property | Use |
+| :--- | :--- | :--- |
+| Bronze | Hard, resists corrosion, shiny | Medals, monuments |
+| Brass | Hard, resists rust | Musical instruments, keys |
+| Stainless steel | Rust-free, strong | Cutlery, surgical tools |
+| Duralumin | Light and strong | Aircraft bodies |
+| Pewter | Shiny, resists corrosion | Souvenirs |
+
+### Bronze Medal Masses
+
+A bronze medal shows how **a percentage composition** turns into real masses.
+
+Find the mass of copper and tin in a <InlineMath math="500\text{ g}" /> bronze medal:
+
+<MathContainer>
+<BlockMath math="m(\mathrm{Cu}) = \frac{90}{100} \times 500 = 450\text{ g}" />
+<BlockMath math="m(\mathrm{Sn}) = \frac{10}{100} \times 500 = 50\text{ g}" />
+</MathContainer>
+
+Check the total: <InlineMath math="450 + 50 = 500\text{ g}" />.
+
+The same two steps work for any alloy in the table: multiply the total mass by each fraction, then check that **the parts add up** to the whole.
+
+### Aluminium in Duralumin
+
+An aircraft frame contains <InlineMath math="2.0\text{ kg}" /> of duralumin that is <InlineMath math="93\%" /> aluminium. Multiply the total mass by **the aluminium fraction**:
+
+<BlockMath math="m(\mathrm{Al}) = \frac{93}{100} \times 2.0 = 1.86\text{ kg}" />
+
+The remaining <InlineMath math="0.14\text{ kg}" /> (<InlineMath math="7\%" />) consists of copper, magnesium, and manganese.
+
+## Stainless Steel
+
+Ordinary steel rusts rapidly when iron meets oxygen and water. In **stainless steel**, chromium reacts with air to form an invisible, tightly adhering film of chromium(III) oxide that **shields the iron beneath** from oxygen and moisture. Alloying therefore upgrades corrosion resistance, density, and appearance alongside mechanical hardness.
+
+A common grade of stainless steel holds about <InlineMath math="18\%" /> chromium and <InlineMath math="8\%" /> nickel by mass. A <InlineMath math="250\text{ g}" /> spoon of that grade therefore contains:
+
+<BlockMath math="m(\mathrm{Cr}) = \frac{18}{100} \times 250 = 45\text{ g}, \qquad m(\mathrm{Ni}) = \frac{8}{100} \times 250 = 20\text{ g}" />
+
+The chromium needed for the protective oxide film is **less than a fifth of the spoon**, yet it keeps the remaining iron bright for years.
+
+Nickel keeps the steel tough and easy to shape, which matters for sinks and cooking pots that are pressed out of flat sheets without cracking.

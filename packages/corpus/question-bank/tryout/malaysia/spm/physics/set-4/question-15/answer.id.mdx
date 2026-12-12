@@ -1,6 +1,20 @@
-# Cari panjang gelombangnya, lalu perkecil sampai seukuran detail
+# Diketahui
 
-Di jaringan <InlineMath math="\lambda = v \div f = 1540 \div 2{,}0 \times 10^6 = 7{,}7 \times 10^{-4}" /> m, atau <InlineMath math="0{,}77" /> mm, terlalu kasar untuk struktur <InlineMath math="0{,}30" /> mm.
+Pemindai ultrasonik mengirim pulsa <InlineMath math="2{,}0\text{ MHz}" /> ke jaringan tubuh, tempat bunyi merambat dengan <InlineMath math="1540\text{ m s}^{-1}" />. **Pemindaian hanya menampilkan detail sampai sekitar satu panjang gelombang**, dan dokter perlu melihat struktur selebar <InlineMath math="0{,}30\text{ mm}" /> sedalam <InlineMath math="3{,}0\text{ cm}" />. Pada <InlineMath math="2{,}0\text{ MHz}" /> intensitasnya tinggal separuh tiap <InlineMath math="2{,}0\text{ cm}" />, dan jarak paruh itu berbanding terbalik dengan frekuensi.
+
+# Ditanyakan
+
+Panjang gelombang sekarang, frekuensi yang dibutuhkan dokter, dan bagian intensitas yang dikirim pada frekuensi itu yang kembali dari struktur itu.
+
+# Penyelesaian
+
+Bayangkan meraba koin lewat sarung tangan tebal. **Alat peraba yang kasar tidak bisa menangkap detail halus**, jadi kamu butuh yang lebih halus, tetapi alat yang halus juga lebih cepat aus. Ultrasonik menukar detail yang lebih tajam dengan gema yang lebih lemah dengan cara yang sama.
+
+> Panjang gelombang yang lebih pendek menampilkan detail lebih halus, tetapi frekuensi lebih tinggi yang dibutuhkannya lebih cepat diserap, saat masuk maupun saat kembali.
+
+## Panjang gelombang dan frekuensi yang dibutuhkan
+
+Pada kelajuan tetap, **panjang gelombang yang lebih pendek butuh frekuensi lebih tinggi**. Diagram alir berikut mengikuti panjang gelombang sampai ke ukuran detailnya. Baca dari kiri ke kanan.
 
 <Mermaid
   title={<>Detail Lebih Halus Butuh Panjang Gelombang Lebih Pendek</>}
@@ -13,12 +27,31 @@ Di jaringan <InlineMath math="\lambda = v \div f = 1540 \div 2{,}0 \times 10^6 =
   `}
 />
 
-Panjang gelombang harus turun ke <InlineMath math="0{,}30" /> mm, dan pada cepat rambat tetap itu butuh **frekuensi yang lebih tinggi**: <InlineMath math="f = 1540 \div 0{,}30 \times 10^{-3} = 5{,}1 \times 10^6" /> Hz, paling sedikit <InlineMath math="5{,}1" /> MHz.
+**Panjang gelombang sekarang lebih dari dua kali ukuran strukturnya**, seperti langkah berikut:
 
-**Harga frekuensi yang lebih tinggi**: pada <InlineMath math="5{,}1" /> MHz jarak paruh menyusut menjadi <InlineMath math="2{,}0 \times 2{,}0 \div 5{,}1 = 0{,}78" /> cm. Gema menempuh <InlineMath math="3{,}0" /> cm masuk dan <InlineMath math="3{,}0" /> cm kembali, <InlineMath math="6{,}0" /> cm, yaitu <InlineMath math="7{,}7" /> kali paruh: <InlineMath math="1 \div 2^{7{,}7} \approx 1 \div 210" />, sekitar <InlineMath math="0{,}5\%" />.
+<BlockMath math="\begin{aligned}
+\lambda&=\tfrac{1540}{2{,}0\times10^6}=7{,}7\times10^{-4}\text{ m}\\
+f&=\tfrac{1540}{0{,}30\times10^{-3}}=5{,}1\times10^6\text{ Hz}
+\end{aligned}" />
 
-# Kenapa pilihan lain salah
+## Harga frekuensi yang lebih tinggi
 
-- <InlineMath math="0{,}17\text{ mm}" /> memakai cepat rambat bunyi di **udara**, padahal gelombangnya merambat lewat jaringan.
-- Sekitar <InlineMath math="7\%" /> hanya menghitung perjalanan masuk, padahal gema juga harus **kembali keluar** lewat jaringan yang sama.
-- Sekitar <InlineMath math="12\%" /> memakai jarak paruh berkas <InlineMath math="2{,}0" /> MHz, padahal frekuensi yang lebih tinggi diserap lebih cepat.
+Jarak paruh mengecil seiring frekuensi, dan **gema melewati <InlineMath math="3{,}0\text{ cm}" /> dua kali**:
+
+<BlockMath math="\begin{aligned}
+d_{1/2}&=2{,}0\times\tfrac{2{,}0}{5{,}13}=0{,}78\text{ cm}\\
+n&=\tfrac{6{,}0}{0{,}78}=7{,}7\\
+\tfrac{I}{I_0}&=\left(\tfrac{1}{2}\right)^{7{,}7}\approx\tfrac{1}{210}
+\end{aligned}" />
+
+Itu sekitar <InlineMath math="0{,}5\%" />.
+
+## Jawaban yang meleset
+
+- <InlineMath math="0{,}17\text{ mm}" /> memakai kelajuan bunyi di udara, padahal **gelombangnya merambat lewat jaringan**.
+- Sekitar <InlineMath math="7\%" /> hanya menghitung perjalanan masuk, padahal gema juga harus kembali keluar.
+- Sekitar <InlineMath math="12\%" /> mempertahankan jarak paruh berkas <InlineMath math="2{,}0\text{ MHz}" />, padahal frekuensi lebih tinggi lebih cepat diserap.
+
+# Jawaban
+
+**Panjang gelombang sekarang <InlineMath math="0{,}77\text{ mm}" />, dokter butuh sekitar <InlineMath math="5{,}1\text{ MHz}" />, dan hanya sekitar <InlineMath math="0{,}5\%" /> intensitas yang kembali**.

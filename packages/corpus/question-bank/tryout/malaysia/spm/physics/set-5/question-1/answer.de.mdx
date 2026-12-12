@@ -1,6 +1,35 @@
-# Ablesung korrigieren, auf die Blätter aufteilen, dann das Volumen eines Blatts bilden
+# Gegeben
 
-Ein negativer Nullpunktfehler wird abgezogen, was die Ablesung **vergrößert**: <InlineMath math="2{,}46 - (-0{,}02) = 2{,}48" /> cm. Ein Blatt ist <InlineMath math="2{,}48 \div 200 = 0{,}0124" /> cm dick, also <InlineMath math="0{,}124" /> mm.
+- Der Messschieber hat einen **negativen Nullpunktfehler** von <InlineMath math="-0{,}02\text{ cm}" />.
+- Über einem Stapel aus <InlineMath math="200" /> Blättern zeigt er <InlineMath math="2{,}46\text{ cm}" /> an.
+- Jedes Blatt misst <InlineMath math="21{,}0\text{ cm}" /> mal <InlineMath math="29{,}7\text{ cm}" />.
+- Ein Ries aus <InlineMath math="500" /> Blättern hat eine Masse von <InlineMath math="2{,}50\text{ kg}" />.
+- Der Karton ist <InlineMath math="5{,}0\text{ cm}" /> tief.
+
+# Gesucht
+
+Die Dichte des Papiers und die Zahl der ganzen Blätter, die in den Karton passen.
+
+# Lösung
+
+Ein einzelnes Blatt ist viel dünner als der kleinste Teilstrich jeder Skala. Legst du aber zweihundert Blätter aufeinander, wächst die Dicke zu einer Länge, die der Messschieber ablesen kann. **Verteilst du diese Länge** auf die Blätter, erhältst du die Dicke eines Blatts.
+
+> Ein Nullpunktfehler wird immer von der Ablesung abgezogen. Ein negativer Nullpunktfehler macht die korrigierte Ablesung deshalb größer, niemals kleiner.
+
+## Die Ablesung korrigieren
+
+Die geschlossenen Backen zeigen schon <InlineMath math="-0{,}02\text{ cm}" />, also fehlt jeder Ablesung <InlineMath math="0{,}02\text{ cm}" />. Ziehe den Nullpunktfehler von der Ablesung ab und verteile die korrigierte Länge auf die Blätter.
+
+<BlockMath math="\begin{aligned}
+\text{korrigierte Ablesung} &= 2{,}46-(-0{,}02)=2{,}48\text{ cm}\\
+\text{ein Blatt} &= \frac{2{,}48}{200}=0{,}0124\text{ cm}
+\end{aligned}" />
+
+Jedes Blatt ist **<InlineMath math="0{,}0124\text{ cm}" /> dick**, also <InlineMath math="0{,}124\text{ mm}" />. Alle weiteren Schritte rechnen mit dieser korrigierten Dicke.
+
+## Masse und Volumen eines Blatts
+
+Das Flussdiagramm hat zwei Zweige, die sich bei der Dichte treffen. Folge dem Zweig der Dicke zum Volumen eines Blatts und dem Zweig des Ries zu seiner Masse.
 
 <Mermaid
   title={<>Vom Stapel zum einzelnen Blatt</>}
@@ -14,12 +43,31 @@ Ein negativer Nullpunktfehler wird abgezogen, was die Ablesung **vergrößert**:
   `}
 />
 
-Ein Blatt füllt <InlineMath math="21{,}0 \times 29{,}7 \times 0{,}0124 = 7{,}73\text{ cm}^3" /> und hat <InlineMath math="2500 \div 500 = 5{,}0" /> g, also <InlineMath math="\rho = 5{,}0 \div 7{,}73 = 0{,}647\text{ g cm}^{-3}" />.
+Beide Zweige müssen **dasselbe einzelne Blatt** beschreiben, bevor du teilst. Berechne Volumen, Masse und Dichte.
 
-**Blätter im Karton**: Jedes Blatt ist <InlineMath math="0{,}0124" /> cm dick, ein <InlineMath math="5{,}0" /> cm tiefer Karton fasst also <InlineMath math="5{,}0 \div 0{,}0124 = 403" /> Blätter, gerechnet mit der **korrigierten** Dicke.
+<BlockMath math="\begin{aligned}
+V &= 21{,}0\times 29{,}7\times 0{,}0124=7{,}734\text{ cm}^3\\
+m &= \frac{2500\text{ g}}{500}=5{,}00\text{ g}\\
+\rho &= \frac{m}{V}=\frac{5{,}00}{7{,}734}=0{,}647\text{ g cm}^{-3}
+\end{aligned}" />
 
-# Warum die anderen Antworten falsch sind
+## Blätter im Karton
 
-- <InlineMath math="0{,}657" /> und <InlineMath math="410" /> ziehen den Nullfehler ab, statt ihn zu addieren, und machen jedes Blatt **zu dünn**.
-- <InlineMath math="0{,}0647" /> und <InlineMath math="40" /> verrutschen um den Faktor zehn zwischen **Millimetern und Zentimetern**.
-- <InlineMath math="0{,}652" /> und <InlineMath math="407" /> übersehen den Nullfehler und nehmen die **Rohablesung**.
+Teile die Tiefe des Kartons durch die **korrigierte Dicke** eines Blatts.
+
+<BlockMath math="\begin{aligned}
+N &= \frac{5{,}0}{0{,}0124}\\
+&= 403{,}2
+\end{aligned}" />
+
+Ein Bruchteil eines Blatts passt nicht hinein, also fasst der Karton <InlineMath math="403" /> ganze Blätter.
+
+## Antworten mit falschem Nullpunktfehler oder falscher Einheit
+
+- <InlineMath math="0{,}657\text{ g cm}^{-3}" /> mit <InlineMath math="410" /> Blättern addiert den negativen Nullpunktfehler zur Ablesung und erhält <InlineMath math="2{,}44\text{ cm}" />, sodass jedes Blatt **zu dünn** wird.
+- <InlineMath math="0{,}0647\text{ g cm}^{-3}" /> mit <InlineMath math="40" /> Blättern nimmt die Dicke in Millimetern, <InlineMath math="0{,}124" />, als wäre sie in Zentimetern, ein **Fehler um den Faktor zehn**.
+- <InlineMath math="0{,}652\text{ g cm}^{-3}" /> mit <InlineMath math="407" /> Blättern nimmt die **Rohablesung** von <InlineMath math="2{,}46\text{ cm}" /> und übersieht den Nullpunktfehler.
+
+# Antwort
+
+Das Papier hat eine **Dichte von <InlineMath math="0{,}647\text{ g cm}^{-3}" />**, und der <InlineMath math="5{,}0\text{ cm}" /> tiefe Karton fasst **<InlineMath math="403" /> Blätter**.

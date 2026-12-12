@@ -1,6 +1,27 @@
-# Count the can with the water, balance the heat, then run it backwards
+# Given
 
-Per degree the copper gives <InlineMath math="0.50 \times 390 = 195" /> J, while the water and **the can** take <InlineMath math="0.40 \times 4200 + 0.40 \times 900 = 2040" /> J.
+A <InlineMath math="0.50\text{ kg}" /> copper block at <InlineMath math="200^\circ\text{C}" /> drops into <InlineMath math="0.40\text{ kg}" /> of water at <InlineMath math="25^\circ\text{C}" />, held in **a <InlineMath math="0.40\text{ kg}" /> aluminium can at the same temperature**. The specific heat capacities are <InlineMath math="390" />, <InlineMath math="4200" /> and <InlineMath math="900\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" /> for copper, water and aluminium, and water's specific latent heat of vaporisation is <InlineMath math="2.26\times10^6\text{ J kg}^{-1}" />. No heat is lost.
+
+# Asked
+
+The final temperature, the copper temperature that just brings the water to <InlineMath math="100^\circ\text{C}" />, and the mass of water boiled away if the copper starts at <InlineMath math="1000^\circ\text{C}" />.
+
+# Solution
+
+Think of pouring hot soup into a cold bowl. The soup warms the bowl as well as itself cooling, so **the bowl takes its share of the heat**. Here the aluminium can is the bowl, and leaving it out makes every answer too hot.
+
+> Every object that changes temperature takes part in the heat balance, so the container counts alongside the water.
+
+## Heat per degree
+
+Each object's mass times its specific heat capacity gives **the heat it takes per degree**:
+
+<BlockMath math="\begin{aligned}
+\text{Cu}&:\ 0.50\times390=195\text{ J}\,^\circ\text{C}^{-1}\\
+\text{H}_2\text{O}+\text{Al}&:\ 0.40\times4200+0.40\times900=2040\text{ J}\,^\circ\text{C}^{-1}
+\end{aligned}" />
+
+The chart below compares the heat each object needs per degree. Compare the copper bar with the other two.
 
 <Chart
   title={<>Heat Needed per Degree</>}
@@ -13,12 +34,33 @@ Per degree the copper gives <InlineMath math="0.50 \times 390 = 195" /> J, while
   description={<>The water and the can together need <InlineMath math="2040\text{ J}" /> for each degree, more than ten times the copper’s <InlineMath math="195\text{ J}" />, so the copper must cool much further than the water warms.</>}
 />
 
-Balancing, <InlineMath math="195(200 - T) = 2040(T - 25)" />, so <InlineMath math="T = 90\,000 \div 2235 = 40^\circ\text{C}" />. For the water to reach <InlineMath math="100^\circ\text{C}" />, the copper must give <InlineMath math="2040 \times 75 = 153\,000" /> J while cooling to <InlineMath math="100^\circ\text{C}" />: <InlineMath math="T_0 = 100 + 153\,000 \div 195 = 885^\circ\text{C}" />.
+**The water and the can need more than ten times the copper's share**, so the copper cools far more than the water warms.
 
-**Boiling some away**: copper cooling from <InlineMath math="1000" /> to <InlineMath math="100^\circ\text{C}" /> gives <InlineMath math="195 \times 900 = 175\,500" /> J. The water and the can take <InlineMath math="153\,000" /> J to reach <InlineMath math="100^\circ\text{C}" />, leaving <InlineMath math="22\,500" /> J to boil <InlineMath math="22\,500 \div 2.26 \times 10^6 = 0.010" /> kg, about <InlineMath math="10" /> g.
+## The final temperature and the hotter copper
 
-# Why the other options are wrong
+Heat lost by the copper equals **heat gained by the water and the can**:
 
-- <InlineMath math="43^\circ\text{C}" />, <InlineMath math="746^\circ\text{C}" /> and <InlineMath math="22\text{ g}" /> leave out the **aluminium can**, which also has to be heated.
-- <InlineMath math="19\text{ g}" /> lets the copper cool all the way to <InlineMath math="0^\circ\text{C}" />, but it stops at <InlineMath math="100^\circ\text{C}" /> with the boiling water.
-- <InlineMath math="78\text{ g}" /> spends all the copper's heat on boiling and forgets to warm the water and the can first.
+<BlockMath math="\begin{aligned}
+195(200-T)&=2040(T-25)\\
+T&=\tfrac{90\,000}{2235}=40^\circ\text{C}\\
+T_0&=100+\tfrac{2040\times75}{195}=885^\circ\text{C}
+\end{aligned}" />
+
+## Boiling some water away
+
+Copper from <InlineMath math="1000^\circ\text{C}" /> stops at <InlineMath math="100^\circ\text{C}" /> with the boiling water, and **only the heat left after warming boils water**:
+
+<BlockMath math="\begin{aligned}
+Q&=195\times900-2040\times75=22\,500\text{ J}\\
+m&=\tfrac{22\,500}{2.26\times10^6}=0.010\text{ kg}
+\end{aligned}" />
+
+## Answers that slip
+
+- <InlineMath math="43^\circ\text{C}" />, <InlineMath math="746^\circ\text{C}" /> and <InlineMath math="22\text{ g}" /> leave out the can, though **the can also has to be heated**.
+- <InlineMath math="19\text{ g}" /> lets the copper cool to <InlineMath math="0^\circ\text{C}" />, though it stops at <InlineMath math="100^\circ\text{C}" /> with the boiling water.
+- <InlineMath math="78\text{ g}" /> spends all the copper's heat on boiling, though the water and the can must reach <InlineMath math="100^\circ\text{C}" /> first.
+
+# Answer
+
+**The final temperature is <InlineMath math="40^\circ\text{C}" />, the copper would need <InlineMath math="885^\circ\text{C}" />, and about <InlineMath math="10\text{ g}" /> of water boils away from <InlineMath math="1000^\circ\text{C}" />**.

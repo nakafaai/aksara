@@ -1,10 +1,53 @@
-# Druck und Temperatur ändern sich beide
+# Gegeben
 
-Am Grund drückt auf die Blase die Luft über dem See plus <InlineMath math="20\text{ m}" /> Wasser, zusammen <InlineMath math="3{,}0\times10^{5}\text{ Pa}" />. Beim Aufsteigen sinkt der Druck und das Wasser wird wärmer, also **gehen Druck und Kelvintemperatur beide in <InlineMath math="pV/T" /> ein**. Die Temperaturen müssen in Kelvin stehen, <InlineMath math="280" />, <InlineMath math="290" /> und <InlineMath math="300\text{ K}" />. Celsius-Verhältnisse wie <InlineMath math="17/7" /> blähen die Blase auf <InlineMath math="23\text{ cm}^3" /> auf und schieben den Verdopplungspunkt auf <InlineMath math="26\text{ m}" />. Der andere Fehler ist, die Luft über dem See beim Druck am Grund wegzulassen. Dann scheint die Blase bei <InlineMath math="2{,}0\times10^{5}\text{ Pa}" /> zu starten und erreicht nur <InlineMath math="4{,}3\text{ cm}^3" />.
+Eine Luftblase von <InlineMath math="2{,}0\text{ cm}^3" /> verlässt den Grund eines <InlineMath math="20\text{ m}" /> tiefen Sees bei <InlineMath math="7\text{ °C}" /> und steigt zur Oberfläche mit <InlineMath math="27\text{ °C}" />. Unterwegs passiert sie eine Stelle mit <InlineMath math="17\text{ °C}" />, an der **ihr Volumen <InlineMath math="4{,}0\text{ cm}^3" /> beträgt**. Der Luftdruck ist <InlineMath math="1{,}0\times10^{5}\text{ Pa}" />, <InlineMath math="\rho=1000\text{ kg m}^{-3}" />, <InlineMath math="g=10\text{ m s}^{-2}" />, und **die Luft nimmt die Temperatur des Wassers an**.
 
-# Wo sich die Blase verdoppelt hat
+# Gesucht
 
-Bei <InlineMath math="17^\circ\text{C}" /> hat sie <InlineMath math="4{,}0\text{ cm}^3" />, also liefert das Gasgesetz dort <InlineMath math="1{,}55\times10^{5}\text{ Pa}" />, und das Wasser steuert die zusätzlichen <InlineMath math="0{,}55\times10^{5}\text{ Pa}" /> aus <InlineMath math="5{,}5\text{ m}" /> Tiefe bei. **Die Erwärmung hat einen Teil der Verdopplung erledigt**, also musste der Druck nur auf etwas mehr als die Hälfte fallen. Nur mit dem Druck bräuchte es genau die Hälfte, <InlineMath math="1{,}5\times10^{5}\text{ Pa}" /> in <InlineMath math="5{,}0\text{ m}" />. Lässt man die Luft über dem See wieder weg, wird der Druck proportional zur Tiefe, und der Verdopplungspunkt rutscht auf die halbe Tiefe, <InlineMath math="10\text{ m}" />.
+Die Tiefe der Stelle mit <InlineMath math="17\text{ °C}" />, das Volumen der Blase an der Oberfläche und der Faktor, um den ihr Radius vom Grund bis zur Oberfläche wächst.
+
+# Lösung
+
+Eine verschlossene Chipstüte bläht sich auf einer Bergstraße auf und im heißen Auto noch mehr. **Niedriger Druck und höhere Temperatur dehnen ein Gas beide aus**, und die Blase erlebt beides auf ihrem Weg nach oben.
+
+> Das Verhältnis pV durch T bleibt für eine feste Gasmenge nur konstant, wenn T in Kelvin steht und p der Gesamtdruck ist, der Luftdruck eingeschlossen.
+
+## Druck und Temperaturen in den richtigen Einheiten
+
+Am Grund spürt die Blase **den Luftdruck über dem See plus <InlineMath math="20\text{ m}" /> Wasser**, und jede Temperatur kommt in Kelvin.
+
+<BlockMath math="\begin{aligned}
+p_1&=1{,}0\times10^{5}+(1000)(10)(20)=3{,}0\times10^{5}\text{ Pa}\\
+T_1&=280\text{ K},\quad T_2=290\text{ K},\quad T_3=300\text{ K}
+\end{aligned}" />
+
+## Wo sich die Blase verdoppelt hat
+
+Wende das Gasgesetz zwischen Grund und der Stelle mit <InlineMath math="17\text{ °C}" /> an und rechne den Zusatzdruck in Tiefe um.
+
+<BlockMath math="\begin{aligned}
+p_2&=\frac{p_1V_1T_2}{T_1V_2}=\frac{(3{,}0\times10^{5})(2{,}0)(290)}{(280)(4{,}0)}=1{,}554\times10^{5}\text{ Pa}\\
+h&=\frac{1{,}554\times10^{5}-1{,}0\times10^{5}}{(1000)(10)}=5{,}54\text{ m}\approx5{,}5\text{ m}
+\end{aligned}" />
+
+**Die Erwärmung hat einen Teil der Verdopplung übernommen**, also musste der Druck nur auf etwas mehr als die Hälfte seines Werts am Grund fallen.
+
+## Volumen an der Oberfläche und Radius
+
+An der Oberfläche herrscht nur noch der Luftdruck, und das Wasser hat <InlineMath math="300\text{ K}" />.
+
+<BlockMath math="\begin{aligned}
+V_3&=\frac{(3{,}0\times10^{5})(2{,}0)(300)}{(1{,}0\times10^{5})(280)}=6{,}43\text{ cm}^3\approx6{,}4\text{ cm}^3
+\end{aligned}" />
+
+**Ein Radius wächst nur mit der dritten Wurzel des Volumens**, also vergleiche zuerst die beiden Volumina.
+
+<BlockMath math="\begin{aligned}
+\frac{r_3}{r_1}&=\sqrt[3]{\frac{6{,}43}{2{,}0}}=\sqrt[3]{3{,}21}\\
+&=1{,}48\approx1{,}5
+\end{aligned}" />
+
+Das Diagramm unten verfolgt das Blasenvolumen beim Aufsteigen, einmal mit Erwärmung und einmal nur mit Druck. Achte darauf, wie weit die beiden Linien an der Oberfläche auseinanderliegen.
 
 <Chart
   title={<>Blasenvolumen beim Aufsteigen</>}
@@ -17,12 +60,14 @@ Bei <InlineMath math="17^\circ\text{C}" /> hat sie <InlineMath math="4{,}0\text{
   valueLabel="Blasenvolumen (cm³)"
 />
 
-# Volumen an der Oberfläche und Radius
+Beide Linien starten bei <InlineMath math="2{,}0\text{ cm}^3" />, doch die Erwärmung bringt die Blase an der Oberfläche auf **<InlineMath math="6{,}4\text{ cm}^3" /> statt <InlineMath math="6{,}0\text{ cm}^3" />** und in <InlineMath math="5{,}5\text{ m}" /> Tiefe auf <InlineMath math="4{,}0\text{ cm}^3" /> statt <InlineMath math="3{,}9\text{ cm}^3" />.
 
-An der Oberfläche herrschen <InlineMath math="1{,}0\times10^{5}\text{ Pa}" /> und <InlineMath math="300\text{ K}" />, also hat die Blase <InlineMath math="6{,}4\text{ cm}^3" />, etwa das <InlineMath math="3{,}2" />-Fache ihres Startvolumens. **Ein Radius wächst nur mit der dritten Wurzel des Volumens**, also ist der Faktor <InlineMath math="\sqrt[3]{3{,}2}\approx1{,}5" />. Ohne Erwärmung wären es <InlineMath math="6{,}0\text{ cm}^3" /> und der Faktor <InlineMath math="1{,}4" />.
+## Antworten ohne Kelvin oder ohne Luftdruck
 
-<BlockMath math="\begin{aligned}
-p_1&=1{,}0\times10^{5}+1000\times10\times20=3{,}0\times10^{5}\text{ Pa},\quad T_1=280\text{ K}\\
-p_2&=\frac{p_1V_1T_2}{T_1V_2}=\frac{3{,}0\times10^{5}\times2{,}0\times290}{280\times4{,}0}=1{,}55\times10^{5}\text{ Pa}\ \Rightarrow\ h=\frac{0{,}55\times10^{5}}{1000\times10}=5{,}5\text{ m}\\
-V_3&=\frac{3{,}0\times10^{5}\times2{,}0\times300}{1{,}0\times10^{5}\times280}=6{,}4\text{ cm}^3,\quad \frac{r_3}{r_1}=\sqrt[3]{3{,}2}=1{,}5
-\end{aligned}" />
+- <InlineMath math="5{,}0\text{ m}" />, <InlineMath math="6{,}0\text{ cm}^3" /> und der Faktor <InlineMath math="1{,}4" /> nutzen **nur den Druck** und übersehen die Erwärmung des Wassers.
+- <InlineMath math="26\text{ m}" />, <InlineMath math="23\text{ cm}^3" /> und der Faktor <InlineMath math="2{,}3" /> setzen Celsius-Temperaturen statt Kelvin ins Gasgesetz.
+- <InlineMath math="10\text{ m}" />, <InlineMath math="4{,}3\text{ cm}^3" /> und der Faktor <InlineMath math="1{,}3" /> lassen den Luftdruck über dem See im Druck am Grund weg, als begänne die Blase bei <InlineMath math="2{,}0\times10^{5}\text{ Pa}" />.
+
+# Antwort
+
+Die Blase erreicht <InlineMath math="4{,}0\text{ cm}^3" /> **<InlineMath math="5{,}5\text{ m}" /> unter der Oberfläche**, sie hat **an der Oberfläche ein Volumen von <InlineMath math="6{,}4\text{ cm}^3" />**, und ihr Radius wächst **um den Faktor <InlineMath math="1{,}5" />**.

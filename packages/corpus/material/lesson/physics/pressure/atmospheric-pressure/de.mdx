@@ -1,0 +1,85 @@
+export const metadata = {
+  title: "Luftdruck und Gasdruck",
+  description:
+    "Erkläre den Luftdruck mit Barometer und Höhe, miss den Gasdruck mit Manometer und Rohrfedermanometer und addiere die Drücke für einen Taucher.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Druck",
+};
+
+## Das Gewicht der Luft
+
+Luft hat eine Masse, und die ganze Lufthülle über der Erde drückt auf alles darunter. Dieser **Luftdruck** wirkt in alle Richtungen. Wir bemerken ihn selten, weil die Flüssigkeiten in unserem Körper genauso stark nach außen drücken. Auf jeden Quadratmeter deiner Haut drückt die Atmosphäre mit rund hunderttausend Newton.
+
+Deutlich wird seine Wirkung, wenn auf einer Seite die Luft fehlt. Ein **Saugnapf** haftet an Glas, weil der äußere Luftdruck ihn andrückt. Ein Getränk steigt im Strohhalm, weil du den Druck im Halm senkst und die Atmosphäre das Getränk nach oben schiebt.
+
+Im Jahr <InlineMath math="1654" /> pumpte Otto von Guericke die Luft aus zwei aneinandergelegten Halbkugeln. Mehrere Pferdegespanne konnten sie nicht trennen, weil die **äußere Luft** sie mit vielen Tausend Newton zusammenpresste.
+
+## Messen mit dem Barometer
+
+Ein **Quecksilberbarometer** ist ein langes, mit Quecksilber gefülltes Glasrohr, das umgedreht in einer Quecksilberschale steht. Die Säule sinkt, bis ihr Druck dem Luftdruck das Gleichgewicht hält. Auf Meereshöhe ist sie etwa <InlineMath math="76\ \text{cm}" /> hoch:
+
+<BlockMath math="p_{\text{L}} = \rho \cdot g \cdot h = 13{.}600 \cdot 9{,}81 \cdot 0{,}76 = 1{,}01 \cdot 10^5\ \text{Pa}" />
+
+Wasser bräuchte eine Säule von über <InlineMath math="10\ \text{m}" />, deshalb nutzen Barometer das dichte Quecksilber. Auch der Wetterdienst beobachtet das Barometer, denn fallender Druck kündigt oft Wolken und Regen an.
+
+## Luftdruck und Höhe
+
+Beim Bergsteigen bleibt **weniger Luft über dir**, also sinkt der Luftdruck. Luft ist außerdem zusammendrückbar, deshalb ist sie am Boden am dichtesten und der Druck fällt dort am schnellsten. Verschiebe unten die Höhe und verfolge den gleichmäßigen Abfall.
+
+<MathVisual
+  title={<>Luftdruck gegen die Höhe</>}
+  description={
+    <>
+      Atmosphärenmodell bei fester Temperatur{" "}
+      <InlineMath math="p = 101 \cdot e^{-h/8{,}4}" /> kPa mit{" "}
+      <InlineMath math="h" /> in km. Auf <InlineMath math="2\ \text{km}" />{" "}
+      Höhe liegt der Druck bei etwa <InlineMath math="80\ \text{kPa}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10 }, y: { min: 0, max: 110 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 0, max: 10, value: 2, step: 0.1, label: "a" },
+    ],
+    objects: [
+      { id: "atmosphere", kind: "function", appearance: "primary", formula: "101*exp(-x/8.4)", domain: { min: 0, max: 10 } },
+      { id: "now", kind: "marker", x: "a", y: "101*exp(-a/8.4)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "air", formula: "101*exp(-a/8.4)" },
+    ],
+  }}
+  labels={{
+    a: <>Höhe in <InlineMath math="\text{km}" /></>,
+    air: <>Luftdruck in <InlineMath math="\text{kPa}" /></>,
+  }}
+/>
+
+In <InlineMath math="2\ \text{km}" /> Höhe liegt der Druck schon bei etwa <InlineMath math="80\ \text{kPa}" />. Fluggäste spüren beim Steigflug **Druck auf den Ohren**, und Flugzeugkabinen werden für lange Flüge unter Druck gesetzt. Auf dem Gipfel des Mount Everest, fast <InlineMath math="9\ \text{km}" /> hoch, beträgt der Druck nur etwa ein Drittel des Werts auf Meereshöhe, daher atmen die meisten Bergsteiger Flaschensauerstoff.
+
+## Druck eines Gases
+
+In einem geschlossenen Behälter bewegen sich die Gasteilchen schnell in alle Richtungen und stoßen gegen die Wände. Jeder Stoß gibt einen winzigen Schub, und zusammen ergeben sie den **Gasdruck**. Wird das Gas erwärmt oder auf ein kleineres Volumen zusammengedrückt, stoßen die Teilchen häufiger, und der Druck steigt. Deshalb prüft man den Reifendruck am besten bei kalten Reifen.
+
+### Das Manometer
+
+Ein **U-Rohr-Manometer** enthält eine Flüssigkeit. Ein Schenkel ist mit der Gasleitung verbunden, der andere ist zur Luft hin offen. Ist der Gasdruck höher, drückt er die Flüssigkeit auf seiner Seite nach unten. Ein Höhenunterschied <InlineMath math="h" /> in einem Wassermanometer bedeutet, dass der Gasdruck den Luftdruck um <InlineMath math="\rho \cdot g \cdot h" /> übersteigt.
+
+Ein Unterschied von <InlineMath math="20\ \text{cm}" /> Wasser entspricht etwa <InlineMath math="1960\ \text{Pa}" /> über dem Luftdruck. Für größere Drücke füllt man das Manometer mit Quecksilber, weil es viel dichter ist als Wasser.
+
+### Das Rohrfedermanometer
+
+Ein **Rohrfedermanometer** enthält ein gebogenes Metallrohr, das sich leicht streckt, wenn der Gasdruck darin steigt. Zahnräder übertragen diese Bewegung auf einen Zeiger.
+
+Reifenprüfer und Manometer an Gasflaschen arbeiten so, und die meisten zeigen den Druck über dem Luftdruck an. Zeigt ein Reifenprüfer <InlineMath math="200\ \text{kPa}" />, herrscht im Reifen also ein **absoluter Druck** von etwa <InlineMath math="300\ \text{kPa}" />.
+
+## Drücke unter Wasser addieren
+
+Für einen Taucher ist der Gesamtdruck der Luftdruck an der Oberfläche **plus der Schweredruck** des Wassers darüber. In <InlineMath math="30\ \text{m}" /> Tiefe im Meer gilt:
+
+<BlockMath math="p = 1{,}01 \cdot 10^5 + 1030 \cdot 9{,}81 \cdot 30 = 4{,}04 \cdot 10^5\ \text{Pa}" />
+
+> In dreißig Metern Tiefe lastet auf einem Taucher der vierfache Druck wie an der Oberfläche, deshalb muss das Auftauchen langsam und kontrolliert erfolgen. Alle zehn Meter Meerwasser kommt etwa eine weitere Atmosphäre hinzu.

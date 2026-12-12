@@ -1,10 +1,47 @@
-# Sand that steals speed
+# Given
 
-Ride a skateboard and catch a heavy bag thrown straight down to you, and you slow down, because the bag has to be carried along at your speed. The sand is the same. It arrives with no sideways motion, and the wagon floor has to drag it up to speed. **Nothing outside pushes sideways, so the sideways momentum stays at <InlineMath math="2000\times3.0=6000\text{ kg m s}^{-1}" />**, now shared by <InlineMath math="2500\text{ kg}" />, which gives <InlineMath math="v=2.4\text{ m s}^{-1}" />. Keeping <InlineMath math="3.0\text{ m s}^{-1}" /> because the sand fell straight down forgets that drag.
+A <InlineMath math="2000\text{ kg}" /> wagon rolls freely at <InlineMath math="3.0\text{ m s}^{-1}" />, and <InlineMath math="500\text{ kg}" /> of sand with **no horizontal velocity** falls <InlineMath math="0.80\text{ m}" /> into it. The buffer spring has stiffness <InlineMath math="1.8\times10^{6}\text{ N m}^{-1}" /> and **compresses at most <InlineMath math="8.0\text{ cm}" />** before the rigid stop, with <InlineMath math="g=10\text{ m s}^{-2}" /> and no friction.
 
-# A thud, not a bounce
+# Asked
 
-Drop a bag of sand on the floor and it lands with a dull thud and stays put, its motion gone into a little warmth and noise. Here two motions die that way. The sideways one costs <InlineMath math="\tfrac12\times2000\times3.0^2-\tfrac12\times2500\times2.4^2=9000-7200=1800\text{ J}" />. **The downward one costs all the energy the sand gained in its fall, <InlineMath math="mgh=500\times10\times0.80=4000\text{ J}" />**. Together that is <InlineMath math="5.8\text{ kJ}" />. Counting only the sideways loss gives <InlineMath math="1.8\text{ kJ}" />, and counting only the fall gives <InlineMath math="4.0\text{ kJ}" />.
+The speed of the wagon just after the sand lands, its speed when it hits the rigid stop, and the kinetic energy turned into heat and sound as the sand lands.
+
+# Solution
+
+Ride a skateboard and catch a heavy bag dropped straight down to you, and you slow down, because **the bag has to be carried along at your speed**. The sand does the same to the wagon, and it lands with a dull thud rather than a bounce.
+
+> Momentum along the track is kept when nothing outside pushes along it, but kinetic energy is lost whenever two bodies end up moving together.
+
+## The speed after the sand lands
+
+No outside force acts along the track, so **the momentum along the track stays the same** and is now shared by <InlineMath math="2500\text{ kg}" />.
+
+<BlockMath math="\begin{aligned}
+2000\times3.0&=2500\,v\\
+v&=\frac{6000}{2500}=2.4\text{ m s}^{-1}
+\end{aligned}" />
+
+## Two motions lost in the thud
+
+The sideways motion loses kinetic energy as the wagon drags the sand up to speed. **The downward motion of the sand is lost completely** when it stops in the wagon, and that equals the energy it gained in the fall.
+
+<BlockMath math="\begin{aligned}
+\Delta E_{\text{side}}&=\tfrac12(2000)(3.0)^2-\tfrac12(2500)(2.4)^2=9000-7200=1800\text{ J}\\
+\Delta E_{\text{fall}}&=mgh=500\times10\times0.80=4000\text{ J}\\
+\Delta E&=1800+4000=5800\text{ J}=5.8\text{ kJ}
+\end{aligned}" />
+
+## Can the buffer hold the wagon
+
+The buffer can store only what its **full <InlineMath math="8.0\text{ cm}" /> of squeeze** allows. Whatever the wagon has beyond that is still kinetic energy when it reaches the stop.
+
+<BlockMath math="\begin{aligned}
+\tfrac12kx^2&=\tfrac12\times1.8\times10^{6}\times0.080^2=5760\text{ J}<7200\text{ J}\\
+\tfrac12\times2500\,v_s^2&=7200-5760=1440\text{ J}\\
+v_s&=\sqrt{\frac{2\times1440}{2500}}=1.07\text{ m s}^{-1}\approx1.1\text{ m s}^{-1}
+\end{aligned}" />
+
+The chart below follows the energy from before the landing to the stop. Compare the bar of the full buffer with the bar of the wagon after the landing.
 
 <Chart
   title={<>Where the energy goes</>}
@@ -17,12 +54,14 @@ Drop a bag of sand on the floor and it lands with a dull thud and stays put, its
   valueLabel="Energy (kJ)"
 />
 
-# Can the buffer hold the wagon?
+The full buffer holds only <InlineMath math="5.76\text{ kJ}" /> of the <InlineMath math="7.2\text{ kJ}" />, so **<InlineMath math="1.44\text{ kJ}" /> is still moving the wagon** when it meets the rigid stop.
 
-A trampoline can only sag so far before you touch the ground under it. The buffer is like that. **At its full <InlineMath math="8.0\text{ cm}" /> it stores <InlineMath math="\tfrac12kx^2=5760\text{ J}" />, less than the wagon's <InlineMath math="7200\text{ J}" />**, so it cannot stop the wagon. Stopping it would need <InlineMath math="\sqrt{2\times7200/(1.8\times10^{6})}=8.9\text{ cm}" /> of squeeze. The <InlineMath math="1440\text{ J}" /> left over is the wagon's kinetic energy at the stop, so <InlineMath math="v_s=\sqrt{2\times1440/2500}=1.1\text{ m s}^{-1}" />. Answering <InlineMath math="0" /> trusts the buffer without checking how much it can hold.
+## Shortcuts with the landing and the buffer
 
-<BlockMath math="\begin{aligned}
-2000\times3.0&=2500\,v\ \Rightarrow\ v=2.4\text{ m s}^{-1}\\
-\tfrac12kx^2&=\tfrac12\times1.8\times10^{6}\times0.080^2=5760\text{ J}<7200\text{ J}\\
-\tfrac12\times2500\,v_s^2&=7200-5760=1440\ \Rightarrow\ v_s=1.1\text{ m s}^{-1}
-\end{aligned}" />
+- The speed <InlineMath math="3.0\text{ m s}^{-1}" /> **forgets that the wagon must drag the sand up to speed**, which also raises the speed at the stop to <InlineMath math="2.1\text{ m s}^{-1}" /> and leaves only the <InlineMath math="4.0\text{ kJ}" /> of the fall.
+- The loss <InlineMath math="1.8\text{ kJ}" /> counts only the sideways motion and forgets the falling sand that stops in the wagon.
+- A speed of <InlineMath math="0" /> at the stop trusts the buffer without checking that it can store only <InlineMath math="5760\text{ J}" />.
+
+# Answer
+
+Just after the sand lands the wagon moves at **<InlineMath math="2.4\text{ m s}^{-1}" />, it hits the rigid stop at <InlineMath math="1.1\text{ m s}^{-1}" />, and <InlineMath math="5.8\text{ kJ}" /> becomes heat and sound** as the sand lands.

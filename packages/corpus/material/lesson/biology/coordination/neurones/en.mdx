@@ -1,0 +1,180 @@
+export const metadata = {
+  title: "Neurones and Synapses",
+  description:
+    "Follow a signal from receptor to effector, compare three kinds of neurone, time an impulse along an axon, and test four drugs at a synapse.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Coordination and Response in Humans",
+};
+
+## From Stimulus to Response
+
+Touch a hot pan and your hand jerks away before you feel the pain. Every response like this follows one chain: **stimulus, receptor, coordination centre, effector, response**. A receptor detects the change, the brain or spinal cord decides what to do, and an effector such as a muscle or gland carries it out.
+
+Two systems carry these messages. The **nervous system** sends electrical impulses along nerves in a few milliseconds. Its control centre, the **central nervous system**, is the brain and spinal cord. The **peripheral nervous system** is the cranial and spinal nerves that connect it to every receptor and effector.
+
+The second system, hormones in the blood, is slower but lasts longer. It comes in [hormones and endocrine glands](/en/subjects/biology/coordination/hormones-and-endocrine-glands), and the shortcut that pulls your hand from the pan comes in [reflexes and reaction time](/en/subjects/biology/coordination/reflexes-and-reaction-time).
+
+## Three Kinds of Neurone
+
+A **neurone** is a nerve cell that carries impulses. The three kinds differ in where they carry the impulse:
+
+| Neurone | Direction of impulse | Location |
+| :--- | :--- | :--- |
+| Afferent neurone | From receptor to central nervous system | Cell body outside spinal cord |
+| Interneurone | Within central nervous system | Brain and spinal cord |
+| Efferent neurone | From central nervous system to effector | Cell body inside spinal cord |
+
+Every neurone has **dendrites** that receive signals, a **cell body** with the nucleus, and a long **axon** that carries the impulse away. Many axons are wrapped in a fatty **myelin sheath** with small gaps called nodes of Ranvier. The sheath insulates the axon, and that changes how fast an impulse travels.
+
+## How Fast an Impulse Travels
+
+An impulse is a wave of electrical change that moves along the axon membrane. Its speed depends on **two features of the axon**, the myelin sheath and the width, and both matter most in long nerves such as those in your legs.
+
+> Myelin does not make an impulse stronger. It makes it faster, because the impulse jumps between nodes of Ranvier instead of crossing every bit of membrane.
+
+### Myelin and Nodes
+
+In the model below, an impulse runs one metre along two fibres of the same width, one with a **myelin sheath** and one without. Start both and see which impulse reaches the end first.
+
+<NeuronImpulseLab
+  title={<>Comparing Impulses in Myelinated and Unmyelinated Axons</>}
+  description={
+    <>
+      An impulse runs <InlineMath math="1.0\text{ m}" /> along two fibres of
+      diameter <InlineMath math="10\ \mu\text{m}" />, one myelinated and one
+      unmyelinated.
+    </>
+  }
+  fibres={[
+    { diameter: 10, myelinated: true, name: "Myelinated" },
+    { diameter: 10, myelinated: false, name: "Unmyelinated" },
+  ]}
+  labels={{
+    fibre: "Nerve fibre",
+    parts: {
+      axon: "Axon",
+      dendrite: "Dendrite",
+      myelin: "Myelin sheath",
+      node: "Node of Ranvier",
+      soma: "Cell body",
+      terminal: "Axon terminal",
+    },
+    potential: <>Membrane potential</>,
+    speed: <>Impulse speed</>,
+    time: <>Time over one metre</>,
+    view: "A motor neurone showing dendrites, cell body, myelin sheath, and axon terminal",
+  }}
+  length={1}
+/>
+
+Both fibres are <InlineMath math="10\ \mu\text{m}" /> wide, yet the myelinated one carries the impulse over <InlineMath math="1.0\text{ m}" /> in <InlineMath math="0.017\text{ s}" />, while the bare one needs <InlineMath math="0.29\text{ s}" />. **Myelin makes the impulse about seventeen times faster** at the same width.
+
+### Wider Axons Run Faster
+
+The **width of the axon** matters too. The graph below plots impulse speed against axon diameter for both kinds of fibre. Move the marker and compare the two speeds at each width.
+
+<MathVisual
+  title={<>Impulse Speed in Myelinated and Unmyelinated Axons</>}
+  description={
+    <>
+      Speed in units of <InlineMath math="10\text{ m s}^{-1}" /> against axon
+      diameter <InlineMath math="d" /> in micrometres:{" "}
+      <InlineMath math="0.6d" /> myelinated and{" "}
+      <InlineMath math="0.11\sqrt{d}" /> unmyelinated.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 20 }, y: { min: 0, max: 12.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "d", min: 1, max: 20, value: 10, step: 0.5, label: "d" },
+    ],
+    objects: [
+      { id: "myelinated", kind: "function", appearance: "primary", formula: "0.6x", domain: { min: 0, max: 20 } },
+      { id: "unmyelinated", kind: "function", appearance: "secondary", formula: "0.11sqrt(x)", domain: { min: 0, max: 20 } },
+      { id: "now", kind: "marker", x: "d", y: "0.6d", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "myelinated", formula: "6d" },
+      { key: "unmyelinated", formula: "1.1sqrt(d)" },
+    ],
+  }}
+  labels={{
+    d: <>Axon diameter <InlineMath math="d" /> in micrometres</>,
+    myelinated: <>Speed in a myelinated axon in m/s</>,
+    unmyelinated: <>Speed in an unmyelinated axon in m/s</>,
+  }}
+/>
+
+The myelinated line climbs steeply, while the unmyelinated curve stays low. A thick myelinated motor axon carries impulses at about <InlineMath math="80\text{ m s}^{-1}" />, so a signal from the spinal cord to a foot muscle <InlineMath math="0.80\text{ m}" /> away needs only:
+
+<BlockMath math="t = \frac{d}{v} = \frac{0.80\text{ m}}{80\text{ m s}^{-1}} = 0.010\text{ s} = 10\text{ ms}" />
+
+Without myelin, the same trip would take well over a tenth of a second. That is why the long nerves to your limbs are **thick and myelinated**, where every millisecond counts for balance and escape.
+
+## Crossing a Synapse
+
+Neurones do not touch each other. A **synapse** is the junction between two neurones, with a narrow gap called the synaptic cleft. An electrical impulse cannot cross the gap, so the signal crosses as a chemical:
+
+1. The impulse reaches the presynaptic knob and opens calcium channels.
+2. Calcium ions make **vesicles** fuse with the membrane and release acetylcholine into the cleft.
+3. Acetylcholine diffuses across the cleft and binds to receptors on the next neurone.
+4. Binding starts a new impulse in the postsynaptic neurone.
+5. The enzyme acetylcholinesterase breaks acetylcholine down, so the signal stops cleanly.
+
+Transmitter is released only on the presynaptic side, and the receptors sit only on the postsynaptic side. So **an impulse crosses a synapse in one direction only**, which keeps signals flowing the right way through the nervous system.
+
+## Drugs at the Synapse
+
+Many drugs and poisons act at synapses by changing one of those five steps. In the model below, set the impulse rate, then add each **chemical** in turn and watch the acetylcholine in the cleft and the response of the next neurone.
+
+<SynapseLab
+  title={<>Cholinergic Synapse Transmission and Chemical Effects</>}
+  description={
+    <>
+      Adjust the impulse rate and add nicotine, curare, organophosphate, or
+      botulinum toxin to see how each alters acetylcholine signalling and the
+      postsynaptic response.
+    </>
+  }
+  drugs={["nicotine", "curare", "organophosphate", "botulinum"]}
+  labels={{
+    drug: "Drug",
+    drugs: {
+      botulinum: "Botulinum toxin",
+      curare: "Curare",
+      nicotine: "Nicotine",
+      organophosphate: "Organophosphate",
+    },
+    fires: <>Fires an impulse</>,
+    none: "None",
+    parts: {
+      channel: <>Calcium channel</>,
+      cleft: <>Synaptic cleft</>,
+      enzyme: <>Acetylcholinesterase</>,
+      mitochondrion: <>Mitochondrion</>,
+      receptor: <>Acetylcholine receptor</>,
+      transporter: <>Choline transporter</>,
+      vesicle: <>Synaptic vesicle</>,
+    },
+    potential: <>Postsynaptic potential</>,
+    rate: "Impulses per second",
+    response: <>Postsynaptic response</>,
+    rests: <>Stays at rest</>,
+    transmitter: <>Acetylcholine in cleft</>,
+    view: "A cholinergic synapse between presynaptic bouton and postsynaptic membrane",
+  }}
+/>
+
+Each chemical **targets a different step**:
+
+| Chemical | Step it changes | Effect |
+| :--- | :--- | :--- |
+| Nicotine | Binds acetylcholine receptors in place of the transmitter | The next neurone fires more easily |
+| Curare | Blocks acetylcholine receptors | No new impulse, so muscles go limp |
+| Organophosphate | Stops acetylcholinesterase working | Acetylcholine builds up and muscles keep contracting |
+| Botulinum toxin | Stops vesicles releasing acetylcholine | Nothing crosses the cleft, so muscles are paralysed |
+
+Some pesticides contain organophosphates, which is why farm workers wear gloves and a mask when they spray them. Even a small dose can disturb the synapses of the muscles used for breathing.

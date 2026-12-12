@@ -1,6 +1,30 @@
-# Read the line as the speed equation of free fall, then work back to the release point
+# Given
 
-The line is <InlineMath math="v^2 = u^2 + 2gh" />, so the gradient gives <InlineMath math="2g = 19.6" />, <InlineMath math="g = 9.8\text{ m s}^{-2}" />, and the **intercept is the square of the speed** at the top gate: <InlineMath math="u = \sqrt{1.96} = 1.40" /> m/s.
+A steel ball is **released from rest some distance above the top gate** of a vertical column of light gates. Its speed <InlineMath math="v" /> is measured at gates a distance <InlineMath math="h" /> below the top gate. **The graph of <InlineMath math="v^2" /> against <InlineMath math="h" /> is a straight line** with gradient <InlineMath math="19.6\text{ m s}^{-2}" /> and intercept <InlineMath math="1.96\text{ m}^2\text{ s}^{-2}" /> on the <InlineMath math="v^2" /> axis. Air resistance is ignored.
+
+# Asked
+
+How far above the top gate the ball was released, and how long it takes to travel from the top gate to the gate <InlineMath math="40\text{ cm}" /> below it.
+
+# Solution
+
+Picture a speed camera that starts its record halfway down a hill. A cyclist who set off higher up is **already rolling when the record begins**, and that starting speed tells you how far up the hill the ride started.
+
+> On a graph of <InlineMath math="v^2" /> against distance fallen, the gradient is <InlineMath math="2g" /> and the intercept is the square of the speed where the distance is measured from. That speed belongs to the top gate, not to the release point.
+
+## Reading the gradient and the intercept
+
+Measure <InlineMath math="h" /> from the top gate and let <InlineMath math="u" /> be the speed there. The speed equation for uniform acceleration then has **exactly the shape of the straight line**.
+
+<BlockMath math="\begin{aligned}
+v^2 &= u^2 + 2gh\\
+2g &= 19.6\text{ m s}^{-2}\\
+g &= 9.8\text{ m s}^{-2}\\
+u^2 &= 1.96\text{ m}^2\text{ s}^{-2}\\
+u &= 1.4\text{ m s}^{-1}
+\end{aligned}" />
+
+The chart below plots <InlineMath math="v^2" /> at gates every <InlineMath math="0.1\text{ m}" />. Look at where the line meets the <InlineMath math="v^2" /> axis and how much it climbs for each step down.
 
 <Chart
   title={<>The Graph Holds Both g and the Starting Speed</>}
@@ -12,12 +36,37 @@ The line is <InlineMath math="v^2 = u^2 + 2gh" />, so the gradient gives <Inline
   description={<>The line rises by two g for every metre below the top gate, and it does not start from zero, because the ball already has speed when it passes the top gate.</>}
 />
 
-Falling from rest to <InlineMath math="1.40" /> m/s takes a drop of <InlineMath math="1.96 \div 19.6 = 0.10" /> m and a time of <InlineMath math="1.40 \div 9.8 = 0.14" /> s.
+The line climbs <InlineMath math="1.96" /> for every <InlineMath math="0.1\text{ m}" />, which is the gradient of <InlineMath math="19.6\text{ m s}^{-2}" />, and **it starts at <InlineMath math="1.96" /> instead of zero** because the ball already moves at the top gate.
 
-**Between two gates**: at <InlineMath math="0.40" /> m below the top gate, <InlineMath math="v^2 = 1.96 + 19.6 \times 0.40 = 9.8" />, so <InlineMath math="v = 3.13" /> m/s. Speeding up from <InlineMath math="1.40" /> m/s takes <InlineMath math="(3.13 - 1.40) \div 9.8 = 0.18" /> s, **less** than from rest because the ball arrives already moving.
+## Working back to the release point
 
-# Why the other options are wrong
+From rest, the ball has to fall some distance <InlineMath math="d" /> to reach <InlineMath math="1.4\text{ m s}^{-1}" /> at the top gate. Use the same equation with **zero initial speed**.
 
-- <InlineMath math="20\text{ cm}" /> divides the intercept by <InlineMath math="g" /> instead of by <InlineMath math="2g" />, which also makes the ball **too fast** at the top gate.
-- <InlineMath math="0.32\text{ s}" /> is the time from the **release**, not from the top gate.
-- <InlineMath math="0.29\text{ s}" /> treats the ball as starting **from rest** at the top gate.
+<BlockMath math="\begin{aligned}
+u^2 &= 0 + 2g\,d\\
+d &= \frac{u^2}{2g} = \frac{1.96}{19.6} = 0.10\text{ m}
+\end{aligned}" />
+
+The release point is <InlineMath math="10\text{ cm}" /> above the top gate. Dividing the intercept by the gradient gives this at once, because **both carry the same factor <InlineMath math="2g" />**.
+
+## Time between the two gates
+
+Read the speed at the gate <InlineMath math="0.40\text{ m}" /> below the top gate from the line, then divide **the gain in speed by the acceleration**.
+
+<BlockMath math="\begin{aligned}
+v^2 &= 1.96 + 19.6(0.40) = 9.80\\
+v &= \sqrt{9.80} = 3.130\text{ m s}^{-1}\\
+t &= \frac{v-u}{g} = \frac{3.130-1.4}{9.8} = 0.177\text{ s}
+\end{aligned}" />
+
+The trip takes about <InlineMath math="0.18\text{ s}" />, shorter than the <InlineMath math="0.29\text{ s}" /> needed from rest, because the ball **enters the top gate already moving**.
+
+## Choices that misplace the start of the fall
+
+- <InlineMath math="20\text{ cm}" /> with <InlineMath math="0.15\text{ s}" /> divides the intercept by <InlineMath math="g" /> instead of <InlineMath math="2g" />, which doubles the height and makes the ball **too fast** at the top gate.
+- <InlineMath math="0.32\text{ s}" /> is the time for the whole <InlineMath math="0.50\text{ m}" /> drop from the **release point**, not from the top gate.
+- <InlineMath math="0.29\text{ s}" /> lets the ball start **from rest at the top gate** and ignores the intercept.
+
+# Answer
+
+The ball was released **<InlineMath math="10\text{ cm}" /> above the top gate**, and it takes **about <InlineMath math="0.18\text{ s}" />** to travel from the top gate to the gate <InlineMath math="40\text{ cm}" /> below it.

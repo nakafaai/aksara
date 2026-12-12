@@ -1,11 +1,33 @@
-# Die Höhenallele zählen, nicht die Genotypen
+# Gegeben
 
-Jedes <InlineMath math="A" /> oder <InlineMath math="B" /> fügt dieselben <InlineMath math="5\text{ cm}" /> hinzu, die Höhe hängt also nur davon ab, **wie viele** dieser Allele eine Pflanze hat. Eine <InlineMath math="110\text{ cm}" /> große Pflanze hat genau zwei, und drei verschiedene Genotypen liefern sie.
+- Zwei Gene auf **verschiedenen Chromosomen** steuern die Höhe, eines mit den Allelen <InlineMath math="A" /> und <InlineMath math="a" />, eines mit <InlineMath math="B" /> und <InlineMath math="b" />.
+- Eine Pflanze <InlineMath math="aabb" /> ist <InlineMath math="100\text{ cm}" /> hoch, und **jedes** <InlineMath math="A" /> **oder** <InlineMath math="B" /> **fügt** <InlineMath math="5\text{ cm}" /> **hinzu**.
+- Gekreuzt wird <InlineMath math="AaBb\times AaBb" />.
+
+# Gesucht
+
+Welcher Anteil der Nachkommen voraussichtlich <InlineMath math="110\text{ cm}" /> hoch ist.
+
+# Lösung
+
+Zwei Fünf Cent Münzen in deiner Tasche ergeben zehn Cent, egal ob beide neu sind oder eine alt ist. Die Höhe funktioniert hier genauso, denn es zählt nur **die Zahl der Höhenallele**, nicht auf welchem Gen sie liegen.
+
+> Wenn mehrere Gene je den gleichen Betrag zu einem Merkmal beitragen, ändert sich das Merkmal unter den Nachkommen in kleinen Stufen. Das ist kontinuierliche Variation, gesteuert von vielen Genen.
+
+## Die passenden Genotypen finden
+
+Zieh die Grundhöhe ab und teile den Rest durch <InlineMath math="5\text{ cm}" />. Addiere dann die Wahrscheinlichkeiten aller Genotypen mit so vielen Höhenallelen.
 
 <MathContainer>
 <BlockMath math="110=100+2\cdot5\ \Rightarrow\ \text{zwei Höhenallele}:\quad AAbb,\ aaBB,\ AaBb" />
 <BlockMath math="\tfrac{1}{16}+\tfrac{1}{16}+\tfrac{4}{16}=\tfrac{6}{16}=\tfrac{3}{8}" />
 </MathContainer>
+
+Drei Genotypen tragen genau **zwei Höhenallele**, und zusammen machen sie <InlineMath math="\tfrac{3}{8}" /> der Nachkommen aus.
+
+## Die ganze Verteilung der Höhen sehen
+
+Das Diagramm zeigt jede Höhenklasse aus der Kreuzung.
 
 <Chart
   title={<>Erwartete Höhen der Nachkommen</>}
@@ -18,10 +40,14 @@ Jedes <InlineMath math="A" /> oder <InlineMath math="B" /> fügt dieselben <Inli
   description={<>Von den Nachkommen sind <InlineMath math="6{,}25\,\%" /> <InlineMath math="100" /> cm groß, <InlineMath math="25\,\%" /> <InlineMath math="105" /> cm, <InlineMath math="37{,}5\,\%" /> <InlineMath math="110" /> cm, <InlineMath math="25\,\%" /> <InlineMath math="115" /> cm und <InlineMath math="6{,}25\,\%" /> <InlineMath math="120" /> cm.</>}
 />
 
-Zählt man die Höhenallele über alle <InlineMath math="16" /> Kombinationen, ergeben sich <InlineMath math="1" />, <InlineMath math="4" />, <InlineMath math="6" />, <InlineMath math="4" /> und <InlineMath math="1" /> Nachkommen mit <InlineMath math="0" /> bis <InlineMath math="4" /> Allelen. Die mittlere Klasse mit zwei Allelen ist am häufigsten, deshalb liefern additive Gene eine Höhenverteilung um den Mittelwert. Die Antwort ist <InlineMath math="\tfrac{3}{8}" />.
+Die Klasse mit zwei Höhenallelen ist **der höchste Balken**, weil mehr Allelkombinationen zwei ergeben als jede andere Zahl.
 
-# Warum die anderen Antworten falsch sind
+## Antworten mit falsch gezählten Genotypen
 
-- <InlineMath math="\tfrac{9}{16}" /> zählt Pflanzen mit mindestens einem <InlineMath math="A" /> und einem <InlineMath math="B" />, die **dominanten Klassen eines gewöhnlichen dihybriden Erbgangs**, die hier von <InlineMath math="110" /> bis <InlineMath math="120\text{ cm}" /> reichen.
-- <InlineMath math="\tfrac{1}{4}" /> zählt nur <InlineMath math="AaBb" /> und **übersieht** <InlineMath math="AAbb" /> **und** <InlineMath math="aaBB" />, die genauso groß sind.
-- <InlineMath math="\tfrac{1}{16}" /> zählt nur einen Genotyp wie <InlineMath math="AAbb" /> und **übersieht die beiden anderen** mit zwei Höhenallelen.
+- <InlineMath math="\tfrac{9}{16}" /> zählt Pflanzen mit mindestens einem <InlineMath math="A" /> und einem <InlineMath math="B" />, also **die dominante Klasse eines gewöhnlichen dihybriden Erbgangs**, die hier von <InlineMath math="110" /> bis <InlineMath math="120\text{ cm}" /> reicht.
+- <InlineMath math="\tfrac{1}{4}" /> zählt nur <InlineMath math="AaBb" /> und **übersieht die zwei homozygoten Genotypen**, die genauso hoch sind.
+- <InlineMath math="\tfrac{1}{16}" /> zählt nur einen Genotyp wie <InlineMath math="AAbb" /> und **übersieht die anderen zwei** mit zwei Höhenallelen.
+
+# Antwort
+
+Der Anteil der Nachkommen mit <InlineMath math="110\text{ cm}" /> Höhe beträgt **<InlineMath math="\tfrac{3}{8}" />**, aus den Genotypen <InlineMath math="AAbb" />, <InlineMath math="aaBB" /> und <InlineMath math="AaBb" />.

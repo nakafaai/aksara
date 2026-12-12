@@ -1,6 +1,20 @@
-# Alles außer der Temperatur festhalten, dann die Rate lesen
+# Gegeben
 
-Nur die Temperatur darf sich ändern. Gemessen wird eine **Rate pro Minute**, eine andere Zählzeit verdirbt einen Ansatz also nicht: <InlineMath math="40" /> Blasen in <InlineMath math="5" /> Minuten und <InlineMath math="80" /> in <InlineMath math="10" /> Minuten sind dieselbe Rate von <InlineMath math="8" /> pro Minute.
+Ein Schüler prüft die Hypothese, dass eine höhere Temperatur eine höhere Atmungsrate der Hefe ergibt. **Die abhängige Variable ist die Rate der Gasbildung in Blasen pro Minute**. Die Ansätze P, Q, T und U enthalten <InlineMath math="2\text{ g}" /> Hefe und <InlineMath math="5\%" /> Glucose, während **R <InlineMath math="4\text{ g}" /> Hefe enthält**, **S <InlineMath math="10\%" /> Glucose enthält** und T die Blasen <InlineMath math="5" /> statt <InlineMath math="10" /> Minuten lang zählt.
+
+# Gesucht
+
+Die größte Gruppe von Ansätzen, deren Ergebnisse sich zur Prüfung der Hypothese vergleichen lassen.
+
+# Lösung
+
+Zwei Läufer lassen sich über Meter pro Minute vergleichen, auch wenn einer fünf und der andere zehn Minuten lief. Unfair wird das Rennen erst, wenn einer Spikes trägt. Auch hier **ändert ein fairer Versuch nur die unabhängige Variable**.
+
+> In einem fairen Versuch ändert sich nur die unabhängige Variable, hier die Temperatur. Ein Ergebnis, das schon als Rate pro Minute angegeben ist, hängt nicht davon ab, wie lange gezählt wurde.
+
+## Ansätze mit unveränderten Kontrollvariablen
+
+Das Flussdiagramm geht von P aus und prüft jeden anderen Ansatz auf eine zweite veränderte Größe. Suche nach einem Zweig, der Hefe oder Glucose ändert.
 
 <Mermaid
   title={<>Welche Ansätze nur die Temperatur ändern</>}
@@ -8,14 +22,22 @@ Nur die Temperatur darf sich ändern. Gemessen wird eine **Rate pro Minute**, ei
   chart={"flowchart LR\n  P[P: 25 °C] --> Q[Q: 35 °C: bleibt]\n  P --> T[T: 45 °C, 5 min, Rate pro Minute: bleibt]\n  P --> U[U: 55 °C: bleibt]\n  P --> R[R: 4 g Hefe: raus]\n  P --> S[S: 10% Glucose: raus]"}
 />
 
-- Q und U ändern nur die Temperatur und bleiben.
-- T zählt <InlineMath math="5" /> Minuten, doch seine Zahl wird durch <InlineMath math="5" /> geteilt und ergibt Blasen pro Minute, also bleibt auch T.
-- R verdoppelt die Hefe und S die Glucose, jeder ändert also eine zweite Größe und fällt heraus.
+R verdoppelt die Hefe und S die Glucose, also **ändern beide eine zweite Größe** und fallen aus der Gruppe.
 
-Die größte gültige Gruppe ist also P, Q, T und U mit vier Temperaturen.
+## Warum die kürzere Zählung trotzdem passt
 
-# Warum die anderen Antworten falsch sind
+T zählt nur <InlineMath math="5" /> Minuten, doch die Zahl wird in eine Rate umgerechnet, was **die Zähldauer aus dem Vergleich nimmt**.
 
-- P, Q und U lässt T weg, als verderbe die kürzere Zählung den Ansatz, doch **eine Rate pro Minute berücksichtigt die Zeit schon**.
-- P, Q, S, T und U nimmt S auf, das auch die Glucose verdoppelt.
-- P, Q, R, T und U nimmt R auf, das auch die Hefe verdoppelt.
+<BlockMath math="\frac{40\text{ Blasen}}{5\text{ min}} = \frac{80\text{ Blasen}}{10\text{ min}} = 8\text{ Blasen pro Minute}" />
+
+Auf beiden Wegen ergibt sich dieselbe Rate, also **bleibt T in der Gruppe**, und P, Q, T und U decken vier verschiedene Temperaturen ab.
+
+## Gruppen mit falsch behaltenem oder gestrichenem Ansatz
+
+- Nur P, Q und U streicht T, als verderbe die kürzere Zählung den Ansatz, doch **eine Rate pro Minute berücksichtigt die Zeit schon**.
+- P, Q, S, T und U nimmt S auf, das außerdem **die Glucose verdoppelt**.
+- P, Q, R, T und U nimmt R auf, das außerdem **die Hefe verdoppelt**.
+
+# Antwort
+
+Die größte vergleichbare Gruppe sind **die Ansätze P, Q, T und U**, die sich nur in der Temperatur unterscheiden.

@@ -1,6 +1,20 @@
-# Jede Schaltung wählt eine Zeile der Tabelle
+# Gegeben
 
-**Der Widerstand der Lampe ändert sich mit dem Strom, also muss jede Schaltung über die Zeile gelöst werden, die sie erfüllt**, nicht mit einem festen Widerstand.
+Die Tabelle nennt die Spannung einer Glühlampe bei vier Stromstärken: <InlineMath math="0{,}5\text{ V}" /> bei <InlineMath math="0{,}10\text{ A}" />, <InlineMath math="1{,}5\text{ V}" /> bei <InlineMath math="0{,}20\text{ A}" />, <InlineMath math="3{,}0\text{ V}" /> bei <InlineMath math="0{,}30\text{ A}" /> und <InlineMath math="5{,}0\text{ V}" /> bei <InlineMath math="0{,}40\text{ A}" />. **Jede Quelle liefert <InlineMath math="6{,}0\text{ V}" /> mit vernachlässigbarem Innenwiderstand**, und **die Lampen sind gleich**.
+
+# Gesucht
+
+Welche der vier Aussagen über die Lampe und ihre Schaltungen richtig sind.
+
+# Lösung
+
+Eine Glühlampe verhält sich wie ein Läufer, der bei höherem Tempo müde wird. **Je stärker du sie antreibst, desto mehr wehrt sie sich**, und keine feste Zahl beschreibt sie. Stattdessen schaust du nach, wie sie sich bei jeder Stromstärke verhält, und genau das hält die Tabelle fest.
+
+> Eine Glühlampe hat keinen festen Widerstand. Löse jede Schaltung, indem du die Tabellenzeile suchst, deren Strom und Spannung die ganze Schaltung zugleich erfüllen.
+
+## Der Widerstand bei jeder Stromstärke
+
+Das Diagramm unten macht aus jeder Tabellenzeile einen Widerstand <InlineMath math="V/I" />. Achte darauf, wie sich die Balken mit wachsendem Strom ändern.
 
 <Chart
   title={<>Widerstand der Lampe bei jedem Strom</>}
@@ -13,12 +27,42 @@
   valueLabel="Widerstand (Ω)"
 />
 
-- **I**: <InlineMath math="5{,}0/0{,}40=12{,}5\,\Omega" />, richtig.
-- **II**: Zwei gleiche Lampen teilen sich die <InlineMath math="6{,}0\text{ V}" /> zu gleichen Teilen, je <InlineMath math="3{,}0\text{ V}" />, was die Tabelle mit <InlineMath math="0{,}30\text{ A}" /> paart. Richtig.
-- **III**: Jede Lampe führt <InlineMath math="I" /> und der Widerstand <InlineMath math="2I" />, also <InlineMath math="V+5{,}0(2I)=6{,}0" />. Die Zeile <InlineMath math="0{,}30\text{ A}" />, <InlineMath math="3{,}0\text{ V}" /> passt, die Quelle liefert also <InlineMath math="0{,}60\text{ A}" />. Richtig.
-- **IV**: Bei <InlineMath math="0{,}40\text{ A}" /> braucht die Lampe <InlineMath math="5{,}0\text{ V}" /> und der Widerstand <InlineMath math="4{,}0\text{ V}" />, zusammen <InlineMath math="9{,}0\text{ V}" />, mehr als die Quelle hat. Die Zeile, die <InlineMath math="V+10I=6{,}0" /> erfüllt, ist <InlineMath math="0{,}30\text{ A}" />. Falsch.
+Der Widerstand steigt von <InlineMath math="5{,}0\,\Omega" /> auf <InlineMath math="12{,}5\,\Omega" />, weil **der Glühfaden bei mehr Strom heißer wird**. Aussage I liest den letzten Balken:
 
-# Warum die anderen Antworten falsch sind
+<BlockMath math="R=\frac{V}{I}=\frac{5{,}0}{0{,}40}=12{,}5\,\Omega" />
 
-- **Nur I und III verwirft II, doch gleiche Lampen in Reihe teilen sich die Spannung zu gleichen Teilen**.
-- Antworten mit IV nehmen den Strom, bei dem die Lampe <InlineMath math="12{,}5\,\Omega" /> erreicht, ohne zu prüfen, ob die Spannungen <InlineMath math="6{,}0\text{ V}" /> ergeben.
+Aussage I ist also richtig.
+
+## Lampen teilen sich die Quelle
+
+In Aussage II teilen sich zwei gleiche Lampen in Reihe **die <InlineMath math="6{,}0\text{ V}" /> zu gleichen Teilen**, je <InlineMath math="3{,}0\text{ V}" />, und die Tabelle ordnet <InlineMath math="3{,}0\text{ V}" /> den <InlineMath math="0{,}30\text{ A}" /> zu. Aussage II ist richtig.
+
+In Aussage III führt jede Lampe <InlineMath math="I" /> und der Widerstand <InlineMath math="2I" />, also müssen die Spannung einer Lampe und die am Widerstand zusammen <InlineMath math="6{,}0\text{ V}" /> ergeben:
+
+<BlockMath math="\begin{aligned}
+V+5{,}0(2I)&=6{,}0\\
+\text{Zeile }0{,}30\text{ A}:\quad3{,}0+5{,}0(0{,}60)&=6{,}0\ \checkmark
+\end{aligned}" />
+
+Die Quelle liefert den doppelten Lampenstrom, also <InlineMath math="0{,}60\text{ A}" />, und Aussage III ist richtig.
+
+## Eine Lampe mit dem Widerstand
+
+In Reihe führen die Lampe und der Widerstand von <InlineMath math="10\,\Omega" /> denselben Strom, und ihre Spannungen müssen zusammen <InlineMath math="6{,}0\text{ V}" /> ergeben. **Prüf zuerst die Zeile mit <InlineMath math="0{,}40\text{ A}" />**, dann die passende Zeile:
+
+<BlockMath math="\begin{aligned}
+\text{Zeile }0{,}40\text{ A}:\quad5{,}0+10(0{,}40)&=9{,}0\text{ V}\neq6{,}0\text{ V}\\
+\text{Zeile }0{,}30\text{ A}:\quad3{,}0+10(0{,}30)&=6{,}0\text{ V}\ \checkmark
+\end{aligned}" />
+
+Die Lampe führt <InlineMath math="0{,}30\text{ A}" />, nicht <InlineMath math="0{,}40\text{ A}" />, also ist Aussage IV falsch.
+
+## Antworten mit falsch beurteilter Lampe
+
+- Nur I und III **verwirft Aussage II**, obwohl sich gleiche Lampen in Reihe die Spannung immer gleich teilen.
+- Nur II, III und IV lässt die richtige Ablesung in Aussage I fallen und nimmt IV an, ohne die Spannungen zu addieren.
+- I, II, III und IV nimmt IV an, indem es den Strom nimmt, bei dem die Lampe <InlineMath math="12{,}5\,\Omega" /> erreicht, ohne ihn an der Quelle von <InlineMath math="6{,}0\text{ V}" /> zu prüfen.
+
+# Antwort
+
+**Die Aussagen I, II und III** sind richtig, und Aussage IV scheitert, weil die Lampe mit dem Widerstand von <InlineMath math="10\,\Omega" /> nur <InlineMath math="0{,}30\text{ A}" /> führt.

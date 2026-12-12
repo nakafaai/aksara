@@ -1,11 +1,28 @@
-# Die Verdünnung jedes Röhrchens bestimmen und die letzten verklumpenden Röhrchen vergleichen
+# Gegeben
 
-Jedes Röhrchen halbiert das Serum erneut, **drei Röhrchen weiter** heißt also, dass das Serum <InlineMath math="2^3" />-mal stärker verdünnt noch wirkt. Das zeigt, wie viel mehr Antikörper es enthält.
+Serum wird entlang einer Reihe von Röhrchen verdünnt, **Röhrchen <InlineMath math="1" /> zehnfach und jedes weitere doppelt so stark** wie das vorige. Der Titer ist die größte Verdünnung, die die Bakterien noch verklumpt. **Serum vom Tag <InlineMath math="2" /> verklumpt in den Röhrchen <InlineMath math="1" /> bis <InlineMath math="6" />**, Serum vom Tag <InlineMath math="16" /> in den Röhrchen <InlineMath math="1" /> bis <InlineMath math="9" />.
 
-<MathContainer>
-<BlockMath math="\text{Röhrchen }n: 10\cdot2^{\,n-1},\qquad \text{Röhrchen }6: 10\cdot2^5=320,\qquad \text{Röhrchen }9: 10\cdot2^8=2560" />
-<BlockMath math="\frac{2560}{320}=8" />
-</MathContainer>
+# Gesucht
+
+Welche der Aussagen I bis IV über den Antikörpertiter des Patienten richtig sind.
+
+# Lösung
+
+Ein kräftiger Sirup schmeckt auch mit viel Wasser noch süß, ein dünner wird schnell fade. **Je mehr Antikörper ein Serum enthält, desto stärker lässt es sich verdünnen** und verklumpt die Bakterien trotzdem.
+
+> Jedes weitere Röhrchen halbiert das Serum erneut, also enthält ein Serum, das drei Röhrchen weiter noch wirkt, etwa <InlineMath math="2^3=8" />-mal so viel Antikörper.
+
+## Die Verdünnung jedes Röhrchens bestimmen
+
+Röhrchen <InlineMath math="1" /> ist zehnfach verdünnt und **jedes weitere verdoppelt die Verdünnung**, also enthält Röhrchen <InlineMath math="n" /> ein <InlineMath math="10\cdot2^{n-1}" />-fach verdünntes Serum.
+
+<BlockMath math="\begin{aligned}
+\text{Röhrchen }6&:\ 10\cdot2^5=320\\
+\text{Röhrchen }9&:\ 10\cdot2^8=2560\\
+\text{Verhältnis}&:\ \frac{2560}{320}=8
+\end{aligned}" />
+
+Das Diagramm unten vergleicht die Titer der beiden Proben. Achte darauf, wievielmal höher der zweite Balken ist.
 
 <Chart
   title={<>Antikörpertiter in den zwei Proben</>}
@@ -18,15 +35,21 @@ Jedes Röhrchen halbiert das Serum erneut, **drei Röhrchen weiter** heißt also
   description={<>An Tag zwei verklumpt das Serum die Bakterien noch bei einem Teil in <InlineMath math="320" />, an Tag sechzehn bei einem Teil in <InlineMath math="2560" />, achtmal so verdünnt.</>}
 />
 
-- I: Röhrchen <InlineMath math="6" /> enthält <InlineMath math="320" />-fach verdünntes Serum, der Titer ist also ein Teil in <InlineMath math="320" />. Aussage I stimmt.
-- II: Das zweite Serum wirkt noch bei <InlineMath math="8" />-fach stärkerer Verdünnung, es enthält also etwa <InlineMath math="8" />-mal so viel Antikörper. Aussage II stimmt.
-- III: Der Antikörper stieg während der Krankheit, weil die eigenen Plasmazellen des Patienten ihn bildeten, das ist **aktive** Immunität. Aussage III ist falsch.
-- IV: Ein Antikörper hat zwei Antigenbindungsstellen. An zwei Bakterien zugleich gebunden, verknüpfen Antikörper viele Bakterien zu Klumpen. Aussage IV stimmt.
+Das Serum vom Tag <InlineMath math="16" /> verklumpt die Bakterien noch bei achtfach stärkerer Verdünnung, also **stieg die Antikörperkonzentration etwa auf das Achtfache**, während das Immunsystem des Patienten reagierte.
 
-Richtig sind also die Aussagen I, II und IV.
+## Jede Aussage prüfen
 
-# Warum die anderen Antworten falsch sind
+- I stimmt. Röhrchen <InlineMath math="6" /> enthält <InlineMath math="320" />-fach verdünntes Serum, also **ist der Titer eins zu <InlineMath math="320" />**.
+- II stimmt. Das zweite Serum wirkt noch <InlineMath math="8" />-mal stärker verdünnt, enthält also **etwa achtmal so viel Antikörper**.
+- III ist falsch. Die eigenen Lymphozyten des Patienten bildeten den Antikörper während der Krankheit, das ist **aktive Immunität**, keine übertragene.
+- IV stimmt. **Jeder Antikörper hat zwei Antigenbindungsstellen**, kann also zwei Bakterien zugleich halten und viele zu Klumpen verknüpfen.
 
-- Nur I und IV verwirft II, meist weil drei Röhrchen mehr als **dreimal so viel Antikörper** gelesen werden statt <InlineMath math="2\cdot2\cdot2=8" />-mal so viel.
-- Nur II und III verwirft den Titer und **die zwei Bindungsstellen** und nennt die Antwort passiv.
+## Wo die Verdünnungsrechnung kippt
+
+- Nur I und IV verwirft II, oft weil drei Röhrchen mehr als **dreimal so viel Antikörper** gelten statt <InlineMath math="2\cdot2\cdot2=8" />-mal.
+- Nur II und III verwirft den Titer und die **zwei Bindungsstellen** und nennt die Reaktion passiv.
 - Nur I, II und III akzeptiert III, **obwohl die eigenen Zellen des Patienten den Antikörper bildeten**.
+
+# Antwort
+
+Die Aussagen **I, II und IV sind richtig**, denn der Titer steigt von eins zu <InlineMath math="320" /> auf eins zu <InlineMath math="2560" />, ein achtfacher Anstieg durch die eigenen Lymphozyten des Patienten, und Antikörper verklumpen Bakterien über ihre zwei Bindungsstellen.

@@ -1,6 +1,24 @@
-# Hitung barisnya dari tabel kebenaran, lalu tulis ulang rangkaian untuk gerbang NAND
+# Diketahui
 
-Pemanas menyala di **empat baris** dengan <InlineMath math="F = 1" />, dan di satu baris lagi dengan <InlineMath math="T = W = 1" /> tetapi <InlineMath math="F = 0" />: <InlineMath math="5" /> dari <InlineMath math="8" /> kombinasi.
+Pemanas rumah kaca mengikuti **aturan berikut**, yaitu menyala saat dingin dengan jendela tertutup, atau kapan pun alarm beku menyala:
+
+<BlockMath math="H=(T\cdot W)+F" />
+
+Rangkaiannya hanya boleh memakai gerbang NAND dua masukan.
+
+# Ditanyakan
+
+Banyaknya dari delapan kombinasi <InlineMath math="T" />, <InlineMath math="W" />, dan <InlineMath math="F" /> yang menyalakan pemanas, dan jumlah gerbang NAND paling sedikit untuk membuat rangkaiannya.
+
+# Penyelesaian
+
+Aturan seperti "pergi keluar jika cerah dan kamu luang, atau kapan pun teman menelepon" punya dua jalan menuju ya. **Satu jalan saja sudah cukup**. Aturan pemanas bekerja sama, dengan alarm beku sebagai teman yang menelepon.
+
+> OR dari sebuah AND menjadi NAND dari dua keluaran NAND, jadi tiga gerbang sudah cukup.
+
+## Menghitung baris
+
+Alarm beku saja **menyalakan pemanas di empat baris**, dan keadaan dingin dengan jendela tertutup menambah satu lagi. Diagram batang berikut menunjukkan pemanas untuk tiap kombinasi, ditulis berurutan <InlineMath math="T" />, <InlineMath math="W" />, <InlineMath math="F" />. Baca dari kiri ke kanan.
 
 <Chart
   title={<>Pemanas untuk Tiap Kombinasi</>}
@@ -13,10 +31,24 @@ Pemanas menyala di **empat baris** dengan <InlineMath math="F = 1" />, dan di sa
   description={<>Masukan ditulis berurutan T, W, F. Pemanas menyala di empat baris dengan alarm beku menyala, dan di satu baris lagi, saat dingin dengan jendela tertutup.</>}
 />
 
-Menurut hukum De Morgan, <InlineMath math="H = \overline{\overline{T \cdot W} \cdot \overline{F}}" />. Satu gerbang NAND membuat <InlineMath math="\overline{T \cdot W}" />, gerbang kedua dengan kedua masukan disatukan membuat <InlineMath math="\overline{F}" />, dan NAND ketiga menggabungkannya. Jadi **tiga** gerbang cukup.
+**Lima dari delapan batang bernilai satu**.
 
-# Kenapa pilihan lain salah
+## Membangun rangkaian dari gerbang NAND
 
-- <InlineMath math="5" /> gerbang menukar tiap AND dan OR ke versi NAND-nya secara terpisah, padahal pembalik di antaranya **saling meniadakan**.
-- <InlineMath math="4" /> kombinasi hanya menghitung baris beku dan melewatkan baris **dingin dan tertutup**.
-- <InlineMath math="2" /> gerbang melupakan gerbang yang **membalik** <InlineMath math="F" />.
+Hukum De Morgan mengubah OR menjadi **NAND dari dua masukan yang dibalik**:
+
+<BlockMath math="H=(T\cdot W)+F=\overline{\overline{T\cdot W}\cdot\overline{F}}" />
+
+- Gerbang NAND pertama menerima <InlineMath math="T" /> dan <InlineMath math="W" /> lalu memberi <InlineMath math="\overline{T\cdot W}" />.
+- Pada gerbang kedua, dua masukannya disatukan ke <InlineMath math="F" /> sehingga gerbang itu memberi <InlineMath math="\overline{F}" />.
+- Gerbang NAND ketiga menerima kedua keluaran itu dan memberi <InlineMath math="H" />.
+
+## Jawaban yang meleset
+
+- <InlineMath math="5" /> gerbang mengganti tiap AND dan OR dengan versi NAND secara terpisah, padahal **pembalik di antara keduanya saling meniadakan**.
+- <InlineMath math="4" /> kombinasi hanya menghitung baris alarm beku, padahal baris dingin dengan jendela tertutup juga menyalakan pemanas.
+- <InlineMath math="2" /> gerbang melewatkan gerbang yang membalik <InlineMath math="F" />, padahal NAND terakhir memerlukan <InlineMath math="\overline{F}" />.
+
+# Jawaban
+
+**Pemanas menyala pada <InlineMath math="5" /> kombinasi, dan <InlineMath math="3" /> gerbang NAND cukup untuk membuat rangkaiannya**.

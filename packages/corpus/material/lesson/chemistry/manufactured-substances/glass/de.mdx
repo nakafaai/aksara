@@ -1,0 +1,118 @@
+export const metadata = {
+  title: "Glassorten",
+  description:
+    "Vergleiche Quarzglas, Kalknatronglas, Borosilikatglas und Bleikristall, stell Glas aus Sand und Soda her und berechne, warum manches Glas bei plötzlicher Hitze springt.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Industriell hergestellte Stoffe",
+};
+
+## Glasarten im Überblick
+
+Jedes technische Glas basiert auf **Siliciumdioxid**, <InlineMath math="\mathrm{SiO_2}" />, das durch Metall- oder Nichtmetalloxide auf Schmelzpunkt, Klarheit und Hitzebeständigkeit eingestellt wird:
+
+| Glassorte | Zusammensetzung | Haupteigenschaft | Verwendung |
+| :--- | :--- | :--- | :--- |
+| Quarzglas | Reines Siliciumdioxid | Hält extreme Hitze aus, durchsichtig | Linsen, Lichtwellenleiter |
+| Kalk-Natron-Glas | Siliciumdioxid, Natriumcarbonat, Calciumcarbonat | Günstig, leicht formbar, springt bei plötzlichem Erhitzen | Fenster, Flaschen |
+| Borosilikatglas | Siliciumdioxid, Boroxid, geringe Mengen Natrium- und Aluminiumoxid | Temperaturwechselbeständig | Laborgläser, Kochgeschirr |
+| Bleikristall | Siliciumdioxid, Blei(II)-oxid, Natriumoxid | Hohe Brechzahl, starker Glanz | Ziergläser |
+
+Bleikristall funkelt, weil Bleiionen Licht stärker brechen als Natriumionen. Seine geschliffenen Kanten **zerlegen weißes Licht in Farben**.
+
+## Kalknatronglas herstellen
+
+Reines Siliciumdioxid schmilzt erst oberhalb von <InlineMath math="1700\ {}^\circ\text{C}" />, viel zu heiß für eine billige Herstellung. Soda, also Natriumcarbonat, **senkt die Schmelztemperatur**, sodass Sand, Soda und Kalkstein bei etwa <InlineMath math="1500\ {}^\circ\text{C}" /> gemeinsam schmelzen. Natriumcarbonat reagiert mit Siliciumdioxid und setzt Kohlenstoffdioxid frei:
+
+<BlockMath math="\mathrm{Na_2CO_3} + \mathrm{SiO_2} \rightarrow \mathrm{Na_2SiO_3} + \mathrm{CO_2}" />
+
+Je <InlineMath math="106\ \text{g}" /> Natriumcarbonat entweichen <InlineMath math="44\ \text{g}" /> Kohlenstoffdioxid, also verliert der Ofen diesen Anteil der Sodamasse als Gas:
+
+<BlockMath math="\frac{44}{106} \cdot 100\ \% \approx 41{,}5\ \%" />
+
+Jede Tonne Soda im Ofen setzt also etwa <InlineMath math="415\ \text{kg}" /> Kohlenstoffdioxid frei.
+
+Kalkstein, also Calciumcarbonat, liefert **Calciumionen**, die das Glas unlöslich machen. Natriumsilikat allein löst sich langsam in Wasser, deshalb wird es als Lösung unter dem Namen Wasserglas verkauft.
+
+## Glas sicher erhitzen
+
+Erhitze gewöhnliches Kalk-Natron-Glas niemals direkt über einer Flamme. Plötzliches Erwärmen lässt Glas springen, wenn sich der heiße Bereich viel schneller ausdehnt als der kühlere Nachbarbereich. Mit <InlineMath math="\Delta L = \alpha L \Delta T" /> lässt sich über den Regler <InlineMath math="d" /> unten die Verlängerung dreier <InlineMath math="10\ \text{cm}" /> langer Glasstäbe vergleichen.
+
+<MathVisual
+  title={<>Verlängerung eines <InlineMath math="10\ \text{cm}" /> langen Glasstabs</>}
+  description={
+    <>
+      Verlängerung in Mikrometern gegen Temperaturanstieg in Kelvin für
+      Kalk-Natron-Glas (<InlineMath math="9 \cdot 10^{-6}\ \text{K}^{-1}" />),
+      Borosilikatglas (<InlineMath math="3{,}25 \cdot 10^{-6}\ \text{K}^{-1}" />)
+      und Quarzglas (<InlineMath math="0{,}55 \cdot 10^{-6}\ \text{K}^{-1}" />).
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 100 }, y: { min: 0, max: 100 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "d", min: 0, max: 100, value: 60, step: 5, label: "d" },
+    ],
+    objects: [
+      { id: "soda-lime", kind: "function", appearance: "warning", formula: "0.9x", domain: { min: 0, max: 100 } },
+      { id: "borosilicate", kind: "function", appearance: "primary", formula: "0.325x", domain: { min: 0, max: 100 } },
+      { id: "silica", kind: "function", appearance: "secondary", formula: "0.055x", domain: { min: 0, max: 100 } },
+      { id: "now", kind: "path", appearance: "reference", points: [{ x: "d", y: "0" }, { x: "d", y: "0.9d" }] },
+    ],
+    labels: [
+      { key: "soda-lime", objectId: "soda-lime", at: { x: 100, y: 90 }, placement: "left" },
+      { key: "borosilicate", objectId: "borosilicate", at: { x: 100, y: 32.5 }, placement: "above-left" },
+      { key: "silica", objectId: "silica", at: { x: 100, y: 5.5 }, placement: "above-left" },
+    ],
+    readouts: [
+      { key: "soda-reading", formula: "0.9d" },
+      { key: "boro-reading", formula: "0.325d" },
+      { key: "silica-reading", formula: "0.055d" },
+    ],
+  }}
+  labels={{
+    d: <>Temperaturhub <InlineMath math="d" /> (<InlineMath math="\text{K}" />)</>,
+    "soda-lime": <>Kalk-Natron</>,
+    borosilicate: <>Borosilikat</>,
+    silica: <>Quarzglas</>,
+    "soda-reading": <>Kalk-Natron (<InlineMath math="\mu\text{m}" />)</>,
+    "boro-reading": <>Borosilikat (<InlineMath math="\mu\text{m}" />)</>,
+    "silica-reading": <>Quarzglas (<InlineMath math="\mu\text{m}" />)</>,
+  }}
+/>
+
+Quarzglas bewegt sich am Regler kaum, deshalb fertigt man **Rohre für sehr heiße Arbeiten** daraus, obwohl es teurer ist.
+
+### Stab aus Borosilikat
+
+Die Ausdehnungsformel macht **die Gefahr des Springens zu Zahlen**, die du vergleichen kannst.
+
+Erwärmt man einen <InlineMath math="10\ \text{cm}" /> langen Stab um <InlineMath math="80\ \text{K}" />, vergleiche Kalk-Natron- und Borosilikatglas:
+
+<MathContainer>
+<BlockMath math="\Delta L_{\text{Kalk-Natron}} = (9 \cdot 10^{-6})(100\ \text{mm})(80) = 0{,}072\ \text{mm} = 72\ \mu\text{m}" />
+<BlockMath math="\Delta L_{\text{Borosilikat}} = (3{,}25 \cdot 10^{-6})(100\ \text{mm})(80) = 0{,}026\ \text{mm} = 26\ \mu\text{m}" />
+</MathContainer>
+
+Kalk-Natron-Glas dehnt sich rund <InlineMath math="2{,}8" />-mal so stark aus und baut stärkere innere Spannungen auf, die Risse auslösen.
+
+### Stab aus Quarzglas
+
+Erhitze nun einen Quarzglasstab von <InlineMath math="10\ \text{cm}" /> um <InlineMath math="200\ \text{K}" /> und wende **dieselbe Ausdehnungsformel** mit <InlineMath math="L = 100\ \text{mm}" /> an:
+
+<MathContainer>
+<BlockMath math="\Delta L_{\text{Quarz}} = (0{,}55 \cdot 10^{-6})(100)(200) = 0{,}011\ \text{mm} = 11\ \mu\text{m}" />
+<BlockMath math="\Delta L_{\text{Kalk-Natron}} = (9 \cdot 10^{-6})(100)(200) = 0{,}18\ \text{mm} = 180\ \mu\text{m}" />
+</MathContainer>
+
+Kalk-Natron-Glas dehnt sich etwa <InlineMath math="16" />-mal so stark aus, daher übersteht Quarzglas rasches Erhitzen weit besser.
+
+## Glasrecycling
+
+Zerkleinertes Altglas, die Scherben, schmilzt bei tieferer Temperatur als frischer Sand mit Soda. Gibst du es in den Ofen, **sparst du Energie** und verringerst das Kohlenstoffdioxid aus dem Carbonat.
+
+Glas lässt sich immer wieder einschmelzen, ohne an Qualität zu verlieren. Die Farben müssen aber vorher getrennt werden, weil schon wenig farbiges Glas eine ganze klare Schmelze tönt. Beim Sortieren fliegen auch Keramik und hitzebeständiges Glas heraus, denn ihre höhere Schmelztemperatur hinterlässt feste Klumpen, die neue Flaschen schwächen.
+
+> Glas springt dort, wo heiße und kalte Bereiche aufeinandertreffen, weil sich die heiße Seite schneller ausdehnt, als die kalte folgen kann.

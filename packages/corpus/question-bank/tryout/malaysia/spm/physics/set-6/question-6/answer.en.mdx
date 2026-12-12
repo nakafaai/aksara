@@ -1,10 +1,41 @@
-# Find the speed from the Earth fall, then let the Moon’s weaker gravity act on it
+# Given
 
-Falling <InlineMath math="1.5" /> m on the Earth gives <InlineMath math="v = \sqrt{2 \times 10 \times 1.5} = 5.48" /> m/s. On the Moon <InlineMath math="g = 1.67\text{ m s}^{-2}" />, so the ball rises <InlineMath math="5.48^2 \div (2 \times 1.67) = 9.0" /> m, **six times** the Earth drop.
+On the Earth, where <InlineMath math="g = 10\text{ m s}^{-2}" />, a ball dropped from rest falls <InlineMath math="1.5\text{ m}" /> to the ground. **On the Moon the gravitational field strength is one sixth of the Earth's**, and an astronaut throws the same ball straight up at the speed it hit the Earth's ground with. The Moon's ground is **<InlineMath math="1.8\text{ m}" /> below the hand**. Air resistance is ignored.
+
+# Asked
+
+How long after the throw the ball comes back to the astronaut's hand, and how fast it moves when it reaches the ground below the hand.
+
+# Solution
+
+A ball thrown up comes back to your hand at the speed it left with, only pointing down, like a film played backwards. On the Moon the film simply runs **in slow motion**, because the weaker pull drains the speed six times more slowly.
+
+> Without air, a ball thrown up returns to its launch height at its launch speed, and the time up equals the time down. Below the launch height it keeps speeding up from that speed, not from rest.
+
+## Speed from the Earth drop
+
+The fall on the Earth only fixes the **throwing speed** used on the Moon.
+
+<BlockMath math="\begin{aligned}
+v^2 &= 2gs = 2(10)(1.5) = 30\\
+v &= \sqrt{30} = 5.477\text{ m s}^{-1}
+\end{aligned}" />
+
+## Round trip on the Moon
+
+The Moon's field is one sixth of the Earth's. The ball loses its speed on the way up and regains it on the way down, so **the round trip takes twice the time to the top**.
+
+<BlockMath math="\begin{aligned}
+g_\text{M} &= \frac{10}{6} = 1.667\text{ m s}^{-2}\\
+t_\text{up} &= \frac{u}{g_\text{M}} = \frac{5.477}{1.667} = 3.286\text{ s}\\
+t &= 2\,t_\text{up} = 6.57\text{ s}
+\end{aligned}" />
+
+The flowchart follows the throw from the Earth speed to the time in the air. Compare the height on the Moon with the <InlineMath math="1.5\text{ m}" /> drop on the Earth.
 
 <Mermaid
   title={<>Same Speed, Weaker Gravity</>}
-  description={<>The speed is fixed by the fall on the Earth. On the Moon the same speed is lost six times more slowly, so the ball rises six times higher and stays up six times longer than the Earth fall took.</>}
+  description={<>The speed is fixed by the fall on the Earth. On the Moon the same speed is lost six times more slowly, so the ball rises six times higher and takes six times longer to reach the top than the Earth fall took.</>}
   chart={`
     flowchart LR
       N0["Earth: v = √(2 × 10 × 1.5) = 5.48 m s⁻¹"] --> N1["Moon: g = 10 ÷ 6 = 1.67 m s⁻²"]
@@ -14,12 +45,27 @@ Falling <InlineMath math="1.5" /> m on the Earth gives <InlineMath math="v = \sq
   `}
 />
 
-It takes <InlineMath math="5.48 \div 1.67 = 3.3" /> s to stop at the top and the same again to fall back, so it returns after <InlineMath math="6.6" /> s, the **whole round trip**.
+The ball climbs <InlineMath math="9.0\text{ m}" />, six times the Earth drop, and needs about <InlineMath math="3.3\text{ s}" /> to get there. **Coming back down takes the same time**, so the hand sees the ball again after about <InlineMath math="6.6\text{ s}" />.
 
-**Down to the ground**: the ball passes the hand at <InlineMath math="5.48" /> m/s going down, then falls <InlineMath math="1.8" /> m more: <InlineMath math="v^2 = 30 + 2 \times 1.67 \times 1.8 = 36" />, so <InlineMath math="v = 6.0" /> m/s, **only a little faster** in the weak gravity.
+## Falling past the hand
 
-# Why the other options are wrong
+The ball passes the hand moving down at <InlineMath math="5.477\text{ m s}^{-1}" />, the speed it was thrown with. It then **keeps speeding up** for another <InlineMath math="1.8\text{ m}" /> in the Moon's field.
 
-- <InlineMath math="1.1\text{ s}" /> and <InlineMath math="8.1\text{ m s}^{-1}" /> use the **Earth’s** gravity, not the Moon’s.
-- <InlineMath math="3.3\text{ s}" /> is only the time to the **top**, not back to the hand.
-- <InlineMath math="5.5\text{ m s}^{-1}" /> stops at the hand and forgets the extra <InlineMath math="1.8" /> m of **falling** to the ground.
+<BlockMath math="\begin{aligned}
+v^2 &= u^2 + 2g_\text{M}s\\
+&= 30 + 2(1.667)(1.8)\\
+&= 30 + 6.0 = 36\\
+v &= 6.0\text{ m s}^{-1}
+\end{aligned}" />
+
+The extra <InlineMath math="1.8\text{ m}" /> adds only a little speed, because **the Moon's pull is weak**.
+
+## Choices that use the wrong gravity or stop too early
+
+- <InlineMath math="1.1\text{ s}" /> with <InlineMath math="8.1\text{ m s}^{-1}" /> uses the **Earth's gravity** for a motion that happens on the Moon.
+- <InlineMath math="3.3\text{ s}" /> with <InlineMath math="6.0\text{ m s}^{-1}" /> is only the time **to the top**, not back to the hand.
+- <InlineMath math="6.6\text{ s}" /> with <InlineMath math="5.5\text{ m s}^{-1}" /> stops at the hand and forgets the extra **<InlineMath math="1.8\text{ m}" /> of falling** to the ground.
+
+# Answer
+
+The ball comes back to the hand **about <InlineMath math="6.6\text{ s}" /> after the throw**, and it reaches the ground at **<InlineMath math="6.0\text{ m s}^{-1}" />**.

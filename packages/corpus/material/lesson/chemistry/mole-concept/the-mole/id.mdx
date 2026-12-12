@@ -1,0 +1,127 @@
+export const metadata = {
+  title: "Mol dan Tetapan Avogadro",
+  description:
+    "Hitung partikel dengan mol, pakai massa molar untuk mengubah gram, mol, molekul, dan atom, serta hitung ion yang dilepaskan senyawa ion.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Konsep Mol, Rumus Kimia, dan Persamaan Reaksi",
+};
+
+## Menghitung dengan Mol
+
+Saat membeli telur di pasar, tidak ada orang yang menghitungnya satu per satu di keranjang. Kamu cukup menyebut satu lusin dan langsung mendapat dua belas butir. Ahli kimia menghadapi tantangan yang jauh lebih besar karena atom dan molekul luar biasa kecil, jadi mereka mengelompokkan partikel ke dalam satu paket hitung raksasa bernama **mol**.
+
+Satu mol zat apa pun berisi **<InlineMath math="6{,}02 \times 10^{23}" /> partikel**, angka yang dikenal sebagai **tetapan Avogadro**, <InlineMath math="N_A" />. Partikel itu bisa berupa atom, molekul, atau ion. Karena timbangan laboratorium mengukur massa dan tabung gas mengukur volume, tiga rumus ringkas ini menjembatani dunia partikel tak terlihat dengan angka yang bisa kamu ukur langsung:
+
+<MathContainer>
+<BlockMath math="n = \frac{N}{N_A}" />
+<BlockMath math="n = \frac{m}{M}" />
+<BlockMath math="n = \frac{V}{V_m}" />
+</MathContainer>
+
+Di sini <InlineMath math="n" /> adalah jumlah mol, <InlineMath math="N" /> adalah jumlah partikel, <InlineMath math="m" /> adalah massa dalam gram, <InlineMath math="M" /> adalah massa molar dalam <InlineMath math="\text{g/mol}" />, dan <InlineMath math="V_m" /> adalah volume molar gas.
+
+> Satu mol selalu memuat jumlah partikel yang persis sama, meskipun dua zat berbeda memiliki berat yang jauh berbeda di atas timbangan.
+
+Pegang gambaran inti ini setiap kali kamu mengubah satuan. Menghitung dengan mol mengubah timbangan biasa menjadi penghitung partikel.
+
+## Massa Molar
+
+**Massa molar**, <InlineMath math="M" />, adalah massa satu mol zat dalam gram, yang angkanya sama dengan <InlineMath math="A_r" /> atau <InlineMath math="M_r" />. Satu mol karbon bermassa <InlineMath math="12\ \text{g}" />, satu mol air bermassa <InlineMath math="18\ \text{g}" />, dan satu mol karbon dioksida bermassa <InlineMath math="44\ \text{g}" />. Kesalahan klasik yang sering terjadi adalah mengira mol yang sama berarti massa yang sama, padahal ketiganya memuat jumlah partikel identik dengan berat berbeda jauh.
+
+Geser penggeser jumlah mol di bawah untuk membandingkan massa karbon, air, dan karbon dioksida sekaligus. Kemiringan tiap garis adalah massa molarnya.
+
+<MathVisual
+  title={<>Massa terhadap Jumlah Mol</>}
+  description={
+    <>
+      Garis lurus untuk karbon (<InlineMath math="M = 12" />), air (
+      <InlineMath math="M = 18" />), dan karbon dioksida (
+      <InlineMath math="M = 44" />). Sumbu mendatar adalah mol dan sumbu tegak
+      adalah massa dalam gram.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 2.2 }, y: { min: 0, max: 92 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "n", min: 0, max: 2, value: 0.5, step: 0.05, label: "n" },
+    ],
+    objects: [
+      { id: "carbon", kind: "function", appearance: "secondary", formula: "12x", domain: { min: 0, max: 2 } },
+      { id: "water", kind: "function", appearance: "primary", formula: "18x", domain: { min: 0, max: 2 } },
+      { id: "carbon-dioxide", kind: "function", appearance: "warning", formula: "44x", domain: { min: 0, max: 2 } },
+      { id: "now", kind: "path", appearance: "reference", points: [{ x: "n", y: "0" }, { x: "n", y: "44n" }] },
+    ],
+    labels: [
+      { key: "carbon", objectId: "carbon", at: { x: 2, y: 24 }, placement: "below-left" },
+      { key: "water", objectId: "water", at: { x: 2, y: 36 }, placement: "left" },
+      { key: "carbon-dioxide", objectId: "carbon-dioxide", at: { x: 2, y: 88 }, placement: "left" },
+    ],
+    readouts: [
+      { key: "carbon-mass", formula: "12n" },
+      { key: "water-mass", formula: "18n" },
+      { key: "dioxide-mass", formula: "44n" },
+      { key: "particles", formula: "6.02n" },
+    ],
+  }}
+  labels={{
+    n: <>Jumlah mol <InlineMath math="n" /></>,
+    carbon: <InlineMath math="\mathrm{C}" />,
+    water: <InlineMath math="\mathrm{H_2O}" />,
+    "carbon-dioxide": <InlineMath math="\mathrm{CO_2}" />,
+    "carbon-mass": <>Massa karbon dalam g</>,
+    "water-mass": <>Massa air dalam g</>,
+    "dioxide-mass": <>Massa karbon dioksida dalam g</>,
+    particles: <>Jumlah partikel dalam <InlineMath math="10^{23}" /></>,
+  }}
+/>
+
+Pada posisi penggeser mana pun, angka jumlah partikel berlaku sama bagi ketiga zat, sementara selisih massanya makin melebar karena satu molekul karbon dioksida hampir empat kali lebih berat daripada satu atom karbon.
+
+## Mengubah Satuan
+
+Setiap konversi di sini melewati **jumlah mol**. Ubah besaran yang diketahui menjadi mol lebih dulu, lalu ubah mol menjadi besaran yang ditanyakan, entah massa, jumlah molekul, atau jumlah atom.
+
+### Atom dalam Air
+
+Misalkan kamu ingin mencari **jumlah mol, molekul, dan atom** dalam <InlineMath math="9{,}0\ \text{g}" /> air. Ubah massa ke mol lebih dulu, lalu kalikan dengan tetapan Avogadro untuk memperoleh jumlah molekul:
+
+<MathContainer>
+<BlockMath math="n = \frac{m}{M} = \frac{9{,}0}{18} = 0{,}50\ \text{mol}" />
+<BlockMath math="N(\mathrm{H_2O}) = 0{,}50 \times 6{,}02 \times 10^{23} = 3{,}01 \times 10^{23}" />
+</MathContainer>
+
+Waspadai jebakan antara molekul dan atom. Satu molekul air berisi tiga atom (dua hidrogen dan satu oksigen), jadi total **atom** adalah tiga kali jumlah molekul:
+
+<BlockMath math="N(\text{atom}) = 3 \times 3{,}01 \times 10^{23} = 9{,}03 \times 10^{23}" />
+
+Terapkan aturan yang sama pada <InlineMath math="0{,}20\ \text{mol}" /> amonia, <InlineMath math="\mathrm{NH_3}" />. Karena setiap molekul amonia memuat empat atom, mengalikannya dengan empat langsung memberi total atom:
+
+<BlockMath math="N(\text{atom}) = 0{,}20 \times 4 \times 6{,}02 \times 10^{23} = 4{,}82 \times 10^{23}" />
+
+Selalu cek apakah soal menanyakan jumlah molekul atau jumlah atom sebelum menutup perhitungan.
+
+### Massa Magnesium
+
+Sekarang balik arahnya. Berapa massa <InlineMath math="1{,}204 \times 10^{24}" /> atom magnesium jika <InlineMath math="A_r(\mathrm{Mg}) = 24" />? Ubah partikel ke mol lebih dulu, lalu ubah **mol ke massa**:
+
+<MathContainer>
+<BlockMath math="n = \frac{1{,}204 \times 10^{24}}{6{,}02 \times 10^{23}} = 2{,}0\ \text{mol}" />
+<BlockMath math="m = nM = 2{,}0 \times 24 = 48\ \text{g}" />
+</MathContainer>
+
+Cek kewajaran hasilnya dengan cepat: <InlineMath math="48\ \text{g}" /> tepat dua kali massa molar magnesium, cocok dengan dua mol penuh atom.
+
+## Menghitung Ion
+
+Dalam senyawa ion, **setiap satuan rumus melepaskan beberapa ion**. Satu mol kalsium klorida, <InlineMath math="\mathrm{CaCl_2}" />, berisi satu mol ion kalsium dan dua mol ion klorida. Untuk <InlineMath math="0{,}10\ \text{mol}" /> kalsium klorida:
+
+<MathContainer>
+<BlockMath math="n(\mathrm{Cl^-}) = 2 \times 0{,}10 = 0{,}20\ \text{mol}" />
+<BlockMath math="n(\text{ion}) = 0{,}10 + 0{,}20 = 0{,}30\ \text{mol}" />
+<BlockMath math="N(\text{ion}) = 0{,}30 \times 6{,}02 \times 10^{23} = 1{,}81 \times 10^{23}" />
+</MathContainer>
+
+Baca rumusnya sebelum mengalikan, karena angka indeksnya menunjukkan jumlah tiap jenis ion yang dilepaskan satu satuan rumus.

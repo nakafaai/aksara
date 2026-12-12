@@ -1,0 +1,108 @@
+export const metadata = {
+  title: "Prinzip von Pascal und Hydraulik",
+  description:
+    "Formuliere das Prinzip von Pascal, vervielfache Kräfte mit dem hydraulischen Heber, zeige die Arbeit an beiden Kolben und verfolge die Bremse vom Pedal zum Rad.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Druck",
+};
+
+## Druck wird weitergegeben
+
+Drück eine verschlossene, mit Wasser gefüllte Plastikflasche, in die rundum kleine Löcher gestochen sind. Das Wasser spritzt aus allen Löchern zugleich. Das **Prinzip von Pascal** besagt, dass sich ein Druck auf ein eingeschlossenes Fluid **in alle Richtungen gleichmäßig** auf alle Teile des Fluids und die Gefäßwände ausbreitet.
+
+Das Prinzip wirkt am besten bei Flüssigkeiten, weil sie fast **nicht zusammendrückbar** sind. Ein Gas würde sich einfach auf ein kleineres Volumen zusammenpressen lassen, sodass weniger vom Schub auf der anderen Seite ankäme.
+
+Zwei Spritzen, die ein wassergefüllter Schlauch verbindet, zeigen das Prinzip auf dem Tisch. Drückst du den schmalen Kolben, bewegt sich der breite Kolben mit **größerer Kraft**, aber kleinerem Weg heraus.
+
+## Kraft vervielfachen
+
+Ein **hydraulisches System** verbindet einen kleinen und einen großen Kolben über eine ölgefüllte Leitung. Eine kleine Kraft auf den kleinen Kolben erzeugt einen Druck im Öl, und derselbe Druck wirkt auf den großen Kolben:
+
+<BlockMath math="\frac{F_1}{A_1} = \frac{F_2}{A_2}" />
+
+Die Ausgangskraft wächst proportional zur Fläche des großen Kolbens. Verändere diese Fläche unten und verfolge die Ausgangskraft.
+
+<MathVisual
+  title={<>Ausgangskraft eines hydraulischen Wagenhebers gegen die Kolbenfläche</>}
+  description={
+    <>
+      Mit <InlineMath math="50\ \text{N}" /> auf dem{" "}
+      <InlineMath math="20\ \text{cm}^2" />-Kolben erzeugt ein{" "}
+      <InlineMath math="1000\ \text{cm}^2" />-Kolben{" "}
+      <InlineMath math="2500\ \text{N}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 1000 }, y: { min: 0, max: 2700 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "q", min: 20, max: 1000, value: 1000, step: 20, label: "q" },
+    ],
+    objects: [
+      { id: "output", kind: "function", appearance: "primary", formula: "50x/20", domain: { min: 0, max: 1000 } },
+      { id: "now", kind: "marker", x: "q", y: "50q/20", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "force", formula: "50q/20" },
+    ],
+  }}
+  labels={{
+    q: <>Fläche des großen Kolbens <InlineMath math="A_2" /> in <InlineMath math="\text{cm}^2" /></>,
+    force: <>Ausgangskraft <InlineMath math="F_2" /> in <InlineMath math="\text{N}" /></>,
+  }}
+/>
+
+Mit <InlineMath math="50\ \text{N}" /> auf einem <InlineMath math="20\ \text{cm}^2" />-Kolben drückt ein <InlineMath math="1000\ \text{cm}^2" />-Kolben mit <InlineMath math="2500\ \text{N}" />. Das **Flächenverhältnis** von fünfzig ist zugleich das Kraftverhältnis.
+
+## Die Arbeit bleibt gleich
+
+Ein hydraulischer Heber **vervielfacht die Kraft, nie die Energie**. Das Öl, das aus dem kleinen Zylinder gedrückt wird, füllt den großen, die Volumina sind also gleich:
+
+<BlockMath math="A_1 \cdot s_1 = A_2 \cdot s_2" />
+
+Du musst den kleinen Kolben weit hinunterdrücken, während der große nur ein kleines Stück steigt.
+
+> Gleicher Öldruck in beiden Zylindern vervielfacht die Kraft im Flächenverhältnis und teilt den Weg durch denselben Faktor.
+
+<HydraulicJackLab
+  title={<>Schwere Last mit dem hydraulischen Wagenheber heben</>}
+  description={
+    <>
+      Kolben mit <InlineMath math="0{,}0020\ \text{m}^2" /> und{" "}
+      <InlineMath math="0{,}10\ \text{m}^2" /> sowie{" "}
+      <InlineMath math="150\ \text{N}" /> über <InlineMath math="20\ \text{cm}" />{" "}
+      Hub am kleinen Kolben.
+    </>
+  }
+  labels={{
+    force: <>Kraft am kleinen Kolben</>,
+    forceName: "Kraft am kleinen Kolben",
+    lifted: <>Kraft am großen Kolben</>,
+    mass: <>Gehobene Masse</>,
+    pressure: <>Öldruck im Zylinder</>,
+    rise: <>Hub am großen Kolben</>,
+    viewLabel: "Hydraulischer Wagenheber mit zwei Ölzylindern",
+  }}
+  force={150}
+  largeArea={0.1}
+  smallArea={0.002}
+  stroke={20}
+/>
+
+Weil der große Kolben die <InlineMath math="50" />-fache Fläche hat, werden aus <InlineMath math="150\ \text{N}" /> genau <InlineMath math="7500\ \text{N}" />. Ein Hub von <InlineMath math="20\ \text{cm}" /> hebt die Last nur <InlineMath math="0{,}40\ \text{cm}" />, die **Arbeit** an beiden Kolben ist also gleich. Im Öl herrscht ein Druck von etwa <InlineMath math="75{.}000\ \text{Pa}" />, unter beiden Kolben gleich.
+
+## Hydraulik im Alltag
+
+**Hydraulische Maschinen** sind überall. Dasselbe Prinzip treibt Hebebühnen, Baggerarme, Zahnarztstühle und Flugzeugsteuerungen an. Eine Hebebühne mit einem <InlineMath math="4\ \text{cm}^2" /> kleinen und einem <InlineMath math="200\ \text{cm}^2" /> großen Kolben hebt ein Auto mit <InlineMath math="12{.}000\ \text{N}" /> schon mit <InlineMath math="240\ \text{N}" />.
+
+Man nimmt Öl statt Wasser, weil es die Zylinder nicht rosten lässt und zugleich die Kolben schmiert. Hydraulische Pressen nutzen dasselbe Prinzip, um alte Autokarosserien flach zu drücken oder Baumwolle zu festen Ballen zu pressen.
+
+### Hydraulische Bremsen
+
+Ein Tritt auf das Bremspedal schiebt einen Kolben in den **Hauptbremszylinder**. Die Bremsflüssigkeit leitet den Druck zu breiteren Kolben an jedem Rad, die die Bremsbeläge mit viel größerer Kraft gegen die Scheiben pressen. Jedes Rad erhält denselben Druck, sodass das Auto gleichmäßig bremst. Ein leichter Tritt genügt, um ein schweres Auto anzuhalten.
+
+### Luft in der Bremsleitung
+
+Gerät eine Luftblase in die Bremsleitung, fühlt sich das Pedal weich an. Die Luft wird **zusammengedrückt**, statt den Druck weiterzugeben, daher entlüftet die Werkstatt die Bremsen, bis jede Blase entfernt ist. Bremsflüssigkeit muss außerdem regelmäßig gewechselt werden, weil alte Flüssigkeit Wasser aufnimmt, das bei heißen Bremsen zu Dampfblasen sieden kann.

@@ -1,0 +1,84 @@
+export const metadata = {
+  title: "Atmospheric and Gas Pressure",
+  description:
+    "Explain atmospheric pressure with barometers and altitude, measure gas pressure with manometers and Bourdon gauges, and add pressures for a diver.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Pressure",
+};
+
+## The Weight of Air
+
+Air has mass, and the whole blanket of air above Earth presses on everything beneath it. This **atmospheric pressure** acts in all directions. We rarely notice it, because the fluids in our bodies push outwards just as hard.
+
+Its effects become clear when the air on one side is removed. A **suction cup** sticks to glass because the air pressure outside pushes it on. A drink rises up a straw because you lower the pressure inside the straw, and the atmosphere pushes the drink up.
+
+In <InlineMath math="1654" />, Otto von Guericke pumped the air out of two joined metal hemispheres. Teams of horses could not pull them apart, because the **outside air** pressed them together with a force of many thousands of newtons.
+
+## Measuring with a Barometer
+
+A **mercury barometer** is a long glass tube filled with mercury and turned upside down in a dish of mercury. The column falls until its pressure balances the atmosphere. At sea level it stands about <InlineMath math="76\text{ cm}" /> high:
+
+<BlockMath math="p_{\text{atm}} = h\rho g = 0.76 \times 13\,600 \times 9.81 = 1.01 \times 10^5\text{ Pa}" />
+
+Water would need a column more than <InlineMath math="10\text{ m}" /> tall, which is why barometers use dense mercury. Weather forecasters also watch the barometer, because falling pressure often signals clouds and rain.
+
+## Pressure and Altitude
+
+Climbing a mountain leaves **less air overhead**, so atmospheric pressure falls. Air is also compressible, so it is densest near the ground and the pressure drops fastest there. Move the altitude slider below to see the smooth fall.
+
+<MathVisual
+  title={<>Atmospheric Pressure against Altitude</>}
+  description={
+    <>
+      Isothermal atmosphere model <InlineMath math="P = 101e^{-h/8.4}" /> kPa
+      with <InlineMath math="h" /> in km. At <InlineMath math="2\text{ km}" />,
+      pressure is about <InlineMath math="80\text{ kPa}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10 }, y: { min: 0, max: 110 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 0, max: 10, value: 2, step: 0.1, label: "a" },
+    ],
+    objects: [
+      { id: "atmosphere", kind: "function", appearance: "primary", formula: "101*exp(-x/8.4)", domain: { min: 0, max: 10 } },
+      { id: "now", kind: "marker", x: "a", y: "101*exp(-a/8.4)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "air", formula: "101*exp(-a/8.4)" },
+    ],
+  }}
+  labels={{
+    a: <>Altitude in <InlineMath math="\text{km}" /></>,
+    air: <>Atmospheric pressure in <InlineMath math="\text{kPa}" /></>,
+  }}
+/>
+
+At <InlineMath math="2\text{ km}" /> the pressure is already about <InlineMath math="80\text{ kPa}" />. Passengers feel their **ears pop** as an aircraft climbs, and aircraft cabins are pressurised for long flights. At the top of Mount Everest, almost <InlineMath math="9\text{ km}" /> high, the pressure is only about one third of its sea level value, so most climbers breathe bottled oxygen.
+
+## Pressure of a Gas
+
+Inside a closed container, gas molecules move fast in all directions and collide with the walls. Each collision gives a tiny push, and together they produce **gas pressure**. Heating the gas or squeezing it into a smaller volume makes the collisions more frequent and raises the pressure.
+
+### The Manometer
+
+A **manometer** is a U shaped tube holding a liquid. One side connects to the gas supply and the other is open to the air. If the gas pressure is higher, it pushes the liquid down on its side. A height difference <InlineMath math="h" /> in a water manometer means the gas pressure exceeds atmospheric pressure by <InlineMath math="h\rho g" />.
+
+A difference of <InlineMath math="20\text{ cm}" /> of water corresponds to about <InlineMath math="1960\text{ Pa}" /> above the atmosphere.
+
+### The Bourdon Gauge
+
+A **Bourdon gauge** contains a curved metal tube that straightens a little when the gas pressure inside rises. Gears turn this movement into a pointer reading.
+
+Tyre gauges and gas cylinder gauges work this way, and most of them show the pressure above atmospheric pressure. A tyre gauge reading <InlineMath math="200\text{ kPa}" /> therefore means an **absolute pressure** of about <InlineMath math="300\text{ kPa}" /> inside the tyre.
+
+## Adding Pressures Underwater
+
+For a diver, the total pressure is the atmospheric pressure at the surface **plus the liquid pressure** of the water above. At <InlineMath math="30\text{ m}" /> in sea water:
+
+<BlockMath math="p = 1.01 \times 10^5 + 30 \times 1030 \times 9.81 = 4.04 \times 10^5\text{ Pa}" />
+
+> At thirty metres a diver carries four times the pressure felt at the surface, which is why ascents must be slow and controlled.

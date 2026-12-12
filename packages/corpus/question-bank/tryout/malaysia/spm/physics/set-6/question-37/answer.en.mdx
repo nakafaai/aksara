@@ -1,6 +1,27 @@
-# Heat per gram gives the mass, the efficiency gives the electrical power, and each half-life halves it
+# Given
 
-The source gives <InlineMath math="2240" /> W of heat at <InlineMath math="0.56" /> W per gram, so it holds <InlineMath math="2240 \div 0.56 = 4000" /> g, or <InlineMath math="4.0" /> kg. Its electrical power at launch is <InlineMath math="0.060 \times 2240 = 134" /> W.
+A space probe's plutonium-238 source has a half-life of <InlineMath math="88" /> years and gives <InlineMath math="0.56\text{ W}" /> of heat per gram. At launch it gives <InlineMath math="2240\text{ W}" /> of heat, and **it turns <InlineMath math="6.0\%" /> of the heat into electrical power**.
+
+# Asked
+
+The electrical power <InlineMath math="176" /> years after launch, and the mass of plutonium needed at launch for <InlineMath math="40\text{ W}" /> of electrical power at that time.
+
+# Solution
+
+Cut a cake in half, then cut what is left in half again. **Two halvings leave a quarter, not nothing**. Plutonium decays the same way, and the heat it gives falls with it.
+
+> The electrical power is a fixed share of the decay heat, so it halves every half-life along with the plutonium.
+
+## The power after two half lives
+
+The <InlineMath math="176" /> years are **exactly two half-lives**:
+
+<BlockMath math="\begin{aligned}
+P_0&=0.060\times2240=134.4\text{ W}\\
+P&=134.4\times\left(\tfrac{1}{2}\right)^{176/88}=\tfrac{134.4}{4}=34\text{ W}
+\end{aligned}" />
+
+The bar chart below shows the electrical power at launch and after each half-life. Read it from left to right.
 
 <Chart
   title={<>The Power Halves With the Plutonium</>}
@@ -13,12 +34,24 @@ The source gives <InlineMath math="2240" /> W of heat at <InlineMath math="0.56"
   description={<>The heat comes from decay, so it halves every eighty-eight years along with the plutonium, and the electrical power, a fixed fraction of the heat, halves with it.</>}
 />
 
-After <InlineMath math="176" /> years, **two half-lives**, only a quarter of the plutonium is left, so the heat and the electrical power are a quarter of their launch values: <InlineMath math="134 \div 4 = 34" /> W.
+**Each bar is half the one before it**.
 
-**Enough for the end of the mission**: <InlineMath math="40" /> W of electrical power at <InlineMath math="6.0\%" /> needs <InlineMath math="40 \div 0.060 = 667" /> W of heat after two half-lives, so <InlineMath math="4 \times 667 = 2670" /> W at launch. At <InlineMath math="0.56" /> W per gram that is <InlineMath math="2670 \div 0.56 = 4.8 \times 10^3" /> g, about <InlineMath math="4.8" /> kg.
+## The plutonium for the later power
 
-# Why the other options are wrong
+Work back from the end: **the launch heat must be four times the heat needed later**:
 
-- <InlineMath math="67\text{ W}" /> and <InlineMath math="2.4\text{ kg}" /> halve only once, but <InlineMath math="176" /> years is **two** half-lives.
-- <InlineMath math="560\text{ W}" /> and <InlineMath math="0.29\text{ kg}" /> leave out the <InlineMath math="6.0\%" /> **efficiency**, treating heat as electrical power.
-- <InlineMath math="1.2\text{ kg}" /> sizes the source for <InlineMath math="40" /> W at launch, forgetting that it **decays** for <InlineMath math="176" /> years.
+<BlockMath math="\begin{aligned}
+H_{176}&=\tfrac{40}{0.060}=666.7\text{ W}\\
+H_0&=4\times666.7=2667\text{ W}\\
+m&=\tfrac{2667}{0.56}=4.76\times10^3\text{ g}=4.8\text{ kg}
+\end{aligned}" />
+
+## Answers that slip
+
+- <InlineMath math="67\text{ W}" /> and <InlineMath math="2.4\text{ kg}" /> halve only once, though **<InlineMath math="176" /> years is two half-lives**.
+- <InlineMath math="560\text{ W}" /> and <InlineMath math="0.29\text{ kg}" /> leave out the efficiency, though only <InlineMath math="6.0\%" /> of the heat becomes electrical power.
+- <InlineMath math="1.2\text{ kg}" /> sizes the source for <InlineMath math="40\text{ W}" /> at launch, though the source decays for <InlineMath math="176" /> years first.
+
+# Answer
+
+**The source gives about <InlineMath math="34\text{ W}" /> after <InlineMath math="176" /> years, and the probe would need about <InlineMath math="4.8\text{ kg}" /> of plutonium at launch**.

@@ -1,6 +1,27 @@
-# Die ganze Verzögerung addieren, Halbwertszeiten zählen, dann zurückrechnen
+# Gegeben
 
-Die Probe zerfällt während Wartezeit und Transport zusammen: <InlineMath math="3{,}0 + 24 = 27" /> h, das sind <InlineMath math="27 \div 6{,}0 = 4{,}5" /> Halbwertszeiten. Rückwärts verdoppelt sich die Aktivität einmal pro Halbwertszeit: <InlineMath math="A_0 = 50 \times 2^{4{,}5}" />.
+Technetium-99m hat eine **Halbwertszeit von <InlineMath math="6{,}0\text{ h}" />**, und die Untersuchung braucht beim Spritzen <InlineMath math="50\text{ MBq}" />. Die Probe **wartet <InlineMath math="3{,}0\text{ h}" /> und ist dann <InlineMath math="24\text{ h}" /> unterwegs**, bevor gespritzt wird. Die Ausscheidung durch den Körper wird vernachlässigt.
+
+# Gesucht
+
+Die Aktivität, die die Probe bei der Herstellung haben muss, und wie lange nach dem Spritzen die Aktivität über <InlineMath math="1\text{ MBq}" /> bleibt.
+
+# Lösung
+
+Eine radioaktive Probe ist wie ein schmelzender Eisblock, der in jedem gleich langen Zeitabschnitt **die Hälfte des Rests verliert**. Rechnest du vom Spritzen aus rückwärts, verdoppelt jede Halbwertszeit die Aktivität. Eine halbe Halbwertszeit fügt nicht die Hälfte hinzu, denn die Zerfallskurve ist gekrümmt und keine Gerade.
+
+> Jede Stunde vor dem Spritzen zählt, die Wartezeit ebenso wie der Transport. Über einen Bruchteil einer Halbwertszeit ändert sich die Aktivität mit einer Zweierpotenz, also entspricht eine halbe Halbwertszeit dem Faktor <InlineMath math="\sqrt{2}" />.
+
+## Anzahl der Halbwertszeiten vor dem Spritzen
+
+Addiere Wartezeit und Transport und teile durch die Halbwertszeit, um zu sehen, **wie oft sich die Aktivität halbiert**.
+
+<BlockMath math="\begin{aligned}
+t&=3{,}0+24=27\text{ h}\\
+n&=\frac{27}{6{,}0}=4{,}5
+\end{aligned}" />
+
+Das Diagramm unten verfolgt die Aktivität von der Herstellung bis zum Spritzen. Achte darauf, wie sie sich alle <InlineMath math="6\text{ h}" /> halbiert und dabei eine Kurve statt einer Geraden bildet.
 
 <Chart
   title={<>Aktivität von der Herstellung bis zur Injektion</>}
@@ -12,12 +33,34 @@ Die Probe zerfällt während Wartezeit und Transport zusammen: <InlineMath math=
   description={<>In <InlineMath math="27\text{ h}" />, viereinhalb Halbwertszeiten, fällt die Aktivität von etwa <InlineMath math="1130\text{ MBq}" /> auf <InlineMath math="50\text{ MBq}" />. Die Kurve halbiert sich alle <InlineMath math="6\text{ h}" />, sie ist also keine Gerade. Zeit in Stunden.</>}
 />
 
-<InlineMath math="2^{4{,}5} = 2^4 \times \sqrt{2} = 22{,}6" />, also <InlineMath math="A_0 = 50 \times 22{,}6 \approx 1130" /> MBq. Eine halbe Halbwertszeit multipliziert mit <InlineMath math="\sqrt{2}" />, **nicht mit anderthalb**.
+Die Kurve endet nach <InlineMath math="4{,}5" /> Halbierungen bei <InlineMath math="50\text{ MBq}" />, also liefert **das Rückwärtslesen** die Anfangsaktivität.
 
-**Über <InlineMath math="1" /> MBq**: Halbieren ab <InlineMath math="50" /> MBq gibt <InlineMath math="25" />, <InlineMath math="12{,}5" />, <InlineMath math="6{,}25" />, <InlineMath math="3{,}1" /> und <InlineMath math="1{,}56" /> MBq nach fünf Halbwertszeiten, <InlineMath math="30" /> h, und <InlineMath math="0{,}78" /> MBq nach sechs, <InlineMath math="36" /> h. Die Aktivität fällt zwischen diesen beiden Zeiten unter <InlineMath math="1" /> MBq.
+## Aktivität bei der Herstellung
 
-# Warum die anderen Antworten falsch sind
+Jede Halbwertszeit rückwärts verdoppelt die Aktivität, und die **restliche halbe Halbwertszeit** multipliziert sie mit <InlineMath math="\sqrt{2}" />.
 
-- <InlineMath math="800\text{ MBq}" /> zählt nur die <InlineMath math="24" /> h Transport und vergisst die **drei Stunden Wartezeit**.
-- <InlineMath math="1200\text{ MBq}" /> nimmt eine Gerade mitten zwischen <InlineMath math="800" /> und <InlineMath math="1600" />, doch der Zerfall ist exponentiell, eine halbe Halbwertszeit bedeutet also den Faktor <InlineMath math="\sqrt{2}" />.
-- Zwischen <InlineMath math="24" /> h und <InlineMath math="30" /> h hört eine Halbierung zu früh auf: Nach vier Halbwertszeiten sind es noch <InlineMath math="3{,}1" /> MBq.
+<BlockMath math="\begin{aligned}
+A_0&=50\times 2^{4{,}5}=50\times 2^4\times\sqrt{2}\\
+&=50\times 22{,}63=1131\text{ MBq}\approx 1130\text{ MBq}
+\end{aligned}" />
+
+## Zeit über einem Megabecquerel
+
+Halbiere nach dem Spritzen die <InlineMath math="50\text{ MBq}" /> alle <InlineMath math="6{,}0\text{ h}" /> und suche die Stelle, an der die Aktivität **unter <InlineMath math="1\text{ MBq}" /> fällt**.
+
+<BlockMath math="\begin{aligned}
+30\text{ h}&:\ 50\times\left(\tfrac{1}{2}\right)^5=1{,}56\text{ MBq}\\
+36\text{ h}&:\ 50\times\left(\tfrac{1}{2}\right)^6=0{,}78\text{ MBq}
+\end{aligned}" />
+
+Bei <InlineMath math="30\text{ h}" /> liegt die Aktivität noch über <InlineMath math="1\text{ MBq}" />, bei <InlineMath math="36\text{ h}" /> darunter, also **fällt sie zwischen diesen beiden Zeiten unter <InlineMath math="1\text{ MBq}" />**.
+
+## Antworten mit fehlender Wartezeit oder gerader Kurve
+
+- <InlineMath math="800\text{ MBq}" /> zählt nur den Transport von <InlineMath math="24\text{ h}" /> und vergisst die **dreistündige Wartezeit** vor dem Versand.
+- <InlineMath math="1200\text{ MBq}" /> nimmt eine Gerade mitten zwischen <InlineMath math="800" /> und <InlineMath math="1600\text{ MBq}" />, obwohl der Zerfall exponentiell ist und eine halbe Halbwertszeit den Faktor <InlineMath math="\sqrt{2}" /> bedeutet.
+- Zwischen <InlineMath math="24\text{ h}" /> und <InlineMath math="30\text{ h}" /> hört eine Halbierung zu früh auf, denn nach vier Halbwertszeiten beträgt die Aktivität noch <InlineMath math="3{,}1\text{ MBq}" />.
+
+# Antwort
+
+Die Probe muss bei der Herstellung **etwa <InlineMath math="1130\text{ MBq}" /> haben, und nach dem Spritzen bleibt ihre Aktivität zwischen <InlineMath math="30\text{ h}" /> und <InlineMath math="36\text{ h}" /> lang über <InlineMath math="1\text{ MBq}" />**.

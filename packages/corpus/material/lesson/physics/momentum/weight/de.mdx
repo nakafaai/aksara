@@ -1,0 +1,80 @@
+export const metadata = {
+  title: "Gewichtskraft und Normalkraft",
+  description:
+    "Unterscheide Masse und Gewichtskraft, rechne die Gewichtskraft auf Erde und Mond aus, bilde Kräftepaare und erkläre die Waage im Aufzug.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Kraft und Bewegung I",
+};
+
+## Masse ist nicht Gewicht
+
+Die **Masse** gibt an, wie viel Materie ein Körper enthält und wie stark er sich einer Beschleunigung widersetzt. Sie ist ein Skalar in Kilogramm und überall gleich. Die **Gewichtskraft** ist die Gravitationskraft, die ein Planet auf den Körper ausübt. Sie ist deshalb ein Vektor in Newton, der stets zum Mittelpunkt des Planeten zeigt.
+
+<BlockMath math="F_G = m \cdot g" />
+
+Der **Ortsfaktor** <InlineMath math="g" /> ist die Gewichtskraft pro Kilogramm. An der Erdoberfläche beträgt er etwa <InlineMath math="9{,}8\ \text{N/kg}" />, und viele Aufgaben runden auf <InlineMath math="10\ \text{N/kg}" />.
+
+Auf dem Mond ist <InlineMath math="g" /> nur etwa <InlineMath math="1{,}6\ \text{N/kg}" />. Eine Schülerin mit <InlineMath math="60\ \text{kg}" /> wiegt dort viel weniger, während sich ihre **Masse überhaupt nicht ändert**:
+
+<BlockMath math="F_{G,\text{Erde}} = 60 \cdot 10 = 600\ \text{N}, \qquad F_{G,\text{Mond}} = 60 \cdot 1{,}6 = 96\ \text{N}" />
+
+Eine Balkenwaage zeigt auf dem Mond weiterhin <InlineMath math="60\ \text{kg}" />, weil sie Massen vergleicht, die gleich stark angezogen werden. Ein **Federkraftmesser** oder eine Personenwaage misst eine Kraft, daher sinkt die Anzeige auf etwa ein Sechstel. Im Labor zeigt ein Kraftmesser mit einem <InlineMath math="100\ \text{g}" />-Stück etwa <InlineMath math="1\ \text{N}" />, ein praktischer Wert zum Abschätzen.
+
+## Wechselwirkungsprinzip
+
+Das **dritte newtonsche Gesetz** besagt: Übt Körper A eine Kraft auf Körper B aus, so übt B eine gleich große, entgegengesetzte Kraft auf A aus. Beide Kräfte greifen immer an **verschiedenen Körpern** an und heben sich deshalb nie gegenseitig auf.
+
+> Die Erde zieht dich mit deiner Gewichtskraft nach unten, und du ziehst die Erde mit derselben Kraft nach oben. Dieses Paar, nicht der Druck des Bodens, ist der Partner deiner Gewichtskraft im dritten Gesetz.
+
+Eine Rakete stößt Abgas nach hinten, und das Gas drückt die Rakete nach vorn. Ein Schwimmer drückt Wasser nach hinten, und das Wasser schiebt ihn voran. In jedem Fall sind beide Kräfte gleich groß, entgegengesetzt gerichtet und **von gleicher Art**.
+
+## Normalkraft des Bodens
+
+Stehst du auf dem Boden, drückt er dich mit der **Normalkraft** <InlineMath math="F_N" /> senkrecht zur Oberfläche nach oben. In Ruhe ist die resultierende Kraft auf dich null, also ist die Normalkraft so groß wie deine Gewichtskraft. Trotzdem bilden die beiden kein Paar im Sinne des dritten Gesetzes, denn beide wirken auf dich.
+
+Die Normalkraft ist nicht immer gleich der Gewichtskraft. Auf einer **schiefen Ebene** drückt nur ein Teil der Gewichtskraft senkrecht auf die Fläche, also ist die Normalkraft kleiner. Drückst du ein Buch mit der Hand auf den Tisch, ist die Normalkraft des Tisches sogar größer als die Gewichtskraft des Buches.
+
+## Waage im fahrenden Aufzug
+
+Eine Personenwaage zeigt die Normalkraft an, die sie selbst aufbringt, nicht die wahre Gewichtskraft. Im Aufzug ändert sich diese Kraft, sobald der Aufzug **beschleunigt**, denn die Waage muss neben dem Tragen auch die resultierende Kraft liefern.
+
+### Aufwärts beschleunigt
+
+Zeigt die Beschleunigung nach oben, drückt die Waage stärker als deine Gewichtskraft, und die Anzeige **steigt über** <InlineMath math="m \cdot g" />. Das passiert beim Anfahren nach oben und beim Abbremsen nach unten. Teste beide Fälle im Labor unten.
+
+<LiftScaleLab
+  title={<>Scheinbares Gewicht auf der Waage im Fahrstuhl</>}
+  description={
+    <>
+      Eine Schülerin mit <InlineMath math="60\ \text{kg}" /> steht auf einer
+      Fahrstuhlwaage mit Anzeige <InlineMath math="720\ \text{N}" /> bei{" "}
+      <InlineMath math="g = 10\ \text{m/s}^2" />.
+    </>
+  }
+  gravity={10}
+  labels={{
+    acceleration: <>Fahrstuhlbeschleunigung</>,
+    cases: {
+      downFaster: <>Abwärts, schneller</>,
+      downSlower: <>Abwärts, langsamer</>,
+      upFaster: <>Aufwärts, schneller</>,
+      upSlower: <>Aufwärts, langsamer</>,
+    },
+    motion: "Bewegung des Fahrstuhls",
+    reading: <>Waagenanzeige</>,
+    viewLabel: "Schülerin auf einer Waage in einem Fahrstuhl",
+  }}
+  mass={60}
+  reading={720}
+/>
+
+Zeigt die Waage einer <InlineMath math="60\ \text{kg}" />-Schülerin bei <InlineMath math="g = 10\ \text{m/s}^2" /> genau <InlineMath math="720\ \text{N}" />, wirkt eine resultierende Kraft von <InlineMath math="120\ \text{N}" /> nach oben, und der Aufzug beschleunigt mit <InlineMath math="2{,}0\ \text{m/s}^2" /> aufwärts.
+
+### Abwärts beschleunigt
+
+Zeigt die Beschleunigung nach unten, **sinkt die Anzeige** unter die wahre Gewichtskraft:
+
+<BlockMath math="F_N = m \cdot (g - a) = 60 \cdot (10 - 2{,}0) = 480\ \text{N}" />
+
+Risse das Seil und fiele der Aufzug frei mit <InlineMath math="a = g" />, zeigte die Waage null. Das ist das **Gefühl der Schwerelosigkeit** von Astronauten im Orbit, die durchaus eine Gewichtskraft haben, aber gemeinsam mit ihrem Raumschiff fallen.

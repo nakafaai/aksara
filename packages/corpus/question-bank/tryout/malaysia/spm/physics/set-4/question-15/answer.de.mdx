@@ -1,6 +1,20 @@
-# Die Wellenlänge bestimmen, dann auf die Größe des Details verkleinern
+# Gegeben
 
-Im Gewebe ist <InlineMath math="\lambda = v \div f = 1540 \div 2{,}0 \times 10^6 = 7{,}7 \times 10^{-4}" /> m, also <InlineMath math="0{,}77" /> mm, zu grob für eine Struktur von <InlineMath math="0{,}30" /> mm.
+Ein Ultraschallgerät sendet Pulse von <InlineMath math="2{,}0\text{ MHz}" /> in Körpergewebe, in dem sich Schall mit <InlineMath math="1540\text{ m s}^{-1}" /> ausbreitet. **Ein Scan zeigt Details nur bis etwa eine Wellenlänge**, und die Ärztin muss eine <InlineMath math="0{,}30\text{ mm}" /> breite Struktur in <InlineMath math="3{,}0\text{ cm}" /> Tiefe sehen. Bei <InlineMath math="2{,}0\text{ MHz}" /> halbiert sich die Intensität alle <InlineMath math="2{,}0\text{ cm}" />, und diese Halbwertsstrecke ist umgekehrt proportional zur Frequenz.
+
+# Gesucht
+
+Die jetzige Wellenlänge, die benötigte Frequenz und der Anteil der bei dieser Frequenz eingestrahlten Intensität, der von der Struktur zurückkommt.
+
+# Lösung
+
+Denk daran, eine Münze durch einen dicken Handschuh zu ertasten. **Ein grobes Tastwerkzeug erfasst keine feinen Details**, also brauchst du ein feineres, das sich aber schneller abnutzt. Ultraschall tauscht schärfere Details ebenso gegen ein schwächeres Echo.
+
+> Eine kürzere Wellenlänge zeigt feinere Details, doch die dafür nötige höhere Frequenz wird schneller absorbiert, auf dem Hinweg wie auf dem Rückweg.
+
+## Wellenlänge und nötige Frequenz
+
+Bei fester Geschwindigkeit **braucht eine kürzere Wellenlänge eine höhere Frequenz**. Das Flussdiagramm unten führt die Wellenlänge bis zur Größe des Details. Lies es von links nach rechts.
 
 <Mermaid
   title={<>Feinere Details brauchen eine kürzere Wellenlänge</>}
@@ -13,12 +27,31 @@ Im Gewebe ist <InlineMath math="\lambda = v \div f = 1540 \div 2{,}0 \times 10^6
   `}
 />
 
-Die Wellenlänge muss auf <InlineMath math="0{,}30" /> mm sinken, und bei fester Geschwindigkeit braucht das eine **höhere Frequenz**: <InlineMath math="f = 1540 \div 0{,}30 \times 10^{-3} = 5{,}1 \times 10^6" /> Hz, mindestens <InlineMath math="5{,}1" /> MHz.
+**Die jetzige Wellenlänge ist mehr als doppelt so groß wie die Struktur**, wie die Schritte unten zeigen:
 
-**Der Preis der höheren Frequenz**: Bei <InlineMath math="5{,}1" /> MHz schrumpft die Halbierungsstrecke auf <InlineMath math="2{,}0 \times 2{,}0 \div 5{,}1 = 0{,}78" /> cm. Das Echo läuft <InlineMath math="3{,}0" /> cm hin und <InlineMath math="3{,}0" /> cm zurück, <InlineMath math="6{,}0" /> cm, das sind <InlineMath math="7{,}7" /> Halbierungen: <InlineMath math="1 \div 2^{7{,}7} \approx 1 \div 210" />, etwa <InlineMath math="0{,}5\%" />.
+<BlockMath math="\begin{aligned}
+\lambda&=\tfrac{1540}{2{,}0\times10^6}=7{,}7\times10^{-4}\text{ m}\\
+f&=\tfrac{1540}{0{,}30\times10^{-3}}=5{,}1\times10^6\text{ Hz}
+\end{aligned}" />
 
-# Warum die anderen Antworten falsch sind
+## Der Preis der höheren Frequenz
 
-- <InlineMath math="0{,}17\text{ mm}" /> nimmt die Schallgeschwindigkeit in **Luft**, doch die Wellen laufen durch Gewebe.
-- Etwa <InlineMath math="7\%" /> zählt nur den Hinweg, doch das Echo muss durch dasselbe Gewebe auch **wieder heraus**.
-- Etwa <InlineMath math="12\%" /> behält die Halbierungsstrecke des <InlineMath math="2{,}0" />-MHz-Strahls, doch eine höhere Frequenz wird schneller geschwächt.
+Die Halbwertsstrecke schrumpft mit der Frequenz, und **das Echo durchquert die <InlineMath math="3{,}0\text{ cm}" /> zweimal**:
+
+<BlockMath math="\begin{aligned}
+d_{1/2}&=2{,}0\times\tfrac{2{,}0}{5{,}13}=0{,}78\text{ cm}\\
+n&=\tfrac{6{,}0}{0{,}78}=7{,}7\\
+\tfrac{I}{I_0}&=\left(\tfrac{1}{2}\right)^{7{,}7}\approx\tfrac{1}{210}
+\end{aligned}" />
+
+Das sind etwa <InlineMath math="0{,}5\%" />.
+
+## Antworten mit Fehlern
+
+- <InlineMath math="0{,}17\text{ mm}" /> nutzen die Schallgeschwindigkeit in Luft, doch **die Wellen laufen durch Gewebe**.
+- Etwa <InlineMath math="7\%" /> zählen nur den Hinweg, obwohl das Echo auch zurück muss.
+- Etwa <InlineMath math="12\%" /> behalten die Halbwertsstrecke des Strahls mit <InlineMath math="2{,}0\text{ MHz}" />, obwohl eine höhere Frequenz schneller absorbiert wird.
+
+# Antwort
+
+**Die Wellenlänge beträgt jetzt <InlineMath math="0{,}77\text{ mm}" />, die Ärztin braucht etwa <InlineMath math="5{,}1\text{ MHz}" />, und nur etwa <InlineMath math="0{,}5\%" /> der Intensität kommen zurück**.

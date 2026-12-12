@@ -1,29 +1,51 @@
-# Periksa alel tiap butir serbuk sari terhadap kedua alel pada tangkai putik
+# Diketahui
 
-Pemeriksaan berlaku **butir demi butir serbuk sari**. Sebutir dihentikan jika alel tunggalnya cocok dengan salah satu dari dua alel di tangkai putik. Tiap tumbuhan menghasilkan dua jenis serbuk sarinya dalam jumlah sama.
+Sebuah gen ketidakcocokan diri punya alel <InlineMath math="S_1" />, <InlineMath math="S_2" />, <InlineMath math="S_3" />, dan <InlineMath math="S_4" />, dan tiap butir serbuk sari membawa satu alel. **Tabung serbuk sari berhenti tumbuh di tangkai putik jika alelnya cocok dengan salah satu alel tumbuhan yang dihinggapinya**. Bunga tumbuhan <InlineMath math="S_1S_2" /> diserbuki dengan serbuk sari dari tiga tumbuhan berbeda.
+
+# Ditanyakan
+
+Pernyataan mana saja dari empat pernyataan tentang pertumbuhan tabung serbuk sari, penyerbukan sendiri, dan variasi pada tumbuhan ini yang benar.
+
+# Penyelesaian
+
+Pintu dengan dua gembok hanya terbuka untuk kunci yang **tidak cocok dengan kedua gembok**, jadi tiap kunci harus diuji sendiri-sendiri. Tiap butir serbuk sari membawa satu alel, dan tangkai putik memeriksanya terhadap kedua alelnya sendiri.
+
+> Uji butir demi butir serbuk sari, karena tumbuhan menghasilkan dua jenis serbuk sarinya dalam jumlah sama dan hanya butir yang alelnya tidak cocok dengan alel tangkai putik mana pun yang terus tumbuh.
+
+## Bagian serbuk sari yang lolos
+
+Hanya butir yang membawa <InlineMath math="S_3" /> tidak cocok dengan <InlineMath math="S_1" /> maupun <InlineMath math="S_2" />, jadi **tiap sumber meloloskan nol atau separuh serbuk sarinya**:
 
 <BlockMath math="S_1S_2: 0,\qquad S_1S_3: \tfrac{1}{2}\ (S_3),\qquad S_2S_3: \tfrac{1}{2}\ (S_3),\qquad \frac{0+\tfrac{1}{2}+\tfrac{1}{2}}{3}=\frac{1}{3}" />
+
+Grafik di bawah menunjukkan bagian tabung dari tiap sumber serbuk sari yang mencapai ovarium. Bandingkan ketiga batang.
 
 <Chart
   title={<>Tabung Serbuk Sari yang Mencapai Ovarium Tumbuhan Uji</>}
   bars="apart"
-  categories={["Serbuk sari sendiri", "Serbuk sari berbagi satu alel", "Serbuk sari tanpa alel sama"]}
+  categories={["Serbuk sari sendiri", "Serbuk sari S1S3", "Serbuk sari S2S3"]}
   series={[
-    { label: "Tabung mencapai ovarium", mark: "bar", values: [0, 50, 100] },
+    { label: "Tabung mencapai ovarium", mark: "bar", values: [0, 50, 50] },
   ]}
   valueLabel="Tabung mencapai ovarium (%)"
-  description={<>Pada tumbuhan <InlineMath math="S_1S_2" />, tidak ada tabung serbuk sari <InlineMath math="S_1S_2" /> yang mencapai ovarium, separuh tabung <InlineMath math="S_1S_3" /> mencapainya, dan semua tabung <InlineMath math="S_3S_4" /> mencapainya.</>}
+  description={<>Pada tumbuhan <InlineMath math="S_1S_2" />, tidak ada tabung serbuk sari <InlineMath math="S_1S_2" /> yang mencapai ovarium, sedangkan separuh tabung <InlineMath math="S_1S_3" /> dan separuh tabung <InlineMath math="S_2S_3" /> mencapainya.</>}
 />
 
-- I: tidak ada serbuk sari <InlineMath math="S_1S_2" /> yang lolos, separuh serbuk sari <InlineMath math="S_1S_3" /> dan separuh serbuk sari <InlineMath math="S_2S_3" /> lolos, karena hanya butir <InlineMath math="S_3" /> yang tidak cocok dengan alel mana pun. Rata-rata satu dari tiga butir lolos. Pernyataan I benar.
-- II: tumbuhan <InlineMath math="S_1S_3" /> menghasilkan serbuk sari <InlineMath math="S_1" /> dan <InlineMath math="S_3" /> dalam jumlah sama. Tabung <InlineMath math="S_1" /> berhenti karena <InlineMath math="S_1" /> cocok dengan tangkai putik, dan tabung <InlineMath math="S_3" /> terus tumbuh. Pernyataan II benar.
-- III: tiap butir serbuk sari dari tumbuhan itu sendiri membawa <InlineMath math="S_1" /> atau <InlineMath math="S_2" />, dan keduanya cocok dengan tangkai putik, jadi tidak ada tabung yang mencapai ovul dan **tidak ada biji yang terbentuk**. Pernyataan III salah.
-- IV: mencegah penyerbukan sendiri memaksa fertilisasi silang, jadi tiap biji menggabungkan alel dari dua tumbuhan berbeda. Pernyataan IV benar.
+**Separuh serbuk sari dari tiap tumbuhan pasangan lolos**, sedangkan serbuk sari tumbuhan itu sendiri tidak ada yang lolos, jadi rata-ratanya satu butir dari tiga.
 
-Jadi pernyataan I, II, dan IV benar.
+## Memeriksa tiap pernyataan
 
-# Mengapa pilihan lain salah
+- I benar, karena ketiga sumber meloloskan nol, separuh, dan separuh butirnya, yaitu sepertiga seluruhnya.
+- II benar, karena tabung <InlineMath math="S_1" /> dari tumbuhan <InlineMath math="S_1S_3" /> berhenti dan tabung <InlineMath math="S_3" /> terus tumbuh.
+- III salah, karena tiap butir dari tumbuhan itu sendiri membawa <InlineMath math="S_1" /> atau <InlineMath math="S_2" />, jadi **tidak ada tabung yang mencapai ovul dan tidak ada biji yang terbentuk**.
+- IV benar, karena mencegah pembuahan sendiri memaksa pembuahan silang, jadi tiap biji menggabungkan alel dari dua tumbuhan berbeda.
 
-- II dan IV saja menolak I, biasanya karena **menganggap ketiga sumber serbuk sari separuh cocok**, sehingga mendapat separuh.
-- I, II, dan III saja memberi biji pada tumbuhan yang diserbuki sendiri, **padahal semua tabungnya sendiri dihentikan**.
-- III dan IV saja menolak bagian sepertiga dan separuh serbuk sari <InlineMath math="S_1S_3" /> **yang lolos**.
+## Pilihan yang salah menghitung serbuk sari
+
+- II dan IV saja menolak I, sering setelah **menganggap ketiga sumber setengah cocok**, yang memberi separuh.
+- I, II, dan III saja memberi biji pada tumbuhan yang menyerbuk sendiri, padahal setiap tabungnya sendiri dihentikan.
+- III dan IV saja menolak bagian sepertiga dan separuh serbuk sari <InlineMath math="S_1S_3" /> yang lolos.
+
+# Jawaban
+
+Pernyataan yang benar adalah **I, II, dan IV**.

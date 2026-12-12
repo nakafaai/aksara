@@ -1,4 +1,18 @@
-# The sample space of triangles
+# Given
+
+Nine points <InlineMath math="(x,y)" /> with <InlineMath math="x,y\in\{0,1,2\}" /> are drawn on the coordinate plane, and three of them are chosen at random, with every set of three equally likely. **It is given that the three chosen points form a triangle**.
+
+# Asked
+
+The probability that <InlineMath math="(1,1)" /> is one of the vertices of the triangle.
+
+# Solution
+
+> The triangle condition removes the collinear sets of points, and that removal applies to both the numerator and the denominator. Go through the rows, the columns and the diagonals one at a time so that no collinear set slips past.
+
+First count the triangles as the new sample space. **Then count the triangles that use <InlineMath math="(1,1)" />** by removing the pairs that are collinear with it.
+
+## The sample space of triangles
 
 The words **given that they form a triangle** mean the sample space isn't every set of three points, only the sets that aren't collinear.
 
@@ -6,7 +20,7 @@ There are <InlineMath math="\binom93=84" /> ways to choose three of the nine poi
 
 <BlockMath math="\text{triangles}=84-8=76" />
 
-# Triangles that use the centre
+## Triangles that use the centre
 
 If <InlineMath math="(1,1)" /> is chosen, the other two points come from the remaining eight, in <InlineMath math="\binom82=28" /> ways. But some pairs are in line with <InlineMath math="(1,1)" />: one on the middle row, one on the middle column and one on each diagonal. So **<InlineMath math="4" /> pairs have to be thrown out**.
 
@@ -54,9 +68,17 @@ Draw the nine points and every line through <InlineMath math="(1,1)" /> that hol
   }}
 />
 
-So the probability is <InlineMath math="\tfrac{6}{19}" />.
+**The centre point lies on four collinear lines, more than any other point of the grid**. So it loses the most pairs, and its probability is a little below <InlineMath math="\tfrac13" />.
+
+## Traps with the sample space of triangles
+
+The wrong options come from **leaving collinear sets in the numerator or the denominator, or computing a different event**.
 
 - <InlineMath math="\tfrac13" /> doesn't remove collinear sets at all, <InlineMath math="\tfrac{28}{84}" />.
 - <InlineMath math="\tfrac{7}{19}" /> removes the collinear sets from the denominator but forgets the <InlineMath math="4" /> collinear pairs in the numerator, <InlineMath math="\tfrac{28}{76}" />.
 - <InlineMath math="\tfrac{13}{19}" /> is the opposite event: <InlineMath math="(1,1)" /> is **not** a vertex.
 - <InlineMath math="\tfrac{19}{21}" /> stops at the probability of getting a triangle, <InlineMath math="\tfrac{76}{84}" />.
+
+# Answer
+
+**The probability is <InlineMath math="\tfrac{6}{19}" />**. Of the <InlineMath math="76" /> possible triangles, <InlineMath math="24" /> have <InlineMath math="(1,1)" /> as a vertex.

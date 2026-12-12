@@ -1,10 +1,29 @@
-# What each switch position connects
+# Given
 
-People pass two gates one after the other more slowly than two gates side by side. Current does the same. **Series adds the resistances, and parallel gives less than either coil alone**. LOW has <InlineMath math="60+40=100\,\Omega" /> and <InlineMath math="P=240^2/100=576\text{ W}" />. MEDIUM uses the <InlineMath math="40\,\Omega" /> coil alone for <InlineMath math="1.44\text{ kW}" />, and HIGH has <InlineMath math="24\,\Omega" /> for <InlineMath math="2.4\text{ kW}" />.
+A <InlineMath math="240\text{ V}" /> heater has **coils of <InlineMath math="60\,\Omega" /> and <InlineMath math="40\,\Omega" />** and a **<InlineMath math="13\text{ A}" /> fuse** in its plug. LOW joins the coils in series, MEDIUM uses the <InlineMath math="40\,\Omega" /> coil alone, and HIGH joins them in parallel. Then the **<InlineMath math="40\,\Omega" /> coil burns through** and no longer conducts.
 
-# A burnt coil is a fallen bridge
+# Asked
 
-Nobody crosses a bridge that has fallen down. A burnt-through coil is the same for current. **Any position whose only path runs through the <InlineMath math="40\,\Omega" /> coil goes dead**. LOW has both coils in one line and MEDIUM has only the burnt one, so both give nothing. HIGH still has its <InlineMath math="60\,\Omega" /> branch, so the most the heater can give is <InlineMath math="240^2/60=960\text{ W}" />. The <InlineMath math="1.44\text{ kW}" /> of MEDIUM belonged to the coil that is gone.
+The power on LOW before the fault, the greatest power after the fault, the smallest resistance of a replacement coil that keeps HIGH from blowing the fuse, and the power on LOW with that replacement.
+
+# Solution
+
+Nobody crosses a bridge that has fallen down. A burnt-through coil does the same to current: **any path through it goes dead**, and only a path that avoids it can still heat.
+
+> From a fixed supply voltage the power grows as the total resistance falls, and the current changes every time the resistance does.
+
+## The power on LOW before the fault
+
+LOW puts the two coils **in series**, so their resistances add:
+
+<BlockMath math="\begin{aligned}
+R_L&=60+40=100\,\Omega\\
+P_L&=\frac{240^2}{100}=576\text{ W}
+\end{aligned}" />
+
+## The most power after the fault
+
+The flowchart below follows each switch position once the <InlineMath math="40\,\Omega" /> coil is gone, and then after the repair. Look for the positions that still have a complete path.
 
 <Mermaid
   title={<>What the switch can still do</>}
@@ -29,16 +48,32 @@ Nobody crosses a bridge that has fallen down. A burnt-through coil is the same f
   `}
 />
 
-# Choosing the new coil for the fuse
+LOW runs both coils in one line and MEDIUM uses only the burnt coil, so **both give nothing**. HIGH keeps its <InlineMath math="60\,\Omega" /> branch, and that branch alone sets the greatest power:
 
-A fuse is a guard that lets through at most <InlineMath math="13\text{ A}" />. **On HIGH the whole heater must have at least <InlineMath math="240/13=18.5\,\Omega" />, and that means the two coils side by side**. So <InlineMath math="\tfrac1R\le\tfrac1{18.5}-\tfrac1{60}" /> and <InlineMath math="R\ge26.7\,\Omega" />. Choosing <InlineMath math="18.5\,\Omega" /> treats the new coil as if it carried all <InlineMath math="13\text{ A}" /> alone, and the <InlineMath math="4\text{ A}" /> through the <InlineMath math="60\,\Omega" /> coil would then blow the fuse.
+<BlockMath math="P_{\max}=\frac{240^2}{60}=960\text{ W}" />
 
-# LOW comes back warmer
+## The smallest replacement coil
 
-Swap one slow gate in a row for a quicker one and the whole queue moves faster. **LOW now has <InlineMath math="60+26.7=86.7\,\Omega" />, less than before, so more current flows and <InlineMath math="P=240^2/86.7=665\text{ W}" />**, up from <InlineMath math="576\text{ W}" />. Keeping the old <InlineMath math="2.4\text{ A}" /> in <InlineMath math="I^2R" /> gives only <InlineMath math="499\text{ W}" />, but the current changes when the resistance does.
+On HIGH the fuse lets through **at most <InlineMath math="13\text{ A}" /> for both branches together**, and the <InlineMath math="60\,\Omega" /> branch already takes part of it:
 
 <BlockMath math="\begin{aligned}
-P_L&=\frac{240^2}{60+40}=576\text{ W},\qquad P_{\max}=\frac{240^2}{60}=960\text{ W}\\
-\frac1R&\le\frac{13}{240}-\frac1{60}=0.0375\ \Rightarrow\ R\ge26.7\,\Omega\\
-P_L'&=\frac{240^2}{60+26.7}=665\text{ W}
+I_{60}&=\frac{240}{60}=4.0\text{ A}\\
+I_R&\le13-4.0=9.0\text{ A}\\
+R&\ge\frac{240}{9.0}=26.7\,\Omega
 \end{aligned}" />
+
+## LOW with the new coil
+
+LOW now has a **smaller total resistance than before**, so more current flows and the power rises:
+
+<BlockMath math="P_L'=\frac{240^2}{60+26.7}=665\text{ W}" />
+
+## Answers that forget how the current changes
+
+- A greatest power of <InlineMath math="1.44\text{ kW}" /> is the MEDIUM power of the coil that **no longer conducts**.
+- A replacement of <InlineMath math="18.5\,\Omega" />, with the <InlineMath math="734\text{ W}" /> that follows from it, lets the new coil carry all <InlineMath math="13\text{ A}" /> and forgets the <InlineMath math="4.0\text{ A}" /> in the other coil.
+- A LOW power of <InlineMath math="499\text{ W}" /> keeps the old current of <InlineMath math="2.4\text{ A}" /> in <InlineMath math="I^2R" />, but the current rises when the resistance falls.
+
+# Answer
+
+LOW gave **<InlineMath math="576\text{ W}" /> before the fault, the heater gives at most <InlineMath math="960\text{ W}" /> after it, the new coil needs at least <InlineMath math="26.7\,\Omega" />, and LOW then gives <InlineMath math="665\text{ W}" />**.

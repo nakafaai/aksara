@@ -1,6 +1,29 @@
-# Add both stages, then divide by the useful power
+# Given
 
-**Heating**: <InlineMath math="1.5 \times 4200 \times 75 = 472\,500" /> J. **Boiling**: only the steam takes latent heat, <InlineMath math="0.15 \times 2.26 \times 10^6 = 339\,000" /> J. The water needs <InlineMath math="811\,500" /> J in all.
+The kettle is **rated <InlineMath math="2.0\text{ kW}" /> for a <InlineMath math="240\text{ V}" /> supply**. It heats <InlineMath math="1.5\text{ kg}" /> of water from <InlineMath math="25^\circ\text{C}" /> to <InlineMath math="100^\circ\text{C}" />, then boils it until <InlineMath math="0.15\text{ kg}" /> has turned to steam, and **only <InlineMath math="80\%" /> of the electrical energy reaches the water**. The specific heat capacity of water is <InlineMath math="4200\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" />, and its specific latent heat of vaporisation is <InlineMath math="2.26\times10^6\text{ J kg}^{-1}" />.
+
+# Asked
+
+How long the kettle is switched on at <InlineMath math="240\text{ V}" />, and how long the same job takes on a <InlineMath math="220\text{ V}" /> supply.
+
+# Solution
+
+Picture filling a bucket from a leaky hose. Only part of the flow reaches the bucket, so the job **takes longer than the tap's rating suggests**, and turning the tap down slows it even more.
+
+> Heating the water and boiling it are two separate energy stages that you add. A heating element keeps its resistance, so its power falls with the square of the voltage when the supply drops.
+
+## Energy the water needs
+
+Add the heat that raises the temperature to the latent heat that turns <InlineMath math="0.15\text{ kg}" /> into steam. Only the steam takes latent heat, **not the whole <InlineMath math="1.5\text{ kg}" />**, and the supply must provide more than the water keeps.
+
+<BlockMath math="\begin{aligned}
+Q_1 &= mc\Delta\theta = 1.5\times4200\times(100-25) = 472\,500\text{ J}\\
+Q_2 &= ml = 0.15\times2.26\times10^6 = 339\,000\text{ J}\\
+Q &= 472\,500+339\,000 = 811\,500\text{ J}\\
+E &= \frac{Q}{0.80} = \frac{811\,500}{0.80} = 1\,014\,375\text{ J}
+\end{aligned}" />
+
+The bar chart below compares each stage with the electrical energy drawn. Notice that the last bar stands above the water total, because a fifth of the energy is lost.
 
 <Chart
   title={<>Energy at Each Stage</>}
@@ -13,12 +36,34 @@
   description={<>Heating <InlineMath math="472.5\text{ kJ}" />, boiling <InlineMath math="339\text{ kJ}" />, water total <InlineMath math="811.5\text{ kJ}" />, electrical supply <InlineMath math="1014\text{ kJ}" />.</>}
 />
 
-Only <InlineMath math="80\%" /> of <InlineMath math="2000" /> W reaches the water, so the **useful power is <InlineMath math="1600" /> W**. Time: <InlineMath math="811\,500 \div 1600 = 507" /> s, about <InlineMath math="8.5" /> minutes.
+The supply must deliver **about <InlineMath math="1014\text{ kJ}" />**, even though the water keeps only <InlineMath math="811.5\text{ kJ}" />.
 
-**On a lower voltage**: the element keeps its resistance, <InlineMath math="R = 240^2 \div 2000 = 28.8\,\Omega" />, so on <InlineMath math="220" /> V it gives only <InlineMath math="220^2 \div 28.8 = 1681" /> W. The water still needs <InlineMath math="811.5 \div 0.80 = 1014" /> kJ of electrical energy, which takes <InlineMath math="1\,014\,000 \div 1681 = 604" /> s.
+## Time on the rated supply
 
-# Why the other options are wrong
+On <InlineMath math="240\text{ V}" /> the kettle draws its **rated <InlineMath math="2000\text{ W}" />**.
+
+<BlockMath math="t = \frac{E}{P} = \frac{1\,014\,375}{2000} = 507\text{ s}" />
+
+The kettle is on for about <InlineMath math="507\text{ s}" />, or **roughly eight and a half minutes**.
+
+## Time on the lower voltage
+
+The element keeps its resistance, so find <InlineMath math="R" /> from the rating, then the power on <InlineMath math="220\text{ V}" />.
+
+<BlockMath math="\begin{aligned}
+R &= \frac{V^2}{P} = \frac{240^2}{2000} = 28.8\ \Omega\\
+P' &= \frac{220^2}{28.8} = 1680.6\text{ W}\\
+t' &= \frac{1\,014\,375}{1680.6} = 604\text{ s}
+\end{aligned}" />
+
+A voltage about <InlineMath math="8\%" /> lower cuts the power by about <InlineMath math="16\%" />, so the job takes **almost a hundred seconds longer**.
+
+## Choices that misjudge the power
 
 - <InlineMath math="406\text{ s}" /> and <InlineMath math="483\text{ s}" /> forget that only <InlineMath math="80\%" /> of the energy **reaches the water**.
-- <InlineMath math="553\text{ s}" /> lowers the power in step with the voltage, but with a fixed resistance the power goes as the voltage squared.
-- An unchanged <InlineMath math="507\text{ s}" /> treats the <InlineMath math="2.0" /> kW rating as fixed, but it holds only on <InlineMath math="240" /> V.
+- <InlineMath math="507\text{ s}" /> and <InlineMath math="553\text{ s}" /> lower the power in step with the voltage, but with a fixed resistance the power goes as the voltage squared.
+- <InlineMath math="507\text{ s}" /> on both supplies treats the <InlineMath math="2.0\text{ kW}" /> rating as fixed, though it holds only on <InlineMath math="240\text{ V}" />.
+
+# Answer
+
+The kettle is switched on for **about <InlineMath math="507\text{ s}" />** on <InlineMath math="240\text{ V}" />, and the same job takes **about <InlineMath math="604\text{ s}" />** on <InlineMath math="220\text{ V}" />.

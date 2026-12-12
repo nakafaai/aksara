@@ -1,6 +1,26 @@
-# Erst das Sehfeld verkleinern, dann die Dichte bestimmen
+# Gegeben
 
-Gezählt wurde bei <InlineMath math="\times400" />, entscheidend ist also das Sehfeld bei <InlineMath math="\times400" />. Eine **viermal stärkere** Vergrößerung zeigt ein viermal schmaleres Feld: <InlineMath math="\frac{1.6}{4}=0.4\text{ mm}" /> Durchmesser.
+Bei einer Gesamtvergrößerung von <InlineMath math="\times100" /> hat das kreisförmige Sehfeld **einen Durchmesser von <InlineMath math="1{,}6\text{ mm}" />**. Bei <InlineMath math="\times400" /> **zählt der Schüler <InlineMath math="30" /> Spaltöffnungen in einem Sehfeld**. Die Kreisfläche ist so angegeben.
+
+<BlockMath math="A=\pi r^2" />
+
+# Gesucht
+
+Die Dichte der Spaltöffnungen auf der Blattunterseite, in Spaltöffnungen pro Quadratmillimeter.
+
+# Lösung
+
+Zoom auf dem Handy in ein Foto hinein, und du siehst weniger Häuser, weil **eine nähere Ansicht ein kleineres Stück** der Stadt zeigt. Ein Mikroskop macht es genauso, also ist das Feld, in dem gezählt wurde, viel kleiner als das Feld bei schwacher Vergrößerung.
+
+> Der Durchmesser des Sehfelds ist umgekehrt proportional zur Vergrößerung, also bestimmst du zuerst das Feld bei der Vergrößerung, bei der gezählt wurde, und erst dann eine Fläche.
+
+## Sehfeld bei der stärkeren Vergrößerung
+
+Die Vergrößerung steigt von <InlineMath math="\times100" /> auf <InlineMath math="\times400" />, also auf das Vierfache, und **das Feld wird viermal schmaler**.
+
+<BlockMath math="d_{400}=1{,}6\times\frac{100}{400}=0{,}40\text{ mm}" />
+
+Das Flussdiagramm unten verfolgt das Sehfeld von <InlineMath math="\times100" /> bis zur Dichte. Achte auf jeden Schritt, der das Feld verkleinert, bevor die Spaltöffnungen darauf verteilt werden.
 
 <Mermaid
   title={<>Von <InlineMath math="\times100" /> zur Dichte bei <InlineMath math="\times400" /></>}
@@ -8,12 +28,26 @@ Gezählt wurde bei <InlineMath math="\times400" />, entscheidend ist also das Se
   chart={"flowchart LR\n  A[×100: Durchmesser 1.6 mm] -->|×400 ist viermal stärker: ÷ 4| B[Durchmesser 0.4 mm]\n  B -->|÷ 2| C[Radius 0.2 mm]\n  C -->|π r²| D[Fläche ≈ 0.1257 mm²]\n  D -->|30 ÷ Fläche| E[≈ 239 pro mm²]"}
 />
 
-<BlockMath math="r=\frac{0.4}{2}=0.2\text{ mm},\qquad \text{Fläche}=\pi\times0.2^2\approx0.1257\text{ mm}^2,\qquad \text{Dichte}=\frac{30}{0.1257}\approx239\text{ pro mm}^2" />
+Jeder Schritt nach dem Wechsel der Vergrößerung nutzt **das kleinere Feld bei <InlineMath math="\times400" />**, in dem die <InlineMath math="30" /> Spaltöffnungen gezählt wurden.
 
-Die Blattunterseite trägt also etwa <InlineMath math="239" /> Spaltöffnungen pro <InlineMath math="\text{mm}^2" />.
+## Fläche des Sehfelds und Dichte
 
-# Warum die anderen Antworten falsch sind
+Halbiere den Durchmesser für den Radius, bestimme die Kreisfläche und **verteile dann die <InlineMath math="30" /> Spaltöffnungen auf diese Fläche**.
 
-- Etwa <InlineMath math="15" /> nimmt das Sehfeld bei <InlineMath math="\times100" />, doch **gezählt wurde bei** <InlineMath math="\times400" />.
-- Etwa <InlineMath math="60" /> nimmt den Durchmesser <InlineMath math="0.4\text{ mm}" /> als Radius.
-- <InlineMath math="750" /> lässt <InlineMath math="\pi" /> in der Fläche weg.
+<BlockMath math="\begin{aligned}
+r&=\frac{0{,}40}{2}=0{,}20\text{ mm}\\
+A&=\pi(0{,}20)^2=0{,}1257\text{ mm}^2\\
+\text{Dichte}&=\frac{30}{0{,}1257}=239\text{ pro mm}^2
+\end{aligned}" />
+
+Ein Feld von nur einem Bruchteil eines Quadratmillimeters enthält <InlineMath math="30" /> Spaltöffnungen, also **trägt jeder Quadratmillimeter über zweihundert**.
+
+## Fehler beim Sehfeld
+
+- Etwa <InlineMath math="15" /> nutzt das Feld bei <InlineMath math="\times100" />, doch **gezählt wurde bei <InlineMath math="\times400" />**.
+- Etwa <InlineMath math="60" /> nimmt den Durchmesser von <InlineMath math="0{,}40\text{ mm}" /> als Radius, also **ist die Fläche viermal zu groß**.
+- <InlineMath math="750" /> quadriert den Radius, **lässt aber <InlineMath math="\pi" /> weg**.
+
+# Antwort
+
+Die Blattunterseite trägt **etwa <InlineMath math="239" /> Spaltöffnungen pro Quadratmillimeter**.

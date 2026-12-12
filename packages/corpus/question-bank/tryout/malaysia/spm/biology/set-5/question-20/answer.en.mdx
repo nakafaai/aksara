@@ -1,6 +1,27 @@
-# Read each row in the right direction
+# Given
 
-A trial compares the treated group with the placebo group row by row. The order matters: a **larger** number of days means a **slower** recovery.
+**<InlineMath math="200" /> adults with a viral sore throat are split at random into two equal groups**, one taking an antibiotic for <InlineMath math="5" /> days and one an identical-looking placebo. Mean recovery takes <InlineMath math="6.1" /> days on the antibiotic and <InlineMath math="6.0" /> on the placebo. **Side effects affect <InlineMath math="18\%" /> against <InlineMath math="6\%" />**, and resistant throat bacteria two weeks later are found in <InlineMath math="40\%" /> against <InlineMath math="12\%" />.
+
+# Asked
+
+Which of the statements I to IV about the results of this antibiotic trial are correct.
+
+# Solution
+
+Weeding a lawn with a spray that kills only one kind of weed leaves the lawn full of the other kinds. **An antibiotic clears the susceptible bacteria and leaves the resistant ones room to spread**, and it does nothing at all against a virus.
+
+> A trial reads each row by comparing the treated group with the placebo group, remembering that more days means a slower recovery.
+
+## Reading each row against the placebo
+
+Subtract the placebo value from the antibiotic value, so **a positive difference means the antibiotic group did worse**.
+
+<BlockMath math="\begin{aligned}
+\text{recovery}&:\ 6.1-6.0=+0.1\text{ day}\\
+\text{side effects}&:\ 18\%-6\%=12\text{ in every }100
+\end{aligned}" />
+
+The chart below compares side effects and resistant bacteria in the two groups. Compare the gap between the bars in each pair.
 
 <Chart
   title={<>Outcomes of an Antibiotic Trial for Viral Sore Throat</>}
@@ -14,17 +35,21 @@ A trial compares the treated group with the placebo group row by row. The order 
   description={<>Side effects reach <InlineMath math="18\%" /> with the antibiotic and <InlineMath math="6\%" /> with the placebo. Resistant throat bacteria are found in <InlineMath math="40\%" /> against <InlineMath math="12\%" />.</>}
 />
 
-<BlockMath math="\text{recovery}: 6.1-6.0=+0.1\text{ day},\qquad \text{side effects}: 18\%-6\%=12\text{ in every }100" />
+The antibiotic triples both side effects and resistant bacteria, while **recovery is no faster**, because antibiotics act on bacteria and this infection is viral.
 
-- I: the antibiotic group took <InlineMath math="6.1" /> days and the placebo group <InlineMath math="6.0" />, so the antibiotic did not shorten recovery at all. That fits, because antibiotics act on bacteria and the infection is viral. Statement I is wrong.
-- II: <InlineMath math="18" /> of every <InlineMath math="100" /> on the antibiotic had side effects against <InlineMath math="6" /> on the placebo, so about <InlineMath math="12" /> in every <InlineMath math="100" /> had side effects caused by the drug. Statement II is correct.
-- III: a few throat bacteria were already resistant. The antibiotic removed their susceptible neighbours, so the resistant ones multiplied, from <InlineMath math="12\%" /> to <InlineMath math="40\%" /> of patients. Statement III is correct.
-- IV: mutations arise at random, whether or not an antibiotic is present. The antibiotic only **selects** the resistant bacteria that already exist. Statement IV is wrong.
+## Judging each statement
 
-So statements II and III are correct.
+- I is wrong. Recovery took <InlineMath math="6.1" /> days against <InlineMath math="6.0" />, so the antibiotic **did not shorten recovery at all**.
+- II is correct. <InlineMath math="18" /> against <InlineMath math="6" /> in every <InlineMath math="100" /> means **about <InlineMath math="12" /> extra patients with side effects**.
+- III is correct. The antibiotic killed susceptible bacteria, so **the resistant ones that were already present multiplied**.
+- IV is wrong. Mutations arise at random, and the antibiotic only **selects the resistant bacteria that already exist**.
 
-# Why the other options are wrong
+## Where the trial is misread
 
 - I, II and III only reads <InlineMath math="6.1" /> against <InlineMath math="6.0" /> backwards, **as if more days meant faster recovery**.
 - III and IV only rejects II and lets the drug **cause the mutations it selects**.
 - I and II only makes the slip in I and **rejects the selection that explains the rise to <InlineMath math="40\%" />**.
+
+# Answer
+
+Statements **II and III are correct**, because the antibiotic adds about <InlineMath math="12" /> cases of side effects in every <InlineMath math="100" /> and selects resistant bacteria without speeding recovery from a viral infection.

@@ -1,6 +1,30 @@
-# Die Verzögerungen jeder Person addieren, Funk und Schall, dann vergleichen
+# Gegeben
 
-Die Wellenlänge ist <InlineMath math="3{,}0 \times 10^8 \div 98{,}0 \times 10^6 = 3{,}06" /> m. Die Sprecherin hört den Ton, nachdem der Schall <InlineMath math="10" /> m durchquert hat: <InlineMath math="10 \div 340 = 29{,}4" /> ms.
+- In dem Moment, in dem das Zeitzeichen gesendet wird, spielt der Studiolautsprecher es einer Sprecherin vor, die <InlineMath math="10\text{ m}" /> entfernt steht.
+- Die Hörerin ist <InlineMath math="30\text{ km}" /> vom Sender entfernt und hört das Zeitzeichen aus einem Radio <InlineMath math="2{,}0\text{ m}" /> von ihrem Ohr.
+- Funkwellen breiten sich mit <InlineMath math="3{,}0\times10^8\text{ m s}^{-1}" /> aus, **Schall nur mit <InlineMath math="340\text{ m s}^{-1}" />**.
+
+# Gesucht
+
+Wer das Zeitzeichen zuerst hört und um etwa wie viel, und wie weit vom Lautsprecher die Sprecherin stehen müsste, um es im selben Moment wie die Hörerin zu hören.
+
+# Lösung
+
+Eine Textnachricht erreicht eine Freundin am anderen Ende der Stadt fast sofort, ein Ruf quer durch eine Halle braucht dagegen einen spürbaren Moment. Hier spielt die Funkwelle die Textnachricht und der Schall in der Luft den Ruf, also **zählen Meter Luft mehr** als Kilometer Funkweg.
+
+> Die Verzögerung jeder Person ist die Summe der Laufzeiten auf ihrem eigenen Weg. Funkwellen durchqueren Kilometer in Mikrosekunden, Schall braucht für jeweils ein paar Meter Millisekunden.
+
+## Verzögerung für jede Person
+
+Teile jede Strecke durch ihre Geschwindigkeit. Die Sprecherin hat nur einen Schallweg, die Hörerin einen Funkweg und danach einen kurzen Schallweg.
+
+<BlockMath math="\begin{aligned}
+t_{\text{Sprecherin}} &= \frac{10}{340}=29{,}4\times10^{-3}\text{ s}=29{,}4\text{ ms}\\
+t_{\text{Funk}} &= \frac{30\,000}{3{,}0\times10^8}=1{,}0\times10^{-4}\text{ s}=0{,}10\text{ ms}\\
+t_{\text{Hörerin}} &= 0{,}10+\frac{2{,}0}{340}\times10^3=0{,}10+5{,}88=5{,}98\text{ ms}
+\end{aligned}" />
+
+Das Diagramm stellt die beiden Gesamtverzögerungen nebeneinander. Vergleiche den hohen Balken der Sprecherin mit dem kurzen Balken der Hörerin.
 
 <Chart
   title={<>Funk ist schnell, Schall ist langsam</>}
@@ -13,12 +37,26 @@ Die Wellenlänge ist <InlineMath math="3{,}0 \times 10^8 \div 98{,}0 \times 10^6
   description={<>Die Sprecherin wartet, bis der Schall zehn Meter Luft durchquert, die ferne Hörerin wartet eine Zehntelmillisekunde auf die Funkwelle und dann nur zwei Meter Schallweg.</>}
 />
 
-Die Hörerin wartet <InlineMath math="30\,000 \div 3{,}0 \times 10^8 = 0{,}10" /> ms auf die Funkwelle, dann <InlineMath math="2{,}0 \div 340 = 5{,}9" /> ms auf den Schall, zusammen <InlineMath math="6{,}0" /> ms. Sie hört ihn **zuerst**, etwa <InlineMath math="23" /> ms früher, obwohl sie dreißig Kilometer entfernt ist.
+Die Hörerin hört das Zeitzeichen **zuerst**, obwohl sie dreißig Kilometer entfernt ist.
 
-**Gleichzeitig hören**: Die Gesamtverzögerung der Hörerin ist <InlineMath math="6{,}0" /> ms, in dieser Zeit legt Schall <InlineMath math="340 \times 6{,}0 \times 10^{-3} = 2{,}0" /> m zurück, die Sprecherin müsste also etwa <InlineMath math="2{,}0" /> m vom Lautsprecher stehen, **so nah wie die Hörerin an ihrem Radio**.
+<BlockMath math="\Delta t = 29{,}4-5{,}98=23{,}4\text{ ms}" />
 
-# Warum die anderen Antworten falsch sind
+Die Frequenz von <InlineMath math="98{,}0\text{ MHz}" /> ändert keine der beiden Verzögerungen, weil alle Funkwellen gleich schnell sind.
 
-- Die Sprecherin zuerst zählt nur die **Funkverzögerung** und vergisst den Schall im Studio.
-- Etwa <InlineMath math="7{,}8\text{ m}" /> ist, wie viel **näher** die Sprecherin rücken muss, nicht ihr Abstand zum Lautsprecher.
-- Etwa <InlineMath math="29\text{ ms}" /> übersieht die <InlineMath math="2{,}0" /> m **Luft zwischen Radio und Hörerin**.
+## Abstand für gleichzeitiges Hören
+
+Die Sprecherin muss das Zeitzeichen nach denselben <InlineMath math="5{,}98\text{ ms}" /> hören. In dieser Zeit legt Schall **nur etwa zwei Meter** zurück.
+
+<BlockMath math="d = 340\times5{,}98\times10^{-3}=2{,}03\text{ m}" />
+
+Das sind etwa <InlineMath math="2{,}0\text{ m}" />, fast genau so nah, wie die Hörerin an ihrem Radio sitzt.
+
+## Antworten mit fehlendem Teilweg
+
+- Die Sprecherin zuerst um etwa <InlineMath math="0{,}1\text{ ms}" /> mit <InlineMath math="0{,}03\text{ m}" /> zählt nur die **Funkverzögerung** und behandelt beide Schallwege als sofort.
+- Etwa <InlineMath math="29\text{ ms}" /> mit <InlineMath math="0{,}03\text{ m}" /> übersieht die <InlineMath math="2{,}0\text{ m}" /> **Luft zwischen Radio und Hörerin**.
+- Etwa <InlineMath math="7{,}8\text{ m}" /> ist ungefähr, wie viel **näher** die Sprecherin rücken muss, nicht ihr Abstand zum Lautsprecher.
+
+# Antwort
+
+Die **Hörerin hört das Zeitzeichen zuerst, etwa <InlineMath math="23\text{ ms}" /> früher**, und die Sprecherin müsste **etwa <InlineMath math="2{,}0\text{ m}" /> vom Lautsprecher** entfernt stehen, um es im selben Moment zu hören.

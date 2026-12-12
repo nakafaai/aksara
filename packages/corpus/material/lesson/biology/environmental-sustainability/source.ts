@@ -11,23 +11,23 @@ const lesson: LessonModule = {
     id: "kelestarian-lingkungan",
     ms: "kelestarian-alam-sekitar",
   },
-  sections: ["pollution-conservation"],
+  sections: ["deforestation", "pollution", "conservation", "green-technology"],
   slug: "environmental-sustainability",
   translations: {
     de: {
-      description: "Miss Verschmutzung und vergleiche Wege zum Naturschutz.",
+      description: "Abholzung, Verschmutzung, Naturschutz und grüne Technik.",
       title: "Ökologische Nachhaltigkeit",
     },
     en: {
-      description: "Measure pollution and compare ways to protect nature.",
+      description: "Deforestation, pollution, conservation and green tech.",
       title: "Environmental Sustainability",
     },
     id: {
-      description: "Ukur pencemaran dan bandingkan cara melindungi alam.",
+      description: "Hutan, pencemaran, konservasi, dan teknologi hijau.",
       title: "Kelestarian Lingkungan",
     },
     ms: {
-      description: "Ukur pencemaran dan bandingkan cara melindungi alam.",
+      description: "Hutan, pencemaran, pemuliharaan dan teknologi hijau.",
       title: "Kelestarian Alam Sekitar",
     },
   },

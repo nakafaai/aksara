@@ -1,6 +1,36 @@
-# Subtract the dead air from every breath
+# Given
 
-Total air per minute is the same for both people: <InlineMath math="500\times12=250\times24=6000\text{ cm}^3" />. But the <InlineMath math="150\text{ cm}^3" /> that stays in the airways is lost **in every breath**, so it must be subtracted per breath before multiplying by the number of breaths.
+In every breath **the last <InlineMath math="150\text{ cm}^3" /> of inhaled air stays in the nose, trachea and bronchi**, where no gaseous exchange happens, and never reaches the alveoli. Person P takes in <InlineMath math="500\text{ cm}^3" /> per breath at <InlineMath math="12" /> breaths per minute. Person Q takes in <InlineMath math="250\text{ cm}^3" /> per breath at <InlineMath math="24" /> breaths per minute.
+
+# Asked
+
+Which person delivers more fresh air to the alveoli per minute, and by how much.
+
+# Solution
+
+A delivery van that pays a fixed toll on every trip loses more money when it makes many small trips than when it makes a few large ones. **The airways charge a fixed toll of <InlineMath math="150\text{ cm}^3" /> on every breath**, so the number of breaths matters as much as the total air.
+
+> Subtract the dead air from each breath first, then multiply by the number of breaths. Comparing only the total air per minute hides the loss in the airways.
+
+## Total air per minute
+
+Both people move **the same total volume of air** each minute.
+
+<BlockMath math="\begin{aligned}
+\text{P}&: 500 \times 12 = 6000\text{ cm}^3\\
+\text{Q}&: 250 \times 24 = 6000\text{ cm}^3
+\end{aligned}" />
+
+## Fresh air reaching the alveoli
+
+Take <InlineMath math="150\text{ cm}^3" /> away **from every breath** before multiplying by the number of breaths.
+
+<BlockMath math="\begin{aligned}
+\text{P}&:\ (500-150)\times12=350\times12=4200\text{ cm}^3\text{ per minute}\\
+\text{Q}&:\ (250-150)\times24=100\times24=2400\text{ cm}^3\text{ per minute}
+\end{aligned}" />
+
+The chart splits each minute's <InlineMath math="6000\text{ cm}^3" /> into air that reaches the alveoli and air that stays in the airways.
 
 <Chart
   title={<>Where Each Minute's <InlineMath math="6000\text{ cm}^3" /> of Air Goes</>}
@@ -11,18 +41,23 @@ Total air per minute is the same for both people: <InlineMath math="500\times12=
     { label: "Stays in the airways", mark: "bar", values: [1800, 3600] },
   ]}
   valueLabel="Air per minute (cm³)"
-  description={<>Of <InlineMath math="6000" /> cubic centimetres per minute, P sends <InlineMath math="4200" /> to the alveoli and leaves 1800 in the airways. Q sends <InlineMath math="2400" /> and leaves <InlineMath math="3600" />.</>}
+  description={<>Of <InlineMath math="6000" /> cubic centimetres per minute, P sends <InlineMath math="4200" /> to the alveoli and leaves <InlineMath math="1800" /> in the airways. Q sends <InlineMath math="2400" /> and leaves <InlineMath math="3600" />.</>}
 />
 
-<BlockMath math="\begin{aligned}
-\text{P}&:\ (500-150)\times12=350\times12=4200\text{ cm}^3\text{ per minute}\\
-\text{Q}&:\ (250-150)\times24=100\times24=2400\text{ cm}^3\text{ per minute}
-\end{aligned}" />
+P sends far more of the same total to the alveoli, because **Q pays the airway loss twice as often**.
 
-<InlineMath math="4200-2400=1800" />, so P delivers <InlineMath math="1800\text{ cm}^3" /> more fresh air to the alveoli per minute. Fast, shallow breathing wastes more air in the airways because the loss is paid twice as often.
+## The difference between the two people
 
-# Why the other options are wrong
+Subtract the two volumes of fresh air to find **how much more P delivers**.
+
+<BlockMath math="4200 - 2400 = 1800\text{ cm}^3\text{ per minute}" />
+
+## Answers that skip the dead air or misplace it
 
 - "Neither" **compares only the total air per minute** and forgets the <InlineMath math="150\text{ cm}^3" /> lost in every breath.
-- Q by <InlineMath math="1800\text{ cm}^3" /> has the right difference but the wrong person. The faster breather loses more to the airways.
-- P by <InlineMath math="3600\text{ cm}^3" /> subtracts the dead air for Q but not for P, comparing <InlineMath math="6000" /> with <InlineMath math="2400" />.
+- Q by <InlineMath math="1800\text{ cm}^3" /> has the right difference but **the wrong person**, since the faster breather loses more to the airways.
+- P by <InlineMath math="3600\text{ cm}^3" /> **subtracts the dead air for Q only** and compares <InlineMath math="6000" /> with <InlineMath math="2400" />.
+
+# Answer
+
+**P delivers <InlineMath math="1800\text{ cm}^3" /> more fresh air** to the alveoli per minute than Q.

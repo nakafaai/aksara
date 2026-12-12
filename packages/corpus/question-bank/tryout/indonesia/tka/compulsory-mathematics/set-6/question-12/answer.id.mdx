@@ -1,6 +1,22 @@
-# Apa yang dituntut setiap tampak
+# Diketahui
 
-Soal ini meminta banyak kubus **paling sedikit**, jadi kamu mencari susunan yang memenuhi ketiga tampak dengan kubus sehemat mungkin. Setiap tampak memberi syarat sendiri:
+Kubus satuan ditumpuk tegak di atas alas berpetak <InlineMath math="3\times3" />, dengan baris depan, tengah, belakang dan kolom kiri, tengah, kanan. **Tampak atas menunjukkan tujuh petak terisi dan dua petak kosong, yaitu belakang-kiri dan depan-tengah**.
+
+Tampak depan memberi tumpukan tertinggi setiap kolom, yaitu kiri <InlineMath math="3" />, tengah <InlineMath math="2" />, dan kanan <InlineMath math="3" />. Tampak samping memberi tumpukan tertinggi setiap baris, yaitu depan <InlineMath math="3" />, tengah <InlineMath math="3" />, dan belakang <InlineMath math="2" />.
+
+# Ditanyakan
+
+Banyak kubus paling sedikit yang mungkin pada tumpukan itu.
+
+# Penyelesaian
+
+> Pada soal tampak, satu tumpukan tinggi bisa sekaligus memenuhi syarat kolom dan syarat baris. Untuk jumlah paling sedikit, pasangkan syarat-syarat tertinggi pada petak yang sama, lalu isi petak lain dengan satu kubus saja.
+
+Tulis dulu syarat dari setiap tampak. **Lalu tempatkan tumpukan tinggi di petak yang memenuhi syarat kolom dan baris sekaligus**, dan pastikan susunan itu tidak bisa lebih hemat.
+
+## Apa yang dituntut setiap tampak
+
+Kamu mencari susunan yang memenuhi ketiga tampak dengan kubus **sehemat mungkin**. Setiap tampak memberi syarat sendiri:
 
 - Tampak atas: tujuh petak bertanda ■ harus berisi paling sedikit satu kubus, dan dua petak bertanda □ kosong.
 - Tampak depan: di kolom kiri harus ada tumpukan setinggi <InlineMath math="3" />, di kolom tengah setinggi <InlineMath math="2" />, dan di kolom kanan setinggi <InlineMath math="3" />.
@@ -8,9 +24,11 @@ Soal ini meminta banyak kubus **paling sedikit**, jadi kamu mencari susunan yang
 
 Selain itu, tinggi sebuah tumpukan tidak boleh melebihi tampak kolomnya maupun tampak barisnya.
 
-# Satu tumpukan untuk dua syarat
+## Satu tumpukan untuk dua syarat
 
-Triknya, **satu tumpukan tinggi bisa memenuhi syarat kolom dan syarat baris sekaligus**. Tumpukan setinggi <InlineMath math="3" /> di petak depan-kanan memenuhi kolom kanan dan baris depan. Tumpukan setinggi <InlineMath math="3" /> di petak tengah-kiri memenuhi kolom kiri dan baris tengah. Tumpukan setinggi <InlineMath math="2" /> di petak belakang-tengah memenuhi kolom tengah dan baris belakang. Petak bertanda ■ lainnya cukup diisi satu kubus.
+Triknya, **satu tumpukan tinggi bisa memenuhi syarat kolom dan syarat baris sekaligus**.
+
+Tumpukan setinggi <InlineMath math="3" /> di petak depan-kanan memenuhi kolom kanan dan baris depan. Tumpukan setinggi <InlineMath math="3" /> di petak tengah-kiri memenuhi kolom kiri dan baris tengah. Tumpukan setinggi <InlineMath math="2" /> di petak belakang-tengah memenuhi kolom tengah dan baris belakang. Petak bertanda ■ lainnya cukup diisi satu kubus.
 
 | Baris | Kiri | Tengah | Kanan |
 | :---: | :---: | :---: | :---: |
@@ -63,13 +81,23 @@ Tulis tinggi setiap tumpukan pada denah tampak atas. **Tiga petak berwarna jawab
   }}
 />
 
+Jumlahkan tinggi semua tumpukan pada denah itu:
+
 <BlockMath math="3+3+2+1+1+1+1=12" />
 
-Lebih hemat dari ini tidak mungkin. Ketiga tumpukan tinggi itu wajib ada, dan tidak ada petak lain yang bisa memenuhi dua syarat setinggi itu sekaligus, karena petak depan-tengah dan belakang-kiri kosong. Sisa empat petak bertanda ■ masing-masing butuh paling sedikit satu kubus.
+Lebih hemat dari ini tidak mungkin. Ada empat syarat setinggi <InlineMath math="3" />, yaitu kolom kiri, kolom kanan, baris depan, dan baris tengah, sedangkan satu tumpukan hanya berada di satu kolom dan satu baris. **Jadi paling sedikit dibutuhkan dua tumpukan setinggi <InlineMath math="3" />**.
 
-Jadi, banyak kubus paling sedikit adalah <InlineMath math="12" />.
+Kolom tengah dan baris belakang hanya mengizinkan tinggi <InlineMath math="2" />, jadi kedua tumpukan <InlineMath math="3" /> tidak bisa berada di sana. Syarat kedua garis itu butuh paling sedikit satu tumpukan setinggi <InlineMath math="2" /> lagi, dan sisa empat petak bertanda ■ masing-masing butuh satu kubus.
+
+## Jebakan membaca tampak dan menghitung tumpukan
+
+Pilihan yang salah muncul kalau **satu tampak diabaikan, satu tumpukan dihitung dua kali, atau yang dicari justru susunan paling banyak**.
 
 - <InlineMath math="8" /> mengabaikan tampak atas, sehingga empat petak bertanda ■ dianggap boleh kosong.
 - <InlineMath math="16" /> menjumlahkan angka tampak depan dan tampak samping, seolah tidak ada tumpukan yang dipakai dua kali.
 - <InlineMath math="18" /> adalah banyak kubus **paling banyak**, yaitu setiap tumpukan setinggi yang diizinkan tampak kolom dan barisnya.
 - <InlineMath math="21" /> menganggap ketujuh petak bertanda ■ berisi tumpukan setinggi <InlineMath math="3" />.
+
+# Jawaban
+
+**Banyak kubus paling sedikit adalah <InlineMath math="12" />**. Dua tumpukan setinggi <InlineMath math="3" /> dan satu tumpukan setinggi <InlineMath math="2" /> memenuhi semua syarat tampak depan dan samping, dan empat petak terisi lainnya cukup berisi satu kubus.

@@ -1,0 +1,84 @@
+export const metadata = {
+  title: "Efek Compton dan Sinar X",
+  description:
+    "Berikan momentum pada foton, hitung pergeseran Compton untuk sinar X yang terhambur, dan jelaskan cara tabung sinar X menghasilkan spektrum dan panjang gelombang minimum.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Fisika Kuantum",
+};
+
+## Foton Membawa Momentum
+
+Foton tidak bermassa, tetapi membawa **momentum**. Momentumnya bergantung pada panjang gelombang:
+
+<BlockMath math="p = \frac{h}{\lambda}" />
+
+Satu foton cahaya tampak membawa momentum yang sangat kecil, sekitar <InlineMath math="10^{-27}\text{ kg m/s}" />. Foton dalam jumlah besar tetap mendorong secara terukur, dan **layar surya** pada wahana antariksa memakai tekanan cahaya matahari untuk mempercepat perlahan tanpa bahan bakar. Cahaya yang memantul dari cermin memberi dorongan dua kali lebih besar daripada cahaya yang diserap. Tekanan radiasi yang sama ikut mendorong ekor komet menjauhi Matahari.
+
+## Efek Compton
+
+Pada tahun <InlineMath math="1923" />, Arthur Compton menembakkan sinar X ke balok grafit dan mengukur sinar yang terhambur. Sinar hamburan memiliki **panjang gelombang lebih panjang** daripada sinar datang, dan perubahannya bertambah seiring sudut hamburan.
+
+Model gelombang tidak dapat menjelaskan pergeseran itu, dan Compton menerima Hadiah Nobel pada tahun <InlineMath math="1927" /> untuk penjelasan partikelnya. Hasil ini menjadi bukti kuat bahwa foton benar-benar berperilaku seperti partikel.
+
+### Foton Menumbuk Elektron
+
+Compton memperlakukan setiap foton sinar X sebagai partikel yang menumbuk elektron bebas, seperti dua bola biliar. Elektron terpental dan mengambil sebagian energi serta momentum, sehingga foton hamburan memiliki **energi lebih kecil** dan panjang gelombang lebih panjang:
+
+<BlockMath math="\Delta\lambda = \frac{h}{m_e c}\left(1 - \cos\theta\right)" />
+
+Tetapan <InlineMath math="h/m_e c" /> bernilai <InlineMath math="2{,}43\text{ pm}" />, yang disebut panjang gelombang Compton elektron.
+
+### Pergeseran dan Sudut
+
+Grafik di bawah menunjukkan pergeseran untuk setiap sudut hamburan. Geser penanda untuk membandingkan sudut kecil dan besar.
+
+<MathVisual
+  title={<>Pergeseran Compton terhadap Sudut Hamburan</>}
+  description={
+    <>
+      Pergeseran panjang gelombang dalam pikometer untuk foton sinar X yang
+      dihamburkan elektron bebas dengan sudut <InlineMath math="\theta" /> dalam
+      derajat.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 185 }, y: { min: 0, max: 5.3 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 0, max: 180, value: 90, step: 5, label: "a" },
+    ],
+    objects: [
+      { id: "shift", kind: "function", appearance: "primary", formula: "2.43*(1 - cos(x*pi/180))", domain: { min: 0, max: 180 } },
+      { id: "now", kind: "marker", x: "a", y: "2.43*(1 - cos(a*pi/180))", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "compton", formula: "2.43*(1 - cos(a*pi/180))" },
+    ],
+  }}
+  labels={{
+    a: <>Sudut hamburan <InlineMath math="\theta" /> dalam derajat</>,
+    compton: <>Pergeseran panjang gelombang dalam pm</>,
+  }}
+/>
+
+Pada <InlineMath math="90^\circ" />, pergeserannya <InlineMath math="2{,}43\text{ pm}" />, dan pada <InlineMath math="180^\circ" /> mencapai **nilai maksimum** <InlineMath math="4{,}86\text{ pm}" />. Pergeseran ini hanya terasa untuk sinar X dan sinar gamma, yang panjang gelombangnya hanya beberapa pikometer.
+
+> Efek Compton menunjukkan bahwa foton berperilaku seperti partikel yang membawa energi sekaligus momentum.
+
+## Menghasilkan Sinar X
+
+**Tabung sinar X** mempercepat elektron dengan tegangan tinggi dan menembakkannya ke target logam seperti tungsten. Saat elektron diperlambat mendadak di dalam target, elektron memancarkan sinar X dengan **spektrum kontinu**. Elektron yang menendang keluar elektron bagian dalam atom target juga menghasilkan garis karakteristik yang tajam.
+
+Sekitar sembilan puluh sembilan persen energi elektron berubah menjadi panas, sehingga target harus didinginkan dan sering dibuat berputar. Panjang gelombang terpendek berasal dari elektron yang memberikan seluruh energi kinetiknya kepada satu foton:
+
+<BlockMath math="\lambda_{\text{min}} = \frac{hc}{eV}" />
+
+Tabung bertegangan <InlineMath math="25\text{ kV}" /> menghasilkan panjang gelombang minimum sekitar <InlineMath math="50\text{ pm}" />. Menaikkan tegangan memperpendeknya lagi dan membuat sinar X lebih tembus. Tabung di rumah sakit biasanya bekerja pada puluhan sampai lebih dari seratus kilovolt.
+
+## Memakai Sinar X dengan Aman
+
+Wilhelm Röntgen menemukan sinar X pada tahun <InlineMath math="1895" />, dan dalam beberapa bulan dokter sudah memakainya untuk menemukan peluru dan tulang patah. Kini bandara juga memakai pemindai sinar X untuk memeriksa isi tas tanpa membukanya.
+
+Sinar X mudah menembus jaringan lunak tetapi diserap tulang, sehingga menghasilkan citra bayangan rangka. **Pemindai CT** menggabungkan banyak citra menjadi irisan, dan ahli kristalografi memakai difraksi sinar X untuk memetakan atom dalam kristal dan protein. Sinar X mengionkan sel, sehingga radiografer menjaga dosis tetap rendah dan berdiri di balik pelindung timbal.

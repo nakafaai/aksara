@@ -1,0 +1,104 @@
+export const metadata = {
+  title: "Daya Paduan dan Pecutan",
+  description:
+    "Guna Hukum Gerakan Newton Kedua pada kereta dan kotak, ambil kira geseran dalam daya paduan, dan cari tegangan tali yang menyambung dua bongkah yang ditarik.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Daya dan Gerakan I",
+};
+
+## Daya Tidak Seimbang
+
+Hukum pertama menerangkan apa yang berlaku apabila daya seimbang. **Hukum Gerakan Newton Kedua** membincangkan keadaan sebaliknya: daya yang tidak seimbang mengubah halaju, dan **pecutan** yang terhasil berkadar terus dengan daya paduan serta berkadar songsang dengan jisim.
+
+<BlockMath math="F = ma" />
+
+Di sini <InlineMath math="F" /> ialah daya paduan dalam newton, <InlineMath math="m" /> ialah jisim dalam kilogram, dan <InlineMath math="a" /> ialah pecutan dalam <InlineMath math="\text{m s}^{-2}" />. Persamaan ini juga mentakrifkan unitnya: **satu newton** ialah daya yang memberikan jisim <InlineMath math="1\text{ kg}" /> pecutan <InlineMath math="1\text{ m s}^{-2}" />.
+
+Daya dan pecutan kedua-duanya **kuantiti vektor**, dan pecutan sentiasa searah dengan daya paduan. Daya yang bertentangan dengan arah gerakan menghasilkan nyahpecutan. Sebagai contoh, daya paduan <InlineMath math="12\text{ N}" /> pada objek <InlineMath math="3.0\text{ kg}" /> menghasilkan pecutan <InlineMath math="4.0\text{ m s}^{-2}" />.
+
+## Kesan Jisim Objek
+
+Bagi daya yang tetap, jisim dua kali ganda menjadikan pecutan separuh. Garis di bawah memplot pecutan melawan daya, peluncur menetapkan jisim, dan penanda mengikuti pecutan yang dihasilkan oleh daya <InlineMath math="6\text{ N}" />.
+
+<MathVisual
+  title={<>Pecutan Melawan Daya Paduan</>}
+  description={
+    <>
+      Garis <InlineMath math="a = F/m" /> dengan daya <InlineMath math="F" />{" "}
+      dalam N dan pecutan dalam <InlineMath math="\text{m s}^{-2}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10.5 }, y: { min: 0, max: 10.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "m", min: 1, max: 5, value: 2, step: 0.5, label: "m" },
+    ],
+    objects: [
+      { id: "line", kind: "function", appearance: "primary", formula: "x/m", domain: { min: 0, max: 10 } },
+      { id: "sample", kind: "marker", x: "6", y: "6/m", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "acceleration", formula: "6/m" },
+    ],
+  }}
+  labels={{
+    m: <>Jisim <InlineMath math="m" /> dalam kg</>,
+    acceleration: <>Pecutan pada <InlineMath math="F = 6\text{ N}" /></>,
+  }}
+/>
+
+Objek yang lebih berat memberikan **garis yang lebih landai**, kerana ia memerlukan daya lebih besar untuk pecutan yang sama. Idea yang sama digunakan untuk menentukan daya enjin kereta. Memecutkan kereta <InlineMath math="1500\text{ kg}" /> dari pegun hingga <InlineMath math="20\text{ m s}^{-1}" /> dalam <InlineMath math="8.0\text{ s}" /> memerlukan daya paduan ini:
+
+<BlockMath math="a = \frac{20 - 0}{8.0} = 2.5\text{ m s}^{-2}, \qquad F = 1500 \times 2.5 = 3750\text{ N}" />
+
+## Geseran Menentang Gerakan
+
+**Daya geseran** bertindak sepanjang permukaan sentuhan dan sentiasa menentang gelongsoran atau kecenderungan untuk menggelongsor. Geseran menukar sebahagian tenaga kinetik kepada haba, sebab itu brek dan tayar menjadi panas. Geseran berguna untuk berjalan dan membrek, tetapi membazirkan tenaga dalam mesin, jadi jurutera menggunakan pelincir dan galas.
+
+Apabila kamu menolak kotak <InlineMath math="5.0\text{ kg}" /> dengan daya <InlineMath math="30\text{ N}" /> melawan geseran <InlineMath math="10\text{ N}" />, hanya **perbezaannya** yang memecutkan kotak:
+
+<BlockMath math="a = \frac{30 - 10}{5.0} = 4.0\text{ m s}^{-2}" />
+
+Sebelum kotak bergerak, **geseran statik** meningkat mengikut tolakanmu sehingga suatu had. Sebaik sahaja kotak menggelongsor, geseran kinetik yang sedikit lebih kecil mengambil alih, sebab itu kotak berat lebih mudah dikekalkan bergerak berbanding dimulakan.
+
+> Sentiasa cari daya paduan dahulu. Daya tolakan tolak geseran, bukan daya tolakan sahaja, yang dimasukkan ke dalam hukum kedua.
+
+## Objek yang Disambung Tali
+
+Banyak soalan menyambung dua objek dengan tali ringan, contohnya kereta yang menunda treler atau barisan troli. Tali yang tegang membuatkan kedua-dua objek bergerak bersama, jadi kedua-duanya **berkongsi satu pecutan**. Kaedahnya menggunakan hukum kedua dua kali, sekali untuk seluruh sistem dan sekali untuk satu objek. Urutan ini penting, kerana tegangan tali belum diketahui sehingga pecutan sistem ditemui.
+
+### Seluruh Sistem Dahulu
+
+Anggap kedua-dua bongkah sebagai satu objek. Tarikan tali ialah daya dalaman yang saling membatalkan, jadi **jumlah jisim** dan daya luar sahaja yang menentukan pecutan sistem.
+
+### Asingkan Satu Bongkah
+
+Seterusnya, lukis daya pada satu bongkah sahaja. Kini tali bertindak sebagai daya luar bagi bongkah itu, dan hukum kedua untuk bongkah ini memberikan **tegangan tali**. Cuba kedua-dua langkah ini dengan makmal di bawah.
+
+<ConnectedBlocksLab
+  title={<>Dua Bongkah Ditarik Bersama pada Satu Tali</>}
+  description={
+    <>
+      Bongkah depan <InlineMath math="2.0\text{ kg}" /> ditarik{" "}
+      <InlineMath math="24\text{ N}" /> sambil mengheret bongkah belakang{" "}
+      <InlineMath math="6.0\text{ kg}" /> yang mengalami geseran{" "}
+      <InlineMath math="4.0\text{ N}" />.
+    </>
+  }
+  back={6}
+  friction={4}
+  front={2}
+  labels={{
+    acceleration: <>Pecutan sistem</>,
+    pull: <>Tarikan pada bongkah depan</>,
+    pullName: "Tarikan pada bongkah depan",
+    tension: <>Tegangan tali</>,
+    viewLabel: "Dua bongkah disambung tali ringan di atas lantai",
+  }}
+  pull={24}
+/>
+
+Dengan tarikan <InlineMath math="24\text{ N}" />, geseran <InlineMath math="4.0\text{ N}" /> dan jumlah jisim <InlineMath math="8.0\text{ kg}" />, sistem memecut pada <InlineMath math="2.5\text{ m s}^{-2}" />. Bongkah belakang memerlukan daya paduan <InlineMath math="15\text{ N}" /> ditambah <InlineMath math="4.0\text{ N}" /> untuk mengatasi geseran, jadi **tegangan talinya** <InlineMath math="19\text{ N}" />.

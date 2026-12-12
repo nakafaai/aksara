@@ -1,8 +1,28 @@
-# Daya pada tegangan yang lebih rendah
+# Diketahui
 
-**Rating itu menetapkan hambatan, bukan daya**. Dengan <InlineMath math="R" /> tetap, daya sebanding dengan kuadrat tegangan.
+Elemen pemanas **bertanda <InlineMath math="240\text{ V}" /> dan <InlineMath math="2{,}0\text{ kW}" /> dipakai pada sumber <InlineMath math="220\text{ V}" />**, dan hambatannya tetap. Elemen itu memanaskan <InlineMath math="1{,}5\text{ kg}" /> air dari <InlineMath math="25^\circ\text{C}" /> sampai <InlineMath math="100^\circ\text{C}" />, dan **hanya <InlineMath math="90\%" /> kalornya yang masuk ke air**. Kalor jenis air <InlineMath math="4200\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" />.
 
-<BlockMath math="P=2000\times\left(\frac{220}{240}\right)^2=1681\text{ W},\qquad P_{\text{air}}=0{,}90\times1681=1513\text{ W}" />
+# Ditanyakan
+
+Lama waktu yang dibutuhkan elemen untuk memanaskan air itu.
+
+# Penyelesaian
+
+Senter dengan baterai yang lemah menyala jauh lebih redup, bukan sedikit saja. **Bohlamnya tetap bohlam yang sama**, jadi hambatannya tetap, dan tegangan yang lebih kecil mendorong arus yang lebih kecil melewatinya. Daya turun karena keduanya, dan elemen pemanas pada sumber <InlineMath math="220\text{ V}" /> berperilaku sama.
+
+> Nilai label menetapkan hambatan, bukan daya. Pada tegangan lain, daya mengikuti <InlineMath math="V^2/R" />, jadi penurunan tegangan yang kecil membuat daya turun lebih besar.
+
+## Daya pada tegangan yang lebih rendah
+
+Cari **hambatan dari nilai label**, lalu pakai hambatan itu pada <InlineMath math="220\text{ V}" /> dan ambil <InlineMath math="90\%" /> yang sampai ke air:
+
+<BlockMath math="\begin{aligned}
+R&=\frac{V^2}{P}=\frac{240^2}{2000}=28{,}8\,\Omega\\
+P&=\frac{220^2}{28{,}8}=1681\text{ W}\\
+P_{\text{air}}&=0{,}90\times1681=1513\text{ W}
+\end{aligned}" />
+
+Grafik di bawah menelusuri daya dari nilai label sampai ke air. Bandingkan batang terakhir dengan batang pertama untuk melihat seberapa kurang kalor yang diterima air tiap detik.
 
 <Chart
   title={<>Daya elemen pemanas</>}
@@ -15,12 +35,23 @@
   valueLabel="Daya (W)"
 />
 
-# Waktu untuk memanaskan air
+Air hanya menerima sekitar <InlineMath math="1513\text{ W}" />, kira-kira tiga perempat dari label <InlineMath math="2000\text{ W}" />. **Tegangan yang lebih rendah dan kalor yang hilang bersama-sama** memperpanjang waktu pemanasan jauh melebihi perkiraan dari label.
 
-<BlockMath math="t=\frac{1{,}5\times4200\times75}{1513}=312\text{ s}=5{,}2\text{ menit}" />
+## Waktu untuk memanaskan air
 
-# Kenapa pilihan lain salah
+Air membutuhkan kalor <InlineMath math="Q=mc\Delta T" />, dan **daya yang berguna memasoknya dengan laju tetap**:
 
-- <InlineMath math="4{,}4\text{ menit}" /> **memakai rating <InlineMath math="2{,}0\text{ kW}" /> pada tegangan yang lebih rendah**.
+<BlockMath math="\begin{aligned}
+Q&=1{,}5\times4200\times75=472\,500\text{ J}\\
+t&=\frac{Q}{P_{\text{air}}}=\frac{472\,500}{1513}=312\text{ s}\approx5{,}2\text{ menit}
+\end{aligned}" />
+
+## Jalan pintas yang memperpendek waktu
+
+- <InlineMath math="4{,}4\text{ menit}" /> **tetap memakai label <InlineMath math="2{,}0\text{ kW}" />** walaupun tegangannya lebih rendah.
 - <InlineMath math="4{,}8\text{ menit}" /> menskalakan daya dengan tegangan, bukan dengan kuadratnya.
-- <InlineMath math="4{,}2\text{ menit}" /> membagi daya dengan <InlineMath math="0{,}90" />, bukan mengalikannya, seolah kerugian menambah kalor.
+- <InlineMath math="4{,}2\text{ menit}" /> membagi daya dengan <InlineMath math="0{,}90" />, bukan mengalikannya, seolah kalor yang hilang malah menambah kalor.
+
+# Jawaban
+
+Elemen itu membutuhkan waktu sekitar **<InlineMath math="5{,}2" /> menit** untuk memanaskan air dari <InlineMath math="25^\circ\text{C}" /> sampai <InlineMath math="100^\circ\text{C}" />.

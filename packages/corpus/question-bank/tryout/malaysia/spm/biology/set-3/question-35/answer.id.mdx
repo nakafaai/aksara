@@ -1,6 +1,23 @@
-# Pakai tiap antibiotik untuk menjawab satu pertanyaan
+# Diketahui
 
-Cawan ampisilin bertanya, **apakah bakteri ini punya plasmid**? Cawan tetrasiklin bertanya, **apakah gen tetrasiklin masih utuh**? Gen insulin merusak gen itu, jadi plasmid rekombinan gagal pada uji kedua.
+- Plasmid membawa gen **resistansi ampisilin** dan **resistansi tetrasiklin**.
+- Gen insulin disisipkan ke tengah gen resistansi tetrasiklin, lalu gen itu tidak berfungsi lagi.
+- Bakteri yang tidak resistan terhadap kedua antibiotik mengambil plasmid, dan <InlineMath math="120" /> koloni tumbuh pada ampisilin.
+- Setelah disalin ke cawan tetrasiklin pada posisi yang sama, <InlineMath math="90" /> koloni tumbuh.
+
+# Ditanyakan
+
+Berapa koloni yang memuat plasmid dengan gen insulin, dan cara mengenalinya.
+
+# Penyelesaian
+
+Petugas keamanan yang mula-mula memeriksa tiket lalu memeriksa apakah tiket itu sobek menyaring orang dalam dua langkah. Dua cawan ini juga begitu, karena ampisilin menanyakan **apakah bakteri punya plasmid** dan tetrasiklin menanyakan **apakah gen tetrasiklin masih utuh**.
+
+> Gen penanda yang dirusak oleh gen sisipan memungkinkan ilmuwan memilih bakteri rekombinan. Bakteri yang kehilangan resistansi penanda itulah yang mengambil gen baru.
+
+## Menyaring koloni
+
+Diagram ini mengikuti koloni melewati kedua cawan.
 
 <Mermaid
   title={<>Membedakan Bakteri Rekombinan</>}
@@ -8,11 +25,15 @@ Cawan ampisilin bertanya, **apakah bakteri ini punya plasmid**? Cawan tetrasikli
   chart={"flowchart LR\n  A[120 koloni tumbuh di ampisilin: semuanya punya plasmid] --> B[90 juga tumbuh di tetrasiklin: tetR utuh, tanpa gen insulin]\n  A --> C[30 tidak tumbuh di tetrasiklin: tetR rusak oleh gen insulin]"}
 />
 
-- Bakteri tanpa plasmid mati di ampisilin, jadi semua <InlineMath math="120" /> koloni memiliki plasmid.
-- Plasmid yang tertutup lagi tanpa gen insulin tetap punya gen tetrasiklin yang berfungsi, jadi <InlineMath math="90" /> koloninya juga tumbuh di tetrasiklin.
-- Plasmid rekombinan punya gen tetrasiklin yang rusak, jadi koloninya tumbuh di ampisilin tetapi tidak di tetrasiklin.
+Setiap koloni pada ampisilin punya plasmid, dan koloni yang **gagal tumbuh pada tetrasiklin** membawa gen insulin.
+
+## Menghitung koloni rekombinan
+
+Kurangi semua koloni pada ampisilin dengan koloni yang masih resistan terhadap tetrasiklin.
 
 <BlockMath math="120-90=30" />
+
+Grafik ini menampilkan ketiga jumlah berdampingan.
 
 <Chart
   title={<>Koloni di Tiap Cawan</>}
@@ -25,10 +46,14 @@ Cawan ampisilin bertanya, **apakah bakteri ini punya plasmid**? Cawan tetrasikli
   description={<><InlineMath math="120" /> koloni tumbuh di ampisilin dan <InlineMath math="90" /> di antaranya juga tumbuh di tetrasiklin, sehingga tersisa <InlineMath math="30" /> koloni rekombinan.</>}
 />
 
-Jadi <InlineMath math="30" /> koloni membawa gen insulin, dan merekalah yang tumbuh di ampisilin tetapi tidak di tetrasiklin.
+**Tiga puluh koloni** tumbuh pada ampisilin tetapi tidak pada tetrasiklin, jadi koloni itu membawa plasmid rekombinan.
 
-# Mengapa pilihan lain salah
+## Pilihan yang salah membaca cawan
 
-- <InlineMath math="90" /> koloni yang tumbuh di kedua cawan punya **gen tetrasiklin yang utuh**, jadi plasmidnya tanpa gen insulin.
-- <InlineMath math="120" /> koloni menghitung semua bakteri yang menerima plasmid apa pun, **rekombinan atau bukan**.
-- <InlineMath math="30" /> koloni yang tumbuh di tetrasiklin tetapi tidak di ampisilin mustahil ada di sini, **karena hanya koloni yang tumbuh di ampisilin yang disalin**.
+- <InlineMath math="90" /> koloni yang tumbuh di kedua cawan masih punya **gen tetrasiklin yang utuh**, jadi membawa plasmid tanpa gen insulin.
+- <InlineMath math="120" /> koloni menghitung semua bakteri yang mengambil plasmid apa pun, **rekombinan atau bukan**.
+- <InlineMath math="30" /> koloni yang tumbuh pada tetrasiklin tetapi tidak pada ampisilin tidak mungkin ada di sini, karena **hanya koloni yang tumbuh pada ampisilin yang disalin**.
+
+# Jawaban
+
+Gen insulin ada di **<InlineMath math="30" /> koloni**, yang dikenali karena tumbuh pada ampisilin tetapi tidak pada tetrasiklin.

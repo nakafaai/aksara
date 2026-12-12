@@ -1,6 +1,28 @@
-# Erst die Höchstgeschwindigkeit prüfen, dann das Treffen
+# Gegeben
 
-Ohne Grenze gäbe <InlineMath math="t^2 = 12t" /> den Wert <InlineMath math="t = 12" /> s, doch dann führe Auto A schon <InlineMath math="24" /> m/s. Es **erreicht seine Grenze** nach <InlineMath math="20 \div 2{,}0 = 10" /> s nach <InlineMath math="\tfrac{1}{2} \times 2{,}0 \times 10^2 = 100" /> m, während Auto B bei <InlineMath math="120" /> m ist.
+Auto B fährt mit konstanten <InlineMath math="12\text{ m s}^{-1}" /> an einem stehenden Auto A vorbei. In diesem Moment fährt Auto A mit der konstanten Beschleunigung <InlineMath math="2{,}0\text{ m s}^{-2}" /> hinterher, doch **seine Geschwindigkeit ist auf <InlineMath math="20\text{ m s}^{-1}" /> begrenzt**, die es nach Erreichen beibehält. Danach soll Auto A <InlineMath math="150\text{ m}" /> weiter zum Stehen kommen.
+
+# Gesucht
+
+Wann und wo Auto A mit Auto B gleichzieht und welche konstante Verzögerung Auto A genau <InlineMath math="150\text{ m}" /> weiter anhält.
+
+# Lösung
+
+Denk daran, auf einem Radweg mit Tempolimit einen Freund einzuholen. Anfangs trittst du kräftig, doch ab dem Limit **schließt du die Lücke nur noch mit der Differenz der Geschwindigkeiten**. Wer das Limit übersieht, glaubt sich zu früh gleichauf.
+
+> Prüfe, ob der Verfolger seine Höchstgeschwindigkeit vor dem Treffpunkt erreicht, denn danach schließt sich die Lücke gleichmäßig.
+
+## Das Tempolimit erreichen
+
+Ohne Limit würde Auto A nach <InlineMath math="12\text{ s}" /> aufholen, dann schon mit <InlineMath math="24\text{ m s}^{-1}" />. **Das Limit ist früher erreicht**:
+
+<BlockMath math="\begin{aligned}
+t_1&=\tfrac{20}{2{,}0}=10\text{ s}\\
+s_A&=\tfrac{1}{2}\times2{,}0\times10^2=100\text{ m}\\
+s_B&=12\times10=120\text{ m}
+\end{aligned}" />
+
+Das Diagramm unten zeigt den Abstand jedes Autos vom Start. Vergleich die beiden Linien bei <InlineMath math="12\text{ s}" /> und bei <InlineMath math="14\text{ s}" />.
 
 <Chart
   title={<>Abstand jedes Autos vom Start</>}
@@ -13,12 +35,30 @@ Ohne Grenze gäbe <InlineMath math="t^2 = 12t" /> den Wert <InlineMath math="t =
   description={<>Auto A steigt bis <InlineMath math="10\text{ s}" /> gekrümmt an, dann geradlinig mit <InlineMath math="20\text{ m s}^{-1}" />. Bei <InlineMath math="12\text{ s}" /> liegt es noch zurück, bei <InlineMath math="14\text{ s}" /> vorn. Zeit in Sekunden.</>}
 />
 
-Danach holt Auto A <InlineMath math="20 - 12 = 8" /> m/s auf, die Lücke von <InlineMath math="20" /> m schließt sich in <InlineMath math="2{,}5" /> s. Gleichauf sind sie nach <InlineMath math="12{,}5" /> s, bei <InlineMath math="12 \times 12{,}5 = 150" /> m.
+**Auto A liegt bei <InlineMath math="12\text{ s}" /> noch zurück** und bei <InlineMath math="14\text{ s}" /> schon vorn, also liegt das Treffen dazwischen.
 
-**Danach bremsen**: Auto A ist mit seinen begrenzten <InlineMath math="20" /> m/s gleichauf, nicht mit <InlineMath math="24" />. Anhalten auf <InlineMath math="150" /> m braucht <InlineMath math="a = 20^2 \div (2 \times 150) = 1{,}3\text{ m s}^{-2}" />.
+## Die Lücke schließen
 
-# Warum die anderen Antworten falsch sind
+Nach dem Limit gewinnt Auto A <InlineMath math="8\text{ m s}^{-1}" /> auf Auto B, und **die Lücke von <InlineMath math="20\text{ m}" /> schließt sich** so:
 
-- <InlineMath math="12{,}0\text{ s}" /> und <InlineMath math="1{,}9\text{ m s}^{-2}" /> lassen Auto A über seine **Höchstgeschwindigkeit** hinaus auf <InlineMath math="24" /> m/s beschleunigen.
-- <InlineMath math="2{,}7\text{ m s}^{-2}" /> lässt die <InlineMath math="2" /> in <InlineMath math="v^2 = 2as" /> weg.
-- <InlineMath math="10{,}0\text{ s}" /> ist der Moment, in dem Auto A seine Höchstgeschwindigkeit erreicht, noch <InlineMath math="20" /> m zurück.
+<BlockMath math="\begin{aligned}
+t_2&=\tfrac{120-100}{20-12}=2{,}5\text{ s}\\
+t&=10+2{,}5=12{,}5\text{ s}\\
+s&=12\times12{,}5=150\text{ m}
+\end{aligned}" />
+
+## Bremsen bis zum Stillstand
+
+Auto A zieht mit seiner begrenzten Geschwindigkeit gleich, **also mit <InlineMath math="20\text{ m s}^{-1}" /> statt <InlineMath math="24\text{ m s}^{-1}" />**:
+
+<BlockMath math="a=\dfrac{v^2}{2s}=\dfrac{20^2}{2\times150}=1{,}3\text{ m s}^{-2}" />
+
+## Antworten mit Fehlern
+
+- <InlineMath math="12{,}0\text{ s}" /> und <InlineMath math="1{,}9\text{ m s}^{-2}" /> lassen Auto A über das Limit hinaus beschleunigen, doch **ab <InlineMath math="20\text{ m s}^{-1}" /> wird es nicht schneller**.
+- <InlineMath math="2{,}7\text{ m s}^{-2}" /> lassen die <InlineMath math="2" /> in <InlineMath math="v^2=2as" /> weg, obwohl der Bremsweg sie braucht.
+- <InlineMath math="10{,}0\text{ s}" /> sind der Moment, in dem Auto A das Limit erreicht, obwohl es dann noch <InlineMath math="20\text{ m}" /> zurückliegt.
+
+# Antwort
+
+**Auto A zieht nach <InlineMath math="12{,}5\text{ s}" /> bei <InlineMath math="150\text{ m}" /> gleich, und eine Verzögerung von <InlineMath math="1{,}3\text{ m s}^{-2}" /> hält es <InlineMath math="150\text{ m}" /> weiter an**.

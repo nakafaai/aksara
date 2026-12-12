@@ -1,6 +1,26 @@
-# Take out the decay first, then the dilution gives the volume
+# Given
 
-In <InlineMath math="15" /> hours, one half-life, the whole dose has fallen to <InlineMath math="4000" /> counts per second, **wherever it is**. Spread through the blood it gives <InlineMath math="0.80" /> per cubic centimetre, so the blood fills <InlineMath math="4000 \div 0.80 = 5000" /> cubic centimetres, <InlineMath math="5.0" /> litres.
+A <InlineMath math="1.0\text{ cm}^3" /> dose of sodium-24, half-life <InlineMath math="15" /> hours, gives <InlineMath math="8000" /> counts per second. It is injected and spreads evenly through a patient's blood. **Exactly <InlineMath math="15" /> hours later**, a <InlineMath math="1.0\text{ cm}^3" /> blood sample gives <InlineMath math="0.80" /> counts per second, with background removed.
+
+# Asked
+
+The volume of the patient's blood, and the volume the same readings would give if one tenth of the sodium had left the blood by the time of the sample.
+
+# Solution
+
+Stir a spoon of syrup into a jug of water. If you know how much syrup went in, **the sweetness of one sip tells you the size of the jug**. Here the tracer is the syrup, and it also fades as it decays.
+
+> Correct the dose for decay first, and then the dilution of what remains gives the volume.
+
+## The dose after one half life
+
+In <InlineMath math="15" /> hours **the whole dose halves**, wherever it has spread:
+
+<BlockMath math="C_{15}=\tfrac{8000}{2}=4000\text{ counts per second}" />
+
+## The volume of blood
+
+Each cubic centimetre of blood holds **an equal share of that count**. The flowchart below joins the decayed dose with one sample to give the volume. Read it from left to right.
 
 <Mermaid
   title={<>Decay and Dilution Together</>}
@@ -14,12 +34,25 @@ In <InlineMath math="15" /> hours, one half-life, the whole dose has fallen to <
   `}
 />
 
-Thirty hours later is two more half-lives, so a sample then gives a quarter as much: <InlineMath math="0.80 \div 4 = 0.20" /> counts per second.
+**The whole dose spreads through five thousand cubic centimetres**:
 
-**If some sodium had left**: only <InlineMath math="0.90 \times 4000 = 3600" /> counts per second would be spread through the blood, so the same <InlineMath math="0.80" /> per cubic centimetre would mean <InlineMath math="3600 \div 0.80 = 4500" /> cubic centimetres, <InlineMath math="4.5" /> litres. Ignoring the leak **overstates** the volume.
+<BlockMath math="V=\tfrac{4000}{0.80}=5000\text{ cm}^3=5.0\text{ L}" />
 
-# Why the other options are wrong
+## The volume with the leak
 
-- <InlineMath math="10\text{ L}" /> compares the dose before it decayed with the blood after, ignoring the **half-life** that passed.
-- <InlineMath math="2.5\text{ L}" /> lets the dose decay **twice** in the fifteen hours.
-- <InlineMath math="5.5\text{ L}" /> adds a tenth, but losing tracer leaves **less** to spread through the same readings.
+If a tenth has left, **less tracer is spread through the blood**:
+
+<BlockMath math="\begin{aligned}
+C&=0.90\times4000=3600\text{ counts per second}\\
+V&=\tfrac{3600}{0.80}=4500\text{ cm}^3=4.5\text{ L}
+\end{aligned}" />
+
+## Answers that slip
+
+- <InlineMath math="10\text{ L}" /> compares the dose before it decayed with the blood after, though **one half-life passed in between**.
+- <InlineMath math="2.5\text{ L}" /> lets the dose decay twice in the fifteen hours, though fifteen hours is one half-life.
+- <InlineMath math="5.5\text{ L}" /> adds a tenth, though losing tracer leaves less to spread through the same reading.
+
+# Answer
+
+**The patient has about <InlineMath math="5.0\text{ L}" /> of blood, or about <InlineMath math="4.5\text{ L}" /> if a tenth of the sodium had left**.

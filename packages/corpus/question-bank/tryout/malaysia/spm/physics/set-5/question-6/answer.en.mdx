@@ -1,29 +1,86 @@
-# Free the trailer to find the tension, then let the rope's limit set the acceleration
+# Given
 
-For the trailer alone, <InlineMath math="T - 200 = 800 \times 1.5" />, so <InlineMath math="T = 1400" /> N. The rope must also **beat the trailer's resistance**.
+- A <InlineMath math="1200\text{ kg}" /> car tows an <InlineMath math="800\text{ kg}" /> trailer with a rope that **breaks above <InlineMath math="2000\text{ N}" />** of tension.
+- The resistance is <InlineMath math="200\text{ N}" /> on the trailer and <InlineMath math="300\text{ N}" /> on the car, also on the slope.
+- The slope has <InlineMath math="\sin\theta=0.050" />, and <InlineMath math="g=10\text{ N kg}^{-1}" />.
+- The rope snaps while the pair moves up the slope at <InlineMath math="6.0\text{ m s}^{-1}" />.
+
+# Asked
+
+The greatest acceleration up the slope that the rope allows, and how long after the snap the trailer rolls back past the snap point.
+
+# Solution
+
+Pull a loaded wagon up a ramp with a string, and the string fights both the **slope and the friction**. Let go, and the wagon coasts up a little, stops, then rolls back more slowly than it climbed, because friction now works against the roll.
+
+> Resistance always opposes the motion. When the trailer turns round on the slope, the resistance turns round with it, while the weight component keeps pointing down the slope.
+
+## Three stages of the trailer
+
+The flowchart follows the trailer from the taut rope to the snap and back down. Watch which way the <InlineMath math="200\text{ N}" /> resistance points in each stage.
 
 <Mermaid
-  title={<>The Rope Pulls Only the Trailer</>}
-  description={<>The rope must accelerate the trailer and beat its resistance. The car’s engine must do that and more for both vehicles.</>}
+  title={<>The Trailer's Forces Along the Slope</>}
+  description={<>While the rope holds, it must beat the weight component and the resistance. After the snap the resistance first points down the slope with the weight component, then turns to point up the slope.</>}
   chart={`
     flowchart LR
-      N0["Trailer: T − 200 = 800 × 1.5"] --> N1["T = 1400 N"]
-      N2["Limit: 2000 − 200 = 800a"] --> N3["a max = 2.25 m s⁻²"]
-      N3 --> N4["Engine: F − 500 = 2000 × 2.25"]
-      N4 --> N5["F = 5.0 kN"]
+      N0["Rope at its limit: 2000 − 400 − 200 = 800a"] --> N1["a max = 1.75 m s⁻²"]
+      N2["Rope snaps at 6.0 m s⁻¹"] --> N3["Still climbing: 400 + 200 = 600 N down"]
+      N3 --> N4["Stops after 8.0 s and 24 m"]
+      N4 --> N5["Rolling back: 400 − 200 = 200 N down"]
+      N5 --> N6["Back at the snap point 13.9 s later"]
   `}
 />
 
-At the limit, <InlineMath math="2000 - 200 = 800a" />, so <InlineMath math="a = 2.25\text{ m s}^{-2}" />. For both vehicles together, the engine must give <InlineMath math="2000 \times 2.25 + 200 + 300 = 5.0 \times 10^3" /> N.
+The weight component of the trailer stays **<InlineMath math="400\text{ N}" /> down the slope** in every stage, and only the resistance changes side.
 
-**Up the slope**: the rope must now also hold the trailer’s weight component, <InlineMath math="800 \times 10 \times 0.050 = 400" /> N. So <InlineMath math="2000 = 800a + 200 + 400" /> gives <InlineMath math="a = 1.75\text{ m s}^{-2}" />. For the whole pair, the car must supply <InlineMath math="2000 \times 1.75 + 500 + 2000 \times 10 \times 0.050 = 5000" /> N, **including both weight components**.
+<BlockMath math="\begin{aligned}
+W_{\parallel} &= mg\sin\theta\\
+&= 800\times10\times0.050=400\text{ N}
+\end{aligned}" />
 
-**After the rope snaps**: the trailer’s resistance and weight component both act down the slope, <InlineMath math="200 + 400 = 600" /> N, so it slows at <InlineMath math="600 \div 800 = 0.75\text{ m s}^{-2}" /> and travels <InlineMath math="6.0^2 \div (2 \times 0.75) = 24" /> m, **then rolls back**.
+## Greatest acceleration the rope allows
 
-**Rolling back**: the climb takes <InlineMath math="6.0 \div 0.75 = 8.0" /> s. On the way down the resistance **changes direction** and now opposes the roll, so the net force is <InlineMath math="400 - 200 = 200" /> N and <InlineMath math="a = 0.25\text{ m s}^{-2}" />. Rolling <InlineMath math="24" /> m back takes <InlineMath math="\sqrt{2 \times 24 \div 0.25} = 13.9" /> s, so about <InlineMath math="22" /> s in all.
+The rope is the only force pulling the trailer up the slope. Take the trailer on its own and set the tension to its **limit of <InlineMath math="2000\text{ N}" />**.
 
-# Why the other options are wrong
+<BlockMath math="\begin{aligned}
+T-W_{\parallel}-200 &= 800a\\
+2000-400-200 &= 800a\\
+a &= \frac{1400}{800}=1.75\text{ m s}^{-2}
+\end{aligned}" />
 
-- <InlineMath math="2.25\text{ m s}^{-2}" /> and <InlineMath math="24\text{ s}" /> leave out the **trailer’s weight component** for the rope and ignore the resistance on the slope.
-- About <InlineMath math="16\text{ s}" /> makes the trip down a mirror of the trip up, but the resistance **opposes the motion** both ways.
-- About <InlineMath math="18\text{ s}" /> drops the resistance on the way down, but it still **acts against the roll**.
+The <InlineMath math="300\text{ N}" /> on the car does not enter, because the rope pulls only the trailer.
+
+## Climbing on after the snap
+
+Right after the snap the trailer still moves up at <InlineMath math="6.0\text{ m s}^{-1}" />. The weight component and the resistance **both point down the slope**, so the trailer slows down quickly.
+
+<BlockMath math="\begin{aligned}
+a_1 &= \frac{400+200}{800}=0.75\text{ m s}^{-2}\\
+t_1 &= \frac{6.0}{0.75}=8.0\text{ s}\\
+s &= \frac{6.0^2}{2(0.75)}=24\text{ m}
+\end{aligned}" />
+
+The trailer stops <InlineMath math="24\text{ m}" /> above the snap point, <InlineMath math="8.0\text{ s}" /> after the snap.
+
+## Rolling back to the snap point
+
+On the way down the resistance **turns to point up the slope**, so it now works against the weight component. The trailer starts from rest and rolls the same <InlineMath math="24\text{ m}" /> back.
+
+<BlockMath math="\begin{aligned}
+a_2 &= \frac{400-200}{800}=0.25\text{ m s}^{-2}\\
+t_2 &= \sqrt{\frac{2(24)}{0.25}}=\sqrt{192}=13.9\text{ s}\\
+t &= 8.0+13.9=21.9\text{ s}
+\end{aligned}" />
+
+The trailer passes the snap point about <InlineMath math="22\text{ s}" /> after the rope breaks.
+
+## Choices that misplace the slope or the resistance
+
+- <InlineMath math="2.25\text{ m s}^{-2}" /> with about <InlineMath math="24\text{ s}" /> leaves the **weight component** out of the rope equation and ignores the resistance after the snap.
+- About <InlineMath math="16\text{ s}" /> makes the roll back a mirror image of the climb, as if the resistance still **pointed down the slope**.
+- About <InlineMath math="18\text{ s}" /> drops the resistance on the way down, although it still **acts against the roll**.
+
+# Answer
+
+The rope allows a **greatest acceleration of <InlineMath math="1.75\text{ m s}^{-2}" />** up the slope, and the trailer rolls back past the snap point **about <InlineMath math="22\text{ s}" /> after the rope breaks**.

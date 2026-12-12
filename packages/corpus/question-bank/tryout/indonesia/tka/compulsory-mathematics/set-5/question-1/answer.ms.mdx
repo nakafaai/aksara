@@ -1,6 +1,18 @@
-# Bilangan helaian setiap modul
+# Diberi
 
-Soalan ini bertanya jumlah kos mencetak dan menjilid <InlineMath math="30" /> modul dalam satu tempahan. Harga sehelai ditentukan oleh bilangan **helaian**, bukan bilangan muka surat. Jadi, tukar dahulu muka surat kepada helaian.
+Dalam **satu tempahan**, sekolah menempah <InlineMath math="18" /> modul setebal <InlineMath math="27" /> muka surat dan <InlineMath math="12" /> modul setebal <InlineMath math="41" /> muka surat, tanpa helaian tambahan. Setiap modul dicetak dua muka pada helaiannya sendiri, harga sehelai menurut jadual dikenakan pada **semua** helaian dalam tempahan, dan kos jilid <InlineMath math="\text{Rp}4{,}000" /> bagi setiap modul.
+
+# Ditanya
+
+Jumlah kos cetak dan jilid tempahan itu.
+
+# Penyelesaian
+
+> Apabila harga bergantung pada bilangan barang, kira barang dalam unit yang digunakan oleh jadual harga, di sini helaian. Pembundaran bagi setiap modul boleh mengubah peringkat harga seluruh tempahan.
+
+Harga cetak bergantung pada bilangan **helaian**, bukan bilangan muka surat. Tukar dahulu muka surat setiap modul kepada helaian, tentukan peringkat harganya, kemudian tambah kos jilid.
+
+## Bilangan helaian setiap modul
 
 Sehelai kertas memuatkan <InlineMath math="2" /> muka surat, dan setiap modul menggunakan helaiannya sendiri. Modul yang bilangan muka suratnya ganjil tetap memerlukan sehelai penuh untuk muka surat terakhirnya, jadi **bahagikan dengan <InlineMath math="2" /> dan bundarkan ke atas bagi setiap modul**:
 
@@ -13,7 +25,7 @@ Sekarang jumlahkan helaian semua modul dalam tempahan itu:
 
 <BlockMath math="18\cdot14+12\cdot21=252+252=504\text{ helai}" />
 
-# Harga sehelai dan jumlah kos
+## Harga sehelai dan jumlah kos
 
 Tempahan ini ada <InlineMath math="504" /> helai, iaitu <InlineMath math="500" /> atau lebih. Mengikut jadual, **setiap** helaian dalam tempahan dikenakan <InlineMath math="\text{Rp}300" />, bukan hanya helaian selepas helaian ke-<InlineMath math="499" />. Kos jilid dikira bagi setiap modul, dan ada <InlineMath math="18+12=30" /> modul:
 
@@ -27,7 +39,7 @@ Lukis kos cetak sebagai fungsi bilangan helaian. **Graf jatuh mendadak tepat pad
 
 <MathVisual
   title={<>Kos cetak mengikut bilangan helaian</>}
-  description={<>Paksi mendatar ialah bilangan helaian, dan paksi tegak ialah kos cetak dalam ribu rupiah. Graf terdiri daripada tiga ruas garis melalui asalan: <InlineMath math="0.5n" /> hingga <InlineMath math="199" /> helaian, <InlineMath math="0.4n" /> dari <InlineMath math="200" /> hingga <InlineMath math="499" /> helaian, dan <InlineMath math="0.3n" /> bermula <InlineMath math="500" /> helaian. Titik <InlineMath math="(489,\ 195.6)" /> ialah hasil jika halaman dijumlahkan dahulu, dan titik <InlineMath math="(504,\ 151.2)" /> ialah kos yang betul.</>}
+  description={<>Paksi mendatar ialah bilangan helaian, dan paksi tegak ialah kos cetak dalam rupiah. Graf terdiri daripada tiga ruas garis melalui asalan: <InlineMath math="500n" /> hingga <InlineMath math="199" /> helaian, <InlineMath math="400n" /> dari <InlineMath math="200" /> hingga <InlineMath math="499" /> helaian, dan <InlineMath math="300n" /> bermula <InlineMath math="500" /> helaian. Titik <InlineMath math="(489,\ 195{,}600)" /> ialah hasil jika halaman dijumlahkan dahulu, dan titik <InlineMath math="(504,\ 151{,}200)" /> ialah kos yang betul.</>}
   labels={{
     pages: <><InlineMath math="489" /> helaian, salah</>,
     sheets: <><InlineMath math="504" /> helaian</>,
@@ -37,30 +49,38 @@ Lukis kos cetak sebagai fungsi bilangan helaian. **Graf jatuh mendadak tepat pad
     frame: {
       kind: "cartesian",
       x: { min: -10, max: 570 },
-      y: { min: -5, max: 215 },
+      y: { min: -5000, max: 215000 },
     },
     view: { kind: "fit", padding: 0.1 },
     objects: [
-      { id: "low", kind: "function", appearance: "primary", formula: "0.5x", domain: { min: 0, max: 199 } },
-      { id: "mid", kind: "function", appearance: "primary", formula: "0.4x", domain: { min: 200, max: 499 } },
-      { id: "high", kind: "function", appearance: "primary", formula: "0.3x", domain: { min: 500, max: 560 } },
-      { id: "pages", kind: "point", appearance: "warning", at: { x: 489, y: 195.6 } },
-      { id: "sheets", kind: "point", appearance: "answer", at: { x: 504, y: 151.2 } },
+      { id: "low", kind: "function", appearance: "primary", formula: "500x", domain: { min: 0, max: 199 } },
+      { id: "mid", kind: "function", appearance: "primary", formula: "400x", domain: { min: 200, max: 499 } },
+      { id: "high", kind: "function", appearance: "primary", formula: "300x", domain: { min: 500, max: 560 } },
+      { id: "pages", kind: "point", appearance: "warning", at: { x: 489, y: 195600 } },
+      { id: "sheets", kind: "point", appearance: "answer", at: { x: 504, y: 151200 } },
     ],
     labels: [
-      { key: "pages", objectId: "pages", at: { x: 489, y: 195.6 }, placement: "above-left" },
-      { key: "sheets", objectId: "sheets", at: { x: 504, y: 151.2 }, placement: "below-right" },
+      { key: "pages", objectId: "pages", at: { x: 489, y: 195600 }, placement: "above-left" },
+      { key: "sheets", objectId: "sheets", at: { x: 504, y: 151200 }, placement: "below-right" },
     ],
   }}
 />
 
-Bandingkan dengan cara mengira semua muka surat sekali gus: <InlineMath math="\frac{18\cdot27+12\cdot41}{2}=\frac{978}{2}=489" /> helai. Nombor ini jatuh pada peringkat <InlineMath math="\text{Rp}400" />. Beza <InlineMath math="15" /> helai itu datang daripada bahagian belakang yang kosong pada helaian terakhir setiap modul, dan beza inilah yang menaikkan tempahan ke peringkat harga yang lebih murah.
+Bandingkan dengan cara mengira semua muka surat sekali gus, kemudian membahagikannya dengan <InlineMath math="2" />.
 
-Jadi, jumlah kos tempahan itu ialah <InlineMath math="\text{Rp}271{,}200" />.
+<BlockMath math="\frac{18\cdot27+12\cdot41}{2}=\frac{978}{2}=489\text{ helai}" />
 
-# Mengapa pilihan lain salah
+Nombor ini jatuh pada peringkat <InlineMath math="\text{Rp}400" />. Beza <InlineMath math="15" /> helai itu datang daripada bahagian belakang yang kosong pada helaian terakhir setiap modul, dan beza inilah yang menaikkan tempahan ke peringkat harga yang lebih murah.
+
+## Perangkap helaian dan peringkat harga
+
+Setiap pilihan lain **salah mengira helaian atau salah menggunakan peringkat harga**.
 
 - <InlineMath math="\text{Rp}315{,}600" /> menggunakan <InlineMath math="489" /> helai pada harga <InlineMath math="\text{Rp}400" />. Muka surat daripada modul yang berlainan tidak boleh berkongsi helaian, jadi **pembundaran mesti dibuat bagi setiap modul**.
 - <InlineMath math="\text{Rp}321{,}600" /> mengira <InlineMath math="252" /> helai bagi setiap jenis modul seperti dua tempahan berasingan, masing-masing pada harga <InlineMath math="\text{Rp}400" />. Peringkat harga bergantung pada bilangan helaian dalam satu tempahan.
 - <InlineMath math="\text{Rp}341{,}000" /> membaca peringkat harga seperti anak tangga: <InlineMath math="199" /> helai pertama <InlineMath math="\text{Rp}500" />, <InlineMath math="300" /> helai berikutnya <InlineMath math="\text{Rp}400" />, bakinya <InlineMath math="\text{Rp}300" />. Peraturannya lain: satu harga dikenakan pada semua helaian.
 - <InlineMath math="\text{Rp}413{,}400" /> menganggap satu muka surat sama dengan sehelai kertas, lalu mendapat <InlineMath math="978" /> helai. Modul dicetak dua muka, jadi sehelai memuatkan dua muka surat.
+
+# Jawapan
+
+**Jumlah kos tempahan itu ialah <InlineMath math="\text{Rp}271{,}200" />**. Tempahan menggunakan <InlineMath math="504" /> helai jadi semua helaian dikenakan <InlineMath math="\text{Rp}300" />, iaitu kos cetak <InlineMath math="\text{Rp}151{,}200" /> ditambah kos jilid <InlineMath math="30" /> modul sebanyak <InlineMath math="\text{Rp}120{,}000" />.

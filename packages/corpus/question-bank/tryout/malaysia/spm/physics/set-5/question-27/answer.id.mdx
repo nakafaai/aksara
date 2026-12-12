@@ -1,6 +1,34 @@
-# Hanya selisih tekanan yang mendorong jendela, jadi balik batas gaya untuk mencari tekanan luar
+# Diketahui
 
-Udara kabin mendorong ke luar dan udara luar mendorong ke dalam, jadi jendela merasakan **selisih tekanan**, <InlineMath math="55" /> kPa, ke luar. Gaya totalnya <InlineMath math="55\,000 \times 0{,}060 = 3300" /> N.
+Kabin dijaga pada <InlineMath math="80\text{ kPa}" />, dan saat pesawat melaju di ketinggian jelajah, udara di luar bertekanan <InlineMath math="25\text{ kPa}" />. Jendela memiliki luas <InlineMath math="0{,}060\text{ m}^2" /> dan **menahan gaya total paling besar <InlineMath math="4{,}0\text{ kN}" />**.
+
+Tekanan luar <InlineMath math="100\text{ kPa}" /> di permukaan laut dan **menjadi setengahnya setiap naik <InlineMath math="5{,}5\text{ km}" />**. Dengan ketinggian <InlineMath math="h" /> dalam kilometer, aturan itu ditulis seperti berikut.
+
+<BlockMath math="p_{\text{luar}}=100\times\left(\tfrac{1}{2}\right)^{h/5{,}5}\text{ kPa}" />
+
+Kasus kedua menurunkan tekanan kabin menjadi <InlineMath math="75\text{ kPa}" />.
+
+# Ditanyakan
+
+Ketinggian terbesar pesawat sebelum jendela mencapai batasnya dengan kabin pada <InlineMath math="80\text{ kPa}" />, dan ketinggian terbesar dengan kabin pada <InlineMath math="75\text{ kPa}" />.
+
+# Penyelesaian
+
+Bungkus keripik yang tertutup rapat menggembung di jalan pegunungan, karena udara di dalamnya mendorong ke luar lebih kuat daripada udara tipis di luar yang mendorong ke dalam. **Jendela pesawat merasakan dorongan yang sama**, dan dorongan itu makin besar saat pesawat naik ke udara yang lebih tipis.
+
+> Jendela hanya merasakan selisih antara tekanan kabin dan tekanan luar, jadi tekanan kabin yang lebih rendah memungkinkan pesawat naik lebih tinggi sebelum jendela mencapai batasnya.
+
+## Gaya pada jendela saat terbang jelajah
+
+Udara kabin mendorong ke luar dan udara luar mendorong ke dalam, jadi **gaya total berasal dari selisih tekanan** dikali luas jendela.
+
+<BlockMath math="\begin{aligned}
+F&=(p_{\text{dalam}}-p_{\text{luar}})A\\
+&=(80\,000-25\,000)(0{,}060)\\
+&=3300\text{ N}
+\end{aligned}" />
+
+Grafik di bawah memplot gaya total ke luar ini untuk kabin pada <InlineMath math="80\text{ kPa}" /> saat tekanan luar turun. Cari tekanan luar saat garis mencapai <InlineMath math="4{,}0\text{ kN}" />.
 
 <Chart
   title={<>Udara Luar yang Lebih Tipis Mendorong Jendela Lebih Kuat ke Luar</>}
@@ -12,14 +40,50 @@ Udara kabin mendorong ke luar dan udara luar mendorong ke dalam, jadi jendela me
   description={<>Dengan tekanan kabin tetap, gaya total ke luar pada jendela membesar saat tekanan luar turun, dan mencapai batas rancangan pada sekitar tiga belas kilopascal.</>}
 />
 
-Jendela sanggup menahan selisih <InlineMath math="4000 \div 0{,}060 = 66\,700" /> Pa. Dengan <InlineMath math="80" /> kPa di dalam, tekanan luar harus tetap **paling sedikit** <InlineMath math="80 - 66{,}7 = 13" /> kPa.
+Gaya bertambah saat udara luar makin tipis dan **mencapai batas pada sekitar <InlineMath math="13\text{ kPa}" /> di luar**, jadi gaya <InlineMath math="3{,}3\text{ kN}" /> saat terbang jelajah masih aman.
 
-**Setinggi apa itu**: tekanan luar boleh turun dengan faktor <InlineMath math="100 \div 13{,}3 = 7{,}5" />, sedikit di bawah <InlineMath math="2^3 = 8" />, jadi sedikit kurang dari **tiga kali menjadi setengah**: <InlineMath math="2{,}9 \times 5{,}5 = 16" /> km.
+## Tekanan luar terendah yang aman
 
-**Tekanan kabin yang lebih rendah**: jendela tetap menahan selisih paling besar <InlineMath math="66{,}7" /> kPa, jadi tekanan luar boleh turun ke <InlineMath math="75 - 66{,}7 = 8{,}3" /> kPa. Itu faktor <InlineMath math="12" />, sekitar <InlineMath math="3{,}6" /> kali menjadi setengah, atau <InlineMath math="3{,}6 \times 5{,}5 = 20" /> km, **lebih tinggi dari sebelumnya**.
+Ubah batas gaya menjadi selisih tekanan terbesar yang sanggup ditahan jendela. **Tekanan luar hanya boleh turun sampai selisihnya mencapai nilai ini**.
 
-# Kenapa pilihan lain salah
+<BlockMath math="\begin{aligned}
+\Delta p_{\max}&=\frac{F_{\max}}{A}=\frac{4000}{0{,}060}=66\,667\text{ Pa}=66{,}67\text{ kPa}\\
+p_{\text{luar}}&=80-66{,}67=13{,}33\text{ kPa}
+\end{aligned}" />
 
-- Tetap <InlineMath math="16\text{ km}" /> mengabaikan bahwa jendela merespons **selisih tekanan**, bukan tekanan luar saja.
-- <InlineMath math="13\text{ km}" /> menambahkan penurunan tekanan kabin ke batas luar, padahal tekanan kabin lebih rendah **menurunkan** batas luar.
-- <InlineMath math="41\text{ km}" /> dan <InlineMath math="66\text{ km}" /> menghitung tiap faktor sebagai sebanyak itu kali menjadi setengah, padahal tiap kali **membagi dua**.
+Dengan kabin pada <InlineMath math="80\text{ kPa}" />, tekanan luar harus tetap **paling sedikit <InlineMath math="13{,}33\text{ kPa}" />**.
+
+## Ketinggian dengan tekanan kabin biasa
+
+Tiap <InlineMath math="5{,}5\text{ km}" /> membuat tekanan luar menjadi setengahnya, jadi hitung **berapa kali menjadi setengah** <InlineMath math="n" /> yang membawa <InlineMath math="100\text{ kPa}" /> turun ke <InlineMath math="13{,}33\text{ kPa}" />.
+
+<BlockMath math="\begin{aligned}
+2^{n}&=\frac{100}{13{,}33}=7{,}50\\
+n&=\frac{\log7{,}50}{\log2}=2{,}91\\
+h&=(2{,}91)(5{,}5)=16{,}0\text{ km}
+\end{aligned}" />
+
+Nilai ini sedikit di bawah tiga kali menjadi setengah, jadi pesawat bisa naik sampai **sekitar <InlineMath math="16\text{ km}" />** sebelum jendela mencapai batasnya.
+
+## Ketinggian dengan tekanan kabin yang lebih rendah
+
+Jendela tetap menahan selisih terbesar yang sama, yaitu <InlineMath math="66{,}67\text{ kPa}" />. Dengan hanya <InlineMath math="75\text{ kPa}" /> di dalam, **tekanan luar boleh turun lebih rendah** sebelum selisih itu tercapai.
+
+<BlockMath math="\begin{aligned}
+p_{\text{luar}}&=75-66{,}67=8{,}33\text{ kPa}\\
+2^{n}&=\frac{100}{8{,}33}=12{,}0\\
+n&=\frac{\log12{,}0}{\log2}=3{,}58\\
+h&=(3{,}58)(5{,}5)=19{,}7\text{ km}\approx20\text{ km}
+\end{aligned}" />
+
+Menurunkan tekanan kabin sebesar <InlineMath math="5\text{ kPa}" /> menaikkan batas ketinggian **dari sekitar <InlineMath math="16\text{ km}" /> menjadi sekitar <InlineMath math="20\text{ km}" />**.
+
+## Keliru soal selisih tekanan
+
+- Tetap sekitar <InlineMath math="16\text{ km}" /> mengabaikan bahwa jendela merespons **selisih tekanan**, bukan tekanan luar saja.
+- Sekitar <InlineMath math="13\text{ km}" /> menaikkan batas tekanan luar sebesar <InlineMath math="5\text{ kPa}" />, padahal tekanan kabin yang lebih rendah **membuat tekanan luar boleh turun lebih jauh**.
+- Sekitar <InlineMath math="41\text{ km}" /> lalu <InlineMath math="66\text{ km}" /> mengalikan perbandingan tekanan <InlineMath math="7{,}5" /> dan <InlineMath math="12" /> dengan <InlineMath math="5{,}5\text{ km}" />, padahal tiap <InlineMath math="5{,}5\text{ km}" /> **hanya membuat tekanan menjadi setengah satu kali**.
+
+# Jawaban
+
+Pesawat bisa terbang **sampai sekitar <InlineMath math="16\text{ km}" /> dengan kabin pada <InlineMath math="80\text{ kPa}" />, dan sampai sekitar <InlineMath math="20\text{ km}" /> dengan kabin pada <InlineMath math="75\text{ kPa}" />**.

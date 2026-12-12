@@ -1,14 +1,45 @@
-# Radius and period of the orbit
+# Given
 
-**The field strength falls as <InlineMath math="1/r^2" />, so one ninth of the surface value means <InlineMath math="r=3R" />**. Kepler's third law then compares it with the orbit at <InlineMath math="r=R" />.
+A satellite skimming the Earth's surface has **an orbital period of <InlineMath math="85\text{ minutes}" />**. Another satellite circles over the equator **in the same direction as the Earth spins**, where **the gravitational field strength is one ninth of its surface value**. The Earth spins once in <InlineMath math="24\text{ hours}" />.
 
-<BlockMath math="T=85\times3^{3/2}=442\text{ min}=7.4\text{ h}" />
+# Asked
 
-# The ground below turns too
+The time between two successive passes of this satellite directly over the same point on the equator.
 
-**The point on the equator moves in the same direction**, so the satellite must gain a whole turn on it. Their angular speeds subtract.
+# Solution
 
-<BlockMath math="\frac{1}{T_{\text{pass}}}=\frac{1}{7.4}-\frac{1}{24}\ \Rightarrow\ T_{\text{pass}}=10.6\text{ h}" />
+Two runners circle a track in the same direction. The faster one passes the slower one again only after **gaining a full lap** on it, and that takes longer than the faster runner's own lap time.
+
+> When two bodies circle in the same direction, their angular speeds subtract, so the time between meetings comes from the difference of the reciprocals of their periods.
+
+## Orbit radius from the field strength
+
+The gravitational field strength falls as <InlineMath math="1/r^2" />, so **one ninth of the surface value means three times the Earth's radius**.
+
+<BlockMath math="\begin{aligned}
+\frac{g}{g_0}&=\left(\frac{R}{r}\right)^2=\frac19\\
+r&=3R
+\end{aligned}" />
+
+## Period from the third law of Kepler
+
+For orbits around the same body <InlineMath math="T^2\propto r^3" />, so compare this orbit with **the surface orbit at <InlineMath math="r=R" />** and its period of <InlineMath math="85\text{ minutes}" />.
+
+<BlockMath math="\begin{aligned}
+\frac{T^2}{85^2}&=\left(\frac{3R}{R}\right)^3=27\\
+T&=85\sqrt{27}=85(5.196)=441.7\text{ min}=7.361\text{ h}
+\end{aligned}" />
+
+## Catching up with the turning Earth
+
+The point below moves in the same direction as the satellite and turns once every <InlineMath math="24\text{ h}" />, so **the satellite must gain one whole turn on it**.
+
+<BlockMath math="\begin{aligned}
+\frac{1}{T_{\text{pass}}}&=\frac{1}{T}-\frac{1}{24}=\frac{1}{7.361}-\frac{1}{24}=0.1359-0.0417=0.0942\text{ h}^{-1}\\
+T_{\text{pass}}&=\frac{1}{0.0942}=10.6\text{ h}
+\end{aligned}" />
+
+The chart below sets the periods side by side. Compare the bar for the time between passes with the satellite's own period and with the Earth's spin.
 
 <Chart
   title={<>Periods that matter</>}
@@ -21,8 +52,14 @@
   valueLabel="Time (h)"
 />
 
-# Why the other options are wrong
+The satellite finishes a turn in <InlineMath math="7.4\text{ h}" />, but by then the point below has moved on, so **it needs extra time to catch up**. A pass every <InlineMath math="10.6\text{ h}" /> sits between the satellite's period and the Earth's day.
 
-- <InlineMath math="7.4\text{ hours}" /> **is the orbital period, which ignores the spin of the Earth below**.
-- <InlineMath math="5.6\text{ hours}" /> adds the angular speeds, as for a satellite orbiting against the spin.
-- <InlineMath math="21.5\text{ hours}" /> takes the height, not the radius, as <InlineMath math="3R" />, so the orbit is at <InlineMath math="4R" />.
+## Where the orbit timing goes wrong
+
+- <InlineMath math="7.4\text{ hours}" /> is the orbital period itself, **ignoring that the ground below also turns**.
+- <InlineMath math="5.6\text{ hours}" /> adds the angular speeds, which fits a satellite orbiting against the Earth's spin.
+- <InlineMath math="21.5\text{ hours}" /> takes the height above the surface as <InlineMath math="3R" /> instead of the radius, so it puts the orbit at <InlineMath math="4R" />.
+
+# Answer
+
+The satellite passes directly over the same point on the equator **every <InlineMath math="10.6\text{ hours}" />**.

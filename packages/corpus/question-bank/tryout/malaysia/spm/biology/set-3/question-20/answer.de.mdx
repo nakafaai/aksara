@@ -1,12 +1,37 @@
-# Erst den immunen Anteil bestimmen, dann den geimpften
+# Gegeben
 
-Eine infizierte Person kann die Krankheit nur an Menschen weitergeben, die **nicht immun** sind. Ist ein Anteil <InlineMath math="p" /> der Bevölkerung immun, verursacht jeder Fall im Mittel <InlineMath math="5(1-p)" /> neue Fälle.
+Ohne Immunität **steckt jede Person mit Krankheit D im Mittel <InlineMath math="5" /> andere an**. Ein Ausbruch erlischt, wenn jeder Fall weniger als <InlineMath math="1" /> andere Person ansteckt. Der Impfstoff macht <InlineMath math="90\,\%" /> der Geimpften immun und wirkt beim Rest nicht.
 
-<BlockMath math="5(1-p)<1\quad\Longrightarrow\quad 1-p<\tfrac{1}{5}\quad\Longrightarrow\quad p>0{,}8" />
+# Gesucht
 
-Mindestens <InlineMath math="80\,\%" /> der Bevölkerung müssen also immun sein. Der Impfstoff macht nur <InlineMath math="90\,\%" /> der Geimpften immun, also muss der geimpfte Anteil <InlineMath math="v" /> erfüllen:
+Der kleinste Anteil der Bevölkerung in Prozent, der geimpft werden muss, damit ein Ausbruch von D erlischt.
 
-<BlockMath math="0{,}9\,v\ge0{,}8\quad\Longrightarrow\quad v\ge\frac{0{,}8}{0{,}9}\approx0{,}889" />
+# Lösung
+
+Ein Funke im trockenen Gras springt nur auf Halme über, die noch brennen können. **Ist genug von der Wiese nass, entzündet jeder Funke weniger als einen neuen Halm**, und das Feuer erlischt von selbst. Immune Menschen sind das nasse Gras, und ein unvollkommener Impfstoff macht nur einen Teil dessen nass, was er berührt.
+
+> Bestimme zuerst den Anteil, der immun sein muss, und vergrößere ihn dann, weil der Impfstoff nur neun von zehn Geimpften schützt.
+
+## Der nötige immune Anteil
+
+Ein Fall kann nur Menschen anstecken, die **nicht immun** sind. Ist ein Anteil <InlineMath math="p" /> immun, verursacht jeder Fall <InlineMath math="5(1-p)" /> neue Fälle:
+
+<BlockMath math="\begin{aligned}
+5(1-p)&<1\\
+1-p&<\tfrac{1}{5}\\
+p&>0{,}8
+\end{aligned}" />
+
+## Die nötige Impfquote
+
+Nur <InlineMath math="90\,\%" /> des geimpften Anteils <InlineMath math="v" /> werden immun, also **muss dieser immune Anteil trotzdem <InlineMath math="0{,}8" /> erreichen**:
+
+<BlockMath math="\begin{aligned}
+0{,}9\,v&\ge0{,}8\\
+v&\ge\tfrac{0{,}8}{0{,}9}\approx0{,}889
+\end{aligned}" />
+
+Das Liniendiagramm unten verfolgt die neuen Fälle pro infizierter Person, während mehr Menschen geimpft werden. Vergleiche die fallende Linie mit der flachen Linie bei eins.
 
 <Chart
   title={<>Neue Fälle pro infizierter Person bei jeder Impfquote</>}
@@ -19,12 +44,14 @@ Mindestens <InlineMath math="80\,\%" /> der Bevölkerung müssen also immun sein
   description={<>Eine infizierte Person verursacht ohne Impfung <InlineMath math="5" /> neue Fälle, bei <InlineMath math="80\,\%" /> Impfquote <InlineMath math="1{,}4" />, bei <InlineMath math="89\,\%" /> etwa <InlineMath math="1{,}0" /> und bei <InlineMath math="100\,\%" /> noch <InlineMath math="0{,}5" />. Die Linie schneidet eins bei etwa <InlineMath math="89\,\%" />.</>}
 />
 
-Das Diagramm zeigt, wie die mittlere Zahl neuer Fälle mit steigender Impfquote sinkt. Unter eins fällt sie erst, wenn die Quote etwa <InlineMath math="89\,\%" /> übersteigt.
+**Die neuen Fälle fallen erst unter eins, wenn die Impfquote etwa <InlineMath math="89\,\%" /> übersteigt**.
 
-Mindestens <InlineMath math="89\,\%" /> der Bevölkerung müssen also geimpft werden.
+## Antworten mit Fehlern
 
-# Warum die anderen Antworten falsch sind
+- <InlineMath math="80\,\%" /> ist der Anteil, der immun sein muss, doch **jede zehnte geimpfte Person bleibt ungeschützt**.
+- <InlineMath math="72\,\%" /> multipliziert <InlineMath math="0{,}8\cdot0{,}9" />, obwohl ein schwächerer Impfstoff mehr Geimpfte braucht, nicht weniger.
+- <InlineMath math="20\,\%" /> ist <InlineMath math="\tfrac{1}{5}" />, obwohl das der Anteil ist, der nicht immun bleiben darf.
 
-- <InlineMath math="80\,\%" /> ist der Anteil, der immun sein muss, **doch jeder zehnte Geimpfte bleibt ungeschützt**.
-- <InlineMath math="72\,\%" /> multipliziert <InlineMath math="0{,}8\cdot0{,}9" />, statt zu teilen, und **senkt so die Quote**, obwohl ein unvollkommener Impfstoff mehr davon braucht.
-- <InlineMath math="20\,\%" /> ist <InlineMath math="\tfrac{1}{5}" />, der Anteil, der nicht immun bleiben darf, **nicht der Anteil, der geimpft werden muss**.
+# Antwort
+
+**Mindestens <InlineMath math="89\,\%" /> der Bevölkerung müssen geimpft werden**.

@@ -1,15 +1,38 @@
-# Lift at sea level
+# Given
+
+At sea level, air passes **over the wings at <InlineMath math="75\text{ m s}^{-1}" /> and under them at <InlineMath math="65\text{ m s}^{-1}" />**. The wing area is <InlineMath math="20\text{ m}^2" /> and the air density is <InlineMath math="1.2\text{ kg m}^{-3}" />. At the high airfield **the air density is <InlineMath math="75\%" /> of the sea-level value and every air speed is <InlineMath math="1.2" /> times larger**. Use the given pressure-difference formula and <InlineMath math="g=10\text{ N kg}^{-1}" />.
+
+# Asked
+
+The largest mass the wings can lift at take-off from the high airfield.
+
+# Solution
+
+Hold a sheet of paper below your lip and blow across its top, and the sheet lifts. **Faster air above means lower pressure above**, so the slower air below pushes the paper up. A wing works the same way, and its push depends on both how dense the air is and how fast it moves.
+
+> The pressure difference grows with the square of the speed but only in direct proportion to the density, so a faster take-off can more than make up for thinner air.
+
+## Lift at sea level
+
+Find the pressure difference from the given formula, then **multiply by the wing area** to get the lifting force and the mass it holds:
 
 <BlockMath math="\begin{aligned}
-\Delta P&=\tfrac12(1.2)\left(75^2-65^2\right)=840\text{ Pa}\\
-F&=840\times20=16\,800\text{ N}\ \Rightarrow\ m=1680\text{ kg}
+\Delta P&=\tfrac12(1.2)\left(75^2-65^2\right)=0.6\times1400=840\text{ Pa}\\
+F&=\Delta P\,A=840\times20=16\,800\text{ N}\\
+m&=\frac{F}{g}=\frac{16\,800}{10}=1680\text{ kg}
 \end{aligned}" />
 
-# Change the density and the speeds together
+## Lift at the high airfield
 
-The pressure difference goes with <InlineMath math="\rho v^2" />. **Both speeds grow by <InlineMath math="1.2" />, so the difference of their squares grows by <InlineMath math="1.44" />**, while the thinner air multiplies it by <InlineMath math="0.75" />.
+The air is thinner, <InlineMath math="\rho=0.90\text{ kg m}^{-3}" />, but the speeds rise to <InlineMath math="90\text{ m s}^{-1}" /> and <InlineMath math="78\text{ m s}^{-1}" />. Put **both changes into the same formula**:
 
-<BlockMath math="m=1680\times1.44\times0.75=1814\text{ kg}\approx1810\text{ kg}" />
+<BlockMath math="\begin{aligned}
+\Delta P&=\tfrac12(0.90)\left(90^2-78^2\right)=0.45\times2016=907.2\text{ Pa}\\
+F&=907.2\times20=18\,144\text{ N}\\
+m&=\frac{18\,144}{10}=1814\text{ kg}\approx1810\text{ kg}
+\end{aligned}" />
+
+The chart below compares the mass lifted in three cases. Set the middle bar against the last one to see how much the thinner air takes back.
 
 <Chart
   title={<>Mass the wings can lift</>}
@@ -22,8 +45,14 @@ The pressure difference goes with <InlineMath math="\rho v^2" />. **Both speeds 
   valueLabel="Mass (kg)"
 />
 
-# Why the other options are wrong
+Faster air alone would lift <InlineMath math="2420\text{ kg}" />, because squaring <InlineMath math="1.2" /> raises the lift by a factor of <InlineMath math="1.44" />. **The thinner air then takes back a quarter**, and the two factors together give <InlineMath math="1.08" />, so the high airfield still lifts <InlineMath math="8\%" /> more than sea level.
 
-- <InlineMath math="2420\text{ kg}" /> **uses the faster speeds but forgets the thinner air**.
-- <InlineMath math="1510\text{ kg}" /> scales the lift by <InlineMath math="1.2" /> instead of <InlineMath math="1.2^2" />.
+## Factors that get dropped
+
+- <InlineMath math="2420\text{ kg}" /> uses the faster speeds but **forgets the thinner air**.
+- <InlineMath math="1510\text{ kg}" /> scales the lift by <InlineMath math="1.2" /> instead of <InlineMath math="1.2^2" />, as if the pressure difference grew in step with the speed.
 - <InlineMath math="1260\text{ kg}" /> applies the thinner air but forgets the faster take-off.
+
+# Answer
+
+At the high airfield the wings can lift a mass of at most **<InlineMath math="1810\text{ kg}" />** at take-off.

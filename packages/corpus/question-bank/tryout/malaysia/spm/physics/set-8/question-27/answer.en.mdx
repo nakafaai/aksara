@@ -1,27 +1,50 @@
-# The outlet speed comes from the drop
+# Given
 
-A roller coaster car that rolls over a hump and then dives reaches the bottom with a speed set by how far below its start it ends up, not by the humps on the way. Both the tank's surface and the outlet are open to the air, so the pressure terms cancel, and the water leaves as if it had fallen <InlineMath math="2.0\text{ m}" />, with <InlineMath math="\tfrac12\rho v^2=\rho g\times2.0" />. **The water leaves the outlet at <InlineMath math="v=\sqrt{2\times10\times2.0}=6.32\text{ m s}^{-1}" />**. The <InlineMath math="3.0\text{ m}" /> climb over the wall does not change this speed, because the water gets that height back on the way down.
+A siphon of **uniform bore** drains a tank over a wall. The tank's water surface is <InlineMath math="2.0\text{ m}" /> above the open outlet, and the top of the hose is <InlineMath math="3.0\text{ m}" /> above that surface. The flow is frictionless, so along the hose
 
-# At the top, height and speed share the budget
+<BlockMath math="p+\rho gh+\tfrac12\rho v^2=\text{constant}" />
 
-Picture the <InlineMath math="100\text{ kPa}" /> at the still surface as pocket money for the trip. The water spends <InlineMath math="\rho gh=30\text{ kPa}" /> climbing <InlineMath math="3.0\text{ m}" />, and because the hose has the same bore everywhere, the same volume passes each point every second, so the water at the top already moves at <InlineMath math="6.32\text{ m s}^{-1}" /> and has spent <InlineMath math="\tfrac12\rho v^2=20\text{ kPa}" /> on speed. **What is left is a pressure of <InlineMath math="50\text{ kPa}" /> at the top of the wall**.
+The tank's surface is almost still. Atmospheric pressure is <InlineMath math="1.0\times10^5\text{ Pa}" />, water has a density of <InlineMath math="1000\text{ kg m}^{-3}" />, <InlineMath math="g=10\text{ m s}^{-2}" />, and **the siphon stops if the pressure anywhere falls to zero**.
+
+# Asked
+
+The speed of the water leaving the outlet, the pressure at the top of the wall, and how high the top could be with a nozzle that halves the outlet area.
+
+# Solution
+
+Picture the <InlineMath math="100\text{ kPa}" /> at the still surface as **pocket money for the trip**. Climbing spends some of it, moving fast spends some more, and whatever is left is the pressure in the water at that point. The siphon fails when nothing is left.
+
+> Along a frictionless flow, pressure, height and speed share one fixed budget. In a hose of uniform bore the speed is the same at every point, so only the outlet speed sets it.
+
+## The outlet speed
+
+Both the tank surface and the outlet are open to the air, so **the pressure terms cancel**, and the water leaves as if it had fallen <InlineMath math="2.0\text{ m}" />:
+
+<BlockMath math="\begin{aligned}
+\tfrac12\rho v^2 &= \rho g\times2.0\\
+v &= \sqrt{2\times10\times2.0}=6.32\text{ m s}^{-1}
+\end{aligned}" />
+
+The climb over the wall does not change this speed, because the water gets that height back on the way down.
+
+## The pressure at the top of the wall
+
+The same volume passes each point every second, so the water at the top **already moves at <InlineMath math="6.32\text{ m s}^{-1}" />**. It has spent <InlineMath math="30\text{ kPa}" /> on height and <InlineMath math="20\text{ kPa}" /> on speed:
 
 <BlockMath math="\begin{aligned}
 p&=1.0\times10^{5}-1000\times10\times3.0-\tfrac12\times1000\times40\\
 &=100000-30000-20000=50000\text{ Pa}
 \end{aligned}" />
 
-Leaving out the speed term gives <InlineMath math="70\text{ kPa}" />, as if the water sat still at the top. Measuring the height from the outlet, <InlineMath math="5.0\text{ m}" />, gives <InlineMath math="30\text{ kPa}" />, but the budget starts at the tank's surface, so heights count from there.
+## A nozzle frees pressure for height
 
-# A nozzle frees pressure for height
-
-Put your thumb over the end of a garden hose and the jet speeds up, while the water further back in the hose moves gently. The nozzle does not change the outlet speed, which is still set by the <InlineMath math="2.0\text{ m}" /> drop. But the same volume per second now leaves through half the area, so inside the hose the water moves at half that speed, <InlineMath math="3.16\text{ m s}^{-1}" />, and the speed share at the top falls to a quarter, <InlineMath math="5\text{ kPa}" />. The siphon fails when the pressure at the top reaches zero.
+The nozzle leaves the outlet speed unchanged, but the hose now carries the same flow at **half that speed**, so the speed share at the top drops to a quarter. The siphon fails when the pressure at the top reaches zero:
 
 <BlockMath math="\begin{aligned}
 1.0\times10^{5}-1000\times10\,z-\tfrac12\times1000\times\left(\tfrac{6.32}{2}\right)^2&=0\ \Rightarrow\ z=\frac{100000-5000}{10000}=9.5\text{ m}
 \end{aligned}" />
 
-**With the nozzle, the top of the hose could be <InlineMath math="9.5\text{ m}" /> above the tank's water surface**. Keeping the <InlineMath math="20\text{ kPa}" /> speed share gives only <InlineMath math="8.0\text{ m}" />, which misses that the water inside the hose has slowed down.
+The chart below splits the budget at the top of the wall for the plain hose and for the hose with the nozzle. Compare the bars spent on speed.
 
 <Chart
   title={<>Sharing atmospheric pressure at the top of the hose</>}
@@ -34,3 +57,15 @@ Put your thumb over the end of a garden hose and the jet speeds up, while the wa
   ]}
   valueLabel="Pressure (kPa)"
 />
+
+The nozzle cuts the speed share from <InlineMath math="20" /> to <InlineMath math="5\text{ kPa}" />, and **that spare pressure lets the top go higher**, up to <InlineMath math="9.5\text{ m}" />.
+
+## Answers that misuse the budget
+
+- <InlineMath math="70\text{ kPa}" /> leaves out the speed term, as if **the water sat still at the top**.
+- <InlineMath math="30\text{ kPa}" /> measures the height from the outlet, but the budget starts at the tank's surface.
+- <InlineMath math="8.0\text{ m}" /> keeps the <InlineMath math="20\text{ kPa}" /> speed share and misses that the water inside the hose has slowed, while <InlineMath math="10.0\text{ m}" /> ignores the speed entirely.
+
+# Answer
+
+The water leaves at **<InlineMath math="6.32\text{ m s}^{-1}" />, the pressure at the top of the wall is <InlineMath math="50\text{ kPa}" />, and with the nozzle the top could be <InlineMath math="9.5\text{ m}" /> above the tank's surface**.

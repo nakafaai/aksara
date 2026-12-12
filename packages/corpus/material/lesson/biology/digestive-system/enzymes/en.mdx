@@ -1,0 +1,292 @@
+export const metadata = {
+  title: "How Enzymes Work",
+  description:
+    "Follow an enzyme from ribosome to gut, test active site specificity, denature enzymes with heat and acid, and see how active sites set the rate and run a lactase column.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Nutrition and the Human Digestive System",
+};
+
+## Enzymes Made for Export
+
+An **enzyme** is a protein that speeds up a chemical reaction without being used up. Some enzymes work inside the cell that makes them. Digestive enzymes work outside, in the gut, so the cell must package them and send them out.
+
+In the model below, compare the two routes inside one pancreatic cell. Switch between an enzyme that stays in the cell and **pancreatic amylase**, which is exported.
+
+<EnzymeSecretionLab
+  title={<>Intracellular and Extracellular Enzyme Synthesis Routes</>}
+  description={
+    <>
+      Compare intracellular enzyme assembly with pancreatic amylase secretion
+      inside one pancreatic acinar cell.
+    </>
+  }
+  labels={{
+    example: <>Example enzyme</>,
+    examples: {
+      extracellular: <>Pancreatic amylase</>,
+      intracellular: <>Glycolysis enzymes</>,
+    },
+    parts: {
+      duct: "Pancreatic duct",
+      golgi: "Golgi apparatus",
+      membrane: "Plasma membrane",
+      nucleus: "Nucleus",
+      reticulum: "Rough endoplasmic reticulum",
+      ribosome: "Ribosome",
+      vesicle: "Secretory vesicle",
+    },
+    place: <>Where the enzyme works</>,
+    places: {
+      extracellular: <>The small intestine</>,
+      intracellular: <>The cytoplasm</>,
+    },
+    route: "Kind of enzyme",
+    routes: {
+      extracellular: "Extracellular enzyme",
+      intracellular: "Intracellular enzyme",
+    },
+    step: <>Current stage</>,
+    steps: {
+      boundRibosome: <>A bound ribosome builds the polypeptide</>,
+      cytoplasm: <>The enzyme works inside the cytoplasm</>,
+      exocytosis: <>Exocytosis releases the enzyme into the duct</>,
+      freeRibosome: <>A free ribosome builds the enzyme in cytoplasm</>,
+      golgi: <>The Golgi apparatus modifies and packs it</>,
+      nucleus: <>mRNA leaves the nucleus</>,
+      reticulum: <>The chain folds inside rough reticulum</>,
+      secretory: <>A secretory vesicle carries it to the membrane</>,
+      transport: <>A transport vesicle carries it to the Golgi</>,
+    },
+    view: "An opened pancreatic acinar cell showing enzyme secretion organelles",
+  }}
+  routes={["intracellular", "extracellular"]}
+/>
+
+An enzyme that stays inside is made on free ribosomes in the cytoplasm. Amylase is made on the rough endoplasmic reticulum, packed into vesicles by the Golgi apparatus and released by **exocytosis**. That is why pancreatic cells are packed with rough endoplasmic reticulum and Golgi stacks.
+
+Where these enzymes act along the gut comes in [digestion and absorption](/en/subjects/biology/digestive-system/digestion-and-absorption).
+
+## Shape of the Active Site
+
+Each enzyme has an **active site**, a pocket whose shape matches only one substrate. In the lock and key model the substrate fits the site exactly. In the **induced fit** model the site changes shape slightly as the substrate binds and grips it more tightly.
+
+In the model below, test lactase, sucrase and maltase against each sugar under both models, and find which pairs react.
+
+<ActiveSiteLab
+  title={<>Active-Site Specificity of Disaccharidase Enzymes</>}
+  description={
+    <>
+      Test lactase, sucrase, and maltase against lactose, sucrose, and maltose
+      under both lock-and-key and induced-fit models.
+    </>
+  }
+  enzymes={["lactase", "sucrase", "maltase"]}
+  labels={{
+    enzyme: "Enzyme",
+    enzymes: { lactase: "Lactase", maltase: "Maltase", sucrase: "Sucrase" },
+    fits: <>Substrate fits the active site</>,
+    model: "Binding model",
+    models: { inducedFit: "Induced fit", lockKey: "Lock and key" },
+    no: <>no</>,
+    parts: {
+      complex: "Enzyme-substrate complex",
+      site: "Active site",
+      water: "Water",
+    },
+    products: <>Products</>,
+    reused: <>Substrates broken down by this one enzyme</>,
+    substrate: "Substrate",
+    substrates: {
+      lactose: "Lactose",
+      maltose: "Maltose",
+      sucrose: "Sucrose",
+    },
+    sugars: {
+      fructose: "Fructose",
+      galactose: "Galactose",
+      glucose: "Glucose",
+    },
+    view: "One enzyme molecule with its active site among sugar molecules",
+    yes: <>yes</>,
+  }}
+  models={["lockKey", "inducedFit"]}
+  substrates={["lactose", "sucrose", "maltose"]}
+/>
+
+Only matching pairs react. Lactase splits lactose into glucose and galactose, sucrase splits sucrose into glucose and fructose, and maltase splits maltose into two glucose molecules. After each reaction the enzyme is **unchanged and ready to work again**.
+
+## Denaturation by Heat and pH
+
+Every enzyme works fastest at its **optimum temperature** and **optimum pH**. Below the optimum, molecules move slowly and collide less often. Far above it, or at the wrong pH, the bonds that hold the protein in shape break and the active site changes shape. This is **denaturation**, and it cannot be undone.
+
+In the model below, change the bath temperature for amylase or the pH for pepsin, then press restore to see whether the enzyme recovers.
+
+<DenatureLab
+  title={<>Temperature Effect on Amylase and pH Effect on Pepsin</>}
+  description={
+    <>
+      Adjust bath temperature for the amylase iodine test or solution pH for
+      pepsin, then press restore to test whether denaturation occurred.
+    </>
+  }
+  enzymes={["amylase", "pepsin"]}
+  labels={{
+    active: <>Enzymes with intact active site</>,
+    collisions: <>Effective collisions per second</>,
+    endpoint: <>Time until substrate is used up</>,
+    enzyme: "Experiment",
+    enzymes: { amylase: "Amylase and starch", pepsin: "Pepsin and albumen" },
+    never: <>never reached</>,
+    parts: {
+      bath: "Water bath",
+      lens: "Lens on active site",
+      thermometer: "Thermometer",
+      tile: "Spotting tile",
+      tube: "Test tube",
+    },
+    ph: "pH of solution",
+    rate: <>Relative reaction rate</>,
+    restore: "Back to optimum conditions",
+    temperature: "Water bath temperature",
+    test: <>Current test result</>,
+    tests: {
+      clear: <>suspension now clear</>,
+      cloudy: <>suspension still cloudy</>,
+      noStarch: <>iodine yellowish-brown</>,
+      starch: <>iodine blue-black</>,
+    },
+    time: "Time",
+    view: "A water bath with test tube, spotting tile, and active-site lens",
+  }}
+  ph={{ max: 13, min: 1, value: 7 }}
+  temperature={{ max: 80, min: 0, value: 20 }}
+/>
+
+A cooled enzyme recovers when it is warmed again, because its shape was never damaged. An overheated enzyme, or pepsin moved into an alkaline solution, stays inactive, because **its active site has lost its shape**.
+
+> Cold only slows an enzyme down. Heat and extreme pH change the shape of the active site, so the enzyme stops working for good.
+
+## Rate of an Enzyme Reaction
+
+The **rate** of an enzyme reaction is how fast substrate is used up or product appears. Two experiments show what controls it, one following starch over time and one changing the numbers of enzyme and substrate molecules.
+
+### Starch Cleared over Time
+
+Iodine solution turns blue black with starch, so you can test drops of a starch and amylase mixture every minute until the colour stays **orange brown**. The graph below models the starch left over time. Change the rate of digestion and move the time marker.
+
+<MathVisual
+  title={<>Starch Left While Amylase Digests It</>}
+  description={
+    <>
+      Relative starch <InlineMath math="10e^{-km}" /> against time{" "}
+      <InlineMath math="m" /> minutes, clearing the iodine test below{" "}
+      <InlineMath math="1" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 14 }, y: { min: 0, max: 10.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "k", min: 0.1, max: 1, value: 0.5, step: 0.05, label: "k" },
+      { name: "m", min: 0, max: 14, value: 4, step: 0.5, label: "m" },
+    ],
+    objects: [
+      { id: "starch", kind: "function", appearance: "primary", formula: "10exp(-k x)", domain: { min: 0, max: 14 } },
+      { id: "limit", kind: "function", appearance: "construction", formula: "1 + 0x", domain: { min: 0, max: 14 } },
+      { id: "now", kind: "marker", x: "m", y: "10exp(-k m)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "remaining", formula: "10exp(-k m)" },
+    ],
+  }}
+  labels={{
+    k: <>Rate of digestion <InlineMath math="k" /></>,
+    m: <>Time <InlineMath math="m" /> in minutes</>,
+    remaining: <>Starch left</>,
+  }}
+/>
+
+Starch falls quickly at first and then more slowly. With <InlineMath math="k = 0.5" />, it drops below the iodine test limit after about <InlineMath math="4.6" /> minutes, because:
+
+<BlockMath math="10e^{-0.5m} = 1 \quad \Rightarrow \quad m = 2\ln 10 \approx 4.6" />
+
+A larger <InlineMath math="k" />, from more enzyme or a temperature closer to the optimum, **clears the starch sooner**.
+
+### Active Sites Fill Up
+
+In the model below, change the number of enzyme and substrate molecules and watch how many **active sites are busy** at each setting.
+
+<EnzymeSaturationLab
+  title={<>Active-Site Saturation and Limiting Factors</>}
+  description={
+    <>
+      Vary enzyme and substrate molecule counts to watch the limiting factor
+      shift from substrate concentration to enzyme concentration.
+    </>
+  }
+  enzymes={{ max: 20, min: 1, value: 10 }}
+  labels={{
+    busy: <>Busy active sites</>,
+    curve: <>Rate against substrate concentration</>,
+    enzymes: "Enzyme molecules",
+    limiting: <>Limiting factor</>,
+    limits: {
+      enzyme: <>enzyme concentration</>,
+      substrate: <>substrate concentration</>,
+    },
+    parts: { enzyme: "Enzyme", product: "Product", substrate: "Substrate" },
+    rate: <>Substrates broken down per second</>,
+    substrates: "Substrate molecules",
+    time: "Time",
+    view: "Enzyme and substrate molecules colliding in solution",
+  }}
+  substrates={{ max: 200, min: 0, value: 20 }}
+  turnover={2}
+/>
+
+With little substrate, adding more raises the rate, because idle active sites find work. Once every active site is busy, the curve levels off and only more enzyme can raise the rate further. At first **substrate limits the rate**, then enzyme does.
+
+## Lactase in a Column
+
+Many adults cannot digest the milk sugar lactose. Dairies make milk with **less lactose** by pumping it through a column packed with alginate beads that hold trapped lactase.
+
+In the model below, compare trapped lactase with free lactase stirred into milk, and change the milk flow rate.
+
+<LactaseColumnLab
+  title={<>Immobilised Lactase Column for Lactose-Reduced Milk</>}
+  description={
+    <>
+      Compare lactase trapped in alginate beads against free lactase stirred
+      into milk across different milk flow rates.
+    </>
+  }
+  flow={{ max: 10, min: 1, value: 5 }}
+  labels={{
+    batches: <>Batches treated by same lactase</>,
+    enzyme: <>Lactase in milk coming out</>,
+    flow: "Milk flow rate",
+    glucose: <>Glucose test strip</>,
+    lactose: <>Lactose left in milk</>,
+    method: "Method",
+    methods: {
+      free: "Lactase stirred into milk",
+      immobilised: "Lactase in alginate beads",
+    },
+    negative: <>no glucose</>,
+    none: <>none</>,
+    parts: {
+      beads: "Alginate beads",
+      column: "Glass column",
+      milk: "Milk",
+      strip: "Glucose test strip",
+    },
+    positive: <>glucose present</>,
+    present: <>present in milk</>,
+    view: "A glass column of alginate beads with milk flowing through",
+  }}
+  methods={["immobilised", "free"]}
+/>
+
+Trapped lactase stays in the column, so the milk leaves free of enzyme and the same beads treat **batch after batch**. Milk that flows too fast spends less time touching the beads, so more lactose leaves unconverted.

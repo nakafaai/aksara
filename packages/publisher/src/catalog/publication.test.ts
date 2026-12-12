@@ -182,6 +182,7 @@ const makeCatalogTestFixtures = Effect.fn(
       base,
       initial,
       initialHeads,
+      pageEntries: page.entries,
       materialHeads: Arr.filter(
         initialHeads,
         (head): head is MaterialHead => head.family === "material"
@@ -239,14 +240,15 @@ layer(catalogTestLayer)("content catalog publication", (it) => {
 
   it.effect("merges all three family streams in canonical order", () =>
     Effect.gen(function* () {
-      const { initial, initialHeads } = yield* CatalogTestFixtures;
-      expect(initial.records).toHaveLength(60);
-      expect(initial.routes).toHaveLength(60);
-      expect(initialHeads).toHaveLength(60);
+      const { initial, initialHeads, pageEntries } = yield* CatalogTestFixtures;
+      const count = 28 + 4 + pageEntries.length;
+      expect(initial.records).toHaveLength(count);
+      expect(initial.routes).toHaveLength(count);
+      expect(initialHeads).toHaveLength(count);
       expect(Arr.map(initialHeads, ({ family }) => family)).toEqual([
         ...Array.from({ length: 28 }, () => "article"),
         ...Array.from({ length: 4 }, () => "material"),
-        ...Array.from({ length: 28 }, () => "page"),
+        ...Arr.map(pageEntries, () => "page"),
       ]);
     })
   );

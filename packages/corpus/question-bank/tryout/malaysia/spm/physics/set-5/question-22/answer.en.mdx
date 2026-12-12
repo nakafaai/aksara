@@ -1,6 +1,47 @@
-# Find the stiffness from the front, then add up everything the rear springs carry
+# Given
 
-The front springs carry <InlineMath math="0.60 \times 3140 = 1880" /> N, so **each front spring** takes <InlineMath math="942" /> N for <InlineMath math="0.050" /> m: <InlineMath math="k = 1.9 \times 10^4" /> N/m.
+Four identical springs hold up the car, one at each wheel. The passengers have a total mass of <InlineMath math="320\text{ kg}" />, and **the two front springs carry <InlineMath math="60\%" /> of their weight**, shared equally, while the two rear springs carry the rest. The front sinks by <InlineMath math="5.0\text{ cm}" />.
+
+Then <InlineMath math="100\text{ kg}" /> of luggage goes directly over the rear axle, so **only the two rear springs carry it**. Take <InlineMath math="g=9.81\text{ N kg}^{-1}" />.
+
+# Asked
+
+The spring constant of each spring, and how far the rear of the car has sunk in all since before the passengers got in.
+
+# Solution
+
+Sit on the front edge of a bed and the front dips. Drop a heavy bag at the foot of the bed and only the foot sinks further. In the same way, **each spring only feels the load right above it**, so you follow every spring’s own share.
+
+> Identical springs share one spring constant, so a spring that carries a larger share of the load is compressed more.
+
+## Spring constant from the front springs
+
+The front springs are the only place where both the force and the compression are known. Find the force on **one front spring** first, then divide by its compression of <InlineMath math="0.050\text{ m}" />.
+
+<BlockMath math="\begin{aligned}
+W&=mg=(320)(9.81)=3139.2\text{ N}\\
+F_{\text{front}}&=\frac{0.60\times3139.2}{2}=941.8\text{ N}\\
+k&=\frac{F}{x}=\frac{941.8}{0.050}=1.884\times10^{4}\text{ N m}^{-1}
+\end{aligned}" />
+
+The spring constant is about <InlineMath math="1.9\times10^{4}\text{ N m}^{-1}" />, and **all four springs share it** because they are identical.
+
+## Total sinking of the rear
+
+Each rear spring first takes half of the remaining <InlineMath math="40\%" /> of the passengers’ weight. Then **it takes half of the luggage**, because the boot sits over the rear axle only.
+
+<BlockMath math="\begin{aligned}
+F_{1}&=\frac{0.40\times3139.2}{2}=627.8\text{ N}\\
+x_{1}&=\frac{F_{1}}{k}=\frac{627.8}{1.884\times10^{4}}=0.0333\text{ m}\\
+F_{2}&=\frac{(100)(9.81)}{2}=490.5\text{ N}\\
+x_{2}&=\frac{F_{2}}{k}=\frac{490.5}{1.884\times10^{4}}=0.0260\text{ m}
+\end{aligned}" />
+
+The two compressions add up because the luggage arrives while the passengers are still inside.
+
+<BlockMath math="x_{1}+x_{2}=3.33\text{ cm}+2.60\text{ cm}=5.93\text{ cm}\approx5.9\text{ cm}" />
+
+The flowchart below traces each spring’s share from the front reading to the rear total. Follow both rear branches into the last box.
 
 <Mermaid
   title={<>Each Spring Carries Its Own Share</>}
@@ -16,10 +57,14 @@ The front springs carry <InlineMath math="0.60 \times 3140 = 1880" /> N, so **ea
   `}
 />
 
-Each rear spring takes <InlineMath math="628" /> N of passengers, sinking <InlineMath math="3.3" /> cm, and then <InlineMath math="491" /> N of luggage, sinking <InlineMath math="2.6" /> cm more. In all the rear has sunk <InlineMath math="5.9" /> cm, **more than the front**.
+The rear ends up **lower than the front** by about one centimetre, because it carries the luggage on top of its share of the passengers.
 
-# Why the other options are wrong
+## Slips with how the load is shared
 
-- <InlineMath math="1.6 \times 10^4\text{ N m}^{-1}" /> shares the passengers **equally over four springs**, but the front carries more.
-- <InlineMath math="4.6\text{ cm}" /> spreads the luggage over all four springs, but only the **rear springs** are under the boot.
-- <InlineMath math="2.6\text{ cm}" /> counts only the luggage and forgets the rear had **already sunk** under the passengers.
+- <InlineMath math="1.6\times10^{4}\text{ N m}^{-1}" /> with <InlineMath math="8.1\text{ cm}" /> shares the passengers **equally over four springs**, but the front springs carry <InlineMath math="60\%" />.
+- <InlineMath math="4.6\text{ cm}" /> spreads the luggage over all four springs, but **only the rear springs** sit under the boot.
+- <InlineMath math="2.6\text{ cm}" /> counts only the luggage and forgets that the rear had **already sunk under the passengers**.
+
+# Answer
+
+Each spring has **a spring constant of <InlineMath math="1.9\times10^{4}\text{ N m}^{-1}" />, and the rear of the car has sunk <InlineMath math="5.9\text{ cm}" /> in all**.

@@ -1,6 +1,40 @@
-# One loop is half a wavelength, the string’s wave speed stays, and the air keeps the frequency
+# Given
 
-One loop between two nodes is **half a wavelength**, so the open string carries waves of <InlineMath math="1.30" /> m at <InlineMath math="110 \times 1.30 = 143" /> m/s. Fretted, the wavelength is <InlineMath math="0.98" /> m and the frequency <InlineMath math="143 \div 0.98 = 146" /> Hz.
+A guitar string <InlineMath math="0.65\text{ m}" /> long between its fixed ends vibrates in its simplest pattern, with a node at each end and one loop between them, at <InlineMath math="110\text{ Hz}" />.
+
+The guitarist presses it against a fret so that **only <InlineMath math="0.49\text{ m}" /> vibrates**, in the same pattern, with the tension unchanged so that **waves travel along the string at the same speed**. Sound travels at <InlineMath math="340\text{ m s}^{-1}" /> in air. The wave speed on a string depends on its tension as follows.
+
+<BlockMath math="v \propto \sqrt{T}" />
+
+# Asked
+
+The frequency of the shortened string, and the factor by which the tension of the whole open string would have to change to give that same frequency.
+
+# Solution
+
+Hold a ruler flat on a table with one end hanging over the edge and twang it. Slide more of it onto the table and the note rises, because **a shorter vibrating length gives a higher note** when the wave speed stays the same.
+
+> In the simplest pattern the vibrating length is half a wavelength, so the frequency equals the wave speed divided by twice the length. The speed of sound in air does not decide the frequency of the string.
+
+## Wave speed on the open string
+
+One loop between two nodes is **half a wavelength**, so the wavelength on the open string is twice its length.
+
+<BlockMath math="\begin{aligned}
+\lambda &= 2L = 2(0.65) = 1.30\text{ m}\\
+v &= f\lambda = 110\times 1.30 = 143\text{ m s}^{-1}
+\end{aligned}" />
+
+## Frequency of the fretted string
+
+The tension is unchanged, so waves still travel at <InlineMath math="143\text{ m s}^{-1}" />, while **the vibrating length is now <InlineMath math="0.49\text{ m}" />**.
+
+<BlockMath math="\begin{aligned}
+\lambda' &= 2(0.49) = 0.98\text{ m}\\
+f' &= \frac{v}{\lambda'} = \frac{143}{0.98} = 145.9\text{ Hz}
+\end{aligned}" />
+
+The flowchart follows the string from the open note to the fretted note. Notice that the wave speed carries over unchanged from the second box to the end.
 
 <Mermaid
   title={<>The String Sets the Frequency, the Air Sets the Wavelength</>}
@@ -10,16 +44,28 @@ One loop between two nodes is **half a wavelength**, so the open string carries 
       N0["One loop: λ = 2 × 0.65 = 1.30 m"] --> N1["On the string: v = 110 × 1.30 = 143 m s⁻¹"]
       N1 --> N2["Fretted: λ = 2 × 0.49 = 0.98 m"]
       N2 --> N3["f = 143 ÷ 0.98 = 146 Hz"]
-      N3 --> N4["In air: λ = 340 ÷ 146 = 2.3 m"]
   `}
 />
 
-The sound in the air has the **same frequency** as the string but travels at <InlineMath math="340" /> m/s, so its wavelength is <InlineMath math="340 \div 146 = 2.3" /> m.
+The speed of sound in air never enters, because **the string alone sets the frequency** that the air then carries.
 
-**Tuning up instead**: keeping the full <InlineMath math="0.65" /> m means keeping the <InlineMath math="1.30" /> m wavelength, so the wave speed must rise by <InlineMath math="146 \div 110 = 1.33" />. Speed goes as the square root of tension, so the tension must rise by <InlineMath math="1.33^2 = 1.8" />, **the square of the frequency ratio**.
+## Tension for the same note on the open string
 
-# Why the other options are wrong
+Keeping the whole <InlineMath math="0.65\text{ m}" /> keeps the wavelength at <InlineMath math="1.30\text{ m}" />, so the wave speed must rise **by the same factor as the frequency**. The tension then changes by the square of that factor.
 
-- <InlineMath math="73\text{ Hz}" /> takes the whole string length as a wavelength, but one loop is only **half** a wavelength.
-- <InlineMath math="83\text{ Hz}" /> scales the frequency the wrong way, but a shorter string vibrates **faster**.
-- <InlineMath math="1.3" /> times scales the tension with the frequency, but the tension goes as the **square** of the wave speed.
+<BlockMath math="\begin{aligned}
+\frac{v'}{v} &= \frac{f'}{f} = \frac{145.9}{110} = 1.326\\
+\frac{T'}{T} &= \left(\frac{v'}{v}\right)^2 = 1.326^2 = 1.76
+\end{aligned}" />
+
+The tension must rise to about <InlineMath math="1.8" /> times its value, **the square of the frequency ratio**.
+
+## Choices that misread the loop or the square root
+
+- <InlineMath math="73\text{ Hz}" /> with <InlineMath math="0.44" /> times treats the fretted length as **a quarter of a wavelength**, but the fret is a node too, so the length is still half a wavelength.
+- <InlineMath math="83\text{ Hz}" /> with <InlineMath math="0.57" /> times scales the frequency **in step with the length**, but at the same wave speed a shorter string vibrates faster.
+- <InlineMath math="146\text{ Hz}" /> with <InlineMath math="1.3" /> times scales the tension with the frequency, but tension goes as the **square** of the wave speed.
+
+# Answer
+
+The shortened string vibrates at **about <InlineMath math="146\text{ Hz}" />**, and the tension of the whole open string would have to rise to **about <InlineMath math="1.8" /> times** its value.

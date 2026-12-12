@@ -1,14 +1,46 @@
-# The tie holds the sign up
+# Given
 
-Picture a broom handle sticking straight out from a wall, with a bag hanging on its end and a string running up to the wall. The string pulls up and in, and the handle pushes out. Here the wall, the rod and the tie make a <InlineMath math="0.90" />, <InlineMath math="1.2" />, <InlineMath math="1.5\text{ m}" /> triangle, so the tie rises at an angle <InlineMath math="\theta" /> with <InlineMath math="\sin\theta=0.60" /> and <InlineMath math="\cos\theta=0.80" />. **Only the tie can hold the sign up, so its upward part carries all <InlineMath math="30\text{ N}" />**: <InlineMath math="0.60T=30" /> and <InlineMath math="T=50\text{ N}" />.
+A sign of weight <InlineMath math="30\text{ N}" /> hangs from the outer end of a **light horizontal rod <InlineMath math="1.2\text{ m}" /> long**, hinged to a wall. A light tie <InlineMath math="1.5\text{ m}" /> long runs from that end to a point <InlineMath math="0.90\text{ m}" /> above the hinge. The rod **buckles above a push of <InlineMath math="45\text{ N}" />**, and the tie **breaks at <InlineMath math="100\text{ N}" />**.
 
-# The rod pushes back
+# Asked
 
-Lean on a wall with straight arms and your arms push back along their length. The rod does the same job. The tie also tugs the rod's end in towards the wall, and **the rod pushes outwards just as hard, <InlineMath math="0.80\times50=40\text{ N}" />**. That is under the <InlineMath math="45\text{ N}" /> the rod can take, so this sign is safe. Swapping sine and cosine gives <InlineMath math="38\text{ N}" /> and <InlineMath math="23\text{ N}" />, as if the tie climbed at the steeper angle.
+The tension in the tie, the push in the rod, and the heaviest sign the bracket can hold.
 
-# Which part gives up first
+# Solution
 
-A chain snaps at its weakest link, and a bracket is no different. Hang twice the weight and every force in the bracket doubles. **Each newton of sign puts <InlineMath math="1.33\text{ N}" /> of push on the rod and <InlineMath math="1.67\text{ N}" /> of pull on the tie**. The rod hits its <InlineMath math="45\text{ N}" /> with a sign of <InlineMath math="45/1.33=34\text{ N}" />, while the tie would last until <InlineMath math="100/1.67=60\text{ N}" />. The weaker part sets the limit, so the bracket holds at most <InlineMath math="34\text{ N}" />. A <InlineMath math="60\text{ N}" /> sign would buckle the rod long before the tie snapped, and <InlineMath math="45\text{ N}" /> is the rod's own limit, not a sign.
+Picture a broom handle sticking straight out of a wall, with a bag on its end and a string up to the wall. The string **pulls up and in**, and the handle presses back outward against the wall.
+
+> A light rod hinged at one end can only push or pull along its own length, so every upward force on the sign has to come from the tie.
+
+## The angle of the tie
+
+The wall, the rod and the tie form a **right triangle with sides <InlineMath math="0.90" />, <InlineMath math="1.2" /> and <InlineMath math="1.5\text{ m}" />**. The tie rises at an angle <InlineMath math="\theta" /> above the rod:
+
+<BlockMath math="\begin{aligned}
+\sin\theta&=\frac{0.90}{1.5}=0.60\\
+\cos\theta&=\frac{1.2}{1.5}=0.80
+\end{aligned}" />
+
+## The tension in the tie
+
+The rod is horizontal, so **only the upward part of the tie's pull** can hold the <InlineMath math="30\text{ N}" /> sign:
+
+<BlockMath math="\begin{aligned}
+T\sin\theta&=30\\
+T&=\frac{30}{0.60}=50\text{ N}
+\end{aligned}" />
+
+## The push in the rod
+
+The tie also tugs the end of the rod in towards the wall, and the rod pushes outward **just as hard as that inward pull**:
+
+<BlockMath math="P=T\cos\theta=0.80\times50=40\text{ N}" />
+
+That push is below the <InlineMath math="45\text{ N}" /> the rod can take, so the <InlineMath math="30\text{ N}" /> sign is safe.
+
+## Which part gives up first
+
+Every force in the bracket grows in proportion to the weight of the sign. The chart below compares the tie tension and the rod push for three signs. Look for the bar that reaches its own limit first.
 
 <Chart
   title={<>How the bracket's forces grow with the sign</>}
@@ -22,8 +54,21 @@ A chain snaps at its weakest link, and a bracket is no different. Hang twice the
   valueLabel="Force (N)"
 />
 
+The rod push reaches **its <InlineMath math="45\text{ N}" /> limit under a <InlineMath math="34\text{ N}" /> sign**, while the tie still has room. Scaling the forces of the <InlineMath math="30\text{ N}" /> sign gives the sign each part could hold on its own:
+
 <BlockMath math="\begin{aligned}
-\sin\theta&=\frac{0.90}{1.5}=0.60,\qquad\cos\theta=\frac{1.2}{1.5}=0.80\\
-T&=\frac{30}{0.60}=50\text{ N},\qquad P=0.80\times50=40\text{ N}\\
-W_{\max}&=30\times\frac{45}{40}=34\text{ N}
+W_{\text{rod}}&=30\times\frac{45}{40}=33.75\text{ N}\approx34\text{ N}\\
+W_{\text{tie}}&=30\times\frac{100}{50}=60\text{ N}
 \end{aligned}" />
+
+The **smaller of the two** sets the limit, so the bracket holds at most <InlineMath math="34\text{ N}" />.
+
+## Answers that pick the wrong limit
+
+- A heaviest sign of <InlineMath math="60\text{ N}" /> checks **only the tie**, yet that sign would push the rod with <InlineMath math="80\text{ N}" /> and buckle it.
+- A tension of <InlineMath math="38\text{ N}" /> with a push of <InlineMath math="23\text{ N}" /> swaps sine and cosine, as if the tie climbed at the steeper angle.
+- A heaviest sign of <InlineMath math="45\text{ N}" /> takes the rod's push limit as if it were the weight of the sign.
+
+# Answer
+
+The tie pulls with **<InlineMath math="50\text{ N}" />, the rod pushes with <InlineMath math="40\text{ N}" />, and the heaviest sign the bracket can hold is <InlineMath math="34\text{ N}" />**.

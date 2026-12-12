@@ -1,6 +1,28 @@
-# Das Wasser des Kontrolltrichters abziehen, dann die beiden Werte vergleichen
+# Gegeben
 
-Die Heizung liefert <InlineMath math="60 \times 300 = 18\,000" /> J. Der Raum schmilzt in jedem Trichter <InlineMath math="14" /> g, die Heizung allein also <InlineMath math="48" /> g, und <InlineMath math="L = 18\,000 \div 0{,}048 = 3{,}8 \times 10^5" /> J/kg.
+Zwei gleiche Trichter sind mit zerstoßenem Eis bei <InlineMath math="0^\circ\text{C}" /> gefüllt. **In einem steckt ein Tauchsieder mit <InlineMath math="60\text{ W}" />**, der <InlineMath math="5{,}0" /> Minuten lang eingeschaltet ist. In dieser Zeit tropfen <InlineMath math="62\text{ g}" /> Wasser aus dem beheizten Trichter und **<InlineMath math="14\text{ g}" /> aus dem anderen Trichter**, der keine Heizung hat. Der anerkannte Wert der spezifischen Schmelzwärme von Eis beträgt <InlineMath math="3{,}34 \times 10^5\text{ J kg}^{-1}" />.
+
+# Gesucht
+
+Der Wert der spezifischen Schmelzwärme von Eis, den dieser Versuch liefert, und die Leistung, mit der der Tauchsieder dem Eis tatsächlich Wärme zuführte.
+
+# Lösung
+
+Zwei Eiswürfel auf einem warmen Tisch schmelzen beide, auch wenn du nur einen davon föhnst. Um zu wissen, was der Föhn bewirkt hat, **ziehst du ab, was der warme Raum ohnehin getan hat**.
+
+> Der Kontrolltrichter misst das Schmelzen, das der Raum allein verursacht. Nur das zusätzliche Schmelzen im beheizten Trichter geht auf die Energie der Heizung zurück.
+
+## Energie der Heizung und geschmolzenes Eis
+
+Die Heizung liefert Leistung mal Zeit, und der Raum schmilzt in jedem Trichter dieselben <InlineMath math="14\text{ g}" />, also ist der eigene Anteil der Heizung **der Unterschied der beiden Massen**.
+
+<BlockMath math="\begin{aligned}
+E &= Pt = 60\times 300 = 18\,000\text{ J}\\
+m &= 62 - 14 = 48\text{ g} = 0{,}048\text{ kg}\\
+L &= \frac{E}{m} = \frac{18\,000}{0{,}048} = 3{,}75\times 10^5\text{ J kg}^{-1}
+\end{aligned}" />
+
+Das Flussdiagramm stellt den richtigen Weg neben einen Weg, der den Kontrolltrichter auslässt. Vergleiche den Wert von <InlineMath math="L" /> mit dem Zweig ohne Kontrolle.
 
 <Mermaid
   title={<>Der Kontrolltrichter zieht den Anteil des Raums ab</>}
@@ -10,17 +32,29 @@ Die Heizung liefert <InlineMath math="60 \times 300 = 18\,000" /> J. Der Raum sc
       N0["Heizenergie: 60 × 300 = 18 000 J"] --> N2["L = 18 000 ÷ 0,048 = 3,8 × 10⁵ J kg⁻¹"]
       N1["Von der Heizung geschmolzen: 62 − 14 = 48 g"] --> N2
       N0 --> N3["Ohne Kontrolle: 18 000 ÷ 0,062 = 2,9 × 10⁵"]
-      N2 --> N4["Zu niedrig um (3,75 − 2,90) ÷ 3,75 = 23%"]
-      N3 --> N4
+      N1 --> N5["Tatsächliche Leistung: 0,048 × 3,34 × 10⁵ ÷ 300 = 53 W"]
   `}
 />
 
-Ohne Kontrolle würden die ganzen <InlineMath math="62" /> g der Heizung zugeschrieben, das gibt <InlineMath math="2{,}9 \times 10^5" /> J/kg. Das liegt <InlineMath math="(3{,}75 - 2{,}90) \div 3{,}75 = 23\%" /> **unter dem besseren Wert**.
+Ohne Kontrolltrichter ergeben sich <InlineMath math="2{,}9 \times 10^5\text{ J kg}^{-1}" />, weil die <InlineMath math="14\text{ g}" /> des Raums dann **fälschlich der Heizung zugerechnet** werden.
 
-**Die tatsächliche Heizleistung**: <InlineMath math="48" /> g zu schmelzen braucht wirklich <InlineMath math="0{,}048 \times 3{,}34 \times 10^5 = 16\,000" /> J in <InlineMath math="300" /> s, das Eis bekam also tatsächlich <InlineMath math="53" /> W. Etwa <InlineMath math="7" /> W der Heizleistung **gingen anderswohin**.
+## Tatsächlich beim Eis angekommene Wärme
 
-# Warum die anderen Antworten falsch sind
+Mit dem anerkannten Wert braucht das Schmelzen von <InlineMath math="48\text{ g}" /> weniger Energie, als die Nennleistung vermuten lässt. Teile diese Energie durch **die <InlineMath math="300\text{ s}" />**, die es gedauert hat.
 
-- <InlineMath math="2{,}9 \times 10^5" /> und <InlineMath math="69\text{ W}" /> schreiben das Schmelzen durch den Raum der Heizung zu und übersehen den **Kontrolltrichter**.
-- <InlineMath math="60\text{ W}" /> ist nur die **Nennleistung** der Heizung, nicht was das Eis erreichte.
-- <InlineMath math="1{,}3 \times 10^6" /> und <InlineMath math="16\text{ W}" /> nehmen die <InlineMath math="14" /> g des **Kontrolltrichters** statt des Heizungsanteils.
+<BlockMath math="\begin{aligned}
+Q &= mL = 0{,}048\times 3{,}34\times 10^5 = 16\,030\text{ J}\\
+P &= \frac{Q}{t} = \frac{16\,030}{300} = 53{,}4\text{ W}
+\end{aligned}" />
+
+Das Eis erhielt etwa <InlineMath math="53\text{ W}" />, also gingen etwa <InlineMath math="7\text{ W}" /> der Heizleistung **woandershin**, etwa in den Trichter und die Luft. Dieser Verlust ist der Grund, warum der Versuchswert von <InlineMath math="L" /> zu hoch ausfiel.
+
+## Antworten mit falschem Raumanteil oder falscher Leistung
+
+- <InlineMath math="2{,}9 \times 10^5\text{ J kg}^{-1}" /> mit <InlineMath math="69\text{ W}" /> rechnet das Schmelzen durch den Raum der Heizung zu und übersieht den **Kontrolltrichter**.
+- <InlineMath math="3{,}8 \times 10^5\text{ J kg}^{-1}" /> mit <InlineMath math="60\text{ W}" /> hält die **Nennleistung** für die Leistung, die beim Eis ankam.
+- <InlineMath math="1{,}3 \times 10^6\text{ J kg}^{-1}" /> mit <InlineMath math="16\text{ W}" /> nimmt die **<InlineMath math="14\text{ g}" /> des Kontrolltrichters** als die von der Heizung geschmolzene Masse.
+
+# Antwort
+
+Der Versuch liefert **etwa <InlineMath math="3{,}8 \times 10^5\text{ J kg}^{-1}" />** für die spezifische Schmelzwärme von Eis, und der Tauchsieder führte dem Eis tatsächlich **etwa <InlineMath math="53\text{ W}" />** zu.

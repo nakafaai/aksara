@@ -1,6 +1,47 @@
-# Count only the air above the reserve, then expand it to the pressure at depth
+# Given
 
-Only the pressure above the reserve can be used: <InlineMath math="12" /> L at <InlineMath math="20 - 5.0 = 15" /> MPa. At <InlineMath math="100" /> kPa that air would fill <InlineMath math="12 \times 15 \div 0.10 = 1800" /> L.
+A diver's tank holds <InlineMath math="12\text{ litres}" /> of air at <InlineMath math="20\text{ MPa}" />, and the diver must surface while **<InlineMath math="5.0\text{ MPa}" /> is still left**. At <InlineMath math="20\text{ m}" /> in seawater of density <InlineMath math="1030\text{ kg m}^{-3}" />, the diver breathes <InlineMath math="20\text{ litres}" /> a minute **measured at the pressure around the diver**. Atmospheric pressure is <InlineMath math="100\text{ kPa}" />, <InlineMath math="g=10\text{ m s}^{-2}" />, and the temperature is constant.
+
+# Asked
+
+How long the diver can stay at a depth of <InlineMath math="20\text{ m}" />.
+
+# Solution
+
+A balloon blown up at the surface shrinks when you carry it down into a pool. Each breath at depth is like that small balloon: it looks like <InlineMath math="20\text{ litres}" />, but it is **packed with about three times as much air** as at the surface. The tank empties faster the deeper the diver goes.
+
+> Compare amounts of air with Boyle's law at one common pressure. A breath measured at depth holds more air than the same volume at the surface.
+
+## The usable air in the tank
+
+Only the pressure **above the reserve** can be breathed. That air, spread to atmospheric pressure, would fill:
+
+<BlockMath math="\begin{aligned}
+p_1V_1 &= p_2V_2\\
+(20-5.0)\times10^3\times12 &= 100\times V_2\\
+V_2 &= 1800\text{ L at }100\text{ kPa}
+\end{aligned}" />
+
+## The pressure around the diver
+
+At <InlineMath math="20\text{ m}" />, the water adds its own pressure **on top of the atmosphere**:
+
+<BlockMath math="\begin{aligned}
+p &= p_{\text{atm}}+h\rho g\\
+&= 100\text{ kPa}+20\times1030\times10\text{ Pa}\\
+&= 100+206=306\text{ kPa}
+\end{aligned}" />
+
+## The air at depth and the time
+
+At <InlineMath math="306\text{ kPa}" /> the same air is **squeezed into a smaller volume**, and the diver uses <InlineMath math="20\text{ L}" /> of it each minute:
+
+<BlockMath math="\begin{aligned}
+V_{\text{depth}} &= \frac{1800\times100}{306}=588\text{ L}\\
+t &= \frac{588}{20}=29.4\text{ min}\approx29\text{ min}
+\end{aligned}" />
+
+The flowchart below joins the two branches of the problem. Follow the usable air from the top and the pressure at depth from below, and see where they meet.
 
 <Mermaid
   title={<>Usable Air, Measured at the Diver’s Depth</>}
@@ -9,15 +50,19 @@ Only the pressure above the reserve can be used: <InlineMath math="12" /> L at <
     flowchart LR
       N0["Usable: 12 L × (20 − 5.0) MPa"] --> N1["= 1800 L at 100 kPa"]
       N1 --> N3["Volume there 1800 × 100 ÷ 306 = 588 L"]
-      N2["At 20 m: p = 100 + 1030 × 10 × 20 = 306 kPa"] --> N3
+      N2["At 20 m: p = 100 + 206 = 306 kPa"] --> N3
       N3 --> N4["588 ÷ 20 = 29 min"]
   `}
 />
 
-At <InlineMath math="20" /> m the surrounding pressure is <InlineMath math="100 + 1030 \times 10 \times 20 \div 1000 = 306" /> kPa, so the usable air fills only <InlineMath math="1800 \times 100 \div 306 = 588" /> L there. At <InlineMath math="20" /> L a minute it lasts <InlineMath math="29" /> minutes, because **each breath at depth** holds three times as much air.
+Only after **both branches meet** does the volume become one that matches the diver's breathing rate.
 
-# Why the other options are wrong
+## Answers that drop the reserve or the depth
 
-- About <InlineMath math="90" /> minutes breathes the air at **surface pressure**, but at <InlineMath math="20" /> m each breath is squeezed to <InlineMath math="306" /> kPa.
-- About <InlineMath math="39" /> minutes uses the whole <InlineMath math="20" /> MPa and forgets the reserve that must be left.
+- About <InlineMath math="90" /> minutes breathes the air at **surface pressure**, but at <InlineMath math="20\text{ m}" /> each breath is squeezed to <InlineMath math="306\text{ kPa}" />.
+- About <InlineMath math="39" /> minutes uses the whole <InlineMath math="20\text{ MPa}" /> and forgets the reserve that must be left.
 - About <InlineMath math="120" /> minutes forgets both the reserve and the depth.
+
+# Answer
+
+The diver can stay at <InlineMath math="20\text{ m}" /> for **about <InlineMath math="29" /> minutes**.

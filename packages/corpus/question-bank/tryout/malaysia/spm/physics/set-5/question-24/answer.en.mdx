@@ -1,6 +1,31 @@
-# Start at the brain and add the pressure of each column of blood going down
+# Given
 
-The heart must supply the brain's <InlineMath math="10" /> kPa **plus the column of blood** above it: <InlineMath math="10\,000 + 1050 \times 9.81 \times 2.5 = 35\,800" /> Pa, about <InlineMath math="36" /> kPa.
+When the giraffe stands, its brain is <InlineMath math="2.5\text{ m}" /> above its heart, and **the brain needs at least <InlineMath math="10\text{ kPa}" /> above atmospheric pressure**. Blood has a density of <InlineMath math="1050\text{ kg m}^{-3}" />, and <InlineMath math="g=9.81\text{ N kg}^{-1}" />.
+
+With its head down, the brain is <InlineMath math="1.5\text{ m}" /> below the heart, the heart pressure is unchanged, and **the brain can safely take at most <InlineMath math="20\text{ kPa}" />**. On a quick lift, the valves open fully and the heart pressure above atmospheric briefly falls by <InlineMath math="20\%" />.
+
+# Asked
+
+By how much the neck valves must reduce the pressure reaching the brain with the head down, and what pressure reaches the brain just after a quick lift.
+
+# Solution
+
+Hold the end of a long garden hose high and the water barely dribbles out. Drop it to the ground and the same tap makes it gush. Blood in a giraffe’s long neck behaves the same way, because **every metre of blood above or below the heart** changes the pressure.
+
+> Pressure in a still liquid rises by <InlineMath math="h\rho g" /> as you go down and falls by the same amount as you go up, so one heart pressure gives very different pressures at a brain above it and a brain below it.
+
+## Heart pressure while standing
+
+Start at the brain with its minimum of <InlineMath math="10\text{ kPa}" />, then go down the <InlineMath math="2.5\text{ m}" /> column of blood to the heart. **Going down adds pressure**.
+
+<BlockMath math="\begin{aligned}
+P_{\text{heart}}&=P_{\text{brain}}+h\rho g\\
+&=10\,000+(2.5)(1050)(9.81)\\
+&=10\,000+25\,751\\
+&=35\,751\text{ Pa}\approx35.8\text{ kPa}
+\end{aligned}" />
+
+The chart below shows the standing giraffe’s blood pressure at the brain, the heart and the feet. Look at how the bars grow as you move down the body.
 
 <Chart
   title={<>Pressure Grows With Depth Below the Brain</>}
@@ -13,16 +38,37 @@ The heart must supply the brain's <InlineMath math="10" /> kPa **plus the column
   description={<>Starting from the least pressure the brain needs, each metre of blood below it adds pressure, first down to the heart and then on to the feet.</>}
 />
 
-The feet lie a further <InlineMath math="2.1" /> m down, so pressure **keeps rising**: <InlineMath math="35\,800 + 1050 \times 9.81 \times 2.1 = 57\,400" /> Pa, about <InlineMath math="57" /> kPa.
+Every point below the heart gets **more than the heart pressure**, as the feet show. When the giraffe drinks, its brain becomes one of those low points.
 
-**Head down to drink**: the brain is now below the heart, so the column of blood **adds** pressure: <InlineMath math="35\,800 + 1050 \times 9.81 \times 1.5 = 51\,200" /> Pa, about <InlineMath math="51" /> kPa, five times what the brain needs.
+## Valve cut with the head down
 
-**The valves**: with its head down the brain would see about <InlineMath math="51" /> kPa, so the valves must take away <InlineMath math="51 - 20 = 31" /> kPa, which is why a giraffe needs **special valves** in its neck.
+With the head down, the heart pressure is unchanged and the brain sits <InlineMath math="1.5\text{ m}" /> below the heart. Add that column, then compare the result with **the safe maximum of <InlineMath math="20\text{ kPa}" />**.
 
-**Lifting the head**: the heart briefly gives only <InlineMath math="0.80 \times 35.8 = 28.6" /> kPa, and the <InlineMath math="2.5" /> m column takes <InlineMath math="25.8" /> kPa of it, leaving about <InlineMath math="3" /> kPa at the brain, **well under what it needs**, which is why a giraffe can faint if it lifts its head too fast.
+<BlockMath math="\begin{aligned}
+P_{\text{down}}&=35\,751+(1.5)(1050)(9.81)\\
+&=35\,751+15\,451=51\,202\text{ Pa}\approx51.2\text{ kPa}\\
+\Delta P&=51.2-20=31.2\text{ kPa}\approx31\text{ kPa}
+\end{aligned}" />
 
-# Why the other options are wrong
+Without the valves, the brain would face about <InlineMath math="51\text{ kPa}" />, so **the valves must remove about <InlineMath math="31\text{ kPa}" />** to bring it down to the safe limit.
 
-- <InlineMath math="21\text{ kPa}" /> lifts the blood to the brain but forgets the <InlineMath math="10" /> kPa the **brain still needs**, so the heart pressure is too low.
-- No reduction treats the brain as still above the heart, but lowering the head **adds** a column of blood.
-- <InlineMath math="41\text{ kPa}" /> and <InlineMath math="8\text{ kPa}" /> take the cut off the brain’s pressure, but the <InlineMath math="20\%" /> drop is in the **heart’s** pressure.
+## Brain pressure after a quick lift
+
+On a quick lift, the heart pressure briefly falls to <InlineMath math="80\%" /> of its value. The valves are fully open, so they cut nothing, and **the full <InlineMath math="2.5\text{ m}" /> column** is subtracted on the way up.
+
+<BlockMath math="\begin{aligned}
+P_{\text{heart}}'&=0.80\times35\,751=28\,601\text{ Pa}\\
+P_{\text{brain}}'&=28\,601-25\,751=2\,850\text{ Pa}\approx3\text{ kPa}
+\end{aligned}" />
+
+Only about <InlineMath math="3\text{ kPa}" /> reaches the brain, **far below the <InlineMath math="10\text{ kPa}" /> it needs**, which is why a giraffe that lifts its head too fast can feel faint.
+
+## Slips with the blood column
+
+- <InlineMath math="21\text{ kPa}" /> with no blood reaching the brain leaves out the brain’s own <InlineMath math="10\text{ kPa}" /> when finding the heart pressure, so **the heart pressure comes out too low**.
+- No reduction with about <InlineMath math="10\text{ kPa}" /> treats the lowered brain as still above the heart and ignores the <InlineMath math="20\%" /> fall, but **a lowered head adds a column of blood**.
+- <InlineMath math="41\text{ kPa}" /> with about <InlineMath math="8\text{ kPa}" /> cuts the pressure down to the <InlineMath math="10\text{ kPa}" /> minimum and applies the <InlineMath math="20\%" /> fall to the brain, but **the fall happens at the heart**.
+
+# Answer
+
+The valves must cut the pressure **by about <InlineMath math="31\text{ kPa}" />, and after a quick lift only about <InlineMath math="3\text{ kPa}" /> reaches the brain**.

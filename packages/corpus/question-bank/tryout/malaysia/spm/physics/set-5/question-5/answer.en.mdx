@@ -1,29 +1,83 @@
-# Mass per second, then the change of momentum per second, then the pressure
+# Given
 
-Each second the nozzle sends out <InlineMath math="1.33 \times 10^{-4} \times 15 = 2.0 \times 10^{-3}\text{ m}^3" /> of water, which is <InlineMath math="2.0" /> kg.
+- The nozzle has a cross-sectional area of <InlineMath math="1.33\times10^{-4}\text{ m}^2" /> and sends the jet out at <InlineMath math="15\text{ m s}^{-1}" />.
+- The water spreads over <InlineMath math="0.010\text{ m}^2" /> of the wall, splashes straight back at <InlineMath math="5.0\text{ m s}^{-1}" />, and has a density of <InlineMath math="1000\text{ kg m}^{-3}" />.
+- The nozzle is then narrowed to **half its area**, while the pump delivers the **same volume each second**.
+- The water again splashes back at a third of its arrival speed, and the pump draws <InlineMath math="1.2\text{ kW}" /> to give the water its kinetic energy.
+
+# Asked
+
+The force of the jet on the wall with the narrowed nozzle, and the efficiency of the pump.
+
+# Solution
+
+Press your thumb over the end of a garden hose. The same amount of water still comes out each second, but it **shoots out much faster** and stings harder when it hits.
+
+> The force of a jet on a wall equals the change of momentum of the water each second. Water that bounces back changes its momentum by more than water that simply stops.
+
+## Mass of water each second
+
+The flowchart works through the original nozzle. Look at how the volume each second becomes a mass each second, and how the bounce back enlarges the change of velocity.
 
 <Mermaid
-  title={<>From the Jet to the Pressure</>}
+  title={<>From the Jet to the Force</>}
   description={<>Each second a column <InlineMath math="15\text{ m}" /> long leaves the nozzle. Its momentum is reversed, not just stopped, so the change is larger than the incoming momentum.</>}
   chart={`
     flowchart LR
       N0["Volume per second 1.33 × 10⁻⁴ × 15 = 2.0 × 10⁻³ m³"] --> N1["Mass per second 2.0 kg"]
       N1 --> N2["Change of velocity 15 − (−5.0) = 20 m s⁻¹"]
       N2 --> N3["Force 2.0 × 20 = 40 N"]
-      N3 --> N4["Pressure 40 ÷ 0.010 = 4.0 kPa"]
   `}
 />
 
-The water's velocity changes from <InlineMath math="+15" /> to <InlineMath math="-5.0" /> m/s, a change of **<InlineMath math="20\text{ m/s}" />, not <InlineMath math="15" />**. The force is the momentum change each second: <InlineMath math="2.0 \times 20 = 40" /> N, spread over <InlineMath math="0.010\text{ m}^2" />, a pressure of <InlineMath math="4.0" /> kPa.
+The original jet pushes with <InlineMath math="40\text{ N}" />. Narrowing the nozzle keeps the **volume each second fixed**, so the mass each second stays the same.
 
-**The narrower nozzle**: the same volume each second through half the area means the water leaves at <InlineMath math="30" /> m/s, but still <InlineMath math="2.0" /> kg arrives each second. It splashes back at <InlineMath math="10" /> m/s, so the force is <InlineMath math="2.0 \times (30 + 10) = 80" /> N, **twice** the first force.
+<BlockMath math="\begin{aligned}
+Q &= Av=(1.33\times10^{-4})(15)=1.995\times10^{-3}\text{ m}^3\text{ s}^{-1}\\
+\frac{m}{t} &= \rho Q=1000\times1.995\times10^{-3}=1.995\text{ kg s}^{-1}
+\end{aligned}" />
 
-**Kinetic energy each second**: <InlineMath math="2.0" /> kg leaves each second at <InlineMath math="30" /> m/s, carrying <InlineMath math="\tfrac{1}{2} \times 2.0 \times 30^2 = 900" /> W, **four times** the <InlineMath math="225" /> W of the wide nozzle for only twice the force.
+The area of <InlineMath math="0.010\text{ m}^2" /> on the wall would only lead to a pressure, which the question does not ask for.
 
-**The pump’s efficiency**: it puts <InlineMath math="900" /> W of kinetic energy into the jet for <InlineMath math="1200" /> W drawn, so it is <InlineMath math="900 \div 1200 = 75\%" /> efficient, the **useful output over the input**.
+## Speed from the narrowed nozzle
 
-# Why the other options are wrong
+Half the area must pass the same volume each second, so the water leaves **twice as fast**.
 
-- <InlineMath math="160\text{ N}" /> and <InlineMath math="150\%" /> double the mass each second as well as the speed, and an efficiency over one hundred per cent shows the **pump delivers the same volume**.
-- <InlineMath math="70\text{ N}" /> keeps the splash-back at <InlineMath math="5.0" /> m/s, but it stays a **third** of the arrival speed.
+<BlockMath math="\begin{aligned}
+v' &= \frac{Q}{A'}=\frac{1.995\times10^{-3}}{6.65\times10^{-5}}\\
+&= 30.0\text{ m s}^{-1}
+\end{aligned}" />
+
+The water now splashes back at a third of that speed, which is <InlineMath math="10\text{ m s}^{-1}" />.
+
+## Force on the wall
+
+Take the direction towards the wall as positive. The water arrives at <InlineMath math="+30\text{ m s}^{-1}" /> and leaves at <InlineMath math="-10\text{ m s}^{-1}" />, so its velocity changes by **<InlineMath math="40\text{ m s}^{-1}" />, not <InlineMath math="30" />**.
+
+<BlockMath math="\begin{aligned}
+F &= \frac{m}{t}\,\Delta v=1.995\times\bigl[30-(-10)\bigr]\\
+&= 1.995\times40=79.8\text{ N}
+\end{aligned}" />
+
+The jet pushes on the wall with about <InlineMath math="80\text{ N}" />, twice the force of the wider nozzle.
+
+## Efficiency of the pump
+
+The useful output is the **kinetic energy** the water carries out of the nozzle each second. Compare it with the power the pump draws.
+
+<BlockMath math="\begin{aligned}
+P_{\text{out}} &= \tfrac12\,\frac{m}{t}\,v'^2=\tfrac12(1.995)(30.0)^2=897.8\text{ W}\\
+\eta &= \frac{P_{\text{out}}}{P_{\text{in}}}\times100\%=\frac{897.8}{1200}\times100\%=74.8\%
+\end{aligned}" />
+
+The pump turns about <InlineMath math="75\%" /> of its input into kinetic energy of the jet.
+
+## Choices that misread the narrowed nozzle
+
+- <InlineMath math="160\text{ N}" /> and <InlineMath math="150\%" /> double the mass each second as well as the speed. An efficiency above <InlineMath math="100\%" /> is impossible, which shows the pump still sends the **same volume each second**.
+- <InlineMath math="70\text{ N}" /> keeps the splash back at <InlineMath math="5.0\text{ m s}^{-1}" />, but it is a **third of the new arrival speed**, which is <InlineMath math="10\text{ m s}^{-1}" />.
 - <InlineMath math="40\text{ N}" /> and <InlineMath math="19\%" /> describe the **original nozzle**, before it is narrowed.
+
+# Answer
+
+With the narrowed nozzle the jet pushes on the wall with a **force of about <InlineMath math="80\text{ N}" />**, and the pump works at an **efficiency of about <InlineMath math="75\%" />**.
