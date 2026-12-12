@@ -15,23 +15,19 @@ const lesson: LessonModule = {
   slug: "manufactured-substances",
   translations: {
     en: {
-      description:
-        "See why alloys, glass, ceramics and composites behave as they do.",
+      description: "See why alloys, glass, ceramics and composites differ.",
       title: "Manufactured Substances in Industry",
     },
     id: {
-      description:
-        "Lihat alasan sifat paduan logam, kaca, keramik, dan komposit.",
+      description: "Lihat beda paduan logam, kaca, keramik, dan komposit.",
       title: "Bahan Buatan dalam Industri",
     },
     de: {
-      description:
-        "Sieh, warum Legierungen, Glas, Keramik und Verbunde so wirken.",
+      description: "Vergleiche Legierungen, Glas, Keramik und Verbunde.",
       title: "Industriell hergestellte Stoffe",
     },
     ms: {
-      description:
-        "Lihat sebab sifat aloi, kaca, seramik dan komposit berbeza.",
+      description: "Lihat beza sifat aloi, kaca, seramik dan komposit.",
       title: "Bahan Buatan dalam Industri",
     },
   },
