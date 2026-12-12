@@ -1,6 +1,43 @@
-# Current flows only while the supply beats the battery and the diode together
+# Given
 
-The peak is <InlineMath math="12\sqrt{2} = 17.0" /> V. Current flows only while the supply exceeds <InlineMath math="12.0 + 0.7 = 12.7" /> V, which starts when <InlineMath math="17.0 \sin\theta = 12.7" />, at <InlineMath math="\theta = 48.5^\circ" />.
+The battery is charged from a <InlineMath math="12\text{ V}" /> r.m.s. alternating supply **through a single silicon diode**, which conducts only when its forward voltage reaches <InlineMath math="0.7\text{ V}" />.
+
+The battery stays at a steady <InlineMath math="12.0\text{ V}" />, and **the wires and battery have a total resistance of <InlineMath math="0.50\,\Omega" />**.
+
+# Asked
+
+The fraction of each complete cycle during which charging current flows, and the peak charging current.
+
+# Solution
+
+Water spills over a dam only when the river rises above the top of the wall. **The battery and the diode together form a wall of <InlineMath math="12.7\text{ V}" />**, so the supply pushes current through only near the top of each positive swing.
+
+> A diode in a charging circuit conducts only while the supply exceeds the battery voltage plus the diode’s forward voltage, and never during the negative half-cycle.
+
+## Peak supply and the voltage to beat
+
+An r.m.s. value is smaller than the peak by a factor of <InlineMath math="\sqrt{2}" />. **Compare the peak with the battery and diode together**.
+
+<BlockMath math="\begin{aligned}
+V_0&=\sqrt{2}\times12=16.97\text{ V}\\
+V_{\text{on}}&=12.0+0.7=12.7\text{ V}
+\end{aligned}" />
+
+The peak of <InlineMath math="16.97\text{ V}" /> is above <InlineMath math="12.7\text{ V}" />, so **current does flow**, but only near the top of each positive half-cycle.
+
+## Fraction of the cycle with current
+
+Current starts when <InlineMath math="V_0\sin\theta" /> reaches <InlineMath math="12.7\text{ V}" />, and by symmetry it stops at the same height on the way down. **Compare the conducting angle with the whole cycle** of <InlineMath math="360^\circ" />.
+
+<BlockMath math="\begin{aligned}
+\sin\theta_1&=\frac{12.7}{16.97}=0.7484\\
+\theta_1&=48.5^\circ\\
+\theta_2&=180^\circ-48.5^\circ=131.5^\circ\\
+\Delta\theta&=131.5^\circ-48.5^\circ=83.0^\circ\\
+\text{fraction}&=\frac{83.0}{360}=0.231\approx23\%
+\end{aligned}" />
+
+The chart below plots the supply over the positive half-cycle against the <InlineMath math="12.7\text{ V}" /> line. Look for where the curve sits above the line.
 
 <Chart
   title={<>Current Flows Only Above the Line</>}
@@ -13,12 +50,22 @@ The peak is <InlineMath math="12\sqrt{2} = 17.0" /> V. Current flows only while 
   description={<>In the positive half-cycle the supply rises above the battery and diode together only between about forty-eight and one hundred thirty-two degrees, and in the negative half-cycle the diode blocks.</>}
 />
 
-By symmetry it stops at <InlineMath math="131.5^\circ" />, so it flows for <InlineMath math="83^\circ" /> of the <InlineMath math="360^\circ" /> cycle, about <InlineMath math="23\%" />. The diode **blocks the whole negative half**.
+The curve clears the line only between about <InlineMath math="48^\circ" /> and <InlineMath math="132^\circ" />, and **the diode blocks the whole negative half**, so charging lasts under a quarter of each cycle.
 
-**The peak current**: the resistance does not change when current starts, because at that moment no current flows. At the peak the supply exceeds <InlineMath math="12.7" /> V by <InlineMath math="17.0 - 12.7 = 4.3" /> V, which drives <InlineMath math="4.3 \div 0.50 = 8.5" /> A through the **total resistance**.
+## Peak charging current
 
-# Why the other options are wrong
+At the peak, the supply exceeds <InlineMath math="12.7\text{ V}" /> by the largest amount, and **that excess drives the current** through the total resistance.
 
-- <InlineMath math="46\%" /> compares the conducting angle with **half a cycle** instead of a whole cycle.
-- Never charging confuses the **r.m.s. value** with the peak, which is larger by a factor of the square root of two.
-- <InlineMath math="25\%" /> and <InlineMath math="9.9\text{ A}" /> ignore the **diode’s forward voltage**.
+<BlockMath math="I_{\text{peak}}=\frac{V_0-V_{\text{on}}}{R}=\frac{16.97-12.7}{0.50}=8.54\text{ A}\approx8.5\text{ A}" />
+
+The resistance sets the size of the current but not when it starts, because **no current flows at the instant it begins**.
+
+## Slips with the diode and the peak voltage
+
+- <InlineMath math="46\%" /> compares the conducting angle with **half a cycle** instead of the whole cycle.
+- Never charging compares the r.m.s. <InlineMath math="12\text{ V}" /> with <InlineMath math="12.7\text{ V}" />, but **the peak is about <InlineMath math="17\text{ V}" />**.
+- <InlineMath math="25\%" /> with <InlineMath math="9.9\text{ A}" /> ignores **the diode’s forward voltage** of <InlineMath math="0.7\text{ V}" />.
+
+# Answer
+
+Charging current flows for **about <InlineMath math="23\%" /> of each cycle, with a peak charging current of <InlineMath math="8.5\text{ A}" />**.
