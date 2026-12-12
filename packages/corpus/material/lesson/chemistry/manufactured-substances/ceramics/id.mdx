@@ -1,0 +1,128 @@
+export const metadata = {
+  title: "Keramik dan Kegunaannya",
+  description:
+    "Bedakan keramik tanah liat dari keramik maju, kaitkan jaringan silikat dengan titik leleh tinggi, jelaskan alasan keramik keras tetapi rapuh, dan pilih bahan.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Bahan Buatan dalam Industri",
+};
+
+## Keramik Tradisional dan Maju
+
+**Keramik** adalah padatan anorganik nonlogam yang dibentuk dan dibakar pada suhu tinggi. Keramik tradisional seperti batu bata dan gerabah berasal dari tanah liat, sedangkan keramik modern seperti aluminium oksida, magnesium oksida, dan silikon karbida memakai senyawa murni untuk komponen mesin, pelapis tanur, dan isolator listrik.
+
+Kedua jenis mengikuti resep yang sama: bentuk serbuk, lalu panaskan sampai butirannya menyatu di bawah titik lelehnya, tahap yang disebut **sintering**.
+
+### Membakar Tanah Liat
+
+Tanah liat kaolin adalah aluminium silikat terhidrat. Pembakaran dalam tungku **mengusir air** yang terikat di lapisannya, dan partikel-partikelnya menyatu menjadi padatan keras:
+
+<BlockMath math="\mathrm{Al_2Si_2O_5(OH)_4} \rightarrow \mathrm{Al_2Si_2O_7} + 2\mathrm{H_2O}" />
+
+Dengan <InlineMath math="M = 258" /> untuk kaolin dan <InlineMath math="36" /> untuk dua mol air, pot yang dibakar kehilangan sekitar sepertujuh massa tanah liat keringnya:
+
+<BlockMath math="\frac{36}{258} \times 100\% \approx 14\%" />
+
+Pada suhu pembakaran yang lebih tinggi, sebagian tanah liat meleleh menjadi fase kaca yang mengisi pori, sehingga porselen menahan air walaupun tanpa glasir.
+
+### Keramik Maju
+
+Keramik maju memakai **senyawa murni** agar setiap produksi memiliki kekerasan, titik leleh, dan sifat listrik yang sama:
+
+| Keramik | Sifat utama | Kegunaan |
+| :--- | :--- | :--- |
+| Aluminium oksida | Keras dan isolator listrik | Isolator busi |
+| Silikon karbida | Sangat keras dan tahan panas | Cakram rem, alat potong |
+| Zirkonium dioksida | Kuat dan inert secara kimia | Mahkota gigi |
+| Magnesium oksida | Titik leleh sangat tinggi | Lapisan tungku |
+
+Butiran keras silikon karbida dan aluminium oksida juga menjadi **bahan amplas yang baik**, sehingga kertas amplas dan batu gerinda memakainya untuk mengikis logam yang lebih lunak.
+
+## Jaringan Silikat
+
+Bandingkan jaringan silikat tak teratur pada kaca dengan lapisan tanah liat serta butiran kristal keramik rapat di bawah ini.
+
+<GlassCeramicLatticeLab
+  title={<>Jaringan Atom Kaca dan Keramik</>}
+  description={
+    <>
+      Ganti antara kaca soda-kapur, kaca borosilikat, keramik tradisional tanah
+      liat, dan keramik modern berkristal untuk membandingkan struktur dan daya
+      tahan panasnya.
+    </>
+  }
+  materials={["sodaLimeGlass", "borosilicateGlass", "traditionalCeramic", "advancedCeramic"]}
+  labels={{
+    material: "Pilih kaca atau keramik",
+    propertyNote: <>Sifat fisis utama</>,
+    useNote: <>Penerapan industri</>,
+    view: "Perbandingan mikrostruktur kaca dan keramik",
+    materials: {
+      sodaLimeGlass: {
+        name: "Kaca soda-kapur",
+        propertyNote: <>Jaringan <InlineMath math="\mathrm{SiO_2}" /> tak teratur dengan muai panas besar.</>,
+        useNote: <>Kaca jendela, toples, dan botol minuman.</>,
+      },
+      borosilicateGlass: {
+        name: "Kaca borosilikat",
+        propertyNote: <>Simpul boron menguatkan jaringan silika terhadap kejut termal.</>,
+        useNote: <>Gelas kimia, labu laboratorium, dan wadah oven.</>,
+      },
+      traditionalCeramic: {
+        name: "Keramik tradisional",
+        propertyNote: <>Lapisan silikat tanah liat bakar yang menyekat panas dan tahan korosi.</>,
+        useNote: <>Batu bata, genteng, dan gerabah meja makan.</>,
+      },
+      advancedCeramic: {
+        name: "Keramik modern",
+        propertyNote: <>Butiran kristal ion atau kovalen rapat bertitik leleh amat tinggi.</>,
+        useNote: <>Pelapis tanur, isolator busi, dan komponen turbin.</>,
+      },
+    },
+    parts: {
+      silicaTetrahedron: "Tetrahedron silika",
+      boronNode: "Simpul boron oksida",
+      clayLayer: "Lapisan lempung aluminosilikat",
+      crystalGrain: "Butiran kristal keramik",
+    },
+  }}
+/>
+
+Kaca mempertahankan ikatan silikon dan oksigen yang sama dengan kristal tetapi tanpa keteraturan jarak jauh, sedangkan tanah liat bakar dan keramik maju mengunci butirannya dalam **jaringan kristal yang kaku**.
+
+Setiap atom silikon berikatan dengan empat atom oksigen dan setiap oksigen menjembatani dua atom silikon, sehingga melelehkan padatan ini berarti memutus **banyak ikatan kovalen kuat** sekaligus.
+
+## Keras tetapi Rapuh
+
+Ikatan ion dan kovalen yang kuat memberi keramik titik leleh jauh melampaui logam harian.
+
+<Chart
+  title={<>Titik Leleh Keramik dan Logam</>}
+  bars="apart"
+  categories={["Aluminium", "Tembaga", "Besi", "Aluminium oksida", "Magnesium oksida"]}
+  series={[
+    { label: "Titik leleh (°C)", mark: "bar", values: [660, 1085, 1538, 2072, 2852] },
+  ]}
+  valueLabel="Titik leleh (°C)"
+  description={
+    <>
+      Logam: aluminium <InlineMath math="660^\circ\text{C}" />, tembaga{" "}
+      <InlineMath math="1{.}085^\circ\text{C}" />, besi{" "}
+      <InlineMath math="1{.}538^\circ\text{C}" />. Keramik: aluminium oksida{" "}
+      <InlineMath math="2{.}072^\circ\text{C}" /> dan magnesium oksida{" "}
+      <InlineMath math="2{.}852^\circ\text{C}" />.
+    </>
+  }
+/>
+
+Jangan menyamakan kekerasan dengan ketahanan benturan. Keramik bersifat keras, tahan panas, dan inert secara kimia, namun tetap **getas**: benturan keras memecahkannya karena jaringan ion atau kovalen yang kaku tidak sanggup meluncur seperti bidang logam.
+
+> Keramik keras karena ikatannya kuat dan tetap, dan rapuh karena alasan yang persis sama.
+
+## Memilih Bahan
+
+Cocokkan setiap tugas dengan bahan yang **susunan partikelnya** memberi sifat yang dibutuhkan: lapisan tungku, badan pesawat, dan gelas kimia yang dipanaskan langsung di atas pembakar.
+
+Pelapis tanur butuh **keramik** modern seperti magnesium oksida karena bertitik leleh <InlineMath math="2{.}852^\circ\text{C}" /> dan menyekat panas. Badan pesawat butuh **duralumin** yang memadukan bobot ringan dan kekuatan tinggi. Gelas kimia di atas api langsung butuh **kaca borosilikat** karena koefisien muainya kecil sehingga tahan kejut termal.
+
+Jika tidak ada satu bahan yang memiliki semua sifat yang dibutuhkan, insinyur menggabungkan dua bahan menjadi **komposit**, misalnya batang baja di dalam beton.

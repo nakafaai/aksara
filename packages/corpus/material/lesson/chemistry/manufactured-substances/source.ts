@@ -11,23 +11,27 @@ const lesson: LessonModule = {
     de: "industriell-hergestellte-stoffe",
     ms: "bahan-buatan-dalam-industri",
   },
-  sections: ["alloy-glass-ceramic"],
+  sections: ["alloys", "glass", "ceramics", "composites"],
   slug: "manufactured-substances",
   translations: {
     en: {
-      description: "See why alloys, glass and ceramics behave as they do.",
+      description:
+        "See why alloys, glass, ceramics and composites behave as they do.",
       title: "Manufactured Substances in Industry",
     },
     id: {
-      description: "Lihat alasan sifat paduan logam, kaca, dan keramik.",
+      description:
+        "Lihat alasan sifat paduan logam, kaca, keramik, dan komposit.",
       title: "Bahan Buatan dalam Industri",
     },
     de: {
-      description: "Sieh, warum Legierungen, Glas und Keramik so wirken.",
+      description:
+        "Sieh, warum Legierungen, Glas, Keramik und Verbunde so wirken.",
       title: "Industriell hergestellte Stoffe",
     },
     ms: {
-      description: "Lihat sebab sifat aloi, kaca dan seramik berbeza.",
+      description:
+        "Lihat sebab sifat aloi, kaca, seramik dan komposit berbeza.",
       title: "Bahan Buatan dalam Industri",
     },
   },
