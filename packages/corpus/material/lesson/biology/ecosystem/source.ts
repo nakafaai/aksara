@@ -5,6 +5,18 @@ const lesson: LessonModule = {
   domain: "biology",
   key: "lesson.biology.ecosystem",
   kind: "lesson",
+  retired: [
+    {
+      routeSlugs: {
+        en: "community-and-population",
+        id: "komunitas-dan-populasi",
+        de: "gemeinschaft-und-population",
+        ms: "komuniti-dan-populasi",
+      },
+      slug: "community-population",
+      successor: "food-webs",
+    },
+  ],
   routeSlugs: {
     de: "oekosystem",
     en: "ecosystem",

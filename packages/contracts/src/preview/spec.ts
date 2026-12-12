@@ -44,8 +44,8 @@ function matchesArticleDocument(
   );
 }
 
-/** Checks whether two optional evidence URL lists match in exact order. */
-function sameEvidenceUrls(
+/** Checks whether two optional lists of strings match in exact order. */
+function sameStrings(
   left: readonly string[] | undefined,
   right: readonly string[] | undefined
 ) {
@@ -68,7 +68,8 @@ function matchesMaterialDocument(
     projection.contentKey === document.route.contentKey &&
     projection.appLocale === document.route.appLocale &&
     projection.artifactLocale === document.route.artifactLocale &&
-    sameEvidenceUrls(projection.evidenceUrls, document.route.evidenceUrls) &&
+    sameStrings(projection.evidenceUrls, document.route.evidenceUrls) &&
+    sameStrings(projection.formerPaths, document.route.formerPaths) &&
     projection.materialKey === document.route.materialKey &&
     projection.order === document.route.order &&
     projection.publicPath === document.route.publicPath &&

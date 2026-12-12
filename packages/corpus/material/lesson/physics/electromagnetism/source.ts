@@ -5,6 +5,18 @@ const lesson: LessonModule = {
   domain: "physics",
   key: "lesson.physics.electromagnetism",
   kind: "lesson",
+  retired: [
+    {
+      routeSlugs: {
+        en: "force-induction-and-transformers",
+        id: "gaya-induksi-dan-transformator",
+        de: "kraft-induktion-und-transformator",
+        ms: "daya-aruhan-dan-transformer",
+      },
+      slug: "induction-transformer",
+      successor: "magnetic-force",
+    },
+  ],
   routeSlugs: {
     en: "electromagnetism",
     id: "elektromagnetisme",

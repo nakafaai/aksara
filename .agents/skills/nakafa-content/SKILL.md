@@ -72,6 +72,7 @@ Read only what the task needs. Each reference owns one concern.
 | Learner-facing punctuation                     | [Learner facing punctuation](references/punctuation.md) |
 | Emphasis markers                               | [Emphasis](references/emphasis.md)                      |
 | Internal and external links                    | [Links](references/links.md)                            |
+| Splitting, renaming, or retiring a section     | [Public routes](references/routes.md)                   |
 | Search titles, descriptions, and search intent | [Search and answer engines](references/search.md)       |
 | Mathematics and code in MDX                    | [Mathematics and code](references/math.md)              |
 | Graphs, diagrams, and components               | [Components and visuals](references/visuals.md)         |

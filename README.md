@@ -111,6 +111,7 @@ bun run boundaries
 bun run locales
 bun run points
 bun run visuals
+bun run routes
 bun run headings
 bun run workflows
 bun run native

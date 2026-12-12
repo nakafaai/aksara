@@ -5,6 +5,18 @@ const lesson: LessonModule = {
   domain: "chemistry",
   key: "lesson.chemistry.carbon-compound",
   kind: "lesson",
+  retired: [
+    {
+      routeSlugs: {
+        en: "homologous-series-and-isomers",
+        id: "deret-homolog-dan-isomer",
+        de: "homologe-reihen-und-isomere",
+        ms: "siri-homolog-dan-isomer",
+      },
+      slug: "homologous-series",
+      successor: "series",
+    },
+  ],
   routeSlugs: {
     en: "carbon-compound",
     id: "senyawa-karbon",

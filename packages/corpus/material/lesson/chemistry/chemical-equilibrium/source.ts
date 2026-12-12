@@ -5,6 +5,18 @@ const lesson: LessonModule = {
   domain: "chemistry",
   key: "lesson.chemistry.chemical-equilibrium",
   kind: "lesson",
+  retired: [
+    {
+      routeSlugs: {
+        en: "equilibrium-constant-and-shift",
+        id: "tetapan-dan-pergeseran-kesetimbangan",
+        de: "gleichgewichtskonstante-und-verschiebung",
+        ms: "pemalar-dan-anjakan-keseimbangan",
+      },
+      slug: "constant-shift",
+      successor: "dynamic",
+    },
+  ],
   routeSlugs: {
     en: "chemical-equilibrium",
     id: "kesetimbangan-kimia",

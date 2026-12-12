@@ -5,6 +5,18 @@ const lesson: LessonModule = {
   domain: "biology",
   key: "lesson.biology.cellular-respiration",
   kind: "lesson",
+  retired: [
+    {
+      routeSlugs: {
+        en: "aerobic-respiration-and-fermentation",
+        id: "respirasi-aerob-dan-fermentasi",
+        de: "zellatmung-und-gaerung",
+        ms: "respirasi-aerob-dan-fermentasi",
+      },
+      slug: "aerobic-fermentation",
+      successor: "aerobic-respiration",
+    },
+  ],
   routeSlugs: {
     en: "cellular-respiration",
     id: "respirasi-sel",

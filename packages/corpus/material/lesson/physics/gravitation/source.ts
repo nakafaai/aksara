@@ -5,6 +5,18 @@ const lesson: LessonModule = {
   domain: "physics",
   key: "lesson.physics.gravitation",
   kind: "lesson",
+  retired: [
+    {
+      routeSlugs: {
+        en: "universal-gravitation-and-satellites",
+        id: "gravitasi-universal-dan-satelit",
+        de: "gravitationsgesetz-und-satelliten",
+        ms: "kegravitian-semesta-dan-satelit",
+      },
+      slug: "universal-gravitation",
+      successor: "newton-gravitation",
+    },
+  ],
   routeSlugs: {
     en: "gravitation",
     id: "gravitasi",

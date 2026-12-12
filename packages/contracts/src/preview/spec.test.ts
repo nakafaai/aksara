@@ -199,6 +199,20 @@ describe("local preview manifest", () => {
           previewArtifact(
             {
               ...testMaterialProjection,
+              formerPaths: [
+                PublicPathSchema.make("subjects/test/material/old"),
+              ],
+            },
+            "e"
+          ),
+        ],
+        document: testMaterialDocument,
+      },
+      {
+        artifacts: [
+          previewArtifact(
+            {
+              ...testMaterialProjection,
               evidenceUrls: ["https://example.edu/other-source"],
             },
             "b"

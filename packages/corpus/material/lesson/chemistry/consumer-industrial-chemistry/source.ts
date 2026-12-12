@@ -5,6 +5,18 @@ const lesson: LessonModule = {
   domain: "chemistry",
   key: "lesson.chemistry.consumer-industrial-chemistry",
   kind: "lesson",
+  retired: [
+    {
+      routeSlugs: {
+        en: "soap-additives-and-nanotechnology",
+        id: "sabun-aditif-dan-nanoteknologi",
+        de: "seife-zusatzstoffe-und-nanotechnologie",
+        ms: "sabun-bahan-tambah-dan-nanoteknologi",
+      },
+      slug: "consumer-products",
+      successor: "oils-soaps",
+    },
+  ],
   routeSlugs: {
     en: "consumer-and-industrial-chemistry",
     id: "kimia-konsumen-dan-industri",

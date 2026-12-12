@@ -5,6 +5,18 @@ const lesson: LessonModule = {
   domain: "chemistry",
   key: "lesson.chemistry.acid-base-salt",
   kind: "lesson",
+  retired: [
+    {
+      routeSlugs: {
+        en: "acids-alkalis-and-salts",
+        id: "asam-basa-ph-dan-garam",
+        de: "saeuren-laugen-und-salze",
+        ms: "asid-alkali-dan-garam",
+      },
+      slug: "acid-alkali",
+      successor: "acids-alkalis",
+    },
+  ],
   routeSlugs: {
     en: "acid-base-and-salt",
     id: "asam-basa-dan-garam",

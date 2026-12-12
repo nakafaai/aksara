@@ -37,6 +37,7 @@ import {
   MaterialDomainDescriptorSchema,
   requireMaterialDomain,
 } from "#corpus/material/domain";
+import { requireSuccessors, retiredPaths } from "#corpus/material/retired";
 import { materialLessonPath } from "#corpus/material/route";
 import type { LessonMaterialSource } from "#corpus/material/schema";
 import { LessonMaterialSourceSchema } from "#corpus/material/schema";
@@ -108,12 +109,13 @@ export const projectMaterial = Effect.fn("AksaraCorpus.projectMaterial")(
     const { descriptor, source } = binding;
     const localeCode = appLocaleCode(appLocale);
     const owner = `${source.key}:${section.slug}:${localeCode}`;
-    const [publicPath, translation] = yield* Effect.all(
+    const [publicPath, translation, formerPaths] = yield* Effect.all(
       [
         materialLessonPath(source, section, descriptor, appLocale),
         requireSourceLocale(source.translations, appLocale, owner),
+        retiredPaths(source, descriptor, section, appLocale),
       ],
-      { concurrency: 2 }
+      { concurrency: 3 }
     );
     const contentKey = `${source.assetRoot}/${section.slug}`;
     const graph = yield* makeLearningGraphIdentity({
@@ -138,6 +140,7 @@ export const projectMaterial = Effect.fn("AksaraCorpus.projectMaterial")(
         ...(section.evidenceUrls === undefined
           ? {}
           : { evidenceUrls: section.evidenceUrls }),
+        ...(Arr.isArrayNonEmpty(formerPaths) ? { formerPaths } : {}),
         graph,
         materialKey: source.key,
         order: sectionIndex + 1,
@@ -187,6 +190,7 @@ export const validateMaterialSources = Effect.fn(
       return yield* new MaterialRootError({ assetRoot: source.assetRoot });
     }
     MutableHashSet.add(roots, source.assetRoot);
+    yield* requireSuccessors(source);
     const descriptor = yield* requireMaterialDomain(
       descriptors,
       source.domain,
@@ -215,14 +219,20 @@ export const validateMaterialEntries = Effect.fn(
     }
     MutableHashSet.add(heads, head);
 
-    const route = routeIdentity(entry.route);
-    if (MutableHashSet.has(routes, route)) {
-      return yield* new MaterialRouteError({
+    const paths = [entry.route.publicPath, ...(entry.route.formerPaths ?? [])];
+    for (const publicPath of paths) {
+      const route = routeIdentity({
         appLocale: entry.route.appLocale,
-        publicPath: entry.route.publicPath,
+        publicPath,
       });
+      if (MutableHashSet.has(routes, route)) {
+        return yield* new MaterialRouteError({
+          appLocale: entry.route.appLocale,
+          publicPath,
+        });
+      }
+      MutableHashSet.add(routes, route);
     }
-    MutableHashSet.add(routes, route);
   }
 
   return Arr.sort(

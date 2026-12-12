@@ -5,6 +5,18 @@ const lesson: LessonModule = {
   domain: "physics",
   key: "lesson.physics.heat",
   kind: "lesson",
+  retired: [
+    {
+      routeSlugs: {
+        en: "heat-capacity-and-gas-laws",
+        id: "kalor-jenis-dan-hukum-gas",
+        de: "waermekapazitaet-und-gasgesetze",
+        ms: "muatan-haba-dan-hukum-gas",
+      },
+      slug: "heat-gas-laws",
+      successor: "thermal-equilibrium",
+    },
+  ],
   routeSlugs: {
     en: "heat",
     id: "kalor",

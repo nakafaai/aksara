@@ -5,6 +5,18 @@ const lesson: LessonModule = {
   domain: "biology",
   key: "lesson.biology.cell-chemistry",
   kind: "lesson",
+  retired: [
+    {
+      routeSlugs: {
+        en: "water-and-biomolecules",
+        id: "air-dan-biomolekul",
+        de: "wasser-und-biomolekuele",
+        ms: "air-dan-biomolekul",
+      },
+      slug: "water-biomolecules",
+      successor: "water",
+    },
+  ],
   routeSlugs: {
     de: "chemie-der-zelle",
     en: "cell-chemistry",

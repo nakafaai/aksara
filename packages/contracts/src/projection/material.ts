@@ -10,6 +10,7 @@ import { ContentKeySchema, PublicPathSchema } from "#contracts/ids";
 import type { AppLocale, AppLocaleCode } from "#contracts/locale";
 import { AppLocaleSchema, ArtifactLocaleSchema } from "#contracts/locale";
 import { encodeJsonText } from "#contracts/text/json";
+import { compareCodeUnits } from "#contracts/text/order";
 import { isHttpsUrl, SINGLE_SPACED_LINE_PATTERN } from "#contracts/text/syntax";
 
 const MATERIAL_KEY_PATTERN =
@@ -133,12 +134,39 @@ export const MaterialEvidenceUrlsSchema = Schema.NonEmptyArray(
   )
 );
 
+/** Checks that former paths are strictly ascending, which also makes them unique. */
+function isAscending(paths: readonly string[]) {
+  return Arr.every(
+    Arr.zip(paths, Arr.drop(paths, 1)),
+    ([left, right]) => compareCodeUnits(left, right) < 0
+  );
+}
+
+/**
+ * The public paths that a retired lesson section answered before it moved into
+ * this one, in this lesson's locale: strictly ascending, so each appears once
+ * and the signed bytes have one order. A reader answers each with a permanent
+ * redirect to this lesson.
+ */
+export const MaterialFormerPathsSchema = Schema.NonEmptyArray(
+  MaterialPublicPathSchema
+).pipe(
+  Schema.check(
+    Schema.makeFilter(isAscending, {
+      description: "Strictly ascending public paths of retired lessons.",
+      identifier: "MaterialFormerPaths",
+      message: "Expected strictly ascending former material paths.",
+    })
+  )
+);
+
 /** Stable route fields shared by material routes and published projections. */
 const MaterialLessonRouteFields = {
   appLocale: AppLocaleSchema,
   artifactLocale: ArtifactLocaleSchema,
   contentKey: ContentKeySchema,
   evidenceUrls: Schema.optionalKey(MaterialEvidenceUrlsSchema),
+  formerPaths: Schema.optionalKey(MaterialFormerPathsSchema),
   graph: LearningGraphIdentitySchema,
   materialKey: MaterialKeySchema,
   order: Schema.Finite.pipe(
@@ -211,6 +239,27 @@ function hasCoherentMaterialNamespace(input: {
   );
 }
 
+/**
+ * Checks that every former path stays in the lesson's own locale namespace and
+ * never names the lesson itself, so a redirect never leaves its locale or loops.
+ */
+function hasCoherentFormerPaths(input: {
+  readonly appLocale: AppLocale;
+  readonly formerPaths?: readonly string[];
+  readonly publicPath: string;
+}) {
+  const namespace = `${materialPublicNamespace(input.appLocale)}/`;
+  return Arr.every(
+    input.formerPaths ?? [],
+    (path) => path !== input.publicPath && path.startsWith(namespace)
+  );
+}
+
+const coherentFormerPaths = Schema.makeFilter(hasCoherentFormerPaths, {
+  message:
+    "Expected former material paths in the lesson's own namespace, apart from its public path.",
+});
+
 /** Non-authored material route fields preserved from Nakafa's registry. */
 export const MaterialLessonRouteSchema = Schema.Struct({
   ...MaterialLessonRouteFields,
@@ -227,6 +276,7 @@ export const MaterialLessonRouteSchema = Schema.Struct({
         "Expected the material public path to use its locale-owned namespace.",
     })
   ),
+  Schema.check(coherentFormerPaths),
   Schema.check(
     Schema.makeFilter(hasCoherentMaterialGraph, {
       message:
@@ -258,6 +308,7 @@ export const MaterialLessonProjectionSchema = Schema.Struct({
         "Expected the material public path to use its locale-owned namespace.",
     })
   ),
+  Schema.check(coherentFormerPaths),
   Schema.check(
     Schema.makeFilter(hasCoherentMaterialGraph, {
       message:
@@ -311,6 +362,9 @@ export function canonicalizeMaterialProjection(
     ...(projection.evidenceUrls === undefined
       ? {}
       : { evidenceUrls: projection.evidenceUrls }),
+    ...(projection.formerPaths === undefined
+      ? {}
+      : { formerPaths: projection.formerPaths }),
     graph: canonicalizeLearningGraphIdentity(projection.graph),
     kind: projection.kind,
     materialKey: projection.materialKey,
