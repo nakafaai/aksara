@@ -44,6 +44,11 @@ const KEPT_LABS = ["LabEquipmentLab", "WasteSortLab", "SpillResponseLab"].map(
   element
 );
 const MOVED_LAB = element("SpecimenDrawingLab");
+const OTHER_LABS = [
+  "CellCutawayLab",
+  "VirusStructureLab",
+  "VirusReplicationLab",
+].map(element);
 
 /** Commits one section that holds every lab and moves three labs to a new first section. */
 const splitLesson = Effect.fn("PointsTest.splitLesson")(function* () {
@@ -250,7 +255,7 @@ layer(NodeServices.layer, { excludeTestServices: true })(
         const root = yield* createRepository();
         yield* writeFiles(root, {
           [WHOLE]: lesson(...KEPT_LABS, MOVED_LAB),
-          [OTHER_LESSON]: lesson(...KEPT_LABS),
+          [OTHER_LESSON]: lesson(...OTHER_LABS),
         });
         yield* commitAll(root, "two lessons");
         yield* writeFiles(root, {
