@@ -1,0 +1,115 @@
+export const metadata = {
+  title: "Orbit Satelit dan Kecepatan Lepas",
+  description:
+    "Kelajuan dan periode orbit satelit buatan, orbit geostasioner dan orbit rendah Bumi, serta kecepatan lepas untuk meninggalkan medan gravitasi planet.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Gravitasi",
+};
+
+## Kelajuan Orbit Melingkar
+
+Satelit tetap berada pada orbit melingkar ketika gravitasi menyediakan **gaya sentripetal** yang tepat untuk terus membelokkan lintasannya mengelilingi planet. Menyamakan <InlineMath math="GMm/r^2" /> dengan <InlineMath math="mv^2/r" /> menghasilkan kelajuan orbit.
+
+<BlockMath math="v = \sqrt{\frac{GM}{r}}" />
+
+Massa satelit itu sendiri saling menghapus, jadi teleskop yang berat dan cubesat yang mungil melaju dengan kelajuan yang sama pada orbit yang sama. Jari-jari orbit yang lebih besar berarti tarikan lebih lemah, kelajuan linear lebih rendah, dan periode orbit jauh lebih panjang.
+
+> Jari-jari orbit selalu sama dengan jari-jari planet ditambah ketinggian satelit di atas tanah.
+
+## Jari-jari dan Periode Orbit
+
+Satu putaran menempuh satu keliling penuh dengan kelajuan orbit, jadi **periode orbit** langsung diperoleh. Menggabungkannya dengan rumus kelajuan menunjukkan bahwa <InlineMath math="T" /> tumbuh sebanding dengan <InlineMath math="r^{3/2}" />, persis seperti ramalan hukum ketiga Kepler.
+
+<BlockMath math="T = \frac{2\pi r}{v}" />
+
+### Satelit X dan Y
+
+Selalu tambahkan jari-jari planet <InlineMath math="R" /> ke ketinggian <InlineMath math="h" /> sebelum memasukkannya ke rumus orbit. Bandingkan dua satelit yang mengorbit Bumi pada ketinggian <InlineMath math="3R" /> dan <InlineMath math="R" /> pada model berikut, dengan **periode X** sebagai nilai yang diketahui.
+
+<OrbitRadiusLab
+  title={<>Dua Orbit Satelit Mengelilingi Bumi</>}
+  description={
+    <>
+      Satelit X mengorbit pada ketinggian <InlineMath math="3R" /> dengan
+      periode <InlineMath math="8{,}0\text{ jam}" />, sedangkan satelit Y pada
+      ketinggian <InlineMath math="R" />.
+    </>
+  }
+  labels={{
+    knownName: "Satelit X",
+    knownRadius: <>Jari-jari orbit X</>,
+    otherName: "Satelit Y",
+    otherPeriod: <>Periode orbit Y</>,
+    otherRadius: <>Jari-jari orbit Y</>,
+    viewLabel: "Dua satelit mengorbit Bumi pada ketinggian berbeda",
+  }}
+  knownHeight={3}
+  knownPeriod={8}
+  otherHeight={1}
+/>
+
+Karena X berada pada <InlineMath math="4R" /> dan Y pada <InlineMath math="2R" /> dari pusat Bumi, memperkecil jari-jari orbit menjadi setengah memperpendek periode dengan faktor <InlineMath math="2\sqrt{2}" />, sehingga periode Y sekitar <InlineMath math="2{,}8\text{ jam}" />. Di sini yang menentukan hanya **perbandingan jari-jari**.
+
+### Satu Putaran Stasiun
+
+Stasiun Luar Angkasa Internasional terbang <InlineMath math="400\text{ km}" /> di atas tanah, jadi jari-jari orbitnya <InlineMath math="6{,}77 \times 10^{6}\text{ m}" />. Untuk Bumi, hasil kali <InlineMath math="GM" /> bernilai <InlineMath math="3{,}98 \times 10^{14}\text{ m}^3\text{ s}^{-2}" />, jadi kelajuan dan periodenya dapat dihitung.
+
+<MathContainer>
+<BlockMath math="v = \sqrt{\frac{3{,}98 \times 10^{14}}{6{,}77 \times 10^{6}}} = 7{,}67 \times 10^{3}\text{ m s}^{-1}" />
+<BlockMath math="T = \frac{2\pi (6{,}77 \times 10^{6})}{7{,}67 \times 10^{3}} = 5{,}55 \times 10^{3}\text{ s}" />
+</MathContainer>
+
+Periode itu sekitar <InlineMath math="92" /> menit, jadi awaknya melihat **sekitar enam belas kali matahari terbit** setiap hari.
+
+## Satelit Geostasioner
+
+**Satelit geostasioner** mengorbit di atas khatulistiwa searah dengan rotasi Bumi, dengan periode satu hari. Akibatnya satelit itu tetap berada di atas satu titik di tanah, dan antena parabola penerima tidak perlu diputar. Satelit televisi dan cuaca memakai orbit ini.
+
+Menyusun ulang hukum ketiga Kepler dengan <InlineMath math="T = 86{.}400\text{ s}" /> menentukan jari-jari orbitnya.
+
+<BlockMath math="r = \sqrt[3]{\frac{GMT^2}{4\pi^2}} = \sqrt[3]{\frac{(3{,}98 \times 10^{14})(86{.}400)^2}{4\pi^2}} = 4{,}22 \times 10^{7}\text{ m}" />
+
+Setelah dikurangi jari-jari Bumi, satelit berada sekitar <InlineMath math="36{.}000\text{ km}" /> di atas khatulistiwa. **Satelit nongeostasioner** seperti stasiun luar angkasa dan satelit navigasi memakai jari-jari lain, jadi satelit itu bergerak melintasi langit dan stasiun bumi hanya dapat melacaknya selama sebagian putaran.
+
+## Kecepatan Lepas
+
+**Kecepatan lepas** adalah kelajuan peluncuran minimum dari jarak <InlineMath math="r" /> untuk meninggalkan medan gravitasi planet tanpa dorongan tambahan.
+
+<BlockMath math="v_{\text{lepas}} = \sqrt{\frac{2GM}{r}}" />
+
+Pada jarak berapa pun, kecepatan lepas bernilai <InlineMath math="\sqrt{2}" /> kali kelajuan orbit melingkar. Di permukaan Bumi, orbit melingkar memerlukan <InlineMath math="7{,}91\text{ km s}^{-1}" />, sedangkan lepas dari Bumi memerlukan <InlineMath math="11{,}2\text{ km s}^{-1}" />. Geser pengatur jarak di bawah untuk membandingkan kedua kurva dari permukaan hingga ke luar angkasa.
+
+<MathVisual
+  title={<>Kelajuan Orbit dan Kecepatan Lepas</>}
+  description={
+    <>
+      Jarak dari pusat Bumi dalam jari-jari Bumi <InlineMath math="R" />{" "}
+      terhadap kelajuan dalam <InlineMath math="\text{km s}^{-1}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 7 }, y: { min: 0, max: 12 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "n", min: 1, max: 7, value: 1, step: 0.1, label: "n" },
+    ],
+    objects: [
+      { id: "orbit", kind: "function", appearance: "primary", formula: "7.906/sqrt(x)", domain: { min: 1, max: 7 } },
+      { id: "escape", kind: "function", appearance: "warning", formula: "7.906sqrt(2)/sqrt(x)", domain: { min: 1, max: 7 } },
+      { id: "now", kind: "path", appearance: "reference", points: [{ x: "n", y: "0" }, { x: "n", y: "7.906sqrt(2)/sqrt(n)" }] },
+    ],
+    readouts: [
+      { key: "orbit-speed", formula: "7.906/sqrt(n)" },
+      { key: "escape-speed", formula: "7.906sqrt(2)/sqrt(n)" },
+    ],
+  }}
+  labels={{
+    n: <>Jarak dalam <InlineMath math="R" /></>,
+    "orbit-speed": <>Laju orbit (<InlineMath math="\text{km s}^{-1}" />)</>,
+    "escape-speed": <>Kecepatan lepas (<InlineMath math="\text{km s}^{-1}" />)</>,
+  }}
+/>
+
+Pada <InlineMath math="n = 2" /> kurva orbit memberi kelajuan <InlineMath math="5{,}59\text{ km s}^{-1}" />, yang sama dengan <InlineMath math="7{,}91/\sqrt{2}" />. Benda langit yang lebih kecil memiliki kecepatan lepas jauh lebih rendah. Kecepatan lepas Bulan hanya <InlineMath math="2{,}37\text{ km s}^{-1}" />, sehingga molekul gas yang cepat lolos ke angkasa dan Bulan **tidak dapat menahan atmosfer**.

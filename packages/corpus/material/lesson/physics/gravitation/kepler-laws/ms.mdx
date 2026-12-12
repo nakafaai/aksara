@@ -1,0 +1,123 @@
+export const metadata = {
+  title: "Hukum Kepler bagi Gerakan Planet",
+  description:
+    "Tiga Hukum Kepler bagi gerakan planet, orbit elips dengan sapuan luas yang sama, hubungan tempoh dan jejari orbit, serta pengiraan jisim Matahari.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Kegravitian",
+};
+
+## Tiga Peraturan Orbit
+
+Lama sebelum Newton menerangkan graviti, Johannes Kepler mengkaji data cerapan planet selama bertahun-tahun dan menemukan tiga peraturan geometri yang menghuraikan **setiap orbit planet dan satelit**:
+
+1. Setiap planet bergerak dalam orbit **elips** dengan Matahari di salah satu fokusnya.
+2. Garis yang menyambungkan planet dengan Matahari mencakupi **luas yang sama dalam selang masa yang sama**.
+3. Kuasa dua tempoh orbit berkadar terus dengan kuasa tiga jejari orbit purata.
+
+Peraturan ini menghuraikan cara planet bergerak tanpa menerangkan sebabnya. Newton kemudian menunjukkan bahawa ketiga-tiganya berpunca daripada satu sebab, iaitu daya tarikan yang melemah mengikut kuasa dua jarak.
+
+## Elips dan Luas Sama
+
+Sebuah **elips** mempunyai dua titik fokus. Matahari berada di salah satu fokus dan fokus yang lain kosong, jadi jarak planet dari Matahari sentiasa berubah sepanjang satu pusingan.
+
+### Perihelion dan Afelion
+
+Titik paling dekat dengan Matahari dipanggil **perihelion** dan titik paling jauh dipanggil **afelion**. Bumi tiba di perihelion pada awal Januari pada jarak kira-kira <InlineMath math="1.47 \times 10^{11}\text{ m}" /> dan di afelion pada awal Julai pada jarak kira-kira <InlineMath math="1.52 \times 10^{11}\text{ m}" />.
+
+> Planet bergerak paling laju di perihelion dan paling perlahan di afelion kerana graviti memecutnya semasa menghampiri lalu memperlahankannya semasa menjauh.
+
+### Menyapu Luas Sama
+
+Berhampiran perihelion, garis ke Matahari pendek, jadi planet perlu bergerak lebih laju untuk mencakupi luas yang sama setiap hari. Tukar planet atau laraskan **kesipian orbit** di bawah untuk melihat anjakan fokus, sapuan luas yang sama, dan nisbah yang menghubungkan tempoh dengan jejari.
+
+<KeplerOrbitPeriodLab
+  title={<>Orbit Elips dan Tiga Hukum Kepler</>}
+  description={
+    <>
+      Pilih planet atau komet dan ubah kesipian orbit untuk membandingkan laju
+      perihelion dan afelion, sektor luas sama, serta nisbah Kepler.
+    </>
+  }
+  bodies={["mercury", "earth", "mars", "jupiter", "comet"]}
+  eccentricity={{ min: 0, max: 0.75, value: 0.25 }}
+  labels={{
+    body: "Jasad pengorbit",
+    bodies: {
+      mercury: "Utarid",
+      earth: "Bumi",
+      mars: "Marikh",
+      jupiter: "Musytari",
+      comet: "Komet",
+    },
+    eccentricity: "Kesipian",
+    radius: <>Jejari orbit purata</>,
+    ratio: <>Nisbah Kepler</>,
+    period: <>Tempoh orbit</>,
+    speed: <>Laju orbit semasa</>,
+    parts: {
+      sun: "Matahari",
+      planet: "Jasad pengorbit",
+      perihelion: "Perihelion",
+      aphelion: "Afelion",
+      focus: "Fokus kosong",
+      areaSector: "Sektor luas sama",
+    },
+    view: "Orbit elips heliosentrik 3D menunjukkan Matahari di satu fokus, perihelion, afelion, dan sektor luas sama",
+  }}
+/>
+
+Menaikkan kesipian meregangkan elips dan membesarkan beza laju antara perihelion dan afelion, tetapi **nisbah kuasa dua tempoh kepada kuasa tiga jejari purata** kekal terikat pada jisim Matahari.
+
+## Tempoh dan Jejari Orbit
+
+Bagi orbit yang hampir bulat, graviti membekalkan **daya memusat**. Menyamakan <InlineMath math="GMm/r^2" /> dengan <InlineMath math="m(2\pi/T)^2 r" /> lalu menghapuskan jisim planet <InlineMath math="m" /> menghasilkan Hukum Kepler Ketiga dalam bentuk Newton.
+
+<BlockMath math="T^2 = \frac{4\pi^2}{GM} r^3" />
+
+Pemalar di sebelah kanan hanya bergantung pada jisim pusat <InlineMath math="M" />. Semua planet Matahari berkongsi satu nilai <InlineMath math="T^2/r^3" />, dan semua satelit Bumi berkongsi nilai yang lain.
+
+Data sebenar lima planet mengesahkan **hubungan kuasa yang curam** itu apabila jarak diukur dalam unit astronomi dan tempoh dalam tahun Bumi.
+
+<ScatterDiagram
+  title={<>Tempoh Orbit Lima Planet</>}
+  description={
+    <>
+      Jarak purata dari Matahari dalam unit astronomi melawan tempoh orbit dalam
+      tahun Bumi, daripada Utarid hingga Musytari.
+    </>
+  }
+  xAxisLabel="Jarak dari Matahari (AU)"
+  yAxisLabel="Tempoh orbit (tahun)"
+  datasets={[
+    {
+      name: "Planet",
+      color: "var(--chart-1)",
+      points: [
+        { x: 0.387, y: 0.241 },
+        { x: 0.723, y: 0.615 },
+        { x: 1, y: 1 },
+        { x: 1.524, y: 1.881 },
+        { x: 5.203, y: 11.86 },
+      ],
+    },
+  ]}
+/>
+
+Dalam unit ini pemalar Matahari bernilai satu, jadi <InlineMath math="T^2 = r^3" /> berlaku secara terus. Titik-titik itu melengkung ke atas kerana tempoh bertambah lebih cepat daripada jarak.
+
+## Menggunakan Hukum Ketiga
+
+Dua pengiraan ringkas berikut menunjukkan cara hukum ketiga meramalkan tempoh dan cara hukum itu mengukur jisim yang tidak mungkin ditimbang.
+
+Marikh mengorbit pada jarak purata <InlineMath math="1.524\text{ AU}" />. Dalam unit astronomi dan tahun Bumi, hukum ketiga terus memberikan **tempoh orbitnya**.
+
+<BlockMath math="T = \sqrt{1.524^3} = 1.88\text{ tahun}" />
+
+Hasil ini sepadan dengan titik Marikh pada rajah, iaitu <InlineMath math="1.881" /> tahun.
+
+Bumi mengorbit pada <InlineMath math="r = 1.496 \times 10^{11}\text{ m}" /> dengan tempoh <InlineMath math="T = 3.156 \times 10^{7}\text{ s}" />. Menyusun semula hukum ketiga menukar orbit itu kepada **jisim Matahari**.
+
+<BlockMath math="M = \frac{4\pi^2 (1.496 \times 10^{11})^3}{(6.67 \times 10^{-11})(3.156 \times 10^{7})^2} = 1.99 \times 10^{30}\text{ kg}" />
+
+Kaedah yang sama menggunakan orbit sebuah bulan untuk **menimbang mana-mana planet**, dan dengan cara inilah Newton mula-mula menganggarkan jisim Musytari daripada bulan-bulannya.

@@ -1,7 +1,7 @@
 export const metadata = {
-  title: "Universal Gravitation and Kepler Orbits",
+  title: "Universal Gravitation and Weight",
   description:
-    "Newton's law of universal gravitation, planetary surface gravity, circular satellite orbits, Kepler's laws, and escape speed calculations.",
+    "Newton's law of universal gravitation, the inverse-square rule, gravitational field strength at and above a planet's surface, and how weight differs from mass.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2026-11-16",
   subject: "Gravitation",
@@ -17,7 +17,11 @@ Here <InlineMath math="G" /> equals <InlineMath math="6.67 \times 10^{-11}\text{
 
 > Every gravitational distance starts at the centre of each body, never at its outer surface.
 
-Doubling the separation cuts the pull to one quarter rather than one half, because the denominator squares <InlineMath math="r" />. Slide the distance control below to track how steeply the inverse-square curve drops.
+The force always attracts and never repels. It acts on both bodies at once, so the stone pulls the Earth upward just as hard as the Earth pulls the stone down. The Earth barely moves because its mass is so much larger.
+
+## The Inverse Square Rule
+
+Doubling the separation cuts the pull to one quarter rather than one half, because the denominator squares <InlineMath math="r" />. This **inverse-square** behaviour makes gravity fade quickly near a body and slowly far away. Slide the distance control below to track how steeply the curve drops.
 
 <MathVisual
   title={<>Gravitational Force against Distance</>}
@@ -49,21 +53,37 @@ Doubling the separation cuts the pull to one quarter rather than one half, becau
   }}
 />
 
-At <InlineMath math="r = 3" />, the ratio reads one ninth, so a <InlineMath math="36\text{ N}" /> pull falls to <InlineMath math="4\text{ N}" />. By Newton's third law, the Earth pulls the Moon with the exact same force size that the Moon exerts on the Earth.
+At <InlineMath math="r = 3" />, the ratio reads one ninth, so a <InlineMath math="36\text{ N}" /> pull falls to <InlineMath math="4\text{ N}" />. By **Newton's third law**, the Earth pulls the Moon with the exact same force size that the Moon exerts on the Earth.
 
-## Planetary Gravity and Orbits
+## Comparing Two Pulls
 
-Gravity sets both how strongly a planet pulls objects at its surface and how fast a **natural or artificial satellite** must travel to stay aloft without firing engines.
+Putting numbers into the law shows how differently gravity behaves at human and planetary scale. Earth has mass <InlineMath math="5.97 \times 10^{24}\text{ kg}" />, the Moon has mass <InlineMath math="7.35 \times 10^{22}\text{ kg}" />, and their centres sit <InlineMath math="3.84 \times 10^{8}\text{ m}" /> apart.
+
+<BlockMath math="F = \frac{(6.67 \times 10^{-11})(5.97 \times 10^{24})(7.35 \times 10^{22})}{(3.84 \times 10^{8})^2} = 1.98 \times 10^{20}\text{ N}" />
+
+That **enormous force** keeps the Moon on its monthly path around the Earth. Two students of <InlineMath math="60\text{ kg}" /> each, standing <InlineMath math="1.0\text{ m}" /> apart, attract each other with only <InlineMath math="2.4 \times 10^{-7}\text{ N}" />, far too small to notice against the friction under their shoes.
+
+## Gravitational Field Strength
+
+A planet fills the space around it with a **gravitational field**. The field strength <InlineMath math="g" /> at a point is the force on each kilogram placed there, so its unit <InlineMath math="\text{N kg}^{-1}" /> is the same as <InlineMath math="\text{m s}^{-2}" />. Field lines point toward the planet's centre.
 
 ### Surface Gravity
 
-Setting an object's weight equal to Newton's gravitational force cancels the falling object's own mass <InlineMath math="m" />, defining **gravitational acceleration** <InlineMath math="g" />.
+Setting an object's weight equal to Newton's gravitational force cancels the object's own mass <InlineMath math="m" />, which leaves the **field strength** of the planet alone.
 
 <BlockMath math="g = \frac{GM}{r^2}" />
 
-Gravitational acceleration depends only on the planet's mass <InlineMath math="M" /> and distance <InlineMath math="r" /> from its centre. At the Earth's surface, <InlineMath math="R" /> is <InlineMath math="6.37 \times 10^{6}\text{ m}" /> and <InlineMath math="g" /> is <InlineMath math="9.81\text{ m s}^{-2}" />.
+Field strength depends only on the planet's mass <InlineMath math="M" /> and the distance <InlineMath math="r" /> from its centre. At the Earth's surface, <InlineMath math="R" /> is <InlineMath math="6.37 \times 10^{6}\text{ m}" /> and <InlineMath math="g" /> is <InlineMath math="9.81\text{ m s}^{-2}" />.
 
-Changing both planetary mass and radius alters surface gravity, orbital speed, and escape speed in different ways. Compare Earth beside a planet with twice the Earth's mass and twice its radius in the model below.
+### Gravity at Altitude
+
+Moving away from the surface increases <InlineMath math="r" />, so <InlineMath math="g" /> falls. Astronauts aboard the International Space Station at <InlineMath math="400\text{ km}" /> altitude still experience <InlineMath math="8.69\text{ m s}^{-2}" />, nearly **ninety percent of surface gravity**. They float because they and the station fall around the Earth together.
+
+Much further out, at the distance of the Moon's orbit, <InlineMath math="g" /> falls to only <InlineMath math="2.7 \times 10^{-3}\text{ m s}^{-2}" />. That weak field is still strong enough to curve the Moon's path into a **closed orbit** around the Earth.
+
+### Gravity on Other Planets
+
+Changing both planetary mass and radius alters surface gravity, orbital speed, and escape speed in different ways. Compare Earth beside a planet with **twice the Earth's mass and twice its radius** in the model below.
 
 <PlanetCompareLab
   title={<>Comparing Surface Gravity Across Two Planets</>}
@@ -86,181 +106,18 @@ Changing both planetary mass and radius alters surface gravity, orbital speed, a
   radius={2}
 />
 
-On Planet Z, doubling both <InlineMath math="M" /> and <InlineMath math="R" /> cuts <InlineMath math="g" /> in half because radius is squared in the denominator. Meanwhile, astronauts aboard the International Space Station at <InlineMath math="400\text{ km}" /> altitude still experience <InlineMath math="8.69\text{ m s}^{-2}" />, nearly ninety percent of surface gravity. They float because they and the station fall around the Earth together.
-
-### Satellite Orbits
-
-A satellite stays in a circular orbit when gravity provides the exact **centripetal force** needed to bend its path continuously around the planet.
-
-<BlockMath math="v = \sqrt{\frac{GM}{r}}" />
-
-The satellite's own mass cancels out, so a heavy telescope and a tiny cubesat travel at the same speed in the same orbit. A larger orbital radius means a weaker pull, a slower linear speed, and a much longer orbital period.
-
-Always add the planet's radius <InlineMath math="R" /> to any altitude <InlineMath math="h" /> above the ground before substituting into an orbital formula. Compare two satellites orbiting above the Earth's surface at heights of <InlineMath math="3R" /> and <InlineMath math="R" /> below.
-
-<OrbitRadiusLab
-  title={<>Two Satellite Orbits Above Earth</>}
-  description={
-    <>
-      Satellite X orbits at altitude <InlineMath math="3R" /> with period{" "}
-      <InlineMath math="8.0\text{ hours}" />, while satellite Y orbits at
-      altitude <InlineMath math="R" />.
-    </>
-  }
-  labels={{
-    knownName: "Satellite X",
-    knownRadius: <>Orbital radius of X</>,
-    otherName: "Satellite Y",
-    otherPeriod: <>Period of Y</>,
-    otherRadius: <>Orbital radius of Y</>,
-    viewLabel: "Two satellites orbiting the Earth at different altitudes",
-  }}
-  knownHeight={3}
-  knownPeriod={8}
-  otherHeight={1}
-/>
-
-Because X lies at <InlineMath math="4R" /> and Y lies at <InlineMath math="2R" /> from Earth's centre, halving the orbital radius reduces the period by a factor of <InlineMath math="2\sqrt{2}" />, giving about <InlineMath math="2.8\text{ hours}" /> for satellite Y.
-
-## Kepler Laws of Motion
-
-Johannes Kepler discovered three geometric rules that describe every planetary and satellite orbit before Newton explained why they work:
-
-1. Every planet moves in an **ellipse** with the Sun at one focus.
-2. The line joining a planet to the Sun sweeps **equal areas in equal times**, so a planet speeds up near perihelion and slows down near aphelion.
-3. The square of the orbital period is proportional to the cube of the mean orbital radius.
-
-<BlockMath math="T^2 = \frac{4\pi^2}{GM} r^3" />
-
-> A planet moves fastest at perihelion and slowest at aphelion because gravity pulls forward on approach and backward as it climbs away.
-
-Switch between planets or adjust the orbital eccentricity below to watch the focus offset, equal-area sweeps, and the constant ratio linking period squared to radius cubed.
-
-<KeplerOrbitPeriodLab
-  title={<>Elliptical Orbits and Kepler's Three Laws</>}
-  description={
-    <>
-      Pick a solar-system body and vary the orbital eccentricity to compare
-      perihelion speed, aphelion speed, equal-area sectors, and the period-radius
-      ratio.
-    </>
-  }
-  bodies={["mercury", "earth", "mars", "jupiter", "comet"]}
-  eccentricity={{ min: 0, max: 0.75, value: 0.25 }}
-  labels={{
-    body: "Orbiting body",
-    bodies: {
-      mercury: "Mercury",
-      earth: "Earth",
-      mars: "Mars",
-      jupiter: "Jupiter",
-      comet: "Comet",
-    },
-    eccentricity: "Eccentricity",
-    radius: <>Mean orbital radius</>,
-    ratio: <>Kepler ratio</>,
-    period: <>Orbital period</>,
-    speed: <>Current orbital speed</>,
-    parts: {
-      sun: "Sun",
-      planet: "Orbiting body",
-      perihelion: "Perihelion",
-      aphelion: "Aphelion",
-      focus: "Empty focus",
-      areaSector: "Equal-area sweep",
-    },
-    view: "3D heliocentric elliptical orbit showing the Sun at one focus, perihelion, aphelion, and equal-area sectors",
-  }}
-/>
-
-Raising eccentricity stretches the ellipse and sharpens the speed swing between perihelion and aphelion, yet the ratio of period squared to mean radius cubed stays locked to the Sun's mass.
-
-Real measurements of five planets confirm that steep power law when distances are measured in astronomical units and periods in Earth years.
-
-<ScatterDiagram
-  title={<>Orbital Periods of Five Planets</>}
-  description={
-    <>
-      Mean distance from the Sun in astronomical units against orbital period
-      in Earth years, from Mercury to Jupiter.
-    </>
-  }
-  xAxisLabel="Distance from the Sun (AU)"
-  yAxisLabel="Orbital period (years)"
-  datasets={[
-    {
-      name: "Planets",
-      color: "var(--chart-1)",
-      points: [
-        { x: 0.387, y: 0.241 },
-        { x: 0.723, y: 0.615 },
-        { x: 1, y: 1 },
-        { x: 1.524, y: 1.881 },
-        { x: 5.203, y: 11.86 },
-      ],
-    },
-  ]}
-/>
-
-A geostationary satellite uses the same relation with a period of <InlineMath math="86{,}400\text{ s}" />, placing its orbital radius at <InlineMath math="4.22 \times 10^{7}\text{ m}" />, roughly <InlineMath math="36{,}000\text{ km}" /> above the equator.
-
-## Escape Speed from Planets
-
-**Escape velocity** is the minimum launch speed needed from distance <InlineMath math="r" /> to leave a planet's gravitational well without any further thrust.
-
-<BlockMath math="v_{\text{esc}} = \sqrt{\frac{2GM}{r}}" />
-
-At any distance, escape velocity is <InlineMath math="\sqrt{2}" /> times the circular orbital speed. At Earth's surface, circular orbit requires <InlineMath math="7.91\text{ km s}^{-1}" />, whereas escape requires <InlineMath math="11.2\text{ km s}^{-1}" />. Drag the radial distance slider below to compare both curves from the surface out into space.
-
-<MathVisual
-  title={<>Orbital Speed and Escape Velocity</>}
-  description={
-    <>
-      Distance from Earth's centre in Earth radii <InlineMath math="R" />{" "}
-      against speed in <InlineMath math="\text{km s}^{-1}" />.
-    </>
-  }
-  scene={{
-    space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 7 }, y: { min: 0, max: 12 } },
-    view: { kind: "fit", padding: 0.06 },
-    parameters: [
-      { name: "n", min: 1, max: 7, value: 1, step: 0.1, label: "n" },
-    ],
-    objects: [
-      { id: "orbit", kind: "function", appearance: "primary", formula: "7.906/sqrt(x)", domain: { min: 1, max: 7 } },
-      { id: "escape", kind: "function", appearance: "warning", formula: "7.906sqrt(2)/sqrt(x)", domain: { min: 1, max: 7 } },
-      { id: "now", kind: "path", appearance: "reference", points: [{ x: "n", y: "0" }, { x: "n", y: "7.906sqrt(2)/sqrt(n)" }] },
-    ],
-    readouts: [
-      { key: "orbit-speed", formula: "7.906/sqrt(n)" },
-      { key: "escape-speed", formula: "7.906sqrt(2)/sqrt(n)" },
-    ],
-  }}
-  labels={{
-    n: <>Distance in <InlineMath math="R" /></>,
-    "orbit-speed": <>Orbital speed (<InlineMath math="\text{km s}^{-1}" />)</>,
-    "escape-speed": <>Escape velocity (<InlineMath math="\text{km s}^{-1}" />)</>,
-  }}
-/>
-
-Smaller worlds have much lower escape speeds. The Moon's escape velocity is only <InlineMath math="2.37\text{ km s}^{-1}" />, so fast thermal gas molecules leak into space and leave the Moon without an atmosphere.
-
-## Orbital Calculation Checks
-
-Work through two benchmark checks using SI units and centre-to-centre radii.
-
-**Mars gravity check.** Mars has mass <InlineMath math="6.42 \times 10^{23}\text{ kg}" /> and radius <InlineMath math="3.39 \times 10^{6}\text{ m}" />. Find its surface gravitational acceleration.
+On Planet Z, doubling both <InlineMath math="M" /> and <InlineMath math="R" /> cuts <InlineMath math="g" /> in half because radius is squared in the denominator. Mars shows the same effect with real data, a mass of <InlineMath math="6.42 \times 10^{23}\text{ kg}" /> and a radius of <InlineMath math="3.39 \times 10^{6}\text{ m}" />.
 
 <BlockMath math="g = \frac{(6.67 \times 10^{-11})(6.42 \times 10^{23})}{(3.39 \times 10^{6})^2} = 3.73\text{ m s}^{-2}" />
 
-Surface gravity on Mars is about thirty-eight percent of Earth's, matching its smaller mass and radius.
+Surface gravity on Mars is about **thirty-eight percent** of Earth's, matching its smaller mass and radius.
 
-**High orbit check.** A satellite orbits Earth at <InlineMath math="2R" /> from Earth's centre, meaning altitude <InlineMath math="R" /> above the surface. Find its linear speed and orbital period.
+## Mass and Weight
 
-<MathContainer>
-<BlockMath math="v = \frac{7.91}{\sqrt{2}} = 5.59\text{ km s}^{-1}" />
-<BlockMath math="T = \frac{2\pi (1.274 \times 10^{7})}{5{,}590} = 1.43 \times 10^{4}\text{ s} \approx 3.98\text{ hours}" />
-</MathContainer>
+**Mass** measures the amount of matter in a body. It stays the same everywhere and is measured in kilograms. **Weight** is the gravitational force on that mass, measured in newtons, so it changes with the local field strength.
 
-Checking the speed graph at <InlineMath math="n = 2" /> gives the exact same <InlineMath math="5.59\text{ km s}^{-1}" /> reading.
+<BlockMath math="W = mg" />
+
+An astronaut of mass <InlineMath math="70\text{ kg}" /> weighs <InlineMath math="687\text{ N}" /> on Earth, <InlineMath math="261\text{ N}" /> on Mars, and <InlineMath math="113\text{ N}" /> on the Moon, where <InlineMath math="g" /> is <InlineMath math="1.62\text{ m s}^{-2}" />. The astronaut's mass stays <InlineMath math="70\text{ kg}" /> in all three places.
+
+A spring balance stretches under weight, so its reading would drop on the Moon. A **beam balance** compares two weights in the same field, so it gives the same mass reading on any planet.

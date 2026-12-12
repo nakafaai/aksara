@@ -1,7 +1,7 @@
 export const metadata = {
-  title: "Gravitationsgesetz und Keplersche Gesetze",
+  title: "Gravitationsgesetz und Gewichtskraft",
   description:
-    "Newtons Gravitationsgesetz, Fallbeschleunigung auf Planeten, Kreisbahnen von Satelliten, die Keplerschen Gesetze und Fluchtgeschwindigkeiten.",
+    "Newtons Gravitationsgesetz, das Abstandsquadratgesetz, die Gravitationsfeldstärke an und über einer Planetenoberfläche und der Unterschied zwischen Masse und Gewicht.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2026-11-16",
   subject: "Gravitation",
@@ -9,15 +9,19 @@ export const metadata = {
 
 ## Newtons Gravitationsgesetz
 
-Lass am Abend einen Stein fallen und blicke zugleich zum Mond hinauf. Beide folgen **Newtons Gravitationsgesetz**: Jede Masse im Universum zieht jede andere Masse entlang der Verbindungslinie ihrer Mittelpunkte an.
+Lass einen Stein fallen und schau am selben Abend zum Mond. Beide folgen **Newtons Gravitationsgesetz**: Jede Masse im Universum zieht jede andere Masse entlang der Verbindungslinie ihrer Mittelpunkte an.
 
 <BlockMath math="F = \frac{G m_1 m_2}{r^2}" />
 
-Dabei beträgt <InlineMath math="G" /> genau <InlineMath math="6{,}67 \times 10^{-11}\text{ N m}^2\text{ kg}^{-2}" />, <InlineMath math="m_1" /> und <InlineMath math="m_2" /> sind die Massen in Kilogramm und <InlineMath math="r" /> ist der Mittelpunktsabstand in Metern. Weil <InlineMath math="G" /> winzig ist, fällt die Anziehung erst bei planetaren Massen spürbar ins Gewicht.
+Dabei ist <InlineMath math="G" /> gleich <InlineMath math="6{,}67 \times 10^{-11}\text{ N m}^2\text{ kg}^{-2}" />, <InlineMath math="m_1" /> und <InlineMath math="m_2" /> sind die beiden Massen in Kilogramm und <InlineMath math="r" /> ist der Abstand der Mittelpunkte in Metern. Weil <InlineMath math="G" /> winzig ist, wird Gravitation erst spürbar, wenn mindestens ein Körper die Größe eines Planeten hat.
 
 > Jeder Gravitationsabstand beginnt im Mittelpunkt eines Körpers, niemals an seiner Oberfläche.
 
-Verdoppelst du den Abstand, sinkt die Kraft auf ein Viertel statt auf die Hälfte, weil <InlineMath math="r" /> im Nenner quadriert steht. Bewege den Abstandsregler unten und verfolge den steilen Abfall der Kurve.
+Die Kraft zieht immer an und stößt nie ab. Sie wirkt gleichzeitig auf beide Körper, also zieht der Stein die Erde genauso stark nach oben wie die Erde den Stein nach unten. Die Erde bewegt sich kaum, weil ihre Masse so viel größer ist.
+
+## Das Abstandsquadratgesetz
+
+Verdoppelst du den Abstand, sinkt die Anziehung auf ein Viertel und nicht auf die Hälfte, weil der Nenner <InlineMath math="r" /> quadriert. Durch dieses **Abstandsquadratgesetz** nimmt die Gravitation nahe am Körper schnell und weit draußen langsam ab. Verschiebe den Abstandsregler unten und verfolge, wie steil die Kurve fällt.
 
 <MathVisual
   title={<>Gravitationskraft über dem Abstand</>}
@@ -49,21 +53,37 @@ Verdoppelst du den Abstand, sinkt die Kraft auf ein Viertel statt auf die Hälft
   }}
 />
 
-Bei dreifachem Abstand beträgt das Verhältnis ein Neuntel, sodass eine Kraft von <InlineMath math="36\text{ N}" /> auf <InlineMath math="4\text{ N}" /> schrumpft. Nach Newtons drittem Gesetz zieht die Erde den Mond mit exakt demselben Betrag an wie der Mond die Erde.
+Bei <InlineMath math="r = 3" /> beträgt das Verhältnis ein Neuntel, also schrumpft eine Anziehung von <InlineMath math="36\text{ N}" /> auf <InlineMath math="4\text{ N}" />. Nach dem **dritten Newtonschen Gesetz** zieht die Erde den Mond mit genau demselben Kraftbetrag an wie der Mond die Erde.
 
-## Gravitation und Satelliten
+## Zwei Anziehungen im Vergleich
 
-Die Anziehung eines Planeten bestimmt sowohl das freie Fallen an seiner Oberfläche als auch das nötige Tempo jedes **natürlichen oder künstlichen Satelliten** im Orbit. Dieselbe Formel verknüpft dabei die Planetenmasse mit der Fallbeschleunigung am Boden und der Bahngeschwindigkeit weit oben im Raum.
+Setzt du Zahlen in das Gesetz ein, zeigt sich, wie verschieden Gravitation im menschlichen und im planetaren Maßstab wirkt. Die Erde hat die Masse <InlineMath math="5{,}97 \times 10^{24}\text{ kg}" />, der Mond die Masse <InlineMath math="7{,}35 \times 10^{22}\text{ kg}" />, und ihre Mittelpunkte liegen <InlineMath math="3{,}84 \times 10^{8}\text{ m}" /> auseinander.
+
+<BlockMath math="F = \frac{(6{,}67 \times 10^{-11})(5{,}97 \times 10^{24})(7{,}35 \times 10^{22})}{(3{,}84 \times 10^{8})^2} = 1{,}98 \times 10^{20}\text{ N}" />
+
+Diese **gewaltige Kraft** hält den Mond auf seiner monatlichen Bahn um die Erde. Zwei Lernende mit je <InlineMath math="60\text{ kg}" />, die <InlineMath math="1{,}0\text{ m}" /> voneinander entfernt stehen, ziehen sich nur mit <InlineMath math="2{,}4 \times 10^{-7}\text{ N}" /> an, viel zu wenig gegen die Reibung unter ihren Schuhen.
+
+## Gravitationsfeldstärke
+
+Ein Planet erfüllt den Raum um sich mit einem **Gravitationsfeld**. Die Feldstärke <InlineMath math="g" /> an einem Punkt ist die Kraft auf jedes dort platzierte Kilogramm, daher entspricht ihre Einheit <InlineMath math="\text{N kg}^{-1}" /> der Einheit <InlineMath math="\text{m s}^{-2}" />. Die Feldlinien zeigen zum Mittelpunkt des Planeten.
 
 ### Fallbeschleunigung
 
-Setzt man die Gewichtskraft eines fallenden Körpers gleich Newtons Gravitationskraft, kürzt sich seine Masse <InlineMath math="m" /> heraus und liefert die **Fallbeschleunigung** <InlineMath math="g" />.
+Setzt du die Gewichtskraft eines Körpers gleich der Gravitationskraft, kürzt sich seine eigene Masse <InlineMath math="m" /> heraus, und nur die **Feldstärke** des Planeten bleibt übrig.
 
 <BlockMath math="g = \frac{GM}{r^2}" />
 
-Die Fallbeschleunigung hängt allein von der Planetenmasse <InlineMath math="M" /> und dem Abstand <InlineMath math="r" /> vom Mittelpunkt ab. An der Erdoberfläche mit dem Radius <InlineMath math="6{,}37 \times 10^{6}\text{ m}" /> beträgt <InlineMath math="g" /> rund <InlineMath math="9{,}81\text{ m s}^{-2}" />.
+Die Feldstärke hängt nur von der Planetenmasse <InlineMath math="M" /> und vom Abstand <InlineMath math="r" /> zum Mittelpunkt ab. An der Erdoberfläche ist <InlineMath math="R" /> gleich <InlineMath math="6{,}37 \times 10^{6}\text{ m}" /> und <InlineMath math="g" /> gleich <InlineMath math="9{,}81\text{ m s}^{-2}" />.
 
-Ändern sich Masse und Radius zugleich, reagieren Fallbeschleunigung, Bahngeschwindigkeit und Fluchtgeschwindigkeit unterschiedlich. Vergleiche die Erde unten mit einem Planeten doppelter Masse und doppelten Radius.
+### Schwerkraft in der Höhe
+
+Wer sich von der Oberfläche entfernt, vergrößert <InlineMath math="r" />, also sinkt <InlineMath math="g" />. Auf der Internationalen Raumstation in <InlineMath math="400\text{ km}" /> Höhe wirken noch <InlineMath math="8{,}69\text{ m s}^{-2}" />, fast **neunzig Prozent der Oberflächengravitation**. Die Crew schwebt, weil sie zusammen mit der Station um die Erde fällt.
+
+Viel weiter draußen, im Abstand der Mondbahn, sinkt <InlineMath math="g" /> auf nur <InlineMath math="2{,}7 \times 10^{-3}\text{ m s}^{-2}" />. Dieses schwache Feld reicht dennoch aus, um die Bahn des Mondes zu einer **geschlossenen Umlaufbahn** um die Erde zu krümmen.
+
+### Andere Planeten
+
+Ändern sich Masse und Radius eines Planeten zugleich, verändern sich Oberflächengravitation, Bahngeschwindigkeit und Fluchtgeschwindigkeit auf verschiedene Weise. Vergleiche im Modell unten die Erde mit einem Planeten, der **die doppelte Masse und den doppelten Radius** besitzt.
 
 <PlanetCompareLab
   title={<>Oberflächengravitation zweier Planeten</>}
@@ -87,181 +107,18 @@ Die Fallbeschleunigung hängt allein von der Planetenmasse <InlineMath math="M" 
   radius={2}
 />
 
-Auf Planet Z halbiert das Verdoppeln von <InlineMath math="M" /> und <InlineMath math="R" /> den Wert von <InlineMath math="g" />, weil der Radius im Nenner quadriert steht. Auf der Internationalen Raumstation in <InlineMath math="400\text{ km}" /> Höhe wirkt immer noch <InlineMath math="8{,}69\text{ m s}^{-2}" />. Astronauten schweben, weil sie gemeinsam mit der Station ständig um die Erde frei fallen.
-
-### Satellitenkreisbahnen
-
-Ein Satellit bleibt auf einer Kreisbahn, weil die Gravitation exakt die **Zentripetalkraft** liefert, die seine Bahn fortlaufend um den Planeten krümmt.
-
-<BlockMath math="v = \sqrt{\frac{GM}{r}}" />
-
-Die Satellitenmasse kürzt sich heraus, sodass ein schweres Teleskop und ein Kleinsatellit auf derselben Bahn gleich schnell fliegen. Ein größerer Bahnradius bedeutet eine schwächere Anziehung, geringere Bahngeschwindigkeit und längere Umlaufzeit.
-
-Addiere stets den Planetenradius <InlineMath math="R" /> zur Flughöhe <InlineMath math="h" /> über der Oberfläche. Vergleiche unten zwei Satelliten in den Höhen <InlineMath math="3R" /> und <InlineMath math="R" /> über der Erdoberfläche.
-
-<OrbitRadiusLab
-  title={<>Zwei Satellitenbahnen um die Erde</>}
-  description={
-    <>
-      Satellit X kreist in Höhe <InlineMath math="3R" /> mit einer Umlaufzeit
-      von <InlineMath math="8{,}0\text{ Stunden}" />, Satellit Y in Höhe{" "}
-      <InlineMath math="R" />.
-    </>
-  }
-  labels={{
-    knownName: "Satellit X",
-    knownRadius: <>Bahnradius von X</>,
-    otherName: "Satellit Y",
-    otherPeriod: <>Umlaufzeit von Y</>,
-    otherRadius: <>Bahnradius von Y</>,
-    viewLabel: "Zwei Satelliten auf verschieden hohen Kreisbahnen um die Erde",
-  }}
-  knownHeight={3}
-  knownPeriod={8}
-  otherHeight={1}
-/>
-
-Da X den Bahnradius <InlineMath math="4R" /> und Y den Bahnradius <InlineMath math="2R" /> hat, verkürzt die Halbierung des Bahnradius die Umlaufzeit um den Faktor <InlineMath math="2\sqrt{2}" /> auf etwa <InlineMath math="2{,}8\text{ Stunden}" />.
-
-## Die drei Keplerschen Gesetze
-
-Johannes Kepler formulierte drei geometrische Gesetzmäßigkeiten für Planetenbahnen, noch bevor Newton die zugehörige Kraft herleitete:
-
-1. Jeder Planet bewegt sich auf einer **Ellipse**, in deren einem Brennpunkt die Sonne steht.
-2. Der Fahrstrahl von der Sonne zum Planeten überstreicht **gleiche Flächen in gleichen Zeiten**, weshalb ein Planet im Perihel schneller und im Aphel langsamer läuft.
-3. Die Quadrate der Umlaufzeiten verhalten sich wie die dritten Potenzen der mittleren Bahnradien.
-
-<BlockMath math="T^2 = \frac{4\pi^2}{GM} r^3" />
-
-> Im Perihel erreicht ein Planet sein Tempo-Maximum und im Aphel sein Minimum, weil die Gravitation ihn beim Annähern beschleunigt und beim Entfernen abbremst.
-
-Wechsle unten zwischen Himmelskörpern und verändere die Exzentrizität, um Brennpunktlage, flächengleiche Sektoren und das konstante Kepler-Verhältnis zu beobachten.
-
-<KeplerOrbitPeriodLab
-  title={<>Ellipsenbahnen und die Keplerschen Gesetze</>}
-  description={
-    <>
-      Wähle einen Himmelskörper und passe die Exzentrizität an, um
-      Geschwindigkeit im Perihel und Aphel, flächengleiche Sektoren und das
-      Kepler-Verhältnis zu prüfen.
-    </>
-  }
-  bodies={["mercury", "earth", "mars", "jupiter", "comet"]}
-  eccentricity={{ min: 0, max: 0.75, value: 0.25 }}
-  labels={{
-    body: "Himmelskörper",
-    bodies: {
-      mercury: "Merkur",
-      earth: "Erde",
-      mars: "Mars",
-      jupiter: "Jupiter",
-      comet: "Komet",
-    },
-    eccentricity: "Exzentrizität",
-    radius: <>Mittlerer Bahnradius</>,
-    ratio: <>Kepler-Verhältnis</>,
-    period: <>Umlaufzeit</>,
-    speed: <>Aktuelle Bahngeschwindigkeit</>,
-    parts: {
-      sun: "Sonne",
-      planet: "Himmelskörper",
-      perihelion: "Perihel",
-      aphelion: "Aphel",
-      focus: "Leerer Brennpunkt",
-      areaSector: "Flächengleicher Sektor",
-    },
-    view: "Heliozentrische 3D-Ellipsenbahn mit Sonne in einem Brennpunkt, Perihel, Aphel und flächengleichen Sektoren",
-  }}
-/>
-
-Größere Exzentrizität streckt die Ellipse und verstärkt den Geschwindigkeitsunterschied zwischen Perihel und Aphel, doch das Verhältnis aus Quadrat der Umlaufzeit und dritter Potenz des mittleren Radius hängt allein von der Sonnenmasse ab.
-
-Messwerte von fünf Planeten bestätigen diesen steilen Zusammenhang in Astronomischen Einheiten und Erdjahren.
-
-<ScatterDiagram
-  title={<>Umlaufzeiten von fünf Planeten</>}
-  description={
-    <>
-      Mittlerer Sonnenabstand in Astronomischen Einheiten gegen die Umlaufzeit
-      in Erdjahren, von Merkur bis Jupiter.
-    </>
-  }
-  xAxisLabel="Sonnenabstand (AE)"
-  yAxisLabel="Umlaufzeit (Jahre)"
-  datasets={[
-    {
-      name: "Planeten",
-      color: "var(--chart-1)",
-      points: [
-        { x: 0.387, y: 0.241 },
-        { x: 0.723, y: 0.615 },
-        { x: 1, y: 1 },
-        { x: 1.524, y: 1.881 },
-        { x: 5.203, y: 11.86 },
-      ],
-    },
-  ]}
-/>
-
-Ein geostationärer Satellit nutzt dasselbe Gesetz mit einer Umlaufzeit von <InlineMath math="86{,}400\text{ s}" /> und kreist daher bei einem Bahnradius von <InlineMath math="4{,}22 \times 10^{7}\text{ m}" />, rund <InlineMath math="36{,}000\text{ km}" /> über dem Äquator.
-
-## Fluchtgeschwindigkeit
-
-Die **Fluchtgeschwindigkeit** ist die kleinste Startgeschwindigkeit ab Abstand <InlineMath math="r" />, mit der ein Körper das Gravitationsfeld eines Planeten ohne weiteren Antrieb verlässt.
-
-<BlockMath math="v_{\text{flucht}} = \sqrt{\frac{2GM}{r}}" />
-
-In jeder Höhe liegt sie um den Faktor <InlineMath math="\sqrt{2}" /> über der Kreisbahngeschwindigkeit. An der Erdoberfläche beträgt die Kreisbahngeschwindigkeit <InlineMath math="7{,}91\text{ km s}^{-1}" />, die Fluchtgeschwindigkeit dagegen <InlineMath math="11{,}2\text{ km s}^{-1}" />. Verschiebe den Abstandsregler unten und vergleiche beide Kurven.
-
-<MathVisual
-  title={<>Bahngeschwindigkeit und Fluchtgeschwindigkeit</>}
-  description={
-    <>
-      Abstand vom Erdmittelpunkt in Erdradien <InlineMath math="R" /> gegen die
-      Geschwindigkeit in <InlineMath math="\text{km s}^{-1}" />.
-    </>
-  }
-  scene={{
-    space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 7 }, y: { min: 0, max: 12 } },
-    view: { kind: "fit", padding: 0.06 },
-    parameters: [
-      { name: "n", min: 1, max: 7, value: 1, step: 0.1, label: "n" },
-    ],
-    objects: [
-      { id: "orbit", kind: "function", appearance: "primary", formula: "7.906/sqrt(x)", domain: { min: 1, max: 7 } },
-      { id: "escape", kind: "function", appearance: "warning", formula: "7.906sqrt(2)/sqrt(x)", domain: { min: 1, max: 7 } },
-      { id: "now", kind: "path", appearance: "reference", points: [{ x: "n", y: "0" }, { x: "n", y: "7.906sqrt(2)/sqrt(n)" }] },
-    ],
-    readouts: [
-      { key: "orbit-speed", formula: "7.906/sqrt(n)" },
-      { key: "escape-speed", formula: "7.906sqrt(2)/sqrt(n)" },
-    ],
-  }}
-  labels={{
-    n: <>Abstand in <InlineMath math="R" /></>,
-    "orbit-speed": <>Bahngeschwindigkeit (<InlineMath math="\text{km s}^{-1}" />)</>,
-    "escape-speed": <>Fluchtgeschwindigkeit (<InlineMath math="\text{km s}^{-1}" />)</>,
-  }}
-/>
-
-Massearme Himmelskörper haben niedrige Fluchtgeschwindigkeiten. Beim Mond genügen <InlineMath math="2{,}37\text{ km s}^{-1}" />, weshalb schnelle Gasmoleküle ins All entweichen und der Mond keine dauerhafte Atmosphäre hält.
-
-## Bahnberechnungen
-
-Prüfe die folgenden zwei Rechenschritte mit SI-Einheiten und Mittelpunktsabständen.
-
-**Marsgravitation prüfen.** Mars hat die Masse <InlineMath math="6{,}42 \times 10^{23}\text{ kg}" /> und den Radius <InlineMath math="3{,}39 \times 10^{6}\text{ m}" />. Bestimme seine Fallbeschleunigung an der Oberfläche.
+Auf Planet Z halbiert die Verdopplung von <InlineMath math="M" /> und <InlineMath math="R" /> den Wert von <InlineMath math="g" />, weil der Radius im Nenner quadriert wird. Der Mars zeigt denselben Effekt mit echten Daten, einer Masse von <InlineMath math="6{,}42 \times 10^{23}\text{ kg}" /> und einem Radius von <InlineMath math="3{,}39 \times 10^{6}\text{ m}" />.
 
 <BlockMath math="g = \frac{(6{,}67 \times 10^{-11})(6{,}42 \times 10^{23})}{(3{,}39 \times 10^{6})^2} = 3{,}73\text{ m s}^{-2}" />
 
-Die Marsgravitation beträgt rund achtunddreißig Prozent des Erdwerts, passend zu seiner geringeren Masse.
+Die Oberflächengravitation des Mars beträgt rund **achtunddreißig Prozent** des Erdwerts, passend zu seiner kleineren Masse und seinem kleineren Radius.
 
-**Hohe Umlaufbahn prüfen.** Ein Satellit umkreist die Erde im Abstand <InlineMath math="2R" /> vom Erdmittelpunkt. Bestimme Bahngeschwindigkeit und Umlaufzeit.
+## Masse und Gewichtskraft
 
-<MathContainer>
-<BlockMath math="v = \frac{7{,}91}{\sqrt{2}} = 5{,}59\text{ km s}^{-1}" />
-<BlockMath math="T = \frac{2\pi (1{,}274 \times 10^{7})}{5{,}590} = 1{,}43 \times 10^{4}\text{ s} \approx 3{,}98\text{ Stunden}" />
-</MathContainer>
+Die **Masse** gibt an, wie viel Materie ein Körper enthält. Sie ist überall gleich und wird in Kilogramm gemessen. Die **Gewichtskraft** ist die Gravitationskraft auf diese Masse und wird in Newton gemessen, daher ändert sie sich mit der örtlichen Feldstärke.
 
-Der Geschwindigkeitsgraph liefert bei <InlineMath math="n = 2" /> denselben Wert von <InlineMath math="5{,}59\text{ km s}^{-1}" />.
+<BlockMath math="F_G = mg" />
+
+Eine Astronautin mit <InlineMath math="70\text{ kg}" /> Masse hat auf der Erde eine Gewichtskraft von <InlineMath math="687\text{ N}" />, auf dem Mars <InlineMath math="261\text{ N}" /> und auf dem Mond <InlineMath math="113\text{ N}" />, wo <InlineMath math="g" /> nur <InlineMath math="1{,}62\text{ m s}^{-2}" /> beträgt. Ihre Masse bleibt an allen drei Orten <InlineMath math="70\text{ kg}" />.
+
+Ein Federkraftmesser dehnt sich unter der Gewichtskraft, also würde seine Anzeige auf dem Mond sinken. Eine **Balkenwaage** vergleicht zwei Gewichtskräfte im selben Feld und zeigt deshalb auf jedem Planeten dieselbe Masse an.

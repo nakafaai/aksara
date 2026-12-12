@@ -1,0 +1,124 @@
+export const metadata = {
+  title: "Kepler Laws of Planetary Motion",
+  description:
+    "Kepler's three laws of planetary motion, elliptical orbits with equal-area sweeps, the link between orbital period and radius, and a calculation of the Sun's mass.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Gravitation",
+};
+
+## Three Rules for Orbits
+
+Long before Newton explained gravity, Johannes Kepler studied years of careful planetary measurements and found three geometric rules that describe **every planetary and satellite orbit**:
+
+1. Every planet moves in an **ellipse** with the Sun at one focus.
+2. The line joining a planet to the Sun sweeps **equal areas in equal times**.
+3. The square of the orbital period is proportional to the cube of the mean orbital radius.
+
+These rules describe how planets move without saying why. Newton later showed that all three follow from a single cause, an attractive force that weakens with the square of the distance.
+
+## Ellipses and Equal Areas
+
+An **ellipse** has two focus points. The Sun sits at one of them and the other stays empty, so a planet's distance from the Sun keeps changing around each orbit.
+
+### Perihelion and Aphelion
+
+The closest point to the Sun is the **perihelion** and the farthest point is the **aphelion**. Earth reaches perihelion in early January at about <InlineMath math="1.47 \times 10^{11}\text{ m}" /> and aphelion in early July at about <InlineMath math="1.52 \times 10^{11}\text{ m}" />.
+
+> A planet moves fastest at perihelion and slowest at aphelion because gravity pulls forward on approach and backward as it climbs away.
+
+### Sweeping Equal Areas
+
+Near perihelion the line to the Sun is short, so the planet must move faster to sweep the same area each day. Switch between planets or adjust the **orbital eccentricity** below to watch the focus offset, the equal-area sweeps, and the ratio linking period and radius.
+
+<KeplerOrbitPeriodLab
+  title={<>Elliptical Orbits and Kepler's Three Laws</>}
+  description={
+    <>
+      Pick a solar-system body and vary the orbital eccentricity to compare
+      perihelion speed, aphelion speed, equal-area sectors, and the period-radius
+      ratio.
+    </>
+  }
+  bodies={["mercury", "earth", "mars", "jupiter", "comet"]}
+  eccentricity={{ min: 0, max: 0.75, value: 0.25 }}
+  labels={{
+    body: "Orbiting body",
+    bodies: {
+      mercury: "Mercury",
+      earth: "Earth",
+      mars: "Mars",
+      jupiter: "Jupiter",
+      comet: "Comet",
+    },
+    eccentricity: "Eccentricity",
+    radius: <>Mean orbital radius</>,
+    ratio: <>Kepler ratio</>,
+    period: <>Orbital period</>,
+    speed: <>Current orbital speed</>,
+    parts: {
+      sun: "Sun",
+      planet: "Orbiting body",
+      perihelion: "Perihelion",
+      aphelion: "Aphelion",
+      focus: "Empty focus",
+      areaSector: "Equal-area sweep",
+    },
+    view: "3D heliocentric elliptical orbit showing the Sun at one focus, perihelion, aphelion, and equal-area sectors",
+  }}
+/>
+
+Raising eccentricity stretches the ellipse and sharpens the speed swing between perihelion and aphelion, yet the **ratio of period squared to mean radius cubed** stays locked to the Sun's mass.
+
+## Period and Orbital Radius
+
+For a near-circular orbit, gravity supplies the **centripetal force**. Setting <InlineMath math="GMm/r^2" /> equal to <InlineMath math="m(2\pi/T)^2 r" /> and cancelling the planet's mass <InlineMath math="m" /> gives Kepler's third law in Newton's form.
+
+<BlockMath math="T^2 = \frac{4\pi^2}{GM} r^3" />
+
+The constant on the right depends only on the central mass <InlineMath math="M" />. All planets of the Sun share one value of <InlineMath math="T^2/r^3" />, and all satellites of the Earth share another.
+
+Real measurements of five planets confirm that **steep power law** when distances are measured in astronomical units and periods in Earth years.
+
+<ScatterDiagram
+  title={<>Orbital Periods of Five Planets</>}
+  description={
+    <>
+      Mean distance from the Sun in astronomical units against orbital period
+      in Earth years, from Mercury to Jupiter.
+    </>
+  }
+  xAxisLabel="Distance from the Sun (AU)"
+  yAxisLabel="Orbital period (years)"
+  datasets={[
+    {
+      name: "Planets",
+      color: "var(--chart-1)",
+      points: [
+        { x: 0.387, y: 0.241 },
+        { x: 0.723, y: 0.615 },
+        { x: 1, y: 1 },
+        { x: 1.524, y: 1.881 },
+        { x: 5.203, y: 11.86 },
+      ],
+    },
+  ]}
+/>
+
+In these units the Sun's constant equals one, so <InlineMath math="T^2 = r^3" /> holds directly. The points curve upward because the period grows faster than the distance.
+
+## Using the Third Law
+
+Two short calculations show how the third law predicts a period and how it measures a mass that no scale could hold.
+
+Mars orbits at a mean distance of <InlineMath math="1.524\text{ AU}" />. In astronomical units and Earth years, the third law gives its **orbital period** straight away.
+
+<BlockMath math="T = \sqrt{1.524^3} = 1.88\text{ years}" />
+
+The result matches the point plotted for Mars at <InlineMath math="1.881" /> years.
+
+Earth orbits at <InlineMath math="r = 1.496 \times 10^{11}\text{ m}" /> with period <InlineMath math="T = 3.156 \times 10^{7}\text{ s}" />. Rearranging the third law turns that orbit into the **mass of the Sun**.
+
+<BlockMath math="M = \frac{4\pi^2 (1.496 \times 10^{11})^3}{(6.67 \times 10^{-11})(3.156 \times 10^{7})^2} = 1.99 \times 10^{30}\text{ kg}" />
+
+The same method uses the orbit of a moon to **weigh any planet**, which is how Newton first estimated the mass of Jupiter from its moons.
