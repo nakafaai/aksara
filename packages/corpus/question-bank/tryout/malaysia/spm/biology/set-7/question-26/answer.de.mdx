@@ -1,13 +1,28 @@
-# Übersetze das Leben jeder Blüte in Kalendertage und prüfe dann beide Enden der Ähre
+# Gegeben
 
-Blüte <InlineMath math="k" /> öffnet sich an Tag <InlineMath math="k" />, an Tag <InlineMath math="d" /> ist sie also an Tag <InlineMath math="d-k+1" /> ihres Lebens. Damit hat jede Blüte zwei Zeitfenster im Kalender:
+Jede Ähre trägt <InlineMath math="10" /> Blüten, die **sich von unten nach oben öffnen, eine pro Tag**. Jede Blüte **gibt an ihren ersten beiden Tagen Pollen ab und hat am dritten und vierten Tag eine empfängnisbereite Narbe**, am fünften verwelkt sie. Bienen arbeiten sich von der untersten offenen Blüte nach oben, und Pollen keimt nur am Tag seiner Abgabe.
+
+# Gesucht
+
+Welche der vier Aussagen über die Bestäubung innerhalb einer Ähre und zwischen Ähren stimmen.
+
+# Lösung
+
+Zehn Gäste kommen zu einem Fest, einer pro Tag, und jeder **redet zwei Tage lang und hört dann zwei Tage nur zu**. Der erste Gast redet, wenn noch niemand zuhören kann, und der letzte hört zu, wenn alle anderen schon aufgehört haben zu reden.
+
+> Reifen Staubbeutel und Narbe einer Blüte zu verschiedenen Zeiten, vermeidet die Blüte die Selbstbestäubung, und die Reihenfolge des Öffnens entscheidet, welche Blüten Pollen teilen können.
+
+## Der Kalender jeder Blüte
+
+Blüte <InlineMath math="k" /> öffnet sich an Tag <InlineMath math="k" />, also liegen ihre beiden Zeitfenster an diesen Kalendertagen:
 
 <BlockMath math="\text{Blüte }k\text{ gibt an den Tagen }k\text{ und }k+1\text{ Pollen ab},\qquad \text{ihre Narbe ist an den Tagen }k+2\text{ und }k+3\text{ empfängnisbereit}" />
 
-- I: Blüte <InlineMath math="10" /> welkt an ihrem fünften Tag, also an Tag <InlineMath math="14" />. Die Ähre hat daher von Tag <InlineMath math="1" /> bis Tag <InlineMath math="13" /> offene Blüten, das sind <InlineMath math="13" /> Tage. Pollen gibt es von Tag <InlineMath math="1" /> (Blüte <InlineMath math="1" />) bis Tag <InlineMath math="11" /> (Blüte <InlineMath math="10" />). Eine empfängnisbereite Narbe gibt es von Tag <InlineMath math="3" /> (Blüte <InlineMath math="1" />) bis Tag <InlineMath math="13" /> (Blüte <InlineMath math="10" />). Beides zusammen gibt es an den Tagen <InlineMath math="3" /> bis <InlineMath math="11" />, also <InlineMath math="11-3+1=9" /> Tage. Aussage I stimmt.
-- II: Blüte <InlineMath math="1" /> gibt an den Tagen <InlineMath math="1" /> und <InlineMath math="2" /> Pollen ab, bevor irgendeine Narbe der Ähre empfängnisbereit ist. Blüte <InlineMath math="10" /> ist an den Tagen <InlineMath math="12" /> und <InlineMath math="13" /> empfängnisbereit, nach dem letzten Pollen der Ähre an Tag <InlineMath math="11" />. **Der Weg der Bienen spielt hier keine Rolle**, weil die passenden Blüten einfach nie gleichzeitig offen sind. Aussage II stimmt.
-- III: Auf dem Weg nach unten nimmt eine Biene oben Pollen auf und erreicht dann die empfängnisbereiten Blüten weiter unten. Blüte <InlineMath math="k" /> bekommt Pollen von der eigenen Ähre, wenn an Tag <InlineMath math="k+2" /> eine Blüte über ihr Pollen abgibt, nämlich Blüte <InlineMath math="k+1" /> oder <InlineMath math="k+2" />. Das klappt bis Blüte <InlineMath math="9" />, aber über Blüte <InlineMath math="10" /> sitzt keine Blüte mehr, und II hat schon gezeigt, dass sie keinen Pollen von der eigenen Ähre bekommen kann. Aussage III ist falsch.
-- IV: Öffnet sich nur alle <InlineMath math="3" /> Tage eine neue Blüte, geschieht das an den Tagen <InlineMath math="1, 4, 7, \ldots" />. An Tag <InlineMath math="4" /> ist Blüte <InlineMath math="1" /> empfängnisbereit und Blüte <InlineMath math="2" /> gibt Pollen ab. An Tag <InlineMath math="5" /> ist Blüte <InlineMath math="1" /> verwelkt. An Tag <InlineMath math="6" /> ist Blüte <InlineMath math="2" /> empfängnisbereit, aber Blüte <InlineMath math="3" /> ist noch zu. Die Überlappung kommt erst an Tag <InlineMath math="7" /> wieder, dann an Tag <InlineMath math="10" />, nie an zwei Tagen hintereinander. Aussage IV stimmt.
+Also **wird Pollen von Tag <InlineMath math="1" /> bis Tag <InlineMath math="11" /> abgegeben**, während empfängnisbereite Narben von Tag <InlineMath math="3" /> bis Tag <InlineMath math="13" /> vorhanden sind.
+
+## Wann Pollen und empfängnisbereite Narben zusammentreffen
+
+Das Diagramm unten zählt an jedem Tag die Blüten der Ähre, die Pollen abgeben, und die empfängnisbereiten Blüten.
 
 <Chart
   title={<>Blüten in jedem Zustand an einer Ähre mit zehn Blüten</>}
@@ -20,10 +35,29 @@ Blüte <InlineMath math="k" /> öffnet sich an Tag <InlineMath math="k" />, an T
   description={<>Unten stehen die Tage. Pollen gibt es von Tag <InlineMath math="1" /> bis Tag <InlineMath math="11" />, empfängnisbereite Narben von Tag <InlineMath math="3" /> bis Tag <InlineMath math="13" />. Beide Linien liegen nur von Tag <InlineMath math="3" /> bis Tag <InlineMath math="11" /> gemeinsam über null, also an <InlineMath math="9" /> Tagen. An den Tagen <InlineMath math="12" /> und <InlineMath math="13" /> ist nur Blüte <InlineMath math="10" /> empfängnisbereit, und keine Blüte gibt Pollen ab.</>}
 />
 
-Also stimmen die Aussagen I, II und IV.
+Beide Linien liegen **nur von Tag <InlineMath math="3" /> bis Tag <InlineMath math="11" /> gemeinsam über null, also an <InlineMath math="9" /> Tagen**, und an den Tagen <InlineMath math="12" /> und <InlineMath math="13" /> wartet Blüte <InlineMath math="10" /> allein.
 
-# Warum die anderen Antworten falsch sind
+## Bienen auf dem Weg nach unten
 
-- I und II verwirft IV, etwa weil die Tage <InlineMath math="4" /> und <InlineMath math="5" /> zusammen gezählt werden. **An Tag <InlineMath math="5" /> ist Blüte <InlineMath math="1" /> schon verwelkt**, also dauert jede Überlappung nur einen Tag.
-- I, II, III und IV vergisst die Spitze der Ähre. **Über Blüte <InlineMath math="10" /> sitzt keine Blüte mehr**, also bekommt sie auch bei Bienen, die nach unten laufen, nur Pollen von anderen Pflanzen.
-- II und IV verzählt sich bei I, zum Beispiel mit einer Überlappung von Tag <InlineMath math="3" /> bis <InlineMath math="12" />. **Der letzte Pollen wird an Tag <InlineMath math="11" /> abgegeben**, dem zweiten Tag von Blüte <InlineMath math="10" />.
+Auf dem Weg nach unten trägt eine Biene Pollen von den jüngeren Blüten oben zu den älteren empfängnisbereiten Blüten darunter, was für die Blüten <InlineMath math="1" /> bis <InlineMath math="9" /> funktioniert. **Blüte <InlineMath math="10" /> hat keine Blüte über sich**, sie braucht also weiterhin Pollen von anderen Pflanzen.
+
+## Alle drei Tage eine neue Blüte
+
+Öffnet sich nur alle <InlineMath math="3" /> Tage eine neue Blüte, treffen die empfängnisbereiten Tage einer Blüte die Pollentage der nächsten **nur an einem einzigen Tag**, etwa an Tag <InlineMath math="4" />, dann wieder an Tag <InlineMath math="7" /> und Tag <InlineMath math="10" />. An Tag <InlineMath math="5" /> ist Blüte <InlineMath math="1" /> verwelkt, also dauert die Überschneidung nie zwei Tage hintereinander.
+
+## Die vier Aussagen prüfen
+
+- I: Die Ähre ist **<InlineMath math="13" /> Tage offen und trägt an <InlineMath math="9" /> davon beide Arten von Blüten**. Aussage I stimmt.
+- II: Blüte <InlineMath math="1" /> gibt Pollen ab, bevor eine Narbe empfängnisbereit ist, und Blüte <InlineMath math="10" /> ist erst nach dem letzten Pollen empfängnisbereit, also **spielt der Weg der Bienen keine Rolle**. Aussage II stimmt.
+- III: **Blüte <InlineMath math="10" /> hat keine Blüte über sich**, sie kann also keinen Pollen von der eigenen Ähre bekommen. Aussage III ist falsch.
+- IV: Die Überschneidung kommt **nur an einzelnen Tagen**, jeweils drei Tage auseinander. Aussage IV stimmt.
+
+## Antworten mit falsch gezählten Tagen
+
+- Nur I und II zählt die Tage <InlineMath math="4" /> und <InlineMath math="5" /> zusammen, obwohl **Blüte <InlineMath math="1" /> an Tag <InlineMath math="5" /> schon verwelkt ist**.
+- I, II, III und IV vergisst die Spitze der Ähre, obwohl **Blüte <InlineMath math="10" /> keine Blüte über sich hat**.
+- Nur II und IV nimmt die Überschneidung von Tag <InlineMath math="3" /> bis <InlineMath math="12" /> an, obwohl **der letzte Pollen an Tag <InlineMath math="11" /> abgegeben wird**.
+
+# Antwort
+
+Die Aussagen **I, II und IV stimmen**, weil Pollen und empfängnisbereite Narben nur die Tage <InlineMath math="3" /> bis <InlineMath math="11" /> teilen, der Pollen von Blüte <InlineMath math="1" /> und die Narbe von Blüte <InlineMath math="10" /> auf der eigenen Ähre nie einen Partner finden und ein Abstand von drei Tagen nur einzelne Tage der Überschneidung lässt.
