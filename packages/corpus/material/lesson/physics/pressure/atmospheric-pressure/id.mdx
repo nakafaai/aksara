@@ -1,0 +1,85 @@
+export const metadata = {
+  title: "Tekanan Atmosfer dan Gas",
+  description:
+    "Jelaskan tekanan atmosfer dengan barometer dan ketinggian, ukur tekanan gas dengan manometer dan pengukur Bourdon, lalu jumlahkan tekanan pada penyelam.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Tekanan",
+};
+
+## Berat Lapisan Udara
+
+Udara memiliki massa, dan seluruh lapisan udara di atas Bumi menekan segala sesuatu di bawahnya. **Tekanan atmosfer** ini bekerja ke segala arah. Kita jarang menyadarinya, karena cairan di dalam tubuh mendorong ke luar sama kuatnya. Pada setiap meter persegi permukaan tubuhmu, atmosfer menekan dengan gaya sekitar seratus ribu newton.
+
+Efeknya terlihat jelas saat udara di satu sisi dihilangkan. **Cangkir isap** menempel pada kaca karena tekanan udara di luar mendorongnya. Minuman naik melalui sedotan karena kamu menurunkan tekanan di dalam sedotan, lalu atmosfer mendorong minuman ke atas.
+
+Pada tahun <InlineMath math="1654" />, Otto von Guericke memompa keluar udara dari dua belahan bola logam yang disatukan. Beberapa kelompok kuda tidak mampu memisahkannya, karena **udara di luar** menekan keduanya dengan gaya ribuan newton.
+
+## Mengukur dengan Barometer
+
+**Barometer raksa** berupa tabung kaca panjang berisi raksa yang dibalik ke dalam wadah raksa. Kolom raksa turun sampai tekanannya mengimbangi atmosfer. Di permukaan laut, tingginya sekitar <InlineMath math="76\ \text{cm}" />:
+
+<BlockMath math="p_{\text{atm}} = \rho g h = 13{.}600 \cdot 9{,}81 \cdot 0{,}76 = 1{,}01 \times 10^5\ \text{Pa}" />
+
+Air akan membutuhkan kolom setinggi lebih dari <InlineMath math="10\ \text{m}" />, itulah sebabnya barometer memakai raksa yang rapat. Prakirawan cuaca juga memperhatikan barometer, karena tekanan yang turun sering menandakan awan dan hujan.
+
+## Tekanan dan Ketinggian
+
+Mendaki gunung berarti **udara di atasmu berkurang**, sehingga tekanan atmosfer turun. Udara juga mudah dimampatkan, jadi udara paling rapat di dekat tanah dan tekanannya turun paling cepat di sana. Geser ketinggian di bawah untuk melihat penurunannya.
+
+<MathVisual
+  title={<>Tekanan Atmosfer terhadap Ketinggian</>}
+  description={
+    <>
+      Model atmosfer bersuhu tetap <InlineMath math="P = 101e^{-h/8{,}4}" /> kPa
+      dengan <InlineMath math="h" /> dalam km. Pada ketinggian{" "}
+      <InlineMath math="2\ \text{km}" />, tekanannya sekitar{" "}
+      <InlineMath math="80\ \text{kPa}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10 }, y: { min: 0, max: 110 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 0, max: 10, value: 2, step: 0.1, label: "a" },
+    ],
+    objects: [
+      { id: "atmosphere", kind: "function", appearance: "primary", formula: "101*exp(-x/8.4)", domain: { min: 0, max: 10 } },
+      { id: "now", kind: "marker", x: "a", y: "101*exp(-a/8.4)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "air", formula: "101*exp(-a/8.4)" },
+    ],
+  }}
+  labels={{
+    a: <>Ketinggian dalam <InlineMath math="\text{km}" /></>,
+    air: <>Tekanan atmosfer dalam <InlineMath math="\text{kPa}" /></>,
+  }}
+/>
+
+Pada ketinggian <InlineMath math="2\ \text{km}" />, tekanannya sudah sekitar <InlineMath math="80\ \text{kPa}" />. Penumpang merasakan **telinga berdenging** saat pesawat naik, dan kabin pesawat diberi tekanan untuk penerbangan jauh. Di puncak Everest, hampir <InlineMath math="9\ \text{km}" /> tingginya, tekanannya hanya sekitar sepertiga nilai di permukaan laut, sehingga kebanyakan pendaki memakai tabung oksigen.
+
+## Tekanan Gas
+
+Di dalam wadah tertutup, molekul gas bergerak cepat ke segala arah dan menumbuk dinding. Setiap tumbukan memberi dorongan kecil, dan semuanya bersama-sama menghasilkan **tekanan gas**. Gas yang dipanaskan atau dimampatkan ke volume lebih kecil mengalami tumbukan lebih sering, sehingga tekanannya naik. Itulah sebabnya tekanan ban sebaiknya diperiksa saat ban masih dingin.
+
+### Manometer
+
+**Manometer** adalah tabung berbentuk U berisi zat cair. Satu ujungnya terhubung ke sumber gas, ujung lainnya terbuka ke udara. Jika tekanan gas lebih besar, gas mendorong zat cair turun di sisinya. Selisih tinggi <InlineMath math="h" /> pada manometer air berarti tekanan gas melebihi tekanan atmosfer sebesar <InlineMath math="\rho g h" />.
+
+Selisih <InlineMath math="20\ \text{cm}" /> air setara dengan sekitar <InlineMath math="1960\ \text{Pa}" /> di atas tekanan atmosfer. Untuk tekanan yang lebih besar, manometer diisi raksa karena raksa jauh lebih rapat daripada air.
+
+### Pengukur Bourdon
+
+**Pengukur Bourdon** berisi tabung logam melengkung yang sedikit meluruskan diri saat tekanan gas di dalamnya naik. Roda gigi mengubah gerakan ini menjadi penunjukan jarum.
+
+Pengukur tekanan ban dan tabung gas bekerja dengan cara ini, dan sebagian besar menunjukkan tekanan di atas tekanan atmosfer. Pengukur ban yang menunjukkan <InlineMath math="200\ \text{kPa}" /> berarti **tekanan mutlak** di dalam ban sekitar <InlineMath math="300\ \text{kPa}" />.
+
+## Menjumlahkan Tekanan di Air
+
+Bagi penyelam, tekanan total sama dengan tekanan atmosfer di permukaan **ditambah tekanan hidrostatis** air di atasnya. Pada kedalaman <InlineMath math="30\ \text{m}" /> di air laut:
+
+<BlockMath math="p = 1{,}01 \times 10^5 + 1030 \cdot 9{,}81 \cdot 30 = 4{,}04 \times 10^5\ \text{Pa}" />
+
+> Pada kedalaman tiga puluh meter, penyelam menanggung empat kali tekanan di permukaan, karena itu naik ke permukaan harus pelan dan terkendali. Setiap sepuluh meter air laut menambah kira-kira satu atmosfer lagi.

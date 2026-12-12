@@ -11,7 +11,13 @@ const lesson: LessonModule = {
     de: "druck",
     ms: "tekanan",
   },
-  sections: ["fluid-pressure"],
+  sections: [
+    "liquid-pressure",
+    "atmospheric-pressure",
+    "pascal-principle",
+    "archimedes-principle",
+    "bernoulli-principle",
+  ],
   slug: "pressure",
   translations: {
     en: {

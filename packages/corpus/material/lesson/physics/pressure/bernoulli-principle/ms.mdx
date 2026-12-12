@@ -1,0 +1,110 @@
+export const metadata = {
+  title: "Prinsip Bernoulli dan Aliran Bendalir",
+  description:
+    "Guna persamaan keselanjaran bagi paip, kaitkan aliran laju dengan tekanan rendah, dan terangkan tiub Venturi, sayap pesawat serta kesan Bernoulli harian.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Tekanan",
+};
+
+## Aliran Mantap dalam Paip
+
+Tutup hujung hos taman dengan ibu jari, maka air memancut lebih laju. Dalam aliran mantap, isi padu cecair yang sama mesti melalui setiap titik paip setiap saat. Inilah **persamaan keselanjaran**:
+
+<BlockMath math="A_1 v_1 = A_2 v_2" />
+
+Di bahagian paip yang menyempit, luas <InlineMath math="A" /> berkurang dan laju <InlineMath math="v" /> bertambah mengikut kadar. Diameter yang menjadi separuh menjadikan luasnya satu perempat, jadi cecair mengalir **empat kali lebih laju**. Darah juga mengalir lebih laju di bahagian arteri yang menyempit akibat enapan, dan sungai mengalir deras di bahagian yang sempit.
+
+## Laju Bermakna Tekanan Rendah
+
+Dalam bendalir yang bergerak, tekanan dan tenaga kinetik saling bertukar. **Prinsip Bernoulli** menyatakan bahawa di tempat bendalir mengalir lebih laju, tekanannya lebih rendah. Sepanjang garis arus mengufuk, jumlah berikut kekal malar:
+
+<BlockMath math="p + \frac{1}{2}\rho v^2 = \text{malar}" />
+
+> Bendalir hanya menjadi lebih laju jika ada sesuatu yang menolaknya ke hadapan, jadi bendalir mesti bergerak dari tekanan tinggi ke tekanan rendah.
+
+Meniup di atas jalur kertas yang dipegang di bawah bibir menunjukkan kesan ini. Udara laju di atas jalur bertekanan **lebih rendah**, jadi jalur terangkat ke arah aliran dan tidak tertolak ke bawah. Prinsip ini dinamakan sempena Daniel Bernoulli, ahli sains Switzerland yang menerbitkannya pada tahun <InlineMath math="1738" />.
+
+## Tiub Venturi
+
+**Tiub Venturi** mempunyai leher sempit di antara dua bahagian yang lebar. Tiub tegak di sepanjang paip menunjukkan tekanan sebagai turus air. Cuba makmal di bawah dan bandingkan turus di atas bahagian lebar dan sempit.
+
+<VenturiTubeLab
+  title={<>Air Memecut Melalui Penyempitan Tiub Venturi</>}
+  description={
+    <>
+      Air mengalir pada <InlineMath math="0.50\text{ m s}^{-1}" /> dalam paip
+      berdiameter <InlineMath math="4.0\text{ cm}" /> yang menyempit kepada{" "}
+      <InlineMath math="2.0\text{ cm}" />.
+    </>
+  }
+  labels={{
+    drop: <>Turus lebih rendah sebanyak</>,
+    faster: <>Laju di bahagian sempit</>,
+    speed: <>Laju di bahagian lebar</>,
+    speedName: "Laju di bahagian lebar",
+    viewLabel: "Air mengalir melalui tiub Venturi dengan tiub tegak",
+  }}
+  narrow={2}
+  speed={0.5}
+  wide={4}
+/>
+
+Luas leher ialah satu perempat, jadi aliran menjadi lebih laju daripada <InlineMath math="0.50" /> kepada <InlineMath math="2.0\text{ m s}^{-1}" />. Turus di atas leher **lebih rendah**, menunjukkan penurunan tekanan. Syarikat air menggunakan meter Venturi dengan cara yang sama, membaca beza tinggi untuk mengukur kadar aliran air dalam paip utama.
+
+## Daya Angkat Sayap
+
+**Aerofoil** dibentuk melengkung supaya udara mengalir lebih laju di permukaan atas berbanding permukaan bawah. Tekanan di bawah sayap oleh itu lebih tinggi, dan bezanya menolak sayap ke atas:
+
+<BlockMath math="\Delta p = \frac{1}{2}\rho\left(v_{\text{atas}}^2 - v_{\text{bawah}}^2\right)" />
+
+Ubah laju udara di atas sayap di bawah ini dan ikuti beza tekanannya.
+
+<MathVisual
+  title={<>Beza Tekanan pada Sayap melawan Laju Udara di Atas</>}
+  description={
+    <>
+      <InlineMath math="\Delta P = 0.6(v^2 - 60^2)" /> Pa bagi udara
+      berketumpatan <InlineMath math="1.2\text{ kg m}^{-3}" />. Pada{" "}
+      <InlineMath math="70\text{ m s}^{-1}" />, beza tekanan ialah{" "}
+      <InlineMath math="780\text{ Pa}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 60, max: 90 }, y: { min: 0, max: 2800 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "s", min: 60, max: 90, value: 70, step: 1, label: "s" },
+    ],
+    objects: [
+      { id: "lift", kind: "function", appearance: "primary", formula: "0.6*(x^2 - 3600)", domain: { min: 60, max: 90 } },
+      { id: "now", kind: "marker", x: "s", y: "0.6*(s^2 - 3600)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "difference", formula: "0.6*(s^2 - 3600)" },
+      { key: "wing", formula: "0.6*(s^2 - 3600)*20" },
+    ],
+  }}
+  labels={{
+    s: <>Laju udara di atas sayap dalam <InlineMath math="\text{m s}^{-1}" /></>,
+    difference: <>Beza tekanan dalam <InlineMath math="\text{Pa}" /></>,
+    wing: <>Daya angkat pada sayap <InlineMath math="20\text{ m}^2" /> dalam <InlineMath math="\text{N}" /></>,
+  }}
+/>
+
+Dengan udara <InlineMath math="70\text{ m s}^{-1}" /> di atas dan <InlineMath math="60\text{ m s}^{-1}" /> di bawah, bezanya <InlineMath math="780\text{ Pa}" />. Sayap seluas <InlineMath math="20\text{ m}^2" /> kemudian mendapat **daya angkat** <InlineMath math="15{,}600\text{ N}" />. Sayap sebenar juga dicondongkan sedikit ke atas, jadi udara dibelokkan ke bawah dan daya angkat bertambah semasa berlepas.
+
+## Bernoulli dalam Kehidupan
+
+Prinsip yang sama menerangkan banyak alat dan beberapa bahaya. Setiap kes mempunyai kawasan **aliran laju** yang bertekanan rendah, dan berhampirannya ada kawasan aliran perlahan yang tekanannya kekal lebih tinggi. Beza tekanan itu kemudian menolak sesuatu, sama ada cecair, gas atau sebuah kapal, ke arah aliran laju.
+
+### Penunu dan Penyembur
+
+Dalam **penunu Bunsen**, gas meluru melalui jet yang sempit. Tekanan rendah di situ menarik udara masuk melalui lubang sisi, jadi gas terbakar dengan nyalaan biru yang panas. Penyembur minyak wangi dan karburetor menarik cecair ke dalam aliran udara laju dengan cara yang sama.
+
+### Kapal dan Kereta Api
+
+Dua kapal yang belayar bersebelahan menolak air dengan laju melalui celah sempit di antara keduanya. Tekanan di celah menurun, dan tekanan yang lebih tinggi di sebelah luar boleh **menolak kedua-dua kapal saling mendekat**.
+
+Atas sebab yang sama, orang mesti berdiri di belakang garisan keselamatan apabila kereta api laju melintas. Angin ribut juga boleh mengangkat bumbung rumah, kerana udara laju di atas bumbung merendahkan tekanan di atasnya.
