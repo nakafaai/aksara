@@ -1,14 +1,40 @@
-# Zwei Wände, zwei Hin- und Rückwege
+# Gegeben
 
-Ruf in einen Brunnen, und das Echo ist der Weg hinunter plus der Weg wieder herauf. Jedes der ersten beiden Echos ist ein Hin- und Rückweg zu einer Wand, also ist die nahe Wand <InlineMath math="340\times1{,}2/2=204\text{ m}" /> entfernt und die ferne <InlineMath math="340\times2{,}0/2=340\text{ m}" />. **Die Wanderin steht dazwischen, also ist die Schlucht <InlineMath math="204+340=544\text{ m}" /> breit**. Wer die beiden Hin- und Rückwege addiert, erhält <InlineMath math="1088\text{ m}" />, die doppelte Breite, denn jeden Meter hat der Schall in beide Richtungen zurückgelegt.
+Ein Wanderer zwischen **zwei parallelen Schluchtwänden** klatscht einmal und hört Echos nach <InlineMath math="1{,}2\text{ s}" /> und <InlineMath math="2{,}0\text{ s}" />, dann ein drittes Echo, das **an jeder Wand einmal reflektiert** wurde. Schall läuft mit <InlineMath math="340\text{ m s}^{-1}" />, und zwei Geräusche, die weniger als <InlineMath math="0{,}10\text{ s}" /> auseinanderliegen, klingen wie eines.
 
-# Das Echo, das beide Wände besucht
+# Gesucht
 
-Ein Squashball, der gegen eine Wand geschlagen wird, kann quer über den Platz fliegen, die andere Wand treffen und zu dir zurückkommen. Das dritte Echo läuft <InlineMath math="204\text{ m}" /> zur nahen Wand, <InlineMath math="544\text{ m}" /> quer zur fernen Wand und <InlineMath math="340\text{ m}" /> zurück, zusammen <InlineMath math="1088\text{ m}" />, und mit der fernen Wand zuerst ergibt sich derselbe Weg. **Es kommt <InlineMath math="1088/340=3{,}2\text{ s}" /> nach dem Klatschen an**, also auch nach <InlineMath math="1{,}2+2{,}0" />. Die <InlineMath math="0{,}8\text{ s}" /> zwischen den ersten beiden Echos sind nur eine Pause, kein Echo.
+Die Breite der Schlucht, die Zeit des dritten Echos nach dem Klatschen und wie weit von der Mitte der Wanderer stehen darf, damit die ersten beiden Echos verschmelzen.
 
-# Ein Schritt aus der Mitte
+# Lösung
 
-Stell dich genau zwischen zwei Freunde und mach einen Schritt auf einen zu: Du kommst ihm näher und entfernst dich vom anderen, beides zugleich. In der Mitte laufen beide Echos <InlineMath math="544\text{ m}" /> und kommen gleichzeitig an. Ein Schritt <InlineMath math="x" /> zu einer Wand verkürzt diesen Hin- und Rückweg um <InlineMath math="2x" /> und verlängert den anderen um <InlineMath math="2x" />, also unterscheiden sich die Wege um <InlineMath math="4x" />. **Die Echos verschmelzen, solange <InlineMath math="4x/340<0{,}10\text{ s}" /> gilt, also muss die Wanderin weniger als <InlineMath math="8{,}5\text{ m}" /> von der Mitte entfernt stehen**. Wer nur einen Weg ändert, kommt auf <InlineMath math="17\text{ m}" /> und zählt damit nur den halben Unterschied.
+Ruf in einen Brunnen, und das Echo ist **der Weg hinunter plus der Weg zurück hinauf**. Jedes der ersten beiden Echos ist ein Hin- und Rückweg zu einer Wand, und das dritte Echo gleicht einem Squashball, der an beiden Wänden abprallt, bevor er zurückkommt.
+
+> Eine Echozeit umfasst den Weg zur Wand und zurück, also halbiere sie für den Abstand, und ein Schritt zu einer Wand ändert beide Hin- und Rückwege zugleich.
+
+## Zwei Wände und zwei Hin und Rückwege
+
+Halbiert man jeden Hin- und Rückweg, erhält man den Abstand zu jeder Wand, und **der Wanderer steht zwischen ihnen**, also addieren sich beide Abstände zur Breite.
+
+<BlockMath math="\begin{aligned}
+d_1&=\frac{340\times1{,}2}{2}=204\text{ m}\\
+d_2&=\frac{340\times2{,}0}{2}=340\text{ m}\\
+W&=204+340=544\text{ m}
+\end{aligned}" />
+
+## Das Echo das beide Wände besucht
+
+Das dritte Echo läuft zur nahen Wand, **quer durch die ganze Schlucht** und von der fernen Wand zurück, also die doppelte Breite.
+
+<BlockMath math="t_3=\frac{204+544+340}{340}=\frac{1088}{340}=3{,}2\text{ s}" />
+
+## Weg von der Mitte
+
+In der Mitte legen beide Echos <InlineMath math="544\text{ m}" /> zurück und kommen gleichzeitig an. Ein Schritt <InlineMath math="x" /> zu einer Wand **verkürzt einen Hin- und Rückweg um <InlineMath math="2x" /> und verlängert den anderen um <InlineMath math="2x" />**.
+
+<BlockMath math="\frac{4x}{340}<0{,}10\ \Rightarrow\ x<8{,}5\text{ m}" />
+
+Das Diagramm unten zeigt den Abstand zwischen den ersten beiden Echos, wenn der Wanderer sich von der Mitte entfernt. Suche die Stelle, an der die Linie die Grenze schneidet.
 
 <Chart
   title={<>Abstand der ersten beiden Echos, wenn die Wanderin die Mitte verlässt</>}
@@ -21,8 +47,14 @@ Stell dich genau zwischen zwei Freunde und mach einen Schritt auf einen zu: Du k
   valueLabel="Abstand (s)"
 />
 
-<BlockMath math="\begin{aligned}
-d_1&=\frac{340\times1{,}2}{2}=204\text{ m},\qquad d_2=\frac{340\times2{,}0}{2}=340\text{ m}\\
-t_3&=\frac{204+544+340}{340}=\frac{1088}{340}=3{,}2\text{ s}\\
-\frac{4x}{340}&<0{,}10\ \Rightarrow\ x<8{,}5\text{ m}
-\end{aligned}" />
+Der Abstand wächst pro Meter um <InlineMath math="4/340\text{ s}" /> und erreicht <InlineMath math="0{,}10\text{ s}" /> bei <InlineMath math="8{,}5\text{ m}" />, also **muss der Wanderer weniger als <InlineMath math="8{,}5\text{ m}" /> von der Mitte entfernt bleiben**.
+
+## Hin und Rückwege doppelt oder einfach gezählt
+
+- Die Breite <InlineMath math="1088\text{ m}" /> **addiert die beiden Hin- und Rückwege, ohne sie zu halbieren**, und zählt so jeden Meter doppelt.
+- Die Zeit <InlineMath math="0{,}8\text{ s}" /> ist nur der Abstand zwischen den ersten beiden Echos, kein eigenes Echo.
+- Die Grenze <InlineMath math="17\text{ m}" /> ändert nur einen der beiden Hin- und Rückwege und zählt so die Hälfte des Unterschieds.
+
+# Antwort
+
+Die Schlucht ist **<InlineMath math="544\text{ m}" /> breit, das dritte Echo kommt <InlineMath math="3{,}2\text{ s}" /> nach dem Klatschen, und der Wanderer muss weniger als <InlineMath math="8{,}5\text{ m}" /> von der Mitte entfernt stehen**.
