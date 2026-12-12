@@ -1,8 +1,29 @@
-# Zu jeder Zeit den knappsten Faktor finden
+# Gegeben
 
-Die Rate wird vom **knappsten Faktor** bestimmt. Mittags ist Licht reichlich, aber das Kohlenstoffdioxid im Blatt knapp. In der Dämmerung hat sich Kohlenstoffdioxid wieder angesammelt, doch das Licht ist schwach.
+Die Blätter einer Pflanze bei **heißem, trockenem Wetter** werden einen Tag lang gemessen.
 
-<BlockMath math="\text{je Öffnungseinheit}: \frac{20}{90}\approx0{,}22\to\frac{8}{30}\approx0{,}27,\qquad \text{CO}_2\text{ im Blatt}: 280\to180" />
+| Uhrzeit | 6:00 | 9:00 | 12:00 | 15:00 | 18:00 |
+| --- | --- | --- | --- | --- | --- |
+| Licht (Einheiten) | <InlineMath math="400" /> | <InlineMath math="1200" /> | <InlineMath math="2000" /> | <InlineMath math="1400" /> | <InlineMath math="200" /> |
+| Stomaöffnung (relativ) | <InlineMath math="40" /> | <InlineMath math="90" /> | <InlineMath math="30" /> | <InlineMath math="70" /> | <InlineMath math="20" /> |
+| Kohlenstoffdioxid im Blatt (ppm) | <InlineMath math="360" /> | <InlineMath math="280" /> | <InlineMath math="180" /> | <InlineMath math="250" /> | <InlineMath math="350" /> |
+| Fotosyntheserate (Einheiten) | <InlineMath math="5" /> | <InlineMath math="20" /> | <InlineMath math="8" /> | <InlineMath math="15" /> | <InlineMath math="3" /> |
+
+Die Aussagen I bis IV erklären den Einbruch am Mittag, die Rate je Öffnungseinheit, das am Mittag gesparte Wasser und **den begrenzenden Faktor um 18:00**.
+
+# Gesucht
+
+Welche der vier Aussagen richtig sind.
+
+# Lösung
+
+Eine Bäckerei mit vielen Öfen, aber zu wenig Mehl backt wenig Brot, und eine mit viel Mehl, aber kaltem Ofen ebenso. **Die Rate bestimmt der knappste Faktor**, und dieser Faktor wechselt im Lauf des Tages.
+
+> Am Mittag ist Licht reichlich da, aber die Stomata schließen sich, und das Kohlenstoffdioxid im Blatt wird knapp. Am Abend hat sich Kohlenstoffdioxid wieder angesammelt, also begrenzt nun das schwache Licht.
+
+## Der Einbruch am Mittag
+
+Das Diagramm verfolgt die Fotosyntheserate und das Kohlenstoffdioxid im Blatt über den Tag.
 
 <Chart
   title={<>Ein Blatt an einem heißen Tag</>}
@@ -15,15 +36,29 @@ Die Rate wird vom **knappsten Faktor** bestimmt. Mittags ist Licht reichlich, ab
   description={<>Die Fotosynthese erreicht um 9:00 ihr Maximum von <InlineMath math="20" />, sinkt mittags auf <InlineMath math="8" />, während das Kohlenstoffdioxid im Blatt auf <InlineMath math="18" /> Zehner-ppm fällt, erholt sich auf <InlineMath math="15" /> und fällt bis zur Dämmerung auf <InlineMath math="3" />.</>}
 />
 
-- I: Von 9:00 bis Mittag steigt das Licht auf <InlineMath math="2000" />, doch die Spaltöffnungen schließen sich von <InlineMath math="90" /> auf <InlineMath math="30" />, das Kohlenstoffdioxid im Blatt fällt auf <InlineMath math="180\text{ ppm}" />, und die Fotosynthese sinkt von <InlineMath math="20" /> auf <InlineMath math="8" />. Aussage I stimmt.
-- II: Um 9:00 beträgt die Rate <InlineMath math="20" /> bei einer Öffnung von <InlineMath math="90" />, etwa <InlineMath math="0{,}22" /> je Einheit, mittags <InlineMath math="8" /> bei einer Öffnung von <InlineMath math="30" />, etwa <InlineMath math="0{,}27" /> je Einheit. Jede Einheit offener Pore leistet etwas mehr, weil das helle Licht die Fotosynthese antreibt, die Summe fällt trotzdem. Aussage II stimmt.
-- III: Mittags ist die Luft am heißesten und trockensten, offene Spaltöffnungen verlören also am schnellsten Wasser. Das Schließen schützt die Pflanze vor dem Welken. Aussage III stimmt.
-- IV: Um 18:00 ist das Kohlenstoffdioxid wieder bei <InlineMath math="350\text{ ppm}" />, das Licht aber ist auf <InlineMath math="200" /> gefallen, nun begrenzt also das Licht die Rate. Aussage IV stimmt.
+Von 9:00 bis Mittag steigt das Licht auf <InlineMath math="2000" />, doch die Stomata schließen sich von <InlineMath math="90" /> auf <InlineMath math="30" />, **das Kohlenstoffdioxid im Blatt sinkt auf <InlineMath math="180\text{ ppm}" />**, und die Rate fällt von <InlineMath math="20" /> auf <InlineMath math="8" />. Aussage I ist richtig.
 
-Alle vier Aussagen sind also richtig.
+## Rate je Öffnungseinheit
 
-# Warum die anderen Antworten falsch sind
+Teile die Rate um 9:00 und am Mittag durch die Stomaöffnung, um zu vergleichen, **wie stark jede offene Poreneinheit arbeitet**.
 
-- Nur I, II und III verwirft IV, **obwohl sich das Kohlenstoffdioxid erholt hat und nur das Licht schwach ist**.
-- Nur I und III verwirft II und IV, **die Rate je Öffnungseinheit und die Lichtgrenze in der Dämmerung**.
-- Nur II, III und IV verwirft I, **den Spaltöffnungsschluss, der den Mittagseinbruch erklärt**.
+<BlockMath math="\begin{aligned}
+\text{9:00} &: \frac{20}{90} \approx 0{,}22\\
+\text{Mittag} &: \frac{8}{30} \approx 0{,}27
+\end{aligned}" />
+
+Jede offene Poreneinheit leistet am Mittag etwas mehr, weil das helle Licht die Fotosynthese stark antreibt, also **ist Aussage II richtig**, obwohl die Gesamtrate sinkt.
+
+## Wasser am Mittag und Licht am Abend
+
+Am Mittag ist die Luft am heißesten und trockensten, offene Stomata verlören also am schnellsten Wasser, und **das Schließen schützt die Pflanze vor dem Welken**, also ist Aussage III richtig. Um 18:00 liegt das Kohlenstoffdioxid wieder bei <InlineMath math="350\text{ ppm}" />, das Licht aber nur bei <InlineMath math="200" />, also begrenzt jetzt das Licht, und Aussage IV ist richtig.
+
+## Antworten ohne eine richtige Aussage
+
+- Nur I, II und III verwirft IV, obwohl **sich das Kohlenstoffdioxid erholt hat und nur das Licht schwach ist**.
+- Nur I und III verwirft II und IV, also **die Rate je Öffnungseinheit und die Lichtgrenze am Abend**.
+- Nur II, III und IV verwirft I, also **das Schließen der Stomata** als Grund für den Einbruch am Mittag.
+
+# Antwort
+
+**Alle vier Aussagen sind richtig**: Der Einbruch am Mittag kommt von geschlossenen Stomata und wenig Kohlenstoffdioxid im Blatt, jede Öffnungseinheit arbeitet am Mittag stärker, das Schließen spart Wasser, und um 18:00 begrenzt das Licht die Rate.
