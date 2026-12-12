@@ -1,11 +1,33 @@
-# Tentukan genotipe putri itu dulu, lalu anak-anaknya
+# Diketahui
 
-Ayah menurunkan satu-satunya kromosom X miliknya ke **setiap putri**. Jadi setiap putri dari pria yang terkena membawa <InlineMath math="X^R" />, dan karena ibunya tidak terkena, ia bergenotipe <InlineMath math="X^RX^r" />.
+Satu bentuk rakitis yang langka disebabkan oleh **alel dominan <InlineMath math="X^R" /> pada kromosom X**. Seorang pria pengidap kelainan ini punya anak dengan wanita yang tidak terkena, dan **salah satu putri mereka kemudian punya anak dengan pria yang tidak terkena**.
 
-<MathContainer>
-<BlockMath math="X^RY\times X^rX^r\ \Rightarrow\ \text{setiap putri }X^RX^r" />
-<BlockMath math="X^RX^r\times X^rY:\quad X^RX^r,\ X^rX^r,\ X^RY,\ X^rY\ \Rightarrow\ P(X^RY)=\tfrac{1}{4}" />
-</MathContainer>
+# Ditanyakan
+
+Peluang anak pertama putri itu adalah putra yang terkena.
+
+# Penyelesaian
+
+Seorang ayah yang hanya punya satu buku dan memberikannya ke tiap putrinya berarti tiap putri pasti memegang buku itu. **Kromosom X tunggal milik ayah bekerja dengan cara yang sama**, jadi tiap putri pria pengidap itu menerima <InlineMath math="X^R" />.
+
+> Cari genotipe putri itu dari orang tuanya dulu, lalu silangkan dia dengan pria yang tidak terkena. Putra yang terkena butuh Y dari ayahnya dan <InlineMath math="X^R" /> dari ibunya.
+
+## Genotipe putri
+
+Ayah menurunkan X tunggal miliknya ke tiap putri, dan **ibu yang tidak terkena hanya bisa memberi <InlineMath math="X^r" />**.
+
+<BlockMath math="X^RY \times X^rX^r \Rightarrow \text{tiap putri } X^RX^r" />
+
+## Anak dari putri itu
+
+Silangkan putri itu dengan pria yang tidak terkena dan daftarkan **empat anak yang sama besar peluangnya**.
+
+<BlockMath math="\begin{aligned}
+X^RX^r \times X^rY &\Rightarrow X^RX^r,\ X^rX^r,\ X^RY,\ X^rY\\
+P(\text{putra terkena}) &= P(X^RY) = \frac{1}{4}
+\end{aligned}" />
+
+Grafik di bawah menunjukkan peluang tiap jenis anak pertama.
 
 <Chart
   title={<>Peluang Tiap Jenis Anak Pertama dari Putri Itu</>}
@@ -18,10 +40,14 @@ Ayah menurunkan satu-satunya kromosom X miliknya ke **setiap putri**. Jadi setia
   description={<>Tiap dari empat jenis anak berpeluang <InlineMath math="25\%" />, jadi putra yang terkena berpeluang satu dari empat.</>}
 />
 
-Putri itu menurunkan <InlineMath math="X^R" /> ke separuh anaknya, dan separuh anaknya laki-laki, jadi putra yang terkena berpeluang <InlineMath math="\tfrac{1}{2}\times\tfrac{1}{2}=\tfrac{1}{4}" />.
+Setengah anak adalah putra dan setengah menerima <InlineMath math="X^R" />, jadi **putra yang terkena berpeluang satu dari empat**.
 
-# Mengapa pilihan lain salah
+## Nilai yang kurang atau lebih satu langkah
 
 - <InlineMath math="\tfrac{1}{2}" /> adalah peluang **seorang putra** terkena, bukan peluang anak pertama adalah putra yang terkena.
-- <InlineMath math="0" /> menganggap putra tidak bisa terkena, mencampuradukkan aturan **ayah ke putri** dengan ibu, yang juga menurunkan X ke putra.
-- <InlineMath math="\tfrac{1}{8}" /> membagi dua lagi, seakan putri itu **hanya separuh kemungkinan terkena**, padahal setiap putri pria itu membawa <InlineMath math="X^R" />.
+- <InlineMath math="0" /> menganggap putra tidak bisa terkena, mencampur **aturan ayah ke putri** dengan ibu, yang juga menurunkan X ke putra.
+- <InlineMath math="\tfrac{1}{8}" /> membagi dua lagi, seolah putri itu membawa <InlineMath math="X^R" /> **hanya separuh waktu**.
+
+# Jawaban
+
+Peluang anak pertama putri itu adalah putra yang terkena adalah **<InlineMath math="\tfrac{1}{4}" />**.
