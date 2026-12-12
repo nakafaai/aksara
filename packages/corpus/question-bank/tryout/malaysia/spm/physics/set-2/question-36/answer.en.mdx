@@ -1,10 +1,37 @@
-# Time from cathode to screen
+# Given
 
-<BlockMath math="\tfrac12mv^2=eV\ \Rightarrow\ v=\sqrt{\frac{2(1.6\times10^{-19})(2000)}{9.11\times10^{-31}}}=2.65\times10^7\text{ m s}^{-1}" />
+Electrons start from rest and are **accelerated uniformly across a <InlineMath math="2.0\text{ cm}" /> gap by <InlineMath math="2.0\text{ kV}" />**, then **drift at constant speed for <InlineMath math="20\text{ cm}" />** to the screen. The beam current is <InlineMath math="0.32\text{ mA}" />, the electron mass is <InlineMath math="9.11\times10^{-31}\text{ kg}" /> and its charge is <InlineMath math="1.6\times10^{-19}\text{ C}" />.
 
-**In the gap the electron speeds up uniformly from rest, so its average speed is only <InlineMath math="v/2" />**. After the anode it keeps the full speed <InlineMath math="v" />.
+# Asked
 
-<BlockMath math="t=\frac{0.020}{v/2}+\frac{0.20}{v}=1.51+7.55=9.1\text{ ns}" />
+The number of electrons on their way between the cathode and the screen at any instant.
+
+# Solution
+
+To count the cars on a stretch of road, multiply **the cars entering each second by the time each car spends on the stretch**. A slow on-ramp keeps cars on the road longer, so it adds to the count. The electron beam works the same way, and the accelerating gap is its slow on-ramp.
+
+> The number in flight is the rate at which electrons enter times the time each spends inside, and the accelerating gap is crossed at only half the final speed on average.
+
+## Speed after the anode
+
+The accelerating potential difference gives each electron **kinetic energy <InlineMath math="eV" />**:
+
+<BlockMath math="\begin{aligned}
+\tfrac12mv^2&=eV\\
+v&=\sqrt{\frac{2(1.6\times10^{-19})(2000)}{9.11\times10^{-31}}}=2.651\times10^7\text{ m s}^{-1}
+\end{aligned}" />
+
+## Time from cathode to screen
+
+In the gap the electron speeds up uniformly from rest, so **its average speed there is only <InlineMath math="v/2" />**. After the anode it keeps the full speed:
+
+<BlockMath math="\begin{aligned}
+t_{\text{gap}}&=\frac{0.020}{v/2}=\frac{0.040}{2.651\times10^7}=1.509\times10^{-9}\text{ s}\\
+t_{\text{drift}}&=\frac{0.20}{2.651\times10^7}=7.544\times10^{-9}\text{ s}\\
+t&=9.053\times10^{-9}\text{ s}
+\end{aligned}" />
+
+The chart below splits the journey time between the two parts of the tube. Compare the short gap with the long drift.
 
 <Chart
   title={<>Time in each part of the tube</>}
@@ -17,14 +44,23 @@
   valueLabel="Time (ns)"
 />
 
-# Electrons in flight
+The gap is only a tenth of the length, yet **at half speed it takes a fifth as long as the drift**. It adds about <InlineMath math="1.5\text{ ns}" /> that a quick estimate would miss.
 
-**The current says how many electrons leave the cathode each second**. Each spends <InlineMath math="9.1\text{ ns}" /> in the tube.
+## Electrons in flight
 
-<BlockMath math="N=\frac{I}{e}\,t=\frac{0.32\times10^{-3}}{1.6\times10^{-19}}\times9.1\times10^{-9}=1.8\times10^{7}" />
+The current says **how many electrons leave the cathode each second**, and each one spends <InlineMath math="9.05\text{ ns}" /> in the tube:
 
-# Why the other options are wrong
+<BlockMath math="\begin{aligned}
+N&=\frac{I}{e}\,t=\frac{0.32\times10^{-3}}{1.6\times10^{-19}}\times9.053\times10^{-9}\\
+&=1.81\times10^{7}\approx1.8\times10^{7}
+\end{aligned}" />
 
-- <InlineMath math="1.5\times10^{7}" /> **counts only the electrons in the drift to the screen**.
+## Counts with the wrong travel time
+
+- <InlineMath math="1.5\times10^{7}" /> **counts only the drift** to the screen and leaves out the electrons still in the gap.
 - <InlineMath math="1.7\times10^{7}" /> lets the electrons cross the gap at the full final speed.
 - <InlineMath math="2.6\times10^{7}" /> drops the half in the kinetic energy, which lowers the speed and lengthens the time.
+
+# Answer
+
+About **<InlineMath math="1.8\times10^{7}" /> electrons** are on their way between the cathode and the screen at any instant.
