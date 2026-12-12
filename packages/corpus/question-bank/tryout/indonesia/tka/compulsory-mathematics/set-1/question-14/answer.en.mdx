@@ -1,4 +1,18 @@
-# Finding the radius
+# Given
+
+Segment <InlineMath math="AB" /> is <InlineMath math="8\text{ cm}" /> long. Point <InlineMath math="C" /> lies on **one side** of line <InlineMath math="AB" /> and satisfies **<InlineMath math="\angle ACB=45^\circ" />**. The points <InlineMath math="A" /> and <InlineMath math="B" /> themselves are not included.
+
+# Asked
+
+The length of the arc formed by all such points <InlineMath math="C" />.
+
+# Solution
+
+> The same inscribed angle holds on only one arc, because a point on the opposite arc sees the same chord under the supplementary angle.
+
+Picture walking around a goal <InlineMath math="AB" /> and only standing where the goal looks exactly <InlineMath math="45^\circ" /> wide. Your footprints trace an arc. **First find the circle that arc lies on, then decide how much of that circle you actually walk along**.
+
+## Finding the radius
 
 The question asks for the length of the path made by every point <InlineMath math="C" /> that sees segment <InlineMath math="AB" /> under an angle of <InlineMath math="45^\circ" />. Those points lie on one circle through <InlineMath math="A" /> and <InlineMath math="B" />. So you need two things: the radius of that circle, and which part of the circle actually counts.
 
@@ -13,11 +27,11 @@ R&=4\sqrt{2}\text{ cm}
 
 Triangle <InlineMath math="AOB" /> has a right angle at <InlineMath math="O" />, and both legs equal the radius <InlineMath math="R" />. Segment <InlineMath math="AB" /> is the hypotenuse, not a leg.
 
-# Choosing the right arc
+## Choosing the right arc
 
-Chord <InlineMath math="AB" /> splits the circle into two arcs. The minor arc measures <InlineMath math="90^\circ" />: it's the arc the central angle stands on. The major arc measures <InlineMath math="360^\circ-90^\circ=270^\circ" />.
+Chord <InlineMath math="AB" /> splits the circle into two arcs. The minor arc measures <InlineMath math="90^\circ" />: it's the arc the central angle stands on. The major arc is the rest, <InlineMath math="270^\circ" />.
 
-A point on the major arc sees <InlineMath math="AB" /> under <InlineMath math="45^\circ" />. A point on the minor arc sees it under <InlineMath math="180^\circ-45^\circ=135^\circ" />, because opposite angles of a cyclic quadrilateral add up to <InlineMath math="180^\circ" />. The minor arc also sits on the other side of line <InlineMath math="AB" />. So **the points on one side make up only the major arc**.
+A point on the major arc sees <InlineMath math="AB" /> under <InlineMath math="45^\circ" />. A point on the minor arc sees it under <InlineMath math="135^\circ" />, the supplement of <InlineMath math="45^\circ" />, because opposite angles of a cyclic quadrilateral add up to <InlineMath math="180^\circ" />. The minor arc also sits on the other side of line <InlineMath math="AB" />. So **the points on one side make up only the major arc**.
 
 <BlockMath math="\begin{aligned}
 \text{arc length}&=\frac{270^\circ}{360^\circ}\cdot2\pi R \\
@@ -70,15 +84,21 @@ Draw the circle with one point <InlineMath math="C" /> used for the check. **The
   }}
 />
 
-Check it with one special point. Take <InlineMath math="C" /> so that <InlineMath math="AC" /> is a diameter. The angle <InlineMath math="ABC" /> stands on a diameter, so it's <InlineMath math="90^\circ" />. With <InlineMath math="\angle ACB=45^\circ" />, triangle <InlineMath math="ABC" /> is a right isosceles triangle, so <InlineMath math="BC=AB=8" /> and <InlineMath math="AC=8\sqrt{2}=2R" />. That matches <InlineMath math="R=4\sqrt{2}" />.
+Check it with one special point. Take <InlineMath math="C" /> so that <InlineMath math="AC" /> is a diameter. The angle <InlineMath math="ABC" /> stands on a diameter, so it's <InlineMath math="90^\circ" />. With <InlineMath math="\angle ACB=45^\circ" />, triangle <InlineMath math="ABC" /> is a right isosceles triangle.
 
-# Why the other options are wrong
+<BlockMath math="BC=AB=8,\qquad AC=8\sqrt{2}=2R" />
+
+The diameter is <InlineMath math="8\sqrt{2}" /> cm, so **the radius really is <InlineMath math="4\sqrt{2}" /> cm**.
+
+## Traps of the minor arc and a false radius
 
 Each wrong option comes from one step that slipped. Watch **which arc and which radius** you use.
 
 - <InlineMath math="2\sqrt{2}\,\pi\text{ cm}" /> is the minor arc of <InlineMath math="90^\circ" />. On that arc the angle <InlineMath math="ACB" /> is <InlineMath math="135^\circ" />, not <InlineMath math="45^\circ" />.
 - <InlineMath math="8\sqrt{2}\,\pi\text{ cm}" /> is the whole circumference. It counts the minor arc too, where the points don't meet the condition.
-- <InlineMath math="12\pi\text{ cm}" /> comes from treating <InlineMath math="AB=8" /> as the radius. In triangle <InlineMath math="AOB" />, <InlineMath math="AB" /> is the hypotenuse, so <InlineMath math="R=\frac{8}{\sqrt{2}}" />.
+- <InlineMath math="12\pi\text{ cm}" /> comes from treating <InlineMath math="AB=8" /> as the radius. In triangle <InlineMath math="AOB" />, <InlineMath math="AB" /> is the hypotenuse, so the radius is only <InlineMath math="4\sqrt{2}" /> cm.
 - <InlineMath math="12\sqrt{2}\,\pi\text{ cm}" /> counts a major arc on both sides of line <InlineMath math="AB" />. The question only wants the points on one side.
 
-So the arc that holds every point <InlineMath math="C" /> has length <InlineMath math="6\sqrt{2}\,\pi\text{ cm}" />.
+# Answer
+
+**The arc is <InlineMath math="6\sqrt{2}\,\pi\text{ cm}" /> long**, the <InlineMath math="270^\circ" /> major arc of a circle with radius <InlineMath math="4\sqrt{2}" /> cm.

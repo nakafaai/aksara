@@ -1,6 +1,24 @@
-# Removing the absolute values
+# Given
 
-Call the left side <InlineMath math="g(x)=|x-3|+2\,|x+1|" />. The absolute values change form at <InlineMath math="x=-1" /> and <InlineMath math="x=3" />, so the number line splits into three parts. **On each part, <InlineMath math="g" /> is an ordinary linear function**:
+The inequality below holds for real <InlineMath math="x" /> and a **real constant <InlineMath math="k" />**.
+
+<BlockMath math="|x-3|+2\,|x+1|\le k" />
+
+The five statements use <InlineMath math="k=10" />, <InlineMath math="k=4" />, and <InlineMath math="k=6" />, plus one statement about when a solution exists. **The second absolute value has weight <InlineMath math="2" />**.
+
+# Asked
+
+All true statements about the solution set of the inequality.
+
+# Solution
+
+> Different weights on the two absolute values make the valley of the graph slope unevenly on the left and right, so the solution bounds cannot be guessed from a symmetric pattern.
+
+Picture the graph of the left side as a valley. The inequality asks which part of the valley is under water of depth <InlineMath math="k" />. If the water is lower than the valley floor, nothing is under water. **Each statement just reads the edges of the water for a different water level**.
+
+## Removing the absolute values
+
+Call the left side of the inequality <InlineMath math="g(x)" />. The absolute values change form at <InlineMath math="x=-1" /> and <InlineMath math="x=3" />, so the number line splits into three parts. **On each part, <InlineMath math="g" /> is an ordinary linear function**:
 
 <BlockMath math="g(x)=\begin{cases}(3-x)+(-2x-2)=1-3x, & x\le-1 \\ (3-x)+(2x+2)=x+5, & -1\le x\le3 \\ (x-3)+(2x+2)=3x-1, & x\ge3\end{cases}" />
 
@@ -44,7 +62,9 @@ Draw <InlineMath math="g" /> once, and every statement reads off the graph. **Th
   }}
 />
 
-# Statement one
+The line at height <InlineMath math="10" /> cuts the valley at <InlineMath math="-3" /> and <InlineMath math="\frac{11}{3}" />, the line at height <InlineMath math="6" /> cuts it at <InlineMath math="-\frac{5}{3}" /> and <InlineMath math="1" />, and **no part of the graph lies below <InlineMath math="4" />**. The five statements only need to be matched against these cuts.
+
+## Statement one
 
 For <InlineMath math="k=10" />:
 
@@ -54,13 +74,17 @@ x\le-1:&\quad 1-3x\le10\iff x\ge-3 \\
 x\ge3:&\quad 3x-1\le10\iff x\le\tfrac{11}{3}
 \end{aligned}" />
 
-Together that's <InlineMath math="-3\le x\le\frac{11}{3}" />. The integers are <InlineMath math="-3,-2,-1,0,1,2,3" />, which makes <InlineMath math="7" />. This statement is **True**.
+Together the three parts give the interval below.
 
-# Statement two
+<BlockMath math="-3\le x\le\tfrac{11}{3}" />
+
+The integers are <InlineMath math="-3,-2,-1,0,1,2,3" />, which makes <InlineMath math="7" />. This statement is **True**.
+
+## Statement two
 
 Since the smallest value of <InlineMath math="g" /> is <InlineMath math="4" />, the inequality <InlineMath math="g(x)\le k" /> has a solution **exactly when <InlineMath math="k\ge4" />**. For <InlineMath math="k<4" /> no <InlineMath math="x" /> makes <InlineMath math="g(x)" /> that small. This statement is **True**.
 
-# Statement three
+## Statement three
 
 The solution set for <InlineMath math="k=10" /> is <InlineMath math="\left[-3,\frac{11}{3}\right]" />. Its midpoint is
 
@@ -68,13 +92,17 @@ The solution set for <InlineMath math="k=10" /> is <InlineMath math="\left[-3,\f
 
 Symmetry about <InlineMath math="x=1" /> only shows up when both absolute values have the same weight. **The weight <InlineMath math="2" /> on <InlineMath math="|x+1|" /> makes the graph slope differently** on the left and on the right. This statement is **False**.
 
-# Statement four
+## Statement four
 
 For <InlineMath math="k=4" /> you need <InlineMath math="g(x)\le4" />, but <InlineMath math="g(x)\ge4" /> for every <InlineMath math="x" />. So only points with <InlineMath math="g(x)=4" /> work. Left of <InlineMath math="-1" /> the graph falls, right of <InlineMath math="-1" /> it rises with slope <InlineMath math="1" />, so the value <InlineMath math="4" /> **is reached only at <InlineMath math="x=-1" />**.
 
-Compare this with <InlineMath math="|x-3|+|x+1|\le4" /> without the weight. There the middle part is flat, so the whole interval <InlineMath math="-1\le x\le3" /> works. The weight <InlineMath math="2" /> tilts the middle part upward. This statement is **True**.
+Compare this with the unweighted inequality below.
 
-# Statement five
+<BlockMath math="|x-3|+|x+1|\le4" />
+
+There the middle part is flat, so the whole interval <InlineMath math="-1\le x\le3" /> works. The weight <InlineMath math="2" /> tilts the middle part upward. This statement is **True**.
+
+## Statement five
 
 For <InlineMath math="k=6" />:
 
@@ -84,6 +112,12 @@ x\le-1:&\quad 1-3x\le6\iff x\ge-\tfrac{5}{3} \\
 x\ge3:&\quad 3x-1\le6\iff x\le\tfrac{7}{3},\ \text{which contradicts } x\ge3
 \end{aligned}" />
 
-The right part gives no solutions. The solution set is <InlineMath math="-\frac{5}{3}\le x\le1" />, so the largest value is <InlineMath math="1" />. The number <InlineMath math="\frac{7}{3}" /> comes from **forgetting the condition <InlineMath math="x\ge3" /> on the right part**. This statement is **False**.
+The right part gives no solutions. The solution set is the interval below, so the largest value is <InlineMath math="1" />.
 
-So the true statements are the first, the second, and the fourth.
+<BlockMath math="-\tfrac{5}{3}\le x\le1" />
+
+The number <InlineMath math="\frac{7}{3}" /> comes from **forgetting the condition <InlineMath math="x\ge3" /> on the right part**. This statement is **False**.
+
+# Answer
+
+**Statements one, two, and four are true**. Statement three is false because the solution set for <InlineMath math="k=10" /> is centred at <InlineMath math="\frac{1}{3}" />, and statement five is false because the largest <InlineMath math="x" /> for <InlineMath math="k=6" /> is <InlineMath math="1" />.

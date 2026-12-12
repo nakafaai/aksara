@@ -1,4 +1,18 @@
-# Probabilities in terms of r
+# Given
+
+A bag holds <InlineMath math="8" /> balls, <InlineMath math="r" /> red and the rest white, where <InlineMath math="r" /> is an unknown number between <InlineMath math="1" /> and <InlineMath math="7" />. **Two balls are drawn one at a time without replacement**. Event <InlineMath math="A" /> means the first ball is red, and <InlineMath math="B" /> means the second ball is red.
+
+# Asked
+
+The statements that are certainly true for every value of <InlineMath math="r" />.
+
+# Solution
+
+> Before the first draw is seen, the second ball is just as random as the first, so their unconditional probabilities match even when the draws are without replacement.
+
+Picture the eight balls shuffled and laid face down in one row. The first and second balls are just two positions in that row, and neither position is special. **Hold on to that picture, then prove it with formulas in <InlineMath math="r" />**.
+
+## Probabilities in terms of r
 
 Since <InlineMath math="r" /> is unknown, **write each probability as a formula in <InlineMath math="r" />**. The second ball can be red after a red first ball or after a white first ball.
 
@@ -9,7 +23,7 @@ P(B)&=\frac{r(r-1)}{56}+\frac{8-r}{8}\cdot\frac{r}{7}=\frac{7r}{56}=\frac{r}{8} 
 P(B\mid A)&=\frac{r-1}{7}
 \end{aligned}" />
 
-The probability tree below holds all four colour orders. **The probability that the second ball is red is the sum of the two branches that end in red**, that is <InlineMath math="\frac{r(r-1)+r(8-r)}{56}=\frac{7r}{56}" />.
+The probability tree below holds all four colour orders. **The probability that the second ball is red is the sum of the two branches that end in red**, exactly as in the third line of the working above.
 
 <Mermaid
   title={<>Probability tree of two draws without replacement</>}
@@ -25,12 +39,30 @@ The probability tree below holds all four colour orders. **The probability that 
 
 So **<InlineMath math="P(B)" /> equals <InlineMath math="P(A)" />**. That makes sense: before you see anything, the second ball is just as random as the first.
 
-# Judging each statement
+## Five statements for every value of r
 
-1. **False**. The two probabilities are equal, <InlineMath math="P(B)=P(A)=\frac r8" />.
-2. **True**. <InlineMath math="\frac{r-1}{7}<\frac r8" /> is the same as <InlineMath math="8r-8<7r" />, which is <InlineMath math="r<8" />. That always holds.
-3. **False**. The chance of the same colour is <InlineMath math="\frac{r(r-1)+(8-r)(7-r)}{56}" />. For <InlineMath math="r=4" /> it's <InlineMath math="\frac{24}{56}=\frac37" />, but for <InlineMath math="r=1" /> it's <InlineMath math="\frac{42}{56}=\frac34" />. In fact <InlineMath math="r=4" /> gives the smallest chance.
-4. **True**. Independent would mean <InlineMath math="P(B\mid A)=P(B)" />. But <InlineMath math="\frac{r-1}{7}" /> is always smaller than <InlineMath math="\frac r8" />, as in the second statement.
-5. **True**. <InlineMath math="P(A\mid B)=\frac{P(A\cap B)}{P(B)}" /> and <InlineMath math="P(B\mid A)=\frac{P(A\cap B)}{P(A)}" />. The numerators match, and so do the denominators, because <InlineMath math="P(A)=P(B)" />.
+Statement one is **False**, because the working above gives <InlineMath math="P(B)=P(A)" />. The second ball is no less likely to be red than the first.
 
-So the true statements are the second, fourth, and fifth.
+Statement two is **True**. Multiply both sides of the inequality by <InlineMath math="56" /> and the condition becomes <InlineMath math="r<8" />, which always holds because there are at most seven red balls.
+
+<BlockMath math="\frac{r-1}{7}<\frac r8\iff8r-8<7r\iff r<8" />
+
+Statement three is **False**. The chance that both balls share a colour is the sum of the red then red and white then white branches. Try two values of <InlineMath math="r" />.
+
+<BlockMath math="\begin{aligned}
+P(\text{same colour})&=\frac{r(r-1)+(8-r)(7-r)}{56} \\
+r=4&:\quad\frac{12+12}{56}=\frac37 \\
+r=1&:\quad\frac{0+42}{56}=\frac34
+\end{aligned}" />
+
+**In fact <InlineMath math="r=4" /> gives the smallest chance of matching colours**, because the colours are most balanced, so the two balls most easily differ.
+
+Statement four is **True**. Independence means knowing <InlineMath math="A" /> does not change the chance of <InlineMath math="B" />. Statement two already showed that <InlineMath math="P(B\mid A)" /> is always smaller than <InlineMath math="P(B)" />, so the events are not independent.
+
+Statement five is **True**. Both conditional probabilities have the same numerator, and the denominators match too because <InlineMath math="P(A)=P(B)" />.
+
+<BlockMath math="P(A\mid B)=\frac{P(A\cap B)}{P(B)}=\frac{P(A\cap B)}{P(A)}=P(B\mid A)" />
+
+# Answer
+
+**The statements that are certainly true are the second, fourth, and fifth**. All three hold for every <InlineMath math="r" /> from <InlineMath math="1" /> to <InlineMath math="7" />, while statement one fails because <InlineMath math="P(B)=P(A)" /> and statement three fails because <InlineMath math="r=4" /> actually minimises the chance of matching colours.

@@ -1,4 +1,18 @@
-# Kebarangkalian dalam sebutan r
+# Diberi
+
+Beg mengandungi <InlineMath math="8" /> bola, iaitu <InlineMath math="r" /> bola merah dan selebihnya putih, dengan <InlineMath math="r" /> antara <InlineMath math="1" /> dan <InlineMath math="7" /> yang tidak diketahui. **Dua bola diambil satu demi satu tanpa pemulangan**. Peristiwa <InlineMath math="A" /> bermaksud bola pertama merah, dan <InlineMath math="B" /> bermaksud bola kedua merah.
+
+# Ditanya
+
+Pernyataan yang pasti benar untuk setiap nilai <InlineMath math="r" />.
+
+# Penyelesaian
+
+> Sebelum hasil pengambilan pertama dilihat, bola kedua sama rawaknya dengan bola pertama, jadi kebarangkalian tanpa syaratnya sama walaupun pengambilannya tanpa pemulangan.
+
+Bayangkan kelapan-lapan bola dikocak lalu disusun dalam satu baris tertutup. Bola pertama dan bola kedua hanyalah dua kedudukan dalam baris itu, dan tiada kedudukan yang lebih istimewa. **Pegang gambaran ini, kemudian buktikan dengan rumus dalam <InlineMath math="r" />**.
+
+## Kebarangkalian dalam sebutan r
 
 Oleh kerana <InlineMath math="r" /> tidak diketahui, **tulis setiap kebarangkalian sebagai rumus dalam <InlineMath math="r" />**. Bola kedua boleh berwarna merah selepas bola pertama merah atau selepas bola pertama putih.
 
@@ -9,7 +23,7 @@ P(B)&=\frac{r(r-1)}{56}+\frac{8-r}{8}\cdot\frac{r}{7}=\frac{7r}{56}=\frac{r}{8} 
 P(B\mid A)&=\frac{r-1}{7}
 \end{aligned}" />
 
-Pohon kebarangkalian di bawah memuatkan keempat-empat susunan warna. **Kebarangkalian bola kedua merah ialah hasil tambah dua cabang yang berakhir dengan merah**, iaitu <InlineMath math="\frac{r(r-1)+r(8-r)}{56}=\frac{7r}{56}" />.
+Pohon kebarangkalian di bawah memuatkan keempat-empat susunan warna. **Kebarangkalian bola kedua merah ialah hasil tambah dua cabang yang berakhir dengan merah**, sama seperti baris ketiga pengiraan di atas.
 
 <Mermaid
   title={<>Pohon kebarangkalian dua cabutan tanpa pengembalian</>}
@@ -25,12 +39,30 @@ Pohon kebarangkalian di bawah memuatkan keempat-empat susunan warna. **Kebarangk
 
 Hasilnya **<InlineMath math="P(B)" /> sama dengan <InlineMath math="P(A)" />**. Ini munasabah, kerana sebelum apa-apa dilihat, bola kedua sama rawaknya dengan bola pertama.
 
-# Menilai setiap pernyataan
+## Lima pernyataan untuk semua nilai r
 
-1. **Salah**. Kedua-dua kebarangkalian sama, <InlineMath math="P(B)=P(A)=\frac r8" />.
-2. **Betul**. <InlineMath math="\frac{r-1}{7}<\frac r8" /> sama dengan <InlineMath math="8r-8<7r" />, iaitu <InlineMath math="r<8" />. Ini sentiasa dipenuhi.
-3. **Salah**. Kebarangkalian sewarna ialah <InlineMath math="\frac{r(r-1)+(8-r)(7-r)}{56}" />. Untuk <InlineMath math="r=4" /> nilainya <InlineMath math="\frac{24}{56}=\frac37" />, manakala untuk <InlineMath math="r=1" /> nilainya <InlineMath math="\frac{42}{56}=\frac34" />. Sebenarnya <InlineMath math="r=4" /> memberi kebarangkalian paling kecil.
-4. **Betul**. Tidak bersandar bermaksud <InlineMath math="P(B\mid A)=P(B)" />. Tetapi <InlineMath math="\frac{r-1}{7}" /> sentiasa lebih kecil daripada <InlineMath math="\frac r8" />, seperti dalam pernyataan kedua.
-5. **Betul**. <InlineMath math="P(A\mid B)=\frac{P(A\cap B)}{P(B)}" /> dan <InlineMath math="P(B\mid A)=\frac{P(A\cap B)}{P(A)}" />. Pengangkanya sama dan penyebutnya juga sama, kerana <InlineMath math="P(A)=P(B)" />.
+Pernyataan pertama **Salah**, kerana pengiraan tadi memberi <InlineMath math="P(B)=P(A)" />. Bola kedua tidak kurang berkemungkinan merah berbanding bola pertama.
 
-Jadi, pernyataan yang betul ialah pernyataan kedua, keempat, dan kelima.
+Pernyataan kedua **Betul**. Darabkan kedua-dua belah ketaksamaan dengan <InlineMath math="56" />, maka syaratnya menjadi <InlineMath math="r<8" />, dan ini sentiasa dipenuhi kerana paling banyak ada tujuh bola merah.
+
+<BlockMath math="\frac{r-1}{7}<\frac r8\iff8r-8<7r\iff r<8" />
+
+Pernyataan ketiga **Salah**. Kebarangkalian kedua-dua bola sewarna ialah hasil tambah cabang merah-merah dan putih-putih. Cuba dua nilai <InlineMath math="r" />.
+
+<BlockMath math="\begin{aligned}
+P(\text{sewarna})&=\frac{r(r-1)+(8-r)(7-r)}{56} \\
+r=4&:\quad\frac{12+12}{56}=\frac37 \\
+r=1&:\quad\frac{0+42}{56}=\frac34
+\end{aligned}" />
+
+**Sebenarnya <InlineMath math="r=4" /> memberi kebarangkalian sewarna paling kecil**, kerana warnanya paling seimbang sehingga dua bola paling mudah berbeza warna.
+
+Pernyataan keempat **Betul**. Tidak bersandar bermaksud mengetahui <InlineMath math="A" /> tidak mengubah kebarangkalian <InlineMath math="B" />. Pernyataan kedua sudah menunjukkan <InlineMath math="P(B\mid A)" /> sentiasa lebih kecil daripada <InlineMath math="P(B)" />, jadi kedua-dua peristiwa itu bersandar.
+
+Pernyataan kelima **Betul**. Kedua-dua kebarangkalian bersyarat mempunyai pengangka yang sama, dan penyebutnya juga sama kerana <InlineMath math="P(A)=P(B)" />.
+
+<BlockMath math="P(A\mid B)=\frac{P(A\cap B)}{P(B)}=\frac{P(A\cap B)}{P(A)}=P(B\mid A)" />
+
+# Jawapan
+
+**Pernyataan yang pasti betul ialah pernyataan kedua, keempat, dan kelima**. Ketiga-tiganya berlaku untuk setiap <InlineMath math="r" /> dari <InlineMath math="1" /> hingga <InlineMath math="7" />, manakala pernyataan pertama gagal kerana <InlineMath math="P(B)=P(A)" /> dan pernyataan ketiga gagal kerana <InlineMath math="r=4" /> sebenarnya meminimumkan kebarangkalian sewarna.

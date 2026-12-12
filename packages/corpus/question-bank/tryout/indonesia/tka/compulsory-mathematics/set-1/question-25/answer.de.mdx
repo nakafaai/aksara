@@ -1,4 +1,18 @@
-# Wahrscheinlichkeiten in r
+# Gegeben
+
+Ein Beutel enthält <InlineMath math="8" /> Kugeln, davon <InlineMath math="r" /> rote und sonst weiße, wobei <InlineMath math="r" /> eine unbekannte Zahl zwischen <InlineMath math="1" /> und <InlineMath math="7" /> ist. **Zwei Kugeln werden nacheinander ohne Zurücklegen gezogen**. Das Ereignis <InlineMath math="A" /> bedeutet, dass die erste Kugel rot ist, und <InlineMath math="B" />, dass die zweite Kugel rot ist.
+
+# Gesucht
+
+Die Aussagen, die für jeden Wert von <InlineMath math="r" /> sicher richtig sind.
+
+# Lösung
+
+> Bevor du das Ergebnis der ersten Ziehung siehst, ist die zweite Kugel genauso zufällig wie die erste, also stimmen ihre unbedingten Wahrscheinlichkeiten auch ohne Zurücklegen überein.
+
+Stell dir die acht Kugeln gemischt und verdeckt in einer Reihe vor. Die erste und die zweite Kugel sind nur zwei Plätze in dieser Reihe, und keiner der Plätze ist besonders. **Behalte dieses Bild im Kopf und beweise es dann mit Formeln in <InlineMath math="r" />**.
+
+## Wahrscheinlichkeiten in r
 
 Weil <InlineMath math="r" /> unbekannt ist, **schreibst du jede Wahrscheinlichkeit als Formel in <InlineMath math="r" />**. Die zweite Kugel kann nach einer roten oder nach einer weißen ersten Kugel rot sein.
 
@@ -9,7 +23,7 @@ P(B)&=\frac{r(r-1)}{56}+\frac{8-r}{8}\cdot\frac{r}{7}=\frac{7r}{56}=\frac{r}{8} 
 P(B\mid A)&=\frac{r-1}{7}
 \end{aligned}" />
 
-Der Wahrscheinlichkeitsbaum unten enthält alle vier Farbfolgen. **Die Wahrscheinlichkeit, dass die zweite Kugel rot ist, ist die Summe der zwei Zweige, die auf Rot enden**, also <InlineMath math="\frac{r(r-1)+r(8-r)}{56}=\frac{7r}{56}" />.
+Der Wahrscheinlichkeitsbaum unten enthält alle vier Farbfolgen. **Die Wahrscheinlichkeit, dass die zweite Kugel rot ist, ist die Summe der zwei Zweige, die auf Rot enden**, genau wie in der dritten Zeile der Rechnung oben.
 
 <Mermaid
   title={<>Wahrscheinlichkeitsbaum zweier Züge ohne Zurücklegen</>}
@@ -25,12 +39,30 @@ Der Wahrscheinlichkeitsbaum unten enthält alle vier Farbfolgen. **Die Wahrschei
 
 Also ist **<InlineMath math="P(B)" /> gleich <InlineMath math="P(A)" />**. Das passt: Bevor du etwas siehst, ist die zweite Kugel genauso zufällig wie die erste.
 
-# Jede Aussage prüfen
+## Fünf Aussagen für jeden Wert von r
 
-1. **Falsch**. Beide Wahrscheinlichkeiten sind gleich, <InlineMath math="P(B)=P(A)=\frac r8" />.
-2. **Richtig**. <InlineMath math="\frac{r-1}{7}<\frac r8" /> bedeutet <InlineMath math="8r-8<7r" />, also <InlineMath math="r<8" />. Das gilt immer.
-3. **Falsch**. Die Wahrscheinlichkeit für gleiche Farben ist <InlineMath math="\frac{r(r-1)+(8-r)(7-r)}{56}" />. Für <InlineMath math="r=4" /> ist sie <InlineMath math="\frac{24}{56}=\frac37" />, für <InlineMath math="r=1" /> aber <InlineMath math="\frac{42}{56}=\frac34" />. Gerade <InlineMath math="r=4" /> liefert die kleinste Wahrscheinlichkeit.
-4. **Richtig**. Unabhängig hieße <InlineMath math="P(B\mid A)=P(B)" />. Aber <InlineMath math="\frac{r-1}{7}" /> ist immer kleiner als <InlineMath math="\frac r8" />, wie bei der zweiten Aussage.
-5. **Richtig**. <InlineMath math="P(A\mid B)=\frac{P(A\cap B)}{P(B)}" /> und <InlineMath math="P(B\mid A)=\frac{P(A\cap B)}{P(A)}" />. Die Zähler stimmen überein und die Nenner auch, weil <InlineMath math="P(A)=P(B)" /> ist.
+Aussage eins ist **Falsch**, denn die Rechnung oben liefert <InlineMath math="P(B)=P(A)" />. Die zweite Kugel ist nicht seltener rot als die erste.
 
-Richtig sind also die zweite, die vierte und die fünfte Aussage.
+Aussage zwei ist **Richtig**. Multipliziere beide Seiten der Ungleichung mit <InlineMath math="56" />, dann lautet die Bedingung <InlineMath math="r<8" />, und das gilt immer, weil es höchstens sieben rote Kugeln gibt.
+
+<BlockMath math="\frac{r-1}{7}<\frac r8\iff8r-8<7r\iff r<8" />
+
+Aussage drei ist **Falsch**. Die Wahrscheinlichkeit für zwei gleiche Farben ist die Summe der Zweige rot und rot sowie weiß und weiß. Probiere zwei Werte von <InlineMath math="r" /> aus.
+
+<BlockMath math="\begin{aligned}
+P(\text{gleiche Farbe})&=\frac{r(r-1)+(8-r)(7-r)}{56} \\
+r=4&:\quad\frac{12+12}{56}=\frac37 \\
+r=1&:\quad\frac{0+42}{56}=\frac34
+\end{aligned}" />
+
+**Gerade <InlineMath math="r=4" /> liefert die kleinste Wahrscheinlichkeit für gleiche Farben**, weil die Farben dann am ausgeglichensten sind und zwei Kugeln am leichtesten verschieden ausfallen.
+
+Aussage vier ist **Richtig**. Unabhängig hieße, dass das Wissen über <InlineMath math="A" /> die Wahrscheinlichkeit von <InlineMath math="B" /> nicht ändert. Aussage zwei hat schon gezeigt, dass <InlineMath math="P(B\mid A)" /> immer kleiner als <InlineMath math="P(B)" /> ist, also sind die Ereignisse abhängig.
+
+Aussage fünf ist **Richtig**. Beide bedingten Wahrscheinlichkeiten haben denselben Zähler, und auch die Nenner stimmen überein, weil <InlineMath math="P(A)=P(B)" /> ist.
+
+<BlockMath math="P(A\mid B)=\frac{P(A\cap B)}{P(B)}=\frac{P(A\cap B)}{P(A)}=P(B\mid A)" />
+
+# Antwort
+
+**Sicher richtig sind die zweite, die vierte und die fünfte Aussage**. Alle drei gelten für jedes <InlineMath math="r" /> von <InlineMath math="1" /> bis <InlineMath math="7" />, während Aussage eins an <InlineMath math="P(B)=P(A)" /> scheitert und Aussage drei daran, dass <InlineMath math="r=4" /> die Wahrscheinlichkeit für gleiche Farben sogar minimiert.

@@ -1,10 +1,24 @@
-# All the ways to draw
+# Given
+
+A drawer holds <InlineMath math="5" /> pairs of socks, each pair with a different pattern, so there are <InlineMath math="10" /> socks. Rina draws **<InlineMath math="4" /> socks at once** at random without looking.
+
+# Asked
+
+The probability that the four socks contain at least one pair with the same pattern.
+
+# Solution
+
+> When the words at least split a problem into many cases, count the opposite event, which has only one case, then subtract it from one.
+
+Picture yourself reaching into the drawer in the dark and pulling out four socks. Some draws hold one pair, some hold two pairs, and some hold no pair at all. **That last case is the easiest to count, so start there**.
+
+## All the ways to draw
 
 The four socks are taken at once, so order doesn't matter. **The number of ways to choose <InlineMath math="4" /> from <InlineMath math="10" />** is:
 
 <BlockMath math="C(10,4)=\frac{10\cdot9\cdot8\cdot7}{4\cdot3\cdot2\cdot1}=210" />
 
-# Through the opposite event
+## Through the opposite event
 
 At least one pair covers exactly one pair and exactly two pairs. It's easier to **count the opposite**: no pair at all, which means all four socks have different patterns.
 
@@ -26,15 +40,15 @@ The diagram below shows the flow. **All ways split into two groups that do not o
   C --> D["Probability: 130/210 = 13/21"]`}
 />
 
-# The probability you want
+The diagram shows why the detour is faster. **Once the draws with no pair are counted, what remains is automatically every draw that holds a pair**, whether one pair or two, with no need to count them one by one.
+
+## The probability you want
 
 **Subtract from one**:
 
 <BlockMath math="P(\text{at least one pair})=1-\frac{8}{21}=\frac{13}{21}" />
 
-So the probability is <InlineMath math="\frac{13}{21}" />.
-
-# Why the other options are wrong
+## Traps of stopping early or counting twice
 
 Each wrong option **stops too early or counts something twice**.
 
@@ -42,3 +56,7 @@ Each wrong option **stops too early or counts something twice**.
 - <InlineMath math="\frac47" /> counts only exactly one pair, <InlineMath math="120" /> ways, and forgets the <InlineMath math="10" /> ways that give two pairs.
 - <InlineMath math="\frac23" /> picks one pair and then any two of the other <InlineMath math="8" /> socks, <InlineMath math="5\cdot28=140" />. Draws with two pairs get counted twice.
 - <InlineMath math="\frac{41}{42}" /> forgets that each chosen pattern has two socks to pick from, so it counts only <InlineMath math="5" /> ways with no pair.
+
+# Answer
+
+**The probability is <InlineMath math="\frac{13}{21}" />**, that is <InlineMath math="130" /> of the <InlineMath math="210" /> draws that hold at least one pair.

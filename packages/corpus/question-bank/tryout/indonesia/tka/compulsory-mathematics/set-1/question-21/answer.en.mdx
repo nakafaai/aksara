@@ -1,8 +1,26 @@
-# Where the median sits after adding data
+# Given
+
+Of the <InlineMath math="80" /> calls, class <InlineMath math="0\le t<5" /> holds <InlineMath math="6" /> calls and class <InlineMath math="5\le t<10" /> holds <InlineMath math="22" />, while the rest last at least <InlineMath math="10" /> minutes. There are <InlineMath math="k" /> extra calls that **all last less than <InlineMath math="5" /> minutes**. **The median is estimated at data number <InlineMath math="\frac{n}{2}" />**, with the calls in each class spread evenly.
+
+# Asked
+
+The smallest <InlineMath math="k" /> for which the estimated median is less than <InlineMath math="10" /> minutes.
+
+# Solution
+
+> A median that lands exactly on a class boundary equals that boundary value, so a strict less than condition needs the median's position before the boundary, not on it.
+
+Picture every caller lining up by call length, with the median as the person in the middle of the line. Each new short call adds one person at the front, but the middle of the line only moves half a step. **So the short calls gradually overtake the middle**, and your job is to find exactly when.
+
+## Where the median sits after adding data
 
 The question asks how many short calls must be added for the estimated median to drop below <InlineMath math="10" /> minutes. Two things change when you add <InlineMath math="k" /> calls: **the number of data <InlineMath math="n" /> grows, so the position of the median moves too**, and the number of calls under <InlineMath math="10" /> minutes grows.
 
-By the reading, the median is estimated at data number <InlineMath math="\frac{n}{2}" />, and calls in each class are spread evenly. Calls shorter than <InlineMath math="10" /> minutes are in classes <InlineMath math="0\le t<5" /> and <InlineMath math="5\le t<10" />, so there are <InlineMath math="(6+k)+22=28+k" /> of them. Data number <InlineMath math="28+k" /> sits exactly at the end of class <InlineMath math="5\le t<10" />, at <InlineMath math="10" /> minutes. So the estimated median is below <InlineMath math="10" /> exactly when the median's position comes **before** data number <InlineMath math="28+k" />.
+By the reading, the median is estimated at data number <InlineMath math="\frac{n}{2}" />, and calls in each class are spread evenly. Calls shorter than <InlineMath math="10" /> minutes are in classes <InlineMath math="0\le t<5" /> and <InlineMath math="5\le t<10" />, so their number is the total of those two classes.
+
+<BlockMath math="(6+k)+22=28+k" />
+
+Data number <InlineMath math="28+k" /> sits exactly at the end of class <InlineMath math="5\le t<10" />, at <InlineMath math="10" /> minutes. So the estimated median is below <InlineMath math="10" /> exactly when the median's position comes **before** data number <InlineMath math="28+k" />.
 
 <BlockMath math="\begin{aligned}
 n&=80+k,\qquad\text{median position}=\frac{80+k}{2} \\
@@ -45,7 +63,9 @@ Draw both sides of the inequality as lines against <InlineMath math="k" />. **Th
   }}
 />
 
-# Checking the boundary
+The crossing point <InlineMath math="(24,\ 52)" /> is where the median's position falls exactly at the end of class <InlineMath math="5\le t<10" />, which is exactly <InlineMath math="10" /> minutes. **Only to the right of the crossing does the short-call line overtake the median's position**, so <InlineMath math="k" /> must be more than <InlineMath math="24" />.
+
+## Checking the boundary
 
 The inequality is **strict**, so <InlineMath math="k=24" /> doesn't qualify yet. Work out both values near the boundary with the median estimate inside class <InlineMath math="5\le t<10" />. Before that class there are <InlineMath math="6+k" /> calls.
 
@@ -58,7 +78,7 @@ For <InlineMath math="k=24" />, the estimate is exactly <InlineMath math="10" />
 
 Check it by counting. A median estimate below <InlineMath math="10" /> means more than half of the calls are shorter than <InlineMath math="10" /> minutes. For <InlineMath math="k=25" /> there are <InlineMath math="53" /> such calls out of <InlineMath math="105" />, and <InlineMath math="53>52.5" />. For <InlineMath math="k=24" /> there are <InlineMath math="52" /> out of <InlineMath math="104" />, exactly half.
 
-# Why the other options are wrong
+## Traps of a median position that stays still
 
 Each wrong option forgets one of the two changes above, or misreads the boundary. **The median's position and the strict "less than"** decide the answer.
 
@@ -67,4 +87,6 @@ Each wrong option forgets one of the two changes above, or misreads the boundary
 - <InlineMath math="24" /> makes the median estimate exactly <InlineMath math="10" /> minutes. That isn't less than <InlineMath math="10" />.
 - <InlineMath math="53" /> comes from comparing only the new calls with the <InlineMath math="52" /> calls of at least <InlineMath math="10" /> minutes. It forgets the <InlineMath math="28" /> earlier calls that were already under <InlineMath math="10" /> minutes.
 
-So the smallest value of <InlineMath math="k" /> is <InlineMath math="25" />.
+# Answer
+
+**The smallest value of <InlineMath math="k" /> is <InlineMath math="25" />**, because <InlineMath math="k=24" /> puts the estimated median at exactly <InlineMath math="10" /> minutes, while <InlineMath math="k=25" /> lowers it to about <InlineMath math="9.89" /> minutes.

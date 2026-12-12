@@ -1,6 +1,26 @@
-# When a power equals one
+# Given
 
-The question asks for the sum of all solutions, so you have to find **every** value of <InlineMath math="x" />, with nothing missing and nothing extra. Call the base <InlineMath math="B=x^2-7x+11" /> and the exponent <InlineMath math="E=x-1" />.
+The equation below holds for real <InlineMath math="x" />.
+
+<BlockMath math="\left(x^2-7x+11\right)^{x-1}=1" />
+
+In this problem **a power of a negative number may only have a whole-number exponent**, and <InlineMath math="0^b" /> is **defined only for <InlineMath math="b>0" />**.
+
+# Asked
+
+The sum of all real numbers <InlineMath math="x" /> that satisfy the equation.
+
+# Solution
+
+> A power equal to one has several entrances, and each entrance carries its own condition, so a candidate that solves its equation has not yet passed the condition of its entrance.
+
+Picture three doors that lead to the number <InlineMath math="1" />. The base is <InlineMath math="1" />, the exponent is <InlineMath math="0" />, or the base is <InlineMath math="-1" /> with an even exponent. **Open every door, collect its candidates, then throw out any candidate that breaks the condition of its own door**.
+
+## When a power equals one
+
+The question asks for the sum of all solutions, so you have to find **every** value of <InlineMath math="x" />, with nothing missing and nothing extra. Call the base <InlineMath math="B" /> and the exponent <InlineMath math="E" />.
+
+<BlockMath math="B=x^2-7x+11,\qquad E=x-1" />
 
 A power <InlineMath math="B^E" /> equals <InlineMath math="1" /> in only three ways:
 
@@ -28,7 +48,9 @@ The tree below maps the three cases down to every candidate solution. **Each bra
 
 If <InlineMath math="B" /> is positive and not <InlineMath math="1" />, the exponent has to be <InlineMath math="0" />. If <InlineMath math="B" /> is negative, the rule in the question only allows whole-number exponents, and a whole-number power of a negative number other than <InlineMath math="-1" /> never equals <InlineMath math="1" /> unless the exponent is zero. So **the three cases in the table cover everything**.
 
-# Base one
+## Base one
+
+Set the base equal to <InlineMath math="1" />, then factor the quadratic equation.
 
 <BlockMath math="\begin{aligned}
 x^2-7x+11&=1 \\
@@ -38,13 +60,17 @@ x^2-7x+10&=0 \\
 
 You get <InlineMath math="x=2" /> and <InlineMath math="x=5" />. The exponents are <InlineMath math="1" /> and <InlineMath math="4" />, and <InlineMath math="1" /> to any power is still <InlineMath math="1" />. Both are **accepted**.
 
-# Exponent zero
+## Exponent zero
+
+The exponent is zero at only one value of <InlineMath math="x" />, and there the base must be checked to be nonzero.
 
 <BlockMath math="x-1=0\iff x=1,\qquad B(1)=1-7+11=5\ne0" />
 
 That gives <InlineMath math="5^0=1" />, so <InlineMath math="x=1" /> is **accepted**. You need the check <InlineMath math="B\ne0" /> because <InlineMath math="0^0" /> isn't defined.
 
-# Base minus one
+## Base minus one
+
+Set the base equal to <InlineMath math="-1" />, then check whether the exponent of each candidate is even.
 
 <BlockMath math="\begin{aligned}
 x^2-7x+11&=-1 \\
@@ -58,11 +84,15 @@ The solutions are <InlineMath math="1" />, <InlineMath math="2" />, <InlineMath 
 
 <BlockMath math="1+2+3+5=11" />
 
-# Why the other options are wrong
+## Traps of a missed or an extra case
+
+Every wrong option comes from a door left closed or from a candidate whose door condition was never checked.
 
 - <InlineMath math="7" /> uses only the base-one case, <InlineMath math="2+5" />.
 - <InlineMath math="8" /> uses base one and exponent zero, but **forgets the base <InlineMath math="-1" /> case**.
 - <InlineMath math="10" /> forgets the exponent-zero case, giving <InlineMath math="2+5+3" />.
 - <InlineMath math="15" /> also counts <InlineMath math="x=4" />, but its exponent is odd, so the result is <InlineMath math="-1" />.
 
-So the sum of all values of <InlineMath math="x" /> that work is <InlineMath math="11" />.
+# Answer
+
+**The sum of all values of <InlineMath math="x" /> that satisfy the equation is <InlineMath math="11" />**, from the solutions <InlineMath math="1" />, <InlineMath math="2" />, <InlineMath math="3" />, and <InlineMath math="5" />.

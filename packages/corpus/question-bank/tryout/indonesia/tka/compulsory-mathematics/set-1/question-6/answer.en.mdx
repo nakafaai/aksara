@@ -1,4 +1,22 @@
-# The domain of the composition
+# Given
+
+The two functions below use a **real constant <InlineMath math="k" />**, and <InlineMath math="f" /> **only accepts inputs <InlineMath math="x\ge0" />**.
+
+<BlockMath math="f(x)=x^2-6x+5,\ x\ge0\qquad g(x)=3x+k,\ x\in\mathbb{R}" />
+
+The function <InlineMath math="f\circ g" /> is defined only for the <InlineMath math="x" /> that put <InlineMath math="g(x)" /> into the domain of <InlineMath math="f" />, while <InlineMath math="g\circ f" /> is defined for <InlineMath math="x\ge0" />.
+
+# Asked
+
+The statement that is certainly true for every value of <InlineMath math="k" />.
+
+# Solution
+
+> As long as the inner function sweeps the whole domain of the outer function, the composition produces exactly the same values as the outer function, so its minimum stays the same even though its position moves.
+
+Picture a playground slide that gets moved to the left or to the right. Its position changes, but its lowest point stays at the same height. **Changing <InlineMath math="k" /> only moves the slide <InlineMath math="f\circ g" />**, so look for the quantity that does not move with it.
+
+## The domain of the composition
 
 The word **pasti** (certainly) means the statement has to hold for every value of <InlineMath math="k" />. One value of <InlineMath math="k" /> that breaks it is enough to reject it.
 
@@ -8,9 +26,9 @@ Start with the domain. The function <InlineMath math="f" /> only accepts inputs 
 
 The domain of <InlineMath math="f\circ g" /> moves when <InlineMath math="k" /> changes. The domain of <InlineMath math="g\circ f" />, on the other hand, stays <InlineMath math="x\ge0" />.
 
-# The minimum of f after g
+## The minimum of f after g
 
-The cleanest way is to treat <InlineMath math="u=g(x)" /> as the input of <InlineMath math="f" />. As <InlineMath math="x" /> runs through the whole domain <InlineMath math="x\ge-\frac{k}{3}" />, the value <InlineMath math="u=3x+k" /> runs through **every number <InlineMath math="u\ge0" />**, which is exactly the domain of <InlineMath math="f" />. So <InlineMath math="f\circ g" /> produces exactly the same values as <InlineMath math="f" />.
+The cleanest way is to treat <InlineMath math="u=g(x)" /> as the input of <InlineMath math="f" />. As <InlineMath math="x" /> runs through the whole domain of <InlineMath math="f\circ g" />, the value <InlineMath math="u=3x+k" /> runs through **every number <InlineMath math="u\ge0" />**, which is exactly the domain of <InlineMath math="f" />. So <InlineMath math="f\circ g" /> produces exactly the same values as <InlineMath math="f" />.
 
 <BlockMath math="f(u)=(u-3)^2-4,\qquad u\ge0" />
 
@@ -18,7 +36,7 @@ Its smallest value is <InlineMath math="-4" /> at <InlineMath math="u=3" />, and
 
 <BlockMath math="3x+k=3\iff x=1-\frac{k}{3}" />
 
-This point is always in the domain because <InlineMath math="1-\frac{k}{3}>-\frac{k}{3}" />. So **the minimum of <InlineMath math="f\circ g" /> is <InlineMath math="-4" /> for every <InlineMath math="k" />**, only its position moves.
+This point is always in the domain because it lies exactly <InlineMath math="1" /> unit to the right of the domain's edge. So **the minimum of <InlineMath math="f\circ g" /> is <InlineMath math="-4" /> for every <InlineMath math="k" />**, only its position moves.
 
 This table checks a few values of <InlineMath math="k" />:
 
@@ -65,11 +83,17 @@ Draw <InlineMath math="f\circ g" /> for the three values of <InlineMath math="k"
   }}
 />
 
-# Why the other options aren't certain
+All three bottoms of the arcs sit at the same height, <InlineMath math="-4" />, even though their horizontal positions differ. **Only the position changes with <InlineMath math="k" />, not the minimum value**.
 
-- The domain of <InlineMath math="f\circ g" /> is <InlineMath math="x\ge-\frac{k}{3}" />, which equals <InlineMath math="x\ge0" /> **only for <InlineMath math="k=0" />**. For <InlineMath math="k=8" /> the domain is <InlineMath math="x\ge-\frac{8}{3}" />.
-- <InlineMath math="(g\circ f)(x)=3f(x)+k" />. The outer function multiplies and then shifts the values, so its minimum is <InlineMath math="3(-4)+k=k-12" />. That equals <InlineMath math="-4" /> only for <InlineMath math="k=8" />.
+## Statements that hold for only one value of k
+
+Every other option is true for one particular value of <InlineMath math="k" />, but the word certainly demands truth for every <InlineMath math="k" />.
+
+- The left edge of the domain of <InlineMath math="f\circ g" /> moves with <InlineMath math="k" /> and **equals <InlineMath math="0" /> only for <InlineMath math="k=0" />**. For <InlineMath math="k=8" /> the domain starts at <InlineMath math="-\frac{8}{3}" />.
+- The outer function <InlineMath math="g" /> multiplies the values of <InlineMath math="f" /> by <InlineMath math="3" /> and then adds <InlineMath math="k" />, so the minimum of <InlineMath math="g\circ f" /> is <InlineMath math="k-12" />. That equals <InlineMath math="-4" /> only for <InlineMath math="k=8" />.
 - The graph meets the <InlineMath math="y" />-axis when <InlineMath math="x=0" /> is in the domain, which means <InlineMath math="k\ge0" />. For <InlineMath math="k=-6" /> the domain is <InlineMath math="x\ge2" />, so the graph never touches the <InlineMath math="y" />-axis.
-- The minimum of <InlineMath math="f\circ g" /> sits at <InlineMath math="x=1-\frac{k}{3}" />. The number <InlineMath math="3" /> is the vertex of <InlineMath math="f" />, and the inner function shifts it. The position is <InlineMath math="x=3" /> only for <InlineMath math="k=-6" />.
+- The minimum of <InlineMath math="f\circ g" /> sits at the point found above, and that point moves with <InlineMath math="k" />. The number <InlineMath math="3" /> is the vertex of <InlineMath math="f" />, and the inner function shifts it. The position is <InlineMath math="x=3" /> only for <InlineMath math="k=-6" />.
 
-So the statement that's certainly true is that the minimum of <InlineMath math="f\circ g" /> equals <InlineMath math="-4" />.
+# Answer
+
+**The minimum value of <InlineMath math="f\circ g" /> is always <InlineMath math="-4" /> for every value of <InlineMath math="k" />**, and only the location of that minimum moves.
