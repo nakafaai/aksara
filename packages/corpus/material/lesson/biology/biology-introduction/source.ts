@@ -11,23 +11,27 @@ const lesson: LessonModule = {
     de: "einfuehrung-in-die-biologie",
     ms: "pengenalan-kepada-biologi",
   },
-  sections: ["laboratory-rules"],
+  sections: [
+    "laboratory-safety",
+    "scientific-investigation",
+    "biological-drawing",
+  ],
   slug: "biology-introduction",
   translations: {
     en: {
-      description: "Explore biology fields, lab safety and investigations.",
+      description: "Lab safety, fair investigations, and biological drawing.",
       title: "Introduction to Biology",
     },
     id: {
-      description: "Kenali bidang biologi, aturan lab, dan metode ilmiah.",
+      description: "Kerja aman di lab, penyelidikan, dan gambar biologi.",
       title: "Pengantar Biologi",
     },
     de: {
-      description: "Kenne Fachgebiete, Laborregeln und faire Versuche.",
+      description: "Laborsicherheit, Versuche und biologisches Zeichnen.",
       title: "Einführung in die Biologie",
     },
     ms: {
-      description: "Kenali bidang biologi, peraturan makmal dan penyiasatan.",
+      description: "Keselamatan makmal, penyiasatan dan lukisan biologi.",
       title: "Pengenalan kepada Biologi",
     },
   },
