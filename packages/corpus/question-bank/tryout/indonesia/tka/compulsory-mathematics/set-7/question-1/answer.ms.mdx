@@ -1,4 +1,20 @@
-# Keamatan satu beduk
+# Diberi
+
+Satu beduk besar mempunyai aras keamatan <InlineMath math="100\text{ dB}" /> pada jarak <InlineMath math="1\text{ m}" />, dan keamatan satu beduk kecil ialah <InlineMath math="\tfrac14" /> kali keamatan beduk besar. Keamatan daripada beberapa beduk dijumlahkan, dan keamatan satu beduk berkadar songsang dengan kuasa dua jarak.
+
+**Pentas A mempunyai <InlineMath math="9" /> beduk besar dan pentas B mempunyai <InlineMath math="4" /> beduk kecil, dengan jarak <InlineMath math="20\text{ m}" /> antara kedua-duanya**. Titik <InlineMath math="T" /> pada tembereng yang menghubungkannya menerima keamatan yang sama daripada kedua-dua pentas. Gunakan <InlineMath math="\log2=0.30" />.
+
+# Ditanya
+
+Aras keamatan bunyi keseluruhan di titik <InlineMath math="T" /> daripada kedua-dua pentas bersama-sama.
+
+# Penyelesaian
+
+> Desibel tidak boleh dijumlahkan terus, jadi tukar dahulu kepada keamatan, jumlahkan, kemudian tukar semula kepada desibel. Dua sumber yang sama kuat hanya menggandakan keamatan, dan itu menambah kira-kira tiga desibel, bukan enam.
+
+Tukar aras keamatan satu beduk kepada keamatan, kemudian cari kedudukan <InlineMath math="T" /> daripada syarat sumbangan yang sama. **Selepas itu, jumlahkan keamatan kedua-dua pentas** dan tukar semula kepada desibel.
+
+## Keamatan satu beduk
 
 Menurut peraturan pertama, **yang dijumlahkan ialah keamatan, bukan desibel**. Jadi tukar desibel kepada keamatan dahulu. Satu beduk besar pada jarak <InlineMath math="1\text{ m}" /> mempunyai aras <InlineMath math="100\text{ dB}" />.
 
@@ -7,7 +23,7 @@ Menurut peraturan pertama, **yang dijumlahkan ialah keamatan, bukan desibel**. J
 I_{\text{kecil}}&=\tfrac14\cdot10^{-2}\ \text{W/m}^2
 \end{aligned}" />
 
-# Kedudukan titik T
+## Kedudukan titik T
 
 Katakan <InlineMath math="T" /> berjarak <InlineMath math="x" /> meter dari pentas A, jadi berjarak <InlineMath math="20-x" /> meter dari pentas B. Keamatan berkadar songsang dengan kuasa dua jarak, dan syaratnya kedua-dua pentas menyumbang sama banyak.
 
@@ -18,51 +34,61 @@ Katakan <InlineMath math="T" /> berjarak <InlineMath math="x" /> meter dari pent
 
 Oleh sebab <InlineMath math="T" /> terletak di antara kedua-dua pentas, kedua-dua jarak positif dan punca kuasa dua diambil positif. Hasilnya <InlineMath math="x=15" />, jadi **<InlineMath math="T" /> berjarak <InlineMath math="15\text{ m}" /> dari A dan <InlineMath math="5\text{ m}" /> dari B**, lebih dekat dengan pentas yang bunyinya lebih lemah.
 
-Lukis sumbangan setiap pentas di sepanjang tembereng <InlineMath math="AB" />, dalam unit <InlineMath math="10^{-4}\ \text{W/m}^2" />. Lengkung pentas A turun apabila menjauhi A, lengkung pentas B naik apabila menghampiri B, dan **kedua-duanya bertemu pada <InlineMath math="x=15" /> dengan nilai <InlineMath math="4" />**.
+Lukis sumbangan setiap pentas di sepanjang tembereng <InlineMath math="AB" />. Lengkung pentas A turun apabila menjauhi A, dan lengkung pentas B naik apabila menghampiri B.
 
 <MathVisual
   title={<>Sumbangan keamatan kedua-dua pentas di sepanjang tembereng AB</>}
-  description={<>Paksi mendatar ialah jarak dari pentas A dalam meter, dan paksi tegak ialah keamatan dalam unit <InlineMath math="10^{-4}\ \text{W/m}^2" />. Lengkung pentas A ialah <InlineMath math="\frac{900}{x^2}" /> dan lengkung pentas B ialah <InlineMath math="\frac{100}{(20-x)^2}" />. Kedua-duanya bersilang pada <InlineMath math="(15,\ 4)" />.</>}
+  description={<>Paksi mendatar ialah jarak dari pentas A dalam meter, dan paksi tegak ialah keamatan dalam <InlineMath math="\text{W/m}^2" />. Lengkung pentas A ialah <InlineMath math="\frac{9\cdot10^{-2}}{x^2}" /> dan lengkung pentas B ialah <InlineMath math="\frac{10^{-2}}{(20-x)^2}" />. Kedua-duanya bersilang pada <InlineMath math="(15,\ 4\cdot10^{-4})" />.</>}
   labels={{
     a: <>pentas A</>,
     b: <>pentas B</>,
-    meet: <InlineMath math="(15,\ 4)" />,
+    meet: <InlineMath math="(15,\ 4\cdot10^{-4})" />,
   }}
   scene={{
     space: "plane",
     frame: {
       kind: "cartesian",
       x: { min: 0, max: 20 },
-      y: { min: 0, max: 16 },
+      y: { min: 0, max: 0.0016 },
     },
-    view: { kind: "fit", padding: 0.1 },
+    view: { kind: "fit", padding: 0.0001 },
     objects: [
-      { id: "a", kind: "function", appearance: "primary", formula: "900 / x^2", domain: { min: 7.5, max: 19.5 } },
-      { id: "b", kind: "function", appearance: "secondary", formula: "100 / (20 - x)^2", domain: { min: 1, max: 17.5 } },
-      { id: "meet", kind: "point", appearance: "answer", at: { x: 15, y: 4 } },
+      { id: "a", kind: "function", appearance: "primary", formula: "0.09 / x^2", domain: { min: 7.5, max: 19.5 } },
+      { id: "b", kind: "function", appearance: "secondary", formula: "0.01 / (20 - x)^2", domain: { min: 1, max: 17.5 } },
+      { id: "meet", kind: "point", appearance: "answer", at: { x: 15, y: 0.0004 } },
     ],
     labels: [
-      { key: "a", objectId: "a", at: { x: 8, y: 900 / 64 }, placement: "right" },
-      { key: "b", objectId: "b", at: { x: 17, y: 100 / 9 }, placement: "left" },
-      { key: "meet", objectId: "meet", at: { x: 15, y: 4 }, placement: "below-left" },
+      { key: "a", objectId: "a", at: { x: 8, y: 0.09 / 64 }, placement: "right" },
+      { key: "b", objectId: "b", at: { x: 17, y: 0.01 / 9 }, placement: "left" },
+      { key: "meet", objectId: "meet", at: { x: 15, y: 0.0004 }, placement: "below-left" },
     ],
   }}
 />
 
-# Aras keamatan di T
+**Kedua-dua lengkung bertemu pada <InlineMath math="x=15" />**, dan di situ setiap pentas menyumbang <InlineMath math="4\cdot10^{-4}\ \text{W/m}^2" />. Titik pertemuan itu lebih dekat dengan pentas B, kerana bunyi pentas B lebih lemah.
 
-Setiap pentas menyumbang <InlineMath math="\frac{9\cdot10^{-2}{225}=4\cdot10^{-4}" />, jadi **jumlah keamatannya dua kali ganda**.
+## Aras keamatan di T
+
+Di titik <InlineMath math="T" />, setiap pentas menyumbang keamatan yang sama:
+
+<BlockMath math="I_A=\frac{9\cdot10^{-2}}{15^2}=\frac{9\cdot10^{-2}}{225}=4\cdot10^{-4}\ \text{W/m}^2" />
+
+Jadi **jumlah keamatannya dua kali ganda**:
 
 <BlockMath math="\begin{aligned}
 I&=2\cdot4\cdot10^{-4}=8\cdot10^{-4}\ \text{W/m}^2 \\
 \mathrm{TI}&=10\log\left(8\cdot10^{8}\right)=10\,(3\cdot0.30+8)=89\text{ dB}
 \end{aligned}" />
 
-# Mengapa pilihan lain salah
+## Perangkap menjumlahkan desibel dan kedudukan T
+
+Pilihan yang salah muncul jika **kedudukan <InlineMath math="T" />, faktor beduk kecil, atau cara menjumlahkan bunyi** tersilap.
 
 - <InlineMath math="86\text{ dB}" /> hanya mengira sumbangan satu pentas, <InlineMath math="4\cdot10^{-4}" />, dan terlupa menambah yang satu lagi.
 - <InlineMath math="90\text{ dB}" /> meletakkan <InlineMath math="T" /> di titik tengah <InlineMath math="AB" />. **Di titik tengah, sumbangan kedua-dua pentas tidak sama**, iaitu <InlineMath math="9\cdot10^{-4}" /> dan <InlineMath math="10^{-4}" />.
 - <InlineMath math="91\text{ dB}" /> terlupa faktor <InlineMath math="\tfrac14" /> bagi beduk kecil, jadi <InlineMath math="T" /> terletak <InlineMath math="12\text{ m}" /> dari A dan setiap pentas menyumbang <InlineMath math="6.25\cdot10^{-4}" />.
 - <InlineMath math="92\text{ dB}" /> menambah <InlineMath math="6\text{ dB}" /> bagi dua sumber yang sama kuat. Menggandakan keamatan hanya menambah <InlineMath math="10\log2=3\text{ dB}" />.
 
-Jadi, aras keamatan bunyi di titik <InlineMath math="T" /> ialah <InlineMath math="89\text{ dB}" />.
+# Jawapan
+
+**Aras keamatan bunyi keseluruhan di titik <InlineMath math="T" /> ialah <InlineMath math="89\text{ dB}" />**. Titik <InlineMath math="T" /> berjarak <InlineMath math="15\text{ m}" /> dari pentas A, setiap pentas menyumbang <InlineMath math="4\cdot10^{-4}\ \text{W/m}^2" />, dan jumlahnya <InlineMath math="8\cdot10^{-4}\ \text{W/m}^2" />.

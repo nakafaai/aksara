@@ -1,13 +1,29 @@
-# May's bill before the discount
+# Given
 
-This question has two stages. From May's payment you find May's usage, then you carry that usage into June. The <InlineMath math="25\%" /> discount is taken from the full bill, so **the amount paid in May is <InlineMath math="75\%" /> of the original bill**.
+A monthly water bill is a fixed charge of <InlineMath math="\text{Rp}40{,}000" /> plus a usage charge: <InlineMath math="\text{Rp}3{,}000" /> per <InlineMath math="\text{m}^3" /> for the first <InlineMath math="10\text{ m}^3" />, <InlineMath math="\text{Rp}5{,}000" /> per <InlineMath math="\text{m}^3" /> for usage above <InlineMath math="10\text{ m}^3" /> up to <InlineMath math="30\text{ m}^3" />, and <InlineMath math="\text{Rp}8{,}000" /> per <InlineMath math="\text{m}^3" /> for usage above <InlineMath math="30\text{ m}^3" />. Paying before the <InlineMath math="10" />th of the month earns a <InlineMath math="25\%" /> discount on the total bill.
+
+**In May the customer pays <InlineMath math="\text{Rp}120{,}000" /> before the <InlineMath math="10" />th. In June the usage is <InlineMath math="50\%" /> higher, and the customer pays after the <InlineMath math="10" />th**.
+
+# Asked
+
+The amount the customer pays for the June bill.
+
+# Solution
+
+> With tiered rates, a bill doesn't grow in step with the water used: the fixed charge never changes, and each block costs more per cubic metre. Scaling an old total up by a percentage therefore gives the wrong amount.
+
+First remove the discount to get the May bill, then find May's usage from the rate blocks. **After that, rebuild the June bill from the new usage**, with no discount.
+
+## The May bill before the discount
+
+From May's payment you find May's usage, then you carry that usage into June. The <InlineMath math="25\%" /> discount is taken from the full bill, so **the amount paid in May is <InlineMath math="75\%" /> of the original bill**.
 
 <BlockMath math="\begin{aligned}
 0.75\cdot T&=120{,}000 \\
 T&=\frac{120{,}000}{0.75}=160{,}000
 \end{aligned}" />
 
-# May's usage
+## Water used in May
 
 The price per cubic metre changes from block to block, so first find the block that holds a bill of <InlineMath math="160{,}000" />. Work out the bill exactly at the block limits.
 
@@ -16,11 +32,11 @@ T(10)&=40{,}000+10\cdot3{,}000=70{,}000 \\
 T(30)&=70{,}000+20\cdot5{,}000=170{,}000
 \end{aligned}" />
 
-Since <InlineMath math="70{,}000<160{,}000<170{,}000" />, **May's usage lies in the second block**.
+The bill of <InlineMath math="160{,}000" /> lies between <InlineMath math="70{,}000" /> and <InlineMath math="170{,}000" />, so **May's usage lies in the second block**:
 
 <BlockMath math="70{,}000+5{,}000\,(u-10)=160{,}000\ \Rightarrow\ u-10=18\ \Rightarrow\ u=28" />
 
-# June's bill
+## The June bill
 
 June's usage is <InlineMath math="50\%" /> higher, so <InlineMath math="1.5\cdot28=42\text{ m}^3" />. **This usage goes past the <InlineMath math="30\text{ m}^3" /> limit**, so the last <InlineMath math="12\text{ m}^3" /> are charged at <InlineMath math="\text{Rp}8{,}000" />.
 
@@ -29,45 +45,53 @@ T(42)&=40{,}000+10\cdot3{,}000+20\cdot5{,}000+12\cdot8{,}000 \\
 &=40{,}000+30{,}000+100{,}000+96{,}000=266{,}000
 \end{aligned}" />
 
-The customer pays after the <InlineMath math="10" />th, so there's no discount. Draw the bill as a function of usage. **May's point is in the second block, while June's point is already in the steeper third block**, so June's bill isn't <InlineMath math="1.5" /> times May's bill.
+The customer pays after the <InlineMath math="10" />th, so there's no discount.
+
+Draw the bill as a function of usage. **May's point is in the second block, while June's point is already in the steeper third block**, so June's bill isn't <InlineMath math="1.5" /> times May's bill.
 
 <MathVisual
   title={<>The bill before the discount by water usage</>}
-  description={<>The horizontal axis is usage in cubic metres and the vertical axis is the bill in thousands of rupiah. The graph starts at <InlineMath math="40" />, rises <InlineMath math="3" /> per cubic metre to <InlineMath math="70" /> at <InlineMath math="10\text{ m}^3" />, rises <InlineMath math="5" /> per cubic metre to <InlineMath math="170" /> at <InlineMath math="30\text{ m}^3" />, then rises <InlineMath math="8" /> per cubic metre. May's point <InlineMath math="(28,\ 160)" /> is in the second block, and June's point <InlineMath math="(42,\ 266)" /> is in the third block.</>}
+  description={<>The horizontal axis is usage in cubic metres and the vertical axis is the bill in rupiah. The graph starts at <InlineMath math="40{,}000" />, rises <InlineMath math="3{,}000" /> per cubic metre to <InlineMath math="70{,}000" /> at <InlineMath math="10\text{ m}^3" />, rises <InlineMath math="5{,}000" /> per cubic metre to <InlineMath math="170{,}000" /> at <InlineMath math="30\text{ m}^3" />, then rises <InlineMath math="8{,}000" /> per cubic metre. May's point <InlineMath math="(28,\ 160{,}000)" /> is in the second block, and June's point <InlineMath math="(42,\ 266{,}000)" /> is in the third block.</>}
   labels={{
-    may: <InlineMath math="(28,\ 160)" />,
-    june: <InlineMath math="(42,\ 266)" />,
-    edge: <InlineMath math="(30,\ 170)" />,
+    may: <InlineMath math="(28,\ 160{,}000)" />,
+    june: <InlineMath math="(42,\ 266{,}000)" />,
+    edge: <InlineMath math="(30,\ 170{,}000)" />,
   }}
   scene={{
     space: "plane",
     frame: {
       kind: "cartesian",
       x: { min: -1, max: 47 },
-      y: { min: 25, max: 300 },
+      y: { min: 25000, max: 300000 },
     },
     view: { kind: "fit", padding: 0.1 },
     objects: [
-      { id: "first", kind: "function", appearance: "primary", formula: "40 + 3x", domain: { min: 0, max: 10 } },
-      { id: "second", kind: "function", appearance: "primary", formula: "70 + 5(x - 10)", domain: { min: 10, max: 30 } },
-      { id: "third", kind: "function", appearance: "primary", formula: "170 + 8(x - 30)", domain: { min: 30, max: 45 } },
-      { id: "may", kind: "point", appearance: "secondary", at: { x: 28, y: 160 } },
-      { id: "edge", kind: "point", appearance: "reference", at: { x: 30, y: 170 } },
-      { id: "june", kind: "point", appearance: "answer", at: { x: 42, y: 266 } },
+      { id: "first", kind: "function", appearance: "primary", formula: "40000 + 3000x", domain: { min: 0, max: 10 } },
+      { id: "second", kind: "function", appearance: "primary", formula: "70000 + 5000(x - 10)", domain: { min: 10, max: 30 } },
+      { id: "third", kind: "function", appearance: "primary", formula: "170000 + 8000(x - 30)", domain: { min: 30, max: 45 } },
+      { id: "may", kind: "point", appearance: "secondary", at: { x: 28, y: 160000 } },
+      { id: "edge", kind: "point", appearance: "reference", at: { x: 30, y: 170000 } },
+      { id: "june", kind: "point", appearance: "answer", at: { x: 42, y: 266000 } },
     ],
     labels: [
-      { key: "may", objectId: "may", at: { x: 28, y: 160 }, placement: "left" },
-      { key: "edge", objectId: "edge", at: { x: 30, y: 170 }, placement: "below-right" },
-      { key: "june", objectId: "june", at: { x: 42, y: 266 }, placement: "left" },
+      { key: "may", objectId: "may", at: { x: 28, y: 160000 }, placement: "left" },
+      { key: "edge", objectId: "edge", at: { x: 30, y: 170000 }, placement: "below-right" },
+      { key: "june", objectId: "june", at: { x: 42, y: 266000 }, placement: "left" },
     ],
   }}
 />
 
-# Why the other options are wrong
+If you simply multiply May's bill by <InlineMath math="1.5" />, you get <InlineMath math="240{,}000" />. **June's real bill, <InlineMath math="266{,}000" />, is larger**, because the last <InlineMath math="12\text{ m}^3" /> are charged at the third-block rate, while the fixed charge isn't multiplied.
+
+## Traps with the discount and the tiered rates
+
+The wrong options come from **missing the May discount, the June payment date, or the third rate block**.
 
 - <InlineMath math="\text{Rp}170{,}000" /> treats <InlineMath math="\text{Rp}120{,}000" /> as May's bill without removing the discount. May's usage then reads as <InlineMath math="20\text{ m}^3" /> and June's as <InlineMath math="30\text{ m}^3" />.
 - <InlineMath math="\text{Rp}199{,}500" /> still gives the <InlineMath math="25\%" /> discount in June, even though the payment comes after the <InlineMath math="10" />th.
 - <InlineMath math="\text{Rp}230{,}000" /> uses the <InlineMath math="\text{Rp}5{,}000" /> rate for everything above <InlineMath math="10\text{ m}^3" /> and skips the third block.
 - <InlineMath math="\text{Rp}240{,}000" /> multiplies May's bill by <InlineMath math="1.5" />. **The fixed charge doesn't grow and the rate changes from block to block**, so the bill isn't proportional to the usage.
 
-So the amount paid for June's bill is <InlineMath math="\text{Rp}266{,}000" />.
+# Answer
+
+**The amount paid for the June bill is <InlineMath math="\text{Rp}266{,}000" />**. May's usage is <InlineMath math="28\text{ m}^3" /> and June's is <InlineMath math="42\text{ m}^3" />, and because the June bill is paid after the <InlineMath math="10" />th, it is paid in full.

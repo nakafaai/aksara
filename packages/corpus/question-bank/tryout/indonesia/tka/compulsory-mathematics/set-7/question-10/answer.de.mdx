@@ -1,15 +1,31 @@
-# Die Länge jedes Tangentenabschnitts
+# Gegeben
+
+Der Boden einer Dose ist ein Kreis mit Mittelpunkt <InlineMath math="O" /> und Radius <InlineMath math="12\text{ cm}" />. Ein Nagel <InlineMath math="P" /> steht außerhalb der Dose, mit einem kürzesten Abstand von <InlineMath math="12\text{ cm}" /> zur Dosenwand.
+
+**Das gespannte Gummiband besteht aus den Tangentenabschnitten <InlineMath math="PA" /> und <InlineMath math="PB" /> und dem Bogen von <InlineMath math="A" /> nach <InlineMath math="B" />, der an der Dose anliegt**. Die Dicke von Band und Nagel wird vernachlässigt.
+
+# Gesucht
+
+Die Länge des gespannten Gummibands.
+
+# Lösung
+
+> Ein Radius zum Berührpunkt steht immer senkrecht auf der Tangente, also bilden Radius, Tangente und die Strecke vom Mittelpunkt zum äußeren Punkt ein rechtwinkliges Dreieck. Ein gespanntes Band liegt auf dem großen Bogen an, dem Bogen, der vom äußeren Punkt abgewandt ist.
+
+Berechne zuerst die Länge beider Tangentenabschnitte mit dem Satz des Pythagoras. **Dann klärst du, an welchem Bogen das Band anliegt**, und addierst die drei Teile.
+
+## Die Länge jedes Tangentenabschnitts
 
 Das Gummiband besteht aus drei Teilen: der Strecke <InlineMath math="PA" />, der Strecke <InlineMath math="PB" /> und dem Bogen, der an der Dose anliegt. Du brauchst die Tangentenlänge und den Mittelpunktswinkel dieses Bogens. Entscheidend ist: **Ein Radius zum Berührpunkt steht immer senkrecht auf der Tangente**.
 
-Der kürzeste Abstand vom Nagel zur Dose wird entlang der Geraden <InlineMath math="OP" /> gemessen, also ist <InlineMath math="OP=12+12=24\text{ cm}" />. Das Dreieck <InlineMath math="OAP" /> hat bei <InlineMath math="A" /> einen rechten Winkel.
+Der kürzeste Abstand vom Nagel zur Dose wird entlang der Geraden <InlineMath math="OP" /> gemessen, also ist <InlineMath math="OP" /> der Radius plus dieser Abstand, also <InlineMath math="24\text{ cm}" />. Das Dreieck <InlineMath math="OAP" /> hat bei <InlineMath math="A" /> einen rechten Winkel.
 
 <BlockMath math="\begin{aligned}
 PA&=\sqrt{OP^2-OA^2}=\sqrt{24^2-12^2}=\sqrt{432}=12\sqrt3\text{ cm} \\
 \sin\angle OPA&=\frac{OA}{OP}=\frac{12}{24}=\frac12 \quad\Rightarrow\quad \angle OPA=30^\circ
 \end{aligned}" />
 
-Aus Symmetriegründen ist <InlineMath math="PB=PA=12\sqrt3\text{ cm}" />, und der Winkel zwischen den beiden Tangenten ist <InlineMath math="\angle APB=60^\circ" />.
+Die Figur ist symmetrisch zur Geraden <InlineMath math="OP" />, also ist auch <InlineMath math="PB" /> gleich <InlineMath math="12\sqrt3\text{ cm}" />, und der Winkel zwischen den beiden Tangenten ist <InlineMath math="\angle APB=60^\circ" />.
 
 <MathVisual
   title={<>Ein Gummiband um die Dose und den Nagel <InlineMath math="P" /></>}
@@ -54,13 +70,15 @@ Aus Symmetriegründen ist <InlineMath math="PB=PA=12\sqrt3\text{ cm}" />, und de
   }}
 />
 
-# Der Bogen unter dem Band
+Beachte: **Das Band berührt die Dose nur auf dem Bogen, der vom Nagel abgewandt ist**, den Bogen auf der Seite des Nagels überspringen die beiden Tangentenabschnitte.
+
+## Der Bogen unter dem Band
 
 Betrachte das Viereck <InlineMath math="OAPB" />. Die Winkel bei <InlineMath math="A" /> und <InlineMath math="B" /> sind je <InlineMath math="90^\circ" />, der Winkel bei <InlineMath math="P" /> ist <InlineMath math="60^\circ" />. Die Winkelsumme im Viereck ist <InlineMath math="360^\circ" />, also gilt für den kleinen Bogen:
 
 <BlockMath math="\angle AOB=360^\circ-90^\circ-90^\circ-60^\circ=120^\circ" />
 
-Das gespannte Band **liegt auf der vom Nagel abgewandten Seite der Dose an**, also auf dem großen Bogen <InlineMath math="AB" />. Sein Mittelpunktswinkel ist <InlineMath math="360^\circ-120^\circ=240^\circ" />.
+Das gespannte Band **liegt auf der vom Nagel abgewandten Seite der Dose an**, also auf dem großen Bogen <InlineMath math="AB" />. Sein Mittelpunktswinkel ist eine volle Drehung minus <InlineMath math="120^\circ" />, also <InlineMath math="240^\circ" />.
 
 <BlockMath math="\begin{aligned}
 \text{großer Bogen }AB&=\frac{240^\circ}{360^\circ}\cdot2\pi\cdot12=16\pi\text{ cm} \\
@@ -68,11 +86,15 @@ Das gespannte Band **liegt auf der vom Nagel abgewandten Seite der Dose an**, al
 &=12\sqrt3+12\sqrt3+16\pi=(24\sqrt3+16\pi)\text{ cm}
 \end{aligned}" />
 
-# Warum die anderen Antworten falsch sind
+## Fallen bei Bogen und Tangente
+
+Die falschen Antworten entstehen, wenn du **den falschen Bogen nimmst, die Winkel verwechselst oder die Tangentenlänge durch einen anderen Abstand ersetzt**.
 
 - <InlineMath math="(24\sqrt3+8\pi)\text{ cm}" /> nimmt den kleinen Bogen mit <InlineMath math="120^\circ" />. Der kleine Bogen liegt auf der Seite zum Nagel hin, und dort berührt das Band die Dose nicht.
 - <InlineMath math="(24\sqrt3+20\pi)\text{ cm}" /> hält den Winkel <InlineMath math="60^\circ" /> bei <InlineMath math="P" /> für den Mittelpunktswinkel des kleinen Bogens, sodass der große Bogen <InlineMath math="300^\circ" /> hätte. **Mittelpunktswinkel und Winkel zwischen den Tangenten ergänzen sich zu <InlineMath math="180^\circ" />**.
 - <InlineMath math="(24+16\pi)\text{ cm}" /> setzt die Tangentenlänge gleich dem kürzesten Abstand <InlineMath math="12\text{ cm}" />. Dieser Abstand zeigt aber zum Mittelpunkt, nicht entlang der Tangente.
 - <InlineMath math="(48+16\pi)\text{ cm}" /> setzt die Tangentenlänge gleich <InlineMath math="OP=24\text{ cm}" />. <InlineMath math="OP" /> ist jedoch die Hypotenuse des rechtwinkligen Dreiecks, die Tangente muss also kürzer sein.
 
-Das gespannte Gummiband ist also <InlineMath math="(24\sqrt3+16\pi)\text{ cm}" /> lang.
+# Antwort
+
+**Das gespannte Gummiband ist <InlineMath math="(24\sqrt3+16\pi)\text{ cm}" /> lang**: zwei Tangentenabschnitte von je <InlineMath math="12\sqrt3\text{ cm}" /> plus ein großer Bogen von <InlineMath math="16\pi\text{ cm}" />.

@@ -1,19 +1,39 @@
-# Die erste Reihe und der Abstand zwischen den Reihen
+# Gegeben
 
-Die Reihenfolge ist: zuerst die erste Reihe <InlineMath math="a" /> und die Differenz <InlineMath math="b" />, dann die Plätze, die nach dem Abbau von zwei Reihen übrig bleiben, dann die Zahl der Reihen <InlineMath math="n" /> und erst danach Reihe <InlineMath math="n" />. **Jeder Schritt braucht das Ergebnis des vorigen**.
+Die Plätze eines Saals stehen in <InlineMath math="20" /> Reihen, und die Platzzahlen der Reihen bilden von vorne eine arithmetische Folge, mit <InlineMath math="26" /> Plätzen in Reihe <InlineMath math="5" /> und <InlineMath math="40" /> Plätzen in Reihe <InlineMath math="12" />.
+
+**Die beiden vorderen Reihen werden abgebaut, dann kommen hinten neue Reihen nach demselben Muster dazu, bis es insgesamt mindestens <InlineMath math="960" /> Plätze sind**, mit so wenigen neuen Reihen wie möglich.
+
+# Gesucht
+
+Die Zahl der Plätze in der letzten Reihe nach dem Umbau.
+
+# Lösung
+
+> Wenn Glieder einer Folge wegfallen, nummerierst du die übrigen nicht neu. Summier ab dem ersten Glied und zieh den weggefallenen Teil ab, dann passen Reihennummer und Formel für die Glieder weiter zusammen.
+
+Bestimm die erste Reihe und die Differenz und schreib die übrigen Plätze als Funktion der Nummer der letzten Reihe. **Nimm die kleinste Reihennummer, die das Ziel erreicht**, und berechne dann die Plätze in dieser Reihe.
+
+## Die erste Reihe und der Abstand zwischen den Reihen
+
+Zwei bekannte Reihen reichen, um die erste Reihe <InlineMath math="a" /> und die Differenz <InlineMath math="b" /> zu finden, denn **Reihe <InlineMath math="12" /> liegt sieben Schritte hinter Reihe <InlineMath math="5" />**:
 
 <BlockMath math="\begin{aligned}
 u_{12}-u_5&=7b=40-26=14\ \Rightarrow\ b=2 \\
 a&=u_5-4b=26-8=18
 \end{aligned}" />
 
-# Die übrigen Plätze
+## Die übrigen Plätze
 
-Ist die letzte Reihe die Reihe <InlineMath math="n" />, haben die Reihen <InlineMath math="1" /> bis <InlineMath math="n" /> zusammen <InlineMath math="S_n=\frac n2\left(2a+(n-1)b\right)=n(n+17)" /> Plätze. **Die beiden vorderen Reihen sind abgebaut**, also müssen ihre <InlineMath math="18+20=38" /> Plätze abgezogen werden.
+Ist die letzte Reihe die Reihe <InlineMath math="n" />, haben die Reihen <InlineMath math="1" /> bis <InlineMath math="n" /> zusammen so viele Plätze:
+
+<BlockMath math="S_n=\frac n2\left(2a+(n-1)b\right)=n(n+17)" />
+
+**Die beiden vorderen Reihen sind abgebaut**, also müssen ihre <InlineMath math="18+20=38" /> Plätze abgezogen werden:
 
 <BlockMath math="n(n+17)-38\ge960\ \Leftrightarrow\ n(n+17)\ge998" />
 
-# Die Zahl der Reihen
+## Die Zahl der Reihen
 
 Die ursprünglichen <InlineMath math="20" /> Reihen liefern nur <InlineMath math="20\cdot37-38=702" /> Plätze, also müssen wirklich Reihen dazukommen. Probiere die ganzen Zahlen nahe der Grenze.
 
@@ -22,7 +42,9 @@ n=24&:\ 24\cdot41=984<998 \\
 n=25&:\ 25\cdot42=1{.}050\ge998
 \end{aligned}" />
 
-**Reihe <InlineMath math="24" /> reicht noch nicht**, also ist die letzte Reihe die Reihe <InlineMath math="25" />. Zeichne die übrigen Plätze als Funktion der Nummer der letzten Reihe. Die Kurve überschreitet die Linie <InlineMath math="960" /> erst zwischen <InlineMath math="n=24" /> und <InlineMath math="n=25" />.
+**Reihe <InlineMath math="24" /> reicht noch nicht**, also ist die letzte Reihe die Reihe <InlineMath math="25" />.
+
+Zeichne die übrigen Plätze als Funktion der Nummer der letzten Reihe. Die Kurve überschreitet die Linie <InlineMath math="960" /> erst zwischen <InlineMath math="n=24" /> und <InlineMath math="n=25" />.
 
 <MathVisual
   title={<>Übrige Plätze nach der Nummer der letzten Reihe</>}
@@ -54,15 +76,23 @@ n=25&:\ 25\cdot42=1{.}050\ge998
   }}
 />
 
-# Die letzte Reihe
+Die Summe wächst immer schneller, weil jede neue Reihe zwei Plätze mehr hat, aber **der Punkt <InlineMath math="n=24" /> liegt noch <InlineMath math="14" /> Plätze unter dem Ziel**, also braucht es noch eine Reihe.
+
+## Die letzte Reihe
+
+**Die letzte Reihe ist Reihe <InlineMath math="25" />** in der ursprünglichen Nummerierung:
 
 <BlockMath math="u_{25}=18+24\cdot2=66" />
 
-# Warum die anderen Antworten falsch sind
+## Fallen bei Reihennummern und abgebauten Plätzen
+
+Die falschen Antworten entstehen, wenn du **die Reihen neu nummerierst, die abgebauten Plätze vergisst oder nicht die letzte Reihe berechnest**.
 
 - <InlineMath math="62" /> nummeriert die übrigen Reihen neu ab <InlineMath math="1" />, sodass die letzte Reihe als Reihe <InlineMath math="23" /> gilt. **Das Muster der Plätze folgt aber weiter den ursprünglichen Nummern**.
 - <InlineMath math="64" /> vergisst, die <InlineMath math="38" /> Plätze der abgebauten Reihen abzuziehen. Die Bedingung <InlineMath math="n(n+17)\ge960" /> gilt schon bei <InlineMath math="n=24" />.
-- <InlineMath math="44" /> ist die durchschnittliche Zahl der Plätze pro übriger Reihe, <InlineMath math="\frac{22+66}{2}" />, nicht die letzte Reihe.
+- <InlineMath math="44" /> ist die durchschnittliche Zahl der Plätze pro übriger Reihe, der Mittelwert von <InlineMath math="22" /> und <InlineMath math="66" />, nicht die letzte Reihe.
 - <InlineMath math="70" /> fügt noch zwei Reihen als Ersatz für die abgebauten hinzu, obwohl die Bedingung von <InlineMath math="960" /> Plätzen schon mit Reihe <InlineMath math="25" /> erfüllt ist.
 
-Also hat die letzte Reihe <InlineMath math="66" /> Plätze.
+# Antwort
+
+**Die letzte Reihe hat <InlineMath math="66" /> Plätze**. Es ist Reihe <InlineMath math="25" /> in der ursprünglichen Nummerierung, denn bis Reihe <InlineMath math="24" /> bleiben erst <InlineMath math="946" /> Plätze.

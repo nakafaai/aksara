@@ -1,4 +1,20 @@
-# Intensity of one drum
+# Given
+
+One big drum has a sound level of <InlineMath math="100\text{ dB}" /> at a distance of <InlineMath math="1\text{ m}" />, and one small drum has <InlineMath math="\tfrac14" /> of a big drum's intensity. Intensities from several drums add up, and one drum's intensity is inversely proportional to the square of the distance.
+
+**Stage A has <InlineMath math="9" /> big drums and stage B has <InlineMath math="4" /> small drums, and the stages are <InlineMath math="20\text{ m}" /> apart**. The point <InlineMath math="T" /> on the segment between them gets the same intensity from both stages. Use <InlineMath math="\log2=0.30" />.
+
+# Asked
+
+The total sound level at the point <InlineMath math="T" /> from both stages together.
+
+# Solution
+
+> Decibels can't be added directly, so turn them into intensities, add those, and convert back to decibels. Two equally strong sources only double the intensity, which adds about three decibels, not six.
+
+Turn one drum's sound level into an intensity, then find where <InlineMath math="T" /> is from the equal-contribution condition. **After that, add the two stages' intensities** and convert back to decibels.
+
+## Intensity of one drum
 
 By the first rule, **you add intensities, not decibels**. So turn decibels into intensity first. One big drum at <InlineMath math="1\text{ m}" /> has a level of <InlineMath math="100\text{ dB}" />.
 
@@ -7,7 +23,7 @@ By the first rule, **you add intensities, not decibels**. So turn decibels into 
 I_{\text{small}}&=\tfrac14\cdot10^{-2}\ \text{W/m}^2
 \end{aligned}" />
 
-# Where the point T is
+## Where the point T is
 
 Let <InlineMath math="T" /> be <InlineMath math="x" /> metres from stage A, so <InlineMath math="20-x" /> metres from stage B. Intensity is inversely proportional to the square of the distance, and the condition is that both stages contribute the same.
 
@@ -18,51 +34,61 @@ Let <InlineMath math="T" /> be <InlineMath math="x" /> metres from stage A, so <
 
 Since <InlineMath math="T" /> lies between the stages, both distances are positive and you take the positive root. That gives <InlineMath math="x=15" />, so **<InlineMath math="T" /> is <InlineMath math="15\text{ m}" /> from A and <InlineMath math="5\text{ m}" /> from B**, closer to the stage with the weaker sound.
 
-Draw each stage's contribution along the segment <InlineMath math="AB" />, in units of <InlineMath math="10^{-4}\ \text{W/m}^2" />. Stage A's curve falls as you move away from A, stage B's curve rises as you approach B, and **the two meet at <InlineMath math="x=15" /> with value <InlineMath math="4" />**.
+Draw each stage's contribution along the segment <InlineMath math="AB" />. Stage A's curve falls as you move away from A, and stage B's curve rises as you approach B.
 
 <MathVisual
   title={<>Each stage's intensity along the segment AB</>}
-  description={<>The horizontal axis is the distance from stage A in metres and the vertical axis is intensity in units of <InlineMath math="10^{-4}\ \text{W/m}^2" />. Stage A's curve is <InlineMath math="\frac{900}{x^2}" /> and stage B's curve is <InlineMath math="\frac{100}{(20-x)^2}" />. They cross at <InlineMath math="(15,\ 4)" />.</>}
+  description={<>The horizontal axis is the distance from stage A in metres and the vertical axis is intensity in <InlineMath math="\text{W/m}^2" />. Stage A's curve is <InlineMath math="\frac{9\cdot10^{-2}}{x^2}" /> and stage B's curve is <InlineMath math="\frac{10^{-2}}{(20-x)^2}" />. They cross at <InlineMath math="(15,\ 4\cdot10^{-4})" />.</>}
   labels={{
     a: <>stage A</>,
     b: <>stage B</>,
-    meet: <InlineMath math="(15,\ 4)" />,
+    meet: <InlineMath math="(15,\ 4\cdot10^{-4})" />,
   }}
   scene={{
     space: "plane",
     frame: {
       kind: "cartesian",
       x: { min: 0, max: 20 },
-      y: { min: 0, max: 16 },
+      y: { min: 0, max: 0.0016 },
     },
-    view: { kind: "fit", padding: 0.1 },
+    view: { kind: "fit", padding: 0.0001 },
     objects: [
-      { id: "a", kind: "function", appearance: "primary", formula: "900 / x^2", domain: { min: 7.5, max: 19.5 } },
-      { id: "b", kind: "function", appearance: "secondary", formula: "100 / (20 - x)^2", domain: { min: 1, max: 17.5 } },
-      { id: "meet", kind: "point", appearance: "answer", at: { x: 15, y: 4 } },
+      { id: "a", kind: "function", appearance: "primary", formula: "0.09 / x^2", domain: { min: 7.5, max: 19.5 } },
+      { id: "b", kind: "function", appearance: "secondary", formula: "0.01 / (20 - x)^2", domain: { min: 1, max: 17.5 } },
+      { id: "meet", kind: "point", appearance: "answer", at: { x: 15, y: 0.0004 } },
     ],
     labels: [
-      { key: "a", objectId: "a", at: { x: 8, y: 900 / 64 }, placement: "right" },
-      { key: "b", objectId: "b", at: { x: 17, y: 100 / 9 }, placement: "left" },
-      { key: "meet", objectId: "meet", at: { x: 15, y: 4 }, placement: "below-left" },
+      { key: "a", objectId: "a", at: { x: 8, y: 0.09 / 64 }, placement: "right" },
+      { key: "b", objectId: "b", at: { x: 17, y: 0.01 / 9 }, placement: "left" },
+      { key: "meet", objectId: "meet", at: { x: 15, y: 0.0004 }, placement: "below-left" },
     ],
   }}
 />
 
-# The level at T
+**The two curves meet at <InlineMath math="x=15" />**, where each stage contributes <InlineMath math="4\cdot10^{-4}\ \text{W/m}^2" />. The meeting point is closer to stage B, because stage B is quieter.
 
-Each stage contributes <InlineMath math="\frac{9\cdot10^{-2}{225}=4\cdot10^{-4}" />, so **the total intensity is twice that**.
+## The level at T
+
+At the point <InlineMath math="T" />, each stage contributes the same intensity:
+
+<BlockMath math="I_A=\frac{9\cdot10^{-2}}{15^2}=\frac{9\cdot10^{-2}}{225}=4\cdot10^{-4}\ \text{W/m}^2" />
+
+So **the total intensity is twice that**:
 
 <BlockMath math="\begin{aligned}
 I&=2\cdot4\cdot10^{-4}=8\cdot10^{-4}\ \text{W/m}^2 \\
 \mathrm{TI}&=10\log\left(8\cdot10^{8}\right)=10\,(3\cdot0.30+8)=89\text{ dB}
 \end{aligned}" />
 
-# Why the other options are wrong
+## Traps with adding decibels and placing T
+
+The wrong options come from **getting the position of <InlineMath math="T" />, the small-drum factor, or the way sound adds up wrong**.
 
 - <InlineMath math="86\text{ dB}" /> counts only one stage's share, <InlineMath math="4\cdot10^{-4}" />, and forgets to add the other.
 - <InlineMath math="90\text{ dB}" /> puts <InlineMath math="T" /> at the midpoint of <InlineMath math="AB" />. **At the midpoint the two stages don't contribute equally**: they give <InlineMath math="9\cdot10^{-4}" /> and <InlineMath math="10^{-4}" />.
 - <InlineMath math="91\text{ dB}" /> forgets the factor <InlineMath math="\tfrac14" /> for the small drums, which puts <InlineMath math="T" /> <InlineMath math="12\text{ m}" /> from A with <InlineMath math="6.25\cdot10^{-4}" /> from each stage.
 - <InlineMath math="92\text{ dB}" /> adds <InlineMath math="6\text{ dB}" /> for two equally strong sources. Doubling the intensity only adds <InlineMath math="10\log2=3\text{ dB}" />.
 
-So the sound level at the point <InlineMath math="T" /> is <InlineMath math="89\text{ dB}" />.
+# Answer
+
+**The total sound level at the point <InlineMath math="T" /> is <InlineMath math="89\text{ dB}" />**. The point <InlineMath math="T" /> is <InlineMath math="15\text{ m}" /> from stage A, each stage contributes <InlineMath math="4\cdot10^{-4}\ \text{W/m}^2" />, and together they give <InlineMath math="8\cdot10^{-4}\ \text{W/m}^2" />.

@@ -1,6 +1,20 @@
-# Had dalam bentuk keamatan
+# Diberi
 
-Soalan ini mencari bilangan beduk besar paling banyak supaya barisan hadapan penonton tidak terlalu bising. Had itu ditulis dalam desibel, tetapi yang boleh dijumlahkan hanyalah keamatan. Jadi, **tukar dahulu had <InlineMath math="90\text{ dB}" /> kepada had keamatan**.
+Pentas A mempunyai <InlineMath math="n" /> beduk besar dan pentas B mempunyai <InlineMath math="32" /> beduk kecil, semuanya dipalu serentak. Satu beduk besar mempunyai aras <InlineMath math="100\text{ dB}" /> pada jarak <InlineMath math="1\text{ m}" />, dan keamatan beduk kecil ialah <InlineMath math="\tfrac14" /> kali beduk besar. **Barisan hadapan penonton berjarak <InlineMath math="20\text{ m}" /> dari pentas A dan <InlineMath math="40\text{ m}" /> dari pentas B, dan aras keamatan di situ mesti kurang daripada <InlineMath math="90\text{ dB}" />**.
+
+# Ditanya
+
+Nilai <InlineMath math="n" /> terbesar yang memenuhi syarat itu.
+
+# Penyelesaian
+
+> Untuk menggabungkan sumber yang jaraknya berbeza, tukar semuanya kepada satu unit setara, misalnya bilangan beduk besar di pentas A. Kemudian perhatikan tanda ketaksamaan, kerana nilai yang tepat pada had tidak memenuhi syarat kurang daripada.
+
+Tukar had desibel kepada had keamatan, kemudian kira sumbangan setiap beduk di barisan hadapan penonton. **Daripada ketaksamaan keamatan itu, ambil nombor bulat terbesar yang masih di bawah had**.
+
+## Had dalam bentuk keamatan
+
+Had itu ditulis dalam desibel, tetapi yang boleh dijumlahkan hanyalah keamatan. Jadi, **tukar dahulu had <InlineMath math="90\text{ dB}" /> kepada had keamatan**.
 
 <BlockMath math="\begin{aligned}
 10\log\frac{I}{10^{-12}}&<90 \\
@@ -8,7 +22,7 @@ Soalan ini mencari bilangan beduk besar paling banyak supaya barisan hadapan pen
 I&<10^{-3}\ \text{W/m}^2
 \end{aligned}" />
 
-# Sumbangan setiap beduk
+## Sumbangan setiap beduk
 
 Daripada bacaan, satu beduk besar pada jarak <InlineMath math="1\text{ m}" /> mempunyai keamatan <InlineMath math="10^{-2}\ \text{W/m}^2" />, kerana <InlineMath math="10\log(10^{-2}/10^{-12})=100" />. Satu beduk kecil mempunyai suku daripadanya. Sekarang bahagikan dengan kuasa dua jarak ke barisan hadapan penonton.
 
@@ -20,7 +34,7 @@ Daripada bacaan, satu beduk besar pada jarak <InlineMath math="1\text{ m}" /> me
 
 Ada cara ringkas untuk melihatnya. Satu beduk kecil ialah suku beduk besar, dan jaraknya dua kali lebih jauh, jadi keamatannya dibahagi <InlineMath math="2^2=4" /> sekali lagi. Maka, **satu beduk kecil di pentas B bersamaan dengan <InlineMath math="\tfrac1{16}" /> beduk besar di pentas A**, dan <InlineMath math="32" /> beduk kecil bersamaan dengan <InlineMath math="2" /> beduk besar.
 
-# Bilangan beduk besar paling banyak
+## Bilangan beduk besar paling banyak
 
 Jumlahkan keamatan kedua-dua pentas, kemudian gunakan had yang ketat.
 
@@ -64,13 +78,17 @@ Lukis aras keamatan di barisan hadapan sebagai fungsi bilangan beduk besar <Inli
   }}
 />
 
-Oleh sebab syaratnya **kurang daripada**, nilai <InlineMath math="n=38" /> tidak dibenarkan. Dengan <InlineMath math="n=38" />, keamatannya tepat <InlineMath math="40\cdot2.5\cdot10^{-5}=10^{-3}" />, iaitu tepat <InlineMath math="90\text{ dB}" />. Dengan <InlineMath math="n=37" />, keamatannya <InlineMath math="39\cdot2.5\cdot10^{-5}=9.75\cdot10^{-4}" />, masih di bawah had.
+Oleh sebab syaratnya **kurang daripada**, nilai <InlineMath math="n=38" /> tidak dibenarkan. Dengan <InlineMath math="n=38" />, kedua-dua pentas setara dengan <InlineMath math="40" /> beduk besar, jadi keamatannya <InlineMath math="40\cdot2.5\cdot10^{-5}" />, iaitu tepat <InlineMath math="10^{-3}" /> atau <InlineMath math="90\text{ dB}" />. Dengan <InlineMath math="n=37" />, keamatannya <InlineMath math="39\cdot2.5\cdot10^{-5}" />, iaitu <InlineMath math="9.75\cdot10^{-4}" />, masih di bawah had.
 
-# Mengapa pilihan lain salah
+## Perangkap faktor jarak dan tanda kurang daripada
+
+Pilihan yang salah muncul jika **faktor jarak, faktor beduk kecil, atau tanda kurang daripada** diabaikan.
 
 - <InlineMath math="31" /> muncul jika beduk kecil dikira seolah-olah juga berjarak <InlineMath math="20\text{ m}" />, atau jika faktor <InlineMath math="\tfrac14" /> terlupa. Kedua-dua cara itu menjadikan <InlineMath math="32" /> beduk kecil sama dengan <InlineMath math="8" /> beduk besar.
 - <InlineMath math="35" /> muncul jika nisbah jarak <InlineMath math="\tfrac{20}{40}" /> tidak dikuasaduakan. **Keamatan mengikut kuasa dua jarak**, jadi faktornya <InlineMath math="\tfrac14\cdot\tfrac14" />, bukan <InlineMath math="\tfrac14\cdot\tfrac12" />.
 - <InlineMath math="38" /> menggunakan tanda kurang daripada atau sama dengan. Pada <InlineMath math="n=38" /> arasnya tepat <InlineMath math="90\text{ dB}" />, dan nilai itu belum kurang daripada <InlineMath math="90\text{ dB}" />.
 - <InlineMath math="39" /> melupakan <InlineMath math="32" /> beduk kecil yang turut dipukul pada masa yang sama.
 
-Jadi, nilai <InlineMath math="n" /> terbesar ialah <InlineMath math="37" />.
+# Jawapan
+
+**Nilai <InlineMath math="n" /> terbesar ialah <InlineMath math="37" />**. Beduk kecil di pentas B setara dengan <InlineMath math="2" /> beduk besar, jadi syaratnya <InlineMath math="n+2<40" />, dan <InlineMath math="n=38" /> tepat mencapai <InlineMath math="90\text{ dB}" />.

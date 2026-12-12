@@ -1,6 +1,20 @@
-# The boat's speed and the current
+# Given
 
-The question asks how long a round trip takes when the engine dies on the way back. First you need two speeds: the boat's speed in still water <InlineMath math="v" /> and the speed of the current <InlineMath math="a" />. **Downstream the speed is <InlineMath math="v+a" />. Upstream it's <InlineMath math="v-a" />**.
+A motorboat covers <InlineMath math="40\text{ km}" /> downstream and <InlineMath math="20\text{ km}" /> upstream, each in <InlineMath math="2" /> hours <InlineMath math="30" /> minutes, with a steady current and a steady speed through the water. **It leaves pier P for pier Q, <InlineMath math="24\text{ km}" /> upstream, then comes straight back, and exactly halfway home the engine dies for <InlineMath math="1" /> hour, so the boat drifts with the current**.
+
+# Asked
+
+The total time from leaving until the boat is back at P.
+
+# Solution
+
+> When the engine dies, the boat doesn't stand still, because the current keeps carrying it downstream. Split the trip into pieces with a steady speed and add their times, rather than averaging the speeds.
+
+First find the boat's speed and the current's speed from the two trips you know. **Then time each piece of the journey at its own speed**, including the hour the boat drifts.
+
+## Boat speed and current speed
+
+First you need two speeds: the boat's speed in still water <InlineMath math="v" /> and the speed of the current <InlineMath math="a" />. **Downstream the speed is <InlineMath math="v+a" />. Upstream it's <InlineMath math="v-a" />**.
 
 <BlockMath math="\begin{aligned}
 v+a&=\frac{40}{2.5}=16 \\
@@ -8,13 +22,13 @@ v-a&=\frac{20}{2.5}=8 \\
 v&=12\text{ km/h},\quad a=4\text{ km/h}
 \end{aligned}" />
 
-# The trip upstream
+## The trip upstream
 
 From P to Q the boat goes **against the current**, so its speed is <InlineMath math="8\text{ km/h}" />.
 
 <BlockMath math="t_{\text{out}}=\frac{24}{8}=3\text{ h}" />
 
-# The trip back
+## The trip back
 
 The way back goes with the current, so the speed is <InlineMath math="16\text{ km/h}" /> while the engine runs. This part splits into three pieces.
 
@@ -63,15 +77,19 @@ Draw the boat's distance from P against time. **The drifting part still goes dow
   }}
 />
 
-The total time is <InlineMath math="3\text{ h}+2\text{ h }15\text{ min}=5\text{ h }15\text{ min}" />.
+So the total time is <InlineMath math="3" /> hours plus <InlineMath math="2" /> hours <InlineMath math="15" /> minutes, which is <InlineMath math="5" /> hours <InlineMath math="15" /> minutes.
 
 As a check, without the breakdown the way back takes <InlineMath math="\tfrac{24}{16}=1.5" /> hours. The breakdown adds <InlineMath math="1" /> hour, but the boat covers <InlineMath math="4\text{ km}" /> by drifting, which saves <InlineMath math="\tfrac4{16}" /> hour, or <InlineMath math="15" /> minutes. That gives <InlineMath math="1.5" /> hours plus <InlineMath math="45" /> minutes, which is <InlineMath math="2" /> hours <InlineMath math="15" /> minutes.
 
-# Why the other options are wrong
+## Traps with the current while the engine is off
+
+The wrong options come from **ignoring the hour with the engine off, the drift, or the different speeds there and back**.
 
 - <InlineMath math="4" /> hours <InlineMath math="15" /> minutes uses the <InlineMath math="4\text{ km}" /> of drifting but forgets to add the hour the engine was off.
 - <InlineMath math="4" /> hours <InlineMath math="30" /> minutes ignores the breakdown completely.
 - <InlineMath math="5" /> hours uses the average speed <InlineMath math="12\text{ km/h}" /> both ways and then adds the hour. **The speeds out and back are different, so you can't average them**. The boat spends more time at the slow speed.
 - <InlineMath math="5" /> hours <InlineMath math="30" /> minutes treats the boat as standing still while the engine is off. The current still carries it <InlineMath math="4\text{ km}" /> closer to P.
 
-So the whole trip takes <InlineMath math="5" /> hours <InlineMath math="15" /> minutes.
+# Answer
+
+**The whole trip takes <InlineMath math="5" /> hours <InlineMath math="15" /> minutes**. Going upstream takes <InlineMath math="3" /> hours, and the trip back takes <InlineMath math="2" /> hours <InlineMath math="15" /> minutes because the boat still moves <InlineMath math="4\text{ km}" /> while it drifts.

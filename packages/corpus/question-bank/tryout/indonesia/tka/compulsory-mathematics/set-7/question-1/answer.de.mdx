@@ -1,4 +1,20 @@
-# Intensität einer Trommel
+# Gegeben
+
+Eine große Trommel hat in <InlineMath math="1\text{ m}" /> Abstand einen Pegel von <InlineMath math="100\text{ dB}" />, und eine kleine Trommel hat <InlineMath math="\tfrac14" /> der Intensität einer großen. Die Intensitäten mehrerer Trommeln addieren sich, und die Intensität einer Trommel ist umgekehrt proportional zum Quadrat des Abstands.
+
+**Auf Bühne A stehen <InlineMath math="9" /> große Trommeln, auf Bühne B <InlineMath math="4" /> kleine, und die Bühnen sind <InlineMath math="20\text{ m}" /> voneinander entfernt**. Der Punkt <InlineMath math="T" /> auf der Verbindungsstrecke erhält von beiden Bühnen dieselbe Intensität. Verwende <InlineMath math="\log2=0{,}30" />.
+
+# Gesucht
+
+Der Gesamtpegel im Punkt <InlineMath math="T" /> von beiden Bühnen zusammen.
+
+# Lösung
+
+> Dezibel lassen sich nicht direkt addieren, also rechnest du sie in Intensitäten um, addierst diese und rechnest zurück in Dezibel. Zwei gleich starke Quellen verdoppeln nur die Intensität, und das bringt etwa drei Dezibel, nicht sechs.
+
+Rechne den Pegel einer Trommel in eine Intensität um und bestimm die Lage von <InlineMath math="T" /> aus der Bedingung gleicher Beiträge. **Danach addierst du die Intensitäten beider Bühnen** und rechnest zurück in Dezibel.
+
+## Intensität einer Trommel
 
 Nach der ersten Regel **addierst du Intensitäten, nicht Dezibel**. Also rechnest du die Dezibel zuerst in Intensität um. Eine große Trommel hat in <InlineMath math="1\text{ m}" /> Abstand einen Pegel von <InlineMath math="100\text{ dB}" />.
 
@@ -7,7 +23,7 @@ Nach der ersten Regel **addierst du Intensitäten, nicht Dezibel**. Also rechnes
 I_{\text{klein}}&=\tfrac14\cdot10^{-2}\ \text{W/m}^2
 \end{aligned}" />
 
-# Die Lage des Punktes T
+## Die Lage des Punktes T
 
 Der Punkt <InlineMath math="T" /> liege <InlineMath math="x" /> Meter von Bühne A entfernt, also <InlineMath math="20-x" /> Meter von Bühne B. Die Intensität ist umgekehrt proportional zum Quadrat des Abstands, und die Bedingung lautet, dass beide Bühnen gleich viel beitragen.
 
@@ -18,51 +34,61 @@ Der Punkt <InlineMath math="T" /> liege <InlineMath math="x" /> Meter von Bühne
 
 Weil <InlineMath math="T" /> zwischen den Bühnen liegt, sind beide Abstände positiv, und du nimmst die positive Wurzel. Es folgt <InlineMath math="x=15" />, also **liegt <InlineMath math="T" /> <InlineMath math="15\text{ m}" /> von A und <InlineMath math="5\text{ m}" /> von B entfernt**, näher an der Bühne mit dem schwächeren Klang.
 
-Zeichne den Beitrag jeder Bühne entlang der Strecke <InlineMath math="AB" />, in Einheiten von <InlineMath math="10^{-4}\ \text{W/m}^2" />. Die Kurve von Bühne A fällt, wenn du dich von A entfernst, die Kurve von Bühne B steigt, wenn du dich B näherst, und **beide treffen sich bei <InlineMath math="x=15" /> mit dem Wert <InlineMath math="4" />**.
+Zeichne den Beitrag jeder Bühne entlang der Strecke <InlineMath math="AB" />. Die Kurve von Bühne A fällt, wenn du dich von A entfernst, und die Kurve von Bühne B steigt, wenn du dich B näherst.
 
 <MathVisual
   title={<>Beitrag jeder Bühne entlang der Strecke AB</>}
-  description={<>Die waagerechte Achse ist der Abstand von Bühne A in Metern, die senkrechte Achse die Intensität in Einheiten von <InlineMath math="10^{-4}\ \text{W/m}^2" />. Die Kurve von Bühne A ist <InlineMath math="\frac{900}{x^2}" />, die Kurve von Bühne B ist <InlineMath math="\frac{100}{(20-x)^2}" />. Sie schneiden sich in <InlineMath math="(15,\ 4)" />.</>}
+  description={<>Die waagerechte Achse ist der Abstand von Bühne A in Metern, die senkrechte Achse die Intensität in <InlineMath math="\text{W/m}^2" />. Die Kurve von Bühne A ist <InlineMath math="\frac{9\cdot10^{-2}}{x^2}" />, die Kurve von Bühne B ist <InlineMath math="\frac{10^{-2}}{(20-x)^2}" />. Sie schneiden sich in <InlineMath math="(15,\ 4\cdot10^{-4})" />.</>}
   labels={{
     a: <>Bühne A</>,
     b: <>Bühne B</>,
-    meet: <InlineMath math="(15,\ 4)" />,
+    meet: <InlineMath math="(15,\ 4\cdot10^{-4})" />,
   }}
   scene={{
     space: "plane",
     frame: {
       kind: "cartesian",
       x: { min: 0, max: 20 },
-      y: { min: 0, max: 16 },
+      y: { min: 0, max: 0.0016 },
     },
-    view: { kind: "fit", padding: 0.1 },
+    view: { kind: "fit", padding: 0.0001 },
     objects: [
-      { id: "a", kind: "function", appearance: "primary", formula: "900 / x^2", domain: { min: 7.5, max: 19.5 } },
-      { id: "b", kind: "function", appearance: "secondary", formula: "100 / (20 - x)^2", domain: { min: 1, max: 17.5 } },
-      { id: "meet", kind: "point", appearance: "answer", at: { x: 15, y: 4 } },
+      { id: "a", kind: "function", appearance: "primary", formula: "0.09 / x^2", domain: { min: 7.5, max: 19.5 } },
+      { id: "b", kind: "function", appearance: "secondary", formula: "0.01 / (20 - x)^2", domain: { min: 1, max: 17.5 } },
+      { id: "meet", kind: "point", appearance: "answer", at: { x: 15, y: 0.0004 } },
     ],
     labels: [
-      { key: "a", objectId: "a", at: { x: 8, y: 900 / 64 }, placement: "right" },
-      { key: "b", objectId: "b", at: { x: 17, y: 100 / 9 }, placement: "left" },
-      { key: "meet", objectId: "meet", at: { x: 15, y: 4 }, placement: "below-left" },
+      { key: "a", objectId: "a", at: { x: 8, y: 0.09 / 64 }, placement: "right" },
+      { key: "b", objectId: "b", at: { x: 17, y: 0.01 / 9 }, placement: "left" },
+      { key: "meet", objectId: "meet", at: { x: 15, y: 0.0004 }, placement: "below-left" },
     ],
   }}
 />
 
-# Der Pegel bei T
+**Die beiden Kurven treffen sich bei <InlineMath math="x=15" />**, und dort trägt jede Bühne <InlineMath math="4\cdot10^{-4}\ \text{W/m}^2" /> bei. Der Treffpunkt liegt näher an Bühne B, weil Bühne B leiser ist.
 
-Jede Bühne trägt <InlineMath math="\frac{9\cdot10^{-2}{225}=4\cdot10^{-4}" /> bei, also ist **die Gesamtintensität doppelt so groß**.
+## Der Pegel bei T
+
+Im Punkt <InlineMath math="T" /> trägt jede Bühne dieselbe Intensität bei:
+
+<BlockMath math="I_A=\frac{9\cdot10^{-2}}{15^2}=\frac{9\cdot10^{-2}}{225}=4\cdot10^{-4}\ \text{W/m}^2" />
+
+Also ist **die Gesamtintensität doppelt so groß**:
 
 <BlockMath math="\begin{aligned}
 I&=2\cdot4\cdot10^{-4}=8\cdot10^{-4}\ \text{W/m}^2 \\
 \mathrm{TI}&=10\log\left(8\cdot10^{8}\right)=10\,(3\cdot0{,}30+8)=89\text{ dB}
 \end{aligned}" />
 
-# Warum die anderen Antworten falsch sind
+## Fallen beim Addieren von Dezibel und bei der Lage von T
+
+Die falschen Antworten entstehen, wenn **die Lage von <InlineMath math="T" />, der Faktor der kleinen Trommeln oder das Addieren der Schallstärken** falsch ist.
 
 - <InlineMath math="86\text{ dB}" /> zählt nur den Beitrag einer Bühne, <InlineMath math="4\cdot10^{-4}" />, und vergisst den anderen.
 - <InlineMath math="90\text{ dB}" /> legt <InlineMath math="T" /> in die Mitte von <InlineMath math="AB" />. **In der Mitte tragen die beiden Bühnen nicht gleich viel bei**, nämlich <InlineMath math="9\cdot10^{-4}" /> und <InlineMath math="10^{-4}" />.
 - <InlineMath math="91\text{ dB}" /> vergisst den Faktor <InlineMath math="\tfrac14" /> für die kleinen Trommeln, sodass <InlineMath math="T" /> <InlineMath math="12\text{ m}" /> von A liegt und jede Bühne <InlineMath math="6{,}25\cdot10^{-4}" /> beiträgt.
 - <InlineMath math="92\text{ dB}" /> rechnet für zwei gleich starke Quellen <InlineMath math="6\text{ dB}" /> dazu. Die doppelte Intensität bringt nur <InlineMath math="10\log2=3\text{ dB}" />.
 
-Also beträgt der Pegel im Punkt <InlineMath math="T" /> <InlineMath math="89\text{ dB}" />.
+# Antwort
+
+**Der Gesamtpegel im Punkt <InlineMath math="T" /> beträgt <InlineMath math="89\text{ dB}" />**. Der Punkt <InlineMath math="T" /> liegt <InlineMath math="15\text{ m}" /> von Bühne A entfernt, jede Bühne trägt <InlineMath math="4\cdot10^{-4}\ \text{W/m}^2" /> bei, und zusammen sind es <InlineMath math="8\cdot10^{-4}\ \text{W/m}^2" />.
