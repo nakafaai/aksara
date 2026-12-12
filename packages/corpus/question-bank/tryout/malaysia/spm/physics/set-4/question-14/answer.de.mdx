@@ -1,6 +1,20 @@
-# Den Abstand als Unterschied der Laufzeiten lesen, dann die Laufzeit der P-Welle bestimmen
+# Gegeben
 
-Über eine Strecke <InlineMath math="d" /> brauchen die S-Wellen <InlineMath math="d \div 4{,}5" /> und die P-Wellen <InlineMath math="d \div 8{,}0" />. Der Abstand ist der **Unterschied der Laufzeiten**: <InlineMath math="d\left(\tfrac{1}{4{,}5} - \tfrac{1}{8{,}0}\right) = 20" />, also <InlineMath math="d = 206" /> km.
+Ein Erdbeben sendet P-Wellen mit <InlineMath math="8{,}0\text{ km s}^{-1}" /> und S-Wellen mit <InlineMath math="4{,}5\text{ km s}^{-1}" /> auf demselben geraden Weg aus. **An einer Messstation treffen die S-Wellen <InlineMath math="20\text{ s}" /> nach den P-Wellen ein**. Ein Tsunami desselben Bebens legt dieselbe Strecke zur Küste neben der Station mit <InlineMath math="200\text{ m s}^{-1}" /> zurück.
+
+# Gesucht
+
+Die Entfernung vom Beben zur Station und wie viel Vorwarnzeit die Ankunft der P-Wellen vor dem Tsunami gibt.
+
+# Lösung
+
+Denk an zwei Läufer, die gleichzeitig starten, einer schneller als der andere. **Je länger die Strecke, desto größer der Abstand im Ziel**, also verrät der Abstand die Länge der Strecke. Eine Messstation liest den Abstand zweier Wellenarten genauso.
+
+> Der Ankunftsabstand ist eine Differenz von Laufzeiten, nie eine Differenz von Geschwindigkeiten.
+
+## Entfernung aus dem Ankunftsabstand
+
+Jeder Kilometer kostet die S-Wellen mehr Zeit als die P-Wellen. Das Flussdiagramm unten summiert diese Zusatzzeit über die ganze Strecke. Lies es von links nach rechts.
 
 <Mermaid
   title={<>Vom Ankunftsabstand zur Entfernung</>}
@@ -14,12 +28,31 @@
   `}
 />
 
-Die P-Wellen brauchten <InlineMath math="206 \div 8{,}0 = 25{,}7" /> s, das Beben geschah also <InlineMath math="25{,}7" /> s bevor die P-Wellen die Station erreichten.
+**Der Abstand von <InlineMath math="20\text{ s}" /> ist die Zusatzzeit je Kilometer mal der Entfernung**:
 
-**Tsunamiwarnung**: Der Tsunami braucht vom Beben <InlineMath math="206\,000 \div 200 = 1030" /> s. Die P-Wellen kamen <InlineMath math="25{,}7" /> s nach dem Beben an, die Warnzeit beträgt also <InlineMath math="1030 - 25{,}7 = 1004" /> s, etwa <InlineMath math="16{,}7" /> Minuten.
+<BlockMath math="\begin{aligned}
+d\left(\tfrac{1}{4{,}5}-\tfrac{1}{8{,}0}\right)&=20\\
+d&=\tfrac{20}{0{,}0972}=206\text{ km}
+\end{aligned}" />
 
-# Warum die anderen Antworten falsch sind
+## Vorwarnung vor dem Tsunami
 
-- <InlineMath math="70\text{ km}" /> multipliziert den Abstand mit dem **Geschwindigkeitsunterschied**, doch er kommt aus dem Unterschied der Laufzeiten.
-- <InlineMath math="16{,}4" /> Minuten zählt ab den S-Wellen, doch die P-Wellen kommen zuerst und warnen früher.
-- <InlineMath math="17{,}2" /> Minuten ist die ganze Laufzeit des Tsunamis, doch die Warnung beginnt erst mit den P-Wellen.
+Die Vorwarnung beginnt **mit der Ankunft der P-Wellen**, nicht mit dem Beben:
+
+<BlockMath math="\begin{aligned}
+t_P&=\tfrac{206}{8{,}0}=25{,}7\text{ s}\\
+t_T&=\tfrac{206\,000}{200}=1030\text{ s}\\
+\Delta t&=1030-25{,}7=1004\text{ s}
+\end{aligned}" />
+
+Das sind etwa <InlineMath math="16{,}7" /> Minuten.
+
+## Antworten mit Fehlern
+
+- <InlineMath math="70\text{ km}" /> multiplizieren den Abstand mit der Geschwindigkeitsdifferenz, doch **der Abstand stammt aus der Differenz der Laufzeiten**.
+- <InlineMath math="16{,}4" /> Minuten zählen ab den S-Wellen, obwohl die P-Wellen zuerst ankommen und früher warnen.
+- <InlineMath math="17{,}2" /> Minuten sind die ganze Laufzeit des Tsunamis, obwohl die Vorwarnung erst mit den P-Wellen beginnt.
+
+# Antwort
+
+**Die Station ist etwa <InlineMath math="206\text{ km}" /> vom Beben entfernt, und die P-Wellen geben etwa <InlineMath math="16{,}7" /> Minuten Vorwarnung**.
