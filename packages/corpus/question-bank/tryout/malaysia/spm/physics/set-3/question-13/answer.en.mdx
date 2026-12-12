@@ -1,6 +1,28 @@
-# Halve each echo time, then subtract the two depths
+# Given
 
-An echo travels **down and back**, so each distance uses half the time. Seabed: <InlineMath math="1500 \times 0.40 = 600" /> m. Shoal: <InlineMath math="1500 \times 0.15 = 225" /> m below the ship.
+The sonar sends a <InlineMath math="50\text{ kHz}" /> pulse **straight down**, and sound travels at <InlineMath math="1500\text{ m s}^{-1}" /> in seawater. The seabed echo returns after <InlineMath math="0.80\text{ s}" /> and the shoal echo after <InlineMath math="0.30\text{ s}" />. **Ten seconds later** the shoal echo returns after <InlineMath math="0.34\text{ s}" />.
+
+# Asked
+
+How far above the seabed the shoal was at first, the wavelength of the ultrasound in water, and the average speed at which the shoal swims downwards.
+
+# Solution
+
+Shout towards a cliff and count until you hear the echo. The sound has gone **there and back**, so the cliff is only half as far away as the sound travelled.
+
+> An echo time covers the distance twice, down and back up, so a depth uses half the time. A frequency in kilohertz must become hertz before it goes into a formula.
+
+## Depths from the echo times
+
+Use half of each echo time, since every pulse goes down and comes back up. Then **subtract the two depths** to find the gap between the shoal and the seabed.
+
+<BlockMath math="\begin{aligned}
+d_{\text{seabed}} &= \frac{1500\times0.80}{2} = 600\text{ m}\\
+d_{\text{shoal}} &= \frac{1500\times0.30}{2} = 225\text{ m}\\
+h &= 600-225 = 375\text{ m}
+\end{aligned}" />
+
+The bar chart below sets the two depths beside the gap between them. The third bar, not the second, answers the question.
 
 <Chart
   title={<>Distances from the Echoes</>}
@@ -13,12 +35,34 @@ An echo travels **down and back**, so each distance uses half the time. Seabed: 
   description={<>Seabed <InlineMath math="600\text{ m}" /> down, shoal <InlineMath math="225\text{ m}" /> down, so the shoal is <InlineMath math="375\text{ m}" /> above the seabed.</>}
 />
 
-The shoal sits <InlineMath math="600 - 225 = 375" /> m above the seabed. Wavelength: <InlineMath math="\lambda = v \div f = 1500 \div 50\,000 = 0.030" /> m, or <InlineMath math="3.0" /> cm.
+The shoal is **<InlineMath math="375\text{ m}" /> above the seabed**, even though it is only <InlineMath math="225\text{ m}" /> below the ship.
 
-**The moving shoal**: the extra <InlineMath math="0.04" /> s is a round trip, so the shoal is <InlineMath math="1500 \times 0.04 \div 2 = 30" /> m deeper than before. Over <InlineMath math="10" /> s that is an average of <InlineMath math="3.0" /> m/s downwards.
+## Wavelength of the ultrasound
 
-# Why the other options are wrong
+Change the frequency to hertz, then divide the speed by it.
 
-- <InlineMath math="225\text{ m}" /> is the shoal's depth **below the surface**, not its height above the seabed.
-- <InlineMath math="6.0\text{ m s}^{-1}" /> forgets that the extra <InlineMath math="0.04" /> s covers the extra distance twice, down and back.
-- <InlineMath math="30\text{ m}" /> divides the speed by <InlineMath math="50" /> Hz instead of <InlineMath math="50\,000" /> Hz.
+<BlockMath math="\lambda = \frac{v}{f} = \frac{1500}{50\times10^3} = 0.030\text{ m} = 3.0\text{ cm}" />
+
+The wavelength is **only a few centimetres**, short enough for the pulse to pick out a shoal of fish.
+
+## Speed of the shoal
+
+The later echo takes <InlineMath math="0.04\text{ s}" /> longer. **That extra time is also a round trip**, so use half the new echo time to find the new depth.
+
+<BlockMath math="\begin{aligned}
+d_{\text{later}} &= \frac{1500\times0.34}{2} = 255\text{ m}\\
+\Delta d &= 255-225 = 30\text{ m}\\
+v_{\text{shoal}} &= \frac{30}{10} = 3.0\text{ m s}^{-1}
+\end{aligned}" />
+
+The shoal swims down **at about <InlineMath math="3.0\text{ m s}^{-1}" />** on average over those ten seconds.
+
+## Choices that forget the round trip or the kilo
+
+- <InlineMath math="225\text{ m}" /> with <InlineMath math="3.0\text{ cm}" /> and <InlineMath math="3.0\text{ m s}^{-1}" /> gives the shoal's depth **below the ship**, not its height above the seabed.
+- <InlineMath math="375\text{ m}" /> with <InlineMath math="3.0\text{ cm}" /> and <InlineMath math="6.0\text{ m s}^{-1}" /> forgets that the extra <InlineMath math="0.04\text{ s}" /> covers the extra distance twice.
+- <InlineMath math="375\text{ m}" /> with <InlineMath math="30\text{ m}" /> and <InlineMath math="3.0\text{ m s}^{-1}" /> divides the speed by <InlineMath math="50\text{ Hz}" /> instead of <InlineMath math="50\,000\text{ Hz}" />.
+
+# Answer
+
+The shoal was **<InlineMath math="375\text{ m}" /> above the seabed**, the ultrasound has a wavelength of **<InlineMath math="3.0\text{ cm}" />** in the water, and the shoal swims down at **<InlineMath math="3.0\text{ m s}^{-1}" />** on average.
