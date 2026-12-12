@@ -1,6 +1,38 @@
-# One fission, every nucleus, the useful share, then the time
+# Given
 
-One fission releases <InlineMath math="0.20 \times 1.66 \times 10^{-27} \times (3.0 \times 10^8)^2 = 3.0 \times 10^{-11}" /> J. One kilogram holds <InlineMath math="1000 \div 235 \times 6.02 \times 10^{23} = 2.56 \times 10^{24}" /> nuclei, so it releases <InlineMath math="7.7 \times 10^{13}" /> J.
+Each fission of a uranium-235 nucleus converts **<InlineMath math="0.20\text{ u}" /> of mass into energy**, where <InlineMath math="1\text{ u}=1.66\times10^{-27}\text{ kg}" />. A mole of uranium-235 has a mass of <InlineMath math="235\text{ g}" /> and contains <InlineMath math="6.02\times10^{23}" /> nuclei. The power station delivers <InlineMath math="1.0\text{ GW}" /> of electrical power and turns **only <InlineMath math="30\%" /> of the fission energy** into electrical energy. Use <InlineMath math="c=3.0\times10^8\text{ m s}^{-1}" /> in
+
+<BlockMath math="E=mc^2" />
+
+# Asked
+
+How long <InlineMath math="1.0\text{ kg}" /> of uranium-235 can keep the station running.
+
+# Solution
+
+A tiny loss of mass per nucleus sounds like nothing, but a kilogram holds **trillions of trillions of nuclei**. Multiply a small energy per fission by that huge count, keep only the share that becomes electricity, and divide by how fast the station uses it.
+
+> Mass lost in fission becomes energy through the mass-energy relation, multiplied by the speed of light squared. A power station's efficiency keeps only part of that energy as electrical energy.
+
+## Energy from one fission
+
+The mass lost is <InlineMath math="0.20\text{ u}" />, converted to kilograms and then **multiplied by the speed of light squared**:
+
+<BlockMath math="\begin{aligned}
+E_1 &= 0.20\times1.66\times10^{-27}\times(3.0\times10^8)^2\\
+&= 2.99\times10^{-11}\text{ J}
+\end{aligned}" />
+
+## Energy from one kilogram
+
+One kilogram is <InlineMath math="1000\div235" /> moles, so it holds **about four times as many nuclei as a mole**:
+
+<BlockMath math="\begin{aligned}
+N &= \frac{1000}{235}\times6.02\times10^{23}=2.56\times10^{24}\\
+E &= 2.56\times10^{24}\times2.99\times10^{-11}=7.65\times10^{13}\text{ J}
+\end{aligned}" />
+
+The flowchart below joins the energy per fission with the number of nuclei. Follow both branches into the total, then down to the time.
 
 <Mermaid
   title={<>From One Fission to One Kilogram to Hours</>}
@@ -14,10 +46,23 @@ One fission releases <InlineMath math="0.20 \times 1.66 \times 10^{-27} \times (
   `}
 />
 
-Only <InlineMath math="30\%" />, <InlineMath math="2.3 \times 10^{13}" /> J, becomes **electrical energy**. At <InlineMath math="1.0 \times 10^9" /> W that lasts <InlineMath math="2.3 \times 10^4" /> s, about <InlineMath math="6.4" /> hours.
+The total from the kilogram is shared out at <InlineMath math="30\%" />, so **most of the energy never becomes electricity**.
 
-# Why the other options are wrong
+## The running time
 
-- About <InlineMath math="21" /> hours turns all the fission energy into electricity, ignoring the <InlineMath math="30\%" /> **efficiency**.
+Only **the electrical share** runs the station at <InlineMath math="1.0\times10^9\text{ W}" />:
+
+<BlockMath math="\begin{aligned}
+E_{\text{elec}} &= 0.30\times7.65\times10^{13}=2.30\times10^{13}\text{ J}\\
+t &= \frac{2.30\times10^{13}}{1.0\times10^9}=2.30\times10^4\text{ s}\approx6.4\text{ h}
+\end{aligned}" />
+
+## Answers that lose the efficiency or the mole
+
+- About <InlineMath math="21" /> hours turns all the fission energy into electricity and ignores **the <InlineMath math="30\%" /> efficiency**.
 - About <InlineMath math="71" /> hours divides by the efficiency, as if the losses added energy instead of wasting it.
-- About <InlineMath math="1500" /> hours counts a kilogram as <InlineMath math="1000" /> moles, forgetting a mole of uranium-235 has a mass of <InlineMath math="235" /> g.
+- About <InlineMath math="1500" /> hours counts a kilogram as <InlineMath math="1000" /> moles and forgets that a mole of uranium-235 has a mass of <InlineMath math="235\text{ g}" />.
+
+# Answer
+
+One kilogram of uranium-235 keeps the station running for **about <InlineMath math="6.4" /> hours**.

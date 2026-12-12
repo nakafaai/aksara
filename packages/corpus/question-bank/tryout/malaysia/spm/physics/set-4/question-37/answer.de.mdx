@@ -1,6 +1,27 @@
-# Die Diode nimmt die halbe Zeit weg, nicht die halbe Spannung
+# Gegeben
 
-Eine ideale Diode lässt jede zweite Halbwelle durch und sperrt die andere ganz. In den durchgelassenen Halbwellen liegt an der Lampe **genau dieselbe Spannung** wie vorher, die mittlere Leistung halbiert sich also auf <InlineMath math="12" /> W.
+Eine Lampe nimmt an einer Wechselspannung von <InlineMath math="12\text{ V}" /> effektiv <InlineMath math="24\text{ W}" /> auf. Dann wird **eine einzelne ideale Diode** in Reihe geschaltet, und **der Widerstand der Lampe bleibt konstant**.
+
+# Gesucht
+
+Die mittlere Leistung der Lampe mit Diode, die effektive Versorgungsspannung, die ihr über die Diode wieder <InlineMath math="24\text{ W}" /> liefert, und der Spitzenstrom durch die Lampe in diesem Fall.
+
+# Lösung
+
+Ein Laden, der nur jede zweite Stunde öffnet, bedient am Tag halb so viele Kunden, obwohl er **während der Öffnungszeit genauso voll ist**. Eine Diode im Wechselstromkreis ist dieser Laden: Sie lässt eine Halbwelle durch und schließt für die nächste, also arbeitet die Lampe nur die halbe Zeit mit voller Leistung.
+
+> Eine Diode in Reihe mit einer Wechselspannung nimmt die halbe Zeit weg, nicht die halbe Spannung. Die Spannung jeder durchgelassenen Halbwelle bleibt unverändert.
+
+## Die Leistung mit Diode
+
+In den durchgelassenen Halbwellen erhält die Lampe **genau dieselbe Spannung wie vorher**, in den anderen gar nichts. Widerstand und halbierte mittlere Leistung sind:
+
+<BlockMath math="\begin{aligned}
+R &= \frac{U^2}{P}=\frac{12^2}{24}=6{,}0\,\Omega\\
+P_{\text{mittel}} &= \tfrac12\times24=12\text{ W}
+\end{aligned}" />
+
+Das Flussdiagramm unten führt von der halbierten Leistung bis zur neuen Versorgungsspannung. Achte auf den letzten Schritt, in dem die Spannung um einen Wurzelfaktor steigt und sich nicht verdoppelt.
 
 <Mermaid
   title={<>Halbe Perioden, halbe Leistung</>}
@@ -14,12 +35,34 @@ Eine ideale Diode lässt jede zweite Halbwelle durch und sperrt die andere ganz.
   `}
 />
 
-Für wieder <InlineMath math="24" /> W muss sich die Leistung in den leitenden Halbwellen verdoppeln. Die Leistung geht mit dem Quadrat der Spannung, die Spannung muss also um <InlineMath math="\sqrt{2}" /> steigen: <InlineMath math="12 \times \sqrt{2} = 17" /> V effektiv.
+Die Leistung hängt vom **Quadrat der Spannung** ab, also braucht die doppelte Leistung die Spannung mal <InlineMath math="\sqrt2" />, nicht mal zwei.
 
-**Der Spitzenstrom**: Die Lampe hat <InlineMath math="12^2 \div 24 = 6{,}0\,\Omega" />. Eine Versorgung mit <InlineMath math="17" /> V effektiv erreicht im Scheitel <InlineMath math="17 \times \sqrt{2} = 24" /> V, der Strom also <InlineMath math="24 \div 6{,}0 = 4{,}0" /> A, gegenüber <InlineMath math="2{,}8" /> A vor der Diode.
+## Die Spannung für die volle Leistung
 
-# Warum die anderen Antworten falsch sind
+Die Leistung in den durchgelassenen Halbwellen muss sich **verdoppeln, um die gesperrten Halbwellen auszugleichen**:
+
+<BlockMath math="\begin{aligned}
+\tfrac12\cdot\frac{U_{\text{eff}}^2}{6{,}0} &= 24\\
+U_{\text{eff}} &= \sqrt{288}=17{,}0\text{ V}
+\end{aligned}" />
+
+## Der Spitzenstrom
+
+Der Scheitelwert einer Sinusspannung ist das <InlineMath math="\sqrt2" />-Fache ihres Effektivwerts, und **der Widerstand der Lampe bleibt <InlineMath math="6{,}0\,\Omega" />**:
+
+<BlockMath math="\begin{aligned}
+U_0 &= \sqrt2\times17{,}0=24{,}0\text{ V}\\
+I_0 &= \frac{24{,}0}{6{,}0}=4{,}0\text{ A}
+\end{aligned}" />
+
+Vor dem Einbau der Diode betrug der Spitzenstrom nur <InlineMath math="2{,}8\text{ A}" />.
+
+## Antworten mit der falschen halbierten oder verdoppelten Größe
 
 - <InlineMath math="6{,}0\text{ W}" /> halbiert die Spannung, doch die Diode lässt die Spannung jeder durchgelassenen Halbwelle **unverändert**.
-- <InlineMath math="24\text{ V}" /> verdoppelt die Spannung, um die Leistung zu verdoppeln, doch doppelte Spannung gäbe die vierfache Leistung.
-- Die Diode ist nicht wirkungslos: Sie sperrt jede zweite Halbwelle, die Lampe kann ihre vollen <InlineMath math="24" /> W also nicht halten.
+- <InlineMath math="24\text{ V}" /> effektiv verdoppelt die Spannung, um die Leistung zu verdoppeln, doch doppelte Spannung gibt die vierfache Leistung.
+- Weiterhin <InlineMath math="24\text{ W}" /> behandelt die Diode als wirkungslos, obwohl sie jede zweite Halbwelle sperrt.
+
+# Antwort
+
+Mit Diode nimmt die Lampe im Mittel **<InlineMath math="12\text{ W}" /> auf, eine Versorgung mit <InlineMath math="17\text{ V}" /> effektiv stellt <InlineMath math="24\text{ W}" /> wieder her, und der Spitzenstrom beträgt dann <InlineMath math="4{,}0\text{ A}" />**.

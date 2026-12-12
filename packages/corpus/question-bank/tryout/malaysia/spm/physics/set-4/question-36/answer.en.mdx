@@ -1,6 +1,28 @@
-# Work through the gates in order, then read the outputs as a binary number
+# Given
 
-<InlineMath math="N_1" /> has both inputs at <InlineMath math="1" />, so it gives <InlineMath math="0" />. <InlineMath math="N_2" /> and <InlineMath math="N_3" /> each see a <InlineMath math="0" />, so both give <InlineMath math="1" />.
+NAND gate <InlineMath math="N_1" /> takes <InlineMath math="A" /> and <InlineMath math="B" />, <InlineMath math="N_2" /> takes <InlineMath math="A" /> and <InlineMath math="N_1" />, <InlineMath math="N_3" /> takes <InlineMath math="B" /> and <InlineMath math="N_1" />, and <InlineMath math="N_4" /> takes <InlineMath math="N_2" /> and <InlineMath math="N_3" /> to give **the sum <InlineMath math="S" />**. A NOT gate on <InlineMath math="N_1" /> gives **the carry <InlineMath math="C" />**. A second half adder of the same design adds **a third input of <InlineMath math="1" />** to <InlineMath math="S" />, and an OR gate combines the two carries. The inputs are <InlineMath math="A=1" /> and <InlineMath math="B=1" />.
+
+# Asked
+
+The final sum and carry, and the number they show when read as a two-digit binary number.
+
+# Solution
+
+Add three coins of one sen each on a counter that can only write the digits zero and one. After two coins the counter must already **carry into the next column**, and the third coin then fills the empty units column. The circuit does this column work with gates.
+
+> A NAND gate gives <InlineMath math="0" /> only when both of its inputs are <InlineMath math="1" />. Read the carry as the twos digit and the sum as the units digit.
+
+## The first half adder
+
+Work through the gates in order, since **each gate needs <InlineMath math="N_1" /> first**:
+
+<BlockMath math="\begin{aligned}
+N_1 &= \overline{1\cdot1}=0\\
+N_2 &= \overline{1\cdot0}=1,\qquad N_3=\overline{1\cdot0}=1\\
+S &= \overline{1\cdot1}=0,\qquad C_1=\overline{0}=1
+\end{aligned}" />
+
+The flowchart below follows the same signals gate by gate. Check that the two middle gates both receive the <InlineMath math="0" /> from <InlineMath math="N_1" />.
 
 <Mermaid
   title={<>Following the Signals Gate by Gate</>}
@@ -18,12 +40,27 @@
   `}
 />
 
-<InlineMath math="N_4" /> then has two <InlineMath math="1" />s and gives <InlineMath math="S = 0" />, while the NOT gate turns <InlineMath math="N_1" />'s <InlineMath math="0" /> into <InlineMath math="C = 1" />. Read as <InlineMath math="CS = 10" />, the circuit shows two: it is a **half adder**, and <InlineMath math="1 + 1 = 2" />.
+The first half adder reads <InlineMath math="CS=10" />, which is two, so it adds <InlineMath math="1+1" /> correctly and **passes a carry of <InlineMath math="1" /> forward**.
 
-**The second half adder**: it adds <InlineMath math="S = 0" /> and the third input <InlineMath math="1" />, giving sum <InlineMath math="1" /> and carry <InlineMath math="0" />. The OR gate combines carries <InlineMath math="1" /> and <InlineMath math="0" /> into <InlineMath math="1" />. The outputs read <InlineMath math="11" /> in binary, which is three: <InlineMath math="1 + 1 + 1 = 3" />.
+## The second half adder and the final carry
 
-# Why the other options are wrong
+The second half adder takes <InlineMath math="S=0" /> and the third input <InlineMath math="1" />, and **the OR gate keeps the first carry**:
 
-- Two is the first half adder alone, before the **third input** is added.
-- One drops the first half adder's carry, but the OR gate passes it on to the final carry.
-- Eleven reads the binary digits <InlineMath math="11" /> as a decimal number, but in binary they mean three.
+<BlockMath math="\begin{aligned}
+N_1' &= \overline{0\cdot1}=1\\
+N_2' &= \overline{0\cdot1}=1,\qquad N_3'=\overline{1\cdot1}=0\\
+S' &= \overline{1\cdot0}=1,\qquad C_2=\overline{1}=0\\
+C &= C_1\ \text{OR}\ C_2=1
+\end{aligned}" />
+
+Reading the final carry and sum together gives <InlineMath math="11" /> in binary, which is <InlineMath math="2+1=3" />, the same as <InlineMath math="1+1+1" />.
+
+## Answers that drop a digit or misread it
+
+- Two is the first half adder alone, before **the third input** is added.
+- One drops the first carry, but the OR gate passes it on to the final carry.
+- Eleven reads the binary digits as a decimal number, but in binary they mean three.
+
+# Answer
+
+The final sum is <InlineMath math="1" /> and the final carry is <InlineMath math="1" />, so the outputs show **the binary number <InlineMath math="11" />, which is three**.
