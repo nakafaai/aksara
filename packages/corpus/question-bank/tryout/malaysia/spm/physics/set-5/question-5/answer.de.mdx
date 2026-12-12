@@ -1,29 +1,83 @@
-# Masse pro Sekunde, dann Impulsänderung pro Sekunde, dann der Druck
+# Gegeben
 
-Jede Sekunde verlassen <InlineMath math="1{,}33 \times 10^{-4} \times 15 = 2{,}0 \times 10^{-3}\text{ m}^3" /> Wasser die Düse, also <InlineMath math="2{,}0" /> kg.
+- Die Schlauchdüse hat eine Querschnittsfläche von <InlineMath math="1{,}33\times10^{-4}\text{ m}^2" /> und stößt den Strahl mit <InlineMath math="15\text{ m s}^{-1}" /> aus.
+- Das Wasser verteilt sich auf <InlineMath math="0{,}010\text{ m}^2" /> der Wand, spritzt mit <InlineMath math="5{,}0\text{ m s}^{-1}" /> gerade zurück und hat eine Dichte von <InlineMath math="1000\text{ kg m}^{-3}" />.
+- Die Düse wird dann auf **die halbe Fläche** verengt, während die Pumpe **jede Sekunde dasselbe Volumen** fördert.
+- Das Wasser spritzt wieder mit einem Drittel seiner Auftreffgeschwindigkeit zurück, und die Pumpe nimmt <InlineMath math="1{,}2\text{ kW}" /> auf, um dem Wasser seine kinetische Energie zu geben.
+
+# Gesucht
+
+Die Kraft des Strahls auf die Wand mit der verengten Düse und der Wirkungsgrad der Pumpe.
+
+# Lösung
+
+Drück deinen Daumen auf das Ende eines Gartenschlauchs. Jede Sekunde kommt noch dieselbe Wassermenge heraus, aber sie **schießt viel schneller heraus** und trifft härter auf.
+
+> Die Kraft eines Strahls auf eine Wand ist gleich der Impulsänderung des Wassers pro Sekunde. Wasser, das zurückprallt, ändert seinen Impuls stärker als Wasser, das nur zur Ruhe kommt.
+
+## Wassermasse pro Sekunde
+
+Das Flussdiagramm rechnet mit der ursprünglichen Düse. Achte darauf, wie aus dem Volumen pro Sekunde eine Masse pro Sekunde wird und wie der Rückprall die Geschwindigkeitsänderung vergrößert.
 
 <Mermaid
-  title={<>Vom Strahl zum Druck</>}
+  title={<>Vom Strahl zur Kraft</>}
   description={<>Jede Sekunde verlässt eine <InlineMath math="15\text{ m}" /> lange Wassersäule die Düse. Ihr Impuls wird umgekehrt, nicht nur gestoppt, die Änderung ist also größer als der ankommende Impuls.</>}
   chart={`
     flowchart LR
       N0["Volumen pro Sekunde 1,33 × 10⁻⁴ × 15 = 2,0 × 10⁻³ m³"] --> N1["Masse pro Sekunde 2,0 kg"]
       N1 --> N2["Geschwindigkeitsänderung 15 − (−5,0) = 20 m s⁻¹"]
       N2 --> N3["Kraft 2,0 × 20 = 40 N"]
-      N3 --> N4["Druck 40 ÷ 0,010 = 4,0 kPa"]
   `}
 />
 
-Die Geschwindigkeit des Wassers ändert sich von <InlineMath math="+15" /> auf <InlineMath math="-5{,}0" /> m/s, eine Änderung um **<InlineMath math="20\text{ m/s}" />, nicht <InlineMath math="15" />**. Die Kraft ist die Impulsänderung pro Sekunde: <InlineMath math="2{,}0 \times 20 = 40" /> N, verteilt auf <InlineMath math="0{,}010\text{ m}^2" />, ein Druck von <InlineMath math="4{,}0" /> kPa.
+Der ursprüngliche Strahl drückt mit <InlineMath math="40\text{ N}" />. Die Verengung lässt das **Volumen pro Sekunde unverändert**, also bleibt auch die Masse pro Sekunde gleich.
 
-**Die engere Düse**: Dasselbe Volumen pro Sekunde durch die halbe Fläche heißt, das Wasser tritt mit <InlineMath math="30" /> m/s aus, doch weiter treffen <InlineMath math="2{,}0" /> kg pro Sekunde auf. Es spritzt mit <InlineMath math="10" /> m/s zurück, die Kraft ist also <InlineMath math="2{,}0 \times (30 + 10) = 80" /> N, **doppelt** so groß wie zuvor.
+<BlockMath math="\begin{aligned}
+Q &= Av=(1{,}33\times10^{-4})(15)=1{,}995\times10^{-3}\text{ m}^3\text{ s}^{-1}\\
+\frac{m}{t} &= \rho Q=1000\times1{,}995\times10^{-3}=1{,}995\text{ kg s}^{-1}
+\end{aligned}" />
 
-**Bewegungsenergie pro Sekunde**: <InlineMath math="2{,}0" /> kg treten pro Sekunde mit <InlineMath math="30" /> m/s aus und tragen <InlineMath math="\tfrac{1}{2} \times 2{,}0 \times 30^2 = 900" /> W, **das Vierfache** der <InlineMath math="225" /> W der weiten Düse bei nur doppelter Kraft.
+Die Fläche von <InlineMath math="0{,}010\text{ m}^2" /> an der Wand führt nur zu einem Druck, nach dem hier nicht gefragt ist.
 
-**Der Wirkungsgrad der Pumpe**: Sie gibt dem Strahl <InlineMath math="900" /> W Bewegungsenergie bei <InlineMath math="1200" /> W Aufnahme, ihr Wirkungsgrad ist also <InlineMath math="900 \div 1200 = 75\%" />, die **nutzbare Leistung durch die aufgenommene**.
+## Geschwindigkeit aus der verengten Düse
 
-# Warum die anderen Antworten falsch sind
+Die halbe Fläche muss jede Sekunde dasselbe Volumen durchlassen, also tritt das Wasser **doppelt so schnell** aus.
 
-- <InlineMath math="160\text{ N}" /> und <InlineMath math="150\%" /> verdoppeln auch die Masse pro Sekunde, und ein Wirkungsgrad über hundert Prozent zeigt, dass die **Pumpe dasselbe Volumen fördert**.
-- <InlineMath math="70\text{ N}" /> behält den Rückspritzer bei <InlineMath math="5{,}0" /> m/s, doch er bleibt ein **Drittel** der Auftreffgeschwindigkeit.
-- <InlineMath math="40\text{ N}" /> und <InlineMath math="19\%" /> beschreiben die **ursprüngliche Düse**, vor dem Verengen.
+<BlockMath math="\begin{aligned}
+v' &= \frac{Q}{A'}=\frac{1{,}995\times10^{-3}}{6{,}65\times10^{-5}}\\
+&= 30{,}0\text{ m s}^{-1}
+\end{aligned}" />
+
+Das Wasser spritzt nun mit einem Drittel dieser Geschwindigkeit zurück, also mit <InlineMath math="10\text{ m s}^{-1}" />.
+
+## Kraft auf die Wand
+
+Nimm die Richtung zur Wand als positiv. Das Wasser kommt mit <InlineMath math="+30\text{ m s}^{-1}" /> an und verlässt die Wand mit <InlineMath math="-10\text{ m s}^{-1}" />, also ändert sich seine Geschwindigkeit um **<InlineMath math="40\text{ m s}^{-1}" />, nicht um <InlineMath math="30" />**.
+
+<BlockMath math="\begin{aligned}
+F &= \frac{m}{t}\,\Delta v=1{,}995\times\bigl[30-(-10)\bigr]\\
+&= 1{,}995\times40=79{,}8\text{ N}
+\end{aligned}" />
+
+Der Strahl drückt mit etwa <InlineMath math="80\text{ N}" /> auf die Wand, doppelt so stark wie mit der breiteren Düse.
+
+## Wirkungsgrad der Pumpe
+
+Die nutzbare Leistung ist die **kinetische Energie**, die das Wasser jede Sekunde aus der Düse trägt. Vergleiche sie mit der Leistung, die die Pumpe aufnimmt.
+
+<BlockMath math="\begin{aligned}
+P_{\text{ab}} &= \tfrac12\,\frac{m}{t}\,v'^2=\tfrac12(1{,}995)(30{,}0)^2=897{,}8\text{ W}\\
+\eta &= \frac{P_{\text{ab}}}{P_{\text{zu}}}\times100\%=\frac{897{,}8}{1200}\times100\%=74{,}8\%
+\end{aligned}" />
+
+Die Pumpe wandelt etwa <InlineMath math="75\%" /> ihrer aufgenommenen Leistung in kinetische Energie des Strahls um.
+
+## Antworten mit falsch verstandener Düse
+
+- <InlineMath math="160\text{ N}" /> und <InlineMath math="150\%" /> verdoppeln die Masse pro Sekunde zusätzlich zur Geschwindigkeit. Ein Wirkungsgrad über <InlineMath math="100\%" /> ist unmöglich und zeigt, dass die Pumpe weiter **dasselbe Volumen pro Sekunde** fördert.
+- <InlineMath math="70\text{ N}" /> behält den Rückprall bei <InlineMath math="5{,}0\text{ m s}^{-1}" />, doch er beträgt **ein Drittel der neuen Auftreffgeschwindigkeit**, also <InlineMath math="10\text{ m s}^{-1}" />.
+- <InlineMath math="40\text{ N}" /> und <InlineMath math="19\%" /> beschreiben die **ursprüngliche Düse** vor der Verengung.
+
+# Antwort
+
+Mit der verengten Düse drückt der Strahl mit einer **Kraft von etwa <InlineMath math="80\text{ N}" />** auf die Wand, und die Pumpe arbeitet mit einem **Wirkungsgrad von etwa <InlineMath math="75\%" />**.

@@ -1,8 +1,24 @@
-# Count every order in which one child out of three can be affected
+# Given
 
-Each child has a <InlineMath math="\tfrac{1}{4}" /> chance of being affected and <InlineMath math="\tfrac{3}{4}" /> of being unaffected. **Exactly one** affected can happen in three orders: the first, the second or the third child.
+Phenylketonuria is caused by a recessive allele on an autosome, and **both healthy parents are carriers**. They plan to have three children, and each child inherits the alleles independently.
+
+# Asked
+
+The probability that exactly one of their three children has phenylketonuria.
+
+# Solution
+
+Picking one winner from three friends can happen with the first, the second or the third friend, so **every possible order has to be counted**. Exactly one affected child out of three works the same way.
+
+> For exactly one affected child, multiply the chance of one particular order by the number of orders in which it can happen.
+
+## The chance of exactly one affected child
+
+Each child has a <InlineMath math="\tfrac{1}{4}" /> chance of being affected and a <InlineMath math="\tfrac{3}{4}" /> chance of being unaffected, and **the affected child can be the first, the second or the third**:
 
 <BlockMath math="P(\text{one order})=\tfrac{1}{4}\times\tfrac{3}{4}\times\tfrac{3}{4}=\tfrac{9}{64},\qquad 3\times\tfrac{9}{64}=\tfrac{27}{64}\approx42\%" />
+
+The chart below shows the chance of each possible number of affected children out of three. Compare the bar for exactly one with the bars beside it.
 
 <Chart
   title={<>Number of Affected Children Out of Three</>}
@@ -15,10 +31,14 @@ Each child has a <InlineMath math="\tfrac{1}{4}" /> chance of being affected and
   description={<>None affected and exactly one affected each have a chance of about <InlineMath math="42\%" />. Exactly two has about <InlineMath math="14\%" />, and all three under <InlineMath math="2\%" />.</>}
 />
 
-The four outcomes add up to <InlineMath math="1" />: <InlineMath math="\tfrac{27}{64}+\tfrac{27}{64}+\tfrac{9}{64}+\tfrac{1}{64}=1" />. The probability of exactly one affected child is <InlineMath math="\tfrac{27}{64}" />.
+**Exactly one affected child is as likely as none**, and the three bars from exactly one to all three together make <InlineMath math="\tfrac{37}{64}" />, the chance of at least one.
 
-# Why the other options are wrong
+## Options that count the wrong outcome
 
 - <InlineMath math="\tfrac{9}{64}" /> is the chance of **one particular order**, such as only the first child affected, and misses the other two orders.
-- <InlineMath math="\tfrac{37}{64}" /> is the chance of **at least one** affected child, <InlineMath math="1-\left(\tfrac{3}{4}\right)^3" />, which also counts two or three affected.
-- <InlineMath math="\tfrac{1}{4}" /> is the chance for **a single child**, which says nothing about how many of three are affected.
+- <InlineMath math="\tfrac{37}{64}" /> is the chance of at least one affected child, which also counts two or three affected.
+- <InlineMath math="\tfrac{1}{4}" /> is the chance for a single child and says nothing about how many of three are affected.
+
+# Answer
+
+The probability that exactly one of the three children has phenylketonuria is **<InlineMath math="\tfrac{27}{64}" />**.

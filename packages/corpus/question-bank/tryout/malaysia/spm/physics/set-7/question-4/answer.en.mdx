@@ -1,10 +1,43 @@
-# The hammer arrives at ten metres per second
+# Given
 
-Falling freely through <InlineMath math="5.0\text{ m}" />, the hammer gains <InlineMath math="v^2=2gh=100" />, so it hits the pile at <InlineMath math="10\text{ m s}^{-1}" />. **That speed belongs to the hammer alone**, and the pile is still at rest when it arrives.
+A <InlineMath math="500\text{ kg}" /> hammer falls freely through <InlineMath math="5.0\text{ m}" /> onto a <InlineMath math="1500\text{ kg}" /> pile at rest. After the impact **hammer and pile move down together**, and the ground resists them with a **constant <InlineMath math="60\text{ kN}" />** until they stop. Take <InlineMath math="g=10\text{ m s}^{-2}" /> and ignore air resistance.
 
-# The collision shares the momentum
+# Asked
 
-Hammer and pile leave together, so the <InlineMath math="5000\text{ kg m s}^{-1}" /> of momentum is spread over <InlineMath math="2000\text{ kg}" /> and **they start down at only <InlineMath math="2.5\text{ m s}^{-1}" />**. Keeping the full <InlineMath math="10\text{ m s}^{-1}" /> would drive the pile <InlineMath math="2.5\text{ m}" /> in a single blow, as if the pile had no mass to share it with.
+The speed at which hammer and pile start to move together, the depth one blow drives the pile, and the number of blows needed for at least <InlineMath math="1.0\text{ m}" />.
+
+# Solution
+
+Toss a lump of wet clay onto a resting skateboard. The clay sticks, and the pair rolls away much slower than the clay flew, because **the same momentum is now shared** by more mass. The hammer landing on the pile is that clay.
+
+> When two bodies stick together, momentum is conserved but kinetic energy is not, so carry momentum across the collision and use the equations of motion only before and after it.
+
+## Speed of the hammer at impact
+
+The hammer falls from rest, so its speed comes from free fall alone. **That speed belongs to the hammer**, and the pile is still at rest when it arrives.
+
+<BlockMath math="\begin{aligned}
+v^2&=2gh=2(10)(5.0)=100\\
+v&=10\text{ m s}^{-1}
+\end{aligned}" />
+
+## The collision shares the momentum
+
+Hammer and pile leave together, so **momentum before the impact equals momentum after it**.
+
+<BlockMath math="\begin{aligned}
+(500)(10)&=(500+1500)V\\
+V&=\frac{5000}{2000}=2.5\text{ m s}^{-1}
+\end{aligned}" />
+
+Compare the kinetic energy just before and just after the impact.
+
+<BlockMath math="\begin{aligned}
+E_{\text{before}}&=\tfrac12(500)(10)^2=25\,000\text{ J}\\
+E_{\text{after}}&=\tfrac12(2000)(2.5)^2=6250\text{ J}
+\end{aligned}" />
+
+The flowchart below follows one blow from the fall to the count of blows. Look at the two branches that leave the collision.
 
 <Mermaid
   title={<>One blow of the pile driver, stage by stage</>}
@@ -25,17 +58,42 @@ Hammer and pile leave together, so the <InlineMath math="5000\text{ kg m s}^{-1}
   `}
 />
 
-# The soil fights the pile and its weight helps
+One branch shows **three quarters of the kinetic energy turning into heat and sound**, so the hammer's <InlineMath math="10\text{ m s}^{-1}" /> cannot be carried through the impact. Only the shared <InlineMath math="2.5\text{ m s}^{-1}" /> enters the stopping stage on the other branch.
 
-The ground pushes up with <InlineMath math="60\text{ kN}" />, but **hammer and pile still weigh <InlineMath math="20\text{ kN}" /> while they move**, so the net force is <InlineMath math="40\text{ kN}" /> upwards and they slow at <InlineMath math="20\text{ m s}^{-2}" />.
+## Net force while the pile sinks
+
+The ground pushes up with <InlineMath math="60\text{ kN}" />, but **hammer and pile still weigh <InlineMath math="20\text{ kN}" /> while they move**, so the net force points up and is smaller.
 
 <BlockMath math="\begin{aligned}
-v&=\sqrt{2gh}=\sqrt{2\times10\times5.0}=10\text{ m s}^{-1},\qquad V=\frac{500\times10}{2000}=2.5\text{ m s}^{-1}\\
-a&=\frac{60\,000-20\,000}{2000}=20\text{ m s}^{-2},\qquad s=\frac{2.5^2}{2\times20}=0.156\text{ m},\qquad \frac{1.0}{0.156}=6.4
+F_{\text{net}}&=60\,000-(2000)(10)=40\,000\text{ N}\\
+a&=\frac{40\,000}{2000}=20\text{ m s}^{-2}
 \end{aligned}" />
 
-Leaving the weight out gives <InlineMath math="30\text{ m s}^{-2}" /> and only <InlineMath math="0.10\text{ m}" /> per blow, which would make the job look like ten blows.
+They slow from <InlineMath math="2.5\text{ m s}^{-1}" /> to rest at this rate.
 
-# Counting whole blows
+<BlockMath math="\begin{aligned}
+s&=\frac{V^2}{2a}=\frac{2.5^2}{2(20)}=\frac{6.25}{40}\\
+&=0.156\text{ m}\approx0.16\text{ m}
+\end{aligned}" />
 
-Each blow adds <InlineMath math="0.156\text{ m}" />. Six blows reach <InlineMath math="0.94\text{ m}" />, **still short of the metre**, so a seventh blow is needed even though <InlineMath math="6.4" /> rounds down to <InlineMath math="6" />.
+## Counting whole blows
+
+Each blow adds the same <InlineMath math="0.156\text{ m}" />, so compare six and seven blows with the metre.
+
+<BlockMath math="\begin{aligned}
+\frac{1.0}{0.156}&=6.4\\
+6\times0.156&=0.94\text{ m}\\
+7\times0.156&=1.09\text{ m}
+\end{aligned}" />
+
+Six blows leave the pile **still short of the metre**, so a seventh blow is needed even though <InlineMath math="6.4" /> rounds down to <InlineMath math="6" />.
+
+## Choices that keep the hammer speed or drop the weight
+
+- <InlineMath math="10\text{ m s}^{-1}" />, <InlineMath math="2.5\text{ m}" /> and one blow keep **the hammer's speed after the collision**, as if the pile had no mass to share the momentum.
+- <InlineMath math="0.10\text{ m}" /> and ten blows leave out the weight, which makes the deceleration <InlineMath math="30\text{ m s}^{-2}" /> instead of <InlineMath math="20\text{ m s}^{-2}" />.
+- Six blows rounds <InlineMath math="6.4" /> down, but six blows reach only <InlineMath math="0.94\text{ m}" />.
+
+# Answer
+
+Hammer and pile **start down at <InlineMath math="2.5\text{ m s}^{-1}" />, and each blow drives the pile <InlineMath math="0.16\text{ m}" /> deeper**, so **seven blows** are needed for at least <InlineMath math="1.0\text{ m}" />.

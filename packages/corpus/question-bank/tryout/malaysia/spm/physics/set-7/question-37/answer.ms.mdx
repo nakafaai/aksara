@@ -1,10 +1,51 @@
-# Apa yang dikehendaki litar
+# Diberi
 
-Fikirkan pam sebagai tukang kebun yang menyiram apabila tanah kering dan hujan tidak turun, atau bila-bila masa butang ditekan, tetapi tidak pernah dari tangki kosong. **Itulah <InlineMath math="P=(S\cdot\overline{R}+M)\cdot\overline{E}" />**. Dengan <InlineMath math="E=1" /> tiada apa yang berjalan. Dengan <InlineMath math="E=0" /> pam berjalan bagi keempat-empat gabungan dengan <InlineMath math="M=1" /> dan bagi satu lagi, tanah kering tanpa hujan, jadi <InlineMath math="5" /> daripada <InlineMath math="16" />. Mengabaikan <InlineMath math="E" /> semasa mengira menggandakannya kepada <InlineMath math="10" />.
+Pam berjalan apabila <InlineMath math="P=1" />. Penderia tanah <InlineMath math="S" /> dan penderia hujan <InlineMath math="R" /> **selepas get TIDAK** masuk ke get DAN, outputnya dan suis manual <InlineMath math="M" /> masuk ke get ATAU, dan output itu bersama penderia tangki <InlineMath math="E" /> selepas get TIDAK kedua masuk ke get DAN terakhir.
 
-# Tangki yang menentukan
+Tangki yang penuh memuatkan air untuk **tepat <InlineMath math="3" /> jam pengepaman** dan **diisi semula pada awal jam <InlineMath math="7" />**. Sepanjang satu jam, <InlineMath math="E=1" /> jika tangki kosong pada awal jam itu. Jadual dalam soalan memberi <InlineMath math="S" />, <InlineMath math="R" /> dan <InlineMath math="M" /> bagi lapan jam.
 
-Lampu suluh yang baterinya tahan tiga jam padam selepas tiga jam digunakan, bukan selepas tiga jam pada jam dinding. **Pam mahu berjalan pada jam <InlineMath math="1" />, <InlineMath math="3" />, <InlineMath math="4" />, <InlineMath math="5" />, <InlineMath math="6" />, <InlineMath math="7" /> dan <InlineMath math="8" />, tetapi jam <InlineMath math="1" />, <InlineMath math="3" /> dan <InlineMath math="4" /> menghabiskan air tangki, jadi jam <InlineMath math="5" /> dan <InlineMath math="6" /> bermula dengan <InlineMath math="E=1" />**. Pengisian semula mengembalikan jam <InlineMath math="7" /> dan <InlineMath math="8" />, jadi pam berjalan selama <InlineMath math="5" /> jam. Mengabaikan tangki memberi <InlineMath math="7" />.
+# Ditanya
+
+Bilangan daripada enam belas gabungan input yang menjalankan pam, bilangan jam daripada lapan jam pam berjalan, dan bilangan jam pam akan berjalan jika get TIDAK pada <InlineMath math="R" /> tiada.
+
+# Penyelesaian
+
+Fikirkan pam sebagai tukang kebun yang menyiram apabila **tanah kering dan hujan tidak turun**, atau bila-bila masa butang ditekan, tetapi tidak pernah dari tangki kosong.
+
+> Penderia tangki bergantung pada berapa jam pam sudah berjalan, jadi kerjakan jam-jam itu mengikut urutan dan bukan menilai setiap jam secara berasingan.
+
+## Logik pam
+
+Membaca get dari penderia hingga ke pam memberi outputnya:
+
+<BlockMath math="P=(S\cdot\overline{R}+M)\cdot\overline{E}" />
+
+Dengan <InlineMath math="E=1" /> tiada apa yang berjalan. Dengan <InlineMath math="E=0" /> pam berjalan bagi **keempat-empat gabungan dengan <InlineMath math="M=1" />**, dan bagi satu lagi, iaitu <InlineMath math="S=1" /> dengan <InlineMath math="R=0" /> dan <InlineMath math="M=0" />. Jumlahnya <InlineMath math="5" /> daripada <InlineMath math="16" /> gabungan.
+
+## Mengikuti lapan jam itu
+
+Jadual di bawah mengikuti kedua-dua litar jam demi jam. Dalam setiap baris, litar hanya berjalan apabila ia mahu berjalan dan **tangki tidak kosong pada awal jam itu**.
+
+| Jam | Litar mahu berjalan | Litar berjalan | Tanpa TIDAK mahu berjalan | Tanpa TIDAK berjalan |
+| --- | --- | --- | --- | --- |
+| <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="0" /> | <InlineMath math="0" /> |
+| <InlineMath math="2" /> | <InlineMath math="0" /> | <InlineMath math="0" /> | <InlineMath math="1" /> | <InlineMath math="1" /> |
+| <InlineMath math="3" /> | <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="1" /> |
+| <InlineMath math="4" /> | <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="0" /> | <InlineMath math="0" /> |
+| <InlineMath math="5" /> | <InlineMath math="1" /> | <InlineMath math="0" /> | <InlineMath math="1" /> | <InlineMath math="1" /> |
+| <InlineMath math="6" /> | <InlineMath math="1" /> | <InlineMath math="0" /> | <InlineMath math="0" /> | <InlineMath math="0" /> |
+| <InlineMath math="7" /> | <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="1" /> |
+| <InlineMath math="8" /> | <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="0" /> | <InlineMath math="0" /> |
+
+Jam <InlineMath math="1" />, <InlineMath math="3" /> dan <InlineMath math="4" /> menghabiskan air tangki, jadi jam <InlineMath math="5" /> dan <InlineMath math="6" /> bermula dengan <InlineMath math="E=1" /> dan pam kekal mati. Pengisian semula menghidupkan semula jam <InlineMath math="7" /> dan <InlineMath math="8" />, jadi **pam yang berfungsi berjalan selama <InlineMath math="5" /> jam**.
+
+## Tanpa get TIDAK
+
+Kini tukang kebun menyiram apabila tanah kering **dan hujan turun**, iaitu terbalik:
+
+<BlockMath math="P'=(S\cdot R+M)\cdot\overline{E}" />
+
+Carta di bawah menunjukkan air yang tinggal pada awal setiap jam, dalam jam pengepaman, bagi kedua-dua litar. Cari jam tempat setiap garis mula-mula mencapai sifar.
 
 <Chart
   title={<>Air dalam tangki pada awal setiap jam</>}
@@ -17,11 +58,14 @@ Lampu suluh yang baterinya tahan tiga jam padam selepas tiga jam digunakan, buka
   valueLabel="Baki air (jam mengepam)"
 />
 
-# Tanpa get TIDAK
+Litar yang rosak berjalan pada jam <InlineMath math="2" />, <InlineMath math="3" /> dan <InlineMath math="5" />, jadi tangkinya **belum kosong pada awal jam <InlineMath math="5" />**. Tangki itu kosong sejam lebih lewat daripada litar yang berfungsi, dan selepas pengisian semula hanya jam <InlineMath math="7" /> yang berjalan, jadi pam berjalan selama <InlineMath math="4" /> jam.
 
-Kini tukang kebun menyiram apabila tanah kering dan hujan turun, terbalik sama sekali. **Jam <InlineMath math="1" /> berhenti, jam <InlineMath math="2" /> bermula, dan jam <InlineMath math="3" /> serta <InlineMath math="5" /> masih berjalan kerana <InlineMath math="M" />, jadi tangki kosong selepas jam <InlineMath math="5" />. Selepas pengisian semula hanya jam <InlineMath math="7" /> berjalan, jadi pam yang rosak berjalan selama <InlineMath math="4" /> jam**. Menyalin jam kosong pam yang berfungsi, iaitu <InlineMath math="5" /> dan <InlineMath math="6" />, tersilap menghentikan jam <InlineMath math="5" /> dan memberi <InlineMath math="3" />.
+## Jawapan yang mengabaikan tangki atau urutan
 
-<BlockMath math="\begin{aligned}
-P&=(S\cdot\overline{R}+M)\cdot\overline{E}\\
-P'&=(S\cdot R+M)\cdot\overline{E}
-\end{aligned}" />
+- Sepuluh gabungan mengeluarkan **<InlineMath math="E" /> daripada kiraan**, jadi lima menjadi dua kali ganda.
+- Tujuh jam mengabaikan tangki dan membiarkan pam berjalan pada setiap jam yang dikehendakinya.
+- Tiga jam bagi litar yang rosak menyalin jam kosong litar yang berfungsi, walaupun tangki litar rosak masih berair pada awal jam <InlineMath math="5" />.
+
+# Jawapan
+
+Pam berjalan dalam **<InlineMath math="5" /> daripada <InlineMath math="16" /> gabungan dan dalam <InlineMath math="5" /> daripada lapan jam, dan tanpa get TIDAK pada <InlineMath math="R" /> pam akan berjalan selama <InlineMath math="4" /> jam**.

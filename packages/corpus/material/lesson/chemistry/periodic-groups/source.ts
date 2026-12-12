@@ -11,7 +11,7 @@ const lesson: LessonModule = {
     de: "gruppen-des-periodensystems",
     ms: "kumpulan-jadual-berkala",
   },
-  sections: ["group-properties"],
+  sections: ["noble-gases", "alkali-metals", "halogens", "period-transition"],
   slug: "periodic-groups",
   translations: {
     en: {

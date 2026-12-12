@@ -2,28 +2,11 @@ import {
   ContentKeySchema,
   CorpusSourcePathSchema,
 } from "@nakafa/aksara-contracts/ids";
-import {
-  PageAudienceSchema,
-  PagePresentationSchema,
-} from "@nakafa/aksara-contracts/projection/page";
+import { PagePresentationSchema } from "@nakafa/aksara-contracts/projection/page";
 import { RendererDomainSchema } from "@nakafa/aksara-contracts/renderer/domain";
 import type { ContentTreeElement } from "@nakafa/aksara-contracts/tree";
-import {
-  AUDIENCE_CLOSING_NINA_ACT,
-  MARKETING_VISUAL_NAMES,
-  MarketingShowcaseSchema,
-  SHOWCASE_NINA_ACTS,
-} from "@nakafa/aksara-contracts/visual/marketing";
-import type { NinaAct } from "@nakafa/aksara-contracts/visual/nina";
-import { NinaActSchema } from "@nakafa/aksara-contracts/visual/nina";
-import {
-  Array as Arr,
-  Effect,
-  HashSet,
-  MutableHashMap,
-  Option,
-  Schema,
-} from "effect";
+import { MARKETING_VISUAL_NAMES } from "@nakafa/aksara-contracts/visual/marketing";
+import { Array as Arr, Effect, HashSet, Option, Schema } from "effect";
 import type { AssessmentSite } from "#compiler/assessment/error";
 import { VisualPropsError } from "#compiler/errors";
 import { AuthoredMetadataSchema } from "#compiler/metadata";
@@ -33,9 +16,6 @@ const MARKETING_COMPONENTS = HashSet.fromIterable<string>(
   MARKETING_VISUAL_NAMES
 );
 const decodePresentation = Schema.decodeUnknownOption(PagePresentationSchema);
-const decodeAudience = Schema.decodeUnknownOption(PageAudienceSchema);
-const decodeNinaAct = Schema.decodeUnknownOption(NinaActSchema);
-const decodeShowcase = Schema.decodeUnknownOption(MarketingShowcaseSchema);
 
 const MarketingTreeContextSchema = Schema.Struct({
   contentKey: ContentKeySchema,
@@ -44,7 +24,7 @@ const MarketingTreeContextSchema = Schema.Struct({
   sourcePath: CorpusSourcePathSchema,
 });
 
-/** Context checked when validating marketing page structure and Nina act uniqueness. */
+/** Context checked when validating where marketing components may appear. */
 export type MarketingTreeContext = typeof MarketingTreeContextSchema.Type;
 
 /** Builds a typed VisualPropsError for one marketing structure violation. */
@@ -61,119 +41,38 @@ function marketingViolation(
   });
 }
 
-/** Records one Nina act for a page and fails when the same act appears twice. */
-function claimNinaAct(
-  seen: MutableHashMap.MutableHashMap<NinaAct, string>,
-  site: AssessmentSite,
-  component: string,
-  act: NinaAct,
-  source: string
-) {
-  const existing = MutableHashMap.get(seen, act);
-  if (Option.isSome(existing)) {
-    return Effect.fail(
-      marketingViolation(
-        site,
-        component,
-        `Nina act "${act}" is already used on this page by ${existing.value}. Choose a distinct act for every section.`
-      )
-    );
-  }
-  MutableHashMap.set(seen, act, source);
-  return Effect.void;
-}
-
-/** Checks that a marketing page declares exactly one MarketingHero and at least one MarketingSection. */
-const checkMarketingStructure = Effect.fn(
-  "AksaraCompiler.checkMarketingStructure"
+/** Fails when one live product showcase appears twice on the same page. */
+const checkDistinctShowcases = Effect.fn(
+  "AksaraCompiler.checkDistinctShowcases"
 )(function* (
   site: AssessmentSite,
   marketingElements: readonly ContentTreeElement[]
 ) {
-  const heroes = Arr.filter(
-    marketingElements,
-    ({ name }) => name === "MarketingHero"
+  const showcases = Arr.map(marketingElements, ({ props }) =>
+    String(props.showcase)
   );
-  if (heroes.length !== 1) {
+  const repeated = Arr.findFirst(
+    showcases,
+    (showcase) =>
+      Arr.filter(showcases, (other) => other === showcase).length > 1
+  );
+  if (Option.isSome(repeated)) {
     return yield* marketingViolation(
       site,
-      "MarketingHero",
-      heroes.length === 0
-        ? "Marketing pages must include one MarketingHero."
-        : "Marketing pages may include only one MarketingHero."
-    );
-  }
-  const sections = Arr.filter(
-    marketingElements,
-    ({ name }) => name === "MarketingSection"
-  );
-  if (sections.length === 0) {
-    return yield* marketingViolation(
-      site,
-      "MarketingSection",
-      "Marketing pages must include at least one MarketingSection."
+      "ProductShowcase",
+      `ProductShowcase "${repeated.value}" appears more than once on this page. Show each live widget once.`
     );
   }
 });
-
-/** Checks that no Nina act repeats across hero, sections, CTAs, showcases, or the closing band. */
-const checkUniqueNinaActs = Effect.fn("AksaraCompiler.checkUniqueNinaActs")(
-  function* (
-    site: AssessmentSite,
-    context: MarketingTreeContext,
-    marketingElements: readonly ContentTreeElement[]
-  ) {
-    const seenActs = MutableHashMap.empty<NinaAct, string>();
-    const audience = Option.getOrUndefined(
-      decodeAudience(context.metadata.audience)
-    );
-    if (audience !== undefined) {
-      MutableHashMap.set(
-        seenActs,
-        AUDIENCE_CLOSING_NINA_ACT[audience],
-        `${audience} closing band`
-      );
-    }
-
-    for (const element of marketingElements) {
-      const act = decodeNinaAct(element.props.ninaAct);
-      if (Option.isSome(act)) {
-        yield* claimNinaAct(
-          seenActs,
-          site,
-          element.name,
-          act.value,
-          element.name
-        );
-      }
-      if (element.name !== "ProductShowcase") {
-        continue;
-      }
-      const showcase = decodeShowcase(element.props.showcase);
-      if (Option.isNone(showcase)) {
-        continue;
-      }
-      for (const builtInAct of SHOWCASE_NINA_ACTS[showcase.value]) {
-        yield* claimNinaAct(
-          seenActs,
-          site,
-          "ProductShowcase",
-          builtInAct,
-          `ProductShowcase(${showcase.value})`
-        );
-      }
-    }
-  }
-);
 
 /**
  * Enforces Aksara's marketing page guardrails on an evaluated content tree:
  * - Marketing components are forbidden outside the `site` renderer domain and
  *   forbidden on non-marketing pages (protecting lessons, articles, and legal pages).
- * - Marketing pages must declare exactly one centered `MarketingHero` and at
- *   least one `MarketingSection`.
- * - Every Nina act on a marketing page must be unique across hero, sections,
- *   CTAs, embedded `ProductShowcase` widgets, and the audience closing band.
+ * - Each live `ProductShowcase` widget appears at most once on a page.
+ *
+ * Everything else on a marketing page is plain MDX, and the page draws its
+ * hero, FAQ, and closing band from metadata.
  */
 export const checkMarketingTree = Effect.fn(
   "AksaraCompiler.checkMarketingTree"
@@ -212,6 +111,5 @@ export const checkMarketingTree = Effect.fn(
     return;
   }
 
-  yield* checkMarketingStructure(site, marketingElements);
-  yield* checkUniqueNinaActs(site, context, marketingElements);
+  yield* checkDistinctShowcases(site, marketingElements);
 });

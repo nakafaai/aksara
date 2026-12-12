@@ -1,0 +1,91 @@
+export const metadata = {
+  title: "Wave Motion and the Wave Equation",
+  description:
+    "Tell transverse and longitudinal waves apart, read amplitude, wavelength, period and frequency, and use the wave equation to find wave speed.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Waves",
+};
+
+## Energy without Matter
+
+A **wave** carries energy from one place to another without carrying matter along. Picture a float on a pond: as ripples pass, it bobs up and down but does not drift towards the shore. Each bit of water only vibrates about its rest position and passes the motion on to its neighbour.
+
+Mechanical waves such as water waves and sound need a medium to travel through. Light and other electromagnetic waves need no medium and can cross empty space. That is why sunlight reaches us while the sound of solar storms never does.
+
+## Two Kinds of Wave
+
+Waves are sorted by how the particles of the medium vibrate compared with the **direction of travel**. Both kinds carry energy, but they look very different on a rope or a slinky. A long slinky stretched across a table shows both kinds, depending on how you move its end.
+
+### Transverse Waves
+
+In a **transverse wave**, the particles vibrate at right angles to the direction of travel. Flick a rope up and down and crests and troughs run along it. Water ripples, waves on a guitar string and all electromagnetic waves are transverse.
+
+### Longitudinal Waves
+
+In a **longitudinal wave**, the particles vibrate along the direction of travel. Push and pull one end of a slinky and regions of **compression** and **rarefaction** move along it. Sound in air is longitudinal, and so are the primary waves of an earthquake.
+
+## Measuring a Wave
+
+Four quantities describe a wave. The **amplitude** <InlineMath math="a" /> is the largest displacement from rest. The **wavelength** <InlineMath math="\lambda" /> is the distance between neighbouring crests, never from crest to trough. The **period** <InlineMath math="T" /> is the time for one full vibration, and the frequency is the number of vibrations per second:
+
+<BlockMath math="f = \frac{1}{T}" />
+
+Change the amplitude, wavelength and frequency below, then slide the time to watch the marked crest move.
+
+<MathVisual
+  title={<>A Travelling Transverse Wave</>}
+  description={
+    <>
+      Adjust amplitude <InlineMath math="a" />, wavelength{" "}
+      <InlineMath math="\lambda" />, and frequency <InlineMath math="f" />, then
+      slide time <InlineMath math="s" />. Wave speed appears as{" "}
+      <InlineMath math="f\lambda" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 12 }, y: { min: -3, max: 3 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 0.5, max: 2.5, value: 1.5, step: 0.1, label: "a" },
+      { name: "l", min: 2, max: 6, value: 4, step: 0.5, label: "l" },
+      { name: "f", min: 0.5, max: 2, value: 1, step: 0.25, label: "f" },
+      { name: "s", min: 0, max: 2, value: 0, step: 0.05, label: "s" },
+    ],
+    objects: [
+      { id: "wave", kind: "function", appearance: "primary", formula: "a sin(2pi(x/l - f s))", domain: { min: 0, max: 12 } },
+      { id: "crest", kind: "marker", x: "l/4 + l(f s - floor(f s))", y: "a", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "speed", formula: "f l" },
+      { key: "period", formula: "1/f" },
+    ],
+  }}
+  labels={{
+    a: <>Amplitude <InlineMath math="a" /></>,
+    l: <>Wavelength <InlineMath math="\lambda" /></>,
+    f: <>Frequency <InlineMath math="f" /></>,
+    s: <>Time <InlineMath math="s" /></>,
+    speed: <>Wave speed <InlineMath math="v = f\lambda" /></>,
+    period: <>Period <InlineMath math="T" /></>,
+  }}
+/>
+
+The crest moves forward **one wavelength in one period**. Raising the amplitude makes the wave taller but leaves its speed unchanged.
+
+> Amplitude sets how much energy a wave carries, while frequency and wavelength together set how fast it travels.
+
+## The Wave Equation
+
+Because a crest moves one wavelength in one period, the wave speed is wavelength divided by period. Using <InlineMath math="f = 1/T" /> gives the **wave equation**:
+
+<BlockMath math="v = f\lambda" />
+
+A <InlineMath math="5\text{ Hz}" /> water wave with crests <InlineMath math="3\text{ cm}" /> apart moves at <InlineMath math="0.15\text{ m s}^{-1}" />. A <InlineMath math="440\text{ Hz}" /> tone travelling at <InlineMath math="330\text{ m s}^{-1}" /> has a wavelength of <InlineMath math="0.75\text{ m}" />.
+
+For waves in one medium the speed stays fixed, so a **higher frequency** means a shorter wavelength. Convert centimetres to metres before you substitute. Deep ocean swells show the same rule on a large scale, with wavelengths of more than a hundred metres and speeds faster than a ship.
+
+## Wavefronts and Rays
+
+Seen from above, a line joining neighbouring crests is a **wavefront**. A dipper in a ripple tank makes circular wavefronts, while a straight bar makes plane wavefronts. An arrow called a ray shows the direction of travel and always meets the wavefronts at right angles. The gap between neighbouring wavefronts is one wavelength.

@@ -1,6 +1,28 @@
-# Hitung masukannya, ambil yang terbuang, lalu bagian pendingin menentukan kedua aliran
+# Diketahui
 
-Pada efisiensi <InlineMath math="25\%" /> mesin mengambil <InlineMath math="80" /> kW, jadi membuang <InlineMath math="60" /> kW, dan pendingin membawa <InlineMath math="0{,}40 \times 60 = 24" /> kW, **bukan seluruh masukan**.
+Sebuah mesin mobil memberikan **daya mekanik <InlineMath math="20\text{ kW}" /> dengan efisiensi <InlineMath math="25\%" />**. Dari energi yang terbuang, <InlineMath math="40\%" /> dibawa pergi oleh air pendingin, yang suhunya naik <InlineMath math="12^\circ\text{C}" /> saat melewati mesin. Di radiator, **udara mengambil seluruh kalor itu** dari air dan suhunya naik <InlineMath math="8{,}0^\circ\text{C}" />. Kalor jenis air <InlineMath math="4200\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" /> dan kalor jenis udara <InlineMath math="1000\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" />.
+
+# Ditanyakan
+
+Massa air pendingin yang harus mengalir melalui mesin setiap detik, dan massa udara yang harus melewati radiator setiap detik.
+
+# Penyelesaian
+
+Taruh tanganmu di belakang kisi radiator mobil pada hari yang panas. Udara yang keluar hanya hangat, tetapi kamu butuh embusan yang sangat banyak untuk membawa pergi kalor yang dibawa aliran air yang kecil, karena **udara menyimpan jauh lebih sedikit kalor per kilogram** dibanding air.
+
+> Efisiensi membandingkan keluaran yang berguna dengan seluruh masukan, jadi energi terbuang adalah masukan dikurangi keluaran, bukan bagian dari keluaran. Setiap detik, kalor yang dibawa suatu aliran sama dengan massa per detik kali kalor jenis kali kenaikan suhunya.
+
+## Daya masukan dan bagian pendingin
+
+Daya <InlineMath math="20\text{ kW}" /> itu keluaran yang berguna, jadi bagi dengan efisiensi untuk mendapat **daya masukan**, lalu kurangi dengan keluaran untuk mencari energi terbuang.
+
+<BlockMath math="\begin{aligned}
+P_\text{masuk} &= \frac{20}{0{,}25} = 80\text{ kW}\\
+P_\text{buang} &= 80 - 20 = 60\text{ kW}\\
+P_\text{pendingin} &= 0{,}40\times 60 = 24\text{ kW}
+\end{aligned}" />
+
+Diagram alir di bawah mengikuti energi dari masukan sampai kedua aliran. Lihat di mana rantainya bercabang setelah <InlineMath math="24\text{ kW}" /> milik pendingin.
 
 <Mermaid
   title={<>Mengikuti Energi yang Terbuang</>}
@@ -14,10 +36,31 @@ Pada efisiensi <InlineMath math="25\%" /> mesin mengambil <InlineMath math="80" 
   `}
 />
 
-Dengan kenaikan <InlineMath math="12" /> derajat, air harus mengalir <InlineMath math="24\,000 \div (4200 \times 12) = 0{,}48" /> kg/s. <InlineMath math="24" /> kW yang sama memanaskan udara <InlineMath math="8{,}0" /> derajat, jadi <InlineMath math="3{,}0" /> kg udara harus lewat tiap detik, massa jauh lebih besar karena udara menyimpan **kalor lebih sedikit per kilogram**.
+Kedua aliran bergantung pada **<InlineMath math="24\text{ kW}" /> yang sama**, jadi kesalahan sebelum percabangan merusak kedua jawaban dengan perbandingan yang sama.
 
-# Kenapa pilihan lain salah
+## Massa air setiap detik
 
-- <InlineMath math="0{,}63\text{ kg s}^{-1}" /> mengambil bagian pendingin dari **seluruh masukan**, bukan dari yang terbuang.
-- <InlineMath math="1{,}2\text{ kg s}^{-1}" /> mengirim **semua** energi terbuang ke pendingin, bukan empat puluh persen.
-- <InlineMath math="0{,}12\text{ kg s}^{-1}" /> menganggap energi terbuang tiga perempat dari **keluaran**, bukan masukan.
+Setiap detik air menerima <InlineMath math="24\,000\text{ J}" /> sambil suhunya naik <InlineMath math="12^\circ\text{C}" />. Bagi daya itu dengan **kalor yang diterima satu kilogram** untuk kenaikan suhu ini.
+
+<BlockMath math="\begin{aligned}
+\frac{m}{t} &= \frac{P}{c\,\Delta\theta} = \frac{24\,000}{4200\times 12}\\
+&= 0{,}476\text{ kg s}^{-1}
+\end{aligned}" />
+
+## Massa udara setiap detik
+
+Radiator menyerahkan <InlineMath math="24\,000\text{ J}" /> yang sama setiap detik kepada udara, yang suhunya hanya naik <InlineMath math="8{,}0^\circ\text{C}" /> dan punya **kalor jenis yang jauh lebih kecil**.
+
+<BlockMath math="\frac{m}{t} = \frac{24\,000}{1000\times 8{,}0} = 3{,}0\text{ kg s}^{-1}" />
+
+Massa itu lebih dari enam kali massa air, karena **setiap kilogram udara menerima jauh lebih sedikit kalor**.
+
+## Pilihan yang berangkat dari daya yang keliru
+
+- <InlineMath math="0{,}63\text{ kg s}^{-1}" /> dengan <InlineMath math="4{,}0\text{ kg s}^{-1}" /> mengambil empat puluh persen dari **seluruh masukan <InlineMath math="80\text{ kW}" />**, bukan empat puluh persen dari energi terbuang.
+- <InlineMath math="1{,}2\text{ kg s}^{-1}" /> dengan <InlineMath math="7{,}5\text{ kg s}^{-1}" /> mengirim **seluruh <InlineMath math="60\text{ kW}" /> energi terbuang** ke pendingin, bukan hanya empat puluh persennya.
+- <InlineMath math="0{,}12\text{ kg s}^{-1}" /> dengan <InlineMath math="0{,}75\text{ kg s}^{-1}" /> menganggap <InlineMath math="20\text{ kW}" /> sebagai masukan dan mengambil energi terbuang sebagai **tiga perempat dari keluaran**, sehingga pendingin hanya mendapat <InlineMath math="6{,}0\text{ kW}" />.
+
+# Jawaban
+
+Sekitar **<InlineMath math="0{,}48\text{ kg}" /> air pendingin** harus mengalir melalui mesin setiap detik, dan **<InlineMath math="3{,}0\text{ kg}" /> udara** harus melewati radiator setiap detik.

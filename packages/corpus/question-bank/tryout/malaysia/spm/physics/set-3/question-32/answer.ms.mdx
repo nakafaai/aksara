@@ -1,6 +1,28 @@
-# Bandingkan kuasa, bukan arus, kemudian tukar kuasa yang hilang kepada tenaga
+# Diberi
 
-Kuasa input: <InlineMath math="240 \times 0.050 = 12" /> W. Kuasa output: <InlineMath math="5.0 \times 2.0 = 10" /> W. Kecekapan: <InlineMath math="10 \div 12 = 83\%" />. Arus sahaja tidak bermakna sehingga setiap satu **didarab dengan voltannya sendiri**.
+Transformer pengecas **menurunkan <InlineMath math="240\text{ V}" /> kepada <InlineMath math="5.0\text{ V}" />**. Semasa mengecas, ia membekalkan <InlineMath math="2.0\text{ A}" /> kepada telefon dan menarik <InlineMath math="0.050\text{ A}" /> daripada sesalur utama. **Gegelung sekunder mempunyai rintangan <InlineMath math="0.30\,\Omega" />**.
+
+# Ditanya
+
+Kecekapan transformer, nisbah lilitannya <InlineMath math="N_p:N_s" />, tenaga yang dibazirkannya dalam satu jam pengecasan, dan berapa banyak kuasa yang hilang menjadi haba dalam gegelung sekunder.
+
+# Penyelesaian
+
+Arus sekunder empat puluh kali arus primer, seolah-olah transformer menghasilkan sesuatu daripada tiada. Sebenarnya tidak, kerana voltan sekunder jauh lebih rendah. Hanya **arus didarab dengan voltan**, iaitu kuasa, yang boleh dibandingkan antara kedua-dua belah.
+
+> Bandingkan kuasa input dengan kuasa output, jangan sekali-kali arus sahaja. Transformer injak turun mempunyai lebih banyak lilitan pada gegelung primer, dan gegelung membazirkan <InlineMath math="I^2R" /> sebagai haba.
+
+## Kecekapan daripada dua kuasa
+
+Darabkan setiap arus dengan **voltan pada belahnya sendiri**, kemudian bahagikan kuasa output dengan kuasa input.
+
+<BlockMath math="\begin{aligned}
+P_{\text{input}}&=240\times 0.050=12\text{ W}\\
+P_{\text{output}}&=5.0\times 2.0=10\text{ W}\\
+\eta&=\frac{10}{12}\times 100\%=83\%
+\end{aligned}" />
+
+Carta alir di bawah membandingkan kuasa input dengan kuasa output dan membawa bezanya ke hadapan. Perhatikan langkah terakhir, apabila kuasa yang hilang menjadi tenaga dalam masa sejam.
 
 <Mermaid
   title={<>Kuasa Masuk, Kuasa Keluar, Kuasa Hilang</>}
@@ -13,12 +35,34 @@ Kuasa input: <InlineMath math="240 \times 0.050 = 12" /> W. Kuasa output: <Inlin
   `}
 />
 
-Nisbah lilitan mengikut voltan: <InlineMath math="240 : 5.0 = 48 : 1" />, lebih banyak lilitan pada primer bagi transformer injak turun. <InlineMath math="2.0" /> W yang hilang sebagai haba, selama <InlineMath math="3600" /> s, ialah <InlineMath math="7200" /> J, atau <InlineMath math="7.2" /> kJ.
+Transformer kehilangan **<InlineMath math="2.0\text{ W}" /> semasa mengecas**, dan kehilangan itu berulang setiap saat telefon dicas.
 
-**Haba dalam sekunder**: gegelung sekunder membawa keseluruhan <InlineMath math="2.0" /> A, jadi ia menukar <InlineMath math="I^2 R = 2.0^2 \times 0.30 = 1.2" /> W kepada haba, lebih daripada separuh <InlineMath math="2.0" /> W yang hilang. Bakinya hilang dalam gegelung primer dan teras besi.
+## Nisbah lilitan dan tenaga yang dibazirkan
 
-# Mengapa pilihan lain salah
+Lilitan mengikut voltan, jadi transformer injak turun mempunyai **lebih banyak lilitan pada gegelung primer**. Kuasa yang hilang bertindak selama <InlineMath math="3600\text{ s}" /> dalam satu jam.
 
-- <InlineMath math="100\%" /> menganggap transformer **unggul**, tetapi <InlineMath math="12" /> W masuk dan hanya <InlineMath math="10" /> W keluar.
-- <InlineMath math="1 : 48" /> akan menaikkan voltan, tetapi pengecas ini menurunkannya.
-- <InlineMath math="0.60\text{ W}" /> ialah <InlineMath math="IR" />, voltan merentasi gegelung, bukan kuasa yang ditukarnya kepada haba.
+<BlockMath math="\begin{aligned}
+\frac{N_p}{N_s}&=\frac{V_p}{V_s}=\frac{240}{5.0}=48,\quad N_p:N_s=48:1\\
+E_{\text{hilang}}&=(12-10)\times 3600=7200\text{ J}=7.2\text{ kJ}
+\end{aligned}" />
+
+## Haba dalam gegelung sekunder
+
+Gegelung sekunder membawa **seluruh <InlineMath math="2.0\text{ A}" />** yang dibekalkan kepada telefon, jadi rintangannya menukar kuasa kepada haba.
+
+<BlockMath math="\begin{aligned}
+P_{\text{sekunder}}&=I_s^2R_s=2.0^2\times 0.30\\
+&=1.2\text{ W}
+\end{aligned}" />
+
+Nilai itu lebih daripada separuh <InlineMath math="2.0\text{ W}" /> yang hilang. **Bakinya hilang dalam gegelung primer dan teras besi**.
+
+## Jawapan yang mengabaikan kehilangan atau menukar gegelung
+
+- <InlineMath math="100\%" /> tanpa pembaziran menganggap transformer **unggul**, sedangkan <InlineMath math="12\text{ W}" /> masuk dan hanya <InlineMath math="10\text{ W}" /> keluar.
+- <InlineMath math="1:48" /> meletakkan lebih banyak lilitan pada gegelung sekunder, yang akan menaikkan voltan dan bukan menurunkannya.
+- <InlineMath math="0.60\text{ W}" /> ialah nombor daripada <InlineMath math="IR" />, iaitu voltan merentasi gegelung, bukan kuasa yang ditukarkannya kepada haba.
+
+# Jawapan
+
+Transformer itu **<InlineMath math="83\%" /> cekap dengan nisbah lilitan <InlineMath math="48:1" />, membazirkan <InlineMath math="7.2\text{ kJ}" /> setiap jam pengecasan, dan <InlineMath math="1.2\text{ W}" /> daripada kehilangan itu menjadi haba dalam gegelung sekunder**.

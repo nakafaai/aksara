@@ -11,23 +11,23 @@ const lesson: LessonModule = {
     id: "sistem-koordinasi",
     ms: "koordinasi",
   },
-  sections: ["nerve-hormone"],
+  sections: ["neurones", "reflexes", "hormones"],
   slug: "coordination",
   translations: {
     de: {
-      description: "Erkläre Nervenzellen, Reflexe und Hormone.",
+      description: "Neuronen, Synapsen, Reflexe und Hormondrüsen.",
       title: "Koordination und Reaktion",
     },
     en: {
-      description: "Explain neurones, reflexes and hormones.",
+      description: "Neurones, synapses, reflexes and endocrine glands.",
       title: "Coordination and Response",
     },
     id: {
-      description: "Jelaskan neuron, refleks, dan hormon.",
+      description: "Neuron, sinapsis, refleks, dan kelenjar endokrin.",
       title: "Sistem Koordinasi",
     },
     ms: {
-      description: "Terangkan neuron, refleks dan hormon.",
+      description: "Neuron, sinaps, refleks dan kelenjar endokrin.",
       title: "Koordinasi dan Gerak Balas",
     },
   },

@@ -1,6 +1,22 @@
-# Find the longest unbroken dark period, not the total dark
+# Given
 
-Both plants measure the **length of uninterrupted darkness**. A flash splits the night into two pieces, and only the longer piece counts. Where the flash falls therefore matters as much as whether there is one.
+Plant X flowers only with **an unbroken dark period of at least <InlineMath math="11" /> hours**, and plant Y flowers only when every dark period is shorter than <InlineMath math="11" /> hours. A flash of light of a few minutes breaks a dark period into two.
+
+The treatments are P with <InlineMath math="8" /> hours of dark, Q with <InlineMath math="14" />, R with <InlineMath math="14" /> broken by a flash after <InlineMath math="7" />, and S with <InlineMath math="18" /> broken by a flash after <InlineMath math="4" />.
+
+# Asked
+
+The treatments in which plant X flowers and the treatments in which plant Y flowers.
+
+# Solution
+
+A swimmer who must hold their breath for a full minute fails the test if they surface even once, so **only the longest unbroken stretch counts**. These plants time darkness in the same way.
+
+> A flash splits the night into two pieces and only the longer piece counts, so where the flash falls matters as much as whether there is one.
+
+## The longest unbroken dark period
+
+Splitting each night at its flash gives **the longest piece of darkness** in each treatment:
 
 | Treatment | Dark pieces (hours) | Longest piece | X flowers? | Y flowers? |
 | --- | --- | --- | --- | --- |
@@ -8,6 +24,8 @@ Both plants measure the **length of uninterrupted darkness**. A flash splits the
 | Q | <InlineMath math="14" /> | <InlineMath math="14" /> | yes | no |
 | R | <InlineMath math="7+7" /> | <InlineMath math="7" /> | no | yes |
 | S | <InlineMath math="4+14" /> | <InlineMath math="14" /> | yes | no |
+
+The chart below shows the longest unbroken dark period in each treatment. Compare each bar with the <InlineMath math="11" /> hours that X needs.
 
 <Chart
   title={<>Longest Unbroken Dark Period in Each Treatment</>}
@@ -20,10 +38,14 @@ Both plants measure the **length of uninterrupted darkness**. A flash splits the
   description={<>The longest unbroken dark period is <InlineMath math="8" /> hours in P, <InlineMath math="14" /> in Q, <InlineMath math="7" /> in R and <InlineMath math="14" /> in S. Only Q and S reach the <InlineMath math="11" /> hours plant X needs.</>}
 />
 
-In S, the flash comes early, so <InlineMath math="14" /> unbroken hours of dark still follow it. X flowers in Q and S, and Y flowers in P and R.
+**In S the flash comes early**, so <InlineMath math="14" /> unbroken hours of dark still follow it, while the flash in R leaves no piece longer than <InlineMath math="7" /> hours.
 
-# Why the other options are wrong
+## Options that misjudge the flash
 
-- X in Q only treats **every flash as a night break**, missing that S still has <InlineMath math="14" /> unbroken hours after its flash.
-- X in Q, R and S counts **total dark**, <InlineMath math="14" /> hours in R, ignoring the flash that splits it into <InlineMath math="7+7" />.
-- X in P and R swaps the two plants, giving X the **short nights that Y needs**.
+- X in Q only treats **every flash as a night break**, missing the <InlineMath math="14" /> unbroken hours after the flash in S.
+- X in Q, R and S counts total dark in R and ignores the flash that splits it into two pieces of <InlineMath math="7" /> hours.
+- X in P and R swaps the two plants and gives X the short nights that Y needs.
+
+# Answer
+
+Plant X flowers **in Q and S, and plant Y flowers in P and R**.

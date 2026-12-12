@@ -1,6 +1,28 @@
-# Rebuild the resistance, add the internal resistance, then find the power
+# Given
 
-Resistance is proportional to length, so each quarter is <InlineMath math="2.0\,\Omega" />. Each pair in series is <InlineMath math="4.0\,\Omega" />, and two equal <InlineMath math="4.0\,\Omega" /> branches **in parallel** give <InlineMath math="2.0\,\Omega" />.
+A uniform <InlineMath math="8.0\,\Omega" /> wire is cut into **four pieces of equal length**. Two pieces are joined end to end, the other two likewise, and the **two pairs are connected side by side** across a cell. The cell has an e.m.f. of <InlineMath math="6.0\text{ V}" /> and an **internal resistance of <InlineMath math="1.0\,\Omega" />**.
+
+# Asked
+
+The current from the cell and the power dissipated in the wire network, before and after one of the four pieces breaks.
+
+# Solution
+
+Think of the cell as a pump with a narrow pipe built into it. However the wires outside are arranged, the water must also squeeze **through the pump's own pipe**, the internal resistance. A broken piece closes one of the two outside routes, so less water flows overall.
+
+> Resistance is proportional to length, so a quarter of the wire has a quarter of the resistance. The current from a cell is the e.m.f. divided by the external and internal resistances together.
+
+## Resistance of the network
+
+Each quarter has <InlineMath math="2.0\,\Omega" />. Each pair in series has <InlineMath math="4.0\,\Omega" />, and two **equal branches in parallel** halve that.
+
+<BlockMath math="\begin{aligned}
+R_{\text{piece}}&=\frac{8.0}{4}=2.0\,\Omega\\
+R_{\text{pair}}&=2.0+2.0=4.0\,\Omega\\
+R_{\text{network}}&=\frac{4.0\times 4.0}{4.0+4.0}=2.0\,\Omega
+\end{aligned}" />
+
+The flowchart below rebuilds the network step by step and ends at the power. Look at where the internal resistance joins the network.
 
 <Mermaid
   title={<>From the Cut Wire to the Power</>}
@@ -14,12 +36,36 @@ Resistance is proportional to length, so each quarter is <InlineMath math="2.0\,
   `}
 />
 
-Current: <InlineMath math="I = 6.0 \div (2.0 + 1.0) = 2.0" /> A. Power in the network: <InlineMath math="I^2 R = 2.0^2 \times 2.0 = 8.0" /> W. The other <InlineMath math="4.0" /> W is wasted inside the cell.
+The network has <InlineMath math="2.0\,\Omega" />, and the cell adds its **own <InlineMath math="1.0\,\Omega" />** in series.
 
-**A broken piece**: the pair with the broken piece carries nothing, so the network is a single <InlineMath math="4.0\,\Omega" /> branch. Then <InlineMath math="I = 6.0 \div (4.0 + 1.0) = 1.2" /> A and the network takes <InlineMath math="1.2^2 \times 4.0 = 5.8" /> W. A break raises the resistance, so the current and the power both fall.
+## Current and power before the break
 
-# Why the other options are wrong
+Divide the e.m.f. by the total resistance, then use <InlineMath math="I^2R" /> with the **resistance of the network only**.
 
-- <InlineMath math="1.5\text{ A}" /> after the break forgets the cell's **internal resistance**, which still takes its share of the e.m.f.
-- <InlineMath math="3.0\text{ A}" /> forgets the internal resistance from the start.
-- <InlineMath math="12\text{ W}" /> and <InlineMath math="7.2\text{ W}" /> are the total power from the e.m.f., <InlineMath math="EI" />, which includes the loss inside the cell.
+<BlockMath math="\begin{aligned}
+I&=\frac{E}{R+r}=\frac{6.0}{2.0+1.0}=2.0\text{ A}\\
+P&=I^2R=2.0^2\times 2.0=8.0\text{ W}
+\end{aligned}" />
+
+The cell delivers <InlineMath math="12\text{ W}" /> in all, and the **other <InlineMath math="4.0\text{ W}" /> is lost inside the cell**.
+
+## Current and power after the break
+
+The pair with the broken piece now carries no current, so the network is a **single <InlineMath math="4.0\,\Omega" /> branch**.
+
+<BlockMath math="\begin{aligned}
+I&=\frac{6.0}{4.0+1.0}=1.2\text{ A}\\
+P&=1.2^2\times 4.0=5.76\text{ W}\approx 5.8\text{ W}
+\end{aligned}" />
+
+The break raises the resistance of the network, so the **current and the power both fall**.
+
+## Answers that drop the internal resistance or count it in
+
+- <InlineMath math="1.5\text{ A}" /> with <InlineMath math="9.0\text{ W}" /> after the break forgets the **internal resistance**, which still takes its share of the e.m.f.
+- <InlineMath math="3.0\text{ A}" /> with <InlineMath math="18\text{ W}" /> leaves out the internal resistance from the start.
+- <InlineMath math="12\text{ W}" /> and then <InlineMath math="7.2\text{ W}" /> are the total power <InlineMath math="EI" />, which includes the loss inside the cell.
+
+# Answer
+
+The cell supplies **<InlineMath math="2.0\text{ A}" /> with <InlineMath math="8.0\text{ W}" /> in the network, and after the break <InlineMath math="1.2\text{ A}" /> with <InlineMath math="5.8\text{ W}" />**.

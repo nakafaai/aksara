@@ -1,14 +1,68 @@
-# Die Steigung im Log-Diagramm ist der Exponent
+# Gegeben
 
-Logarithmieren von <InlineMath math="t=kd^{\,n}" /> ergibt <InlineMath math="\lg t=\lg k+n\lg d" />, eine Gerade, deren **Steigung der Exponent <InlineMath math="n" /> ist**. Die Endpunkte liefern <InlineMath math="(1{,}000-2{,}505)\div(0{,}903-0{,}301)=-2{,}50" />. Teilst du andersherum, <InlineMath math="\Delta\lg d\div\Delta\lg t" />, kommt <InlineMath math="-0{,}40" /> heraus, und damit landet die Zeit für das <InlineMath math="5{,}0\text{ mm}" />-Loch bei etwa <InlineMath math="220\text{ s}" />.
+Die Leerlaufzeit folgt der Regel unten, wobei <InlineMath math="k" /> und <InlineMath math="n" /> Konstanten sind.
 
-# Auf das weitere Loch hochrechnen
+<BlockMath math="t=kd^{\,n}" />
 
-Der erste Punkt ist das <InlineMath math="2{,}0\text{ mm}" />-Loch, <InlineMath math="10^{2{,}505}=320\text{ s}" />. Ein <InlineMath math="5{,}0\text{ mm}" />-Loch ist <InlineMath math="2{,}5" />-mal so breit, also ist seine Zeit <InlineMath math="320" /> geteilt durch <InlineMath math="2{,}5^{2{,}5}=9{,}88" />, **rund <InlineMath math="32\text{ s}" />**.
+Der Graph von lg <InlineMath math="(t/\text{s})" /> gegen lg <InlineMath math="(d/\text{mm})" /> ist **eine Gerade** durch diese drei Punkte.
 
-# Zwei kleine Löcher gegen ein großes
+| lg (d/mm) | <InlineMath math="0{,}301" /> | <InlineMath math="0{,}602" /> | <InlineMath math="0{,}903" /> |
+| --- | --- | --- | --- |
+| lg (t/s) | <InlineMath math="2{,}505" /> | <InlineMath math="1{,}753" /> | <InlineMath math="1{,}000" /> |
 
-Bei zwei <InlineMath math="4{,}0\text{ mm}" />-Löchern **addieren sich die Durchflüsse, nicht die Zeiten**. Jedes Loch allein braucht <InlineMath math="56{,}6\text{ s}" />, zusammen rieselt der Sand doppelt so schnell und der Trichter ist nach <InlineMath math="28{,}3\text{ s}" /> leer. Ein einzelnes Loch schafft das nur mit der halben Zeit, also muss sein Durchmesser um den Faktor <InlineMath math="2^{1/2{,}5}=1{,}32" /> wachsen, auf <InlineMath math="5{,}3\text{ mm}" />.
+Der Trichter fasst <InlineMath math="0{,}40\text{ kg}" /> Sand, und bei zwei Löchern **lässt jedes Loch Sand mit seinem eigenen Einzelloch-Durchfluss durch**.
+
+# Gesucht
+
+Der Exponent <InlineMath math="n" />, die Leerlaufzeit durch ein Loch von <InlineMath math="5{,}0\text{ mm}" />, der Durchmesser eines Lochs, das zwei Löcher von <InlineMath math="4{,}0\text{ mm}" /> ersetzt, und der Massendurchfluss durch dieses Loch.
+
+# Lösung
+
+Öffnet im vollen Laden eine zweite Kasse, ist die Schlange in der halben Zeit weg. Jede Kasse arbeitet in ihrem eigenen Tempo, also **addieren sich die Durchsätze**, die Zeiten aber nicht. Zwei Löcher im Trichter verhalten sich genauso.
+
+> Logarithmieren macht aus einem Potenzgesetz eine Gerade, deren Steigung der Exponent ist, also lies die Steigung als Änderung von lg t pro Änderung von lg d.
+
+## Die Steigung liefert den Exponenten
+
+Logarithmieren beider Seiten macht aus der Regel eine Gerade in lg <InlineMath math="t" /> und lg <InlineMath math="d" />.
+
+<BlockMath math="\lg t=\lg k+n\lg d" />
+
+Ihre **Steigung ist der Exponent <InlineMath math="n" />**, also nimm die beiden Endpunkte der Geraden.
+
+<BlockMath math="\begin{aligned}
+n&=\frac{1{,}000-2{,}505}{0{,}903-0{,}301}\\
+&=\frac{-1{,}505}{0{,}602}=-2{,}50
+\end{aligned}" />
+
+## Zeit durch das weitere Loch
+
+Der erste Punkt, lg <InlineMath math="d=0{,}301" />, ist das **Loch mit <InlineMath math="2{,}0\text{ mm}" />**. Ein Loch mit <InlineMath math="5{,}0\text{ mm}" /> ist <InlineMath math="2{,}5" />-mal so breit, und die Zeit ändert sich mit dem Durchmesser hoch <InlineMath math="-2{,}5" />.
+
+<BlockMath math="\begin{aligned}
+t_{2{,}0}&=10^{2{,}505}=320\text{ s}\\
+t_{5{,}0}&=320\times2{,}5^{-2{,}5}=\frac{320}{9{,}88}\\
+&=32{,}4\text{ s}\approx32\text{ s}
+\end{aligned}" />
+
+## Zwei kleine Löcher gegen ein großes
+
+Bei zwei Löchern mit <InlineMath math="4{,}0\text{ mm}" /> **addieren sich die Durchflüsse, nicht die Zeiten**. Ein solches Loch allein liegt bei lg <InlineMath math="t=1{,}753" />, und zwei davon lassen den Sand doppelt so schnell durch.
+
+<BlockMath math="\begin{aligned}
+t_{4{,}0}&=10^{1{,}753}=56{,}6\text{ s}\\
+t_{\text{zwei Löcher}}&=\tfrac12(56{,}6)=28{,}3\text{ s}
+\end{aligned}" />
+
+Ein einzelnes Loch muss die Zeit eines Lochs mit <InlineMath math="4{,}0\text{ mm}" /> halbieren, also muss sich sein Durchmesser hoch <InlineMath math="2{,}5" /> verdoppeln.
+
+<BlockMath math="\begin{aligned}
+\left(\frac{d}{4{,}0}\right)^{2{,}5}&=2\\
+d&=4{,}0\times2^{1/2{,}5}=4{,}0\times1{,}320\\
+&=5{,}28\text{ mm}\approx5{,}3\text{ mm}
+\end{aligned}" />
+
+Das Diagramm unten vergleicht die Leerlaufzeiten von vier Lochanordnungen. Achte auf die beiden gleich hohen Balken.
 
 <Chart
   title={<>Zeit zum Leeren des Trichters für jede Lochanordnung</>}
@@ -21,15 +75,23 @@ Bei zwei <InlineMath math="4{,}0\text{ mm}" />-Löchern **addieren sich die Durc
   valueLabel="Zeit (s)"
 />
 
-Wer stattdessen die Fläche verdoppelt, Faktor <InlineMath math="\sqrt2" /> auf <InlineMath math="5{,}7\text{ mm}" />, nimmt an, dass der Durchfluss mit der Fläche wächst. Das Diagramm zeigt aber, dass die Zeit mit <InlineMath math="d^{2{,}5}" /> fällt, schneller als mit <InlineMath math="d^{2}" />, also reicht ein kleinerer Schritt im Durchmesser.
+Zwei Löcher mit <InlineMath math="4{,}0\text{ mm}" /> und ein Loch mit <InlineMath math="5{,}3\text{ mm}" /> ergeben gleich hohe Balken, **je <InlineMath math="28{,}3\text{ s}" />**, während ein Loch mit <InlineMath math="5{,}0\text{ mm}" /> noch etwas länger braucht.
 
-# Wie schnell der Sand hindurchrieselt
+## Der Massendurchfluss durch dieses Loch
 
-Durch dieses Loch laufen <InlineMath math="0{,}40\text{ kg}" /> in <InlineMath math="28{,}3\text{ s}" />, **doppelt so viel pro Sekunde wie durch ein kleines Loch**.
+Dieses Loch lässt die ganzen <InlineMath math="0{,}40\text{ kg}" /> in <InlineMath math="28{,}3\text{ s}" /> durch, **doppelt so viel pro Sekunde wie ein kleines Loch**.
 
 <BlockMath math="\begin{aligned}
-n&=\frac{1{,}000-2{,}505}{0{,}903-0{,}301}=-2{,}50,\qquad t_{5{,}0}=320\times2{,}5^{-2{,}5}=32\text{ s}\\
-t_{2\times4{,}0}&=\tfrac12\times56{,}6=28{,}3\text{ s},\quad d=4{,}0\times2^{1/2{,}5}=5{,}3\text{ mm},\quad \frac{0{,}40\text{ kg}}{28{,}3\text{ s}}=14\text{ g s}^{-1}
+\text{Durchfluss}&=\frac{0{,}40\text{ kg}}{28{,}3\text{ s}}=0{,}0141\text{ kg s}^{-1}\\
+&\approx14\text{ g s}^{-1}
 \end{aligned}" />
 
-Die <InlineMath math="7{,}1\text{ g s}^{-1}" /> sind nur der Durchfluss eines der beiden kleinen Löcher.
+## Antworten mit gekippter Steigung oder doppelter Fläche
+
+- <InlineMath math="n=-0{,}40" /> mit <InlineMath math="220\text{ s}" />, <InlineMath math="23\text{ mm}" /> und <InlineMath math="3{,}3\text{ g s}^{-1}" /> **teilt die Änderung von lg d durch die von lg t**, und jeder spätere Wert erbt diesen Fehler.
+- <InlineMath math="5{,}7\text{ mm}" /> verdoppelt die Lochfläche, als wüchse der Durchfluss mit der Fläche, obwohl das Diagramm zeigt, dass die Zeit schneller fällt, mit dem Durchmesser hoch <InlineMath math="2{,}5" />.
+- <InlineMath math="7{,}1\text{ g s}^{-1}" /> ist nur der Durchfluss eines der beiden Löcher mit <InlineMath math="4{,}0\text{ mm}" />, nicht der des einzelnen Lochs, das beide ersetzt.
+
+# Antwort
+
+Der Graph liefert **<InlineMath math="n=-2{,}5" /> und <InlineMath math="32\text{ s}" /> durch ein Loch mit <InlineMath math="5{,}0\text{ mm}" />**, und zwei Löcher mit <InlineMath math="4{,}0\text{ mm}" /> ersetzt **ein Loch mit <InlineMath math="5{,}3\text{ mm}" />, das <InlineMath math="14\text{ g s}^{-1}" /> durchlässt**.

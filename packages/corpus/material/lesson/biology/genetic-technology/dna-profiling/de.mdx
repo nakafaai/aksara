@@ -1,0 +1,194 @@
+export const metadata = {
+  title: "PCR und genetischer Fingerabdruck",
+  description:
+    "Vervielfältige Erbgut aus einer winzigen Spur mit der PCR, trenne Fragmente im Gel nach Länge, vergleiche Tatortspuren mit Verdächtigen und entdecke weitere Anwendungen.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Gentechnik",
+};
+
+## Warum jedes Profil anders ist
+
+Ein Blutstropfen am Tatort, ein Haar auf einer Jacke oder ein Wangenabstrich eines Elternteils lässt sich jeweils **einem Menschen** zuordnen. Das Verfahren heißt genetischer Fingerabdruck und beruht auf einer einfachen Tatsache über menschliche DNA.
+
+Etwa <InlineMath math="99{,}9\,\%" /> der DNA sind bei allen Menschen gleich, deshalb prüft der **genetische Fingerabdruck** kurze Wiederholungsbereiche mit persönlicher Länge. Nur eineiige Zwillinge teilen exakt dasselbe Muster, das Labore über ein feines Gel auftrennen.
+
+Die Werkzeuge, mit denen Gene für Medizin und Landwirtschaft geschnitten, verbunden und kopiert werden, stehen bei [Gentechnik und Biotechnologie](/de/faecher/biologie/gentechnik/gentechnik-und-biotechnologie).
+
+## DNA kopieren mit der PCR
+
+Ein einzelnes Haar oder ein Blutstropfen enthält viel zu wenig DNA für einen Test. Stell dir die **Polymerase-Kettenreaktion (PCR)** wie einen molekularen Kopierer vor, der aus einer blassen Seite in wenigen Stunden Millionen klarer Kopien macht.
+
+Jeder PCR-Zyklus durchläuft drei Temperaturen. Bei etwa <InlineMath math="95^\circ\text{C}" /> trennen sich die beiden Stränge. Beim Abkühlen setzen sich kurze Primer an den Startpunkt. Bei etwa <InlineMath math="72^\circ\text{C}" /> baut eine hitzestabile DNA-Polymerase an jedem alten Strang einen neuen. Zieh unten den Regler für eine Kopierrunde.
+
+<DnaHelixLab
+  title={<>Ein PCR-Zyklus kopiert beide Stränge</>}
+  description={
+    <>
+      Ein Abschnitt von <InlineMath math="20" /> Basenpaaren öffnet sich von
+      einem Ende aus, und neue Nukleotide paaren sich mit jedem alten Strang:
+      A mit T und C mit G.
+    </>
+  }
+  sequence="GATTACACGTGCATGCAATG"
+  copy
+  labels={{
+    copy: "Kopieren",
+    copied: <>Kopierte Basenpaare</>,
+    length: <>Basenpaare</>,
+    span: <>Länge</>,
+    turns: <>Windungen</>,
+    viewLabel: "Eine DNA-Doppelhelix, die Strang für Strang kopiert wird",
+  }}
+/>
+
+Da sich A mit T und C mit G paart, entstehen aus einer Doppelhelix in jedem Zyklus zwei gleiche Kopien. Falle nicht auf lineares Addieren herein: Die PCR **verdoppelt den gesamten Bestand** und erzeugt aus einer Startkopie nach <InlineMath math="n" /> Zyklen genau <InlineMath math="2^n" /> Kopien.
+
+<FunctionChart
+  a={2}
+  p={1}
+  mode="discrete"
+  n={11}
+  title={<>Kopien eines DNA-Abschnitts nach jedem PCR-Zyklus</>}
+  description={
+    <>
+      Das Modell <InlineMath math="f(x) = 1 \cdot 2^x" />, wobei{" "}
+      <InlineMath math="x" /> die Zahl der Zyklen ist. Nach{" "}
+      <InlineMath math="10" /> Zyklen ist aus einer Kopie{" "}
+      <InlineMath math="1{.}024" /> geworden.
+    </>
+  }
+/>
+
+Wer pro Runde nur <InlineMath math="2" /> addiert, landet nach zehn Zyklen bei <InlineMath math="21" /> statt bei <InlineMath math="1{.}024" />. Beginnt ein Abstrich mit <InlineMath math="10" /> Kopien und läuft <InlineMath math="25" /> Zyklen, ergibt sich:
+
+<MathContainer>
+<BlockMath math="N = 10 \cdot 2^{25} = 10 \cdot 33{.}554{.}432 = 335{.}544{.}320 \approx 3{,}4 \cdot 10^8" />
+<BlockMath math="2^{25} = 2^5 \cdot 2^{10} \cdot 2^{10} \approx 32 \cdot 10^6" />
+</MathContainer>
+
+Mal <InlineMath math="10" /> bestätigt diese Schätzung rund <InlineMath math="3{,}2 \cdot 10^8" />, dicht am exakten Wert. Um aus einer Kopie über eine Million zu machen, braucht es <InlineMath math="20" /> Zyklen, denn <InlineMath math="2^{19} = 524{.}288" /> bleibt darunter und <InlineMath math="2^{20} = 1{.}048{.}576" /> überschreitet die Million.
+
+## DNA im Gel vergleichen
+
+Hat die PCR die Wiederholungsbereiche kopiert, trennt ein Gel die Fragmente nach Länge. **Übereinstimmende Bandenmuster** zeigen dann, von wem die DNA einer Probe stammt, denn die Wiederholungen jedes Menschen ergeben Fragmente eigener Länge.
+
+### Länge und Laufstrecke
+
+Stell dir ein dichtes Netz aus Lianen vor. Kleine Läufer schlüpfen flink durch enge Lücken, während große Riesen hängen bleiben und langsam vorankommen. Im elektrischen Feld wandert negativ geladene DNA zum Pluspol, und **kürzere Stücke wandern weiter** als lange.
+
+In unserem Gelmodell hängt die Laufstrecke <InlineMath math="d" /> in Zentimetern von der Länge <InlineMath math="L" /> in Basenpaaren und der Laufzeit <InlineMath math="h" /> in Stunden logarithmisch ab:
+
+<BlockMath math="d = h(7 - 2\log L)" />
+
+Schiebe unten die Fragmentlänge <InlineMath math="L" /> und verfolge, wie die Laufstrecke bei größeren DNA-Stücken stetig schrumpft.
+
+<MathVisual
+  title={<>Wie die Fragmentlänge die Laufstrecke steuert</>}
+  description={
+    <>
+      Laufstrecke <InlineMath math="7 - 2\log L" /> in cm nach{" "}
+      <InlineMath math="1" /> Stunde für Stücke von <InlineMath math="100" />{" "}
+      bis <InlineMath math="600" /> Basenpaaren.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 80, max: 620 }, y: { min: 0, max: 3.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "b", min: 100, max: 600, value: 250, step: 50, label: "b" },
+    ],
+    objects: [
+      { id: "gel-curve", kind: "function", appearance: "primary", formula: "7 - 2 log(x)", domain: { min: 100, max: 600 } },
+      { id: "frag-dot", kind: "marker", x: "b", y: "7 - 2 log(b)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "one-hour", formula: "7 - 2 log(b)" },
+      { key: "two-hour", formula: "2(7 - 2 log(b))" },
+    ],
+  }}
+  labels={{
+    b: <>Fragmentlänge <InlineMath math="L" /> (bp)</>,
+    "one-hour": <>Strecke nach <InlineMath math="1" /> h (cm)</>,
+    "two-hour": <>Strecke nach <InlineMath math="2" /> h (cm)</>,
+  }}
+/>
+
+Vergleiche nach <InlineMath math="1" /> Stunde ein Stück mit <InlineMath math="250" /> Basenpaaren und ein doppelt so langes Stück mit <InlineMath math="500" /> Basenpaaren:
+
+<MathContainer>
+<BlockMath math="d_{250} = 7 - 2\log 250 = 2{,}204\text{ cm}" />
+<BlockMath math="d_{500} = 7 - 2\log 500 = 1{,}602\text{ cm}" />
+<BlockMath math="d_{250} - d_{500} = 2\log 2 = 0{,}602\text{ cm}" />
+</MathContainer>
+
+Die kürzere Bande mit <InlineMath math="250" /> Basenpaaren wandert rund <InlineMath math="0{,}60\text{ cm}" /> weiter nach unten, denn **das kleinste Stück liegt immer am weitesten von der Tasche entfernt**.
+
+### Spuren im Gel prüfen
+
+Wende dieselbe Trennung jetzt auf drei Spuren nebeneinander an: Tatortprobe (<InlineMath math="150" /> und <InlineMath math="320" /> Basenpaare), Verdächtiger P (<InlineMath math="150" /> und <InlineMath math="320" />) und Verdächtiger Q (<InlineMath math="210" /> und <InlineMath math="400" />). Verändere unten die Laufzeit <InlineMath math="h" /> und beobachte, welche Banden stets auf derselben Höhe bleiben.
+
+<MathVisual
+  title={<>Ein Gel trennt DNA-Stücke nach ihrer Länge</>}
+  description={
+    <>
+      Drei Spuren: DNA vom Tatort und von zwei Verdächtigen. Jede Bande wandert{" "}
+      <InlineMath math="d = h(7 - 2\log L)" /> cm nach unten, also wandert die
+      Bande mit <InlineMath math="150" /> Basenpaaren am weitesten.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 4 }, y: { min: -6, max: 1 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "h", min: 0.5, max: 2, value: 1.5, step: 0.1, label: "h" },
+    ],
+    objects: [
+      { id: "well-scene", kind: "segment", appearance: "reference", from: { x: 0.6, y: 0 }, to: { x: 1.4, y: 0 } },
+      { id: "well-p", kind: "segment", appearance: "reference", from: { x: 1.6, y: 0 }, to: { x: 2.4, y: 0 } },
+      { id: "well-q", kind: "segment", appearance: "reference", from: { x: 2.6, y: 0 }, to: { x: 3.4, y: 0 } },
+      { id: "scene-150", kind: "path", appearance: "primary", points: [{ x: "0.6", y: "-h(7 - 2 log(150))" }, { x: "1.4", y: "-h(7 - 2 log(150))" }] },
+      { id: "scene-320", kind: "path", appearance: "primary", points: [{ x: "0.6", y: "-h(7 - 2 log(320))" }, { x: "1.4", y: "-h(7 - 2 log(320))" }] },
+      { id: "p-150", kind: "path", appearance: "secondary", points: [{ x: "1.6", y: "-h(7 - 2 log(150))" }, { x: "2.4", y: "-h(7 - 2 log(150))" }] },
+      { id: "p-320", kind: "path", appearance: "secondary", points: [{ x: "1.6", y: "-h(7 - 2 log(320))" }, { x: "2.4", y: "-h(7 - 2 log(320))" }] },
+      { id: "q-210", kind: "path", appearance: "warning", points: [{ x: "2.6", y: "-h(7 - 2 log(210))" }, { x: "3.4", y: "-h(7 - 2 log(210))" }] },
+      { id: "q-400", kind: "path", appearance: "warning", points: [{ x: "2.6", y: "-h(7 - 2 log(400))" }, { x: "3.4", y: "-h(7 - 2 log(400))" }] },
+    ],
+    labels: [
+      { key: "scene", objectId: "well-scene", at: { x: 1, y: 0 }, placement: "above" },
+      { key: "suspect-p", objectId: "well-p", at: { x: 2, y: 0 }, placement: "above" },
+      { key: "suspect-q", objectId: "well-q", at: { x: 3, y: 0 }, placement: "above" },
+    ],
+    readouts: [
+      { key: "short", formula: "h(7 - 2 log(150))" },
+      { key: "long", formula: "h(7 - 2 log(400))" },
+    ],
+  }}
+  labels={{
+    h: <>Laufzeit <InlineMath math="h" /> (h)</>,
+    scene: <>Tatort</>,
+    "suspect-p": <>Verdächtiger P</>,
+    "suspect-q": <>Verdächtiger Q</>,
+    short: <><InlineMath math="150" /> bp Strecke (cm)</>,
+    long: <><InlineMath math="400" /> bp Strecke (cm)</>,
+  }}
+/>
+
+Prüf die genauen Positionen nach <InlineMath math="1{,}5" /> Stunden:
+
+<MathContainer>
+<BlockMath math="d_{150} = 1{,}5(7 - 2\log 150) = 3{,}97\text{ cm}, \qquad d_{320} = 1{,}5(7 - 2\log 320) = 2{,}98\text{ cm}" />
+<BlockMath math="d_{210} = 3{,}53\text{ cm}, \qquad d_{400} = 2{,}69\text{ cm}" />
+</MathContainer>
+
+Die Banden von Verdächtigem P liegen bei <InlineMath math="3{,}97\text{ cm}" /> und <InlineMath math="2{,}98\text{ cm}" />, genau deckungsgleich mit der Tatortprobe, sodass **Verdächtiger P passt** und Q ausgeschlossen bleibt. Echte Labore vergleichen viele Wiederholungsbereiche zugleich, damit Zufallstreffer praktisch ausgeschlossen sind.
+
+## Weitere Einsatzgebiete
+
+Ein DNA-Profil beantwortet mehr als Kriminalfälle. Es klärt, **wer die leiblichen Eltern eines Kindes sind**, identifiziert Opfer von Katastrophen durch Vergleich mit der DNA von Verwandten und entlastet zu Unrecht Verurteilte, wenn alte Spuren neu getestet werden.
+
+Weil ein Profil auch Verwandtschaft verrät, müssen Labore es sicher speichern und dürfen es nur mit Einwilligung oder richterlicher Anordnung nutzen.
+
+> Eine DNA-Übereinstimmung zeigt nur, dass zwei Proben von derselben Person stammen könnten. Sie zeigt nicht, wie oder wann die DNA dorthin kam, deshalb braucht es weitere Beweise.

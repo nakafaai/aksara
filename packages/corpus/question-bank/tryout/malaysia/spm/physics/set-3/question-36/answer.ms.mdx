@@ -1,6 +1,20 @@
-# Perintang hanya mengambil baki yang ditinggalkan LED, pada arus yang sama
+# Diberi
 
-Perintang mempunyai <InlineMath math="9.0 - 2.0 = 7.0" /> V merentasinya dan membawa <InlineMath math="0.020" /> A, jadi <InlineMath math="R = 7.0 \div 0.020 = 350\,\Omega" />. Ia melesapkan <InlineMath math="P = 7.0 \times 0.020 = 0.14" /> W. Arus ditetapkan oleh LED, jadi **baki voltan** menentukan perintang.
+Setiap LED merah memerlukan **<InlineMath math="2.0\text{ V}" /> merentasinya dan arus <InlineMath math="20\text{ mA}" />**. Tiga LED disambung bersiri dengan satu perintang kepada bateri <InlineMath math="9.0\text{ V}" /> yang mempunyai **rintangan dalam <InlineMath math="5.0\,\Omega" />**. Kemudian d.g.e. bateri turun kepada <InlineMath math="8.0\text{ V}" />, sementara setiap LED masih mengambil <InlineMath math="2.0\text{ V}" />.
+
+# Ditanya
+
+Rintangan perintang yang memberi tepat <InlineMath math="20\text{ mA}" /> kepada tiga LED, dan arus melalui LED selepas d.g.e. turun kepada <InlineMath math="8.0\text{ V}" />.
+
+# Penyelesaian
+
+Anggap voltan bateri sebagai bajet. Setiap LED mengambil **bahagian tetapnya sendiri**, seperti sewa yang tidak pernah berubah, dan hanya baki yang membayar untuk menolak arus melalui rintangan. Apabila bajet mengecil, sewa kekal sama, jadi baki mengecil jauh lebih cepat.
+
+> Bagi LED yang disambung bersiri, arus ialah voltan yang tinggal selepas LED dibahagi dengan semua rintangan dalam litar, termasuk rintangan dalam. Oleh itu, penurunan kecil d.g.e. boleh mengurangkan arus dengan banyak.
+
+## Voltan yang tinggal untuk rintangan
+
+Tiga LED bersiri mengambil <InlineMath math="3\times 2.0=6.0\text{ V}" />. Carta di bawah membandingkan pembahagian bekalan <InlineMath math="9.0\text{ V}" /> dengan satu LED dan dengan tiga LED. Perhatikan betapa kecilnya bahagian perintang.
 
 <Chart
   title={<>Bagaimana <InlineMath math="9.0\text{ V}" /> Dibahagikan</>}
@@ -14,12 +28,34 @@ Perintang mempunyai <InlineMath math="9.0 - 2.0 = 7.0" /> V merentasinya dan mem
   description={<>Voltan bateri terbahagi antara LED dan perintang. Arus <InlineMath math="20\text{ mA}" /> yang sama mengalir melalui semuanya, jadi perintang mengambil baki yang ditinggalkan oleh LED.</>}
 />
 
-Tiga LED bersiri mengambil <InlineMath math="6.0" /> V, meninggalkan <InlineMath math="3.0" /> V pada <InlineMath math="0.020" /> A yang sama, jadi perintang mesti <InlineMath math="3.0 \div 0.020 = 150\,\Omega" />.
+Dengan tiga LED hanya <InlineMath math="3.0\text{ V}" /> tinggal untuk rintangan, dan **rintangan dalam mengambil sebahagian daripadanya** kerana bateri itu tidak unggul.
 
-**Rintangan dalam, kemudian bateri yang lemah**: pada <InlineMath math="20" /> mA bateri sendiri kehilangan <InlineMath math="0.020 \times 5.0 = 0.10" /> V, jadi perintang mendapat <InlineMath math="9.0 - 6.0 - 0.10 = 2.9" /> V dan mesti <InlineMath math="2.9 \div 0.020 = 145\,\Omega" />. Pada <InlineMath math="8.0" /> V LED masih mengambil <InlineMath math="6.0" /> V, hanya meninggalkan <InlineMath math="2.0" /> V merentasi <InlineMath math="145 + 5.0 = 150\,\Omega" />: <InlineMath math="I = 2.0 \div 150 = 0.013" /> A. Penurunan kecil d.g.e. menyebabkan penurunan besar arus, kerana LED mengekalkan voltannya.
+## Perintang untuk tepat dua puluh miliampere
 
-# Mengapa pilihan lain salah
+Baki <InlineMath math="3.0\text{ V}" /> mesti memacu <InlineMath math="0.020\text{ A}" /> melalui perintang **dan rintangan dalam bersama-sama**.
 
-- <InlineMath math="150\,\Omega" /> mengabaikan **rintangan dalam**, yang sudah mengambil <InlineMath math="0.10" /> V pada <InlineMath math="20" /> mA.
-- <InlineMath math="18\text{ mA}" /> menskalakan arus dengan d.g.e., tetapi LED mengekalkan <InlineMath math="6.0" /> V, jadi hanya baki <InlineMath math="2.0" /> V yang memacu arus.
+<BlockMath math="\begin{aligned}
+R+r&=\frac{9.0-6.0}{0.020}=150\,\Omega\\
+R&=150-5.0=145\,\Omega
+\end{aligned}" />
+
+## Arus daripada bateri yang lemah
+
+Pada <InlineMath math="8.0\text{ V}" />, LED masih mengambil <InlineMath math="6.0\text{ V}" />, jadi **hanya <InlineMath math="2.0\text{ V}" /> yang tinggal** untuk memacu arus melalui <InlineMath math="150\,\Omega" /> yang sama.
+
+<BlockMath math="\begin{aligned}
+I&=\frac{8.0-6.0}{145+5.0}=\frac{2.0}{150}\\
+&=0.0133\text{ A}\approx 13\text{ mA}
+\end{aligned}" />
+
+D.g.e. turun kira-kira satu persembilan, tetapi arus turun satu pertiga, kerana **LED mengekalkan seluruh <InlineMath math="6.0\text{ V}" />** dan semua kehilangan diambil daripada baki.
+
+## Jawapan yang membuang rintangan dalam atau menskalakan arus
+
+- <InlineMath math="150\,\Omega" /> mengabaikan **rintangan dalam**, yang sudah mengambil <InlineMath math="0.10\text{ V}" /> pada <InlineMath math="20\text{ mA}" />.
+- Kira-kira <InlineMath math="18\text{ mA}" /> menskalakan arus mengikut d.g.e., sedangkan hanya baki <InlineMath math="2.0\text{ V}" /> yang memacu arus.
 - <InlineMath math="155\,\Omega" /> menambah rintangan dalam kepada perintang dan bukan menolaknya.
+
+# Jawapan
+
+LED memerlukan **perintang <InlineMath math="145\,\Omega" />, dan apabila d.g.e. turun kepada <InlineMath math="8.0\text{ V}" /> arus berkurang kepada kira-kira <InlineMath math="13\text{ mA}" />**.

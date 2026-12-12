@@ -1,18 +1,30 @@
-# The corner that the plane cuts off
+# Given
 
-The question asks for the distance from <InlineMath math="H" /> to the plane through <InlineMath math="A" />, <InlineMath math="C" />, and <InlineMath math="F" />. First, see where that plane sits inside the cube.
+Cube <InlineMath math="ABCD.EFGH" /> has edges of <InlineMath math="6\text{ cm}" />, with base <InlineMath math="ABCD" /> and vertical edges <InlineMath math="AE" />, <InlineMath math="BF" />, <InlineMath math="CG" />, and <InlineMath math="DH" />. **The points <InlineMath math="A" />, <InlineMath math="C" />, and <InlineMath math="F" /> are the ends of three face diagonals that form a slanted plane inside the cube**.
+
+# Asked
+
+How far point <InlineMath math="H" /> lies from the plane <InlineMath math="ACF" />.
+
+# Solution
+
+> Once you know which corner a plane cuts off, the space diagonal from that corner gives every distance: the cut corner is one third of the way along, the opposite vertex two thirds.
+
+Start by checking which vertex has <InlineMath math="A" />, <InlineMath math="C" />, and <InlineMath math="F" /> as its three neighbours. **The long diagonal out of that vertex meets <InlineMath math="ACF" /> at a right angle**, so <InlineMath math="H" /> is measured along it.
+
+## The corner that the plane cuts off
 
 The points <InlineMath math="A" />, <InlineMath math="C" />, and <InlineMath math="F" /> are all neighbours of <InlineMath math="B" />, because <InlineMath math="BA" />, <InlineMath math="BC" />, and <InlineMath math="BF" /> are edges of the cube. So the plane <InlineMath math="ACF" /> cuts off the corner <InlineMath math="B" />. The point <InlineMath math="H" /> is **the vertex opposite <InlineMath math="B" />**, since <InlineMath math="BH" /> is a space diagonal:
 
 <BlockMath math="BH=6\sqrt3\text{ cm}" />
 
-# The space diagonal is perpendicular to the plane
+## The space diagonal is perpendicular to the plane
 
 The line <InlineMath math="AC" /> is perpendicular to <InlineMath math="BD" /> because both are diagonals of the square <InlineMath math="ABCD" />, and <InlineMath math="AC" /> is perpendicular to <InlineMath math="DH" /> because <InlineMath math="DH" /> stands straight up from the base. So <InlineMath math="AC" /> is perpendicular to the plane <InlineMath math="BDH" />, including the line <InlineMath math="BH" /> inside it. In the same way, <InlineMath math="AF" /> is perpendicular to <InlineMath math="BE" /> and <InlineMath math="EH" />, so <InlineMath math="AF" /> is perpendicular to <InlineMath math="BH" />.
 
 The line <InlineMath math="BH" /> is perpendicular to two intersecting lines of the plane <InlineMath math="ACF" />, so **<InlineMath math="BH" /> is perpendicular to the plane <InlineMath math="ACF" />**. That means the distances from <InlineMath math="B" /> and from <InlineMath math="H" /> to the plane are both measured along the diagonal <InlineMath math="BH" />.
 
-# The distance from the corner
+## The distance from the corner
 
 Work out the volume of the pyramid <InlineMath math="B.ACF" /> in two ways. With base <InlineMath math="ABC" /> and height <InlineMath math="BF" />, the volume is easy. With base <InlineMath math="ACF" />, the height is the distance <InlineMath math="d_B" /> you want. The triangle <InlineMath math="ACF" /> is equilateral, and its sides are face diagonals of length <InlineMath math="6\sqrt2" />:
 
@@ -24,7 +36,7 @@ d_B&=\frac{3V}{\text{area }ACF}=\frac{108}{18\sqrt3}=\frac{6}{\sqrt3}=2\sqrt3
 
 So the plane <InlineMath math="ACF" /> crosses the diagonal <InlineMath math="BH" /> at <InlineMath math="2\sqrt3" /> from <InlineMath math="B" />, which is **one third of the diagonal**.
 
-# The distance from the opposite vertex
+## The distance from the opposite vertex
 
 The point <InlineMath math="H" /> is at the other end of the diagonal, on the far side of the plane. What's left of the diagonal is:
 
@@ -75,13 +87,24 @@ Slice the cube along the diagonal plane <InlineMath math="BDHF" />. **Plane <Inl
   }}
 />
 
-Check with the pyramid <InlineMath math="H.ACF" />. The solid <InlineMath math="ACFH" /> is the cube minus four corners like <InlineMath math="B.ACF" />, so its volume is <InlineMath math="216-4\cdot36=72" />, and <InlineMath math="\frac{3\cdot72}{18\sqrt3}=\frac{12}{\sqrt3}=4\sqrt3" />. **It matches**.
+Check with the pyramid <InlineMath math="H.ACF" />. The solid <InlineMath math="ACFH" /> is the cube minus four corners like <InlineMath math="B.ACF" />, so its volume and the distance from <InlineMath math="H" /> are:
 
-So the distance from <InlineMath math="H" /> to the plane <InlineMath math="ACF" /> is <InlineMath math="4\sqrt3\text{ cm}" />, which is two thirds of the space diagonal.
+<BlockMath math="\begin{aligned}
+V_{ACFH}&=216-4\cdot36=72 \\
+d_H&=\frac{3\cdot72}{18\sqrt3}=\frac{12}{\sqrt3}=4\sqrt3
+\end{aligned}" />
 
-# Why the other options are wrong
+**It matches**.
+
+## Traps with the distance to a slanted plane
+
+Each other option **picks the wrong corner, the wrong crossing point, or the wrong pyramid height formula**.
 
 - <InlineMath math="2\sqrt3\text{ cm}" /> is the distance from <InlineMath math="B" />, the corner that gets cut off. The one-third rule only works for that corner, **not for <InlineMath math="H" /> on the far side**.
 - <InlineMath math="3\sqrt3\text{ cm}" /> assumes the plane <InlineMath math="ACF" /> goes through the centre of the cube, cutting the diagonal in half. It cuts it at one third.
-- <InlineMath math="6\text{ cm}" /> takes the area of <InlineMath math="ACF" /> as if it were a right triangle, <InlineMath math="\frac12\left(6\sqrt2\right)^2=36" />, and then gets <InlineMath math="\frac{3\cdot72}{36}=6" />. The triangle <InlineMath math="ACF" /> is equilateral.
-- <InlineMath math="\frac43\sqrt3\text{ cm}" /> uses <InlineMath math="\frac{V}{\text{area}}" /> without the <InlineMath math="3" />. From <InlineMath math="V=\frac13\cdot\text{area}\cdot d" />, the height is <InlineMath math="d=\frac{3V}{\text{area}}" />.
+- <InlineMath math="6\text{ cm}" /> takes the area of <InlineMath math="ACF" /> as if it were a right triangle, <InlineMath math="\frac12\left(6\sqrt2\right)^2" /> or <InlineMath math="36" />, and then divides <InlineMath math="3\cdot72" /> by <InlineMath math="36" /> to get <InlineMath math="6" />. But the triangle <InlineMath math="ACF" /> is equilateral.
+- <InlineMath math="\frac43\sqrt3\text{ cm}" /> divides the volume by the base area without multiplying by <InlineMath math="3" />. The pyramid volume formula has the factor <InlineMath math="\frac13" />, so the height is three times the volume divided by the base area.
+
+# Answer
+
+**The distance from point <InlineMath math="H" /> to the plane <InlineMath math="ACF" /> is <InlineMath math="4\sqrt3\text{ cm}" />**, which is two thirds of the space diagonal <InlineMath math="BH" />.

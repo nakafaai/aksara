@@ -1,6 +1,36 @@
-# Von der Seite des Kerns zurück zum Faserende rechnen
+# Gegeben
 
-An der Grenze Kern-Mantel ist <InlineMath math="\sin c = 1{,}40 \div 1{,}50 = 0{,}933" />, also <InlineMath math="c = 69^\circ" />. Das zweite Medium ist hier der Mantel, **nicht Luft**.
+Der Glaskern hat die Brechzahl <InlineMath math="1{,}50" /> und ist **von einem Mantel umgeben** mit der Brechzahl <InlineMath math="1{,}40" />. Licht tritt **aus Luft in das flache Faserende** ein, und die Aufgabe gibt den Grenzwinkel an der Grenzfläche als Verhältnis der beiden Brechzahlen an.
+
+# Gesucht
+
+Der Grenzwinkel an der Grenzfläche zwischen Kern und Mantel und der größte Einfallswinkel am Faserende, bei dem das Licht im Kern noch totalreflektiert wird.
+
+# Lösung
+
+Denk ans Steinehüpfen auf einem Teich. Der flache Stein springt nur, wenn er **flach und streifend** aufs Wasser trifft, und kommt er zu steil, versinkt er. Licht im Kern springt auf dieselbe Weise am Mantel entlang.
+
+> Totalreflexion braucht an der Seitenwand einen Einfallswinkel, der größer ist als der Grenzwinkel. Ein größerer Winkel am Faserende lässt den Strahl steiler auf die Seitenwand treffen, also legt der Grenzwinkel den größten Eintrittswinkel fest.
+
+## Grenzwinkel zwischen Kern und Mantel
+
+Das Licht läuft im Kern und trifft auf den Mantel, das zweite Medium ist also der Mantel, **nicht Luft**.
+
+<BlockMath math="\sin c = \frac{n_{\text{Mantel}}}{n_{\text{Kern}}} = \frac{1{,}40}{1{,}50} = 0{,}9333 \quad\Rightarrow\quad c = 68{,}96^\circ \approx 69^\circ" />
+
+Der Grenzwinkel beträgt **etwa <InlineMath math="69^\circ" />**, viel mehr als die <InlineMath math="42^\circ" /> von Glas gegen Luft, weil die beiden Brechzahlen nah beieinanderliegen.
+
+## Größter Winkel am Faserende
+
+Der Strahl muss die Seitenwand unter <InlineMath math="c" /> oder mehr zum Lot treffen, also bildet er im Kern **höchstens <InlineMath math="90^\circ-c" />** mit der Achse. Das Brechungsgesetz am flachen Ende liefert dann den Winkel in Luft.
+
+<BlockMath math="\begin{aligned}
+r &= 90^\circ-68{,}96^\circ = 21{,}04^\circ\\
+1{,}00\sin\theta &= 1{,}50\sin21{,}04^\circ\\
+\sin\theta &= 1{,}50\times0{,}3590 = 0{,}5385 \quad\Rightarrow\quad \theta = 32{,}6^\circ \approx 33^\circ
+\end{aligned}" />
+
+Das Flussdiagramm unten läuft von der Grenzfläche zurück zum Eintritt. Folge seinem mittleren Kästchen, in dem der Grenzwinkel zum Winkel innerhalb des Endes wird.
 
 <Mermaid
   title={<>Von der Grenzfläche zurück zum Eintritt</>}
@@ -14,10 +44,14 @@ An der Grenze Kern-Mantel ist <InlineMath math="\sin c = 1{,}40 \div 1{,}50 = 0{
   `}
 />
 
-Für Totalreflexion muss der Strahl die Seite mit <InlineMath math="69^\circ" /> oder mehr zum Lot treffen, im Kern bildet er also höchstens <InlineMath math="90 - 69 = 21^\circ" /> mit der Achse. Am flachen Ende, Brechung aus Luft: <InlineMath math="\sin \theta = 1{,}50 \sin 21^\circ = 0{,}54" />, also <InlineMath math="\theta = 33^\circ" />.
+Jeder Strahl, der mit **mehr als <InlineMath math="33^\circ" />** eintritt, trifft die Seitenwand unter dem Grenzwinkel und entweicht in den Mantel.
 
-# Warum die anderen Antworten falsch sind
+## Antworten mit falscher Grenzfläche oder ohne Brechung
 
-- <InlineMath math="42^\circ" /> ist der Grenzwinkel von Glas gegen **Luft**, doch der Kern ist vom Mantel umgeben.
-- <InlineMath math="21^\circ" /> ist der Winkel im Kern, bevor die Brechung am Ende ihn in Luft auf <InlineMath math="33^\circ" /> aufweitet.
-- <InlineMath math="21^\circ" /> ist der Ergänzungswinkel zum Grenzwinkel, nicht der Grenzwinkel selbst.
+- <InlineMath math="42^\circ" /> und <InlineMath math="48^\circ" /> nehmen den Grenzwinkel von Glas gegen **Luft**, doch der Kern ist vom Mantel umgeben.
+- <InlineMath math="69^\circ" /> und <InlineMath math="21^\circ" /> nennen den Winkel im Kern und vergessen, dass die Brechung am flachen Ende ihn in Luft auf <InlineMath math="33^\circ" /> aufweitet.
+- <InlineMath math="21^\circ" /> und <InlineMath math="33^\circ" /> halten den Ergänzungswinkel des Grenzwinkels für den Grenzwinkel selbst.
+
+# Antwort
+
+Der Grenzwinkel beträgt **<InlineMath math="69^\circ" />**, und der größte Einfallswinkel am Faserende ist **<InlineMath math="33^\circ" />**.

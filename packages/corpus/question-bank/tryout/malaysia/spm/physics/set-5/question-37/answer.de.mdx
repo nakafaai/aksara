@@ -1,28 +1,73 @@
-# Die Strahlleistung ist Strom mal Spannung, und eine Minute davon erwärmt das Ziel
+# Gegeben
 
-Jedes Coulomb gewinnt <InlineMath math="4000" /> J, und pro Sekunde kommen <InlineMath math="0{,}50 \times 10^{-3}" /> Coulomb an, die **Strahlleistung** ist also <InlineMath math="2{,}0" /> W.
+Elektronen werden mit <InlineMath math="4{,}0\text{ kV}" /> in einem Strahl von <InlineMath math="0{,}50\text{ mA}" /> beschleunigt und in einem Metallziel von <InlineMath math="5{,}0\text{ g}" /> gestoppt. **Ihre gesamte Bewegungsenergie wird im Ziel zu Wärme**, und es geht keine Wärme verloren.
+
+Das Metall hat eine spezifische Wärmekapazität von <InlineMath math="400\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" /> und eine spezifische Schmelzwärme von <InlineMath math="2{,}0\times10^{5}\text{ J kg}^{-1}" />. Das Ziel **beginnt bei <InlineMath math="30\,^\circ\text{C}" /> und schmilzt bei <InlineMath math="330\,^\circ\text{C}" />**, und ein Elektron trägt <InlineMath math="1{,}6\times10^{-19}\text{ C}" />.
+
+# Gesucht
+
+Die Zeit, die der Strahl braucht, um das Ziel vollständig zu schmelzen, und die Zahl der Elektronen, die bis dahin auf das Ziel getroffen sind.
+
+# Lösung
+
+Ein Wasserkocher bringt Wasser zuerst auf <InlineMath math="100\,^\circ\text{C}" /> und braucht dann noch lange, um es ganz zu verdampfen. **Auch das Ziel braucht Energie in zwei Stufen**, zuerst zum Erwärmen bis zum Schmelzpunkt und dann zum Schmelzen.
+
+> Während das Ziel schmilzt, bleibt seine Temperatur bei <InlineMath math="330\,^\circ\text{C}" />, und die ganze Energie geht in die Schmelzwärme.
+
+## Leistung des Strahls
+
+Jedes Coulomb Ladung gewinnt <InlineMath math="4000\text{ J}" /> aus der Beschleunigungsspannung, und pro Sekunde kommen <InlineMath math="0{,}50\times10^{-3}\text{ C}" /> an. **Die Strahlleistung ist Strom mal Spannung**.
+
+<BlockMath math="P=IV=(0{,}50\times10^{-3})(4000)=2{,}0\text{ W}" />
+
+Das Ziel nimmt **jede Sekunde** <InlineMath math="2{,}0\text{ J}" /> Wärme auf.
+
+## Energie zum Erwärmen und Schmelzen
+
+Schreib die Masse in Kilogramm, <InlineMath math="0{,}0050\text{ kg}" />. Das Erwärmen nutzt die spezifische Wärmekapazität, und **das Schmelzen nutzt die Schmelzwärme**.
+
+<BlockMath math="\begin{aligned}
+Q_1&=mc\Delta\theta=(0{,}0050)(400)(330-30)=600\text{ J}\\
+Q_2&=mL=(0{,}0050)(2{,}0\times10^{5})=1000\text{ J}\\
+Q&=Q_1+Q_2=600+1000=1600\text{ J}
+\end{aligned}" />
+
+Das Flussdiagramm unten verbindet die Strahlleistung mit den beiden Stufen der Erwärmung. Folge beiden Energiefeldern zur Summe und weiter zur Zeit und zur Zahl der Elektronen.
 
 <Mermaid
   title={<>Die Strahlleistung wird im Ziel zu Wärme</>}
-  description={<>Jedes Coulomb im Strahl gewinnt eine Energie gleich der Beschleunigungsspannung, die Strahlleistung ist also Strom mal Spannung. In einer Minute erwärmt diese Energie das kleine Ziel.</>}
+  description={<>Jedes Coulomb im Strahl gewinnt eine Energie gleich der Beschleunigungsspannung, die Strahlleistung ist also Strom mal Spannung. Diese Leistung erwärmt das Ziel zuerst bis zum Schmelzpunkt und schmilzt es dann.</>}
   chart={`
     flowchart LR
-      N0["P = IV = 0,50 × 10⁻³ × 4000 = 2,0 W"] --> N1["Eine Minute: 2,0 × 60 = 120 J"]
-      N1 --> N3["Δθ = 120 ÷ (0,0050 × 400) = 60 °C"]
-      N2["Q = mcΔθ"] --> N3
+      N1["Erwärmen: 0,0050 × 400 × 300 = 600 J"] --> N2["Gesamt: 600 + 1000 = 1600 J"]
+      N4["Schmelzen: 0,0050 × 2,0 × 10⁵ = 1000 J"] --> N2
+      N0["P = IV = 0,50 × 10⁻³ × 4000 = 2,0 W"] --> N3["t = 1600 ÷ 2,0 = 800 s"]
+      N2 --> N3
+      N3 --> N5["Q = 0,50 × 10⁻³ × 800 = 0,40 C"]
+      N5 --> N6["n = 0,40 ÷ 1,6 × 10⁻¹⁹ = 2,5 × 10¹⁸"]
   `}
 />
 
-In einer Minute nimmt das Ziel <InlineMath math="2{,}0 \times 60 = 120" /> J auf. Mit der Masse **in Kilogramm** ist <InlineMath math="\Delta\theta = 120 \div (0{,}0050 \times 400) = 60" /> Grad Celsius.
+Das Schmelzen braucht **mehr Energie als das Erwärmen** um <InlineMath math="300\,^\circ\text{C}" />, also nimmt es auch den größten Teil der Zeit ein.
 
-**Zeit bis zum Schmelzpunkt**: Das Ziel muss um <InlineMath math="330 - 30 = 300" /> Grad steigen, was <InlineMath math="0{,}0050 \times 400 \times 300 = 600" /> J braucht. Bei <InlineMath math="2{,}0" /> W sind das <InlineMath math="300" /> s, **fünf Minuten**.
+## Zeit und Zahl der Elektronen
 
-**Das Schmelzen**: Der Zustandswechsel braucht weitere <InlineMath math="0{,}0050 \times 2{,}0 \times 10^5 = 1000" /> J, bei <InlineMath math="2{,}0" /> W noch <InlineMath math="500" /> s. Insgesamt <InlineMath math="800" /> s, etwa <InlineMath math="13" /> Minuten, **länger als das Erwärmen** selbst.
+Teile die Energie durch die Leistung, um die Zeit zu erhalten. Die in dieser Zeit gelieferte Ladung ist Strom mal Zeit, und **jedes Elektron trägt <InlineMath math="1{,}6\times10^{-19}\text{ C}" />**.
 
-**Elektronen zählen**: Pro Sekunde treffen <InlineMath math="0{,}50 \times 10^{-3} \div 1{,}6 \times 10^{-19} = 3{,}1 \times 10^{15}" /> Elektronen ein, in <InlineMath math="800" /> s also etwa <InlineMath math="2{,}5 \times 10^{18}" />, zusammen <InlineMath math="0{,}40" /> C, die **Ladung, die es schmilzt**.
+<BlockMath math="\begin{aligned}
+t&=\frac{Q}{P}=\frac{1600}{2{,}0}=800\text{ s}\approx13{,}3\text{ min}\\
+q&=It=(0{,}50\times10^{-3})(800)=0{,}40\text{ C}\\
+n&=\frac{q}{e}=\frac{0{,}40}{1{,}6\times10^{-19}}=2{,}5\times10^{18}
+\end{aligned}" />
 
-# Warum die anderen Antworten falsch sind
+Der Strahl braucht etwa <InlineMath math="13" /> Minuten, und **etwa <InlineMath math="2{,}5\times10^{18}" /> Elektronen** treffen in dieser Zeit auf das Ziel.
 
-- Etwa <InlineMath math="0{,}8\text{ s}" /> nimmt <InlineMath math="0{,}50" /> A und vergisst die **Milliampere**, auch wenn die Elektronenzahl gleich herauskommt.
-- Etwa <InlineMath math="14" /> Minuten erwärmt das Ziel ab <InlineMath math="0^\circ\text{C}" />, doch zählt nur der **Anstieg** ab <InlineMath math="30^\circ\text{C}" />.
-- Etwa <InlineMath math="8{,}3" /> Minuten ist nur das Schmelzen, ohne das **vorherige Erwärmen**.
+## Fehler bei Einheiten und den zwei Stufen
+
+- Etwa <InlineMath math="0{,}8\text{ s}" /> nimmt <InlineMath math="0{,}50\text{ A}" /> und vergisst, dass der Strom in **Milliampere** angegeben ist, auch wenn die Elektronenzahl gleich herauskommt.
+- Etwa <InlineMath math="14" /> Minuten mit <InlineMath math="2{,}6\times10^{18}" /> Elektronen erwärmt das Ziel ab <InlineMath math="0\,^\circ\text{C}" />, doch zählt nur **der Anstieg ab <InlineMath math="30\,^\circ\text{C}" />**.
+- Etwa <InlineMath math="8{,}3" /> Minuten mit <InlineMath math="1{,}6\times10^{18}" /> Elektronen zählt nur das Schmelzen und lässt **das Erwärmen auf <InlineMath math="330\,^\circ\text{C}" />** weg.
+
+# Antwort
+
+Der Strahl schmilzt das Ziel in **etwa <InlineMath math="13" /> Minuten vollständig, und bis dahin sind etwa <InlineMath math="2{,}5\times10^{18}" /> Elektronen auf das Ziel getroffen**.

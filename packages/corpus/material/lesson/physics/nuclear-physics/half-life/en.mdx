@@ -1,0 +1,110 @@
+export const metadata = {
+  title: "Half Life and Its Uses",
+  description:
+    "Define half-life, read exponential decay curves, correct count rates for background, and match isotopes to smoke alarms, gauges and medicine.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Nuclear Physics",
+};
+
+## Random but Predictable
+
+A single nucleus decays at a random moment. A sample holds billions of nuclei, so the random decays average out into a steady pattern. The **half-life** <InlineMath math="T_{1/2}" /> of an isotope is the time taken for half of the nuclei in any sample to decay.
+
+Half-lives range from fractions of a second to billions of years. Iodine-131 has a half-life of <InlineMath math="8" /> days, carbon-14 about <InlineMath math="5730" /> years, and uranium-238 about <InlineMath math="4.5" /> billion years. The **activity** of a sample, its number of decays per second, halves over each half-life too.
+
+Dice make a good model. Roll <InlineMath math="600" /> dice and remove every six. About <InlineMath math="100" /> leave in the first round, and the number left falls by the **same fraction** each round, just like a decaying sample.
+
+## The Decay Curve
+
+A half-life never removes a fixed amount. Instead, **exponential decay** multiplies what remains by one half in every interval of <InlineMath math="T_{1/2}" />. After two half-lives one quarter remains, not zero:
+
+<BlockMath math="N = N_0 \left(\frac{1}{2}\right)^{t / T_{1/2}}" />
+
+Change the half-life <InlineMath math="T" /> and the elapsed time <InlineMath math="t" /> below to compare short and long lived isotopes.
+
+<MathVisual
+  title={<>Radioactive Decay Curve</>}
+  description={
+    <>
+      Percentage of undecayed nuclei against elapsed time in days, showing{" "}
+      <InlineMath math="12.5\%" /> remaining after three half-lives.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 40 }, y: { min: 0, max: 100 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "h", min: 2, max: 16, value: 8, step: 1, label: "h" },
+      { name: "s", min: 0, max: 40, value: 24, step: 1, label: "s" },
+    ],
+    objects: [
+      { id: "decay", kind: "function", appearance: "primary", formula: "100*0.5^(x/h)", domain: { min: 0, max: 40 } },
+      { id: "now", kind: "marker", x: "s", y: "100*0.5^(s/h)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "remaining", formula: "100*0.5^(s/h)" },
+      { key: "halves", formula: "s/h" },
+    ],
+  }}
+  labels={{
+    h: <>Half-life <InlineMath math="T" /> (days)</>,
+    s: <>Time <InlineMath math="t" /> (days)</>,
+    remaining: <>Percentage remaining</>,
+    halves: <>Half-lives elapsed</>,
+  }}
+/>
+
+For <InlineMath math="80\text{ g}" /> of iodine-131, twenty-four days equals **three half-lives**, so <InlineMath math="10\text{ g}" /> remains undecayed. The curve approaches zero smoothly but never quite reaches it.
+
+> Each half-life cuts the remaining amount in half again, whatever the starting amount was.
+
+## Correcting for Background
+
+A real counter always picks up **background radiation**, which stays constant and does not decay. Before you count half-lives, subtract the background from every reading to get the **corrected count rate** of the sample. Measure the background for several minutes without the source and use the average, so that the correction is reliable. Try it in the lab below.
+
+<HalfLifeCounterLab
+  title={<>Measuring Half-Life with Background Subtraction</>}
+  description={
+    <>
+      A counter records a constant background of{" "}
+      <InlineMath math="20\text{ counts min}^{-1}" />, a starting rate of{" "}
+      <InlineMath math="520\text{ counts min}^{-1}" />, and{" "}
+      <InlineMath math="145\text{ counts min}^{-1}" /> after{" "}
+      <InlineMath math="12\text{ hours}" />.
+    </>
+  }
+  labels={{
+    end: <>Sample rate after <InlineMath math="12\text{ hours}" /></>,
+    halfLife: <>Half-life</>,
+    start: <>Initial sample rate</>,
+    viewLabel: "Geiger-Muller counter measuring a radioactive source with background subtraction",
+  }}
+  background={20}
+  first={520}
+  later={145}
+  time={12}
+/>
+
+Removing <InlineMath math="20" /> counts per minute turns the readings into <InlineMath math="500" /> and <InlineMath math="125" />. That is exactly two halvings in <InlineMath math="12" /> hours, so the half-life is <InlineMath math="6.0" /> hours. Without the correction you would overestimate it.
+
+## Choosing an Isotope
+
+The best isotope for a job depends on two properties: the **type of radiation**, which decides how far it penetrates, and the **half-life**, which decides how long the source stays useful and how long it stays dangerous.
+
+A source used inside the body needs a short half-life, while a source in an alarm or gauge should last for years.
+
+### Smoke Alarms
+
+A smoke alarm uses americium-241, an **alpha emitter** with a half-life of <InlineMath math="432" /> years. Its alpha particles ionise the air in a small gap and carry a tiny current. Smoke absorbs the particles, the current drops and the alarm sounds. The long half-life means the source lasts for the life of the alarm.
+
+### Thickness Gauges
+
+Factories that roll paper or aluminium foil place a **beta source** on one side of the sheet and a detector on the other. If the sheet gets thicker, fewer beta particles pass through, and the rollers adjust. Alpha would be stopped completely, while gamma would pass almost unchanged.
+
+### Medicine and Dating
+
+Hospitals sterilise equipment and treat cancer with **gamma rays** from cobalt-60. Tracers injected into the body use gamma emitters with half-lives of a few hours, such as technetium-99m, so the dose fades quickly.
+
+Archaeologists date wood and bone by measuring how much **carbon-14** remains. Living things take it in until they die. After that it halves every <InlineMath math="5730" /> years, so wood with one quarter of its original carbon-14 is about <InlineMath math="11{,}460" /> years old.

@@ -1,6 +1,27 @@
-# Dioda membuang separuh waktu, bukan separuh tegangan
+# Diketahui
 
-Dioda ideal meloloskan satu setengah siklus dari tiap dua dan memblokir yang lain sepenuhnya. Pada setengah siklus yang diloloskan, lampu menerima **tegangan yang sama persis** seperti sebelumnya, jadi daya rata-ratanya menjadi separuh, <InlineMath math="12" /> W.
+Sebuah lampu mengambil <InlineMath math="24\text{ W}" /> pada sumber AC <InlineMath math="12\text{ V}" /> efektif. **Sebuah dioda ideal** lalu dipasang seri dengannya, dan **hambatan lampu tetap**.
+
+# Ditanyakan
+
+Daya rata-rata lampu dengan dioda, tegangan efektif sumber yang memberinya <InlineMath math="24\text{ W}" /> lagi lewat dioda, dan arus puncak lewat lampu saat itu.
+
+# Penyelesaian
+
+Toko yang hanya buka selang satu jam melayani separuh jumlah pembeli dalam sehari, walaupun toko itu **sama sibuknya selama buka**. Dioda dalam rangkaian AC adalah toko itu: dioda meloloskan satu setengah siklus dan menutup untuk setengah siklus berikutnya, jadi lampu bekerja dengan daya penuh hanya separuh waktu.
+
+> Dioda yang dipasang seri dengan sumber AC membuang separuh waktu, bukan separuh tegangan. Tegangan pada setiap setengah siklus yang lolos tidak berubah.
+
+## Daya dengan dioda
+
+Selama setengah siklus yang lolos, lampu menerima **tegangan yang sama persis seperti sebelumnya**, dan selama setengah siklus lainnya lampu tidak menerima apa pun. Hambatannya dan daya rata-rata yang menjadi separuh adalah:
+
+<BlockMath math="\begin{aligned}
+R &= \frac{V^2}{P}=\frac{12^2}{24}=6{,}0\,\Omega\\
+P_{\text{rata-rata}} &= \tfrac12\times24=12\text{ W}
+\end{aligned}" />
+
+Diagram alir di bawah mengikuti dioda dari daya yang menjadi separuh sampai tegangan sumber yang baru. Lihat langkah terakhir, tempat tegangan naik dengan faktor akar, bukan berlipat dua.
 
 <Mermaid
   title={<>Setengah Siklus, Setengah Daya</>}
@@ -14,12 +35,34 @@ Dioda ideal meloloskan satu setengah siklus dari tiap dua dan memblokir yang lai
   `}
 />
 
-Untuk mendapatkan <InlineMath math="24" /> W lagi, daya selama setengah siklus yang menghantar harus berlipat dua. Daya sebanding kuadrat tegangan, jadi tegangan harus naik <InlineMath math="\sqrt{2}" /> kali: <InlineMath math="12 \times \sqrt{2} = 17" /> V efektif.
+Daya bergantung pada **kuadrat tegangan**, jadi melipatduakan daya butuh tegangan dikali <InlineMath math="\sqrt2" />, bukan dikali dua.
 
-**Arus puncak**: lampu berhambatan <InlineMath math="12^2 \div 24 = 6{,}0\,\Omega" />. Sumber <InlineMath math="17" /> V efektif memuncak pada <InlineMath math="17 \times \sqrt{2} = 24" /> V, jadi arus memuncak pada <InlineMath math="24 \div 6{,}0 = 4{,}0" /> A, dibanding <InlineMath math="2{,}8" /> A sebelum dioda dipasang.
+## Tegangan sumber yang memulihkan daya
 
-# Kenapa pilihan lain salah
+Daya selama setengah siklus yang lolos harus **berlipat dua untuk menutup setengah siklus yang diblokir**:
+
+<BlockMath math="\begin{aligned}
+\tfrac12\cdot\frac{V_{\text{ef}}^2}{6{,}0} &= 24\\
+V_{\text{ef}} &= \sqrt{288}=17{,}0\text{ V}
+\end{aligned}" />
+
+## Arus puncak
+
+Tegangan puncak gelombang sinus adalah <InlineMath math="\sqrt2" /> kali nilai efektifnya, dan **hambatan lampu tetap <InlineMath math="6{,}0\,\Omega" />**:
+
+<BlockMath math="\begin{aligned}
+V_0 &= \sqrt2\times17{,}0=24{,}0\text{ V}\\
+I_0 &= \frac{24{,}0}{6{,}0}=4{,}0\text{ A}
+\end{aligned}" />
+
+Sebelum dioda dipasang, arus puncaknya hanya <InlineMath math="2{,}8\text{ A}" />.
+
+## Jawaban yang membagi dua atau melipatduakan besaran yang keliru
 
 - <InlineMath math="6{,}0\text{ W}" /> membagi dua tegangannya, padahal dioda membiarkan tegangan tiap setengah siklus yang lolos **tidak berubah**.
-- <InlineMath math="24\text{ V}" /> menggandakan tegangan untuk menggandakan daya, padahal tegangan dua kali lipat membuat daya empat kali lipat.
-- Dioda itu tidak tak terlihat: ia memblokir setiap setengah siklus yang berselang, jadi lampu tidak bisa mempertahankan <InlineMath math="24" /> W penuh.
+- <InlineMath math="24\text{ V}" /> efektif melipatduakan tegangan untuk melipatduakan daya, padahal tegangan dua kali lipat membuat daya empat kali lipat.
+- Tetap <InlineMath math="24\text{ W}" /> menganggap dioda tidak ada, padahal dioda memblokir setiap setengah siklus yang berselang.
+
+# Jawaban
+
+Dengan dioda, daya rata-rata lampu **<InlineMath math="12\text{ W}" />, sumber <InlineMath math="17\text{ V}" /> efektif memulihkan <InlineMath math="24\text{ W}" />, dan arus puncaknya saat itu <InlineMath math="4{,}0\text{ A}" />**.

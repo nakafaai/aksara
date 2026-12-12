@@ -1,0 +1,95 @@
+export const metadata = {
+  title: "Wellenbewegung und Wellengleichung",
+  description:
+    "Unterscheide Transversalwellen und Längswellen, lies Amplitude, Wellenlänge, Periodendauer und Frequenz ab und berechne mit der Wellengleichung die Geschwindigkeit.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Wellen",
+};
+
+## Energie ohne Materie
+
+Eine **Welle** transportiert Energie von einem Ort zum anderen, ohne Materie mitzunehmen. Stell dir einen Schwimmer auf einem Teich vor: Wenn Wellen vorbeilaufen, hüpft er auf und ab, treibt aber nicht ans Ufer. Jedes Wasserteilchen schwingt nur um seine Ruhelage und gibt die Bewegung an seinen Nachbarn weiter.
+
+Ein Tsunami trägt riesige Energie, obwohl er auf offener See nur etwa einen Meter hoch ist.
+
+Mechanische Wellen wie Wasserwellen und Schall brauchen ein Medium. Licht und andere elektromagnetische Wellen brauchen kein Medium und durchqueren den leeren Raum. Deshalb erreicht uns das Sonnenlicht, das Rauschen von Sonnenstürmen aber nie. Auf dem Mond könntest du einen Freund deshalb nur über Funk rufen.
+
+## Zwei Arten von Wellen
+
+Wellen werden danach sortiert, wie die Teilchen des Mediums im Vergleich zur **Ausbreitungsrichtung** schwingen. Beide Arten transportieren Energie, sehen auf einem Seil oder einer Schraubenfeder aber ganz verschieden aus. Eine lange Schraubenfeder auf dem Tisch zeigt beide, je nachdem, wie du ihr Ende bewegst.
+
+### Transversalwellen
+
+Bei einer **Transversalwelle** schwingen die Teilchen senkrecht zur Ausbreitungsrichtung. Schwingst du ein Seil auf und ab, laufen Wellenberge und Wellentäler daran entlang. Wasserwellen, Wellen auf einer Gitarrensaite und alle elektromagnetischen Wellen sind transversal.
+
+### Längswellen
+
+Bei einer **Längswelle** schwingen die Teilchen in Ausbreitungsrichtung. Schiebst und ziehst du ein Ende der Schraubenfeder, wandern **Verdichtungen** und **Verdünnungen** an ihr entlang. Schall in Luft ist eine Längswelle, ebenso die Primärwellen eines Erdbebens.
+
+## Eine Welle vermessen
+
+Vier Größen beschreiben eine Welle. Die **Amplitude** <InlineMath math="a" /> ist die größte Auslenkung aus der Ruhelage. Die **Wellenlänge** <InlineMath math="\lambda" /> ist der Abstand zweier benachbarter Wellenberge, nie von Berg zu Tal. Die **Periodendauer** <InlineMath math="T" /> ist die Zeit für eine volle Schwingung, und die Frequenz ist die Zahl der Schwingungen pro Sekunde in Hertz:
+
+<BlockMath math="f = \frac{1}{T}" />
+
+Ändere unten Amplitude, Wellenlänge und Frequenz und verschiebe dann die Zeit, damit der markierte Wellenberg wandert.
+
+<MathVisual
+  title={<>Eine laufende Transversalwelle</>}
+  description={
+    <>
+      Ändere Amplitude <InlineMath math="a" />, Wellenlänge{" "}
+      <InlineMath math="\lambda" /> und Frequenz <InlineMath math="f" />, dann
+      verschieb die Zeit <InlineMath math="s" />. Die Geschwindigkeit erscheint
+      als <InlineMath math="f\lambda" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 12 }, y: { min: -3, max: 3 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 0.5, max: 2.5, value: 1.5, step: 0.1, label: "a" },
+      { name: "l", min: 2, max: 6, value: 4, step: 0.5, label: "l" },
+      { name: "f", min: 0.5, max: 2, value: 1, step: 0.25, label: "f" },
+      { name: "s", min: 0, max: 2, value: 0, step: 0.05, label: "s" },
+    ],
+    objects: [
+      { id: "wave", kind: "function", appearance: "primary", formula: "a sin(2pi(x/l - f s))", domain: { min: 0, max: 12 } },
+      { id: "crest", kind: "marker", x: "l/4 + l(f s - floor(f s))", y: "a", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "speed", formula: "f l" },
+      { key: "period", formula: "1/f" },
+    ],
+  }}
+  labels={{
+    a: <>Amplitude <InlineMath math="a" /></>,
+    l: <>Wellenlänge <InlineMath math="\lambda" /></>,
+    f: <>Frequenz <InlineMath math="f" /></>,
+    s: <>Zeit <InlineMath math="s" /></>,
+    speed: <>Ausbreitungsgeschwindigkeit <InlineMath math="v = f\lambda" /></>,
+    period: <>Periodendauer <InlineMath math="T" /></>,
+  }}
+/>
+
+Der Wellenberg rückt in **einer Periode um eine Wellenlänge** vor. Eine größere Amplitude macht die Welle höher, ihre Geschwindigkeit bleibt aber gleich.
+
+> Die Amplitude legt fest, wie viel Energie eine Welle trägt, Frequenz und Wellenlänge bestimmen zusammen ihre Geschwindigkeit.
+
+## Die Wellengleichung
+
+Weil ein Wellenberg in einer Periode eine Wellenlänge zurücklegt, ist die Wellengeschwindigkeit Wellenlänge durch Periodendauer. Mit <InlineMath math="f = 1/T" /> folgt die **Wellengleichung**:
+
+<BlockMath math="v = f\lambda" />
+
+Eine Wasserwelle mit <InlineMath math="5\ \text{Hz}" /> und <InlineMath math="3\ \text{cm}" /> Abstand zwischen den Bergen läuft mit <InlineMath math="0{,}15\ \text{m/s}" />. Ein Ton mit <InlineMath math="440\ \text{Hz}" /> und <InlineMath math="330\ \text{m/s}" /> hat eine Wellenlänge von <InlineMath math="0{,}75\ \text{m}" />.
+
+Im selben Medium bleibt die Geschwindigkeit gleich, also bedeutet eine **höhere Frequenz** eine kürzere Wellenlänge. Rechne Zentimeter in Meter um, bevor du einsetzt. Dünungswellen auf dem Ozean zeigen dieselbe Regel im Großen, mit Wellenlängen über hundert Metern und mehr Tempo als ein Schiff.
+
+## Wellenfronten und Strahlen
+
+Von oben gesehen heißt eine Linie durch benachbarte Wellenberge **Wellenfront**. Ein Tupfer in der Wellenwanne erzeugt kreisförmige Wellenfronten, ein gerader Stab ebene Wellenfronten. Wellen, die auf einen geraden Strand zulaufen, zeigen ebenfalls ebene Wellenfronten.
+
+Ein Pfeil, der Strahl, zeigt die Ausbreitungsrichtung und steht immer senkrecht auf den Wellenfronten. Der Abstand zweier benachbarter Wellenfronten ist eine Wellenlänge.

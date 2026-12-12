@@ -1,6 +1,24 @@
-# Cari baris yang bergantung pada tepat satu gerbang, lalu uji sesedikit mungkin
+# Diketahui
 
-<InlineMath math="Y = 1" /> bila **paling sedikit dua** masukan bernilai satu: tiga baris dengan tepat dua angka satu dan baris dengan ketiganya, jadi <InlineMath math="4" /> dari <InlineMath math="8" /> baris.
+Tiga gerbang AND menggabungkan masukan <InlineMath math="A" />, <InlineMath math="B" />, dan <InlineMath math="C" /> secara berpasangan, dan gerbang OR tiga masukan menggabungkan keluarannya menjadi <InlineMath math="Y" />.
+
+<BlockMath math="Y=A\cdot B+B\cdot C+C\cdot A" />
+
+Kemudian, **satu gerbang AND rusak dengan keluaran tertahan di <InlineMath math="0" />**, dan tidak ada yang tahu gerbang mana. Teknisi boleh memasang kombinasi masukan apa pun dan membaca <InlineMath math="Y" />.
+
+# Ditanyakan
+
+Banyaknya kombinasi dari delapan kombinasi masukan yang memberi <InlineMath math="Y=1" /> saat rangkaian bekerja, dan banyak kombinasi uji paling sedikit yang pasti bisa menunjukkan gerbang yang rusak.
+
+# Penyelesaian
+
+Bayangkan tiga juri yang meloloskan suara saat dua di antara mereka setuju. **Tiap pasangan juri punya gerbang AND sendiri**, dan gerbang OR menjawab ya begitu ada pasangan yang setuju. Gerbang yang rusak seperti satu pasangan yang persetujuannya tidak lagi dihitung.
+
+> Satu uji hanya mengungkap gerbang yang rusak bila gerbang itu satu-satunya gerbang yang menjaga <InlineMath math="Y" /> tetap <InlineMath math="1" /> pada kombinasi itu.
+
+## Kombinasi yang memberi keluaran tinggi
+
+Grafik di bawah mendaftar kedelapan kombinasi, dengan masukan ditulis berurutan <InlineMath math="A" />, <InlineMath math="B" />, <InlineMath math="C" />. Bandingkan batang <InlineMath math="Y" /> dengan batang yang menghitung banyaknya gerbang AND yang memberi <InlineMath math="1" />.
 
 <Chart
   title={<>Baris Mana yang Bergantung pada Satu Gerbang</>}
@@ -14,10 +32,24 @@
   description={<>Masukan ditulis berurutan A, B, C. Tiga baris dengan tepat dua masukan hidup masing-masing bergantung pada satu gerbang AND saja, sedangkan baris dengan ketiganya hidup ditopang ketiga gerbang dan tidak bisa mengungkap kerusakan.</>}
 />
 
-Baris dengan ketiganya hidup tetap memberi <InlineMath math="Y = 1" /> gerbang mana pun yang mati, jadi tidak memberi petunjuk. Tiap baris dengan tepat dua angka satu bergantung pada **satu gerbang saja**. Uji dua di antaranya: sebuah <InlineMath math="0" /> menunjuk gerbang yang mati, dan dua <InlineMath math="1" /> berarti gerbang ketiga yang mati. Satu uji tidak bisa membedakan dua gerbang lainnya, jadi perlu <InlineMath math="2" /> uji.
+<InlineMath math="Y=1" /> setiap kali **paling sedikit dua masukan bernilai <InlineMath math="1" />**, yaitu untuk <InlineMath math="011" />, <InlineMath math="101" />, <InlineMath math="110" />, dan <InlineMath math="111" />. Jadi, ada <InlineMath math="4" /> dari <InlineMath math="8" /> kombinasi.
 
-# Kenapa pilihan lain salah
+## Uji yang menunjukkan gerbang yang rusak
 
-- <InlineMath math="3" /> uji memeriksa tiap baris dua masukan, padahal hasil yang terakhir **mengikuti dari dua yang pertama**.
-- <InlineMath math="3" /> kombinasi hanya menghitung tepat dua angka satu dan melewatkan baris dengan **ketiganya** bernilai satu.
-- Satu uji dengan semua masukan satu memberi <InlineMath math="Y = 1" /> **gerbang mana pun** yang rusak, jadi tidak menemukan apa-apa.
+Pada <InlineMath math="111" />, ketiga gerbang memberi <InlineMath math="1" />, jadi <InlineMath math="Y" /> tetap <InlineMath math="1" /> gerbang mana pun yang rusak, dan **uji itu tidak memberi petunjuk**. Tiap kombinasi dengan tepat dua masukan bernilai <InlineMath math="1" /> bergantung pada satu gerbang saja. Uji dua di antaranya, misalnya <InlineMath math="110" /> dan <InlineMath math="011" />.
+
+- <InlineMath math="Y=0" /> untuk <InlineMath math="110" /> berarti gerbang <InlineMath math="A\cdot B" /> yang rusak.
+- <InlineMath math="Y=0" /> untuk <InlineMath math="011" /> berarti gerbang <InlineMath math="B\cdot C" /> yang rusak.
+- <InlineMath math="Y=1" /> untuk keduanya berarti **gerbang <InlineMath math="C\cdot A" /> yang rusak**.
+
+Satu uji hanya memeriksa satu gerbang dan tidak bisa membedakan dua gerbang lainnya, jadi <InlineMath math="2" /> uji adalah jumlah paling sedikit yang selalu cukup.
+
+## Keliru soal uji gerbang
+
+- <InlineMath math="3" /> uji memeriksa tiap kombinasi dengan dua masukan bernilai <InlineMath math="1" />, padahal hasil ketiga **sudah ditentukan oleh dua hasil pertama**.
+- <InlineMath math="3" /> kombinasi hanya menghitung tepat dua masukan bernilai <InlineMath math="1" /> dan melewatkan <InlineMath math="111" />, saat **ketiga masukan menyala**.
+- Satu uji dengan ketiga masukan bernilai <InlineMath math="1" /> memberi <InlineMath math="Y=1" /> **gerbang mana pun yang rusak**, jadi uji itu tidak menemukan apa-apa.
+
+# Jawaban
+
+Keluaran bernilai <InlineMath math="1" /> untuk **<InlineMath math="4" /> dari <InlineMath math="8" /> kombinasi masukan, dan <InlineMath math="2" /> uji sudah cukup untuk menunjukkan gerbang yang rusak**.

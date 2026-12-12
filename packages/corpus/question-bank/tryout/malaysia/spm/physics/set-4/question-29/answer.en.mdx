@@ -1,6 +1,38 @@
-# Find the energy, split it at the band, then repeat for the smaller energy
+# Given
 
-The unit uses <InlineMath math="2.0 \times 8 \times 30 = 480" /> kWh. The first <InlineMath math="200" /> kWh cost <InlineMath math="200 \times 0.50 = 100" /> ringgit and the other <InlineMath math="280" /> cost <InlineMath math="280 \times 0.60 = 168" />, so the bill is RM <InlineMath math="268" />.
+The only appliance on the meter is an air conditioner rated <InlineMath math="2.0\text{ kW}" />, used <InlineMath math="8" /> hours a day for <InlineMath math="30" /> days. The tariff is RM <InlineMath math="0.50" /> per kWh for **the first <InlineMath math="200\text{ kWh}" /> of the month** and RM <InlineMath math="0.60" /> per kWh after that. An inverter model doing the same job would use **<InlineMath math="35\%" /> less energy**.
+
+# Asked
+
+The monthly bill now and the monthly saving with the inverter model.
+
+# Solution
+
+A phone plan that charges more once you pass a data limit works the same way. Cutting your use **trims the expensive top part first**, while the cheap allowance at the bottom is still used in full. So the money saved is larger than the same percentage of the bill.
+
+> With a tiered tariff, split the energy at the band limit before multiplying by a rate. Energy saved comes off the top band first.
+
+## The bill now
+
+The energy used in a month is power times time, and it is **split at <InlineMath math="200\text{ kWh}" />**:
+
+<BlockMath math="\begin{aligned}
+E &= Pt=2.0\times8\times30=480\text{ kWh}\\
+\text{Bill} &= 200\times0.50+280\times0.60\\
+&= 100+168=\text{RM }268
+\end{aligned}" />
+
+## The bill with the inverter model
+
+The inverter uses <InlineMath math="65\%" /> of the energy, which is **still above the band limit**:
+
+<BlockMath math="\begin{aligned}
+E' &= 0.65\times480=312\text{ kWh}\\
+\text{Bill}' &= 200\times0.50+112\times0.60\\
+&= 100+67.20=\text{RM }167.20
+\end{aligned}" />
+
+The chart below stacks each bill in its two bands. Compare the first band of the two bars, then the second.
 
 <Chart
   title={<>The Bill in Two Bands</>}
@@ -14,10 +46,23 @@ The unit uses <InlineMath math="2.0 \times 8 \times 30 = 480" /> kWh. The first 
   description={<>Both units pay the full RM <InlineMath math="100" /> for the first band. The saving comes only from the dearer second band.</>}
 />
 
-The inverter uses <InlineMath math="0.65 \times 480 = 312" /> kWh: RM <InlineMath math="100" /> plus <InlineMath math="112 \times 0.60 = 67.2" />, which is RM <InlineMath math="167.2" />. It saves about RM <InlineMath math="101" />, all of it from the **dearer band**.
+The first band stays at RM <InlineMath math="100" /> in both bars, so **the whole saving comes from the dearer band**.
 
-# Why the other options are wrong
+## The saving
 
-- RM <InlineMath math="240" /> charges every kWh at the cheaper rate and ignores the **second band**.
-- RM <InlineMath math="288" /> charges every kWh at the dearer rate, which overcharges the first <InlineMath math="200" /> kWh.
-- RM <InlineMath math="94" /> takes <InlineMath math="35\%" /> of the bill, but the energy saved all falls in the dearer band, so it saves more.
+The <InlineMath math="168\text{ kWh}" /> saved all fall in the band charged at RM <InlineMath math="0.60" />, which **gives the same saving** as subtracting the bills:
+
+<BlockMath math="\begin{aligned}
+\text{Saving} &= 268-167.20=\text{RM }100.80\\
+&= 168\times0.60\approx\text{RM }101
+\end{aligned}" />
+
+## Answers that ignore the bands
+
+- RM <InlineMath math="240" /> with RM <InlineMath math="84" /> charges every kWh at the cheaper rate and ignores **the second band**.
+- RM <InlineMath math="288" /> charges every kWh at the dearer rate, which overcharges the first <InlineMath math="200\text{ kWh}" />.
+- RM <InlineMath math="94" /> takes <InlineMath math="35\%" /> of the bill, but the saved energy all falls in the dearer band, so the saving is larger.
+
+# Answer
+
+The monthly bill is **RM <InlineMath math="268" />, and the inverter model would save about RM <InlineMath math="101" /> a month**.

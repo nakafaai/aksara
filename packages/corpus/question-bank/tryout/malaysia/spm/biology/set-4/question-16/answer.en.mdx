@@ -1,6 +1,22 @@
-# A second column works only on the lactose the first one missed
+# Given
 
-In a column the enzyme converts a **fixed share** of the lactose passing through it. A second column in a row converts that same share again, but only of the lactose that is still left.
+Milk flows through a column of beads that hold **the enzyme lactase**. One column converts <InlineMath math="96\%" />, <InlineMath math="90\%" />, <InlineMath math="70\%" /> and <InlineMath math="45\%" /> of the lactose at <InlineMath math="5" />, <InlineMath math="10" />, <InlineMath math="20" /> and <InlineMath math="40\text{ cm}^3" /> per minute.
+
+The dairy must treat <InlineMath math="2400\text{ cm}^3" /> of milk so that **at least <InlineMath math="85\%" /> of the lactose is converted**. It may join **two identical columns in a row**, with milk entering the second at the same flow rate.
+
+# Asked
+
+The shortest time needed to treat the milk, and the reason for it.
+
+# Solution
+
+A cloth that picks up seven crumbs in ten on each wipe leaves three in ten behind. **A second wipe picks up seven in ten of those three**, so only about one crumb in ten is left after two wipes.
+
+> Each column converts the same share of whatever lactose enters it, so the share left after two columns is the share left by one column multiplied by itself.
+
+## One column at each flow rate
+
+The chart below shows the share one column converts at each flow rate. Compare each point with the line of the <InlineMath math="85\%" /> minimum.
 
 <Chart
   title={<>Lactose Converted at Each Flow Rate</>}
@@ -13,18 +29,33 @@ In a column the enzyme converts a **fixed share** of the lactose passing through
   description={<>At <InlineMath math="5" />, <InlineMath math="10" />, <InlineMath math="20" /> and <InlineMath math="40\text{ cm}^3" /> per minute, <InlineMath math="96" />, <InlineMath math="90" />, <InlineMath math="70" /> and <InlineMath math="45\%" /> of the lactose is converted. Only <InlineMath math="5" /> and <InlineMath math="10\text{ cm}^3" /> per minute reach the <InlineMath math="85\%" /> minimum.</>}
 />
 
+On its own, **only a column at <InlineMath math="5" /> or <InlineMath math="10\text{ cm}^3" /> per minute reaches the minimum**, and slower flow means a longer wait.
+
+## Two columns in a row
+
+At the two faster rates, the share left after the first column is multiplied by the share left in the second.
+
 <MathContainer>
-<BlockMath math="\text{at }20\text{ cm}^3/\text{min}: \text{left after two columns}=0.30\times0.30=0.09,\qquad \text{converted}=91\%\ \ge85\%" />
-<BlockMath math="\text{at }40\text{ cm}^3/\text{min}: \text{left}=0.55\times0.55\approx0.30,\qquad \text{converted}\approx70\%<85\%" />
-<BlockMath math="\text{time at }20\text{ cm}^3/\text{min}=\frac{2400}{20}=120\text{ minutes}" />
+<BlockMath math="\text{at }20\text{ cm}^3/\text{min}: 1-0.30\times0.30=1-0.09=0.91" />
+<BlockMath math="\text{at }40\text{ cm}^3/\text{min}: 1-0.55\times0.55=1-0.3025\approx0.70" />
 </MathContainer>
 
-Two columns at <InlineMath math="20\text{ cm}^3" /> per minute reach <InlineMath math="91\%" />, while doubling up at <InlineMath math="40" /> falls short. One column alone would need <InlineMath math="10\text{ cm}^3" /> per minute and <InlineMath math="240" /> minutes.
+Two columns at <InlineMath math="20\text{ cm}^3" /> per minute convert **<InlineMath math="91\%" />, above the minimum**, while two columns at <InlineMath math="40" /> convert only about <InlineMath math="70\%" />.
 
-So the shortest time is <InlineMath math="120" /> minutes, because the second column converts <InlineMath math="70\%" /> of the lactose left by the first.
+## Time for the fastest route
 
-# Why the other options are wrong
+The fastest rate that still reaches the minimum is <InlineMath math="20\text{ cm}^3" /> per minute through both columns, so the time is the volume divided by this rate.
 
-- <InlineMath math="240" /> minutes forgets the **second column**, which lets the milk run twice as fast.
-- <InlineMath math="60" /> minutes adds the two percentages, **but the second column only sees the** <InlineMath math="55\%" /> left by the first.
-- <InlineMath math="140\%" /> has the right time but impossible reasoning, **since no column can convert lactose that is already gone**.
+<BlockMath math="t=\frac{2400}{20}=120\text{ minutes}" />
+
+Milk passes through both columns at the same rate, so **the second column does not double the time**. A single column at <InlineMath math="10\text{ cm}^3" /> per minute would take <InlineMath math="240" /> minutes.
+
+## Shares that cannot be added
+
+- Choosing <InlineMath math="240" /> minutes **stays with a single column**, which reaches the minimum but takes twice as long as two columns at <InlineMath math="20\text{ cm}^3" /> per minute.
+- Choosing <InlineMath math="60" /> minutes adds <InlineMath math="45\%" /> twice, although **the second column only converts <InlineMath math="45\%" /> of the <InlineMath math="55\%" /> left**, giving about <InlineMath math="70\%" />.
+- Choosing <InlineMath math="120" /> minutes with <InlineMath math="140\%" /> has the right time for a wrong reason, since **no more than all of the lactose** can be converted.
+
+# Answer
+
+The shortest time is **<InlineMath math="120" /> minutes**, because the second column converts <InlineMath math="70\%" /> of the lactose left by the first.

@@ -1,6 +1,28 @@
-# Widerstand neu aufbauen, Innenwiderstand addieren, dann die Leistung
+# Gegeben
 
-Der Widerstand ist proportional zur Länge, jedes Viertel hat also <InlineMath math="2{,}0\,\Omega" />. Jedes Paar in Reihe hat <InlineMath math="4{,}0\,\Omega" />, und zwei gleiche <InlineMath math="4{,}0\,\Omega" />-Zweige **parallel** geben <InlineMath math="2{,}0\,\Omega" />.
+Ein gleichmäßiger Draht mit <InlineMath math="8{,}0\,\Omega" /> wird in **vier gleich lange Stücke** geschnitten. Je zwei Stücke werden hintereinander verbunden, und die **beiden Paare liegen nebeneinander** an einer Zelle. Die Zelle hat die Quellenspannung <InlineMath math="6{,}0\text{ V}" /> und einen **Innenwiderstand von <InlineMath math="1{,}0\,\Omega" />**.
+
+# Gesucht
+
+Der Strom aus der Zelle und die im Drahtnetz umgesetzte Leistung, vor und nach dem Bruch eines der vier Stücke.
+
+# Lösung
+
+Stell dir die Zelle als Pumpe mit einem engen Rohr im Inneren vor. Wie auch immer die Drähte außen liegen, das Wasser muss auch **durch das Rohr der Pumpe selbst**, den Innenwiderstand. Ein gebrochenes Stück schließt einen der beiden äußeren Wege, also fließt insgesamt weniger.
+
+> Der Widerstand ist proportional zur Länge, also hat ein Viertel des Drahts ein Viertel des Widerstands. Der Strom aus einer Zelle ist die Quellenspannung geteilt durch äußeren und inneren Widerstand zusammen.
+
+## Widerstand des Netzes
+
+Jedes Viertel hat <InlineMath math="2{,}0\,\Omega" />. Jedes Paar in Reihe hat <InlineMath math="4{,}0\,\Omega" />, und zwei **gleiche Zweige parallel** halbieren das.
+
+<BlockMath math="\begin{aligned}
+R_{\text{Stück}}&=\frac{8{,}0}{4}=2{,}0\,\Omega\\
+R_{\text{Paar}}&=2{,}0+2{,}0=4{,}0\,\Omega\\
+R_{\text{Netz}}&=\frac{4{,}0\times 4{,}0}{4{,}0+4{,}0}=2{,}0\,\Omega
+\end{aligned}" />
+
+Das Flussdiagramm unten baut das Netz Schritt für Schritt auf und endet bei der Leistung. Achte darauf, wo der Innenwiderstand zum Netz hinzukommt.
 
 <Mermaid
   title={<>Vom zerschnittenen Draht zur Leistung</>}
@@ -14,12 +36,36 @@ Der Widerstand ist proportional zur Länge, jedes Viertel hat also <InlineMath m
   `}
 />
 
-Strom: <InlineMath math="I = 6{,}0 \div (2{,}0 + 1{,}0) = 2{,}0" /> A. Leistung im Netz: <InlineMath math="I^2 R = 2{,}0^2 \times 2{,}0 = 8{,}0" /> W. Die übrigen <InlineMath math="4{,}0" /> W gehen in der Zelle verloren.
+Das Netz hat <InlineMath math="2{,}0\,\Omega" />, und die Zelle fügt ihre **eigenen <InlineMath math="1{,}0\,\Omega" />** in Reihe hinzu.
 
-**Ein gerissenes Stück**: Das Paar mit dem gerissenen Stück führt keinen Strom, das Netz ist also ein einzelner <InlineMath math="4{,}0\,\Omega" />-Zweig. Dann ist <InlineMath math="I = 6{,}0 \div (4{,}0 + 1{,}0) = 1{,}2" /> A, und das Netz nimmt <InlineMath math="1{,}2^2 \times 4{,}0 = 5{,}8" /> W auf. Der Riss erhöht den Widerstand, Strom und Leistung sinken also beide.
+## Strom und Leistung vor dem Bruch
 
-# Warum die anderen Antworten falsch sind
+Teile die Quellenspannung durch den Gesamtwiderstand und verwende dann <InlineMath math="I^2R" /> **nur mit dem Widerstand des Netzes**.
 
-- <InlineMath math="1{,}5\text{ A}" /> nach dem Riss vergisst den **Innenwiderstand**, der weiter seinen Anteil der EMK nimmt.
-- <InlineMath math="3{,}0\text{ A}" /> vergisst den Innenwiderstand von Anfang an.
-- <InlineMath math="12\text{ W}" /> und <InlineMath math="7{,}2\text{ W}" /> sind die Gesamtleistung der Quelle, <InlineMath math="EI" />, einschließlich des Verlusts in der Zelle.
+<BlockMath math="\begin{aligned}
+I&=\frac{E}{R+r}=\frac{6{,}0}{2{,}0+1{,}0}=2{,}0\text{ A}\\
+P&=I^2R=2{,}0^2\times 2{,}0=8{,}0\text{ W}
+\end{aligned}" />
+
+Die Zelle liefert insgesamt <InlineMath math="12\text{ W}" />, und **die übrigen <InlineMath math="4{,}0\text{ W}" /> gehen in der Zelle verloren**.
+
+## Strom und Leistung nach dem Bruch
+
+Das Paar mit dem gebrochenen Stück führt keinen Strom mehr, also besteht das Netz nur noch aus **einem Zweig mit <InlineMath math="4{,}0\,\Omega" />**.
+
+<BlockMath math="\begin{aligned}
+I&=\frac{6{,}0}{4{,}0+1{,}0}=1{,}2\text{ A}\\
+P&=1{,}2^2\times 4{,}0=5{,}76\text{ W}\approx 5{,}8\text{ W}
+\end{aligned}" />
+
+Der Bruch erhöht den Widerstand des Netzes, also **sinken Strom und Leistung beide**.
+
+## Antworten ohne Innenwiderstand oder mit Zellverlust
+
+- <InlineMath math="1{,}5\text{ A}" /> mit <InlineMath math="9{,}0\text{ W}" /> nach dem Bruch vergisst den **Innenwiderstand**, der weiterhin seinen Teil der Quellenspannung nimmt.
+- <InlineMath math="3{,}0\text{ A}" /> mit <InlineMath math="18\text{ W}" /> lässt den Innenwiderstand von Anfang an weg.
+- <InlineMath math="12\text{ W}" /> und danach <InlineMath math="7{,}2\text{ W}" /> sind die Gesamtleistung <InlineMath math="EI" />, die den Verlust in der Zelle mitzählt.
+
+# Antwort
+
+Die Zelle liefert **<InlineMath math="2{,}0\text{ A}" /> mit <InlineMath math="8{,}0\text{ W}" /> im Netz und nach dem Bruch <InlineMath math="1{,}2\text{ A}" /> mit <InlineMath math="5{,}8\text{ W}" />**.

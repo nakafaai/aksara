@@ -1,6 +1,26 @@
-# Venendruck und Abfall im Schlauch addieren, dann die Höhe bestimmen
+# Gegeben
 
-Die Flüssigkeit muss in eine Vene, die schon <InlineMath math="2{,}0" /> kPa über dem Luftdruck liegt, und auf dem Weg **verliert sie <InlineMath math="7{,}0" /> kPa** im engen Schlauch. Die Säule muss <InlineMath math="2{,}0 + 7{,}0 = 9{,}0" /> kPa liefern.
+Die Infusionsflüssigkeit hat die Dichte <InlineMath math="1050\text{ kg m}^{-3}" />, und der Beutel ist zur Luft hin offen. Der **Blutdruck in der Vene liegt <InlineMath math="2{,}0\text{ kPa}" /> über dem Atmosphärendruck**, und Schlauch und Nadel verursachen bei der richtigen Tropfrate einen **zusätzlichen Druckabfall von <InlineMath math="7{,}0\text{ kPa}" />**. Die Durchflussrate ist proportional zum Druckabfall über Schlauch und Nadel, und <InlineMath math="g=10\text{ m s}^{-2}" />.
+
+# Gesucht
+
+Wie hoch über der Vene die Flüssigkeitsoberfläche für die richtige Durchflussrate liegen muss und um welchen Faktor sich die Durchflussrate ändert, wenn der Beutel um weitere <InlineMath math="20\text{ cm}" /> angehoben wird.
+
+# Lösung
+
+Stell dir die Flüssigkeitssäule als Geldbeutel vor, der zwei Rechnungen bezahlen muss. Die Vene verlangt <InlineMath math="2{,}0\text{ kPa}" />, nur damit die Flüssigkeit hineinkommt, und der enge Schlauch <InlineMath math="7{,}0\text{ kPa}" />, damit sie mit der richtigen Rate durchfließt. Die **Höhe des Beutels bestimmt, wie viel Geld im Beutel ist**.
+
+> Nur der Druck, der nach dem Gegendruck der Vene übrig bleibt, treibt den Fluss durch den Schlauch. Hebst du den Beutel an, kommt der ganze Zusatzdruck diesem Rest zugute, also wächst der Fluss stärker als die Höhe.
+
+## Der nötige Druck der Säule
+
+Die Atmosphäre wirkt auf den offenen Beutel und auf den Patienten gleich, also zählen nur die Drücke über dem Atmosphärendruck. Die Säule muss **Vene und Schlauch zusammen** abdecken.
+
+<BlockMath math="\begin{aligned}
+\Delta p_{\text{Säule}}&=2{,}0+7{,}0=9{,}0\text{ kPa}=9000\text{ Pa}
+\end{aligned}" />
+
+Das Flussdiagramm unten zeigt die beiden Drücke, die die Säule liefern muss. Achte darauf, wie Vene und Schlauch in den einen Wert münden, den die Säule erreichen muss.
 
 <Mermaid
   title={<>Die Flüssigkeitssäule zahlt zwei Rechnungen</>}
@@ -13,12 +33,35 @@ Die Flüssigkeit muss in eine Vene, die schon <InlineMath math="2{,}0" /> kPa ü
   `}
 />
 
-Höhe: <InlineMath math="h = 9000 \div (1050 \times 10) = 0{,}86" /> m, also <InlineMath math="86" /> cm.
+Die Säule muss die Vene überwinden, **bevor sich überhaupt Flüssigkeit bewegt**, und nur der Rest drückt die Infusion durch den Schlauch.
 
-**Den Beutel anheben**: Bei <InlineMath math="0{,}857 + 0{,}20 = 1{,}057" /> m gibt die Flüssigkeitssäule <InlineMath math="1050 \times 10 \times 1{,}057 = 11{,}1" /> kPa. Die Vene nimmt weiter <InlineMath math="2{,}0" /> kPa, der Schlauch erhält also <InlineMath math="9{,}1" /> kPa statt <InlineMath math="7{,}0" /> kPa, und der Fluss wird <InlineMath math="9{,}1 \div 7{,}0 = 1{,}3" />-mal so schnell, mehr als die Höhen allein vermuten lassen.
+## Höhe des Beutels
 
-# Warum die anderen Antworten falsch sind
+Verwende <InlineMath math="p=h\rho g" /> für die Flüssigkeitssäule und löse nach der **Höhe über der Vene** auf.
 
-- <InlineMath math="19\text{ cm}" /> gleicht nur den Venendruck aus, der Tropf würde also **kaum fließen**.
-- <InlineMath math="67\text{ cm}" /> deckt den Abfall im Schlauch, vergisst aber den Gegendruck der Vene.
-- <InlineMath math="1{,}2" /> vergleicht die Höhen, doch die <InlineMath math="2{,}0" /> kPa der Vene sind ein fester Gegendruck, der Abfall im Schlauch wächst also schneller als die Höhe.
+<BlockMath math="\begin{aligned}
+h&=\frac{\Delta p_{\text{Säule}}}{\rho g}=\frac{9000}{1050\times 10}\\
+&=0{,}857\text{ m}\approx 86\text{ cm}
+\end{aligned}" />
+
+## Den Beutel um zwanzig Zentimeter anheben
+
+Die zusätzlichen <InlineMath math="0{,}20\text{ m}" /> Flüssigkeit fügen der Säule ihren vollen Druck hinzu. Die Vene nimmt weiterhin <InlineMath math="2{,}0\text{ kPa}" />, also **geht der ganze Zuwachs an den Schlauch**.
+
+<BlockMath math="\begin{aligned}
+\Delta p_{\text{zus}}&=0{,}20\times 1050\times 10=2100\text{ Pa}\\
+\Delta p_{\text{Schlauch}}&=7000+2100=9100\text{ Pa}\\
+\frac{\text{neuer Fluss}}{\text{alter Fluss}}&=\frac{9100}{7000}=1{,}3
+\end{aligned}" />
+
+Die Höhe wächst nur um einen Faktor von etwa <InlineMath math="1{,}2" />, der Druckanteil des Schlauchs aber um <InlineMath math="1{,}3" />. Der feste **Gegendruck der Vene** ist der Grund für den Unterschied.
+
+## Antworten mit nur einer bezahlten Rechnung
+
+- <InlineMath math="19\text{ cm}" /> gleicht nur den Druck der Vene aus, also würde die Infusion **kaum durch den Schlauch fließen**.
+- <InlineMath math="67\text{ cm}" /> deckt den Druckabfall im Schlauch ab, vergisst aber den Gegendruck der Vene von <InlineMath math="2{,}0\text{ kPa}" />.
+- Ein Faktor von <InlineMath math="1{,}2" /> vergleicht die Höhen, obwohl der feste Gegendruck der Vene den Druckabfall im Schlauch schneller wachsen lässt als die Höhe.
+
+# Antwort
+
+Die Flüssigkeitsoberfläche muss **etwa <InlineMath math="86\text{ cm}" /> über der Vene liegen, und weitere <InlineMath math="20\text{ cm}" /> machen den Fluss <InlineMath math="1{,}3" />-mal so schnell**.

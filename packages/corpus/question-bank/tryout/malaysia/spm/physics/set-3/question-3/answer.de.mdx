@@ -1,8 +1,40 @@
-# Der Reaktionsweg frisst den Platz zum Bremsen
+# Gegeben
 
-Bei <InlineMath math="20\text{ m s}^{-1}" />: Reaktionsweg <InlineMath math="20 \times 0{,}60 = 12" /> m, Bremsweg <InlineMath math="v^2 \div 2a = 400 \div 10 = 40" /> m, das Auto steht also nach <InlineMath math="52" /> m.
+Der Fahrer hat eine **Reaktionszeit von <InlineMath math="0{,}60\text{ s}" />**, in der das Auto seine Geschwindigkeit beibehält. Bei <InlineMath math="20\text{ m s}^{-1}" /> bremsen die Bremsen danach gleichmäßig mit <InlineMath math="5{,}0\text{ m s}^{-2}" />. An einem anderen Tag fährt er mit derselben Reaktionszeit <InlineMath math="30\text{ m s}^{-1}" />, und **auf nasser Straße** schaffen die Bremsen nur <InlineMath math="4{,}0\text{ m s}^{-2}" />.
 
-Bei <InlineMath math="30\text{ m s}^{-1}" /> ist allein der Reaktionsweg <InlineMath math="30 \times 0{,}60 = 18" /> m, es bleiben **nur <InlineMath math="34" /> m** zum Bremsen.
+# Gesucht
+
+Der Anhalteweg bei <InlineMath math="20\text{ m s}^{-1}" />, die nötige Bremsverzögerung, um bei <InlineMath math="30\text{ m s}^{-1}" /> auf demselben Weg anzuhalten, und die Geschwindigkeit, mit der das Auto auf nasser Straße das Hindernis erreicht.
+
+# Lösung
+
+Stell dir vor, du sollst einen Einkaufswagen vor einer Linie auf dem Boden anhalten, schaust aber im ersten Moment noch aufs Handy. Die Schritte in diesem Moment **fressen den Platz zum Anhalten auf**, und je schneller du gehst, desto mehr Platz verschwindet.
+
+> Der Anhalteweg ist Reaktionsweg plus Bremsweg. Der Reaktionsweg wächst im gleichen Maß wie die Geschwindigkeit, der Bremsweg aber mit dem Quadrat der Geschwindigkeit.
+
+## Anhalten bei der kleineren Geschwindigkeit
+
+Während der Reaktionszeit behält das Auto seine Geschwindigkeit, erst danach bremsen die Bremsen es von <InlineMath math="20\text{ m s}^{-1}" /> bis zum Stillstand.
+
+<BlockMath math="\begin{aligned}
+s_{\text{R}} &= 20\times0{,}60 = 12\text{ m}\\
+s_{\text{B}} &= \frac{v^2}{2a} = \frac{20^2}{2\times5{,}0} = 40\text{ m}\\
+s_{\text{A}} &= 12+40 = 52\text{ m}
+\end{aligned}" />
+
+Das Hindernis muss also **mindestens <InlineMath math="52\text{ m}" /> entfernt** sein, damit das Auto rechtzeitig steht.
+
+## Stärker bremsen bei der größeren Geschwindigkeit
+
+Bei <InlineMath math="30\text{ m s}^{-1}" /> legt das Auto in derselben Reaktionszeit mehr Weg zurück, also bleibt von den <InlineMath math="52\text{ m}" /> weniger zum Bremsen.
+
+<BlockMath math="\begin{aligned}
+s_{\text{R}} &= 30\times0{,}60 = 18\text{ m}\\
+s_{\text{B}} &= 52-18 = 34\text{ m}\\
+a &= \frac{v^2}{2s} = \frac{30^2}{2\times34} = 13{,}2\text{ m s}^{-2}
+\end{aligned}" />
+
+Das Diagramm unten teilt den Anhalteweg bei jeder Geschwindigkeit in seine zwei Teile. Vergleich die Balken des Bremswegs, denn das schnellere Auto bekommt den kürzeren.
 
 <Chart
   title={<>Reaktions- und Bremsweg</>}
@@ -16,12 +48,25 @@ Bei <InlineMath math="30\text{ m s}^{-1}" /> ist allein der Reaktionsweg <Inline
   description={<>Bei <InlineMath math="20\text{ m s}^{-1}" />: <InlineMath math="12\text{ m}" /> Reaktionsweg und <InlineMath math="40\text{ m}" /> Bremsweg. Bei <InlineMath math="30\text{ m s}^{-1}" />: <InlineMath math="18\text{ m}" /> Reaktionsweg lassen nur <InlineMath math="34\text{ m}" /> zum Bremsen.</>}
 />
 
-Nötige Verzögerung: <InlineMath math="a = v^2 \div 2s = 900 \div 68 = 13{,}2\text{ m s}^{-2}" />, mehr als das Zweieinhalbfache der ursprünglichen Bremsung.
+Das Auto ist nur anderthalbmal so schnell, hat aber **weniger Platz zum Bremsen**, also müssen die Bremsen mehr als zweieinhalbmal so stark wirken wie vorher.
 
-**Nasse Straße**: Das Auto legt vor dem Bremsen noch <InlineMath math="18" /> m zurück, es bleiben <InlineMath math="52 - 18 = 34" /> m Bremsweg. Dann ist <InlineMath math="v^2 = 30^2 - 2 \times 4{,}0 \times 34 = 628" />, das Auto erreicht das Hindernis also mit etwa <InlineMath math="25" /> m/s.
+## Ankunft am Hindernis auf nasser Straße
 
-# Warum die anderen Antworten falsch sind
+Mit nur <InlineMath math="4{,}0\text{ m s}^{-2}" /> Verzögerung fährt das Auto erst <InlineMath math="18\text{ m}" /> ungebremst und bremst dann auf den restlichen <InlineMath math="34\text{ m}" />, ohne zum Stehen zu kommen. Bestimm seine Geschwindigkeit am Ende dieser <InlineMath math="34\text{ m}" />.
 
-- <InlineMath math="8{,}7\text{ m s}^{-2}" /> und <InlineMath math="22\text{ m s}^{-1}" /> lassen jedes Mal den **Reaktionsweg** weg.
-- <InlineMath math="40\text{ m}" /> ist nur der Bremsweg, ohne die <InlineMath math="12" /> m während der Reaktionszeit.
-- <InlineMath math="22\text{ m s}^{-1}" /> nach richtigem ersten Teil bremst über alle <InlineMath math="52" /> m und vergisst die <InlineMath math="18" /> m vor dem Bremsen.
+<BlockMath math="\begin{aligned}
+v^2 &= u^2-2as = 30^2-2(4{,}0)(34) = 628\\
+v &= \sqrt{628} = 25{,}1\text{ m s}^{-1}
+\end{aligned}" />
+
+Das Auto erreicht das Hindernis mit **etwa <InlineMath math="25\text{ m s}^{-1}" />**, also noch mit dem größten Teil seiner Anfangsgeschwindigkeit.
+
+## Antworten mit falsch gesetztem Reaktionsweg
+
+- <InlineMath math="52\text{ m}" />, <InlineMath math="8{,}7\text{ m s}^{-2}" /> und etwa <InlineMath math="22\text{ m s}^{-1}" /> lassen die Bremsen bei der größeren Geschwindigkeit über die ganzen <InlineMath math="52\text{ m}" /> wirken, **der Reaktionsweg fehlt** also zweimal.
+- <InlineMath math="40\text{ m}" />, <InlineMath math="11{,}3\text{ m s}^{-2}" /> und etwa <InlineMath math="25\text{ m s}^{-1}" /> nehmen den Bremsweg allein als Anhalteweg und vergessen die <InlineMath math="12\text{ m}" /> während der Reaktionszeit.
+- <InlineMath math="52\text{ m}" />, <InlineMath math="13{,}2\text{ m s}^{-2}" /> und etwa <InlineMath math="22\text{ m s}^{-1}" /> stimmen in den ersten zwei Teilen, bremsen auf nasser Straße aber über alle <InlineMath math="52\text{ m}" /> und vergessen die <InlineMath math="18\text{ m}" /> vor dem Bremsen.
+
+# Antwort
+
+Der Anhalteweg bei <InlineMath math="20\text{ m s}^{-1}" /> beträgt **<InlineMath math="52\text{ m}" />**, bei <InlineMath math="30\text{ m s}^{-1}" /> bräuchten die Bremsen **<InlineMath math="13{,}2\text{ m s}^{-2}" />**, und auf nasser Straße erreicht das Auto das Hindernis mit **etwa <InlineMath math="25\text{ m s}^{-1}" />**.

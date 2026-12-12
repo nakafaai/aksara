@@ -1,6 +1,27 @@
-# Compare the new speed with the escape speed at r
+# Given
 
-In a circular orbit <InlineMath math="v=\sqrt{GM/r}" />, and the escape speed from the same radius is <InlineMath math="\sqrt{2GM/r}=\sqrt2\,v" />. **So <InlineMath math="\sqrt2\,v" /> is exactly the escape speed where the satellite is**, and I is true. Kinetic energy goes as <InlineMath math="v^2" />, so it doubles, and II is true.
+A satellite moves in a circular orbit of radius <InlineMath math="r" /> around a planet at speed <InlineMath math="v" />. **A short engine burn raises its speed to <InlineMath math="\sqrt2\,v" />** without changing its direction. Four statements about escape, kinetic energy, escape speed and the period are to be judged.
+
+# Asked
+
+Which of the four statements about the satellite are correct.
+
+# Solution
+
+A marble rolling round the inside of a bowl stays in the bowl at its usual speed. Flick it faster and it climbs higher, and **with enough speed it leaves the bowl for good**. For the satellite, the bowl is the planet's gravity.
+
+> At any radius, the escape speed is exactly <InlineMath math="\sqrt2" /> times the speed of a circular orbit at that same radius.
+
+## Orbital speed and escape speed at radius r
+
+Gravity supplies the centripetal force of the circular orbit, while escape needs enough kinetic energy to climb out of the planet's gravitational pull. **Both speeds depend only on <InlineMath math="M" /> and <InlineMath math="r" />**.
+
+<BlockMath math="\begin{aligned}
+\frac{GMm}{r^2}=\frac{mv^2}{r}\ &\Rightarrow\ v=\sqrt{\frac{GM}{r}}\\
+v_e&=\sqrt{\frac{2GM}{r}}=\sqrt2\,v
+\end{aligned}" />
+
+The chart below compares three speeds at radius <InlineMath math="r" /> in units of <InlineMath math="v" />. Compare the bar after the burn with the bar for the escape speed.
 
 <Chart
   title={<>Speeds at radius r</>}
@@ -13,12 +34,36 @@ In a circular orbit <InlineMath math="v=\sqrt{GM/r}" />, and the escape speed fr
   valueLabel="Speed (multiples of v)"
 />
 
-III is false because escape speed falls with distance, <InlineMath math="\sqrt{2GM/r}" /> is smaller at <InlineMath math="r" /> than at the surface, not larger. IV is false because <InlineMath math="T=2\pi\sqrt{r^3/GM}" /> contains no mass of the satellite.
+The bar after the burn reaches exactly the escape speed bar, so **the burn gives just enough speed to escape**. Statement I is true.
 
-So only I and II are correct.
+## Kinetic energy in statement II
 
-# Why the other options are wrong
+Kinetic energy grows with the square of the speed, so **multiplying the speed by <InlineMath math="\sqrt2" /> doubles it**.
 
-- I, II and III only accepts III. **Escape speed is smaller farther out**, since <InlineMath math="r" /> sits in the denominator.
-- II and IV only rejects I and accepts IV, but the period does not depend on the satellite's mass.
-- I and III only misses II and keeps the false III.
+<BlockMath math="\frac{E_k'}{E_k}=\frac{\tfrac12m(\sqrt2\,v)^2}{\tfrac12mv^2}=2" />
+
+Statement II is true.
+
+## Escape speed in statement III
+
+The escape speed has <InlineMath math="r" /> in the denominator, so **it is smaller farther from the planet**. The orbit radius <InlineMath math="r" /> is larger than the planet's radius <InlineMath math="R" />, so the ratio below is less than one.
+
+<BlockMath math="\frac{v_e(r)}{v_e(R)}=\sqrt{\frac{R}{r}}<1" />
+
+The escape speed at <InlineMath math="r" /> is less than at the surface, not <InlineMath math="\sqrt2" /> times it, so statement III is false.
+
+## Period in statement IV
+
+The period is the time for one full circle at the orbital speed. **The mass of the satellite cancels**, so statement IV is false.
+
+<BlockMath math="T=\frac{2\pi r}{v}=2\pi\sqrt{\frac{r^3}{GM}}" />
+
+## Where the statement choices go wrong
+
+- I, II and III only accepts III, **forgetting that escape speed falls with distance**.
+- II and IV only rejects I although <InlineMath math="\sqrt2\,v" /> matches the escape speed at <InlineMath math="r" />, and accepts IV although the period ignores the satellite's mass.
+- I and III only drops the true statement II and keeps the false III.
+
+# Answer
+
+The correct statements are **I and II**, since <InlineMath math="\sqrt2\,v" /> is exactly the escape speed at radius <InlineMath math="r" /> and the kinetic energy doubles.

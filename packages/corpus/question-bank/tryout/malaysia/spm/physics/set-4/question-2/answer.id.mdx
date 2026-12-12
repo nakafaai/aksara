@@ -1,6 +1,22 @@
-# Hitung ayunannya, bukan angka yang diucapkan
+# Diketahui
 
-Hitungan dimulai dari "satu" tanpa ada ayunan yang selesai, jadi "dua puluh" hanya menandai **sembilan belas ayunan**. Periodenya <InlineMath math="36{,}0 \div 19 = 1{,}89" /> s.
+Sebuah bandul sederhana panjangnya <InlineMath math="0{,}900\text{ m}" />. Siswa itu mengucapkan "satu" saat beban dilepas dan menghentikan stopwatch pada hitungan "dua puluh" saat beban kembali ke titik lepas, **dengan pembacaan <InlineMath math="36{,}0\text{ s}" />**. Tiap tekanan bisa terlalu cepat atau lambat sampai <InlineMath math="0{,}10\text{ s}" />, dan periodenya mengikuti rumus berikut:
+
+<BlockMath math="T=2\pi\sqrt{\dfrac{l}{g}}" />
+
+# Ditanyakan
+
+Nilai <InlineMath math="g" /> dari pembacaan itu, dan persentase kesalahan terbesar pada nilai itu akibat tekanan stopwatch.
+
+# Penyelesaian
+
+Bayangkan menghitung anak tangga. Berdiri di anak tangga pertama dan menyebutnya "satu" berarti saat sampai di anak tangga kedua puluh, kamu baru naik sembilan belas anak tangga. **Angka yang diucapkan menghitung posisi, bukan ayunan**.
+
+> Mengucapkan "satu" saat pelepasan memberi satu ayunan lengkap lebih sedikit daripada angka terakhir yang diucapkan, dan kesalahan pada periode berlipat dua pada <InlineMath math="g" />.
+
+## Periode dan nilai g
+
+"Dua puluh" menandai **hanya sembilan belas ayunan lengkap**. Diagram alir berikut mengikuti hitungan itu sampai ke nilai <InlineMath math="g" />. Baca dari kiri ke kanan.
 
 <Mermaid
   title={<>Menghitung Ayunan dengan Benar</>}
@@ -10,16 +26,31 @@ Hitungan dimulai dari "satu" tanpa ada ayunan yang selesai, jadi "dua puluh" han
       N0["Hitungan 1 saat dilepas, 20 di akhir"] --> N1["19 ayunan dalam 36,0 s"]
       N1 --> N2["T = 36,0 ÷ 19 = 1,89 s"]
       N2 --> N3["g = 4π² × 0,900 ÷ 1,89² = 9,9 m s⁻²"]
-      N3 --> N4["l = 9,9 × 2,00² ÷ 4π² = 1,00 m"]
   `}
 />
 
-Maka <InlineMath math="g = \dfrac{4\pi^2 l}{T^2} = \dfrac{4\pi^2 \times 0{,}900}{1{,}89^2} = 9{,}9\text{ m s}^{-2}" />. Untuk <InlineMath math="T = 2{,}00" /> s, <InlineMath math="l = \dfrac{gT^2}{4\pi^2} = \dfrac{9{,}9 \times 4{,}00}{39{,}5} = 1{,}00" /> m, karena panjang sebanding kuadrat periode.
+**Hitungan menentukan periode**, dan periode menentukan <InlineMath math="g" />, seperti langkah berikut:
 
-**Seberapa jauh g bisa meleset**: dua tekanan bersama bisa menggeser waktu sampai <InlineMath math="0{,}20" /> s dalam <InlineMath math="36{,}0" /> s, yaitu <InlineMath math="0{,}56\%" /> dari periode. Karena <InlineMath math="g" /> sebanding <InlineMath math="1 \div T^2" />, kesalahan itu **berlipat dua** pada <InlineMath math="g" />: sekitar <InlineMath math="1{,}1\%" />.
+<BlockMath math="\begin{aligned}
+T&=\tfrac{36{,}0}{19}=1{,}895\text{ s}\\
+g&=\dfrac{4\pi^2l}{T^2}=\dfrac{4\pi^2\times0{,}900}{1{,}895^2}=9{,}9\text{ m s}^{-2}
+\end{aligned}" />
 
-# Kenapa pilihan lain salah
+## Seberapa jauh g bisa meleset
 
-- <InlineMath math="11{,}0\text{ m s}^{-2}" /> membagi dengan dua puluh, menganggap "satu" yang diucapkan sebagai ayunan yang **sudah selesai**.
-- <InlineMath math="0{,}56\%" /> adalah kesalahan periode, padahal <InlineMath math="g" /> bergantung pada kuadrat periode, yang menggandakannya.
-- <InlineMath math="0{,}28\%" /> hanya menghitung satu tekanan, padahal memulai dan menghentikan masing-masing bisa meleset.
+Dua tekanan bersama bisa menggeser waktu sampai <InlineMath math="0{,}20\text{ s}" />. Karena <InlineMath math="g" /> sebanding dengan <InlineMath math="1/T^2" />, **persentase kesalahannya berlipat dua**:
+
+<BlockMath math="\begin{aligned}
+\tfrac{0{,}20}{36{,}0}\times100\%&=0{,}56\%\\
+2\times0{,}56\%&=1{,}1\%
+\end{aligned}" />
+
+## Nilai yang meleset
+
+- <InlineMath math="11{,}0\text{ m s}^{-2}" /> membagi dengan dua puluh, padahal **ucapan "satu" bukan ayunan lengkap**.
+- <InlineMath math="0{,}56\%" /> adalah kesalahan pada periode, padahal <InlineMath math="g" /> bergantung pada kuadrat periode.
+- <InlineMath math="0{,}28\%" /> hanya menghitung satu tekanan, padahal saat mulai dan saat berhenti masing-masing bisa meleset.
+
+# Jawaban
+
+**Pembacaan itu memberi <InlineMath math="g=9{,}9\text{ m s}^{-2}" />, dan tekanan stopwatch bisa membuatnya meleset sekitar <InlineMath math="1{,}1\%" />**.

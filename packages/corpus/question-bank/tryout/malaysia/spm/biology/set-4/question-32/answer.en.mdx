@@ -1,12 +1,32 @@
-# Follow each Z chromosome from parent to chick
+# Given
 
-A daughter is <InlineMath math="ZW" />, and her <InlineMath math="W" /> comes from her mother, so her **only Z comes from her father**. A son gets one <InlineMath math="Z" /> from each parent.
+In chickens, a **male is <InlineMath math="ZZ" /> and a female is <InlineMath math="ZW" />**, and the feather gene sits only on the <InlineMath math="Z" /> chromosome. The barred allele <InlineMath math="B" /> is **dominant over the plain allele** <InlineMath math="b" />. A plain male is mated with a barred female, and their chicks are then mated with each other.
+
+# Asked
+
+What the first-generation chicks look like and what share of the second-generation daughters are barred.
+
+# Solution
+
+Think of the <InlineMath math="Z" /> chromosome as **an heirloom that a hen can hand only to her sons**, because her daughters receive her <InlineMath math="W" /> instead. Each daughter therefore carries the <InlineMath math="Z" /> of her father and nothing else.
+
+> A sex linked trait shows up directly in a hen, because her single <InlineMath math="Z" /> decides it with no second copy to mask a recessive allele.
+
+## Following the alleles through two generations
+
+The crosses below follow each <InlineMath math="Z" /> chromosome from the parents into both generations:
 
 <MathContainer>
 <BlockMath math="\text{parents}: Z^bZ^b\ (\text{plain male})\times Z^BW\ (\text{barred female})" />
 <BlockMath math="\text{first generation}: \text{sons } Z^BZ^b\ (\text{barred}),\qquad \text{daughters } Z^bW\ (\text{plain})" />
 <BlockMath math="\text{second generation}: Z^BZ^b\times Z^bW\ \Rightarrow\ \text{daughters } Z^BW,\ Z^bW\ \Rightarrow\ \tfrac{1}{2}\text{ barred}" />
 </MathContainer>
+
+Every **first-generation son is barred and every daughter is plain**, because a son takes <InlineMath math="Z^B" /> from his mother and a daughter takes <InlineMath math="Z^b" /> from her father.
+
+## How many chicks are barred in each group
+
+The chart below shows the share of barred chicks among the sons and the daughters of each generation.
 
 <Chart
   title={<>Barred Chicks in Each Group</>}
@@ -19,10 +39,14 @@ A daughter is <InlineMath math="ZW" />, and her <InlineMath math="W" /> comes fr
   description={<>All first-generation sons are barred and no first-generation daughters are. In the second generation, half the sons and half the daughters are barred.</>}
 />
 
-Every first-generation son gets <InlineMath math="Z^B" /> from his barred mother and is barred, while every daughter gets <InlineMath math="Z^b" /> from her plain father and is plain. Farmers use this cross to sort day-old chicks by sex from their feathers. In the second generation, each daughter gets one of her father's two <InlineMath math="Z" /> chromosomes, so half are barred.
+In the second generation, each daughter takes one of her father's two <InlineMath math="Z" /> chromosomes, <InlineMath math="Z^B" /> or <InlineMath math="Z^b" />, so **half the daughters are barred**.
 
-# Why the other options are wrong
+## Answers that ignore where each Z comes from
 
-- All chicks barred treats the gene as **autosomal**, so a dominant allele from one parent reaches every chick.
-- Half of each sex barred would need a **heterozygous parent**, but the male is <InlineMath math="Z^bZ^b" /> and the female has only one <InlineMath math="Z" />.
-- Sons plain and daughters barred applies the **human pattern**, where the father passes his X to daughters, to a bird where the mother is the one with two different sex chromosomes.
+- All chicks barred with a quarter of the daughters barred treats the gene as **autosomal**, as if the dominant allele from one parent reached every chick.
+- Half of each sex barred would need **a heterozygous parent**, but the male is <InlineMath math="Z^bZ^b" /> and the female has only one <InlineMath math="Z" />.
+- Sons plain and daughters barred applies the **human pattern**, where a father passes his X to his daughters, to a bird where the mother has the two different sex chromosomes.
+
+# Answer
+
+In the first generation, **all sons are barred and all daughters are plain, and half of the second-generation daughters are barred**.

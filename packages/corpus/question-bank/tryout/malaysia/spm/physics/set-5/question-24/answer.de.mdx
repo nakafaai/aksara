@@ -1,6 +1,31 @@
-# Beim Gehirn beginnen und auf dem Weg nach unten den Druck jeder Blutsäule addieren
+# Gegeben
 
-Das Herz muss die <InlineMath math="10" /> kPa des Gehirns **plus die Blutsäule** darüber liefern: <InlineMath math="10\,000 + 1050 \times 9{,}81 \times 2{,}5 = 35\,800" /> Pa, etwa <InlineMath math="36" /> kPa.
+Wenn die Giraffe steht, liegt ihr Gehirn <InlineMath math="2{,}5\text{ m}" /> über dem Herzen, und **das Gehirn braucht mindestens <InlineMath math="10\text{ kPa}" /> über dem Luftdruck**. Blut hat die Dichte <InlineMath math="1050\text{ kg m}^{-3}" />, und es gilt <InlineMath math="g=9{,}81\text{ N kg}^{-1}" />.
+
+Mit gesenktem Kopf liegt das Gehirn <InlineMath math="1{,}5\text{ m}" /> unter dem Herzen, der Herzdruck bleibt gleich, und **das Gehirn verträgt höchstens <InlineMath math="20\text{ kPa}" />**. Beim schnellen Anheben öffnen die Klappen ganz, und der Herzdruck über dem Luftdruck sinkt kurz um <InlineMath math="20\%" />.
+
+# Gesucht
+
+Um wie viel die Klappen im Hals den Druck am Gehirn bei gesenktem Kopf senken müssen, und welcher Druck direkt nach einem schnellen Anheben am Gehirn ankommt.
+
+# Lösung
+
+Halte das Ende eines langen Gartenschlauchs hoch, und das Wasser tröpfelt nur heraus. Senk es auf den Boden, und derselbe Hahn lässt es kräftig spritzen. Blut im langen Hals einer Giraffe verhält sich genauso, weil **jeder Meter Blut über oder unter dem Herzen** den Druck verändert.
+
+> Der Druck in einer ruhenden Flüssigkeit steigt nach unten um <InlineMath math="h\rho g" /> und sinkt nach oben um denselben Betrag, also ergibt ein und derselbe Herzdruck ganz verschiedene Drücke an einem Gehirn darüber und einem Gehirn darunter.
+
+## Herzdruck im Stehen
+
+Beginne am Gehirn mit seinem Mindestwert von <InlineMath math="10\text{ kPa}" /> und geh dann die <InlineMath math="2{,}5\text{ m}" /> hohe Blutsäule hinunter zum Herzen. **Nach unten wächst der Druck**.
+
+<BlockMath math="\begin{aligned}
+P_{\text{Herz}}&=P_{\text{Gehirn}}+h\rho g\\
+&=10\,000+(2{,}5)(1050)(9{,}81)\\
+&=10\,000+25\,751\\
+&=35\,751\text{ Pa}\approx35{,}8\text{ kPa}
+\end{aligned}" />
+
+Das Diagramm unten zeigt den Blutdruck der stehenden Giraffe am Gehirn, am Herzen und an den Füßen. Achte darauf, wie die Balken nach unten am Körper wachsen.
 
 <Chart
   title={<>Der Druck wächst mit der Tiefe unter dem Gehirn</>}
@@ -13,16 +38,37 @@ Das Herz muss die <InlineMath math="10" /> kPa des Gehirns **plus die Blutsäule
   description={<>Vom kleinsten Druck aus, den das Gehirn braucht, erhöht jeder Meter Blut darunter den Druck, zuerst bis zum Herzen, dann bis zu den Füßen.</>}
 />
 
-Die Füße liegen weitere <InlineMath math="2{,}1" /> m tiefer, der Druck **steigt also weiter**: <InlineMath math="35\,800 + 1050 \times 9{,}81 \times 2{,}1 = 57\,400" /> Pa, etwa <InlineMath math="57" /> kPa.
+Jeder Punkt unter dem Herzen bekommt **mehr als den Herzdruck**, wie die Füße zeigen. Wenn die Giraffe trinkt, wird ihr Gehirn zu einem dieser tiefen Punkte.
 
-**Kopf hinunter zum Trinken**: Das Gehirn liegt jetzt unter dem Herzen, die Blutsäule **erhöht** also den Druck: <InlineMath math="35\,800 + 1050 \times 9{,}81 \times 1{,}5 = 51\,200" /> Pa, etwa <InlineMath math="51" /> kPa, das Fünffache dessen, was das Gehirn braucht.
+## Senkung durch die Klappen bei gesenktem Kopf
 
-**Die Klappen**: Mit gesenktem Kopf bekäme das Gehirn etwa <InlineMath math="51" /> kPa, die Klappen müssen also <InlineMath math="51 - 20 = 31" /> kPa abbauen, darum braucht eine Giraffe **besondere Klappen** im Hals.
+Mit gesenktem Kopf bleibt der Herzdruck gleich, und das Gehirn liegt <InlineMath math="1{,}5\text{ m}" /> unter dem Herzen. Addiere diese Säule und vergleiche das Ergebnis mit **der sicheren Grenze von <InlineMath math="20\text{ kPa}" />**.
 
-**Den Kopf heben**: Das Herz liefert kurz nur <InlineMath math="0{,}80 \times 35{,}8 = 28{,}6" /> kPa, die <InlineMath math="2{,}5" /> m hohe Säule nimmt davon <InlineMath math="25{,}8" /> kPa, es bleiben etwa <InlineMath math="3" /> kPa am Gehirn, **weit unter seinem Bedarf**, darum kann eine Giraffe ohnmächtig werden, wenn sie den Kopf zu schnell hebt.
+<BlockMath math="\begin{aligned}
+P_{\text{gesenkt}}&=35\,751+(1{,}5)(1050)(9{,}81)\\
+&=35\,751+15\,451=51\,202\text{ Pa}\approx51{,}2\text{ kPa}\\
+\Delta P&=51{,}2-20=31{,}2\text{ kPa}\approx31\text{ kPa}
+\end{aligned}" />
 
-# Warum die anderen Antworten falsch sind
+Ohne Klappen bekäme das Gehirn etwa <InlineMath math="51\text{ kPa}" />, also **müssen die Klappen etwa <InlineMath math="31\text{ kPa}" /> abbauen**, um den Druck auf die sichere Grenze zu senken.
 
-- <InlineMath math="21\text{ kPa}" /> hebt das Blut zum Gehirn, vergisst aber die <InlineMath math="10" /> kPa, die das **Gehirn noch braucht**, der Herzdruck ist also zu niedrig.
-- Keine Senkung hält das Gehirn weiter über dem Herzen, doch der gesenkte Kopf **fügt** eine Blutsäule hinzu.
-- <InlineMath math="41\text{ kPa}" /> und <InlineMath math="8\text{ kPa}" /> kürzen den Druck am Gehirn, doch der Abfall um <InlineMath math="20\%" /> betrifft den Druck des **Herzens**.
+## Druck am Gehirn nach schnellem Anheben
+
+Beim schnellen Anheben fällt der Herzdruck kurz auf <InlineMath math="80\%" /> seines Werts. Die Klappen sind ganz offen und senken nichts, also wird **die ganze <InlineMath math="2{,}5\text{ m}" /> hohe Säule** auf dem Weg nach oben abgezogen.
+
+<BlockMath math="\begin{aligned}
+P_{\text{Herz}}'&=0{,}80\times35\,751=28\,601\text{ Pa}\\
+P_{\text{Gehirn}}'&=28\,601-25\,751=2\,850\text{ Pa}\approx3\text{ kPa}
+\end{aligned}" />
+
+Nur etwa <InlineMath math="3\text{ kPa}" /> kommen am Gehirn an, **weit unter den <InlineMath math="10\text{ kPa}" />, die es braucht**. Deshalb kann einer Giraffe schwindlig werden, wenn sie den Kopf zu schnell hebt.
+
+## Fehler mit der Blutsäule
+
+- <InlineMath math="21\text{ kPa}" /> ohne Blut am Gehirn lässt beim Herzdruck die <InlineMath math="10\text{ kPa}" /> des Gehirns weg, also **fällt der Herzdruck zu niedrig aus**.
+- Keine Senkung mit etwa <InlineMath math="10\text{ kPa}" /> behandelt das gesenkte Gehirn, als läge es noch über dem Herzen, und übersieht den Abfall um <InlineMath math="20\%" />, doch **ein gesenkter Kopf fügt eine Blutsäule hinzu**.
+- <InlineMath math="41\text{ kPa}" /> mit etwa <InlineMath math="8\text{ kPa}" /> senkt den Druck bis auf das Minimum von <InlineMath math="10\text{ kPa}" /> und wendet den Abfall um <InlineMath math="20\%" /> auf das Gehirn an, doch **der Abfall geschieht am Herzen**.
+
+# Antwort
+
+Die Klappen müssen den Druck **um etwa <InlineMath math="31\text{ kPa}" /> senken, und nach einem schnellen Anheben kommen nur etwa <InlineMath math="3\text{ kPa}" /> am Gehirn an**.

@@ -1,0 +1,110 @@
+export const metadata = {
+  title: "Strömende Fluide nach Bernoulli",
+  description:
+    "Nutze die Kontinuitätsgleichung für Rohre, verknüpfe schnelle Strömung mit niedrigem Druck und erkläre Venturirohr, Tragflügel und Bernoulli im Alltag.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Druck",
+};
+
+## Gleichmäßige Rohrströmung
+
+Hältst du den Daumen auf das Ende eines Gartenschlauchs, spritzt das Wasser schneller heraus. Bei gleichmäßiger Strömung muss in jeder Sekunde an jeder Stelle des Rohrs dasselbe Volumen vorbeifließen. Das ist die **Kontinuitätsgleichung**:
+
+<BlockMath math="A_1 \cdot v_1 = A_2 \cdot v_2" />
+
+Wo sich das Rohr verengt, sinkt die Fläche <InlineMath math="A" />, und die Geschwindigkeit <InlineMath math="v" /> steigt im selben Verhältnis. Halber Durchmesser bedeutet ein Viertel der Fläche, die Flüssigkeit fließt also **viermal so schnell**. Blut fließt ebenso schneller, wo eine Ablagerung eine Arterie verengt, und Flüsse strömen an engen Stellen rascher.
+
+## Schneller heißt weniger Druck
+
+In strömenden Fluiden tauschen Druck und Bewegungsenergie die Rollen. Das **Prinzip von Bernoulli** besagt, dass ein Fluid dort, wo es schneller strömt, einen geringeren Druck hat. Entlang einer waagerechten Stromlinie bleibt die Summe konstant:
+
+<BlockMath math="p + \frac{1}{2}\rho \cdot v^2 = \text{konstant}" />
+
+> Ein Fluid wird nur schneller, wenn etwas es vorwärts schiebt, also strömt es von höherem zu niedrigerem Druck.
+
+Bläst du über einen Papierstreifen, den du unter die Lippen hältst, zeigt sich der Effekt. Die schnelle Luft über dem Streifen hat **geringeren Druck**, deshalb hebt sich der Streifen zur Strömung hin, statt nach unten gedrückt zu werden. Das Prinzip trägt den Namen von Daniel Bernoulli, der es im Jahr <InlineMath math="1738" /> veröffentlichte.
+
+## Das Venturirohr
+
+Ein **Venturirohr** hat eine enge Stelle zwischen zwei weiteren Abschnitten. Senkrechte Steigrohre zeigen den Druck als Wassersäulen an. Probiere das Labor unten aus und vergleiche die Säulen über dem weiten und dem engen Teil.
+
+<VenturiTubeLab
+  title={<>Wasser beschleunigt im engen Venturi Rohr</>}
+  description={
+    <>
+      Wasser strömt mit <InlineMath math="0{,}50\ \text{m/s}" /> durch ein{" "}
+      <InlineMath math="4{,}0\ \text{cm}" />-Rohr, das sich auf{" "}
+      <InlineMath math="2{,}0\ \text{cm}" /> verengt.
+    </>
+  }
+  labels={{
+    drop: <>Säule tiefer um</>,
+    faster: <>Tempo im engen Teil</>,
+    speed: <>Tempo im weiten Teil</>,
+    speedName: "Tempo im weiten Teil",
+    viewLabel: "Wasser strömt durch ein Venturi-Rohr mit Steigrohren",
+  }}
+  narrow={2}
+  speed={0.5}
+  wide={4}
+/>
+
+Die Engstelle hat ein Viertel der Fläche, also steigt die Geschwindigkeit von <InlineMath math="0{,}50" /> auf <InlineMath math="2{,}0\ \text{m/s}" />. Die Säule über der Engstelle **steht tiefer** und zeigt den Druckabfall. Wasserwerke messen mit Venturizählern genau so, wie viel Wasser durch eine Hauptleitung fließt.
+
+## Auftrieb am Tragflügel
+
+Ein **Tragflügel** ist so gewölbt, dass die Luft oben schneller strömt als unten. Der Druck unter dem Flügel ist deshalb höher, und der Unterschied drückt den Flügel nach oben:
+
+<BlockMath math="\Delta p = \frac{1}{2}\rho \cdot \left(v_{\text{oben}}^2 - v_{\text{unten}}^2\right)" />
+
+Verändere unten die Geschwindigkeit der Luft über dem Flügel und verfolge den Druckunterschied.
+
+<MathVisual
+  title={<>Druckunterschied am Flügel gegen die Luftgeschwindigkeit oben</>}
+  description={
+    <>
+      <InlineMath math="\Delta p = 0{,}6(v^2 - 60^2)" /> Pa für Luft mit{" "}
+      <InlineMath math="1{,}2\ \text{kg/m}^3" />. Bei{" "}
+      <InlineMath math="70\ \text{m/s}" /> beträgt der Druckunterschied{" "}
+      <InlineMath math="780\ \text{Pa}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 60, max: 90 }, y: { min: 0, max: 2800 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "s", min: 60, max: 90, value: 70, step: 1, label: "s" },
+    ],
+    objects: [
+      { id: "lift", kind: "function", appearance: "primary", formula: "0.6*(x^2 - 3600)", domain: { min: 60, max: 90 } },
+      { id: "now", kind: "marker", x: "s", y: "0.6*(s^2 - 3600)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "difference", formula: "0.6*(s^2 - 3600)" },
+      { key: "wing", formula: "0.6*(s^2 - 3600)*20" },
+    ],
+  }}
+  labels={{
+    s: <>Luftgeschwindigkeit über dem Flügel in <InlineMath math="\text{m/s}" /></>,
+    difference: <>Druckunterschied in <InlineMath math="\text{Pa}" /></>,
+    wing: <>Auftriebskraft an <InlineMath math="20\ \text{m}^2" /> Flügel in <InlineMath math="\text{N}" /></>,
+  }}
+/>
+
+Mit <InlineMath math="70\ \text{m/s}" /> oben und <InlineMath math="60\ \text{m/s}" /> unten beträgt der Unterschied <InlineMath math="780\ \text{Pa}" />. Ein Flügel mit <InlineMath math="20\ \text{m}^2" /> erhält dann <InlineMath math="15{.}600\ \text{N}" /> **Auftrieb**. Echte Flügel sind zudem leicht angestellt, lenken die Luft nach unten ab und gewinnen so beim Start weiteren Auftrieb.
+
+## Bernoulli im Alltag
+
+Dasselbe Prinzip erklärt viele Geräte und manche Gefahr. In jedem Fall gibt es einen Bereich **schneller Strömung** mit niedrigem Druck und daneben einen Bereich langsamer Strömung, in dem der Druck höher bleibt. Der Druckunterschied schiebt dann etwas, eine Flüssigkeit, ein Gas oder sogar ein Schiff, zur schnellen Strömung hin.
+
+### Brenner und Zerstäuber
+
+Im **Bunsenbrenner** strömt Gas schnell durch eine enge Düse. Der niedrige Druck dort saugt Luft durch die seitlichen Öffnungen an, sodass das Gas mit heißer blauer Flamme brennt. Parfümzerstäuber und Vergaser ziehen Flüssigkeit auf dieselbe Weise in einen schnellen Luftstrom.
+
+### Schiffe und Züge
+
+Fahren zwei Schiffe nebeneinander, strömt das Wasser schnell durch den engen Spalt zwischen ihnen. Der Druck im Spalt sinkt, und der höhere Druck außen kann **die Schiffe zusammendrücken**.
+
+Aus demselben Grund sollen Menschen hinter der Sicherheitslinie bleiben, wenn ein schneller Zug durchfährt. Sturm kann ebenso ein Dach abheben, weil schnelle Luft über dem Dach den Druck darüber senkt.

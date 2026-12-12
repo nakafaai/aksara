@@ -1,8 +1,28 @@
-# Die Waage korrigieren, die Parallaxe sich aufheben lassen
+# Gegeben
 
-Die Waage zeigt ohne Last <InlineMath math="0{,}3" /> g, einen **Nullpunktfehler** von <InlineMath math="+0{,}3" /> g, also hat der Stein <InlineMath math="41{,}9 - 0{,}3 = 41{,}6" /> g.
+Die elektronische Waage zeigt ohne Last <InlineMath math="0{,}3\text{ g}" />, also einen **positiven Nullpunktfehler**, und mit dem Stein <InlineMath math="41{,}9\text{ g}" />. Der Messzylinder zeigt <InlineMath math="42{,}5\text{ cm}^3" /> vor und <InlineMath math="58{,}5\text{ cm}^3" /> nach dem Eintauchen, und **jede Ablesung ist um <InlineMath math="0{,}5\text{ cm}^3" /> zu hoch**. Ganz untergetaucht in der Flüssigkeit lässt der Stein die Federwaage <InlineMath math="0{,}250\text{ N}" /> anzeigen, mit <InlineMath math="g=10\text{ N kg}^{-1}" />.
 
-Das Volumen kommt aus einer **Differenz** zweier Ablesungen. Beide sind <InlineMath math="0{,}5\text{ cm}^3" /> zu hoch, der Fehler hebt sich also auf: <InlineMath math="58{,}5 - 42{,}5 = 16{,}0\text{ cm}^3" />.
+# Gesucht
+
+Die Dichte des Steins und die Dichte der Flüssigkeit.
+
+# Lösung
+
+Stell dir vor, du markierst die Größe eines Kindes zweimal im Abstand eines Jahres an der Wand, und es steht beide Male auf demselben dicken Teppich. Jede Markierung liegt um den Teppich zu hoch, doch **der Abstand zwischen beiden Markierungen stimmt genau**. Die zwei Zylinderablesungen verhalten sich so, die einzelne Waagenablesung nicht.
+
+> Ein Fehler in einer einzelnen Ablesung muss entfernt werden, ein gleicher Fehler in zwei Ablesungen hebt sich in ihrer Differenz auf. Der Auftrieb ist der Gewichtsverlust, nie die Anzeige in der Flüssigkeit.
+
+## Masse und Volumen des Steins
+
+Die Masse stammt aus einer einzigen Waagenablesung, also zieh den Nullpunktfehler ab. Das Volumen ist die Differenz zweier Zylinderablesungen, die beide um denselben Betrag zu hoch sind.
+
+<BlockMath math="\begin{aligned}
+m &= 41{,}9-0{,}3 = 41{,}6\text{ g}\\
+V &= (58{,}5-0{,}5)-(42{,}5-0{,}5) = 16{,}0\text{ cm}^3\\
+\rho_{\text{Stein}} &= \frac{41{,}6}{16{,}0} = 2{,}60\text{ g cm}^{-3}
+\end{aligned}" />
+
+Der **Parallaxenfehler verschwindet** beim Subtrahieren, das Volumen braucht also keine Korrektur. Das Flussdiagramm unten zeigt, welcher Fehler bis zur Dichte durchkommt. Folge dem Kästchen zur Parallaxe und achte darauf, dass es nur in die Volumendifferenz führt.
 
 <Mermaid
   title={<>Welche Fehler zählen</>}
@@ -15,12 +35,26 @@ Das Volumen kommt aus einer **Differenz** zweier Ablesungen. Beide sind <InlineM
   `}
 />
 
-Dichte: <InlineMath math="41{,}6 \div 16{,}0 = 2{,}60\text{ g cm}^{-3}" />.
+Nur der Nullpunktfehler der Waage **ändert die Dichte des Steins**. Mit <InlineMath math="41{,}9\text{ g}" /> statt <InlineMath math="41{,}6\text{ g}" /> käme <InlineMath math="2{,}62\text{ g cm}^{-3}" /> heraus.
 
-**Die Flüssigkeit**: Der Stein wiegt <InlineMath math="0{,}0416 \times 10 = 0{,}416" /> N, der Auftrieb ist also die Abnahme der Anzeige, <InlineMath math="0{,}416 - 0{,}250 = 0{,}166" /> N. Er verdrängt seine eigenen <InlineMath math="16{,}0\text{ cm}^3 = 1{,}60 \times 10^{-5}\text{ m}^3" />, also <InlineMath math="\rho = 0{,}166 \div (1{,}60 \times 10^{-5} \times 10) = 1040\text{ kg m}^{-3}" />, das sind <InlineMath math="1{,}04\text{ g cm}^{-3}" />.
+## Auftrieb und Dichte der Flüssigkeit
 
-# Warum die anderen Antworten falsch sind
+Bestimm das wahre Gewicht des Steins aus der korrigierten Masse. Der Auftrieb ist der Rückgang der Federwaagenanzeige, und der **ganz untergetauchte** Stein verdrängt sein gesamtes Volumen an Flüssigkeit.
 
-- <InlineMath math="1{,}06\text{ g cm}^{-3}" /> bei richtiger Steindichte nimmt das Gewicht aus <InlineMath math="41{,}9" /> g und trägt den **Nullpunktfehler** der Waage in den Auftrieb.
-- <InlineMath math="2{,}62\text{ g cm}^{-3}" /> vergisst den Nullpunktfehler in der Dichte und im Gewicht.
-- <InlineMath math="1{,}56\text{ g cm}^{-3}" /> hält die Anzeige in der Flüssigkeit für den Auftrieb, doch der Auftrieb ist die **Abnahme** des Gewichts.
+<BlockMath math="\begin{aligned}
+G &= mg = 0{,}0416\times10 = 0{,}416\text{ N}\\
+F_A &= 0{,}416-0{,}250 = 0{,}166\text{ N}\\
+\rho_{\text{Fl}} &= \frac{F_A}{Vg} = \frac{0{,}166}{(1{,}60\times10^{-5})(10)} = 1037{,}5\text{ kg m}^{-3} \approx 1{,}04\text{ g cm}^{-3}
+\end{aligned}" />
+
+Die Flüssigkeit ist **etwas dichter als Wasser**, und der Stein sinkt trotzdem darin, weil <InlineMath math="2{,}60\text{ g cm}^{-3}" /> weit über <InlineMath math="1{,}04\text{ g cm}^{-3}" /> liegt.
+
+## Antworten mit weitergetragenem Fehler
+
+- <InlineMath math="2{,}60\text{ g cm}^{-3}" /> mit <InlineMath math="1{,}06\text{ g cm}^{-3}" /> korrigiert die Masse für die Dichte, nimmt das Gewicht aber aus <InlineMath math="41{,}9\text{ g}" />, sodass **der Nullpunktfehler in den Auftrieb rutscht**.
+- <InlineMath math="2{,}62\text{ g cm}^{-3}" /> mit <InlineMath math="1{,}06\text{ g cm}^{-3}" /> entfernt den Nullpunktfehler nie, also fallen Steindichte und Auftrieb beide zu groß aus.
+- <InlineMath math="2{,}60\text{ g cm}^{-3}" /> mit <InlineMath math="1{,}56\text{ g cm}^{-3}" /> hält die Anzeige von <InlineMath math="0{,}250\text{ N}" /> für den Auftrieb, obwohl der Auftrieb der Gewichtsverlust ist.
+
+# Antwort
+
+Der Stein hat eine Dichte von **<InlineMath math="2{,}60\text{ g cm}^{-3}" />**, und die Flüssigkeit hat eine Dichte von **<InlineMath math="1{,}04\text{ g cm}^{-3}" />**.

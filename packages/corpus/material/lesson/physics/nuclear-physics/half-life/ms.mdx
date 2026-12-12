@@ -1,0 +1,107 @@
+export const metadata = {
+  title: "Separuh Hayat dan Kegunaannya",
+  description:
+    "Takrifkan separuh hayat, baca lengkung reputan eksponen, betulkan kadar bilangan bagi sinaran latar, dan padankan isotop dengan penggera, tolok serta perubatan.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Fizik Nuklear",
+};
+
+## Rawak tetapi Teratur
+
+Satu nukleus mereput pada saat yang rawak. Sesuatu sampel mengandungi berbilion nukleus, jadi reputan rawak itu dipuratakan menjadi corak yang teratur. **Separuh hayat** <InlineMath math="T_{1/2}" /> sesuatu isotop ialah masa yang diambil untuk separuh daripada nukleus dalam mana-mana sampel mereput.
+
+Separuh hayat berjulat daripada pecahan saat hingga berbilion tahun. Iodin-131 mempunyai separuh hayat <InlineMath math="8" /> hari, karbon-14 kira-kira <InlineMath math="5730" /> tahun, dan uranium-238 kira-kira <InlineMath math="4.5" /> bilion tahun. **Keaktifan** sampel, iaitu bilangan reputan per saat, juga berkurang separuh bagi setiap separuh hayat.
+
+Dadu ialah model yang baik. Baling <InlineMath math="600" /> biji dadu dan keluarkan setiap mata enam. Kira-kira <InlineMath math="100" /> biji keluar pada pusingan pertama, dan bilangan yang tinggal berkurang dengan **pecahan yang sama** setiap pusingan, sama seperti sampel yang mereput.
+
+## Lengkung Reputan
+
+Separuh hayat tidak pernah menolak jumlah yang tetap. **Reputan eksponen** mendarab baki nukleus dengan separuh dalam setiap selang <InlineMath math="T_{1/2}" />. Selepas dua separuh hayat, yang tinggal ialah suku, bukan sifar:
+
+<BlockMath math="N = N_0 \left(\frac{1}{2}\right)^{t / T_{1/2}}" />
+
+Ubah separuh hayat <InlineMath math="T" /> dan masa yang berlalu <InlineMath math="t" /> di bawah untuk membandingkan isotop yang berhayat pendek dan panjang.
+
+<MathVisual
+  title={<>Lengkung Reputan Radioaktif</>}
+  description={
+    <>
+      Peratusan nukleus yang belum mereput melawan masa dalam hari, berbaki{" "}
+      <InlineMath math="12.5\%" /> selepas tiga separuh hayat.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 40 }, y: { min: 0, max: 100 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "h", min: 2, max: 16, value: 8, step: 1, label: "h" },
+      { name: "s", min: 0, max: 40, value: 24, step: 1, label: "s" },
+    ],
+    objects: [
+      { id: "decay", kind: "function", appearance: "primary", formula: "100*0.5^(x/h)", domain: { min: 0, max: 40 } },
+      { id: "now", kind: "marker", x: "s", y: "100*0.5^(s/h)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "remaining", formula: "100*0.5^(s/h)" },
+      { key: "halves", formula: "s/h" },
+    ],
+  }}
+  labels={{
+    h: <>Separuh hayat <InlineMath math="T" /> (hari)</>,
+    s: <>Masa <InlineMath math="t" /> (hari)</>,
+    remaining: <>Peratusan berbaki</>,
+    halves: <>Bilangan separuh hayat</>,
+  }}
+/>
+
+Bagi <InlineMath math="80\text{ g}" /> iodin-131, dua puluh empat hari sama dengan **tiga separuh hayat**, jadi <InlineMath math="10\text{ g}" /> masih belum mereput. Lengkung itu menghampiri sifar dengan licin tetapi tidak pernah benar-benar mencapainya.
+
+> Setiap separuh hayat memotong baki kepada separuh lagi, tidak kira berapa jumlah asalnya.
+
+## Pembetulan Sinaran Latar
+
+Pembilang sebenar sentiasa mengesan **sinaran latar**, yang malar dan tidak mereput. Sebelum mengira separuh hayat, tolak sinaran latar daripada setiap bacaan untuk mendapatkan **kadar bilangan terbetul** bagi sampel. Ukur sinaran latar selama beberapa minit tanpa sumber dan guna puratanya supaya pembetulan itu jitu. Cuba langkah ini dalam makmal di bawah.
+
+<HalfLifeCounterLab
+  title={<>Mengukur Separuh Hayat dengan Tolakan Latar</>}
+  description={
+    <>
+      Pembilang merekod latar malar <InlineMath math="20\text{ bilangan min}^{-1}" />,
+      kadar awal <InlineMath math="520\text{ bilangan min}^{-1}" />, dan{" "}
+      <InlineMath math="145\text{ bilangan min}^{-1}" /> selepas{" "}
+      <InlineMath math="12\text{ jam}" />.
+    </>
+  }
+  labels={{
+    end: <>Kadar sampel selepas <InlineMath math="12\text{ jam}" /></>,
+    halfLife: <>Separuh hayat</>,
+    start: <>Kadar sampel awal</>,
+    viewLabel: "Pembilang Geiger-Muller mengukur sampel radioaktif dengan tolakan sinaran latar",
+  }}
+  background={20}
+  first={520}
+  later={145}
+  time={12}
+/>
+
+Menolak <InlineMath math="20" /> bilangan per minit menukar bacaan menjadi <InlineMath math="500" /> dan <InlineMath math="125" />. Itu tepat dua kali pengurangan separuh dalam <InlineMath math="12" /> jam, jadi separuh hayatnya <InlineMath math="6.0" /> jam. Tanpa pembetulan ini, nilai yang kamu dapat akan terlalu besar.
+
+## Memilih Isotop
+
+Isotop terbaik untuk sesuatu tugas bergantung pada dua sifat: **jenis sinaran**, yang menentukan kuasa penembusannya, dan **separuh hayat**, yang menentukan tempoh sumber itu berguna dan tempoh ia kekal berbahaya. Sumber yang digunakan di dalam badan memerlukan separuh hayat yang pendek, manakala sumber dalam penggera atau tolok patut tahan bertahun-tahun.
+
+### Penggera Asap
+
+Penggera asap menggunakan amerisium-241, **pemancar alfa** dengan separuh hayat <InlineMath math="432" /> tahun. Zarah alfanya mengionkan udara dalam celah kecil dan menghasilkan arus yang lemah. Asap menyerap zarah itu, arus menurun dan penggera berbunyi. Separuh hayat yang panjang membolehkan sumber itu tahan sepanjang hayat penggera.
+
+### Tolok Ketebalan
+
+Kilang kertas atau kerajang aluminium meletakkan **sumber beta** pada satu sisi kepingan dan pengesan pada sisi yang lain. Jika kepingan menjadi lebih tebal, kurang zarah beta yang menembusi, lalu penggelek menyesuaikan diri. Zarah alfa akan terhenti sepenuhnya, manakala sinar gama akan menembusi hampir tanpa berkurang.
+
+### Perubatan dan Arkeologi
+
+Hospital mensterilkan peralatan dan merawat kanser dengan **sinar gama** daripada kobalt-60. Penyurih yang disuntik ke dalam badan menggunakan pemancar gama dengan separuh hayat beberapa jam, misalnya teknetium-99m, jadi dosnya cepat hilang.
+
+Ahli arkeologi menentukan usia kayu dan tulang dengan mengukur baki **karbon-14**. Benda hidup menyerapnya selagi masih hidup. Selepas mati, jumlahnya berkurang separuh setiap <InlineMath math="5730" /> tahun, jadi kayu dengan suku karbon-14 asalnya berusia kira-kira <InlineMath math="11{,}460" /> tahun.

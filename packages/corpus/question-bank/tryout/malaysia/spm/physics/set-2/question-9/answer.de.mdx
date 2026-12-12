@@ -1,6 +1,27 @@
-# Die neue Geschwindigkeit mit der Fluchtgeschwindigkeit bei r vergleichen
+# Gegeben
 
-Auf einer Kreisbahn gilt <InlineMath math="v=\sqrt{GM/r}" />, und die Fluchtgeschwindigkeit vom selben Radius ist <InlineMath math="\sqrt{2GM/r}=\sqrt2\,v" />. **Also ist <InlineMath math="\sqrt2\,v" /> genau die Fluchtgeschwindigkeit dort, wo der Satellit ist**, und I ist wahr. Die Bewegungsenergie wächst mit <InlineMath math="v^2" />, sie verdoppelt sich also, und II ist wahr.
+Ein Satellit bewegt sich auf einer Kreisbahn mit Radius <InlineMath math="r" /> um einen Planeten mit der Geschwindigkeit <InlineMath math="v" />. **Ein kurzer Triebwerksschub hebt seine Geschwindigkeit auf <InlineMath math="\sqrt2\,v" />**, ohne die Richtung zu ändern. Vier Aussagen über Entweichen, Bewegungsenergie, Fluchtgeschwindigkeit und Umlaufdauer sind zu beurteilen.
+
+# Gesucht
+
+Welche der vier Aussagen über den Satelliten richtig sind.
+
+# Lösung
+
+Eine Murmel, die innen an einer Schüssel entlangrollt, bleibt bei ihrem üblichen Tempo in der Schüssel. Schnipp sie schneller an, und sie klettert höher, und **mit genug Tempo verlässt sie die Schüssel für immer**. Für den Satelliten ist die Schüssel die Gravitation des Planeten.
+
+> Bei jedem Radius ist die Fluchtgeschwindigkeit genau <InlineMath math="\sqrt2" />-mal so groß wie die Geschwindigkeit einer Kreisbahn bei demselben Radius.
+
+## Bahngeschwindigkeit und Fluchtgeschwindigkeit beim Radius r
+
+Die Gravitation liefert die Zentripetalkraft der Kreisbahn, und zum Entweichen braucht der Satellit genug Bewegungsenergie, um aus der Anziehung des Planeten herauszukommen. **Beide Geschwindigkeiten hängen nur von <InlineMath math="M" /> und <InlineMath math="r" /> ab**.
+
+<BlockMath math="\begin{aligned}
+\frac{GMm}{r^2}=\frac{mv^2}{r}\ &\Rightarrow\ v=\sqrt{\frac{GM}{r}}\\
+v_e&=\sqrt{\frac{2GM}{r}}=\sqrt2\,v
+\end{aligned}" />
+
+Das Diagramm unten vergleicht drei Geschwindigkeiten beim Radius <InlineMath math="r" /> in Einheiten von <InlineMath math="v" />. Vergleich den Balken nach dem Schub mit dem Balken der Fluchtgeschwindigkeit.
 
 <Chart
   title={<>Geschwindigkeiten beim Radius r</>}
@@ -13,12 +34,36 @@ Auf einer Kreisbahn gilt <InlineMath math="v=\sqrt{GM/r}" />, und die Fluchtgesc
   valueLabel="Geschwindigkeit (Vielfache von v)"
 />
 
-III ist falsch, denn die Fluchtgeschwindigkeit sinkt mit dem Abstand, <InlineMath math="\sqrt{2GM/r}" /> ist bei <InlineMath math="r" /> kleiner als an der Oberfläche, nicht größer. IV ist falsch, denn <InlineMath math="T=2\pi\sqrt{r^3/GM}" /> enthält keine Masse des Satelliten.
+Der Balken nach dem Schub reicht genau bis zum Balken der Fluchtgeschwindigkeit, also **gibt der Schub gerade genug Geschwindigkeit zum Entweichen**. Aussage I ist wahr.
 
-Also sind nur I und II richtig.
+## Bewegungsenergie in Aussage II
 
-# Warum die anderen Antworten falsch sind
+Die Bewegungsenergie wächst mit dem Quadrat der Geschwindigkeit, also **verdoppelt sie sich, wenn die Geschwindigkeit mit <InlineMath math="\sqrt2" /> multipliziert wird**.
 
-- I, II und III nur übernimmt III. **Weiter draußen ist die Fluchtgeschwindigkeit kleiner**, denn <InlineMath math="r" /> steht im Nenner.
-- II und IV nur verwirft I und übernimmt IV, aber die Umlaufzeit hängt nicht von der Masse des Satelliten ab.
-- I und III nur übersieht II und behält das falsche III.
+<BlockMath math="\frac{E_k'}{E_k}=\frac{\tfrac12m(\sqrt2\,v)^2}{\tfrac12mv^2}=2" />
+
+Aussage II ist wahr.
+
+## Fluchtgeschwindigkeit in Aussage III
+
+Die Fluchtgeschwindigkeit hat <InlineMath math="r" /> im Nenner, also **ist sie weiter vom Planeten entfernt kleiner**. Der Bahnradius <InlineMath math="r" /> ist größer als der Planetenradius <InlineMath math="R" />, also ist das Verhältnis unten kleiner als eins.
+
+<BlockMath math="\frac{v_e(r)}{v_e(R)}=\sqrt{\frac{R}{r}}<1" />
+
+Die Fluchtgeschwindigkeit bei <InlineMath math="r" /> ist kleiner als an der Oberfläche, nicht <InlineMath math="\sqrt2" />-mal so groß, also ist Aussage III falsch.
+
+## Umlaufdauer in Aussage IV
+
+Die Umlaufdauer ist die Zeit für einen ganzen Kreis mit der Bahngeschwindigkeit. **Die Masse des Satelliten kürzt sich heraus**, also ist Aussage IV falsch.
+
+<BlockMath math="T=\frac{2\pi r}{v}=2\pi\sqrt{\frac{r^3}{GM}}" />
+
+## Wo die Auswahl der Aussagen entgleist
+
+- Nur I, II und III nimmt III an und **vergisst, dass die Fluchtgeschwindigkeit mit dem Abstand sinkt**.
+- Nur II und IV verwirft I, obwohl <InlineMath math="\sqrt2\,v" /> genau der Fluchtgeschwindigkeit bei <InlineMath math="r" /> entspricht, und nimmt IV an, obwohl die Umlaufdauer nicht von der Masse des Satelliten abhängt.
+- Nur I und III streicht die wahre Aussage II und behält die falsche III.
+
+# Antwort
+
+Richtig sind **die Aussagen I und II**, denn <InlineMath math="\sqrt2\,v" /> ist genau die Fluchtgeschwindigkeit beim Radius <InlineMath math="r" />, und die Bewegungsenergie verdoppelt sich.

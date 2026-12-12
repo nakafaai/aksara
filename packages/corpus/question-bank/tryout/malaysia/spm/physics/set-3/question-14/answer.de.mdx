@@ -1,6 +1,30 @@
-# Die Quelle legt die Frequenz fest, die Tiefe die Geschwindigkeit
+# Gegeben
 
-Tiefer Ozean: <InlineMath math="v = \sqrt{10 \times 4000} = 200\text{ m s}^{-1}" />, und bei einer Periode von <InlineMath math="900" /> s ist die Wellenlänge <InlineMath math="200 \times 900 = 180\,000" /> m, also <InlineMath math="180" /> km.
+Der Tsunami läuft über einen <InlineMath math="4000\text{ m}" /> tiefen Ozean mit einer **Periode von <InlineMath math="15" /> Minuten**, und seine Geschwindigkeit folgt aus der Tiefe über die Flachwasserformel der Aufgabe, mit <InlineMath math="g=10\text{ m s}^{-2}" />. Vor der Küste ist das Wasser <InlineMath math="10\text{ m}" /> tief. Die Strecke besteht aus <InlineMath math="1800\text{ km}" /> tiefem Ozean und danach <InlineMath math="30\text{ km}" /> **Kontinentalschelf** mit einer mittleren Tiefe von <InlineMath math="40\text{ m}" />.
+
+# Gesucht
+
+Wie sich Wellenlänge und Frequenz zwischen tiefem Ozean und Küste ändern und wie lange die ganze Überquerung dauert.
+
+# Lösung
+
+Denk an eine Blaskapelle, die von der Straße auf weichen Sand marschiert. Der Trommler hält denselben Takt, also tritt jede Reihe weiter im gleichen Rhythmus, doch im Sand ist jeder Schritt kürzer, und **die Reihen rücken enger zusammen**.
+
+> Die Quelle legt die Frequenz fest, darum ändert sie sich nie, wenn eine Welle in flacheres Wasser läuft. Geschwindigkeit und Wellenlänge ändern sich gemeinsam, weil die Wellenlänge das Produkt aus Geschwindigkeit und Periode ist.
+
+## Geschwindigkeit und Wellenlänge in beiden Tiefen
+
+Rechne die Periode in Sekunden um, bestimm die Geschwindigkeit für jede Tiefe mit der Flachwasserformel und multipliziere mit **derselben Periode** von <InlineMath math="900\text{ s}" />.
+
+<BlockMath math="\begin{aligned}
+T &= 15\times60 = 900\text{ s}\\
+v_{\text{tief}} &= \sqrt{gd} = \sqrt{10\times4000} = 200\text{ m s}^{-1}\\
+\lambda_{\text{tief}} &= 200\times900 = 1{,}8\times10^5\text{ m} = 180\text{ km}\\
+v_{\text{Küste}} &= \sqrt{10\times10} = 10\text{ m s}^{-1}\\
+\lambda_{\text{Küste}} &= 10\times900 = 9000\text{ m} = 9{,}0\text{ km}
+\end{aligned}" />
+
+Das Flussdiagramm unten zeigt, wie die Periode in beide Wellenlängen eingeht. Folge dem Kästchen der Periode, das unverändert zu beiden Ergebnissen führt.
 
 <Mermaid
   title={<>Gleiche Periode, langsamere Welle</>}
@@ -14,12 +38,27 @@ Tiefer Ozean: <InlineMath math="v = \sqrt{10 \times 4000} = 200\text{ m s}^{-1}"
   `}
 />
 
-Die Frequenz legt die Quelle fest, sie **ändert sich nicht**, wenn die Welle in flacheres Wasser läuft. Vor der Küste ist <InlineMath math="v = \sqrt{10 \times 10} = 10\text{ m s}^{-1}" />, also <InlineMath math="\lambda = 10 \times 900 = 9{,}0" /> km. Die Geschwindigkeit sinkt um den Faktor <InlineMath math="20" />, die Wurzel aus der <InlineMath math="400" />-fach kleineren Tiefe, und die Wellenlänge ebenso.
+Die Tiefe sinkt auf ein Vierhundertstel, also sinken Geschwindigkeit und Wellenlänge beide **um den Faktor <InlineMath math="20" />**, die Wurzel aus <InlineMath math="400" />.
 
-**Laufzeit**: Der tiefe Ozean dauert <InlineMath math="1\,800\,000 \div 200 = 9000" /> s. Auf dem Schelf ist die Geschwindigkeit <InlineMath math="\sqrt{10 \times 40} = 20" /> m/s, seine <InlineMath math="30" /> km dauern also weitere <InlineMath math="1500" /> s. Zusammen <InlineMath math="10\,500" /> s, etwa <InlineMath math="2{,}9" /> h: Der kurze, flache Schelf fügt fast eine halbe Stunde hinzu.
+## Zeit für Ozean und Schelf
 
-# Warum die anderen Antworten falsch sind
+Der Schelf ist flach, also überquert ihn die Welle **viel langsamer**. Bestimm die Zeit für jeden Teil einzeln und addiere sie.
 
-- Die Frequenz legt die **Quelle** der Wellen fest, sie kann sich nicht ändern, also muss sich die Wellenlänge mit der Geschwindigkeit ändern.
-- <InlineMath math="0{,}45\text{ km}" /> skaliert die Wellenlänge mit der Tiefe, doch die Geschwindigkeit geht mit der Wurzel der Tiefe.
+<BlockMath math="\begin{aligned}
+t_{\text{tief}} &= \frac{1{,}8\times10^6}{200} = 9000\text{ s}\\
+v_{\text{Schelf}} &= \sqrt{10\times40} = 20\text{ m s}^{-1}\\
+t_{\text{Schelf}} &= \frac{3{,}0\times10^4}{20} = 1500\text{ s}\\
+t &= 9000+1500 = 10\,500\text{ s} = 2{,}92\text{ h}
+\end{aligned}" />
+
+Der kurze Schelf kostet **fast eine halbe Stunde**, weil die Welle ihn mit nur <InlineMath math="20\text{ m s}^{-1}" /> überquert.
+
+## Antworten mit veränderter falscher Größe
+
+- Eine Wellenlänge, die bei <InlineMath math="180\text{ km}" /> bleibt, mit <InlineMath math="20" />-facher Frequenz lässt die Frequenz sich ändern, doch **die Quelle legt die Frequenz fest**, also muss sich die Wellenlänge mit der Geschwindigkeit ändern.
+- <InlineMath math="0{,}45\text{ km}" /> ändert die Wellenlänge im Verhältnis der Tiefe selbst, doch die Geschwindigkeit geht mit der Wurzel der Tiefe.
 - <InlineMath math="2{,}5\text{ h}" /> zählt nur den tiefen Ozean und lässt die langsame Überquerung des Schelfs weg.
+
+# Antwort
+
+Die Wellenlänge sinkt von **<InlineMath math="180\text{ km}" /> auf <InlineMath math="9{,}0\text{ km}" />**, während **die Frequenz gleich bleibt**, und die Überquerung dauert **etwa <InlineMath math="2{,}9\text{ h}" />**.

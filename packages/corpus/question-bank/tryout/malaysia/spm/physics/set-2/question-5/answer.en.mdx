@@ -1,12 +1,40 @@
-# Split the speeds as if the pair were at rest
+# Given
 
-**In a frame moving with the pair, the total momentum is zero, so the <InlineMath math="1.0\text{ kg}" /> trolley moves <InlineMath math="3" /> times as fast as the <InlineMath math="3.0\text{ kg}" /> one, and the <InlineMath math="6.0\text{ J}" /> is shared between them**.
+Trolleys of <InlineMath math="1.0\text{ kg}" /> and <InlineMath math="3.0\text{ kg}" /> **move east together at <InlineMath math="1.0\text{ m s}^{-1}" />** on a smooth level track, with the <InlineMath math="1.0\text{ kg}" /> trolley at the back. A compressed spring between them **gives all of its <InlineMath math="6.0\text{ J}" />** to the trolleys. A smooth ramp lies further west. Take <InlineMath math="g=10\text{ m s}^{-2}" />.
 
-<BlockMath math="\tfrac12(1.0)(3u)^2+\tfrac12(3.0)u^2=6.0\ \Rightarrow\ u=1.0\text{ m s}^{-1},\ 3u=3.0\text{ m s}^{-1}" />
+# Asked
 
-# Add back the motion of the pair
+The greatest height the <InlineMath math="1.0\text{ kg}" /> trolley reaches on the ramp.
 
-**The pair was already moving east at <InlineMath math="1.0\text{ m s}^{-1}" />**, so the back trolley ends up at <InlineMath math="1.0-3.0=-2.0\text{ m s}^{-1}" />, that is <InlineMath math="2.0\text{ m s}^{-1}" /> west, and the front one at <InlineMath math="2.0\text{ m s}^{-1}" /> east.
+# Solution
+
+Two skaters gliding together push off each other. The light one is shoved back hard while the heavy one surges ahead a little. Because they were already gliding east, **the light one's backward push must first beat that forward glide** before it moves west at all.
+
+> When a spring pushes two bodies apart, the total momentum stays at its value before the release, while the total kinetic energy grows by exactly the energy the spring stored.
+
+## Momentum and energy after the release
+
+Take east as positive and call the final velocities <InlineMath math="v_1" /> for the <InlineMath math="1.0\text{ kg}" /> trolley and <InlineMath math="v_2" /> for the <InlineMath math="3.0\text{ kg}" /> trolley. **Momentum keeps its value of <InlineMath math="4.0\text{ kg m s}^{-1}" />**, and the kinetic energy rises from <InlineMath math="2.0\text{ J}" /> to <InlineMath math="8.0\text{ J}" />.
+
+<BlockMath math="\begin{aligned}
+1.0\,v_1+3.0\,v_2&=(4.0)(1.0)=4.0\\
+\tfrac12(1.0)v_1^2+\tfrac12(3.0)v_2^2&=\tfrac12(4.0)(1.0)^2+6.0=8.0
+\end{aligned}" />
+
+## Solving for both velocities
+
+Write <InlineMath math="v_1" /> from the momentum equation and substitute it into the energy equation.
+
+<BlockMath math="\begin{aligned}
+v_1&=4.0-3.0\,v_2\\
+\tfrac12(4.0-3.0\,v_2)^2+1.5\,v_2^2&=8.0\\
+6.0\,v_2^2-12.0\,v_2&=0\\
+v_2=2.0\text{ m s}^{-1}\ &\Rightarrow\ v_1=4.0-3.0(2.0)=-2.0\text{ m s}^{-1}
+\end{aligned}" />
+
+The other root, <InlineMath math="v_2=0" />, would leave the back trolley at <InlineMath math="4.0\text{ m s}^{-1}" /> east, faster than the front one. **The spring pushes the trolleys apart**, so the back trolley must end slower, and that root is rejected.
+
+The chart below compares the velocities before and after the release, with east as positive. Watch the bar of the <InlineMath math="1.0\text{ kg}" /> trolley cross zero.
 
 <Chart
   title={<>Velocities before and after the release</>}
@@ -20,10 +48,23 @@
   valueLabel="Velocity, east positive (m/s)"
 />
 
-<BlockMath math="h=\frac{v^2}{2g}=\frac{2.0^2}{20}=0.20\text{ m}" />
+The light trolley goes from <InlineMath math="1.0\text{ m s}^{-1}" /> east to <InlineMath math="2.0\text{ m s}^{-1}" /> west, while the heavy one only speeds up to <InlineMath math="2.0\text{ m s}^{-1}" /> east. **Only the light trolley heads west**, towards the ramp.
 
-# Why the other options are wrong
+## Climbing the smooth ramp
 
-- <InlineMath math="0.45\text{ m}" /> **uses <InlineMath math="3.0\text{ m s}^{-1}" />, as if the pair had started at rest**.
-- <InlineMath math="0.80\text{ m}" /> adds the pair's velocity to the trolley's instead of subtracting it.
-- <InlineMath math="0.50\text{ m}" /> adds the trolley's initial <InlineMath math="0.5\text{ J}" /> to its <InlineMath math="4.5\text{ J}" /> share, but energies do not add that way.
+The ramp is smooth, so **all the kinetic energy of the trolley becomes gravitational potential energy** at its highest point.
+
+<BlockMath math="\begin{aligned}
+\tfrac12mv^2&=mgh\\
+h&=\frac{v^2}{2g}=\frac{2.0^2}{2(10)}=0.20\text{ m}
+\end{aligned}" />
+
+## How the shared starting motion trips you up
+
+- <InlineMath math="0.45\text{ m}" /> uses <InlineMath math="3.0\text{ m s}^{-1}" />, the speed **for a pair that started at rest**, forgetting the shared <InlineMath math="1.0\text{ m s}^{-1}" /> east.
+- <InlineMath math="0.80\text{ m}" /> uses <InlineMath math="4.0\text{ m s}^{-1}" />, adding the shared <InlineMath math="1.0\text{ m s}^{-1}" /> to the westward motion instead of taking it away.
+- <InlineMath math="0.50\text{ m}" /> gives the trolley its starting <InlineMath math="0.5\text{ J}" /> plus the <InlineMath math="4.5\text{ J}" /> share it would get from a pair at rest, but the spring energy does not split that way when the pair is already moving.
+
+# Answer
+
+The <InlineMath math="1.0\text{ kg}" /> trolley rises to **a greatest height of <InlineMath math="0.20\text{ m}" />** on the ramp.

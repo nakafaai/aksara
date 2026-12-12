@@ -1,6 +1,26 @@
-# Find the force, give each ball its acceleration, then let both close the gap
+# Given
 
-<InlineMath math="F = 6.67 \times 10^{-11} \times 10 \times 10 \div 0.10^2 = 6.7 \times 10^{-7}" /> N. Each <InlineMath math="10" /> kg ball accelerates at <InlineMath math="6.7 \times 10^{-8}\text{ m s}^{-2}" /> towards the other.
+- Two lead balls of <InlineMath math="10\text{ kg}" /> each hang with their centres <InlineMath math="0.10\text{ m}" /> apart and start from rest.
+- Both balls are **free to move** towards each other with no friction.
+- The force is treated as constant over these small distances.
+
+The force between the balls follows this formula, with this value of <InlineMath math="G" />.
+
+<BlockMath math="F = \frac{Gm_1m_2}{r^2},\qquad G=6.67\times10^{-11}\text{ N m}^2\text{ kg}^{-2}" />
+
+# Asked
+
+How fast the gap is closing once it has closed by <InlineMath math="1.0\text{ mm}" />, and how much longer it takes to close by a second millimetre.
+
+# Solution
+
+Two skaters on ice pull on a rope between them. **Both of them** slide, so they meet sooner than if one were tied to a post. The two lead balls behave the same way, only far more slowly.
+
+> When two free bodies pull on each other, the gap between them closes with the sum of their accelerations. Use that acceleration of the gap for the distance, speed and time of the gap.
+
+## Force and acceleration of the gap
+
+The flowchart starts from the gravitational force and ends at the time for the first millimetre. Follow how one force becomes two accelerations that add.
 
 <Mermaid
   title={<>A Tiny Force on Both Balls</>}
@@ -14,14 +34,43 @@
   `}
 />
 
-**Both balls move**, so the gap closes at <InlineMath math="1.33 \times 10^{-7}\text{ m s}^{-2}" />. From rest, <InlineMath math="1.0 \times 10^{-3} = \tfrac{1}{2} \times 1.33 \times 10^{-7} t^2" /> gives <InlineMath math="t = 120" /> s, about <InlineMath math="2.0" /> minutes.
+Each ball gets its own acceleration from the same force, and the gap shrinks with **the sum of both**.
 
-**Closing speed**: each ball has reached <InlineMath math="v = at = 6.67 \times 10^{-8} \times 122 = 8.2 \times 10^{-6}" /> m/s, and they move towards each other, so the gap closes at <InlineMath math="1.6 \times 10^{-5}" /> m/s, **twice** the average closing speed.
+<BlockMath math="\begin{aligned}
+F &= \frac{(6.67\times10^{-11})(10)(10)}{(0.10)^2}=6.67\times10^{-7}\text{ N}\\
+a &= \frac{F}{m}=\frac{6.67\times10^{-7}}{10}=6.67\times10^{-8}\text{ m s}^{-2}\\
+a_{\text{gap}} &= 2a=1.334\times10^{-7}\text{ m s}^{-2}
+\end{aligned}" />
 
-**The second millimetre**: with the force still constant, closing <InlineMath math="2.0" /> mm takes <InlineMath math="\sqrt{2}" /> times as long, <InlineMath math="122 \times 1.41 = 173" /> s, so the second millimetre takes only <InlineMath math="173 - 122 = 51" /> s, because the balls are **already moving**.
+## Closing speed after the first millimetre
 
-# Why the other options are wrong
+The gap starts from rest and shrinks by <InlineMath math="1.0\times10^{-3}\text{ m}" /> with a **constant acceleration**, so use the equation without time.
 
-- About <InlineMath math="2.0" /> minutes repeats the first millimetre, but the balls start the second one **already moving**.
-- <InlineMath math="8.2 \times 10^{-6}\text{ m s}^{-1}" /> is the **average** closing speed, or the speed of one ball.
-- About <InlineMath math="61\text{ s}" /> keeps the closing speed fixed, but the balls **keep accelerating**.
+<BlockMath math="\begin{aligned}
+v^2 &= 2a_{\text{gap}}s=2(1.334\times10^{-7})(1.0\times10^{-3})=2.668\times10^{-10}\\
+v &= 1.63\times10^{-5}\text{ m s}^{-1}
+\end{aligned}" />
+
+The gap closes at about <InlineMath math="1.6\times10^{-5}\text{ m s}^{-1}" />, while each ball moves at only half of that.
+
+## Time for the second millimetre
+
+Find the time to close one millimetre and two millimetres from rest. The difference is the time for the **second millimetre** alone.
+
+<BlockMath math="\begin{aligned}
+t_1 &= \sqrt{\frac{2(1.0\times10^{-3})}{1.334\times10^{-7}}}=122.4\text{ s}\\
+t_2 &= \sqrt{\frac{2(2.0\times10^{-3})}{1.334\times10^{-7}}}=173.2\text{ s}\\
+\Delta t &= 173.2-122.4=50.8\text{ s}
+\end{aligned}" />
+
+The second millimetre takes only about <InlineMath math="50\text{ s}" />, because the balls start it already moving and keep speeding up.
+
+## Choices that halve the speed or freeze the motion
+
+- <InlineMath math="8.2\times10^{-6}\text{ m s}^{-1}" /> is the speed of **one ball**, half the closing speed of the gap.
+- About <InlineMath math="2.0" /> minutes repeats the time of the first millimetre, as if the second one **started from rest**.
+- About <InlineMath math="61\text{ s}" /> divides one millimetre by the speed reached after the first, as if the balls **stopped accelerating**.
+
+# Answer
+
+Once the gap has closed by <InlineMath math="1.0\text{ mm}" />, it is **closing at <InlineMath math="1.6\times10^{-5}\text{ m s}^{-1}" />**, and the second millimetre takes **about <InlineMath math="50\text{ s}" /> more**.

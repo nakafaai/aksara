@@ -1,6 +1,33 @@
-# Festlegen, wo die Spannung steigen muss, dann den Widerstand für den Schaltpunkt wählen
+# Gegeben
 
-Wird der Raum warm, sinkt der Widerstand des Thermistors und damit sein Anteil an den <InlineMath math="5{,}0" /> V. Der Eingang muss **steigen**, also am Festwiderstand abgegriffen werden, mit dem Thermistor oben.
+Ein Thermistor und ein Festwiderstand in Reihe an <InlineMath math="5{,}0\text{ V}" /> bilden einen Spannungsteiler, und **die Spannung am unteren Bauteil** speist eine Logikschaltung, die Alarm gibt, sobald sie **auf <InlineMath math="2{,}5\text{ V}" /> steigt**. Der Thermistor hat <InlineMath math="10\text{ k}\Omega" /> bei <InlineMath math="25^\circ\text{C}" />, <InlineMath math="8{,}0\text{ k}\Omega" /> bei <InlineMath math="30^\circ\text{C}" />, <InlineMath math="4{,}0\text{ k}\Omega" /> bei <InlineMath math="45^\circ\text{C}" /> und <InlineMath math="2{,}0\text{ k}\Omega" /> bei <InlineMath math="60^\circ\text{C}" />. Der Alarm soll bei <InlineMath math="45^\circ\text{C}" /> beginnen.
+
+# Gesucht
+
+Der Festwiderstand und die Lage des Thermistors, die Schalttemperatur mit einem doppelt so großen Widerstand und die Schwelle, die wieder <InlineMath math="45^\circ\text{C}" /> ergibt.
+
+# Lösung
+
+Zwei Freunde teilen eine Tüte Bonbons im Verhältnis ihrer Größe. Schrumpft der eine, **wächst der Anteil des anderen**. Im Spannungsteiler teilen sich die beiden Widerstände die Versorgungsspannung genauso, also bekommt der Festwiderstand einen größeren Anteil, wenn der Widerstand des warmen Thermistors schrumpft.
+
+> Im Spannungsteiler erhält jedes Bauteil einen Anteil der Versorgungsspannung im Verhältnis seines Widerstands. Der Ausgang muss an dem Bauteil abgegriffen werden, dessen Anteil wächst, wenn der Alarm kommen soll.
+
+## Wohin der Thermistor gehört
+
+Der Widerstand des Thermistors sinkt bei Wärme, also sinkt sein Spannungsanteil. Der Eingang muss **mit der Temperatur steigen**, also wird er am unteren Festwiderstand abgegriffen, mit dem Thermistor oben. Die Ausgangsspannung am Festwiderstand <InlineMath math="R" /> ist
+
+<BlockMath math="U_{\text{aus}}=5{,}0\times\frac{R}{R+R_T}" />
+
+## Den Festwiderstand bestimmen
+
+Der Eingang beträgt <InlineMath math="2{,}5\text{ V}" />, die halbe Versorgung, wenn **beide Widerstände gleich sind**, also muss der Festwiderstand dem Thermistor bei <InlineMath math="45^\circ\text{C}" /> entsprechen:
+
+<BlockMath math="\begin{aligned}
+2{,}5 &= 5{,}0\times\frac{R}{R+4{,}0}\\
+R &= 4{,}0\text{ k}\Omega
+\end{aligned}" />
+
+Das Flussdiagramm unten führt diesen Entwurf vom Verhalten des Thermistors bis zum Widerstandswert. Sein letztes Kästchen prüft den Eingang bei Zimmertemperatur.
 
 <Mermaid
   title={<>Den Spannungsteiler entwerfen</>}
@@ -14,12 +41,23 @@ Wird der Raum warm, sinkt der Widerstand des Thermistors und damit sein Anteil a
   `}
 />
 
-Der Eingang erreicht <InlineMath math="2{,}5" /> V, wenn beide Widerstände gleich sind, der Festwiderstand muss also dem Thermistor bei <InlineMath math="45^\circ\text{C}" /> entsprechen: <InlineMath math="4{,}0\text{ k}\Omega" />. Bei <InlineMath math="25^\circ\text{C}" /> liegt der Eingang bei <InlineMath math="5{,}0 \times 4{,}0 \div (10 + 4{,}0) = 1{,}4" /> V, weit unter der Schwelle.
+Bei <InlineMath math="25^\circ\text{C}" /> liegt der Eingang nur bei <InlineMath math="1{,}4\text{ V}" />, also **bleibt der Alarm still** in einem normalen Raum.
 
-**Ein größerer Widerstand, dann eine neue Schwelle**: Mit <InlineMath math="8{,}0\text{ k}\Omega" /> Festwiderstand erreicht der Eingang <InlineMath math="2{,}5" /> V, sobald auch der Thermistor <InlineMath math="8{,}0\text{ k}\Omega" /> hat, bei <InlineMath math="30^\circ\text{C}" />, zu früh. Bei <InlineMath math="45^\circ\text{C}" /> läge der Eingang jetzt bei <InlineMath math="5{,}0 \times 8{,}0 \div (4{,}0 + 8{,}0) = 3{,}3" /> V, die Schwelle muss also auf <InlineMath math="3{,}3" /> V steigen.
+## Ein doppelt so großer Widerstand
 
-# Warum die anderen Antworten falsch sind
+Mit <InlineMath math="8{,}0\text{ k}\Omega" /> Festwiderstand sind die Hälften gleich, wenn auch der Thermistor <InlineMath math="8{,}0\text{ k}\Omega" /> hat, also bei <InlineMath math="30^\circ\text{C}" />. Der Alarm kommt jetzt **zu früh**. Damit er wieder bei <InlineMath math="45^\circ\text{C}" /> beginnt, muss die Schwelle dem Eingang bei dieser Temperatur entsprechen:
 
-- Mit dem Thermistor unten **sinkt** der Eingang bei Wärme, der Alarm käme also nur bei Kälte.
-- Ein größerer Festwiderstand nimmt einen größeren Spannungsanteil, die Schwelle wird also früher erreicht, bei niedrigerer Temperatur, und <InlineMath math="1{,}7\text{ V}" /> ist der Anteil des Thermistors, nicht der des Eingangs.
+<BlockMath math="\begin{aligned}
+U_{\text{aus}} &= 5{,}0\times\frac{8{,}0}{8{,}0+4{,}0}\\
+&= 3{,}3\text{ V}
+\end{aligned}" />
+
+## Antworten mit vertauschtem Spannungsteiler
+
+- Mit dem Thermistor unten **sinkt der Eingang bei Wärme**, der Alarm käme also nur bei Kälte.
+- <InlineMath math="60^\circ\text{C}" /> mit <InlineMath math="1{,}7\text{ V}" /> übersieht, dass ein größerer Festwiderstand einen größeren Anteil nimmt und früher schaltet, und <InlineMath math="1{,}7\text{ V}" /> ist der Anteil des Thermistors, nicht der Eingang.
 - <InlineMath math="10\text{ k}\Omega" /> entspricht dem Thermistor bei <InlineMath math="25^\circ\text{C}" />, der Alarm käme also schon bei Zimmertemperatur.
+
+# Antwort
+
+Die Schaltung braucht **einen Festwiderstand von <InlineMath math="4{,}0\text{ k}\Omega" /> mit dem Thermistor oben, ein doppelt so großer Widerstand löst bei <InlineMath math="30^\circ\text{C}" /> aus, und die Schwelle müsste dann <InlineMath math="3{,}3\text{ V}" /> betragen**.

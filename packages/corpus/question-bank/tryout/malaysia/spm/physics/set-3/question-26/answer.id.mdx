@@ -1,6 +1,28 @@
-# Tekanan atmosfer bekerja di kedua sisi, jadi hanya airnya yang dihitung
+# Diketahui
 
-Di luar, tekanannya atmosfer ditambah air: <InlineMath math="1{,}0 \times 10^5 + h\rho g" />. Di dalam tekanannya atmosfer. Bagian atmosfer **saling meniadakan**, jadi tekanan bersihnya <InlineMath math="50 \times 1030 \times 10 = 515\,000" /> Pa.
+Kapal selam berada <InlineMath math="50\text{ m}" /> di bawah permukaan laut, dan pintu palkanya seluas <InlineMath math="0{,}50\text{ m}^2" />. **Udara di dalamnya bertekanan atmosfer**, <InlineMath math="1{,}0\times 10^5\text{ Pa}" />, sama seperti di permukaan. Massa jenis air laut <InlineMath math="1030\text{ kg m}^{-3}" />, <InlineMath math="g=10\text{ m s}^{-2}" />, dan pintu palka mampu menahan **gaya total paling besar <InlineMath math="6{,}0\times 10^5\text{ N}" />**.
+
+# Ditanyakan
+
+Gaya total air pada pintu palka, kedalaman aman terbesar, dan tekanan udara di dalam yang membuat gaya total pada pintu palka nol di kedalaman itu.
+
+# Penyelesaian
+
+Dorong sebuah pintu dari kedua sisi dengan dorongan yang sama, dan pintu itu tidak bergerak. Udara di atas laut menekan air di luar pintu palka, dan udara di dalam menekan balik dengan **tekanan atmosfer yang sama**. Hanya dorongan tambahan dari kolom air yang tersisa untuk membebani pintu palka.
+
+> Jika tekanan atmosfer yang sama bekerja di kedua sisi permukaan, tekanan itu saling meniadakan, dan hanya tekanan zat cair <InlineMath math="h\rho g" /> yang menghasilkan gaya total. Namun, untuk meniadakan seluruh tekanan luar, tekanan di dalam harus menyamai air dan atmosfer sekaligus.
+
+## Gaya total di kedalaman lima puluh meter
+
+Di luar pintu palka, tekanannya adalah atmosfer ditambah kolom air, dan di dalam hanya atmosfer. **Bagian atmosfer saling meniadakan**, jadi tekanan totalnya hanya kolom air.
+
+<BlockMath math="\begin{aligned}
+\Delta p&=h\rho g=50\times 1030\times 10=515\,000\text{ Pa}\\
+F&=\Delta p\,A=515\,000\times 0{,}50\\
+&=2{,}575\times 10^5\text{ N}\approx 2{,}6\times 10^5\text{ N}
+\end{aligned}" />
+
+Diagram alir di bawah menyandingkan tekanan di luar dengan tekanan di dalam. Perhatikan tempat kedua suku atmosfer bertemu dan hanya menyisakan air.
 
 <Mermaid
   title={<>Tekanan Atmosfer Saling Meniadakan</>}
@@ -14,12 +36,34 @@ Di luar, tekanannya atmosfer ditambah air: <InlineMath math="1{,}0 \times 10^5 +
   `}
 />
 
-Gaya bersih: <InlineMath math="515\,000 \times 0{,}50 = 2{,}6 \times 10^5" /> N. Karena tekanan bersih hanya <InlineMath math="h\rho g" />, nilainya sebanding kedalaman, dan menjadi dua kali pada <InlineMath math="100" /> m.
+Tekanan totalnya hanya <InlineMath math="h\rho g" />, jadi gaya total **sebanding dengan kedalaman**. Pada kedalaman dua kali lipat, pintu palka menanggung gaya dua kali lipat.
 
-**Kedalaman aman terbesar, lalu membuka pintu**: tekanan bersih boleh mencapai <InlineMath math="6{,}0 \times 10^5 \div 0{,}50 = 1{,}2 \times 10^6" /> Pa, yang diberikan kolom air pada <InlineMath math="h = 1{,}2 \times 10^6 \div (1030 \times 10) = 117" /> m. Air di luar kemudian menekan bersama atmosfer di atasnya, <InlineMath math="1{,}0 \times 10^5 + 1{,}2 \times 10^6 = 1{,}3 \times 10^6" /> Pa, jadi udara di dalam harus mencapai tekanan itu agar gaya bersihnya nol.
+## Kedalaman aman terbesar
 
-# Kenapa pilihan lain salah
+Ubah gaya terbesar yang diizinkan menjadi tekanan total terbesar, lalu cari kedalaman air yang memberi tekanan itu. Hasilnya adalah **batas kedalaman pintu palka**.
 
-- <InlineMath math="3{,}1 \times 10^5\text{ N}" /> dan <InlineMath math="107\text{ m}" /> menghitung atmosfer di luar tetapi lupa udara di dalam mendorong balik dengan **satu atmosfer**.
-- <InlineMath math="1{,}2 \times 10^6\text{ Pa}" /> dengan kedalaman yang benar hanya menyamai kolom air dan lupa **atmosfer di atas laut** juga menekan pintu.
-- <InlineMath math="5{,}2 \times 10^5\text{ N}" /> dan <InlineMath math="58\text{ m}" /> mengabaikan luas pintu, yaitu setengah meter persegi.
+<BlockMath math="\begin{aligned}
+\Delta p_{\max}&=\frac{F_{\max}}{A}=\frac{6{,}0\times 10^5}{0{,}50}=1{,}2\times 10^6\text{ Pa}\\
+h_{\max}&=\frac{\Delta p_{\max}}{\rho g}=\frac{1{,}2\times 10^6}{1030\times 10}\\
+&=116{,}5\text{ m}\approx 117\text{ m}
+\end{aligned}" />
+
+## Tekanan di dalam agar gaya total nol
+
+Di kedalaman itu, air di luar menekan dengan kolomnya sendiri **dan dengan atmosfer di atas laut**. Agar tidak ada gaya total, udara di dalam harus menyamai keduanya sekaligus.
+
+<BlockMath math="\begin{aligned}
+p_{\text{dalam}}&=p_{\text{atm}}+h\rho g\\
+&=1{,}0\times 10^5+1{,}2\times 10^6\\
+&=1{,}3\times 10^6\text{ Pa}
+\end{aligned}" />
+
+## Jawaban yang kehilangan atmosfer atau luas
+
+- <InlineMath math="3{,}1\times 10^5\text{ N}" /> dengan sekitar <InlineMath math="107\text{ m}" /> menghitung atmosfer di luar tetapi lupa bahwa udara di dalam juga menekan balik dengan **satu atmosfer**.
+- <InlineMath math="1{,}2\times 10^6\text{ Pa}" /> dengan gaya dan kedalaman yang benar hanya menyamai kolom air dan melupakan atmosfer di atas laut.
+- <InlineMath math="5{,}2\times 10^5\text{ N}" /> dengan sekitar <InlineMath math="58\text{ m}" /> menganggap tekanan sebagai gaya dan mengabaikan luas setengah meter persegi.
+
+# Jawaban
+
+Gaya total pada pintu palka adalah **<InlineMath math="2{,}6\times 10^5\text{ N}" />, kapal selam paling dalam boleh berada sekitar <InlineMath math="117\text{ m}" />, dan udara di dalam harus mencapai <InlineMath math="1{,}3\times 10^6\text{ Pa}" />** di sana agar gaya total nol.

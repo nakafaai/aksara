@@ -1,17 +1,46 @@
-# Braking power shrinks as the car slows
+# Given
 
-Squeeze a bicycle brake at full speed and the rim gets hot fast, while the same squeeze at walking pace barely warms it. The car's braking force stays at <InlineMath math="F=ma=1500\times4.0=6000\text{ N}" /> all the way down, but the power it takes is <InlineMath math="Fv" />. At the start that is <InlineMath math="6000\times20=120\text{ kW}" />, three times what the battery may accept. The battery can swallow everything once <InlineMath math="6000\,v\le40\,000" />. **All the braking power goes into the battery only below <InlineMath math="6.67\text{ m s}^{-1}" />**. Claiming it does so from <InlineMath math="20\text{ m s}^{-1}" /> forgets the <InlineMath math="40\text{ kW}" /> limit, and the same slip then gives <InlineMath math="300\text{ kJ}" /> and <InlineMath math="150\text{ A}" />.
+An electric car of mass <InlineMath math="1500\text{ kg}" /> brakes on a level road from <InlineMath math="20\text{ m s}^{-1}" /> to rest at a steady <InlineMath math="4.0\text{ m s}^{-2}" />. **Its motor works as a generator** with no loss, but the control unit lets at most <InlineMath math="40\text{ kW}" /> into the <InlineMath math="400\text{ V}" /> battery. The friction brakes supply any extra braking power as heat. The braking power at any moment is the braking force times the speed:
 
-# A fast stretch and a slow stretch
+<BlockMath math="P=Fv" />
 
-A funnel can only swallow so much water each second, and whatever you pour in faster spills over its rim. From <InlineMath math="20" /> down to <InlineMath math="6.67\text{ m s}^{-1}" /> the battery takes a steady <InlineMath math="40\text{ kW}" />, and at <InlineMath math="4.0\text{ m s}^{-2}" /> that stretch lasts <InlineMath math="(20-6.67)/4.0=3.33\text{ s}" />. Below <InlineMath math="6.67\text{ m s}^{-1}" /> nothing spills, so all of the kinetic energy still left ends up in the battery.
+Air and rolling resistance are ignored.
+
+# Asked
+
+The speed below which all of the braking power goes into the battery, the energy the battery gains during the stop, and the average charging current over the whole stop.
+
+# Solution
+
+Squeeze a bicycle brake at full speed and the rim gets hot fast, while the same squeeze at walking pace barely warms it, because **the same force takes more power at a higher speed**.
+
+> With a steady braking force, the braking power falls in step with the speed. The battery takes its capped share while the car is fast and every remaining joule once the car is slow.
+
+## The speed where the battery takes everything
+
+The braking force stays the same all the way down, so **the battery can take all the power once the power falls to the cap**:
+
+<BlockMath math="\begin{aligned}
+F&=ma=1500\times4.0=6000\text{ N}\\
+v&\le\frac{40\,000}{6000}=6.67\text{ m s}^{-1}
+\end{aligned}" />
+
+At the start the braking power is <InlineMath math="120\text{ kW}" />, so **the friction brakes take most of the power at first**.
+
+## The energy into the battery
+
+Above <InlineMath math="6.67\text{ m s}^{-1}" /> the battery takes a steady <InlineMath math="40\text{ kW}" />, and the deceleration sets how long that lasts:
+
+<BlockMath math="t_1=\frac{20-6.67}{4.0}=3.33\text{ s}" />
+
+Below that speed **the battery takes all the kinetic energy still left**, so the energy stored over both stretches is:
 
 <BlockMath math="\begin{aligned}
 E&=40\,000\times3.33+\frac{1}{2}\times1500\times6.67^2\\
 &=1.333\times10^{5}+0.333\times10^{5}=1.67\times10^{5}\text{ J}
 \end{aligned}" />
 
-**The battery gains <InlineMath math="167\text{ kJ}" /> during the stop**, a little over half of the <InlineMath math="300\text{ kJ}" /> the car had. Stopping at <InlineMath math="133\text{ kJ}" /> leaves out the slow stretch, and it leads on to <InlineMath math="66.7\text{ A}" />. Multiplying <InlineMath math="40\text{ kW}" /> by the whole <InlineMath math="5.0\text{ s}" /> gives <InlineMath math="200\text{ kJ}" />, as if the battery still took its full <InlineMath math="40\text{ kW}" /> near the end, when the car needs far less braking power than that.
+The chart below follows the braking power and the battery's share through the whole stop. Compare the two lines during the first few seconds.
 
 <Chart
   title={<>Braking power and the battery's share</>}
@@ -24,6 +53,25 @@ E&=40\,000\times3.33+\frac{1}{2}\times1500\times6.67^2\\
   valueLabel="Power (kW)"
 />
 
-# From joules to coulombs
+**The gap between the lines is heat in the friction brakes**, so the battery keeps only a little over half of the <InlineMath math="300\text{ kJ}" /> the car had.
 
-Every coulomb that flows into a <InlineMath math="400\text{ V}" /> battery leaves <InlineMath math="400\text{ J}" /> there, the way a lift stores the same energy for each passenger it carries up to the same floor. The charge is <InlineMath math="166\,700/400=417\text{ C}" />, spread over the <InlineMath math="5.0\text{ s}" /> stop. **The average charging current is <InlineMath math="417/5.0=83.3\text{ A}" />**. The current is far from steady, though. It holds at <InlineMath math="40\,000/400=100\text{ A}" /> through the fast stretch and then dies away to zero as the car comes to rest.
+## The average charging current
+
+Every coulomb that flows into a <InlineMath math="400\text{ V}" /> battery leaves <InlineMath math="400\text{ J}" /> there, so **the charge follows from the energy**. The stop lasts <InlineMath math="20/4.0=5.0\text{ s}" />:
+
+<BlockMath math="\begin{aligned}
+Q&=\frac{166\,700}{400}=417\text{ C}\\
+I&=\frac{417}{5.0}=83.3\text{ A}
+\end{aligned}" />
+
+The current is far from steady, though. **It holds at <InlineMath math="100\text{ A}" /> through the fast stretch** and then dies away to zero as the car comes to rest.
+
+## Answers that mishandle the battery cap
+
+- <InlineMath math="20\text{ m s}^{-1}" /> forgets the <InlineMath math="40\text{ kW}" /> cap, and the same slip then gives <InlineMath math="300\text{ kJ}" /> and <InlineMath math="150\text{ A}" />.
+- <InlineMath math="133\text{ kJ}" /> leaves out the slow stretch, and it leads on to <InlineMath math="66.7\text{ A}" />.
+- <InlineMath math="200\text{ kJ}" /> multiplies <InlineMath math="40\text{ kW}" /> by the whole <InlineMath math="5.0\text{ s}" />, as if **the battery still took the full cap near the end**.
+
+# Answer
+
+All of the braking power goes into the battery **below <InlineMath math="6.67\text{ m s}^{-1}" />, the battery gains <InlineMath math="167\text{ kJ}" />, and the average charging current is <InlineMath math="83.3\text{ A}" />**.

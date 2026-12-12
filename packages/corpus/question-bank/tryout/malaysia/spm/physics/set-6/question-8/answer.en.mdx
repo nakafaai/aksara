@@ -1,6 +1,59 @@
-# Weigh Jupiter with Io, then use the same GM twice
+# Given
 
-With Io’s period in seconds, <InlineMath math="1.53 \times 10^5" /> s, the orbit law gives <InlineMath math="GM = 4\pi^2 r^3 \div T^2 = 1.25 \times 10^{17}\text{ m}^3\text{ s}^{-2}" />. At the cloud tops, <InlineMath math="g = GM \div r^2 = 1.25 \times 10^{17} \div 4.9 \times 10^{15} = 26" /> N/kg.
+Io orbits Jupiter in a near-circular orbit of radius <InlineMath math="4.2 \times 10^8\text{ m}" /> once every <InlineMath math="1.77" /> days. **Jupiter spins once every <InlineMath math="9.9" /> hours**, and its cloud tops are <InlineMath math="7.0 \times 10^7\text{ m}" /> from its centre. For a circular orbit around a planet of mass <InlineMath math="M" />, the period and the gravitational constant are as follows.
+
+<BlockMath math="\begin{aligned}
+T^2 &= \frac{4\pi^2 r^3}{GM}\\
+G &= 6.67\times 10^{-11}\text{ N m}^2\text{ kg}^{-2}
+\end{aligned}" />
+
+# Asked
+
+The gravitational field strength at Jupiter's cloud tops, and how high above the cloud tops a satellite must orbit to stay above the same point of Jupiter.
+
+# Solution
+
+You cannot put Jupiter on a scale, but you can watch how fast its moon goes round. A heavier planet would whip Io round faster, so **Io's period weighs Jupiter** for you.
+
+> One orbit gives the product <InlineMath math="GM" /> of the planet, and every other orbit or field around that planet uses the same value. Every radius in the formula is measured from the planet's centre, not from its surface.
+
+## Weighing Jupiter with Io
+
+Convert Io's period to seconds, then rearrange the orbit formula for **the product <InlineMath math="GM" />**.
+
+<BlockMath math="\begin{aligned}
+T_\text{Io} &= 1.77\times 86\,400 = 1.529\times 10^5\text{ s}\\
+GM &= \frac{4\pi^2 r^3}{T_\text{Io}^2} = \frac{4\pi^2(4.2\times 10^8)^3}{(1.529\times 10^5)^2}\\
+&= 1.251\times 10^{17}\text{ m}^3\text{ s}^{-2}
+\end{aligned}" />
+
+## Field strength at the cloud tops
+
+The field strength at a distance <InlineMath math="R" /> from the centre is <InlineMath math="GM" /> divided by <InlineMath math="R^2" />, with <InlineMath math="R" /> the **radius of the cloud tops**.
+
+<BlockMath math="\begin{aligned}
+g &= \frac{GM}{R^2} = \frac{1.251\times 10^{17}}{(7.0\times 10^7)^2}\\
+&= \frac{1.251\times 10^{17}}{4.9\times 10^{15}} = 25.5\text{ N kg}^{-1}
+\end{aligned}" />
+
+That is about <InlineMath math="26\text{ N kg}^{-1}" />, roughly **two and a half times the field** at the Earth's surface.
+
+## Orbit that keeps pace with the spin
+
+To stay above one point, the satellite must go round once **in one Jupiter day of <InlineMath math="9.9" /> hours**. Use the same <InlineMath math="GM" /> to find its orbit radius.
+
+<BlockMath math="\begin{aligned}
+T_\text{s} &= 9.9\times 3600 = 3.564\times 10^4\text{ s}\\
+r^3 &= \frac{GM\,T_\text{s}^2}{4\pi^2} = \frac{(1.251\times 10^{17})(3.564\times 10^4)^2}{4\pi^2}\\
+&= 4.025\times 10^{24}\text{ m}^3\\
+r &= 1.591\times 10^8\text{ m}
+\end{aligned}" />
+
+This radius is measured **from the centre of Jupiter**, so subtract the radius of the cloud tops to get the height.
+
+<BlockMath math="h = r - R = 1.591\times 10^8 - 7.0\times 10^7 = 8.9\times 10^7\text{ m}" />
+
+The flowchart shows how one value of <InlineMath math="GM" /> feeds both answers. Follow the two arrows that leave the <InlineMath math="GM" /> box.
 
 <Mermaid
   title={<>One Moon Weighs the Planet</>}
@@ -16,10 +69,14 @@ With Io’s period in seconds, <InlineMath math="1.53 \times 10^5" /> s, the orb
   `}
 />
 
-A satellite that stays above one point must go round once every <InlineMath math="9.9" /> hours, <InlineMath math="3.56 \times 10^4" /> s. Then <InlineMath math="r^3 = GM T^2 \div 4\pi^2 = 4.0 \times 10^{24}" />, so <InlineMath math="r = 1.59 \times 10^8" /> m. That is a radius, measured **from the centre**, so the height above the cloud tops is <InlineMath math="1.59 \times 10^8 - 7.0 \times 10^7 = 8.9 \times 10^7" /> m.
+Io's orbit is used only once, to find <InlineMath math="GM" />, and **both answers reuse that one number**, so a slip in <InlineMath math="GM" /> spoils both.
 
-# Why the other options are wrong
+## Choices that misplace the radius or the period
 
-- <InlineMath math="1.6 \times 10^8\text{ m}" /> is the orbit’s radius, measured from Jupiter’s **centre**, not its height.
-- <InlineMath math="6.4\text{ N kg}^{-1}" /> uses <InlineMath math="\pi^2" /> in place of <InlineMath math="4\pi^2" />, losing a **factor of four** in GM.
-- <InlineMath math="2.2 \times 10^8\text{ m}" /> uses a **24-hour** day, but the satellite must keep pace with Jupiter’s own spin.
+- <InlineMath math="26\text{ N kg}^{-1}" /> with <InlineMath math="1.6 \times 10^8\text{ m}" /> gives the orbit radius measured from Jupiter's **centre**, not the height above the cloud tops.
+- <InlineMath math="6.4\text{ N kg}^{-1}" /> with <InlineMath math="3.0 \times 10^7\text{ m}" /> uses <InlineMath math="\pi^2" /> in place of <InlineMath math="4\pi^2" />, which makes <InlineMath math="GM" /> **four times too small** and spoils both answers.
+- <InlineMath math="26\text{ N kg}^{-1}" /> with <InlineMath math="2.2 \times 10^8\text{ m}" /> uses a **day of <InlineMath math="24" /> hours**, but the satellite must keep pace with Jupiter's own spin.
+
+# Answer
+
+The field strength at Jupiter's cloud tops is **about <InlineMath math="26\text{ N kg}^{-1}" />**, and the satellite must orbit **about <InlineMath math="8.9 \times 10^7\text{ m}" /> above the cloud tops**.

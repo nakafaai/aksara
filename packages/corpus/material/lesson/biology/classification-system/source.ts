@@ -11,23 +11,23 @@ const lesson: LessonModule = {
     id: "sistem-klasifikasi-dan-tata-nama",
     ms: "sistem-pengelasan-dan-penamaan",
   },
-  sections: ["kingdoms-protists"],
+  sections: ["naming-and-keys", "ranks-and-kingdoms"],
   slug: "classification-system",
   translations: {
     de: {
-      description: "Ordne Reiche, benenne Arten, bestimme Protisten.",
+      description: "Arten benennen, bestimmen und in sechs Reiche ordnen.",
       title: "Klassifikation und Benennung",
     },
     en: {
-      description: "Sort six kingdoms, name species and key out protists.",
+      description: "Name species, use keys, and sort the six kingdoms.",
       title: "Classification and Naming",
     },
     id: {
-      description: "Kelompokkan enam kingdom dan namai spesies.",
+      description: "Tata nama spesies, kunci determinasi, dan enam kingdom.",
       title: "Sistem Klasifikasi dan Tata Nama",
     },
     ms: {
-      description: "Kelaskan enam alam, namakan spesies, kenal protista.",
+      description: "Namakan spesies, guna kunci dan kelaskan enam alam.",
       title: "Pengelasan dan Penamaan Organisma",
     },
   },

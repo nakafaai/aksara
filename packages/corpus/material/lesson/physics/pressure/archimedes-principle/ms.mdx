@@ -1,0 +1,116 @@
+export const metadata = {
+  title: "Prinsip Archimedes dan Daya Apungan",
+  description:
+    "Cari daya apungan daripada bendalir yang disesarkan, terangkan objek terapung, kapal, kapal selam dan belon, serta lihat kesan kelikatan pada bola dalam minyak.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Tekanan",
+};
+
+## Tolakan ke Atas
+
+Batu terasa lebih ringan apabila kamu mengangkatnya di dalam air. Air menolak batu ke atas dengan **daya apungan**, kerana tekanan pada permukaan bawah batu, yang lebih dalam, lebih besar daripada tekanan pada permukaan atasnya.
+
+**Prinsip Archimedes** menyatakan bahawa objek yang tenggelam dalam bendalir mengalami daya apungan yang sama dengan **berat bendalir yang disesarkannya**:
+
+<BlockMath math="F_B = \rho V g" />
+
+Sentiasa gantikan ketumpatan **bendalir**, bukan ketumpatan objek, dan isi padu bahagian yang tenggelam. Objek berisi padu <InlineMath math="0.010\text{ m}^3" /> yang tenggelam sepenuhnya dalam air mengalami daya apungan kira-kira <InlineMath math="98\text{ N}" />, walau apa pun bahannya. Daya apungan bertindak pada semua objek dalam bendalir, termasuk di udara, walaupun di udara nilainya sangat kecil.
+
+## Mengukur Daya Apungan
+
+Gantung batu pada neraca spring. Neraca membaca <InlineMath math="5.0\text{ N}" /> di udara dan <InlineMath math="3.0\text{ N}" /> di dalam air, jadi **kehilangan berat ketara** ialah daya apungan <InlineMath math="2.0\text{ N}" />. Air yang disesarkan seberat <InlineMath math="2.0\text{ N}" />, dan isi padu batu kira-kira <InlineMath math="204\text{ cm}^3" />.
+
+## Terapung dan Tenggelam
+
+Objek terapung jika daya apungan dapat menyamai beratnya sebelum objek tenggelam sepenuhnya. Graf di bawah membandingkan daya apungan dengan berat objek <InlineMath math="50\text{ N}" /> apabila bahagian yang tenggelam bertambah.
+
+<MathVisual
+  title={<>Daya Apungan melawan Isi Padu yang Tenggelam</>}
+  description={
+    <>
+      <InlineMath math="F_B = 9.81\rho V" /> dalam N bagi objek seberat{" "}
+      <InlineMath math="50\text{ N}" /> dengan <InlineMath math="V" /> dalam
+      liter dan <InlineMath math="\rho" /> dalam{" "}
+      <InlineMath math="\text{g cm}^{-3}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 8 }, y: { min: 0, max: 90 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "d", min: 0.7, max: 1.3, value: 1, step: 0.05, label: "d" },
+      { name: "b", min: 0, max: 8, value: 2, step: 0.1, label: "b" },
+    ],
+    objects: [
+      { id: "buoyancy", kind: "function", appearance: "primary", formula: "9.81*d*x", domain: { min: 0, max: 8 } },
+      { id: "weight", kind: "function", appearance: "secondary", formula: "50", domain: { min: 0, max: 8 } },
+      { id: "now", kind: "marker", x: "b", y: "9.81*d*b", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "upthrust", formula: "9.81*d*b" },
+      { key: "floating", formula: "50/(9.81*d)" },
+    ],
+  }}
+  labels={{
+    d: <>Ketumpatan cecair dalam <InlineMath math="\text{g cm}^{-3}" /></>,
+    b: <>Isi padu tenggelam dalam liter</>,
+    upthrust: <>Daya apungan dalam <InlineMath math="\text{N}" /></>,
+    floating: <>Isi padu tenggelam semasa terapung dalam liter</>,
+  }}
+/>
+
+Objek turun lebih dalam sehingga kedua-dua garis bertemu, kemudian **terapung pegun**. Dalam cecair yang lebih tumpat, garis daya apungan lebih curam, jadi objek terapung lebih tinggi.
+
+Apabila bongkah kayu yang terapung dipindahkan dari air ke minyak yang lebih ringan, beratnya tetap sama. Oleh itu bongkah mesti **menyesarkan isi padu yang lebih besar** untuk terus terapung.
+
+<FloatingBlockLab
+  title={<>Blok Kayu Terapung dalam Air dan Minyak</>}
+  description={
+    <>
+      Blok <InlineMath math="500\text{ cm}^3" /> terapung dengan{" "}
+      <InlineMath math="300\text{ cm}^3" /> di bawah permukaan air, lalu
+      dipindahkan ke minyak berketumpatan{" "}
+      <InlineMath math="0.80\text{ g cm}^{-3}" />.
+    </>
+  }
+  labels={{
+    above: <>Di atas permukaan</>,
+    liquid: "Cecair",
+    liquids: { other: <>Minyak</>, water: <>Air</> },
+    under: <>Di bawah permukaan</>,
+    viewLabel: "Blok kayu terapung dalam air dan minyak",
+  }}
+  density={0.8}
+  underWater={300}
+  volume={500}
+/>
+
+Dalam air, bongkah menyesarkan <InlineMath math="300\text{ g}" /> air, jadi jisimnya <InlineMath math="300\text{ g}" />. Dalam minyak berketumpatan <InlineMath math="0.80\text{ g cm}^{-3}" />, bongkah memerlukan <InlineMath math="375\text{ cm}^3" /> di bawah permukaan.
+
+> Objek yang terapung sentiasa menyesarkan bendalir yang sama berat dengan dirinya, walau apa pun bendalirnya.
+
+## Kapal dan Kapal Selam
+
+Kapal keluli terapung kerana badannya yang berongga **menyesarkan isi padu air yang sangat besar**. Muatan membuatkan kapal turun lebih rendah, dan **garis Plimsoll** pada badan kapal menandakan had selamat bagi pelbagai jenis perairan. Kapal yang belayar dari sungai ke laut naik sedikit, kerana air laut lebih tumpat.
+
+### Tangki Balast
+
+Kapal selam mempunyai **tangki balast**. Memasukkan air laut membuatkannya lebih berat daripada air yang disesarkan, jadi kapal menyelam. Meniup keluar air dengan udara termampat membuatkannya lebih ringan, jadi kapal naik.
+
+Ikan pula mengawal kedalamannya dengan pundi renang yang berisi gas, jadi ikan boleh naik tanpa perlu berenang dengan kuat. Mengawal paras air dengan teliti membolehkan kapal selam terapung pegun pada sebarang kedalaman.
+
+### Belon Udara Panas
+
+Memanaskan udara di dalam belon menjadikannya kurang tumpat. Belon kemudian lebih ringan daripada **udara sejuk yang disesarkannya**, jadi daya apungan mengangkatnya.
+
+**Hidrometer** menggunakan idea yang sama dalam cecair. Alat ini terapung lebih tinggi dalam cecair yang tumpat dan lebih rendah dalam cecair yang ringan, jadi skala pada batangnya terus menunjukkan ketumpatan.
+
+## Kelikatan Bendalir Sebenar
+
+Bendalir sebenar menentang aliran. Geseran dalaman ini dinamakan **kelikatan**, dan madu jauh lebih likat daripada air. Bola kecil yang jatuh dalam minyak mengalami daya seretan yang bertambah dengan lajunya, mengikut hukum Stokes:
+
+<BlockMath math="F_d = 6\pi\eta r v" />
+
+Di sini <InlineMath math="\eta" /> ialah pekali kelikatan dan <InlineMath math="r" /> jejari bola. Bola makin laju sehingga beratnya sama dengan daya apungan ditambah daya seretan, kemudian jatuh dengan **halaju terminal** yang malar. Mencatat masa bola melalui jarak tertentu ialah cara mudah membandingkan kelikatan minyak, dan minyak enjin digredkan dengan cara ini.

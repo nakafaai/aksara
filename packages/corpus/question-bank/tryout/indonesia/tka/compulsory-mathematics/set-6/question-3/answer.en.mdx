@@ -1,8 +1,22 @@
-# Basic data from the reading
+# Given
+
+The tank is as in the reading, and each statement **may change one thing**: closing both taps when the tank is full, opening tap Q at another time, or stopping tap P at 6:25.
+
+# Asked
+
+Whether each of three statements about when the volume stops falling and when the tank is full is true or false.
+
+# Solution
+
+> A leak through a hole in the wall only runs while the water is above the hole. Every time a rate changes, recompute the net rate for that stage before working out the time.
+
+Work through the reading's case first, then **change one thing for each statement** and recompute from the moment of the change.
+
+## Basic data from the reading
 
 All three statements use the same data, so put it in liters first. Tap P gives <InlineMath math="24" /> liters per minute, tap Q gives <InlineMath math="\tfrac{1}{75}\cdot1{,}200=16" /> liters per minute, and the leak loses <InlineMath math="\tfrac{1}{150}\cdot1{,}200=8" /> liters per minute. The tank is an upright cylinder, so a crack at <InlineMath math="\tfrac{2}{5}" /> of the height means a volume of <InlineMath math="480" /> liters. **Water only leaks while the tank holds more than <InlineMath math="480" /> liters**.
 
-In the reading, tap P alone reaches the crack at 6:20 (written 06.20), after <InlineMath math="480\div24=20" /> minutes. From 6:20 to 6:25 the net rate is <InlineMath math="24-8=16" /> liters per minute, and once tap Q opens it's <InlineMath math="24+16-8=32" /> liters per minute:
+In the reading, tap P alone reaches the crack at 6:20 (written 06.20), after <InlineMath math="480\div24=20" /> minutes. From 6:20 to 6:25 the net rate is <InlineMath math="24-8=16" /> liters per minute, and once tap Q opens it's <InlineMath math="24+16-8" />, which is <InlineMath math="32" /> liters per minute:
 
 <BlockMath math="\begin{aligned}
 \text{volume at 6:25}&=480+16\cdot5=560\text{ liters} \\
@@ -49,7 +63,7 @@ Draw the tank's contents for the reading's situation together with the two chang
 
 So in the reading the tank is full at 6:45.
 
-# Statement one
+## Statement one
 
 Once both taps are closed, water only leaves through the crack, <InlineMath math="8" /> liters per minute. This leak **stops when the water surface drops to the crack**, that is, when <InlineMath math="480" /> liters are left.
 
@@ -57,7 +71,7 @@ Once both taps are closed, water only leaves through the crack, <InlineMath math
 
 Ninety minutes after 6:45 is 8:15. After that the volume stays at <InlineMath math="480" /> liters. This statement is **True**. If you assume the tank leaks until it's empty, you get <InlineMath math="1{,}200\div8=150" /> minutes and think the level only stops dropping at 9:15.
 
-# Statement two
+## Statement two
 
 The word **pasti** (certainly) means the claim has to hold for every opening time of tap Q that's still before the tank is full. Look for the worst case, which is opening tap Q very late. Without tap Q at all, the tank is full at
 
@@ -72,7 +86,7 @@ So tap Q could still be opened at, say, 6:59, while the tank isn't full yet. Wor
 
 The tank is only full at 7:02, after 7:00. One example like this is enough to break the word certainly. This statement is **False**. The correct bound is before 7:05, because the later tap Q opens, the closer the full time gets to 7:05.
 
-# Statement three
+## Statement three
 
 If tap P stops at 6:25, the tank still holds <InlineMath math="560" /> liters at that moment, just as in the reading. After that only tap Q fills it, while the leak keeps going because the water is above the crack. **The net rate is still positive**:
 
@@ -83,4 +97,6 @@ If tap P stops at 6:25, the tank still holds <InlineMath math="560" /> liters at
 
 Eighty minutes after 6:25 is 7:45, so the tank still fills up at that time. This statement is **True**. If you forget the leak, you get <InlineMath math="640\div16=40" /> minutes, which is 7:05.
 
-So the answers are True, False, True.
+# Answer
+
+**True, False, True**. The volume stops falling at 8:15, the tank can be full only at 7:02 if tap Q opens at 6:59, and without tap P the tank is still full at 7:45.

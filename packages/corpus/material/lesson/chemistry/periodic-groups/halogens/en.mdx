@@ -1,0 +1,142 @@
+export const metadata = {
+  title: "Halogens and Displacement",
+  description:
+    "Follow the colours and boiling points of the halogens, predict displacement reactions, explain why reactivity falls down Group 17, and see how chlorine treats water.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "The Periodic Table of Elements",
+};
+
+## Diatomic Halogens
+
+Fluorine, chlorine, bromine, and iodine are **halogens** that exist as **diatomic molecules** such as <InlineMath math="\mathrm{Cl_2}" /> held together by van der Waals forces. Moving down Group <InlineMath math="17" />, larger molecules create stronger intermolecular forces, so melting and boiling points climb steadily from gases (fluorine, chlorine) to a liquid (bromine) and a solid (iodine) at room temperature.
+
+All halogens are toxic, so chlorine and bromine are always handled in **a fume cupboard**, since even a small leak of chlorine gas irritates the eyes and lungs.
+
+<ScatterDiagram
+  title={<>Melting and Boiling Points of the Halogens</>}
+  description={
+    <>
+      Melting and boiling points rise from fluorine (<InlineMath math="-220" />{" "}
+      and <InlineMath math="-188^\circ\text{C}" />) and chlorine (
+      <InlineMath math="-101" /> and <InlineMath math="-34^\circ\text{C}" />) to
+      bromine (<InlineMath math="-7" /> and <InlineMath math="59^\circ\text{C}" />)
+      and iodine (<InlineMath math="114" /> and{" "}
+      <InlineMath math="184^\circ\text{C}" />).
+    </>
+  }
+  xAxisLabel="Proton number"
+  yAxisLabel="Temperature (°C)"
+  datasets={[
+    {
+      name: "Melting point (°C)",
+      color: "var(--chart-1)",
+      points: [
+        { x: 9, y: -220 },
+        { x: 17, y: -101 },
+        { x: 35, y: -7 },
+        { x: 53, y: 114 },
+      ],
+    },
+    {
+      name: "Boiling point (°C)",
+      color: "var(--chart-2)",
+      points: [
+        { x: 9, y: -188 },
+        { x: 17, y: -34 },
+        { x: 35, y: 59 },
+        { x: 53, y: 184 },
+      ],
+    },
+  ]}
+/>
+
+Fluorine is a pale yellow gas and chlorine a yellow green gas, bromine is a red brown liquid, and iodine a grey black solid, so **the colour darkens** down the group as well.
+
+## Displacement Reactions
+
+Unlike alkali metals, **halogen reactivity decreases down the group**. A more reactive halogen displaces a less reactive halide ion from aqueous solution. Test four halogen and halide mixtures below and inspect the colour of the organic layer to see which halogen is displaced.
+
+<HalogenDisplacementLab
+  title={<>Halogen Displacement in Aqueous and Organic Layers</>}
+  description={
+    <>
+      Pick a halogen and halide pair to test whether a redox displacement occurs
+      and read the resulting colour in the organic layer.
+    </>
+  }
+  pairs={["cl2WithKbr", "cl2WithKi", "br2WithKi", "i2WithKcl"]}
+  labels={{
+    pair: "Choose a halogen and halide pair",
+    observation: <>Organic layer observation</>,
+    redoxOutcome: <>Redox outcome</>,
+    view: "Halogen displacement test tube",
+    pairs: {
+      cl2WithKbr: {
+        name: "Chlorine with potassium bromide",
+        observation: <>Organic layer turns orange-brown as bromine forms.</>,
+        redoxOutcome: <><InlineMath math="\mathrm{Cl_2} + 2\mathrm{Br^-} \rightarrow 2\mathrm{Cl^-} + \mathrm{Br_2}" /></>,
+      },
+      cl2WithKi: {
+        name: "Chlorine with potassium iodide",
+        observation: <>Organic layer turns violet as iodine forms.</>,
+        redoxOutcome: <><InlineMath math="\mathrm{Cl_2} + 2\mathrm{I^-} \rightarrow 2\mathrm{Cl^-} + \mathrm{I_2}" /></>,
+      },
+      br2WithKi: {
+        name: "Bromine with potassium iodide",
+        observation: <>Organic layer turns violet as bromine displaces iodine.</>,
+        redoxOutcome: <><InlineMath math="\mathrm{Br_2} + 2\mathrm{I^-} \rightarrow 2\mathrm{Br^-} + \mathrm{I_2}" /></>,
+      },
+      i2WithKcl: {
+        name: "Iodine with potassium chloride",
+        observation: <>No displacement occurs because iodine is weaker than chlorine.</>,
+        redoxOutcome: <>No reaction between <InlineMath math="\mathrm{I_2}" /> and <InlineMath math="\mathrm{Cl^-}" /></>,
+      },
+    },
+    parts: {
+      testTube: "Test tube",
+      aqueousLayer: "Aqueous halide layer",
+      organicLayer: "Organic solvent layer",
+      halogenDrop: "Added halogen",
+      halideIon: "Halide ion",
+    },
+  }}
+/>
+
+Chlorine water added to colourless potassium bromide solution turns it orange, because **chlorine takes the electron** from each bromide ion and frees bromine:
+
+<BlockMath math="\mathrm{Cl_2(aq)} + 2\mathrm{KBr(aq)} \rightarrow 2\mathrm{KCl(aq)} + \mathrm{Br_2(aq)}" />
+
+Iodine added to potassium chloride solution changes nothing, since iodine is less reactive than chlorine and cannot take an electron from a chloride ion.
+
+## Why Reactivity Falls
+
+Every halogen atom needs **one more electron** to complete its outer shell, so its reactivity depends on how strongly the nucleus can pull that electron in from outside the atom, through all the electron shells in between.
+
+### Fluorine against Iodine
+
+Fluorine has the smallest atomic radius in Group <InlineMath math="17" />, placing the incoming electron **closest to the nucleus** where electrostatic pull is strongest. Iodine carries more electron shells, so nuclear attraction on an extra electron is weaker and iodine reacts far more slowly.
+
+### Oxidising Strength
+
+When a halogen gains electrons it is reduced, so it acts as **an oxidising agent**:
+
+<BlockMath math="\mathrm{Cl_2} + 2e^- \rightarrow 2\mathrm{Cl^-}" />
+
+Each test confirms the same pattern: smaller halogen atoms near the top of Group <InlineMath math="17" /> pull electrons in more strongly and act as stronger oxidising agents.
+
+The same order shows with hot iron wool. Chlorine turns it into brown iron(III) chloride with a bright glow, bromine reacts less vigorously, and iodine reacts only slowly.
+
+## Chlorine in Water
+
+Chlorine also reacts with water to produce hydrochloric acid and hypochlorous acid, and reacts with aqueous sodium hydroxide to form bleach:
+
+<BlockMath math="\mathrm{Cl_2(g)} + \mathrm{H_2O(l)} \rightarrow \mathrm{HCl(aq)} + \mathrm{HOCl(aq)}" />
+
+Hypochlorous acid kills bacteria, which is why **chlorine treats drinking water** and swimming pools. With cold sodium hydroxide solution, chlorine forms sodium chlorate(I), the active ingredient of household bleach:
+
+<BlockMath math="\mathrm{Cl_2} + 2\mathrm{NaOH} \rightarrow \mathrm{NaCl} + \mathrm{NaOCl} + \mathrm{H_2O}" />
+
+This bleaching action is also the test for chlorine gas, which turns damp blue litmus paper red and then white.
+
+> A halogen reacts by gaining an electron, so the smallest atom with the strongest pull on that electron, fluorine, reacts fastest.

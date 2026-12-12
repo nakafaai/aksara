@@ -1,6 +1,20 @@
-# Arus dari daya per tegangan, lalu bagi energi yang ditarik, bukan energi yang tersimpan
+# Diketahui
 
-Pengisi menarik <InlineMath math="7200 \div 240 = 30" /> A. Dari <InlineMath math="20\%" /> ke <InlineMath math="80\%" /> menambah <InlineMath math="0{,}60 \times 60 = 36" /> kWh ke baterai.
+Baterai sebuah mobil listrik menyimpan <InlineMath math="60\text{ kWh}" /> saat penuh. Pengisi di rumah menarik <InlineMath math="7{,}2\text{ kW}" /> dari jala-jala <InlineMath math="240\text{ V}" /> dan **mengisi dengan efisiensi <InlineMath math="90\%" />**. Mobil itu memakai <InlineMath math="15\text{ kWh}" /> dari baterainya tiap <InlineMath math="100\text{ km}" />, dan listrik jala-jala seharga RM <InlineMath math="0{,}50" /> per kilowatt-jam.
+
+# Ditanyakan
+
+Waktu untuk mengisi dari <InlineMath math="20\%" /> sampai <InlineMath math="80\%" /> penuh, dan biaya listrik jala-jala untuk tiap <InlineMath math="100\text{ km}" />.
+
+# Penyelesaian
+
+Tuang air lewat corong yang bocor ke dalam botol. **Agar sembilan gelas masuk ke botol, kamu menuang sepuluh**. Pengisi itulah corongnya: sepersepuluh energi yang ditariknya hilang sebagai kalor.
+
+> Tiap kilowatt-jam yang sampai ke baterai lebih mahal dari satu kilowatt-jam dari stopkontak, karena pengisi kehilangan sebagian sebagai kalor.
+
+## Waktu pengisian
+
+Baterai menerima <InlineMath math="60\%" /> dari kapasitasnya, dan **pengisi harus menarik lebih dari itu**. Diagram alir berikut berjalan dari energi yang diterima baterai sampai waktunya. Baca dari kiri ke kanan.
 
 <Mermaid
   title={<>Dari Stopkontak ke Baterai</>}
@@ -12,12 +26,29 @@ Pengisi menarik <InlineMath math="7200 \div 240 = 30" /> A. Dari <InlineMath mat
   `}
 />
 
-Hanya sembilan per sepuluh yang sampai ke baterai, jadi pengisi harus menarik <InlineMath math="36 \div 0{,}90 = 40" /> kWh, yang memakan <InlineMath math="40 \div 7{,}2 = 5{,}6" /> jam. Kehilangan membuat pengisian **lebih lambat**, bukan lebih cepat.
+**Kehilangan energi membuat pengisian lebih lama**:
 
-**Biaya berkendara**: <InlineMath math="15" /> kWh di baterai berarti <InlineMath math="15 \div 0{,}90 = 16{,}7" /> kWh dari jaringan listrik, karena pengisi daya **kehilangan sepersepuluh** saat mengisi. Pada RM <InlineMath math="0{,}50" /> per kilowatt-jam itu RM <InlineMath math="8{,}33" /> untuk tiap <InlineMath math="100" /> km.
+<BlockMath math="\begin{aligned}
+E_{\text{baterai}}&=0{,}60\times60=36\text{ kWh}\\
+E_{\text{jala}}&=\tfrac{36}{0{,}90}=40\text{ kWh}\\
+t&=\tfrac{40}{7{,}2}=5{,}6\text{ jam}
+\end{aligned}" />
 
-# Kenapa pilihan lain salah
+## Biaya tiap seratus kilometer
 
-- Sekitar <InlineMath math="5{,}0\text{ h}" /> dan RM <InlineMath math="7{,}50" /> mengabaikan **kalor yang hilang** saat mengisi.
-- RM <InlineMath math="7{,}50" /> dengan <InlineMath math="5{,}6\text{ h}" /> mengingat kehilangan untuk waktu tetapi lupa bahwa jaringan juga harus memasoknya untuk **biaya**.
-- Sekitar <InlineMath math="4{,}5\text{ h}" /> dan RM <InlineMath math="6{,}75" /> mengalikan dengan efisiensi, seolah kehilangan **menghemat** energi.
+Kehilangan yang sama berlaku pada **tiap kilowatt-jam yang nanti dipakai mobil**:
+
+<BlockMath math="\begin{aligned}
+E_{\text{jala}}&=\tfrac{15}{0{,}90}=16{,}67\text{ kWh}\\
+\text{biaya}&=16{,}67\times0{,}50=\text{RM }8{,}33
+\end{aligned}" />
+
+## Jawaban yang meleset
+
+- Sekitar <InlineMath math="5{,}0\text{ jam}" /> dan RM <InlineMath math="7{,}50" /> mengabaikan kalor yang hilang saat mengisi, padahal **jala-jala juga harus memasok kalor itu**.
+- Sekitar <InlineMath math="5{,}6\text{ jam}" /> dengan RM <InlineMath math="7{,}50" /> memakai kehilangan untuk waktu, padahal biayanya juga memerlukannya.
+- Sekitar <InlineMath math="4{,}5\text{ jam}" /> dan RM <InlineMath math="6{,}75" /> mengalikan dengan efisiensi, padahal kehilangan hanya bisa menambah energi yang ditarik.
+
+# Jawaban
+
+**Pengisian memakan waktu sekitar <InlineMath math="5{,}6\text{ jam}" />, dan listrik jala-jala seharga sekitar RM <InlineMath math="8{,}33" /> untuk tiap <InlineMath math="100\text{ km}" />**.

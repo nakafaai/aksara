@@ -1,0 +1,94 @@
+export const metadata = {
+  title: "The Atomic Nucleus and Binding Energy",
+  description:
+    "Trace the discovery of the nucleus, write nuclide notation, compare isotopes, and find the mass defect and binding energy of helium-4.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Nuclear Physics",
+};
+
+## Discovering the Nucleus
+
+In <InlineMath math="1909" />, Geiger and Marsden fired alpha particles at a very thin gold foil. Almost all of them passed straight through, but about one in several thousand bounced back sharply. Rutherford explained the result with a tiny, dense, positive **nucleus** at the centre of every atom.
+
+The angles of the scattered particles only fit a nucleus that holds all the positive charge in a region about <InlineMath math="10^{-15}\text{ m}" /> across, while the whole atom is about <InlineMath math="10^{-10}\text{ m}" /> wide.
+
+> Most of an atom is empty space. Nearly all of its mass sits in a nucleus about one hundred thousand times smaller than the atom itself.
+
+## Protons and Neutrons
+
+The nucleus contains two kinds of **nucleons**. A **proton** has a relative charge of <InlineMath math="+1" />, a **neutron** has no charge, and the electrons around the nucleus have a charge of <InlineMath math="-1" />. Protons and neutrons have almost the same mass, while an electron is about two thousand times lighter.
+
+Two numbers describe every nucleus. The **proton number** <InlineMath math="Z" /> counts protons and fixes the element. The **nucleon number** <InlineMath math="A" /> counts protons and neutrons together. The nuclide notation places both beside the chemical symbol:
+
+<BlockMath math="{}^{A}_{Z}\mathrm{X} \qquad \text{for example} \qquad {}^{23}_{11}\mathrm{Na}" />
+
+Sodium-23 therefore has <InlineMath math="11" /> protons and <InlineMath math="12" /> neutrons, because the neutron number is <InlineMath math="A - Z" />. The charge of a nucleus depends on <InlineMath math="Z" /> alone, while its mass depends mainly on <InlineMath math="A" />. Uranium-235, for example, holds <InlineMath math="92" /> protons and <InlineMath math="143" /> neutrons.
+
+## Isotopes of One Element
+
+**Isotopes** are nuclei of the same element with different numbers of neutrons. Carbon-12 and carbon-14 both have <InlineMath math="6" /> protons, but carbon-14 carries <InlineMath math="8" /> neutrons instead of <InlineMath math="6" />. Isotopes behave the same in chemical reactions, because chemistry depends on the electrons. Their nuclei can still differ greatly in stability, and carbon-14 is radioactive.
+
+Most elements have several isotopes. Hydrogen has three: ordinary hydrogen with no neutron, **deuterium** with one and **tritium** with two. Only tritium is radioactive, and both heavy forms matter later as fusion fuel.
+
+## Mass Defect and Binding
+
+Inside the nucleus, positive protons repel one another strongly. The **strong nuclear force** holds the nucleons together over very short distances. It is far stronger than the electric repulsion but almost vanishes beyond a few femtometres. Pulling a nucleus apart into separate nucleons therefore needs energy, and the same energy is released when the nucleus forms.
+
+### Missing Mass
+
+A helium-4 nucleus is lighter than the two protons and two neutrons that build it. That missing mass is the **mass defect** <InlineMath math="\Delta m" />, and it appears as **binding energy**:
+
+<BlockMath math="E = \Delta m\,c^2" />
+
+Two protons and two neutrons have a total mass of <InlineMath math="4.0319\text{ u}" />, while the helium-4 nucleus has <InlineMath math="4.0015\text{ u}" />. The defect of <InlineMath math="0.0304\text{ u}" /> equals about <InlineMath math="28.3\text{ MeV}" />, or <InlineMath math="7.1\text{ MeV}" /> per nucleon.
+
+### The Binding Curve
+
+Dividing the binding energy by the number of nucleons gives the **binding energy per nucleon**, a measure of how tightly each nucleon is held. Explore it below for light nuclei, iron-56 and uranium-235.
+
+<NuclearBindingCurveLab
+  title={<>Nuclear Binding Energy per Nucleon</>}
+  description={
+    <>
+      Select nuclides across the binding-energy curve and toggle between fusion
+      and fission to see why both processes climb toward iron-56.
+    </>
+  }
+  nuclides={["deuterium", "helium4", "carbon12", "iron56", "uranium235"]}
+  processes={["fusion", "fission"]}
+  labels={{
+    nuclide: "Nuclide",
+    nuclides: {
+      deuterium: "Deuterium (H-2)",
+      helium4: "Helium-4",
+      carbon12: "Carbon-12",
+      iron56: "Iron-56",
+      uranium235: "Uranium-235",
+    },
+    process: "Nuclear pathway",
+    processes: {
+      fusion: {
+        name: "Light Fusion",
+        detail: <>Fusing light nuclei climbs steeply up the left slope toward higher binding energy.</>,
+      },
+      fission: {
+        name: "Heavy Fission",
+        detail: <>Splitting uranium-235 shifts fragments leftward toward the tighter iron-56 peak.</>,
+      },
+    },
+    stability: <>Relative stability</>,
+    bindingPerNucleon: <>Binding energy per nucleon</>,
+    massDefect: <>Mass defect</>,
+    parts: {
+      proton: "Proton",
+      neutron: "Neutron",
+      ironPeak: "Iron-56 peak",
+      fusionZone: "Fusion zone",
+      fissionZone: "Fission zone",
+    },
+    view: "3D nucleon cluster paired with the binding energy per nucleon curve highlighting fusion, iron-56, and fission",
+  }}
+/>
+
+The curve rises steeply from deuterium to helium-4 and peaks near **iron-56**, the most stable nucleus. Light nuclei release energy by fusing upwards, and heavy nuclei release energy by splitting towards the peak.

@@ -1,0 +1,145 @@
+export const metadata = {
+  title: "Homeostasis and Negative Feedback",
+  description:
+    "See how negative feedback keeps body temperature and blood glucose near their set points, through skin effectors, insulin, glucagon, and what goes wrong in diabetes.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Homeostasis and the Human Urinary System",
+};
+
+## Keeping Conditions Steady
+
+Step from a cold air-conditioned room into midday tropical sun and your core temperature still hovers near <InlineMath math="37^\circ\text{C}" />. That stability is **homeostasis**, the maintenance of a nearly constant internal environment across tissue fluid despite outside swings.
+
+Cells need this stability because their enzymes work best near body temperature, and because water moves into or out of cells by osmosis whenever the **solute concentration** of the tissue fluid changes. A steady supply of glucose also keeps respiration running in every cell.
+
+## How Negative Feedback Works
+
+Homeostasis does not lock any variable motionless. Instead, **negative feedback** lets a value drift slightly, senses the shift through receptors, routes signals through a control centre, and activates effectors that push the value back toward normal.
+
+Every loop has the same parts. A **receptor** detects the change, a coordination centre such as the hypothalamus compares it with the set point, and an **effector**, a muscle or a gland, makes the correction. Once the value is back to normal, the signal fades and the correction stops.
+
+Each variable below has **two opposite responses**, one for a rise and one for a fall.
+
+| Variable | Above normal response | Below normal response |
+| :--- | :--- | :--- |
+| Body temperature | Sweating and arteriole vasodilation | Shivering and arteriole vasoconstriction |
+| Blood glucose | Insulin converts glucose to glycogen | Glucagon breaks glycogen into glucose |
+| Blood osmotic pressure | High ADH raises water reabsorption | Low ADH yields dilute, plentiful urine |
+
+> Homeostasis works like a smart thermostat that continuously nudges drifting values back toward their set point rather than freezing them rigid.
+
+## Controlling Body Temperature
+
+The **hypothalamus** in the brain acts as the thermostat. It senses the temperature of the blood flowing through it and receives signals from temperature receptors in the skin, then sends nerve impulses to the skin and muscles.
+
+Mammalian skin adjusts heat loss by changing both blood flow near the surface and evaporative cooling. In hot surroundings, **vasodilation** widens skin arterioles and sweat glands secrete water that absorbs latent heat as it evaporates. In cold air, **vasoconstriction** narrows those arterioles, sweat stops, and hair erector muscles contract.
+
+Switch between cold, normal, and hot conditions and slide ambient temperature below to trace changes across skin arterioles, sweat glands, and hair follicles.
+
+<ThermoregulationSkinLab
+  title={<>Skin Effectors in Human Thermoregulation</>}
+  description={
+    <>
+      Compare cold, normal, and hot skin states and adjust ambient temperature
+      to watch arteriolar diameter, sweat secretion, and hair position respond.
+    </>
+  }
+  conditions={["cold", "normal", "hot"]}
+  ambient={{ min: 5, max: 42, value: 25 }}
+  labels={{
+    condition: "Thermal condition",
+    conditions: {
+      cold: "Cold air",
+      normal: "Comfortable",
+      hot: "Hot weather",
+    },
+    ambient: "Ambient temperature",
+    response: <>Skin response</>,
+    responses: {
+      cold: <>Arterioles constrict, sweat pauses, and erector muscles raise hairs to trap insulating air.</>,
+      normal: <>Balanced skin blood flow holds core temperature steady near thirty-seven degrees.</>,
+      hot: <>Arterioles dilate near the epidermis while sweat evaporates to carry heat away.</>,
+    },
+    bloodFlow: <>Surface blood flow</>,
+    heatLoss: <>Rate of heat loss</>,
+    parts: {
+      epidermis: "Epidermis",
+      sweatGland: "Sweat gland",
+      arteriole: "Skin arteriole",
+      capillary: "Capillary loop",
+      erectorMuscle: "Erector muscle",
+      hairShaft: "Hair shaft",
+      fatLayer: "Subcutaneous fat",
+    },
+    view: "3D mammalian skin cross-section showing epidermis, sweat gland, arterioles, capillaries, hair shaft, and fat layer",
+  }}
+/>
+
+Skeletal muscles reinforce skin responses in severe cold through involuntary shivering, burning respiration energy directly into internal heat.
+
+## Controlling Blood Glucose
+
+Glucose is the main fuel for respiration, so its level in the blood has to stay within a narrow range. Too little leaves **brain cells** short of energy, while too much draws water out of cells by osmosis.
+
+### Insulin and Glucagon
+
+After a carbohydrate meal, blood glucose rises and beta cells in the pancreas secrete **insulin**, signalling the liver and muscles to store excess glucose as **glycogen**. Between meals, falling glucose triggers alpha cells to release **glucagon**, converting stored glycogen back into glucose.
+
+Remember the clean direction rule: **insulin stores glucose, glucagon releases it**. Switch between post-meal, normal, fasting, and diabetes states below to compare hormone output and liver action.
+
+<BloodGlucoseFeedbackLab
+  title={<>Pancreas and Liver Blood Glucose Feedback</>}
+  description={
+    <>
+      Select post-meal, normal, fasting, or diabetes states and slide blood
+      glucose level to inspect pancreatic islet secretion and liver glycogen
+      conversion.
+    </>
+  }
+  states={["afterMeal", "normal", "fasting", "diabetes"]}
+  glucose={{ min: 3, max: 14, value: 5.5 }}
+  labels={{
+    state: "Metabolic state",
+    states: {
+      afterMeal: "After meal",
+      normal: "Normal",
+      fasting: "Fasting",
+      diabetes: "Diabetes",
+    },
+    glucose: "Blood glucose",
+    hormones: {
+      insulin: "Insulin active",
+      glucagon: "Glucagon active",
+      balanced: "Balanced baseline",
+      deficient: "Insulin deficient",
+    },
+    actions: {
+      afterMeal: <>Beta cells release insulin so liver cells take up glucose and assemble glycogen.</>,
+      normal: <>Low baseline secretion keeps blood glucose steady near five millimoles per litre.</>,
+      fasting: <>Alpha cells release glucagon so the liver breaks glycogen back into circulating glucose.</>,
+      diabetes: <>Insufficient insulin or poor receptor response leaves blood glucose elevated for hours.</>,
+    },
+    hormone: <>Dominant hormone</>,
+    liverAction: <>Liver glycogen response</>,
+    parts: {
+      pancreas: "Pancreas",
+      alphaCell: "Alpha cells",
+      betaCell: "Beta cells",
+      liver: "Liver",
+      glycogen: "Glycogen store",
+      bloodVessel: "Blood vessel",
+    },
+    view: "3D negative feedback circuit linking pancreatic alpha and beta cells, liver glycogen stores, and bloodstream glucose",
+  }}
+/>
+
+In every state the two hormones pull in **opposite directions**. As glucose returns to normal, the signal that started the response weakens, so the pancreas eases off before the level overshoots.
+
+### When Control Fails
+
+In uncontrolled **diabetes mellitus**, missing insulin or unresponsive target cells keep glucose elevated for hours after eating, eventually overwhelming kidney reabsorption.
+
+In **type <InlineMath math="1" /> diabetes**, the immune system destroys the beta cells, so the pancreas makes little or no insulin and patients need insulin injections. In **type <InlineMath math="2" /> diabetes**, the pancreas still makes insulin but body cells respond weakly to it. This form is linked to excess body weight and inactivity and is managed with diet, exercise, and medicine.
+
+Why the extra glucose ends up in urine, and how the kidneys keep water in balance, comes next in [Kidneys and water balance](/en/subjects/biology/homeostasis/kidneys-and-water-balance).

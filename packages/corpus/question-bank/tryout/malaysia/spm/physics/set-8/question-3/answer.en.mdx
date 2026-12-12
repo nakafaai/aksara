@@ -1,17 +1,33 @@
-# The tape's own clock
+# Given
 
-When a child starts to run, their footprints spread further apart with every step, and the dots on a ticker tape behave the same way. At <InlineMath math="50" /> dots a second, one dot space lasts <InlineMath math="0.02\text{ s}" />, so **each strip of <InlineMath math="10" /> spaces lasts <InlineMath math="0.20\text{ s}" />**. The first three strips grow by the same <InlineMath math="2.4\text{ cm}" /> each time, the mark of a steady acceleration, and <InlineMath math="a=\Delta s/T^2=0.024/0.20^2=0.60\text{ m s}^{-2}" />. Using <InlineMath math="0.10\text{ s}" /> a strip, a habit from tapes cut every five spaces, makes the acceleration <InlineMath math="2.4\text{ m s}^{-2}" /> and later the load <InlineMath math="0.30\text{ kg}" />.
+A **<InlineMath math="0.94\text{ kg}" /> trolley on a friction-compensated runway** is pulled by a falling load until the load lands. The ticker timer makes <InlineMath math="50" /> dots each second, and **each strip holds <InlineMath math="10" /> dot spaces**. The strips measure <InlineMath math="1.2" />, <InlineMath math="3.6" />, <InlineMath math="6.0" />, <InlineMath math="8.1" />, <InlineMath math="8.4" /> and <InlineMath math="8.4\text{ cm}" />, with <InlineMath math="g=10\text{ m s}^{-2}" />.
 
-# The landing hides inside the fourth strip
+# Asked
 
-A cyclist who stops pedalling halfway along a street covers that street partly speeding up and partly coasting. Strips <InlineMath math="5" /> and <InlineMath math="6" /> are both <InlineMath math="8.4\text{ cm}" />, so after the landing the trolley coasts at a steady <InlineMath math="0.42\text{ m s}^{-1}" />. Strip <InlineMath math="4" />, at <InlineMath math="8.1\text{ cm}" />, is shorter than a coasting strip, so the load had not landed when it began. It cannot be a whole strip of speeding up either, so the landing falls inside it. The speed grows by <InlineMath math="0.60\text{ m s}^{-1}" /> each second, so it reaches <InlineMath math="0.42\text{ m s}^{-1}" /> at <InlineMath math="0.70\text{ s}" />, halfway through strip <InlineMath math="4" />.
+The acceleration of the trolley while the load falls, the starting height of the load above the floor, and the mass of the load.
+
+# Solution
+
+When a child starts to run, the footprints spread further apart with every step, and then **stay evenly spaced once the child stops pushing harder**. The strips show the same story: a steady growth while the load pulls, then equal strips after it lands.
+
+> Equal strip times turn a constant growth in strip length into a constant acceleration, and the first strip that stops growing marks the end of the pull.
+
+## The time of one strip
+
+One dot space lasts <InlineMath math="0.02\text{ s}" />, so **each strip of ten spaces lasts <InlineMath math="0.20\text{ s}" />**. The first three strips grow by the same <InlineMath math="2.4\text{ cm}" /> each time.
+
+<BlockMath math="a=\frac{\Delta s}{T^2}=\frac{0.024}{0.20^2}=0.60\text{ m s}^{-2}" />
+
+## The landing inside strip four
+
+Strips five and six are both <InlineMath math="8.4\text{ cm}" />, so after the landing the trolley **coasts at a steady speed**. Strip four, at <InlineMath math="8.1\text{ cm}" />, is shorter than a coasting strip, so the landing happens inside it.
 
 <BlockMath math="\begin{aligned}
 v&=\frac{0.084}{0.20}=0.42\text{ m s}^{-1},\qquad t=\frac{0.42}{0.60}=0.70\text{ s}\\
 h&=\tfrac12at^2=\tfrac12\times0.60\times0.70^2=0.147\text{ m}
 \end{aligned}" />
 
-**The load started <InlineMath math="14.7\text{ cm}" /> above the floor**. Adding all four strips that are not yet steady, <InlineMath math="1.2+3.6+6.0+8.1=18.9\text{ cm}" />, counts the coasting half of strip <InlineMath math="4" /> as part of the fall.
+The load therefore fell <InlineMath math="14.7\text{ cm}" /> in <InlineMath math="0.70\text{ s}" />. The chart below shows the speed of the trolley through the run. Look for the moment the rising line turns flat.
 
 <Chart
   title={<>When the pull stops</>}
@@ -24,12 +40,29 @@ h&=\tfrac12at^2=\tfrac12\times0.60\times0.70^2=0.147\text{ m}
   valueLabel="Speed (m/s)"
 />
 
-# One falling weight speeds up two masses
+The line stops rising at <InlineMath math="0.70\text{ s}" />, halfway through strip four. The area under the rising part is the fall of the load, so **the load started <InlineMath math="14.7\text{ cm}" /> above the floor**.
 
-A tow truck that pulls a car has to speed up itself as well as the car. The load's weight <InlineMath math="mg" /> is in the same position: part of it pulls the string with tension <InlineMath math="T" />, and the rest speeds up the load itself. For the load <InlineMath math="mg-T=ma" />, and for the trolley <InlineMath math="T=Ma" />.
+## One falling weight speeds up two masses
+
+The weight of the load must accelerate **the trolley and the load itself**. The tension <InlineMath math="T" /> pulls the trolley, and the rest of the weight speeds up the load.
+
+<BlockMath math="\begin{aligned}
+mg-T&=ma\\
+T&=Ma
+\end{aligned}" />
+
+Adding the two equations removes the tension and leaves the mass of the load.
 
 <BlockMath math="\begin{aligned}
 m&=\frac{Ma}{g-a}=\frac{0.94\times0.60}{10-0.60}=0.060\text{ kg}
 \end{aligned}" />
 
-**The load has a mass of <InlineMath math="60\text{ g}" />**. Writing <InlineMath math="mg=Ma" /> hands the whole weight to the trolley, as if the load needed no push of its own, and gives <InlineMath math="56\text{ g}" />.
+## Misreading the strips and the pull
+
+- The height <InlineMath math="18.9\text{ cm}" /> **adds the whole of strip four** to the fall, although the trolley coasted for half of it.
+- The values <InlineMath math="2.4\text{ m s}^{-2}" /> and <InlineMath math="0.30\text{ kg}" /> take <InlineMath math="0.10\text{ s}" /> for a strip, a habit from tapes cut every five spaces.
+- The mass <InlineMath math="56\text{ g}" /> writes <InlineMath math="mg=Ma" />, as if the load needed no force to speed up itself.
+
+# Answer
+
+The trolley accelerates at **<InlineMath math="0.60\text{ m s}^{-2}" />, the load started <InlineMath math="14.7\text{ cm}" /> above the floor, and its mass is <InlineMath math="60\text{ g}" />**.

@@ -1,14 +1,30 @@
-# Okularskala kalibrieren und für das neue Objektiv umrechnen
+# Gegeben
 
-Ein Teilstrich des Objektmikrometers entspricht <InlineMath math="\frac{1\text{ mm}}{100}=0.01\text{ mm}=10\,\mu\text{m}" />. Beim Objektiv <InlineMath math="\times10" /> decken <InlineMath math="40" /> Okularteilstriche <InlineMath math="10" /> Teilstriche des Objektmikrometers ab, also
+Ein Objektmikrometer von <InlineMath math="1\text{ mm}" /> Länge ist in <InlineMath math="100" /> gleiche Teilstriche geteilt. **Mit dem Objektiv <InlineMath math="\times10" /> decken sich <InlineMath math="40" /> Okularteilstriche mit <InlineMath math="10" /> Mikrometerteilstrichen**. Mit dem Objektiv <InlineMath math="\times40" /> ist eine Zelle **<InlineMath math="32" /> Okularteilstriche lang**, und eine Schülerin zeichnet sie <InlineMath math="60\text{ mm}" /> lang.
 
-<Mermaid
-  title={<>Vom Objektmikrometer zur Zeichnung</>}
-  description={<>Vierzig Okularteilstriche entsprechen bei <InlineMath math="\times10" /> <InlineMath math="100" /> Mikrometern, ein Teilstrich also <InlineMath math="2{,}5" /> Mikrometern, bei <InlineMath math="\times40" /> <InlineMath math="0{,}625" /> Mikrometern. Die Zelle misst <InlineMath math="20" /> Mikrometer, die Zeichnung von <InlineMath math="60\text{ mm}" /> ist <InlineMath math="\times3000" />.</>}
-  chart={"flowchart LR\n  A[40 Teilstriche = 100 µm bei ×10] --> B[1 Teilstrich = 2.5 µm]\n  B -->|Objektiv ×40: ÷4| C[1 Teilstrich = 0.625 µm]\n  C -->|32 Teilstriche| D[Zelle = 20 µm]\n  D -->|Zeichnung 60 mm| E[Vergrößerung ×3000]"}
-/>
+# Gesucht
 
-Wechsel das Objektiv und schau, wie die Okularskala stehen bleibt, während die Zelle über sie wächst.
+Die Vergrößerung der Zeichnung.
+
+# Lösung
+
+Ein Lineal, das auf das Glas deines Fernglases gedruckt ist, bleibt gleich groß, egal was du ansiehst. Zoomst du hinein, deckt jeder Strich weniger von der Szene ab. Die Okularskala verhält sich genauso, denn **sie bleibt fest, während das Präparat wächst**.
+
+> Eine Okularskala muss für jedes Objektiv mit einem Objektmikrometer kalibriert werden. Ein stärkeres Objektiv lässt jeden Okularteilstrich eine kleinere wahre Länge abdecken.
+
+## Kalibrieren bei schwacher Vergrößerung
+
+Ein Mikrometerteilstrich ist ein Hundertstel Millimeter. Vierzig Okularteilstriche entsprechen zehn Mikrometerteilstrichen, und das legt **die wahre Länge eines Okularteilstrichs** bei <InlineMath math="\times10" /> fest.
+
+<BlockMath math="\begin{aligned}
+1\text{ Mikrometerteilstrich} &= \frac{1000\,\mu\text{m}}{100} = 10\,\mu\text{m}\\
+40\text{ Okularteilstriche} &= 10\times 10\,\mu\text{m} = 100\,\mu\text{m}\\
+1\text{ Okularteilstrich} &= \frac{100\,\mu\text{m}}{40} = 2{,}5\,\mu\text{m}
+\end{aligned}" />
+
+## Umrechnen bei starker Vergrößerung
+
+Wechsle im Labor unten das Objektiv und beobachte, wie die Okularskala stehen bleibt, während die Zelle über sie hinauswächst.
 
 <MicroscopeLab
   title={<>Okularskala mit zwei Objektiven</>}
@@ -31,20 +47,35 @@ Wechsel das Objektiv und schau, wie die Okularskala stehen bleibt, während die 
   specimen="onion"
 />
 
-<BlockMath math="40\text{ Okularteilstriche}=10\times10\,\mu\text{m}=100\,\mu\text{m},\qquad 1\text{ Okularteilstrich}=2.5\,\mu\text{m}." />
+Das Objektiv <InlineMath math="\times40" /> vergrößert viermal stärker, also **deckt jeder Teilstrich nur ein Viertel so viel** von der Zelle ab.
 
-Die Okularskala liegt im Okular und wird beim Objektivwechsel nicht größer, das Bild des Präparats aber schon. Das Objektiv <InlineMath math="\times40" /> vergrößert **viermal stärker**, also deckt ein Okularteilstrich jetzt **ein Viertel** so viel vom Präparat ab:
+<BlockMath math="\begin{aligned}
+1\text{ Okularteilstrich} &= \frac{2{,}5\,\mu\text{m}}{4} = 0{,}625\,\mu\text{m}\\
+\text{Zelllänge} &= 32\times 0{,}625\,\mu\text{m} = 20\,\mu\text{m}
+\end{aligned}" />
 
-<BlockMath math="1\text{ Okularteilstrich}=\frac{2.5\,\mu\text{m}}{4}=0.625\,\mu\text{m},\qquad \text{Zelllänge}=32\times0.625\,\mu\text{m}=20\,\mu\text{m}." />
+## Vergrößerung der Zeichnung
 
-Die Vergrößerung der Zeichnung vergleicht Zeichnung und echte Zelle in derselben Einheit, und <InlineMath math="60\text{ mm}=60\,000\,\mu\text{m}" />:
+Bringe Zeichnung und Zelle vor dem Teilen auf dieselbe Einheit, denn **eine Vergrößerung hat keine Einheit**.
 
-<BlockMath math="\text{Vergrößerung}=\frac{60\,000\,\mu\text{m}}{20\,\mu\text{m}}=3000." />
+<BlockMath math="\text{Vergrößerung} = \frac{60\,000\,\mu\text{m}}{20\,\mu\text{m}} = 3000" />
 
-Die Zeichnung ist also <InlineMath math="\times3000" /> vergrößert.
+Das Flussdiagramm verfolgt die ganze Kette vom Mikrometer bis zur Zeichnung noch einmal. Prüfe den Schritt, der mit der Division durch vier markiert ist.
 
-# Warum die anderen Antworten falsch sind
+<Mermaid
+  title={<>Vom Objektmikrometer zur Zeichnung</>}
+  description={<>Vierzig Okularteilstriche entsprechen bei <InlineMath math="\times10" /> <InlineMath math="100" /> Mikrometern, ein Teilstrich also <InlineMath math="2{,}5" /> Mikrometern, bei <InlineMath math="\times40" /> <InlineMath math="0{,}625" /> Mikrometern. Die Zelle misst <InlineMath math="20" /> Mikrometer, die Zeichnung von <InlineMath math="60\text{ mm}" /> ist <InlineMath math="\times3000" />.</>}
+  chart={"flowchart LR\n  A[40 Teilstriche = 100 µm bei ×10] --> B[1 Teilstrich = 2.5 µm]\n  B -->|Objektiv ×40: ÷4| C[1 Teilstrich = 0.625 µm]\n  C -->|32 Teilstriche| D[Zelle = 20 µm]\n  D -->|Zeichnung 60 mm| E[Vergrößerung ×3000]"}
+/>
 
-- <InlineMath math="\times750" /> behält die Kalibrierung für <InlineMath math="\times10" /> mit <InlineMath math="2.5\,\mu\text{m}" /> pro Teilstrich bei, die Zelle wäre dann <InlineMath math="80\,\mu\text{m}" /> lang.
-- <InlineMath math="\times400" /> ist die Vergrößerung des Mikroskops, **nicht die der Zeichnung**.
-- <InlineMath math="\times187.5" /> multipliziert mit <InlineMath math="4" />, statt zu teilen: <InlineMath math="10\,\mu\text{m}" /> pro Teilstrich und eine Zelle von <InlineMath math="320\,\mu\text{m}" />.
+Erst der **umgerechnete Teilstrich von <InlineMath math="0{,}625\,\mu\text{m}" />** macht aus den <InlineMath math="32" /> Teilstrichen die wahre Länge der Zelle.
+
+## Antworten ohne Umrechnung
+
+- <InlineMath math="\times750" /> behält die Kalibrierung für <InlineMath math="\times10" /> mit <InlineMath math="2{,}5\,\mu\text{m}" /> pro Teilstrich und erhält eine Zelle von <InlineMath math="80\,\mu\text{m}" />.
+- <InlineMath math="\times400" /> ist die Vergrößerung des **Mikroskops**, nicht die der Zeichnung.
+- <InlineMath math="\times187{,}5" /> multipliziert mit vier, statt zu teilen, und erhält <InlineMath math="10\,\mu\text{m}" /> pro Teilstrich und eine Zelle von <InlineMath math="320\,\mu\text{m}" />.
+
+# Antwort
+
+Die Zeichnung der Zelle hat eine **Vergrößerung von <InlineMath math="\times3000" />**.

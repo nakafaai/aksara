@@ -1,6 +1,20 @@
-# Turn the mercury column into pascals, take off the blood column, and turn back
+# Given
 
-A column of mercury <InlineMath math="0.120" /> m high presses <InlineMath math="13\,600 \times 9.8 \times 0.120 = 16.0" /> kPa. With the arm raised, the cuff sits at the top of a <InlineMath math="0.40" /> m column of blood, which takes away <InlineMath math="1050 \times 9.8 \times 0.40 = 4.1" /> kPa.
+A blood pressure cuff at heart level reads **a highest pressure of <InlineMath math="120\text{ mmHg}" /> above atmospheric**. The patient raises the arm so that the cuff is <InlineMath math="0.40\text{ m}" /> above the heart, with the pressure at the heart unchanged. Mercury has a density of <InlineMath math="13\,600\text{ kg m}^{-3}" />, blood <InlineMath math="1050\text{ kg m}^{-3}" />, and <InlineMath math="g=9.8\text{ N kg}^{-1}" />.
+
+# Asked
+
+The cuff reading in mmHg with the arm raised, and the force the blood then exerts on <InlineMath math="2.0\text{ cm}^2" /> of artery wall under the cuff.
+
+# Solution
+
+Think of a garden hose held up high. Water at the raised nozzle comes out weaker than at the tap, because **the water in between uses up part of the pressure**. Blood in a raised arm behaves the same way, so the cuff reads less.
+
+> Pressure falls by <InlineMath math="\rho gh" /> for every height <InlineMath math="h" /> climbed in a fluid, so a cuff reads the pressure where it sits.
+
+## The reading with the arm raised
+
+The reading is first turned into pascals, **the blood column is taken off**, and the result is turned back into mmHg. The flowchart below follows those steps. Read it from left to right.
 
 <Mermaid
   title={<>Change Units, Subtract the Blood Column, Change Back</>}
@@ -14,14 +28,29 @@ A column of mercury <InlineMath math="0.120" /> m high presses <InlineMath math=
   `}
 />
 
-The cuff now feels <InlineMath math="11.9" /> kPa, which a mercury column balances at <InlineMath math="11\,900 \div (13\,600 \times 9.8) = 0.089" /> m, a reading of <InlineMath math="89" /> mmHg. That is why the cuff must be **at heart level**.
+**The raised cuff reads about thirty mmHg less**, as the steps below show:
 
-**A reading of <InlineMath math="100\text{ mmHg}" />**: the reading must fall by <InlineMath math="20" /> mmHg, which is <InlineMath math="13\,600 \times 9.8 \times 0.020 = 2.67" /> kPa. A column of blood gives that over <InlineMath math="2670 \div (1050 \times 9.8) = 0.26" /> m, so the cuff must be <InlineMath math="0.26" /> m **above** the heart.
+<BlockMath math="\begin{aligned}
+p_0&=13\,600\times9.8\times0.120=1.599\times10^4\text{ Pa}\\
+\Delta p&=1050\times9.8\times0.40=4116\text{ Pa}\\
+p&=15\,994-4116=1.188\times10^4\text{ Pa}\\
+h&=\tfrac{1.188\times10^4}{13\,600\times9.8}=0.089\text{ m}
+\end{aligned}" />
 
-**The force on the wall**: <InlineMath math="89" /> mmHg is a mercury column of <InlineMath math="0.089" /> m, so the pressure is <InlineMath math="0.089 \times 13\,600 \times 9.8 = 1.19 \times 10^4" /> Pa. On <InlineMath math="2.0 \times 10^{-4}\text{ m}^2" /> that gives <InlineMath math="F = pA = 2.4" /> N.
+That is a reading of <InlineMath math="89\text{ mmHg}" />, which is why the cuff must be at heart level.
 
-# Why the other options are wrong
+## The force on the artery wall
 
-- <InlineMath math="151\text{ mmHg}" /> adds the blood column, but the raised cuff is **above** the heart, where the pressure is lower.
-- <InlineMath math="0.018\text{ N}" /> multiplies the reading in mmHg by the area, without first turning it into **pascals**.
-- <InlineMath math="120\text{ mmHg}" /> ignores that the cuff reads the pressure **where it sits**.
+The force uses **the pressure in pascals**, not the reading in mmHg:
+
+<BlockMath math="F=pA=1.188\times10^4\times2.0\times10^{-4}=2.4\text{ N}" />
+
+## Answers that slip
+
+- <InlineMath math="151\text{ mmHg}" /> adds the blood column, though **the raised cuff sits above the heart**, where the pressure is lower.
+- <InlineMath math="0.018\text{ N}" /> multiplies the reading in mmHg by the area, though the pressure must be in pascals first.
+- <InlineMath math="120\text{ mmHg}" /> keeps the heart level reading, though the cuff reads the pressure where it sits.
+
+# Answer
+
+**The raised cuff reads about <InlineMath math="89\text{ mmHg}" />, and the blood pushes on the artery wall with about <InlineMath math="2.4\text{ N}" />**.

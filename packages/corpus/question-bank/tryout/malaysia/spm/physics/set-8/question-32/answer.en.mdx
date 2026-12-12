@@ -1,21 +1,44 @@
-# One pass through the jaws is one turn
+# Given
 
-A see-saw balances when a light child sits far out and a heavy adult sits close in. A transformer balances turns against current the same way, so <InlineMath math="N_pI_p=N_sI_s" />, and the side with more turns carries less current. The live wire is a primary of one turn, so the kettle current is <InlineMath math="2000\times4.6\text{ mA}=9.2\text{ A}" />. **The kettle takes <InlineMath math="240\times9.2=2.21\text{ kW}" />**.
+A clamp meter shows the r.m.s. current in **a coil of <InlineMath math="2000" /> turns on its iron jaws**. A wire passing once through the jaws is the one-turn primary of this ideal transformer.
 
-# The jaws only feel the net current
+A kettle runs on <InlineMath math="240\text{ V}" /> a.c. mains through a live, a neutral and an earth wire. With the jaws around the live wire alone, the meter reads <InlineMath math="4.6\text{ mA}" />.
 
-In a tug of war the rope only moves when one team pulls harder than the other. The live wire carries current to the kettle and the neutral carries it back, so their magnetic effects in the iron cancel. The fault, though, lets current leak from the live wire through the case into the earth wire, which comes home outside the jaws.
+# Asked
+
+The power of the kettle, the reading with the jaws around the live and neutral wires while an <InlineMath math="8.0\text{ k}\Omega" /> fault joins the live wire to the earthed case, and the reading around one lead of a charger carrying a steady <InlineMath math="6.0\text{ A}" />.
+
+# Solution
+
+A see-saw balances when a light child sits far out and a heavy adult sits close in, and **a transformer balances turns against current in the same way**. The side with more turns carries the smaller current.
+
+> The coil on the jaws responds only to the net current threading them, and only while that current changes. A current that returns through the jaws or never changes leaves the coil with nothing to report.
+
+## The power of the kettle
+
+The live wire is a primary of one turn, so **the kettle current is <InlineMath math="2000" /> times the coil current**:
+
+<BlockMath math="\begin{aligned}
+I_p&=\frac{N_sI_s}{N_p}=2000\times4.6\times10^{-3}=9.2\text{ A}\\
+P&=VI_p=240\times9.2=2.21\times10^{3}\text{ W}
+\end{aligned}" />
+
+## The reading around live and neutral
+
+In a tug of war the rope only moves when one team pulls harder. The live and neutral currents cancel in the iron, except for **the current that leaks through the fault into the earth wire** and returns outside the jaws:
 
 <BlockMath math="\begin{aligned}
 I_{\text{leak}}&=\frac{240}{8000}=0.030\text{ A}\\
 I_s&=\frac{1\times0.030}{2000}=1.50\times10^{-5}\text{ A}
 \end{aligned}" />
 
-**The meter reads <InlineMath math="15.0\,\mu\text{A}" />**, small but not zero. Expecting <InlineMath math="0\text{ A}" /> forgets that the leaked current never returns along the neutral. Expecting the old <InlineMath math="4.6\text{ mA}" /> forgets the neutral altogether, as if the jaws still held the live wire alone. A residual current device in a fuse box watches exactly this difference.
+The meter shows only that small leak, so **the reading is <InlineMath math="15.0\,\mu\text{A}" />**. A residual current device in a fuse box watches exactly this difference.
 
-# A steady current makes no reading
+## The reading on the charger lead
 
-A bicycle dynamo lights its lamp only while the wheel turns. Stop the wheel and the lamp dies, however strong the magnet inside. A transformer works the same way: the secondary only feels a changing flux. The charger's steady <InlineMath math="6.0\text{ A}" /> does magnetise the iron jaws, but that magnetism never changes, so no e.m.f. is induced in the coil. **The meter reads <InlineMath math="0\text{ A}" /> on the charger lead**. Dividing <InlineMath math="6.0\text{ A}" /> by <InlineMath math="2000" /> to get <InlineMath math="3.00\text{ mA}" /> treats the steady current as if it rose and fell like the mains. Clamp meters made for d.c. measure the field with a different kind of sensor for this reason.
+A bicycle dynamo lights its lamp only while the wheel turns. The charger's steady current does magnetise the jaws, but **that magnetism never changes, so the coil has no induced current**. The meter reads zero.
+
+The diagram below sets the three set-ups side by side. Follow each chain from the current through the jaws to the meter.
 
 <Mermaid
   title={<>What the jaws feel in each set-up</>}
@@ -37,3 +60,15 @@ A bicycle dynamo lights its lamp only while the wheel turns. Stop the wheel and 
       N6 --> N7
   `}
 />
+
+**Only a changing net current through the jaws gives a reading**, which is why clamp meters built for direct current use a different kind of sensor.
+
+## Answers that misread what the jaws sense
+
+- <InlineMath math="0\text{ A}" /> for the fault forgets that the leaked current never returns along the neutral.
+- <InlineMath math="4.6\text{ mA}" /> forgets the neutral altogether, as if the jaws still held the live wire alone.
+- <InlineMath math="3.00\text{ mA}" /> divides the charger current by <InlineMath math="2000" />, as if **the steady current rose and fell like the mains**.
+
+# Answer
+
+The kettle takes **<InlineMath math="2.21\text{ kW}" />, the meter reads <InlineMath math="15.0\,\mu\text{A}" /> around live and neutral during the fault, and it reads <InlineMath math="0\text{ A}" /> on the charger lead**.

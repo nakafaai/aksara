@@ -1,6 +1,26 @@
-# Tambahkan tekanan vena ke penurunan di selang, lalu cari ketinggiannya
+# Diketahui
 
-Cairan harus masuk ke vena yang sudah <InlineMath math="2{,}0" /> kPa di atas atmosfer, dan di jalan **kehilangan <InlineMath math="7{,}0" /> kPa** di selang sempit. Kolom harus memberi <InlineMath math="2{,}0 + 7{,}0 = 9{,}0" /> kPa.
+Cairan infus bermassa jenis <InlineMath math="1050\text{ kg m}^{-3}" /> dan kantongnya terbuka ke udara. **Tekanan darah di vena <InlineMath math="2{,}0\text{ kPa}" /> di atas tekanan atmosfer**, dan selang serta jarum menyebabkan **penurunan tekanan tambahan <InlineMath math="7{,}0\text{ kPa}" />** pada laju aliran yang tepat. Laju aliran sebanding dengan penurunan tekanan di sepanjang selang dan jarum, dan <InlineMath math="g=10\text{ m s}^{-2}" />.
+
+# Ditanyakan
+
+Ketinggian permukaan cairan di atas vena agar laju alirannya tepat, dan faktor perubahan laju aliran saat kantong dinaikkan <InlineMath math="20\text{ cm}" /> lagi.
+
+# Penyelesaian
+
+Anggap kolom cairan itu seperti dompet yang harus membayar dua tagihan. Vena menagih <InlineMath math="2{,}0\text{ kPa}" /> hanya untuk membiarkan cairan masuk, dan selang yang sempit menagih <InlineMath math="7{,}0\text{ kPa}" /> untuk mendorongnya dengan laju yang tepat. **Tinggi kantong menentukan isi dompet**.
+
+> Hanya tekanan yang tersisa setelah tekanan balik vena yang mendorong aliran melalui selang. Menaikkan kantong menambahkan seluruh tekanan tambahannya ke sisa itu, jadi aliran bertambah lebih cepat daripada tingginya.
+
+## Tekanan yang harus diberikan kolom cairan
+
+Atmosfer bekerja sama besar pada kantong yang terbuka dan pada pasien, jadi hanya tekanan di atas atmosfer yang dihitung. Kolom harus menutup **vena dan selang sekaligus**.
+
+<BlockMath math="\begin{aligned}
+\Delta p_{\text{kolom}}&=2{,}0+7{,}0=9{,}0\text{ kPa}=9000\text{ Pa}
+\end{aligned}" />
+
+Diagram alir di bawah menunjukkan dua tekanan yang harus diberikan kolom. Perhatikan bagaimana vena dan selang sama-sama masuk ke satu nilai yang harus dicapai kolom.
 
 <Mermaid
   title={<>Kolom Cairan Membayar Dua Tagihan</>}
@@ -13,12 +33,35 @@ Cairan harus masuk ke vena yang sudah <InlineMath math="2{,}0" /> kPa di atas at
   `}
 />
 
-Ketinggian: <InlineMath math="h = 9000 \div (1050 \times 10) = 0{,}86" /> m, atau <InlineMath math="86" /> cm.
+Kolom harus mengalahkan vena **sebelum ada cairan yang bergerak**, dan hanya sisanya yang mendorong infus melalui selang.
 
-**Menaikkan kantong**: pada <InlineMath math="0{,}857 + 0{,}20 = 1{,}057" /> m kolom cairan memberi <InlineMath math="1050 \times 10 \times 1{,}057 = 11{,}1" /> kPa. Vena tetap mengambil <InlineMath math="2{,}0" /> kPa, jadi selang kini mendapat <InlineMath math="9{,}1" /> kPa, bukan <InlineMath math="7{,}0" /> kPa, dan aliran menjadi <InlineMath math="9{,}1 \div 7{,}0 = 1{,}3" /> kali lebih cepat, lebih dari yang ditunjukkan ketinggian saja.
+## Tinggi kantong
 
-# Kenapa pilihan lain salah
+Pakai <InlineMath math="p=h\rho g" /> untuk kolom cairan lalu selesaikan **tinggi di atas vena**.
 
-- <InlineMath math="19\text{ cm}" /> hanya menyamai tekanan vena, jadi tetesan **hampir tidak mengalir** lewat selang.
-- <InlineMath math="67\text{ cm}" /> menutup penurunan di selang tetapi lupa vena mendorong balik.
-- <InlineMath math="1{,}2" /> membandingkan ketinggian, padahal <InlineMath math="2{,}0" /> kPa vena adalah tekanan balik yang tetap, jadi penurunan di selang tumbuh lebih cepat daripada ketinggian.
+<BlockMath math="\begin{aligned}
+h&=\frac{\Delta p_{\text{kolom}}}{\rho g}=\frac{9000}{1050\times 10}\\
+&=0{,}857\text{ m}\approx 86\text{ cm}
+\end{aligned}" />
+
+## Menaikkan kantong dua puluh sentimeter
+
+Tambahan <InlineMath math="0{,}20\text{ m}" /> cairan menambahkan seluruh tekanannya ke kolom. Vena tetap mengambil <InlineMath math="2{,}0\text{ kPa}" />, jadi **seluruh tambahan itu masuk ke selang**.
+
+<BlockMath math="\begin{aligned}
+\Delta p_{\text{tambahan}}&=0{,}20\times 1050\times 10=2100\text{ Pa}\\
+\Delta p_{\text{selang}}&=7000+2100=9100\text{ Pa}\\
+\frac{\text{aliran baru}}{\text{aliran awal}}&=\frac{9100}{7000}=1{,}3
+\end{aligned}" />
+
+Tingginya hanya bertambah dengan faktor sekitar <InlineMath math="1{,}2" />, tetapi bagian tekanan untuk selang bertambah dengan faktor <InlineMath math="1{,}3" />. **Tekanan balik vena yang tetap** membuat kedua faktor itu berbeda.
+
+## Jawaban yang melupakan salah satu tagihan
+
+- <InlineMath math="19\text{ cm}" /> hanya menyamai tekanan vena, jadi infus **hampir tidak mengalir** melalui selang.
+- <InlineMath math="67\text{ cm}" /> menutup penurunan di selang tetapi lupa bahwa vena menekan balik dengan <InlineMath math="2{,}0\text{ kPa}" />.
+- Faktor <InlineMath math="1{,}2" /> membandingkan tinggi, padahal tekanan balik vena yang tetap membuat penurunan tekanan di selang bertambah lebih cepat daripada tingginya.
+
+# Jawaban
+
+Permukaan cairan harus berada **sekitar <InlineMath math="86\text{ cm}" /> di atas vena, dan menaikkan kantong <InlineMath math="20\text{ cm}" /> lagi membuat infus mengalir <InlineMath math="1{,}3" /> kali lebih cepat**.

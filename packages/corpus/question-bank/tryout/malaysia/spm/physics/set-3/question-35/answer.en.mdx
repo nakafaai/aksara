@@ -1,8 +1,28 @@
-# Turns from the r.m.s. ratio, peak from the square root of two, ripple from the bridge
+# Given
 
-The turns follow the voltage ratio: <InlineMath math="N_s = 1200 \times 12 \div 240 = 60" />. Both voltages in that ratio are r.m.s., so the ratio must use <InlineMath math="12" /> V, not the peak.
+A transformer steps the <InlineMath math="240\text{ V}" />, <InlineMath math="50\text{ Hz}" /> mains down to **<InlineMath math="12\text{ V}" /> r.m.s.** and feeds a **bridge rectifier of four diodes**, with a capacitor to smooth the output. Each conducting diode drops <InlineMath math="0.70\text{ V}" />. The smoothed output runs a lamp rated <InlineMath math="12\text{ V}" />, <InlineMath math="6.0\text{ W}" /> through a series resistor, and is treated as **steady at its peak**.
 
-The capacitor charges to the **peak**, not the r.m.s. value, less the two diodes that conduct in each half cycle: <InlineMath math="12 \times \sqrt{2} - 2 \times 0.70 = 15.6" /> V.
+# Asked
+
+The peak voltage the capacitor charges to, and the resistance of the series resistor that lets the lamp work at its rating.
+
+# Solution
+
+The <InlineMath math="12\text{ V}" /> on the label is an average-like value, the r.m.s. voltage. The wave actually swings **higher, up to its peak**, and the capacitor fills up to that top. On the way, the current must climb over two diodes, and each one takes a small toll.
+
+> A smoothing capacitor charges to the peak voltage, which is <InlineMath math="\sqrt{2}" /> times the r.m.s. voltage. In a bridge rectifier the current always passes through two of the four diodes.
+
+## Peak voltage after the bridge
+
+The number of primary turns is not needed, because the <InlineMath math="12\text{ V}" /> r.m.s. output is already given. Turn it into a peak and take away the **two diode drops** in each half cycle.
+
+<BlockMath math="\begin{aligned}
+V_0&=12\times\sqrt{2}=16.97\text{ V}\\
+V_{\text{C}}&=16.97-2\times 0.70\\
+&=15.57\text{ V}\approx 15.6\text{ V}
+\end{aligned}" />
+
+The chart below draws the bridge output over one <InlineMath math="20\text{ ms}" /> mains cycle. Look at how high each hump reaches and how many humps fit in one cycle.
 
 <Chart
   title={<>Bridge Output Over One Mains Cycle</>}
@@ -14,12 +34,25 @@ The capacitor charges to the **peak**, not the r.m.s. value, less the two diodes
   description={<>In one <InlineMath math="20\text{ ms}" /> mains cycle the bridge output peaks twice at <InlineMath math="15.6\text{ V}" />, so the capacitor is topped up <InlineMath math="100" /> times each second. Time is in milliseconds.</>}
 />
 
-A bridge turns every negative half cycle positive, so each <InlineMath math="50" /> Hz cycle gives two pulses, and the ripple is at <InlineMath math="100" /> Hz.
+Each hump tops out at <InlineMath math="15.6\text{ V}" />, and the bridge **turns every negative half cycle positive**, so the capacitor is topped up <InlineMath math="100" /> times each second.
 
-**Running the lamp**: at its rating the lamp takes <InlineMath math="6.0 \div 12 = 0.50" /> A. The resistor must drop the rest of the smoothed voltage, <InlineMath math="15.6 - 12 = 3.6" /> V, at that current, so <InlineMath math="R = 3.6 \div 0.50 = 7.2\,\Omega" />.
+## Resistor for the lamp
 
-# Why the other options are wrong
+At its rating the lamp draws <InlineMath math="6.0/12=0.50\text{ A}" /> with <InlineMath math="12\text{ V}" /> across it. The series resistor must **drop the rest of the <InlineMath math="15.6\text{ V}" />** at that same current.
 
-- <InlineMath math="16.3\text{ V}" /> subtracts one diode drop, but in a bridge the current passes through **two diodes** in each half cycle.
-- <InlineMath math="17.0\text{ V}" /> ignores the diode drops, which the question gives as <InlineMath math="0.70" /> V each.
-- <InlineMath math="14.2\text{ V}" /> subtracts all four drops, but only two of the four diodes conduct at any moment.
+<BlockMath math="\begin{aligned}
+V_R&=15.6-12=3.6\text{ V}\\
+R&=\frac{V_R}{I}=\frac{3.6}{0.50}=7.2\,\Omega
+\end{aligned}" />
+
+Keeping the unrounded <InlineMath math="15.57\text{ V}" /> gives about <InlineMath math="7.1\,\Omega" />, so the **small gap comes only from rounding** the peak, and <InlineMath math="7.2\,\Omega" /> is the matching value.
+
+## Answers that count the diodes wrongly
+
+- <InlineMath math="16.3\text{ V}" /> with <InlineMath math="8.6\,\Omega" /> subtracts one diode drop, although in a bridge the current passes through **two diodes** in each half cycle.
+- <InlineMath math="17.0\text{ V}" /> with <InlineMath math="10\,\Omega" /> ignores the diode drops, which the question gives as <InlineMath math="0.70\text{ V}" /> each.
+- <InlineMath math="14.2\text{ V}" /> with <InlineMath math="4.4\,\Omega" /> subtracts all four drops, although only two of the four diodes conduct at any moment.
+
+# Answer
+
+The capacitor charges to **a peak of <InlineMath math="15.6\text{ V}" />, and a series resistor of <InlineMath math="7.2\,\Omega" /> lets the lamp work at its rating**.

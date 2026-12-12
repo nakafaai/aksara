@@ -1,16 +1,48 @@
-# Velocity after the push
+# Given
 
-The impulse is the triangle's area, <InlineMath math="\tfrac12(0.20)(10)=1.0\text{ N s}" /> east, and **the puck already carries <InlineMath math="0.60\text{ kg m s}^{-1}" /> west**.
+A <InlineMath math="0.50\text{ kg}" /> puck **slides west at <InlineMath math="1.2\text{ m s}^{-1}" />**. A stick pushes it east with a force that rises steadily from <InlineMath math="0" /> to <InlineMath math="10\text{ N}" /> in <InlineMath math="0.10\text{ s}" /> and falls back to <InlineMath math="0" /> in the next <InlineMath math="0.10\text{ s}" />. Afterwards **a friction force of <InlineMath math="0.20\text{ N}" />** acts until the puck stops. **A wall stands <InlineMath math="0.60\text{ m}" /> east** of where the push ends, and the puck rebounds with no loss of speed.
 
-<BlockMath math="p=1.0-0.60=0.40\text{ kg m s}^{-1}\ \text{east},\qquad v=\frac{0.40}{0.50}=0.80\text{ m s}^{-1}" />
+# Asked
 
-# How far friction lets it slide
+Where the puck stops, measured from where the push ended.
 
-<BlockMath math="d=\frac{\tfrac12(0.50)(0.80)^2}{0.20}=0.80\text{ m}" />
+# Solution
 
-# The wall is closer than <InlineMath math="0.80\text{ m}" />
+Think of a puck sliding towards you that you flick back the other way. Your flick first has to cancel its motion towards you, and **only what is left over sends it back**. The puck then coasts until friction drains its kinetic energy, even if it bounces off a wall on the way.
 
-**The puck reaches the wall after <InlineMath math="0.60\text{ m}" /> with speed to spare, rebounds at the same speed, and uses the remaining <InlineMath math="0.20\text{ m}" /> coming back**.
+> The impulse of a changing force is the area under its force against time graph, and it equals the change in momentum, direction included.
+
+## Impulse from the force graph
+
+The force rises and falls steadily, so its graph against time is a triangle with a base of <InlineMath math="0.20\text{ s}" /> and a height of <InlineMath math="10\text{ N}" />. **Its area is the impulse**, directed east.
+
+<BlockMath math="J=\tfrac12(0.20)(10)=1.0\text{ N s}\ \text{east}" />
+
+## Velocity after the push
+
+Take east as positive. The puck starts with a westward momentum, so **the push first cancels that momentum** and the rest sends the puck east.
+
+<BlockMath math="\begin{aligned}
+p&=mu+J=0.50(-1.2)+1.0=0.40\text{ kg m s}^{-1}\\
+v&=\frac{0.40}{0.50}=0.80\text{ m s}^{-1}\ \text{east}
+\end{aligned}" />
+
+## Sliding distance against friction
+
+After the push, **friction does work that removes all the kinetic energy**. The rebound loses no speed, so the total sliding path is the same as on an open track.
+
+<BlockMath math="\begin{aligned}
+E_k&=\tfrac12mv^2=\tfrac12(0.50)(0.80)^2=0.16\text{ J}\\
+d&=\frac{E_k}{F}=\frac{0.16}{0.20}=0.80\text{ m}
+\end{aligned}" />
+
+## Meeting the wall
+
+The wall is only <InlineMath math="0.60\text{ m}" /> away, so the puck reaches it with speed to spare and **slides back over the remaining <InlineMath math="0.20\text{ m}" />**. Its final position is the wall distance minus that return path.
+
+<BlockMath math="x=0.60-(0.80-0.60)=0.60-0.20=0.40\text{ m}\ \text{east}" />
+
+The diagram below draws the path after the push. Follow the long arrow out to the wall, then the short arrow back.
 
 <MathVisual
   title={<>Path of the puck after the push</>}
@@ -40,10 +72,14 @@ The impulse is the triangle's area, <InlineMath math="\tfrac12(0.20)(10)=1.0\tex
   }}
 />
 
-It stops <InlineMath math="0.60-0.20=0.40\text{ m}" /> east of where the push ended.
+The outward <InlineMath math="0.60\text{ m}" /> and the return <InlineMath math="0.20\text{ m}" /> together use up the <InlineMath math="0.80\text{ m}" /> of sliding. **The puck stops between the push point and the wall**, <InlineMath math="0.40\text{ m}" /> east of where the push ended.
 
-# Why the other options are wrong
+## Where the push and the wall are misread
 
-- <InlineMath math="0.80\text{ m}" /> **east would put the puck beyond the wall**.
+- <InlineMath math="0.80\text{ m}" /> east ignores the wall and **puts the puck beyond it**.
 - <InlineMath math="0.20\text{ m}" /> east is how far the puck comes back from the wall, not its distance from where the push ended.
-- <InlineMath math="0.80\text{ m}" /> west keeps the puck moving west, but the push reversed it.
+- <InlineMath math="0.80\text{ m}" /> west keeps the puck moving west, forgetting that the <InlineMath math="1.0\text{ N s}" /> push outweighs its westward momentum of <InlineMath math="0.60\text{ kg m s}^{-1}" />.
+
+# Answer
+
+The puck stops **<InlineMath math="0.40\text{ m}" /> east of where the push ended**.

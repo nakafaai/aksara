@@ -1,6 +1,28 @@
-# Sekunden für die Periode, Bahnradius für die Masse, Erdradius für das Volumen
+# Gegeben
 
-Die Mondmasse kürzt sich: <InlineMath math="M = \dfrac{4\pi^2 r^3}{GT^2}" />. Die Periode **muss in Sekunden** stehen: <InlineMath math="27{,}3 \times 86\,400 = 2{,}36 \times 10^6" /> s. Dann <InlineMath math="M = \dfrac{4\pi^2 (3{,}84 \times 10^8)^3}{6{,}67 \times 10^{-11} \times (2{,}36 \times 10^6)^2} = 6{,}0 \times 10^{24}" /> kg.
+Der Mond läuft auf einer nahezu kreisförmigen **Bahn mit dem Radius <InlineMath math="r=3{,}84\times10^8\text{ m}" />** in <InlineMath math="27{,}3" /> Tagen um die Erde, während **der Erdradius selbst** <InlineMath math="R=6{,}4\times10^6\text{ m}" /> beträgt. Die Gravitationskonstante <InlineMath math="G" /> beträgt <InlineMath math="6{,}67\times10^{-11}\text{ N m}^2\text{ kg}^{-2}" />, und die Gravitation liefert die Zentripetalkraft des Mondes.
+
+# Gesucht
+
+Die Masse der Erde und ihre mittlere Dichte.
+
+# Lösung
+
+Stell dir einen Stein vor, den du an einer Schnur im Kreis schleuderst. Je schneller er einen Kreis gegebener Größe umrunden muss, desto stärker muss die Schnur ziehen. Die Umlaufzeit des Mondes verrät, wie stark die Erde zieht, und **dieser Zug verrät die Erdmasse**.
+
+> In der Bahngleichung kürzt sich die Masse des Mondes heraus, die Bahn wiegt also nur den Körper im Zentrum. Jede Größe muss in SI-Einheiten stehen, die Umlaufzeit also in Sekunden.
+
+## Erdmasse aus der Mondbahn
+
+Kürze die Mondmasse <InlineMath math="m" />, löse nach <InlineMath math="M" /> auf und rechne die Umlaufzeit **vor dem Einsetzen** in Sekunden um.
+
+<BlockMath math="\begin{aligned}
+\frac{GMm}{r^2} = \frac{4\pi^2 mr}{T^2} \quad&\Rightarrow\quad M = \frac{4\pi^2 r^3}{GT^2}\\
+T &= 27{,}3\times24\times3600 = 2{,}359\times10^6\text{ s}\\
+M &= \frac{4\pi^2(3{,}84\times10^8)^3}{(6{,}67\times10^{-11})(2{,}359\times10^6)^2} = \frac{2{,}235\times10^{27}}{371{,}2} = 6{,}02\times10^{24}\text{ kg}
+\end{aligned}" />
+
+Die Erde hat eine Masse von **etwa <InlineMath math="6{,}0\times10^{24}\text{ kg}" />**. Das Flussdiagramm unten führt von der Umlaufzeit bis zur Dichte. Achte darauf, dass der Bahnradius in die Masse eingeht, der Erdradius dagegen in das Volumen.
 
 <Mermaid
   title={<>Von der Bahn zur Dichte</>}
@@ -14,10 +36,25 @@ Die Mondmasse kürzt sich: <InlineMath math="M = \dfrac{4\pi^2 r^3}{GT^2}" />. D
   `}
 />
 
-Für die Dichte nimmt man den Erdradius selbst: <InlineMath math="V = \tfrac{4}{3}\pi (6{,}4 \times 10^6)^3 = 1{,}10 \times 10^{21}\text{ m}^3" />, also <InlineMath math="\rho = 6{,}0 \times 10^{24} \div 1{,}10 \times 10^{21} = 5{,}5 \times 10^3\text{ kg m}^{-3}" />, etwa das Doppelte von Oberflächengestein.
+In dieser Aufgabe kommen **zwei verschiedene Radien** vor, und jeder gehört nur zu einem Schritt.
 
-# Warum die anderen Antworten falsch sind
+## Mittlere Dichte der Erde
 
-- <InlineMath math="4{,}5 \times 10^{34}\text{ kg}" /> setzt die Periode in **Tagen** ein, die Masse wird <InlineMath math="86\,400^2" />-mal zu groß.
-- <InlineMath math="9{,}6 \times 10^{23}\text{ kg}" /> nimmt <InlineMath math="2\pi" /> statt <InlineMath math="4\pi^2" />.
-- <InlineMath math="7{,}3 \times 10^{3}" /> lässt das <InlineMath math="\tfrac{4}{3}" /> im Kugelvolumen weg.
+Teile die Masse durch das Volumen der Erde selbst, mit <InlineMath math="R=6{,}4\times10^6\text{ m}" /> und **nicht mit dem Bahnradius**.
+
+<BlockMath math="\begin{aligned}
+V &= \tfrac{4}{3}\pi R^3 = \tfrac{4}{3}\pi(6{,}4\times10^6)^3 = 1{,}098\times10^{21}\text{ m}^3\\
+\rho &= \frac{M}{V} = \frac{6{,}02\times10^{24}}{1{,}098\times10^{21}} = 5{,}48\times10^3\text{ kg m}^{-3}
+\end{aligned}" />
+
+Das ist etwa **die doppelte Dichte von Oberflächengestein**, also muss das tiefe Erdinnere viel dichter sein als die Kruste.
+
+## Antworten mit falscher Einheit oder Formel
+
+- <InlineMath math="4{,}5\times10^{34}\text{ kg}" /> mit <InlineMath math="4{,}1\times10^{13}\text{ kg m}^{-3}" /> lässt die Umlaufzeit in Tagen, wodurch die Masse **<InlineMath math="86\,400^2" />-mal zu groß** wird.
+- <InlineMath math="9{,}6\times10^{23}\text{ kg}" /> mit <InlineMath math="8{,}7\times10^{2}\text{ kg m}^{-3}" /> nimmt <InlineMath math="2\pi" /> statt <InlineMath math="4\pi^2" />, sodass die Masse etwa sechsmal zu klein ausfällt.
+- <InlineMath math="6{,}0\times10^{24}\text{ kg}" /> mit <InlineMath math="7{,}3\times10^{3}\text{ kg m}^{-3}" /> trifft die Masse, vergisst aber den Faktor <InlineMath math="\tfrac{4}{3}" /> im Kugelvolumen.
+
+# Antwort
+
+Die Erde hat eine Masse von **<InlineMath math="6{,}0\times10^{24}\text{ kg}" />** und eine mittlere Dichte von **<InlineMath math="5{,}5\times10^{3}\text{ kg m}^{-3}" />**.

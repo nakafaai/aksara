@@ -1,6 +1,34 @@
-# Cari jejari bagi satu perempat g, tolak Bumi, kemudian guna jejari itu bagi orbit
+# Diberi
 
-Satu perempat medan memerlukan <InlineMath math="r^2" /> empat kali lebih besar, jadi <InlineMath math="r = 2R" />. Itu ialah <InlineMath math="2R - R = 6400" /> km **di atas permukaan**, dan angkasawan di situ merasai <InlineMath math="60 \times 9.8 \div 4 = 150" /> N.
+- Jejari Bumi <InlineMath math="R=6400\text{ km}" />, dan <InlineMath math="g=9.8\text{ m s}^{-2}" /> di permukaannya.
+- Kekuatan medan graviti berkurang mengikut <InlineMath math="1/r^2" />, dengan <InlineMath math="r" /> diukur dari pusat Bumi.
+- Satelit mengorbit di atas khatulistiwa **ke arah timur, sama seperti putaran Bumi**, pada kedudukan yang kekuatan medannya satu perempat nilai di permukaan.
+- Bumi berputar sekali dalam <InlineMath math="24" /> jam.
+
+Bagi orbit membulat berjejari <InlineMath math="r" />, tempoh orbit mengikut rumus ini.
+
+<BlockMath math="T = 2\pi\sqrt{\frac{r^3}{GM}},\qquad GM = gR^2" />
+
+# Ditanya
+
+Masa bagi satu orbit, dan bilangan kali sehari satelit melintas di atas titik yang sama di khatulistiwa.
+
+# Penyelesaian
+
+Dua pelari di trek bulat berlari ke arah yang sama. Pelari yang lebih laju hanya memintas pelari yang perlahan selepas dia **mendahului satu pusingan penuh**, bukan setiap kali dia menamatkan satu pusingan. Satelit dan satu titik di Bumi yang berputar berkelakuan seperti dua pelari itu.
+
+> Satelit melintas di atas titik yang sama di Bumi sekali bagi setiap satu putaran penuh yang didahuluinya. Bagi orbit ke arah timur, tolak bilangan putaran Bumi daripada bilangan putaran satelit.
+
+## Jejari orbit
+
+Medan berkurang mengikut <InlineMath math="1/r^2" />, jadi satu perempat medan memerlukan <InlineMath math="r^2" /> menjadi **empat kali lebih besar**.
+
+<BlockMath math="\begin{aligned}
+\frac{g}{4} &= g\,\frac{R^2}{r^2}\\
+r^2 &= 4R^2\quad\Rightarrow\quad r=2R
+\end{aligned}" />
+
+Orbit itu terletak satu jejari Bumi di atas permukaan. Carta alir ini menukarkan jejari itu kepada ketinggian dan kepada tempoh.
 
 <Mermaid
   title={<>Satu Perempat Medan pada Dua Kali Jejari</>}
@@ -8,18 +36,42 @@ Satu perempat medan memerlukan <InlineMath math="r^2" /> empat kali lebih besar,
   chart={`
     flowchart LR
       N0["g ∝ 1/r²: satu perempat pada r = 2R"] --> N1["Ketinggian = 2R − R = 6400 km"]
-      N0 --> N2["Daya 60 × 9.8 ÷ 4 = 150 N"]
       N0 --> N3["T = 2π√(8R³ ÷ gR²) = 2π√(8R ÷ g)"]
       N3 --> N4["T = 1.4 × 10⁴ s ≈ 4.0 j"]
   `}
 />
 
-Bagi orbit berjejari <InlineMath math="2R" />, <InlineMath math="T = 2\pi\sqrt{\dfrac{(2R)^3}{gR^2}} = 2\pi\sqrt{\dfrac{8R}{g}} = 2\pi\sqrt{\dfrac{8 \times 6.4 \times 10^6}{9.8}} = 1.4 \times 10^4" /> s, kira-kira <InlineMath math="4.0" /> j.
+Apabila <InlineMath math="r=2R" /> dimasukkan ke dalam rumus, hanya <InlineMath math="R" /> dan <InlineMath math="g" /> yang tinggal, jadi <InlineMath math="GM" /> **tidak memerlukan nilai berasingan**.
 
-**Lintasan di atas satu titik**: satelit mendahului tanah yang berputar sebanyak <InlineMath math="\tfrac{1}{4.0} - \tfrac{1}{24} = \tfrac{5}{24}" /> pusingan sejam, jadi ia melintasi titik yang sama setiap <InlineMath math="4.8" /> jam, iaitu **lima kali sehari**, bukan enam.
+## Masa bagi satu orbit
 
-# Mengapa pilihan lain salah
+Gantikan <InlineMath math="r=2R" /> dan <InlineMath math="GM=gR^2" />, kemudian masukkan <InlineMath math="R=6.4\times10^6\text{ m}" />.
 
-- <InlineMath math="6" /> kali sehari mengabaikan bahawa titik di bawah **berputar bersama Bumi** dalam arah yang sama.
-- <InlineMath math="1.4\text{ h}" /> menggunakan jejari Bumi untuk orbit, tetapi satu perempat medan memerlukan **dua kali jejari itu**.
-- <InlineMath math="7" /> kali sehari menambah putaran Bumi, yang hanya betul bagi satelit yang bergerak **ke barat**.
+<BlockMath math="\begin{aligned}
+T &= 2\pi\sqrt{\frac{(2R)^3}{gR^2}}=2\pi\sqrt{\frac{8R}{g}}\\
+&= 2\pi\sqrt{\frac{8\times6.4\times10^6}{9.8}}=2\pi\,(2286)\\
+&= 1.436\times10^4\text{ s}=\frac{1.436\times10^4}{3600}\text{ jam}=3.99\text{ jam}
+\end{aligned}" />
+
+Satu orbit mengambil masa **lebih kurang <InlineMath math="4.0\text{ jam}" />**.
+
+## Lintasan di atas satu titik di khatulistiwa
+
+Dalam sehari satelit mengelilingi Bumi lebih kurang enam kali, tetapi titik di bawahnya juga bergerak ke timur dan membuat satu putaran sendiri. Satelit hanya bertemu titik itu semula selepas **mendahuluinya satu putaran penuh**.
+
+<BlockMath math="\begin{aligned}
+n_{\text{satelit}} &= \frac{24}{3.99}=6.02\\
+n &= n_{\text{satelit}}-1=6.02-1=5.02
+\end{aligned}" />
+
+Satelit melintas di atas titik yang sama lima kali sehari, lebih kurang sekali setiap <InlineMath math="4.8\text{ jam}" />.
+
+## Pilihan yang melupakan putaran Bumi
+
+- <InlineMath math="6" /> kali sehari mengira bilangan orbit dan mengabaikan bahawa titik di bawah **berputar bersama Bumi** ke arah yang sama.
+- <InlineMath math="7" /> kali sehari menambah putaran Bumi, dan ini hanya sesuai bagi satelit yang bergerak **ke arah barat**.
+- Lebih kurang <InlineMath math="1.4\text{ jam}" /> dengan <InlineMath math="16" /> lintasan meletakkan orbit di permukaan Bumi, sedangkan satu perempat medan memerlukan **dua kali jejari itu**.
+
+# Jawapan
+
+Satu orbit mengambil masa **lebih kurang <InlineMath math="4.0\text{ jam}" />**, dan satelit melintas di atas titik yang sama di khatulistiwa **<InlineMath math="5" /> kali sehari**.

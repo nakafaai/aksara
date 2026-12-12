@@ -1,0 +1,151 @@
+export const metadata = {
+  title: "Isi Padu Molar Gas dan Kepekatan",
+  description:
+    "Gunakan isi padu molar gas pada STP dan RTP, bandingkan isi padu gas yang bertindak balas, serta kira kepekatan dan pencairan larutan.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Konsep Mol, Formula dan Persamaan Kimia",
+};
+
+## Isi Padu Molar Gas
+
+Molekul gas meluncur laju dengan ruang kosong amat luas di antaranya, jadi saiz sebenar setiap molekul hampir tidak mengubah ruang keseluruhan gas. Akibatnya, pada suhu dan tekanan yang sama, satu mol **mana-mana gas** memenuhi isi padu yang tepat sama. Nilai malar ini dipanggil **isi padu molar**, <InlineMath math="V_m" />: <InlineMath math="22.4\ \text{dm}^3\text{ mol}^{-1}" /> pada suhu dan tekanan piawai (STP) dan <InlineMath math="24.0\ \text{dm}^3\text{ mol}^{-1}" /> pada keadaan bilik (RTP).
+
+Satu sempadan penting: isi padu molar terpakai **hanya untuk gas**, bukan pepejal atau cecair yang zarahnya tersusun rapat. Tukar antara STP dengan RTP dalam silinder gas di bawah dan gerakkan gelangsar mol untuk melihat omboh naik.
+
+<AvogadroGasVolumeLab
+  title={<>Isi Padu Molar Gas dalam Silinder Omboh Bergerak</>}
+  description={
+    <>
+      Tukar keadaan antara STP dengan RTP dan laraskan bilangan mol gas.
+      Perhatikan omboh naik sekata apabila lebih banyak molekul gas masuk.
+    </>
+  }
+  conditions={["stp", "rtp"]}
+  moles={{ min: 0.25, max: 4, value: 1 }}
+  labels={{
+    condition: "Pilih keadaan gas",
+    conditions: {
+      stp: {
+        molarVolume: <InlineMath math="22.4\ \mathrm{dm^3\,mol^{-1}}" />,
+        name: "STP",
+      },
+      rtp: {
+        molarVolume: <InlineMath math="24.0\ \mathrm{dm^3\,mol^{-1}}" />,
+        name: "RTP",
+      },
+    },
+    gasVolume: <>Isi padu gas <InlineMath math="V" /></>,
+    moles: "Bilangan mol",
+    particleCount: <>Bilangan zarah <InlineMath math="N" /></>,
+    parts: {
+      piston: "Omboh bergerak",
+      cylinder: "Silinder bersenggat",
+      gasParticles: "Zarah gas",
+      volumeScale: "Skala isi padu",
+      thermometer: "Termometer",
+    },
+    view: "Silinder isi padu gas Avogadro",
+  }}
+/>
+
+Sama ada silinder diisi gas hidrogen yang ringan atau karbon dioksida yang berat, menetapkan gelangsar pada <InlineMath math="1\ \text{mol}" /> menaikkan omboh ke senggatan yang tepat sama pada setiap suhu.
+
+## Isi Padu dan Jisim Serentak
+
+Bandingkan kedua-dua graf garis lurus di bawah. Kedua-duanya melalui asalan, dan garis RTP yang lebih panas menaik **sedikit lebih curam** daripada STP.
+
+<MathVisual
+  title={<>Isi Padu Gas Melawan Bilangan Mol</>}
+  description={
+    <>
+      Garis atas menunjukkan <InlineMath math="V = 24n" /> pada keadaan bilik
+      dan garis bawah menunjukkan <InlineMath math="V = 22.4n" /> pada STP,
+      dengan <InlineMath math="V" /> dalam <InlineMath math="\text{dm}^3" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 2.2 }, y: { min: 0, max: 52 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "n", min: 0, max: 2, value: 0.25, step: 0.05, label: "n" },
+    ],
+    objects: [
+      { id: "room", kind: "function", appearance: "primary", formula: "24x", domain: { min: 0, max: 2 } },
+      { id: "standard", kind: "function", appearance: "secondary", formula: "22.4x", domain: { min: 0, max: 2 } },
+      { id: "now", kind: "marker", x: "n", y: "24n", appearance: "warning" },
+    ],
+    labels: [
+      { key: "room", objectId: "room", at: { x: 2, y: 48 }, placement: "left" },
+      { key: "standard", objectId: "standard", at: { x: 2, y: 44.8 }, placement: "below-left" },
+    ],
+    readouts: [
+      { key: "room-volume", formula: "24n" },
+      { key: "standard-volume", formula: "22.4n" },
+    ],
+  }}
+  labels={{
+    n: <>Bilangan mol <InlineMath math="n" /></>,
+    room: <>Keadaan bilik</>,
+    standard: <>STP</>,
+    "room-volume": <>Isi padu pada keadaan bilik dalam <InlineMath math="\text{dm}^3" /></>,
+    "standard-volume": <>Isi padu pada STP dalam <InlineMath math="\text{dm}^3" /></>,
+  }}
+/>
+
+Semak satu titik pada graf bagi <InlineMath math="n = 0.25\ \text{mol}" /> karbon dioksida pada keadaan bilik. Darab mol dengan isi padu molar untuk ruang dan dengan jisim molar untuk berat:
+
+<MathContainer>
+<BlockMath math="V = nV_m = 0.25 \times 24 = 6.0\ \text{dm}^3" />
+<BlockMath math="m = nM = 0.25 \times 44 = 11\ \text{g}" />
+</MathContainer>
+
+Bacaan model sepadan tepat dengan <InlineMath math="6.0\ \text{dm}^3" />, menyambungkan isi padu gas dan jisim secara kemas melalui mol.
+
+## Isi Padu Gas yang Sama
+
+Oleh sebab satu mol setiap gas memenuhi isi padu yang sama, **isi padu gas bertindak balas dalam nisbah yang sama seperti mol** apabila diukur pada suhu dan tekanan yang sama. Dalam sintesis ammonia:
+
+<BlockMath math="\mathrm{N_2(g)} + 3\mathrm{H_2(g)} \rightarrow 2\mathrm{NH_3(g)}" />
+
+Maka <InlineMath math="10\ \text{cm}^3" /> nitrogen memerlukan <InlineMath math="30\ \text{cm}^3" /> hidrogen dan membentuk <InlineMath math="20\ \text{cm}^3" /> ammonia. Isi padu molar terbatal, maka isi padu gas boleh dibandingkan secara terus.
+
+Jalan pintas yang sama berlaku bagi pembakaran metana:
+
+<BlockMath math="\mathrm{CH_4} + 2\mathrm{O_2} \rightarrow \mathrm{CO_2} + 2\mathrm{H_2O}" />
+
+Pada suhu bilik air terkondensasi menjadi cecair, maka <InlineMath math="50\ \text{cm}^3" /> metana menggunakan <InlineMath math="100\ \text{cm}^3" /> oksigen dan hanya meninggalkan <InlineMath math="50\ \text{cm}^3" /> gas karbon dioksida.
+
+## Kepekatan Larutan
+
+Bagi bahan terlarut, bilangan mol diperoleh daripada **kepekatan**, iaitu jumlah zat terlarut dalam setiap desimeter padu larutan. Di sini <InlineMath math="c" /> dalam <InlineMath math="\text{mol dm}^{-3}" /> dan <InlineMath math="V" /> mesti dalam <InlineMath math="\text{dm}^3" />, maka bahagikan isi padu dalam <InlineMath math="\text{cm}^3" /> dengan <InlineMath math="1000" /> dahulu:
+
+<BlockMath math="c = \frac{n}{V}" />
+
+### Menyediakan Larutan
+
+Larutkan <InlineMath math="4.0\ \text{g}" /> natrium hidroksida, <InlineMath math="\mathrm{NaOH}" /> dengan <InlineMath math="M = 40\ \text{g mol}^{-1}" />, dan cairkan larutan sehingga <InlineMath math="250\ \text{cm}^3" />:
+
+<MathContainer>
+<BlockMath math="n = \frac{4.0}{40} = 0.10\ \text{mol}" />
+<BlockMath math="c = \frac{0.10}{0.250} = 0.40\ \text{mol dm}^{-3}" />
+</MathContainer>
+
+Darabkan dengan jisim molar <InlineMath math="40" />, maka larutan yang sama mempunyai **kepekatan jisim** <InlineMath math="16\ \text{g dm}^{-3}" />.
+
+Sediakan larutan seperti ini dalam **kelalang volumetrik**: larutkan pepejal dalam sedikit air dahulu, tuang ke dalam kelalang, kemudian tambah air tepat hingga tanda senggatan supaya isi padu akhir diketahui dengan tepat.
+
+### Mencairkan Larutan
+
+Penambahan air mengubah isi padu tetapi **tidak mengubah bilangan mol** zat terlarut, maka bilangan mol sebelum dan selepas pencairan adalah sama:
+
+<BlockMath math="c_1 V_1 = c_2 V_2" />
+
+Cairkan <InlineMath math="25.0\ \text{cm}^3" /> asid hidroklorik dengan <InlineMath math="c = 2.0\ \text{mol dm}^{-3}" /> sehingga <InlineMath math="250\ \text{cm}^3" />:
+
+<BlockMath math="c_2 = \frac{2.0 \times 25.0}{250} = 0.20\ \text{mol dm}^{-3}" />
+
+Isi padu sepuluh kali ganda memberi kepekatan satu persepuluh. Oleh itu satu larutan stok boleh digunakan untuk banyak eksperimen, kerana sebahagian larutan yang disukat lalu dicairkan dalam kelalang volumetrik memberi kepekatan lebih rendah yang diperlukan.
+
+> Isi padu molar hanya sah untuk gas, maka bagi bahan terlarut kamu mengira mol melalui kepekatan dan isi padu.

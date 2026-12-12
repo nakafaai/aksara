@@ -1,6 +1,59 @@
-# Jupiter mit Io wiegen, dann dasselbe GM zweimal nutzen
+# Gegeben
 
-Mit Ios Periode in Sekunden, <InlineMath math="1{,}53 \times 10^5" /> s, liefert das Bahngesetz <InlineMath math="GM = 4\pi^2 r^3 \div T^2 = 1{,}25 \times 10^{17}\text{ m}^3\text{ s}^{-2}" />. An den Wolkenobergrenzen ist <InlineMath math="g = GM \div r^2 = 1{,}25 \times 10^{17} \div 4{,}9 \times 10^{15} = 26" /> N/kg.
+Io umkreist Jupiter auf einer nahezu kreisförmigen Bahn mit dem Radius <InlineMath math="4{,}2 \times 10^8\text{ m}" /> einmal in <InlineMath math="1{,}77" /> Tagen. **Jupiter dreht sich einmal in <InlineMath math="9{,}9" /> Stunden**, und seine Wolkenobergrenze liegt <InlineMath math="7{,}0 \times 10^7\text{ m}" /> von seinem Mittelpunkt entfernt. Für eine Kreisbahn um einen Planeten der Masse <InlineMath math="M" /> gelten für Umlaufzeit und Gravitationskonstante die folgenden Angaben.
+
+<BlockMath math="\begin{aligned}
+T^2 &= \frac{4\pi^2 r^3}{GM}\\
+G &= 6{,}67\times 10^{-11}\text{ N m}^2\text{ kg}^{-2}
+\end{aligned}" />
+
+# Gesucht
+
+Die Gravitationsfeldstärke an Jupiters Wolkenobergrenze und wie hoch über der Wolkenobergrenze ein Satellit kreisen muss, um über demselben Punkt des Jupiter zu bleiben.
+
+# Lösung
+
+Jupiter passt auf keine Waage, aber du kannst beobachten, wie schnell sein Mond umläuft. Ein schwererer Planet würde Io schneller herumschleudern, also **wiegt Ios Umlaufzeit den Jupiter** für dich.
+
+> Eine Bahn liefert das Produkt <InlineMath math="GM" /> des Planeten, und jede andere Bahn und jedes Feld um denselben Planeten nutzt diesen Wert. Jeder Radius in der Formel wird vom Mittelpunkt des Planeten aus gemessen, nicht von seiner Oberfläche.
+
+## Jupiter mit Io wiegen
+
+Rechne Ios Umlaufzeit in Sekunden um und stelle die Bahnformel nach **dem Produkt <InlineMath math="GM" />** um.
+
+<BlockMath math="\begin{aligned}
+T_\text{Io} &= 1{,}77\times 86\,400 = 1{,}529\times 10^5\text{ s}\\
+GM &= \frac{4\pi^2 r^3}{T_\text{Io}^2} = \frac{4\pi^2(4{,}2\times 10^8)^3}{(1{,}529\times 10^5)^2}\\
+&= 1{,}251\times 10^{17}\text{ m}^3\text{ s}^{-2}
+\end{aligned}" />
+
+## Feldstärke an der Wolkenobergrenze
+
+Die Feldstärke im Abstand <InlineMath math="R" /> vom Mittelpunkt ist <InlineMath math="GM" /> geteilt durch <InlineMath math="R^2" />, mit <InlineMath math="R" /> als **Radius der Wolkenobergrenze**.
+
+<BlockMath math="\begin{aligned}
+g &= \frac{GM}{R^2} = \frac{1{,}251\times 10^{17}}{(7{,}0\times 10^7)^2}\\
+&= \frac{1{,}251\times 10^{17}}{4{,}9\times 10^{15}} = 25{,}5\text{ N kg}^{-1}
+\end{aligned}" />
+
+Das sind etwa <InlineMath math="26\text{ N kg}^{-1}" />, ungefähr **zweieinhalbmal so viel** wie an der Erdoberfläche.
+
+## Eine Bahn im Takt der Drehung
+
+Um über einem Punkt zu bleiben, muss der Satellit einmal **in einem Jupitertag von <InlineMath math="9{,}9" /> Stunden** umlaufen. Nimm dasselbe <InlineMath math="GM" />, um seinen Bahnradius zu finden.
+
+<BlockMath math="\begin{aligned}
+T_\text{s} &= 9{,}9\times 3600 = 3{,}564\times 10^4\text{ s}\\
+r^3 &= \frac{GM\,T_\text{s}^2}{4\pi^2} = \frac{(1{,}251\times 10^{17})(3{,}564\times 10^4)^2}{4\pi^2}\\
+&= 4{,}025\times 10^{24}\text{ m}^3\\
+r &= 1{,}591\times 10^8\text{ m}
+\end{aligned}" />
+
+Dieser Radius zählt **vom Mittelpunkt des Jupiter** aus, also ziehe den Radius der Wolkenobergrenze ab, um die Höhe zu erhalten.
+
+<BlockMath math="h = r - R = 1{,}591\times 10^8 - 7{,}0\times 10^7 = 8{,}9\times 10^7\text{ m}" />
+
+Das Flussdiagramm zeigt, wie ein einziger Wert von <InlineMath math="GM" /> beide Antworten speist. Folge den zwei Pfeilen, die das <InlineMath math="GM" />-Feld verlassen.
 
 <Mermaid
   title={<>Ein Mond wiegt den Planeten</>}
@@ -16,10 +69,14 @@ Mit Ios Periode in Sekunden, <InlineMath math="1{,}53 \times 10^5" /> s, liefert
   `}
 />
 
-Ein Satellit, der über einem Punkt bleibt, muss einmal in <InlineMath math="9{,}9" /> Stunden umlaufen, <InlineMath math="3{,}56 \times 10^4" /> s. Dann ist <InlineMath math="r^3 = GM T^2 \div 4\pi^2 = 4{,}0 \times 10^{24}" />, also <InlineMath math="r = 1{,}59 \times 10^8" /> m. Das ist ein Radius, gemessen **vom Mittelpunkt**, die Höhe über den Wolken ist also <InlineMath math="1{,}59 \times 10^8 - 7{,}0 \times 10^7 = 8{,}9 \times 10^7" /> m.
+Ios Bahn wird nur einmal gebraucht, um <InlineMath math="GM" /> zu finden, und **beide Antworten nutzen diese eine Zahl**, also verdirbt ein Fehler in <InlineMath math="GM" /> beide.
 
-# Warum die anderen Antworten falsch sind
+## Antworten mit falschem Radius oder falscher Periode
 
-- <InlineMath math="1{,}6 \times 10^8\text{ m}" /> ist der Bahnradius, gemessen vom **Mittelpunkt** des Jupiter, nicht die Höhe.
-- <InlineMath math="6{,}4\text{ N kg}^{-1}" /> nimmt <InlineMath math="\pi^2" /> statt <InlineMath math="4\pi^2" /> und verliert in GM einen **Faktor vier**.
-- <InlineMath math="2{,}2 \times 10^8\text{ m}" /> nimmt einen **24-Stunden**-Tag, doch der Satellit muss mit Jupiters eigener Drehung Schritt halten.
+- <InlineMath math="26\text{ N kg}^{-1}" /> mit <InlineMath math="1{,}6 \times 10^8\text{ m}" /> nennt den Bahnradius ab dem **Mittelpunkt** des Jupiter, nicht die Höhe über der Wolkenobergrenze.
+- <InlineMath math="6{,}4\text{ N kg}^{-1}" /> mit <InlineMath math="3{,}0 \times 10^7\text{ m}" /> nimmt <InlineMath math="\pi^2" /> statt <InlineMath math="4\pi^2" />, macht <InlineMath math="GM" /> so **viermal zu klein** und verdirbt beide Antworten.
+- <InlineMath math="26\text{ N kg}^{-1}" /> mit <InlineMath math="2{,}2 \times 10^8\text{ m}" /> nimmt einen **Tag von <InlineMath math="24" /> Stunden**, doch der Satellit muss mit Jupiters eigener Drehung Schritt halten.
+
+# Antwort
+
+Die Gravitationsfeldstärke an Jupiters Wolkenobergrenze beträgt **etwa <InlineMath math="26\text{ N kg}^{-1}" />**, und der Satellit muss **etwa <InlineMath math="8{,}9 \times 10^7\text{ m}" /> über der Wolkenobergrenze** kreisen.

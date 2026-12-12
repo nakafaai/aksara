@@ -1,14 +1,44 @@
-# Licht, das schräg auf das Paneel fällt
+# Gegeben
 
-Leuchte mit einer Taschenlampe gerade auf ein Blatt Papier und kipp dann das Blatt. Derselbe Lichtkegel verteilt sich jetzt auf mehr Papier, also bekommt jede Stelle weniger Licht. **Licht unter <InlineMath math="37^\circ" /> zur Normalen trifft das Paneel, als wäre es nur <InlineMath math="1{,}2\cos37^\circ=0{,}96\text{ m}^2" /> groß**, also fängt es <InlineMath math="800\times0{,}96=767\text{ W}" /> Licht ein und liefert <InlineMath math="0{,}18\times767=138\text{ W}" />. Ohne die Schräglage kämen <InlineMath math="173\text{ W}" /> heraus, die Leistung eines Paneels, das direkt zur Sonne zeigt.
+Ein Solarpaneel mit **<InlineMath math="1{,}2\text{ m}^2" /> Fläche** wandelt <InlineMath math="18\%" /> des auftreffenden Lichts in elektrische Energie um. Sonnenlicht mit <InlineMath math="800\text{ W m}^{-2}" />, gemessen auf einer zur Sonne gerichteten Fläche, trifft das Paneel **unter <InlineMath math="37^\circ" /> zu seiner Normalen**. Der Akku mit <InlineMath math="12\text{ V}" /> und <InlineMath math="100\text{ Ah}" /> **speichert nur <InlineMath math="75\%" />** der ankommenden Energie.
 
-# Die obere Hälfte füllen
+Die Sonne scheint <InlineMath math="6{,}0" /> Stunden gleichmäßig, der Akku startet halb voll und **darf nie unter die Hälfte fallen**.
 
-Diesen Akku zu laden ist wie einen undichten Eimer zu füllen. Nur ein Teil von dem, was du hineingießt, bleibt drin. Der Akku fasst <InlineMath math="12\text{ V}\times100\text{ Ah}=1200\text{ Wh}" /> und startet halb voll, also fehlen <InlineMath math="600\text{ Wh}" />. **Nur drei Viertel der Paneelleistung werden gespeichert, <InlineMath math="0{,}75\times138=104\text{ W}" />, also dauert das Volladen <InlineMath math="600/104=5{,}8\text{ h}" />**, knapp vor dem Ende der <InlineMath math="6{,}0\text{ h}" /> Sonne. Mit den ganzen <InlineMath math="138\text{ W}" /> wärst du nach <InlineMath math="4{,}3\text{ h}" /> fertig, als ginge unterwegs nichts verloren.
+# Gesucht
 
-# Was die Nacht nutzen darf
+Die elektrische Leistung des Paneels, wie lange nach Ladebeginn der Akku voll ist, und wie lange er in der Nacht einen Kühlschrank mit <InlineMath math="60\text{ W}" /> betreiben kann.
 
-Denk an ein Handy, das nie unter die Hälfte fallen darf. Nur die obere Hälfte der Ladung gehört dir. **Der Kühlschrank darf nur die oberen <InlineMath math="600\text{ Wh}" /> nutzen, und die reichen <InlineMath math="600/60=10\text{ h}" />**. Die letzten <InlineMath math="0{,}2\text{ h}" /> Sonne treffen auf einen vollen Akku, und diese Energie geht verloren. Zählst du alle <InlineMath math="6{,}0\text{ h}" /> Laden als gespeichert, kommst du auf <InlineMath math="621\text{ Wh}" /> und <InlineMath math="10{,}4\text{ h}" />, mehr als ein voller Akku fassen kann.
+# Lösung
+
+Leuchte mit einer Taschenlampe senkrecht auf ein Blatt Papier und kippe dann das Blatt. Derselbe Lichtkegel **verteilt sich auf mehr Papier**, also fängt ein schräges Paneel weniger Licht, als seine volle Fläche vermuten lässt.
+
+> Jeder Verlust multipliziert sich entlang der Kette, also geh sie der Reihe nach durch: eingefangenes Licht, erzeugte elektrische Leistung, gespeicherte Energie und erst dann die Energie für die Nacht.
+
+## Die elektrische Leistung des Paneels
+
+Das Licht trifft unter <InlineMath math="37^\circ" /> zur Normalen ein, also fängt das Paneel es **so, als hätte es nur die Fläche <InlineMath math="1{,}2\cos37^\circ" />**:
+
+<BlockMath math="\begin{aligned}
+A_{\text{eff}}&=1{,}2\cos37^\circ=0{,}958\text{ m}^2\\
+P_{\text{Licht}}&=800\times0{,}958=767\text{ W}\\
+P&=0{,}18\times767=138\text{ W}
+\end{aligned}" />
+
+## Die obere Hälfte füllen
+
+Der Akku fasst <InlineMath math="1200\text{ Wh}" /> und startet halb voll. Nur **drei Viertel der Paneelleistung werden gespeichert**, also füllt sich die obere Hälfte langsamer:
+
+<BlockMath math="\begin{aligned}
+E_{\text{nötig}}&=\tfrac12\times12\times100=600\text{ Wh}\\
+P_{\text{gesp}}&=0{,}75\times138=103{,}5\text{ W}\\
+t&=\frac{600}{103{,}5}=5{,}8\text{ h}
+\end{aligned}" />
+
+Das passt knapp in die <InlineMath math="6{,}0\text{ h}" /> Sonnenschein.
+
+## Was die Nacht verbrauchen darf
+
+Das Diagramm unten verfolgt den Ladestand über Tag und Nacht, den tiefsten erlaubten Stand als waagerechte Linie. Achte darauf, wo die Ladung flach wird und wo sie die Linie bei der Hälfte wieder trifft.
 
 <Chart
   title={<>Ladung des Akkus über Tag und Nacht</>}
@@ -21,8 +51,16 @@ Denk an ein Handy, das nie unter die Hälfte fallen darf. Nur die obere Hälfte 
   valueLabel="Ladung (% von voll)"
 />
 
-<BlockMath math="\begin{aligned}
-P&=0{,}18\times800\times1{,}2\cos37^\circ=138\text{ W}\\
-t&=\frac{600\text{ Wh}}{0{,}75\times138\text{ W}}=5{,}8\text{ h}<6{,}0\text{ h}\\
-t'&=\frac{600\text{ Wh}}{60\text{ W}}=10\text{ h}
-\end{aligned}" />
+Die Ladung **bleibt ab <InlineMath math="5{,}8\text{ h}" /> bei voll stehen**, also verpuffen die letzten <InlineMath math="0{,}2\text{ h}" /> Sonnenschein. Nachts darf der Kühlschrank nur die obere Hälfte nutzen:
+
+<BlockMath math="t'=\frac{600\text{ Wh}}{60\text{ W}}=10\text{ h}" />
+
+## Antworten mit einem fehlenden Schritt der Energiekette
+
+- Eine Leistung von <InlineMath math="173\text{ W}" /> mit den daraus folgenden <InlineMath math="4{,}6\text{ h}" /> übersieht **die Schräge** und tut so, als zeige das Paneel zur Sonne.
+- Eine Ladezeit von <InlineMath math="4{,}3\text{ h}" /> speichert die ganzen <InlineMath math="138\text{ W}" />, als ginge beim Laden nichts verloren.
+- Eine Nacht von <InlineMath math="10{,}4\text{ h}" /> zählt alle <InlineMath math="6{,}0\text{ h}" /> Laden als gespeichert, <InlineMath math="621\text{ Wh}" />, mehr als in die obere Hälfte des Akkus passt.
+
+# Antwort
+
+Das Paneel liefert **<InlineMath math="138\text{ W}" />, der Akku ist <InlineMath math="5{,}8\text{ h}" /> nach Ladebeginn voll, und er betreibt den Kühlschrank in der Nacht <InlineMath math="10\text{ h}" /> lang**.

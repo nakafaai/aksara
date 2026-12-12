@@ -1,4 +1,18 @@
-# The cheapest cost for every need
+# Given
+
+Only the printing cost counts, with no binding. **The cheapest cost** for a need of <InlineMath math="n" /> sheets is the smallest printing cost that gets at least <InlineMath math="n" /> sheets in one order, including by adding blank sheets. The price per sheet from the table applies to every sheet in the order.
+
+# Asked
+
+Whether each of three statements about combining orders and the cheapest cost for needs below <InlineMath math="500" /> sheets is true or false.
+
+# Solution
+
+> A statement about every possible case needs the full picture, not one example. With tiered prices, check the boundary points carefully, because there two ways can cost exactly the same.
+
+All three statements talk about every possible number of sheets. **First build a table of the cheapest cost for each need <InlineMath math="n" />**, then judge every statement with that table.
+
+## The cheapest cost for every need
 
 All three statements talk about every possible number of sheets, so one example isn't enough. Build the full picture first. Ordering **exactly** <InlineMath math="n" /> sheets costs <InlineMath math="500n" /> for <InlineMath math="n\le199" />, <InlineMath math="400n" /> for <InlineMath math="200\le n\le499" />, and <InlineMath math="300n" /> for <InlineMath math="n\ge500" />.
 
@@ -18,14 +32,14 @@ Topping up to <InlineMath math="200" /> sheets is cheaper when <InlineMath math=
 | <InlineMath math="200" /> to <InlineMath math="375" /> | exactly <InlineMath math="n" /> sheets | <InlineMath math="400n" /> |
 | <InlineMath math="376" /> to <InlineMath math="499" /> | <InlineMath math="500" /> sheets | <InlineMath math="150{,}000" /> |
 
-Draw the cheapest cost for every requirement. **The two flat parts are the requirements that become cheaper by adding sheets up to <InlineMath math="200" /> or <InlineMath math="500" />**, and the thin line above them is the cost of ordering exactly <InlineMath math="n" /> sheets. The highest flat part sits at <InlineMath math="150" />.
+Draw the cheapest cost for every requirement. **The two flat parts are the requirements that become cheaper by adding sheets up to <InlineMath math="200" /> or <InlineMath math="500" />**, and the thin line above them is the cost of ordering exactly <InlineMath math="n" /> sheets. The highest flat part sits at <InlineMath math="\text{Rp}150{,}000" />.
 
 <MathVisual
   title={<>Cheapest cost by sheets needed</>}
-  description={<>The horizontal axis is the requirement of <InlineMath math="n" /> sheets, and the vertical axis is the cost in thousands of rupiah. The cheapest cost rises as <InlineMath math="0.5n" /> up to <InlineMath math="n=160" />, stays flat at <InlineMath math="80" /> up to <InlineMath math="n=199" />, rises as <InlineMath math="0.4n" /> up to <InlineMath math="n=375" />, then stays flat at <InlineMath math="150" /> up to <InlineMath math="n=499" />. The thin lines show the cost of ordering exactly <InlineMath math="n" /> sheets over both flat parts, for example <InlineMath math="199.6" /> for <InlineMath math="499" /> sheets.</>}
+  description={<>The horizontal axis is the requirement of <InlineMath math="n" /> sheets, and the vertical axis is the cost in rupiah. The cheapest cost rises as <InlineMath math="500n" /> up to <InlineMath math="n=160" />, stays flat at <InlineMath math="80{,}000" /> up to <InlineMath math="n=199" />, rises as <InlineMath math="400n" /> up to <InlineMath math="n=375" />, then stays flat at <InlineMath math="150{,}000" /> up to <InlineMath math="n=499" />. The thin lines show the cost of ordering exactly <InlineMath math="n" /> sheets over both flat parts, for example <InlineMath math="199{,}600" /> for <InlineMath math="499" /> sheets.</>}
   labels={{
-    "flat-low": <InlineMath math="80" />,
-    "flat-high": <InlineMath math="150" />,
+    "flat-low": <InlineMath math="80{,}000" />,
+    "flat-high": <InlineMath math="150{,}000" />,
     "exact-high": <>exactly <InlineMath math="n" /> sheets</>,
   }}
   scene={{
@@ -33,28 +47,28 @@ Draw the cheapest cost for every requirement. **The two flat parts are the requi
     frame: {
       kind: "cartesian",
       x: { min: -10, max: 510 },
-      y: { min: -5, max: 210 },
+      y: { min: -5000, max: 210000 },
     },
     view: { kind: "fit", padding: 0.1 },
     objects: [
-      { id: "exact-low", kind: "function", appearance: "reference", formula: "0.5x", domain: { min: 160, max: 199 } },
-      { id: "exact-high", kind: "function", appearance: "reference", formula: "0.4x", domain: { min: 375, max: 499 } },
-      { id: "rise-low", kind: "function", appearance: "primary", formula: "0.5x", domain: { min: 1, max: 160 } },
-      { id: "flat-low", kind: "function", appearance: "answer", formula: "80", domain: { min: 160, max: 199 } },
-      { id: "rise-mid", kind: "function", appearance: "primary", formula: "0.4x", domain: { min: 200, max: 375 } },
-      { id: "flat-high", kind: "function", appearance: "answer", formula: "150", domain: { min: 375, max: 499 } },
+      { id: "exact-low", kind: "function", appearance: "reference", formula: "500x", domain: { min: 160, max: 199 } },
+      { id: "exact-high", kind: "function", appearance: "reference", formula: "400x", domain: { min: 375, max: 499 } },
+      { id: "rise-low", kind: "function", appearance: "primary", formula: "500x", domain: { min: 1, max: 160 } },
+      { id: "flat-low", kind: "function", appearance: "answer", formula: "80000", domain: { min: 160, max: 199 } },
+      { id: "rise-mid", kind: "function", appearance: "primary", formula: "400x", domain: { min: 200, max: 375 } },
+      { id: "flat-high", kind: "function", appearance: "answer", formula: "150000", domain: { min: 375, max: 499 } },
     ],
     labels: [
-      { key: "flat-low", objectId: "flat-low", at: { x: 180, y: 80 }, placement: "below" },
-      { key: "flat-high", objectId: "flat-high", at: { x: 437, y: 150 }, placement: "below" },
-      { key: "exact-high", objectId: "exact-high", at: { x: 499, y: 199.6 }, placement: "left" },
+      { key: "flat-low", objectId: "flat-low", at: { x: 180, y: 80000 }, placement: "below" },
+      { key: "flat-high", objectId: "flat-high", at: { x: 437, y: 150000 }, placement: "below" },
+      { key: "exact-high", objectId: "exact-high", at: { x: 499, y: 199600 }, placement: "left" },
     ],
   }}
 />
 
 Look at <InlineMath math="n=160" /> and <InlineMath math="n=375" />: there the top-up costs **exactly the same**, not less.
 
-# The first statement
+## The first statement
 
 The combined order has more sheets, so its price per sheet is never higher than the price of either order. That means combining is never more expensive. But **always cheaper** fails when the combined order stays in the same tier. Take orders of <InlineMath math="100" /> and <InlineMath math="50" /> sheets:
 
@@ -65,7 +79,7 @@ The combined order has more sheets, so its price per sheet is never higher than 
 
 The costs are equal, so the statement is **False**.
 
-# The second statement
+## The second statement
 
 From the table, extra sheets make the cost **strictly smaller** exactly for <InlineMath math="n=161" /> to <InlineMath math="199" /> and <InlineMath math="n=376" /> to <InlineMath math="499" />:
 
@@ -73,10 +87,12 @@ From the table, extra sheets make the cost **strictly smaller** exactly for <Inl
 
 If you also count <InlineMath math="n=160" /> and <InlineMath math="n=375" />, you get <InlineMath math="165" />, but at those two values the costs are only equal. If you forget the <InlineMath math="200" />-sheet boundary, you get <InlineMath math="124" />. The count is exactly <InlineMath math="163" />, so the statement is **True**.
 
-# The third statement
+## The third statement
 
 Find the largest cheapest cost in each row of the table. Row one reaches at most <InlineMath math="500\cdot160=80{,}000" />, row two is <InlineMath math="80{,}000" />, row three reaches at most <InlineMath math="400\cdot375=150{,}000" />, and row four is <InlineMath math="150{,}000" />. So **the cheapest cost is never more than <InlineMath math="\text{Rp}150{,}000" />**.
 
 Ordering exactly <InlineMath math="499" /> sheets does cost <InlineMath math="499\cdot400=199{,}600" />, but that isn't the cheapest cost, since <InlineMath math="500" /> sheets cost only <InlineMath math="150{,}000" />. The statement is **True**.
 
-So the answers are False, True, True.
+# Answer
+
+**The first statement is false, the second is true, and the third is true**. Combining orders in the same price tier doesn't change the cost, extra sheets are cheaper for exactly <InlineMath math="163" /> values of <InlineMath math="n" />, and the cheapest cost is at most <InlineMath math="\text{Rp}150{,}000" />.

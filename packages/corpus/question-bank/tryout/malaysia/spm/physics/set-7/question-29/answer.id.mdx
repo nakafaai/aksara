@@ -1,10 +1,29 @@
-# Apa yang dihubungkan tiap posisi sakelar
+# Diketahui
 
-Orang melewati dua gerbang yang berurutan lebih lambat daripada dua gerbang yang berdampingan. Arus juga begitu. **Rangkaian seri menjumlahkan hambatan, sedangkan rangkaian paralel memberi hambatan yang lebih kecil daripada masing-masing kumparan**. LOW punya <InlineMath math="60+40=100\,\Omega" /> dan <InlineMath math="P=240^2/100=576\text{ W}" />. MEDIUM memakai kumparan <InlineMath math="40\,\Omega" /> saja untuk <InlineMath math="1{,}44\text{ kW}" />, dan HIGH punya <InlineMath math="24\,\Omega" /> untuk <InlineMath math="2{,}4\text{ kW}" />.
+Pemanas <InlineMath math="240\text{ V}" /> memiliki **kumparan <InlineMath math="60\,\Omega" /> dan <InlineMath math="40\,\Omega" />** serta **sekering <InlineMath math="13\text{ A}" />** di stekernya. LOW merangkai kedua kumparan secara seri, MEDIUM memakai kumparan <InlineMath math="40\,\Omega" /> saja, dan HIGH merangkai keduanya secara paralel. Lalu **kumparan <InlineMath math="40\,\Omega" /> terbakar putus** dan tidak lagi menghantarkan arus.
 
-# Kumparan terbakar itu seperti jembatan runtuh
+# Ditanyakan
 
-Tidak ada yang bisa menyeberangi jembatan yang sudah runtuh. Kumparan yang terbakar putus sama saja bagi arus. **Posisi mana pun yang satu-satunya jalurnya melewati kumparan <InlineMath math="40\,\Omega" /> jadi mati**. LOW punya kedua kumparan dalam satu jalur dan MEDIUM hanya punya kumparan yang terbakar, jadi keduanya tidak memberi apa-apa. HIGH masih punya cabang <InlineMath math="60\,\Omega" />, jadi daya terbesar pemanas adalah <InlineMath math="240^2/60=960\text{ W}" />. Angka <InlineMath math="1{,}44\text{ kW}" /> milik MEDIUM berasal dari kumparan yang sudah tidak ada.
+Daya pada LOW sebelum kerusakan, daya terbesar setelah kerusakan, hambatan terkecil kumparan pengganti agar HIGH tidak memutus sekering, dan daya pada LOW dengan kumparan pengganti itu.
+
+# Penyelesaian
+
+Tidak ada yang bisa menyeberangi jembatan yang sudah runtuh. Kumparan yang terbakar putus berbuat begitu pada arus: **setiap jalur yang melewatinya mati**, dan hanya jalur yang menghindarinya yang masih bisa memanaskan.
+
+> Dari tegangan sumber yang tetap, daya bertambah saat hambatan total berkurang, dan arus ikut berubah setiap kali hambatan berubah.
+
+## Daya pada LOW sebelum kerusakan
+
+LOW merangkai dua kumparan **secara seri**, jadi hambatannya dijumlahkan:
+
+<BlockMath math="\begin{aligned}
+R_L&=60+40=100\,\Omega\\
+P_L&=\frac{240^2}{100}=576\text{ W}
+\end{aligned}" />
+
+## Daya terbesar setelah kerusakan
+
+Diagram alir di bawah mengikuti tiap posisi sakelar setelah kumparan <InlineMath math="40\,\Omega" /> rusak, lalu setelah diperbaiki. Cari posisi yang masih punya jalur lengkap.
 
 <Mermaid
   title={<>Apa yang masih bisa dilakukan sakelar</>}
@@ -29,16 +48,32 @@ Tidak ada yang bisa menyeberangi jembatan yang sudah runtuh. Kumparan yang terba
   `}
 />
 
-# Memilih kumparan baru sesuai sekring
+LOW mengalirkan arus lewat kedua kumparan dalam satu jalur dan MEDIUM hanya memakai kumparan yang terbakar, jadi **keduanya tidak memberi apa-apa**. HIGH masih punya cabang <InlineMath math="60\,\Omega" />, dan cabang itu saja yang menentukan daya terbesar:
 
-Sekring adalah penjaga yang hanya meloloskan paling banyak <InlineMath math="13\text{ A}" />. **Pada HIGH, seluruh pemanas harus punya minimal <InlineMath math="240/13=18{,}5\,\Omega" />, yaitu kedua kumparan yang paralel**. Jadi <InlineMath math="\tfrac1R\le\tfrac1{18{,}5}-\tfrac1{60}" /> dan <InlineMath math="R\ge26{,}7\,\Omega" />. Memilih <InlineMath math="18{,}5\,\Omega" /> menganggap kumparan baru memikul seluruh <InlineMath math="13\text{ A}" /> sendirian, lalu <InlineMath math="4\text{ A}" /> yang lewat kumparan <InlineMath math="60\,\Omega" /> akan memutus sekring.
+<BlockMath math="P_{\max}=\frac{240^2}{60}=960\text{ W}" />
 
-# LOW kembali lebih panas
+## Kumparan pengganti terkecil
 
-Ganti satu gerbang lambat dalam deretan dengan gerbang yang lebih cepat, dan seluruh antrean bergerak lebih cepat. **LOW kini punya <InlineMath math="60+26{,}7=86{,}7\,\Omega" />, lebih kecil dari tadi, jadi arus yang mengalir lebih besar dan <InlineMath math="P=240^2/86{,}7=665\text{ W}" />**, naik dari <InlineMath math="576\text{ W}" />. Mempertahankan arus lama <InlineMath math="2{,}4\text{ A}" /> dalam <InlineMath math="I^2R" /> hanya menghasilkan <InlineMath math="499\text{ W}" />, padahal arus ikut berubah saat hambatan berubah.
+Pada HIGH, sekering meloloskan **paling besar <InlineMath math="13\text{ A}" /> untuk kedua cabang bersama-sama**, dan cabang <InlineMath math="60\,\Omega" /> sudah mengambil sebagian:
 
 <BlockMath math="\begin{aligned}
-P_L&=\frac{240^2}{60+40}=576\text{ W},\qquad P_{\max}=\frac{240^2}{60}=960\text{ W}\\
-\frac1R&\le\frac{13}{240}-\frac1{60}=0{,}0375\ \Rightarrow\ R\ge26{,}7\,\Omega\\
-P_L'&=\frac{240^2}{60+26{,}7}=665\text{ W}
+I_{60}&=\frac{240}{60}=4{,}0\text{ A}\\
+I_R&\le13-4{,}0=9{,}0\text{ A}\\
+R&\ge\frac{240}{9{,}0}=26{,}7\,\Omega
 \end{aligned}" />
+
+## LOW dengan kumparan baru
+
+LOW kini punya **hambatan total yang lebih kecil daripada sebelumnya**, jadi arus yang mengalir lebih besar dan dayanya naik:
+
+<BlockMath math="P_L'=\frac{240^2}{60+26{,}7}=665\text{ W}" />
+
+## Jawaban yang lupa arus ikut berubah
+
+- Daya terbesar <InlineMath math="1{,}44\text{ kW}" /> adalah daya MEDIUM dari kumparan yang **tidak lagi menghantarkan arus**.
+- Kumparan pengganti <InlineMath math="18{,}5\,\Omega" />, beserta <InlineMath math="734\text{ W}" /> yang mengikutinya, membiarkan kumparan baru membawa seluruh <InlineMath math="13\text{ A}" /> dan melupakan <InlineMath math="4{,}0\text{ A}" /> di kumparan yang lain.
+- Daya LOW <InlineMath math="499\text{ W}" /> mempertahankan arus lama <InlineMath math="2{,}4\text{ A}" /> dalam <InlineMath math="I^2R" />, padahal arus naik saat hambatan turun.
+
+# Jawaban
+
+LOW memberi **<InlineMath math="576\text{ W}" /> sebelum kerusakan, pemanas memberi paling besar <InlineMath math="960\text{ W}" /> sesudahnya, kumparan baru butuh paling sedikit <InlineMath math="26{,}7\,\Omega" />, dan LOW lalu memberi <InlineMath math="665\text{ W}" />**.

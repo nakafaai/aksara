@@ -1,6 +1,22 @@
-# Hitung indeksnya, lalu tanyakan apa yang diukurnya selain jumlah spesies
+# Diketahui
 
-Kedua habitat punya empat spesies, jadi menghitung spesies tidak bisa membedakannya. Indeks Simpson juga menimbang **seberapa merata** individu tersebar di antara spesies.
+Dua puluh hewan ditangkap di tiap habitat. Habitat X berisi **lima ekor dari tiap empat spesies**, sedangkan habitat Y berisi <InlineMath math="17" /> ekor satu spesies dan **masing-masing satu ekor dari tiga spesies lain**. Indeks Simpson bernilai <InlineMath math="0" /> sampai <InlineMath math="1" />, dan nilai lebih tinggi berarti habitat lebih beragam:
+
+<BlockMath math="D=1-\frac{\sum n(n-1)}{N(N-1)}" />
+
+# Ditanyakan
+
+Nilai <InlineMath math="D" /> untuk tiap habitat dan kesimpulan yang benar tentang keanekaragamannya.
+
+# Penyelesaian
+
+Ambil dua permen secara acak dari sebuah toples. Bila hampir semuanya sama rasanya, kamu **hampir selalu mendapat pasangan yang sama**, dan toples itu terasa membosankan meski ada empat rasa di dalamnya. Indeks Simpson mengukur peluang mendapat pasangan yang sama itu.
+
+> Keanekaragaman memperhitungkan jumlah spesies dan juga seberapa merata individu tersebar di antara spesies, jadi satu spesies yang dominan menurunkannya.
+
+## Sebaran hewan
+
+Grafik di bawah menunjukkan jumlah hewan tiap spesies di kedua habitat. Bandingkan seberapa merata batang-batangnya.
 
 <Chart
   title={<>Individu Tiap Spesies di Dua Habitat</>}
@@ -14,18 +30,22 @@ Kedua habitat punya empat spesies, jadi menghitung spesies tidak bisa membedakan
   description={<>Habitat X punya <InlineMath math="5" /> individu untuk tiap dari empat spesies. Habitat Y punya <InlineMath math="17" /> individu spesies A dan masing-masing <InlineMath math="1" /> untuk B, C, dan D.</>}
 />
 
+Kedua habitat punya empat spesies, tetapi di Y **satu spesies mencakup <InlineMath math="17" /> dari <InlineMath math="20" />** hewan. Menghitung indeks untuk tiap habitat:
+
 <MathContainer>
 <BlockMath math="N(N-1)=20\times19=380" />
 <BlockMath math="\text{X}: \sum n(n-1)=4\times(5\times4)=80,\qquad D=1-\frac{80}{380}\approx0{,}79" />
 <BlockMath math="\text{Y}: \sum n(n-1)=17\times16+0+0+0=272,\qquad D=1-\frac{272}{380}\approx0{,}28" />
 </MathContainer>
 
-Di habitat Y satu spesies mencakup <InlineMath math="17" /> dari <InlineMath math="20" /> hewan, jadi dua hewan yang diambil acak sangat mungkin dari spesies yang sama. Itu keanekaragaman rendah, walaupun ada empat spesies.
+Pecahan itu adalah peluang dua hewan yang diambil acak termasuk spesies yang sama, jadi mengurangkannya dari satu memberi keanekaragaman.
 
-Jadi X sekitar <InlineMath math="0{,}79" /> dan Y sekitar <InlineMath math="0{,}28" />, dan X lebih beragam walaupun keduanya punya empat spesies.
-
-# Mengapa pilihan lain salah
+## Jawaban yang mengabaikan kemerataan
 
 - Sama beragam hanya melihat **jumlah spesies** dan mengabaikan seberapa merata hewan tersebar.
 - <InlineMath math="0{,}21" /> dan <InlineMath math="0{,}72" /> berhenti di pecahan dan **lupa mengurangkannya dari satu**, sehingga kesimpulannya terbalik.
 - Y lebih beragam membaca satu spesies yang berjaya sebagai keragaman, **padahal dominasi satu spesies menurunkan keanekaragaman**.
+
+# Jawaban
+
+Habitat X memiliki **<InlineMath math="D\approx0{,}79" /> dan Y sekitar <InlineMath math="0{,}28" />, jadi X lebih beragam** meskipun kedua habitat sama-sama punya empat spesies.

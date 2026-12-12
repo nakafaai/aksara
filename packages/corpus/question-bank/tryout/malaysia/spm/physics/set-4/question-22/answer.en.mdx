@@ -1,6 +1,32 @@
-# Balance the energy over the whole fall, then read the force from the stretch
+# Given
 
-At the lowest point the jumper is momentarily at rest, so the energy lost over the **whole fall**, <InlineMath math="15 + x" /> metres, is stored in the cord: <InlineMath math="600(15 + x) = \tfrac{1}{2} \times 200 \times x^2" />.
+A <InlineMath math="60\text{ kg}" /> jumper steps off a platform on an elastic cord of **unstretched length <InlineMath math="15\text{ m}" />**. The cord obeys Hooke's law with force constant <InlineMath math="k=200\text{ N m}^{-1}" />, and its elastic potential energy at extension <InlineMath math="x" /> is
+
+<BlockMath math="E_p=\tfrac12kx^2" />
+
+Take <InlineMath math="g=10\text{ m s}^{-2}" />, and **ignore air resistance** and the mass of the cord.
+
+# Asked
+
+How far below the platform the lowest point of the jump lies, and the pull of the cord there.
+
+# Solution
+
+Drop a ball onto a trampoline. It does not stop where the trampoline could just carry its weight, because it arrives fast and **sinks much deeper** before it turns round. The jumper's cord works the same way: it starts to stretch only after a <InlineMath math="15\text{ m}" /> free fall.
+
+> At the lowest point the jumper is momentarily at rest, so the gravitational potential energy lost over the whole drop equals the elastic energy stored in the cord. Balancing forces gives only the resting point, not the lowest one.
+
+## Energy over the whole drop
+
+If the cord stretches by <InlineMath math="x" />, the jumper falls **<InlineMath math="15+x" /> metres in total**, and all the energy lost goes into the cord:
+
+<BlockMath math="\begin{aligned}
+mg(15+x) &= \tfrac12kx^2\\
+600(15+x) &= 100x^2\\
+x^2-6x-90 &= 0
+\end{aligned}" />
+
+The flowchart below runs the same chain from the drop to the cord force. Follow it from the energy balance down to the two results the question asks for.
 
 <Mermaid
   title={<>Energy Down to the Lowest Point</>}
@@ -15,10 +41,34 @@ At the lowest point the jumper is momentarily at rest, so the energy lost over t
   `}
 />
 
-That is <InlineMath math="x^2 - 6x - 90 = 0" />, with <InlineMath math="x = 13" /> m, so the lowest point is <InlineMath math="28" /> m below the platform. There the cord pulls <InlineMath math="200 \times 13 = 2.6 \times 10^3" /> N, more than four times the jumper's weight.
+The chart rounds the stretch to <InlineMath math="13\text{ m}" />, and **both answers grow out of that one stretch**. The working below keeps one more digit.
 
-# Why the other options are wrong
+## Solving for the stretch
 
-- <InlineMath math="18\text{ m}" /> is where the cord just holds the weight, the resting point, but the jumper arrives there still moving and goes **much lower**.
-- <InlineMath math="21\text{ m}" /> sets <InlineMath math="mg = \tfrac{1}{2}kx" />, mixing a force with an energy.
-- <InlineMath math="13\text{ m}" /> is only the stretch of the cord and leaves out its <InlineMath math="15" /> m unstretched length.
+The quadratic formula gives the positive root, since **a stretch cannot be negative**:
+
+<BlockMath math="\begin{aligned}
+x &= \frac{6+\sqrt{6^2+4\times90}}{2}=\frac{6+19.90}{2}=12.95\text{ m}\\
+d &= 15+12.95=27.95\text{ m}\approx28\text{ m}
+\end{aligned}" />
+
+## The pull of the cord
+
+At the lowest point the cord pulls with **Hooke's law at full stretch**:
+
+<BlockMath math="\begin{aligned}
+F &= kx=200\times12.95\\
+&= 2590\text{ N}\approx2.6\text{ kN}
+\end{aligned}" />
+
+That is more than four times the jumper's <InlineMath math="600\text{ N}" /> weight, so the jumper is pulled back up.
+
+## Where the wrong depths come from
+
+- <InlineMath math="18\text{ m}" /> with <InlineMath math="600\text{ N}" /> is the resting point where the cord just holds the weight, but the jumper **arrives there still moving**.
+- <InlineMath math="21\text{ m}" /> with <InlineMath math="1.2\text{ kN}" /> sets the weight equal to half of <InlineMath math="kx" />, which mixes a force with an energy.
+- <InlineMath math="13\text{ m}" /> is only the stretch of the cord and leaves out its <InlineMath math="15\text{ m}" /> unstretched length.
+
+# Answer
+
+The lowest point is **<InlineMath math="28\text{ m}" /> below the platform, where the cord pulls with about <InlineMath math="2.6\text{ kN}" />**.

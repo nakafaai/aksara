@@ -1,0 +1,136 @@
+export const metadata = {
+  title: "Formulae and Reacting Quantities",
+  description:
+    "Find empirical and molecular formulae, use mole ratios from balanced equations to calculate reacting masses and gas volumes, and find the limiting reactant and yield.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "The Mole Concept, Chemical Formula and Equation",
+};
+
+## Empirical and Molecular
+
+The **empirical formula** gives the simplest whole-number ratio of atoms in a compound, while the **molecular formula** states the actual number of atoms inside one molecule. Glucose, for instance, has the molecular formula <InlineMath math="\mathrm{C_6H_{12}O_6}" /> and the reduced empirical formula <InlineMath math="\mathrm{CH_2O}" />.
+
+To find an empirical formula from lab data, convert every element's mass into moles and divide by the smallest mole value. In a classic crucible experiment, <InlineMath math="2.4\ \text{g}" /> of magnesium ribbon burns in air to form <InlineMath math="4.0\ \text{g}" /> of magnesium oxide. Subtracting the ribbon mass shows that <InlineMath math="1.6\ \text{g}" /> of oxygen combined with the magnesium:
+
+| Element | Magnesium | Oxygen |
+| :--- | :--- | :--- |
+| Mass (g) | <InlineMath math="2.4" /> | <InlineMath math="1.6" /> |
+| Number of moles | <InlineMath math="2.4 \div 24 = 0.10" /> | <InlineMath math="1.6 \div 16 = 0.10" /> |
+| Simplest ratio | <InlineMath math="1" /> | <InlineMath math="1" /> |
+
+The one-to-one ratio gives the empirical formula <InlineMath math="\mathrm{MgO}" />. With a formula mass of <InlineMath math="40" />, multiplying <InlineMath math="0.10\ \text{mol}" /> by <InlineMath math="40" /> returns the exact <InlineMath math="4.0\ \text{g}" /> of oxide weighed at the end.
+
+The same table handles percentage composition data. Suppose an unknown compound contains <InlineMath math="40.0\%" /> carbon, <InlineMath math="6.7\%" /> hydrogen, and <InlineMath math="53.3\%" /> oxygen by mass, with a relative molecular mass of <InlineMath math="180" />. Pretend you have <InlineMath math="100\ \text{g}" /> of sample so each percentage becomes grams directly:
+
+| Element | C | H | O |
+| :--- | :--- | :--- | :--- |
+| Number of moles | <InlineMath math="40.0 \div 12 = 3.33" /> | <InlineMath math="6.7 \div 1 = 6.7" /> | <InlineMath math="53.3 \div 16 = 3.33" /> |
+| Simplest ratio | <InlineMath math="1" /> | <InlineMath math="2" /> | <InlineMath math="1" /> |
+
+That gives the empirical formula <InlineMath math="\mathrm{CH_2O}" />, whose unit mass is <InlineMath math="30" />. Dividing the molecular mass by the empirical unit mass finds the multiplier:
+
+<BlockMath math="\frac{180}{30} = 6" />
+
+Multiplying every subscript in <InlineMath math="\mathrm{CH_2O}" /> by <InlineMath math="6" /> reveals the true molecular formula, <InlineMath math="\mathrm{C_6H_{12}O_6}" />, which is glucose.
+
+## Mole Ratios in Equations
+
+A balanced chemical equation works like a kitchen recipe written in moles rather than grams. The big numbers in front of each formula give the **mole ratio** linking reactants and products.
+
+The most frequent stoichiometry slip is treating those coefficients as a direct mass ratio. **Always route every calculation through moles**: convert your starting quantity to moles, apply the equation's mole ratio, and convert back to the target unit.
+
+Pick a reaction below and play the animation to watch how atoms rearrange while the molecule counts obey the balanced coefficients.
+
+<ReactionBalanceLab
+  title={<>Molecules on Both Sides of an Equation</>}
+  description={
+    <>
+      Pick a reaction and play the animation. Every kind of atom stays equal on
+      the left and right, while the coefficients report the mole ratio.
+    </>
+  }
+  reactions={[
+    { id: "methane-combustion", name: "Methane combustion", tab: <>Methane</> },
+    { id: "ammonia-synthesis", name: "Ammonia synthesis", tab: <>Ammonia</> },
+    { id: "water-synthesis", name: "Water formation", tab: <>Water</> },
+  ]}
+  reading="molecules"
+  labels={{
+    atoms: <>Atoms of each element</>,
+    choose: "Pick a reaction",
+    equation: <>Balanced equation</>,
+    mass: <>Total mass</>,
+    molecules: <>Number of molecules</>,
+    products: <>Products</>,
+    progress: "Reaction progress",
+    reactants: <>Reactants</>,
+    view: "Molecules in a reaction",
+  }}
+/>
+
+Watch the atom counters stay locked from start to finish even when the total number of molecules changes, confirming conservation of mass in every reaction.
+
+## Reacting Quantities
+
+Every reacting quantity problem follows the same **three steps**: change the given amount into moles, use the mole ratio from the balanced equation, then change moles into the mass or volume the question asks for.
+
+### Mass of Product
+
+Find **the mass of carbon dioxide** produced when <InlineMath math="8.0\ \text{g}" /> of methane burns completely in oxygen. Start from the balanced equation:
+
+<BlockMath math="\mathrm{CH_4} + 2\mathrm{O_2} \rightarrow \mathrm{CO_2} + 2\mathrm{H_2O}" />
+
+Follow the three-step mole bridge cleanly, writing the unit on every line:
+
+<MathContainer>
+<BlockMath math="n(\mathrm{CH_4}) = \frac{8.0}{16} = 0.50\ \text{mol}" />
+<BlockMath math="n(\mathrm{CO_2}) = n(\mathrm{CH_4}) = 0.50\ \text{mol}" />
+<BlockMath math="m(\mathrm{CO_2}) = 0.50 \times 44 = 22\ \text{g}" />
+</MathContainer>
+
+Verify your result with mass conservation. Burning <InlineMath math="0.50\ \text{mol}" /> of methane consumes <InlineMath math="1.0\ \text{mol}" /> of oxygen (<InlineMath math="32\ \text{g}" />) and forms <InlineMath math="1.0\ \text{mol}" /> of water (<InlineMath math="18\ \text{g}" />):
+
+<BlockMath math="8 + 32 = 40\ \text{g} = 22 + 18" />
+
+Reactant mass and product mass match down to the gram, confirming every step.
+
+### Volume of Gas
+
+Now connect equation ratios to gas volume at room conditions (<InlineMath math="V_m = 24\ \text{dm}^3\text{ mol}^{-1}" />). First, suppose <InlineMath math="0.10\ \text{mol}" /> of nitrogen reacts completely with hydrogen to form **ammonia gas**:
+
+<MathContainer>
+<BlockMath math="\mathrm{N_2} + 3\mathrm{H_2} \rightarrow 2\mathrm{NH_3}" />
+<BlockMath math="n(\mathrm{NH_3}) = 2 \times 0.10 = 0.20\ \text{mol}" />
+<BlockMath math="V(\mathrm{NH_3}) = 0.20 \times 24 = 4.8\ \text{dm}^3" />
+</MathContainer>
+
+That matches the reaction model directly: every one nitrogen molecule produces two ammonia molecules.
+
+Next, link a weighed metal to a gas volume. Suppose a <InlineMath math="6.5\ \text{g}" /> strip of zinc (<InlineMath math="A_r = 65" />) dissolves completely in excess hydrochloric acid, and you want the volume of hydrogen released at room temperature and pressure. Write the balanced equation and follow the <InlineMath math="1 : 1" /> mole ratio between zinc and hydrogen:
+
+<MathContainer>
+<BlockMath math="\mathrm{Zn} + 2\mathrm{HCl} \rightarrow \mathrm{ZnCl_2} + \mathrm{H_2}" />
+<BlockMath math="n(\mathrm{Zn}) = \frac{6.5}{65} = 0.10\ \text{mol} = n(\mathrm{H_2})" />
+<BlockMath math="V(\mathrm{H_2}) = 0.10 \times 24 = 2.4\ \text{dm}^3" />
+</MathContainer>
+
+Because hydrochloric acid is present in excess, **the limiting mass of zinc decides the exact volume of hydrogen collected**.
+
+## Limiting Reactant and Yield
+
+When neither reactant is in excess, the one that runs out first, the **limiting reactant**, fixes how much product forms. Burn <InlineMath math="4.0\ \text{g}" /> of hydrogen in <InlineMath math="16\ \text{g}" /> of oxygen:
+
+<MathContainer>
+<BlockMath math="2\mathrm{H_2} + \mathrm{O_2} \rightarrow 2\mathrm{H_2O}" />
+<BlockMath math="n(\mathrm{H_2}) = \frac{4.0}{2} = 2.0\ \text{mol}" />
+<BlockMath math="n(\mathrm{O_2}) = \frac{16}{32} = 0.50\ \text{mol}" />
+</MathContainer>
+
+Two moles of hydrogen would need one mole of oxygen, but only <InlineMath math="0.50\ \text{mol}" /> is present. Oxygen is limiting, so <InlineMath math="1.0\ \text{mol}" /> of water forms, a theoretical yield of <InlineMath math="18\ \text{g}" />.
+
+If the experiment collects only <InlineMath math="15.3\ \text{g}" /> of water, the **percentage yield** is:
+
+<BlockMath math="\frac{15.3}{18} \times 100\% = 85\%" />
+
+> The coefficients in an equation compare moles, never grams, so every reacting quantity calculation passes through moles.

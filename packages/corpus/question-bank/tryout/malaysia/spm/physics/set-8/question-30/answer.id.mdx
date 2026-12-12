@@ -1,28 +1,47 @@
-# Pergi lewat satu kabel, pulang lewat yang lain
+# Diketahui
 
-Kurir yang mengantar paket <InlineMath math="25\text{ m}" /> ke ujung jalan menempuh <InlineMath math="50\text{ m}" /> seluruhnya, karena perjalanannya termasuk jalan pulang. Arus sampai ke alat lewat penghantar fase dan kembali lewat penghantar netral, jadi arus melewati <InlineMath math="2\times25=50\text{ m}" /> tembaga. Dengan <InlineMath math="R=\rho L/A" />, nilainya <InlineMath math="1{,}7\times10^{-8}\times50/(1{,}0\times10^{-6})" /> ohm. **Kabel menambah <InlineMath math="0{,}850\,\Omega" /> ke rangkaian**. Menghitung satu penghantar saja memberi <InlineMath math="0{,}425\,\Omega" /> dan membuat arus tidak punya jalan pulang.
+Sebuah **alat listrik berdaya <InlineMath math="2{,}0\text{ kW}" />, <InlineMath math="240\text{ V}" />** dipakai di ujung kabel roll <InlineMath math="25\text{ m}" /> dari stopkontak <InlineMath math="240\text{ V}" />. Kabel itu punya **dua penghantar tembaga**, fase dan netral, masing-masing seluas <InlineMath math="1{,}0\text{ mm}^2" />, dan hambatan jenis tembaga <InlineMath math="1{,}7\times10^{-8}\,\Omega\text{ m}" />. Hambatan alat tetap seperti pada ratingnya, dan stopkontak tetap <InlineMath math="240\text{ V}" />.
 
-# Alat mendapat kurang dari labelnya
+# Ditanyakan
 
-Penyiram di ujung selang yang panjang dan ramping menyemprot lebih lemah daripada penyiram yang dipasang langsung ke keran. Rating alat memberi tahu hambatannya, <InlineMath math="R_t=240^2/2000=28{,}8\,\Omega" />, dan hambatan itu tetap. Saat dirangkai seri dengan kabel, arusnya lebih kecil, jadi alat itu sendiri hanya mendapat <InlineMath math="8{,}094\times28{,}8=233\text{ V}" />.
+Hambatan total kabel, daya yang sebenarnya diambil alat, dan luas terkecil tiap penghantar agar tegangan yang hilang di kabel paling besar <InlineMath math="2\%" /> dari tegangan stopkontak.
+
+# Penyelesaian
+
+Kurir yang mengantar paket <InlineMath math="25\text{ m}" /> ke ujung jalan menempuh <InlineMath math="50\text{ m}" /> seluruhnya, karena **perjalanannya termasuk jalan pulang**. Arus juga begitu, pergi lewat penghantar fase dan pulang lewat penghantar netral.
+
+> Kabel dan alat tersusun seri, jadi keduanya berbagi tegangan stopkontak sesuai perbandingan hambatannya. Daya alat bergantung pada hambatannya sendiri dan arus yang benar-benar ditariknya.
+
+## Hambatan kabel
+
+Arus melewati **<InlineMath math="50\text{ m}" /> tembaga seluruhnya**:
+
+<BlockMath math="\begin{aligned}
+R_c&=\frac{\rho L}{A}=\frac{1{,}7\times10^{-8}\times50}{1{,}0\times10^{-6}}\\
+&=0{,}850\,\Omega
+\end{aligned}" />
+
+## Daya yang sebenarnya diambil alat
+
+Rating alat menetapkan hambatannya, dan **kabel yang seri menurunkan arus**:
 
 <BlockMath math="\begin{aligned}
 R_t&=\frac{240^2}{2000}=28{,}8\,\Omega,\qquad I=\frac{240}{28{,}8+0{,}85}=8{,}094\text{ A}\\
 P&=I^2R_t=8{,}094^2\times28{,}8=1{,}89\times10^{3}\text{ W}
 \end{aligned}" />
 
-**Alat itu sebenarnya mengambil <InlineMath math="1{,}89\text{ kW}" />**. Mengalikan arus dengan <InlineMath math="240\text{ V}" /> stopkontak memberi <InlineMath math="1{,}94\text{ kW}" />, padahal nilai itu ikut menghitung panas yang timbul di kabel.
+Stopkontak memasok sedikit lebih dari nilai ini, dan **selisihnya adalah panas yang timbul di kabel**.
 
-# Memilih tembaga yang cukup tebal
+## Luas penghantar terkecil yang aman
 
-Jalan yang lebih lebar mengalirkan lalu lintas yang sama dengan antrean lebih pendek. Kabel dan alat berbagi tegangan stopkontak sebanding dengan hambatannya, jadi bagian kabel adalah <InlineMath math="R_c/(R_c+28{,}8)" />, dan nilai itu paling besar <InlineMath math="0{,}02" />. Perhatikan bahwa hambatan kabel sendiri juga ada di dalam jumlahnya.
+Bagian tegangan stopkontak yang jatuh di kabel sama dengan **hambatan kabel dibagi hambatan total**, dan bagian itu paling besar <InlineMath math="0{,}02" />:
 
 <BlockMath math="\begin{aligned}
 \frac{R_c}{R_c+28{,}8}&\le0{,}02\ \Rightarrow\ R_c\le\frac{0{,}02\times28{,}8}{0{,}98}=0{,}588\,\Omega\\
 A&\ge\frac{1{,}7\times10^{-8}\times50}{0{,}588}=1{,}45\times10^{-6}\text{ m}^2=1{,}45\text{ mm}^2
 \end{aligned}" />
 
-**Tiap penghantar butuh luas penampang paling sedikit <InlineMath math="1{,}45\text{ mm}^2" />**. Menetapkan <InlineMath math="R_c=0{,}02\times28{,}8=0{,}576\,\Omega" /> memberi <InlineMath math="1{,}48\text{ mm}^2" />. Itu membandingkan kabel dengan alat saja, seakan-akan arusnya tetap pada rating <InlineMath math="8{,}33\text{ A}" />.
+Grafik di bawah menunjukkan tegangan yang hilang di kabel makin kecil saat tiap penghantar makin tebal. Cari titik saat kehilangan itu turun di bawah garis <InlineMath math="2\%" />.
 
 <Chart
   title={<>Bagian tegangan stopkontak yang hilang di kabel</>}
@@ -34,3 +53,15 @@ A&\ge\frac{1{,}7\times10^{-8}\times50}{0{,}588}=1{,}45\times10^{-6}\text{ m}^2=1
   ]}
   valueLabel="Bagian tegangan stopkontak (%)"
 />
+
+Kabel yang dipakai kehilangan sekitar <InlineMath math="2{,}87\%" />, dan **kehilangan itu baru mencapai batas pada <InlineMath math="1{,}45\text{ mm}^2" />**, hampir setengah kali lebih banyak tembaga.
+
+## Jawaban yang salah menilai kabel
+
+- <InlineMath math="0{,}425\,\Omega" /> menghitung satu penghantar saja dan membuat arus tidak punya jalan pulang.
+- <InlineMath math="1{,}94\text{ kW}" /> mengalikan arus dengan <InlineMath math="240\text{ V}" /> stopkontak, jadi **nilai itu ikut menghitung panas di kabel**.
+- <InlineMath math="1{,}48\text{ mm}^2" /> membandingkan kabel dengan alat saja, seakan-akan arus tetap pada rating <InlineMath math="8{,}33\text{ A}" />.
+
+# Jawaban
+
+Kabel menambah **<InlineMath math="0{,}850\,\Omega" />, alat mengambil <InlineMath math="1{,}89\text{ kW}" />, dan tiap penghantar butuh paling kecil <InlineMath math="1{,}45\text{ mm}^2" />**.

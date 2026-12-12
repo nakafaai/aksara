@@ -1,10 +1,31 @@
-# Read the trace
+# Given
 
-One wave covers <InlineMath math="4\times5=20\text{ ms}" />, so <InlineMath math="f=50\text{ Hz}" />, and the peak is <InlineMath math="3\times2=6\text{ V}" />. **I** is correct.
+An a.c. supply is shown on a CRO with **time-base <InlineMath math="5\text{ ms/div}" /> and Y-gain <InlineMath math="2\text{ V/div}" />**. One complete wave covers <InlineMath math="4" /> divisions, the peaks reach <InlineMath math="3" /> divisions above the centre line, and **the screen is <InlineMath math="10" /> divisions wide**. The supply is then rectified to drive a resistor.
 
-# Count pulses on each setting
+# Asked
 
-Full-wave rectification gives one pulse every <InlineMath math="10\text{ ms}" />. The screen spans <InlineMath math="10\times5=50\text{ ms}" />, so **exactly <InlineMath math="5" /> pulses fit**, and **II** is correct.
+Which of the four statements about the trace, the rectified output and the smoothing are correct.
+
+# Solution
+
+Reading a CRO is like reading a map with a scale bar. **Each square stands for a fixed time across and a fixed voltage up**, so counting squares and multiplying by the scale turns the picture into real numbers.
+
+> Rectifying changes the shape of the wave, not the time each division stands for, so count the new repeat time against the scale actually set.
+
+## Reading the supply
+
+Multiply each count of divisions by **its own scale**:
+
+<BlockMath math="\begin{aligned}
+T&=4\times5\text{ ms}=20\text{ ms},\qquad f=\frac{1}{0.020\text{ s}}=50\text{ Hz}\\
+V_0&=3\times2\text{ V}=6\text{ V}
+\end{aligned}" />
+
+So statement I is correct.
+
+## Counting the rectified pulses
+
+The figure below shows the supply above and its full-wave rectified output below. Compare how often each trace repeats.
 
 <MathVisual
   title={<>The supply and its full-wave rectified output</>}
@@ -30,13 +51,24 @@ Full-wave rectification gives one pulse every <InlineMath math="10\text{ ms}" />
   }}
 />
 
-Half-wave rectification gives a <InlineMath math="10\text{ ms}" /> pulse and a <InlineMath math="10\text{ ms}" /> gap, <InlineMath math="20\text{ ms}" /> in all. At <InlineMath math="10\text{ ms/div}" /> that is <InlineMath math="2" /> divisions, so **III** is correct.
+Full-wave rectification **flips every negative half wave upwards**, so a pulse now repeats every <InlineMath math="10\text{ ms}" />. Count the pulses across the screen, then the half-wave pattern at the new time-base:
 
-# The load sets the ripple
+<BlockMath math="\begin{aligned}
+\text{full-wave: }\frac{10\times5\text{ ms}}{10\text{ ms}}&=5\text{ pulses}\\
+\text{half-wave: }\frac{10\text{ ms}+10\text{ ms}}{10\text{ ms/div}}&=2\text{ div}
+\end{aligned}" />
 
-Between peaks the capacitor discharges through the resistor. **A smaller resistance draws a larger current, so the capacitor loses its charge faster**, and the output dips further. **IV** is wrong.
+Statements II and III are both correct.
 
-# Why the other options are wrong
+## The resistor sets the ripple
 
-- I and II only **rejects III, but <InlineMath math="20\text{ ms}" /> at <InlineMath math="10\text{ ms/div}" /> is exactly <InlineMath math="2" /> divisions**.
-- Options with IV have the load the wrong way round, since a larger resistance gives the smoother output.
+Between peaks the capacitor discharges through the resistor. **A smaller resistance draws a larger current**, so the capacitor loses its charge faster and the output dips further between peaks. Statement IV is wrong.
+
+## Choices that misread the screen or the load
+
+- I and II only rejects III, but **<InlineMath math="20\text{ ms}" /> at <InlineMath math="10\text{ ms/div}" /> is exactly <InlineMath math="2" /> divisions**.
+- I, II and IV only and II, III and IV only accept IV, which has the load the wrong way round, since a larger resistance gives the smoother output.
+
+# Answer
+
+**Statements I, II and III** are correct, and a smaller resistor would make the smoothed output dip more, not less.

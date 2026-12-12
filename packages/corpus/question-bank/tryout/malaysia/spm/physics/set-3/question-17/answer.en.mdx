@@ -1,6 +1,29 @@
-# Fix the total distance, solve for u, then compare the two images
+# Given
 
-The object and screen are fixed, so <InlineMath math="v = 90 - u" />. Then <InlineMath math="\dfrac{1}{u} + \dfrac{1}{90 - u} = \dfrac{1}{20}" />, which gives <InlineMath math="u^2 - 90u + 1800 = 0" />, so <InlineMath math="u = 30" /> cm or <InlineMath math="u = 60" /> cm.
+The object and the screen are **fixed <InlineMath math="90\text{ cm}" /> apart**, and a convex lens of focal length <InlineMath math="20\text{ cm}" /> moves between them. A sharp image forms at **two positions** of the lens, and at the position nearer the object the image is <InlineMath math="6.0\text{ cm}" /> tall.
+
+# Asked
+
+The two positions of the lens measured from the object, and the height of the image at the second position.
+
+# Solution
+
+Picture a <InlineMath math="90\text{ cm}" /> ribbon cut into two pieces. Whichever piece you call the object distance, the other is the image distance, and cutting at the mirror point **just swaps the two pieces**.
+
+> When a lens sits between a fixed object and screen, its two sharp positions swap the object and image distances. The two magnifications are then reciprocals, so their product is one.
+
+## The two lens positions
+
+The object and screen are fixed, so the image distance is whatever remains of the <InlineMath math="90\text{ cm}" />. Put <InlineMath math="v=90-u" /> into the lens formula and **clear the fractions**.
+
+<BlockMath math="\begin{aligned}
+\frac{1}{u}+\frac{1}{90-u} &= \frac{1}{20}\\
+20(90-u)+20u &= u(90-u)\\
+u^2-90u+1800 &= 0\\
+(u-30)(u-60) &= 0 \quad\Rightarrow\quad u = 30\text{ cm or } 60\text{ cm}
+\end{aligned}" />
+
+The lens gives a sharp image **<InlineMath math="30\text{ cm}" /> or <InlineMath math="60\text{ cm}" /> from the object**, and at each position the image distance is the other number. The flowchart below follows the equation to both positions. Look at the two branches, where the two distances trade values.
 
 <Mermaid
   title={<>Two Positions, Swapped Distances</>}
@@ -15,12 +38,25 @@ The object and screen are fixed, so <InlineMath math="v = 90 - u" />. Then <Inli
   `}
 />
 
-At <InlineMath math="u = 30" /> cm, <InlineMath math="v = 60" /> cm and <InlineMath math="m = 60 \div 30 = 2.0" />. At <InlineMath math="u = 60" /> cm the distances **swap**: <InlineMath math="v = 30" /> cm and <InlineMath math="m = 0.5" />. One image is magnified, the other diminished.
+The two magnifications, <InlineMath math="2.0" /> and <InlineMath math="0.5" />, **multiply to one**, since swapping the distances turns the ratio upside down.
 
-**Image heights**: at the first position <InlineMath math="m = 2.0" />, so the object is <InlineMath math="6.0 \div 2.0 = 3.0" /> cm tall. At the second, <InlineMath math="m = 0.5" />, so the image is only <InlineMath math="3.0 \times 0.5 = 1.5" /> cm. The two magnifications multiply to one, because the object and image distances simply swap.
+## Image height at the second position
 
-# Why the other options are wrong
+Use the magnification at the first position to find the height of the object, then apply the second magnification to it.
 
-- A single position at <InlineMath math="45" /> cm would need <InlineMath math="f = 22.5" /> cm, the largest focal length that works for <InlineMath math="90" /> cm.
-- At the second position the object is **farther** than the image, so that image is diminished, not the same size.
-- <InlineMath math="40" /> cm gives <InlineMath math="v = 50" /> cm, and <InlineMath math="\tfrac{1}{40} + \tfrac{1}{50}" /> is not <InlineMath math="\tfrac{1}{20}" />.
+<BlockMath math="\begin{aligned}
+m_1 &= \frac{60}{30} = 2.0 \quad\Rightarrow\quad h_o = \frac{6.0}{2.0} = 3.0\text{ cm}\\
+m_2 &= \frac{30}{60} = 0.5 \quad\Rightarrow\quad h_2 = 3.0\times0.5 = 1.5\text{ cm}
+\end{aligned}" />
+
+The image **shrinks from <InlineMath math="6.0\text{ cm}" /> to <InlineMath math="1.5\text{ cm}" />**, magnified at the first position and diminished at the second.
+
+## Choices that miss the swap
+
+- Only <InlineMath math="45\text{ cm}" /> with a <InlineMath math="3.0\text{ cm}" /> image assumes a single position in the middle, which would need a focal length of <InlineMath math="22.5\text{ cm}" />, not <InlineMath math="20\text{ cm}" />.
+- <InlineMath math="30\text{ cm}" /> or <InlineMath math="60\text{ cm}" /> with <InlineMath math="6.0\text{ cm}" /> both times forgets that at the second position the object is **farther from the lens than the image**, so the image is diminished.
+- <InlineMath math="40\text{ cm}" /> or <InlineMath math="50\text{ cm}" /> fails the lens formula, because those two distances need a focal length of about <InlineMath math="22.2\text{ cm}" />.
+
+# Answer
+
+The lens gives a sharp image **<InlineMath math="30\text{ cm}" /> or <InlineMath math="60\text{ cm}" /> from the object**, and the image **shrinks from <InlineMath math="6.0\text{ cm}" /> to <InlineMath math="1.5\text{ cm}" />** at the second position.

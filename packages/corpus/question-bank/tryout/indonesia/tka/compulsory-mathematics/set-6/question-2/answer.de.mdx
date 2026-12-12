@@ -1,10 +1,24 @@
-# Die Daten in Litern pro Minute
+# Gegeben
 
-Gesucht ist die späteste Uhrzeit, zu der Hahn Q öffnen darf, damit der Tank um 6:48 Uhr (in der Aufgabe 06.48) trotzdem voll ist. Rechne zuerst alles in Liter um: Hahn Q liefert <InlineMath math="\tfrac{1}{75}\cdot1{.}200=16" /> Liter pro Minute, das Leck verliert <InlineMath math="\tfrac{1}{150}\cdot1{.}200=8" /> Liter pro Minute, und weil der Tank ein senkrechter Zylinder ist, liegt der Riss bei einem Inhalt von <InlineMath math="\tfrac{2}{5}\cdot1{.}200=480" /> Litern.
+Tank, Hahn P, Hahn Q und Riss sind wie in der Beschreibung, nur **der Zeitpunkt, zu dem Hahn Q aufgeht, ist frei wählbar**. Hahn Q wird einmal geöffnet und bleibt offen, bis der Tank voll ist, und der Tank muss spätestens um 6:48 Uhr voll sein.
+
+# Gesucht
+
+Der späteste Zeitpunkt, zu dem Hahn Q geöffnet werden muss.
+
+# Lösung
+
+> Für den spätesten Zeitpunkt baust du den Fall genau an der Grenze, also einen Tank, der um genau 6:48 Uhr voll ist. Eine Verzögerung um einen Schritt verschiebt das Ergebnis nicht um gleich viele Minuten, weil jeder Abschnitt eine andere Rate hat.
+
+**Bestimme, wie viele Minuten Hahn Q laufen muss**, damit der Tank um genau 6:48 Uhr voll ist, und rechne von dort zurück auf den Öffnungszeitpunkt.
+
+## Die Daten in Litern pro Minute
+
+Rechne zuerst alles in Liter um: Hahn Q liefert <InlineMath math="\tfrac{1}{75}\cdot1{.}200=16" /> Liter pro Minute, das Leck verliert <InlineMath math="\tfrac{1}{150}\cdot1{.}200=8" /> Liter pro Minute, und weil der Tank ein senkrechter Zylinder ist, liegt der Riss bei einem Inhalt von <InlineMath math="\tfrac{2}{5}\cdot1{.}200=480" /> Litern.
 
 Je später Hahn Q öffnet, desto weniger Wasser ist um 6:48 Uhr im Tank. Die späteste Uhrzeit ist also die, bei der **der Tank genau um 6:48 Uhr voll ist**.
 
-# Der Beitrag von Hahn Q
+## Der Beitrag von Hahn Q
 
 Das Leck hängt davon ab, wann das Wasser den Riss überschreitet, also klär das zuerst. Hahn P allein erreicht den Riss nach <InlineMath math="480:24=20" /> Minuten, um 6:20 Uhr. Öffnet Hahn Q nach 6:20 Uhr, läuft das Leck ohne Pause von 6:20 bis 6:48 Uhr, also <InlineMath math="28" /> Minuten, egal wann Hahn Q öffnet.
 
@@ -52,7 +66,9 @@ Zeichne den Tankinhalt, wenn Hahn Q um 6:31 Uhr öffnet. **Das letzte Stück der
 
 Hahn Q muss <InlineMath math="17" /> Minuten vor 6:48 Uhr laufen, also um 6:31 Uhr öffnen. Das liegt nach 6:20 Uhr, die Annahme, dass das Leck schon vor dem Öffnen von Hahn Q begonnen hat, stimmt also.
 
-# Kontrolle durch Nachverfolgen
+## Kontrolle durch Nachverfolgen
+
+Verfolge den Inhalt, wenn Hahn Q um 6:31 Uhr aufgeht:
 
 <BlockMath math="\begin{aligned}
 \text{um 6:31 Uhr}&:\ 480+16\cdot11=656\text{ Liter} \\
@@ -61,13 +77,15 @@ Hahn Q muss <InlineMath math="17" /> Minuten vor 6:48 Uhr laufen, also um 6:31 U
 
 Der Tank ist genau um 6:48 Uhr voll. Öffnet Hahn Q eine Minute später, fehlen um 6:48 Uhr <InlineMath math="16" /> Liter. Deshalb ist 6:31 Uhr **die späteste mögliche Uhrzeit**.
 
-# Warum die anderen Antworten falsch sind
+## Fallen beim Leck und beim Verschieben der Uhrzeit
 
 Die falschen Antworten entstehen, wenn **das Leck falsch behandelt wird oder die Rechnung zu früh endet**.
 
 - 6:17 Uhr entsteht, wenn die Laufzeit von Hahn Q, <InlineMath math="17" /> Minuten, als Uhrzeit hingeschrieben wird. Sie muss noch von 6:48 Uhr abgezogen werden.
 - 6:21 Uhr entsteht, wenn das Leck ab 6:00 Uhr zählt: Hahn P und Leck liefern <InlineMath math="16\cdot48=768" /> Liter, die Lücke ist <InlineMath math="432" /> Liter, und <InlineMath math="432:16=27" /> Minuten. Vor 6:20 Uhr läuft aber nichts aus.
-- 6:28 Uhr entsteht durch einfaches Verschieben: In der Lesepassage öffnet Hahn Q um 6:25 Uhr und der Tank ist um 6:45 Uhr voll, und beide Zeiten werden um <InlineMath math="3" /> Minuten verschoben. Eine Minute Verzögerung kostet aber nur <InlineMath math="16" /> Liter, und die holt die Nettorate von <InlineMath math="32" /> Litern pro Minute in einer halben Minute auf. Hahn Q darf also <InlineMath math="6" /> Minuten später öffnen, nicht <InlineMath math="3" />.
+- 6:28 Uhr entsteht durch einfaches Verschieben: In der Lesepassage öffnet Hahn Q um 6:25 Uhr, der Tank ist um 6:45 Uhr voll, und beide Zeiten rücken um <InlineMath math="3" /> Minuten. Jede Minute Verzögerung kostet aber nur <InlineMath math="16" /> Liter, die die Nettorate von <InlineMath math="32" /> Litern pro Minute in einer halben Minute aufholt, also darf Hahn Q <InlineMath math="6" /> Minuten warten, nicht <InlineMath math="3" />.
 - 6:45 Uhr entsteht, wenn du das Leck vergisst: Hahn P allein liefert <InlineMath math="24\cdot48=1{.}152" /> Liter, und Hahn Q bräuchte nur <InlineMath math="3" /> Minuten.
 
-Hahn Q muss also spätestens um 6:31 Uhr geöffnet werden.
+# Antwort
+
+**Hahn Q muss spätestens um 6:31 Uhr geöffnet werden**, weil er <InlineMath math="17" /> Minuten laufen muss, um die fehlenden <InlineMath math="272" /> Liter zu liefern.

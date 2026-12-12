@@ -1,8 +1,28 @@
-# Correct the balance, but let the parallax cancel
+# Given
 
-The balance reads <InlineMath math="0.3" /> g with nothing on it, a **zero error** of <InlineMath math="+0.3" /> g, so the stone's mass is <InlineMath math="41.9 - 0.3 = 41.6" /> g.
+The electronic balance reads <InlineMath math="0.3\text{ g}" /> with nothing on it, a **positive zero error**, and <InlineMath math="41.9\text{ g}" /> with the stone on it. The measuring cylinder reads <InlineMath math="42.5\text{ cm}^3" /> before and <InlineMath math="58.5\text{ cm}^3" /> after the stone goes in, and **each reading is <InlineMath math="0.5\text{ cm}^3" /> too high**. Fully under the liquid, the stone makes the spring balance read <InlineMath math="0.250\text{ N}" />, with <InlineMath math="g=10\text{ N kg}^{-1}" />.
 
-The volume comes from a **difference** of two readings. Both are <InlineMath math="0.5\text{ cm}^3" /> too high, so the error cancels: <InlineMath math="58.5 - 42.5 = 16.0\text{ cm}^3" />.
+# Asked
+
+The density of the stone and the density of the liquid.
+
+# Solution
+
+Think of marking a child's height on a wall twice, a year apart, while the child stands on the same thick rug both times. Each mark is too high by the rug, yet **the gap between the two marks is exact**. The two cylinder readings work the same way, but the single balance reading does not.
+
+> An error that sits in one reading must be removed, while an error that is equal in two readings cancels in their difference. Upthrust is the loss in weight, never the reading in the liquid.
+
+## Mass and volume of the stone
+
+The mass comes from one balance reading, so take away the zero error. The volume comes from the difference of two cylinder readings that are both too high by the same amount.
+
+<BlockMath math="\begin{aligned}
+m &= 41.9-0.3 = 41.6\text{ g}\\
+V &= (58.5-0.5)-(42.5-0.5) = 16.0\text{ cm}^3\\
+\rho_{\text{stone}} &= \frac{41.6}{16.0} = 2.60\text{ g cm}^{-3}
+\end{aligned}" />
+
+The **parallax error disappears** in the subtraction, so the volume needs no correction. The flowchart below shows which error reaches the density. Follow the parallax box and notice that it feeds only the volume difference.
 
 <Mermaid
   title={<>Which Errors Matter</>}
@@ -15,12 +35,26 @@ The volume comes from a **difference** of two readings. Both are <InlineMath mat
   `}
 />
 
-Density: <InlineMath math="41.6 \div 16.0 = 2.60\text{ g cm}^{-3}" />.
+Only the balance's zero error **changes the density of the stone**. Using <InlineMath math="41.9\text{ g}" /> instead of <InlineMath math="41.6\text{ g}" /> would give <InlineMath math="2.62\text{ g cm}^{-3}" />.
 
-**The liquid**: the stone weighs <InlineMath math="0.0416 \times 10 = 0.416" /> N, so the upthrust is the loss in the reading, <InlineMath math="0.416 - 0.250 = 0.166" /> N. It pushes aside its own <InlineMath math="16.0\text{ cm}^3 = 1.60 \times 10^{-5}\text{ m}^3" />, so <InlineMath math="\rho = 0.166 \div (1.60 \times 10^{-5} \times 10) = 1040\text{ kg m}^{-3}" />, or <InlineMath math="1.04\text{ g cm}^{-3}" />.
+## Upthrust and the density of the liquid
 
-# Why the other options are wrong
+Find the true weight of the stone from its corrected mass. The upthrust is the drop in the spring balance reading, and the stone, being **fully under the surface**, pushes aside its whole volume of liquid.
 
-- <InlineMath math="1.06\text{ g cm}^{-3}" /> with the right stone density takes the weight from <InlineMath math="41.9" /> g, carrying the balance's **zero error** into the upthrust.
-- <InlineMath math="2.62\text{ g cm}^{-3}" /> forgets the zero error in the density as well as in the weight.
-- <InlineMath math="1.56\text{ g cm}^{-3}" /> treats the reading in the liquid as the upthrust, but the upthrust is the **loss** of weight.
+<BlockMath math="\begin{aligned}
+W &= mg = 0.0416\times10 = 0.416\text{ N}\\
+F_B &= 0.416-0.250 = 0.166\text{ N}\\
+\rho_{\text{liquid}} &= \frac{F_B}{Vg} = \frac{0.166}{(1.60\times10^{-5})(10)} = 1037.5\text{ kg m}^{-3} \approx 1.04\text{ g cm}^{-3}
+\end{aligned}" />
+
+The liquid is **slightly denser than water**, and the stone still sinks in it because <InlineMath math="2.60\text{ g cm}^{-3}" /> is far above <InlineMath math="1.04\text{ g cm}^{-3}" />.
+
+## Choices that carry an error forward
+
+- <InlineMath math="2.60\text{ g cm}^{-3}" /> with <InlineMath math="1.06\text{ g cm}^{-3}" /> corrects the mass for the density but takes the weight from <InlineMath math="41.9\text{ g}" />, so **the zero error leaks into the upthrust**.
+- <InlineMath math="2.62\text{ g cm}^{-3}" /> with <InlineMath math="1.06\text{ g cm}^{-3}" /> never removes the zero error, so both the density of the stone and the upthrust come out too high.
+- <InlineMath math="2.60\text{ g cm}^{-3}" /> with <InlineMath math="1.56\text{ g cm}^{-3}" /> treats the reading of <InlineMath math="0.250\text{ N}" /> as the upthrust, although the upthrust is the loss of weight.
+
+# Answer
+
+The stone has a density of **<InlineMath math="2.60\text{ g cm}^{-3}" />**, and the liquid has a density of **<InlineMath math="1.04\text{ g cm}^{-3}" />**.

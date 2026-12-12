@@ -1,6 +1,22 @@
-# Work out whether W is a carrier before looking at her child
+# Given
 
-A boy gets his only X chromosome from his **mother**. W's brother has haemophilia, so their mother passed him <InlineMath math="X^h" /> and must be a carrier, <InlineMath math="X^HX^h" />. Their father is <InlineMath math="X^HY" />.
+- Haemophilia is caused by a **recessive allele** <InlineMath math="X^h" /> on the X chromosome.
+- W and both her parents do not have haemophilia, but **her brother has haemophilia**.
+- W marries a man who does not have haemophilia.
+
+# Asked
+
+What the probability is that their first child is a boy with haemophilia.
+
+# Solution
+
+A boy gets his only X chromosome from his mother, like a parcel that can arrive from only one sender. So the brother's haemophilia tells us **where his** <InlineMath math="X^h" /> **came from**, and that in turn tells us what W might carry.
+
+> A recessive allele on the X chromosome shows in every male who carries it, because a male has no second X to mask it. A female with one copy is a carrier who does not show the condition.
+
+## Working out the parents of W
+
+The brother is <InlineMath math="X^hY" />, so his mother gave him <InlineMath math="X^h" /> and is a carrier, <InlineMath math="X^HX^h" />. Their father is <InlineMath math="X^HY" />.
 
 <Mermaid
   title={<>What Is Known About the Family</>}
@@ -8,25 +24,41 @@ A boy gets his only X chromosome from his **mother**. W's brother has haemophili
   chart={"flowchart TD\n  GF[Father of W: XHY] --> B[Brother of W: XhY, haemophilia]\n  GM[Mother of W: XHXh, carrier] --> B\n  GF --> W[W: XHXH or XHXh]\n  GM --> W\n  W --> C[First child]\n  H[Husband: XHY] --> C"}
 />
 
-W got <InlineMath math="X^H" /> from her father and one of her mother's two X chromosomes, so:
+W received <InlineMath math="X^H" /> from her father and **either X from her mother**, so she is <InlineMath math="X^HX^H" /> or <InlineMath math="X^HX^h" />.
+
+## Finding the chance that W is a carrier
+
+Each of the mother's two X chromosomes is equally likely to reach W.
 
 <BlockMath math="P(\text{W is } X^HX^h)=\tfrac{1}{2}" />
 
-If W is a carrier, her child with an <InlineMath math="X^HY" /> husband falls into one of four equally likely boxes:
+There is a **one in two chance** that W carries the haemophilia allele.
+
+## Crossing a carrier W with her husband
+
+If W is a carrier, her child with an <InlineMath math="X^HY" /> husband falls into one of four equally likely boxes.
 
 | Gametes | <InlineMath math="X^H" /> from the husband | <InlineMath math="Y" /> from the husband |
 | --- | --- | --- |
 | <InlineMath math="X^H" /> from W | <InlineMath math="X^HX^H" /> girl, normal | <InlineMath math="X^HY" /> boy, normal |
 | <InlineMath math="X^h" /> from W | <InlineMath math="X^HX^h" /> girl, carrier | <InlineMath math="X^hY" /> boy, haemophilia |
 
-Only one box in four is a boy with haemophilia, so:
+Only **one box in four** is a boy with haemophilia.
+
+## Combining both chances
+
+Multiply the chance that W is a carrier by the chance of that box.
 
 <BlockMath math="P(\text{boy with haemophilia})=\tfrac{1}{2}\times\tfrac{1}{4}=\tfrac{1}{8}" />
 
-So the probability that their first child is a boy with haemophilia is <InlineMath math="\tfrac{1}{8}" />.
+The two chances together give **one in eight**.
 
-# Why the other options are wrong
+## Choices that skip or repeat a step
 
-- <InlineMath math="\tfrac{1}{4}" /> treats W as a certain carrier and skips the **one-half chance** that she is not.
-- <InlineMath math="\tfrac{1}{2}" /> is the chance that a son of a carrier is affected, **but the child's sex is not known**, and W may not be a carrier.
-- <InlineMath math="\tfrac{1}{16}" /> halves the answer once more for the child being a boy, **although the grid already counts the sex**.
+- <InlineMath math="\tfrac{1}{4}" /> treats W as a certain carrier and skips the **one in two chance** that she is not.
+- <InlineMath math="\tfrac{1}{2}" /> is the chance that a son of a carrier is affected, but **the sex of the child is not known** and W may not be a carrier.
+- <InlineMath math="\tfrac{1}{16}" /> halves the answer once more for the child being a boy, although **the grid already counts the sex**.
+
+# Answer
+
+The probability that their first child is a boy with haemophilia is **<InlineMath math="\tfrac{1}{8}" />**.

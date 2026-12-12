@@ -1,0 +1,90 @@
+export const metadata = {
+  title: "Catalysts and Energy Profiles",
+  description:
+    "See how a catalyst opens a lower energy pathway, read activation energies and enthalpy changes from energy profiles, and meet catalysts in industry and living cells.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Rate of Reaction",
+};
+
+## An Alternative Pathway
+
+A **catalyst** speeds up a chemical reaction without being permanently consumed. Rather than heating particles up, a catalyst opens an **alternative reaction pathway** with a lower activation energy <InlineMath math="E_a'" />.
+
+> A catalyst lowers the energy mountain peak without shifting reactant energy, product energy, enthalpy change, or final product yield.
+
+The catalyst takes part in the reaction but is **regenerated at the end**, so its mass is unchanged and a small amount keeps working for a long time.
+
+A catalyst does not change how much product forms in the end. It only lets the reaction reach that amount sooner, which saves both time and the fuel that would otherwise be burned to heat the reactants.
+
+## Energy Profiles
+
+An energy profile plots energy against **the progress of the reaction**. Reactants sit on the left, products on the right, and the peak between them is the activation energy that every successful collision must reach.
+
+Toggle the catalyst on and off for both exothermic and endothermic reactions below to compare the uncatalysed hump, catalysed hump, and constant enthalpy change <InlineMath math="\Delta H" />.
+
+<CatalystPathwayLab
+  title={<>Uncatalysed versus Catalysed Energy Pathways</>}
+  description={
+    <>
+      Compare exothermic and endothermic reaction profiles with and without a
+      surface catalyst to verify that enthalpy change stays fixed.
+    </>
+  }
+  reactions={["exothermic", "endothermic"]}
+  labels={{
+    reaction: "Reaction type",
+    reactions: {
+      exothermic: "Exothermic",
+      endothermic: "Endothermic",
+    },
+    catalyst: "Catalyst presence",
+    catalystStates: {
+      absent: "Without catalyst",
+      present: "With catalyst",
+    },
+    pathway: <>Active pathway</>,
+    activationEnergy: <>Activation energy</>,
+    enthalpyChange: <>Enthalpy change</>,
+    parts: {
+      reactantLevel: "Reactant level",
+      productLevel: "Product level",
+      uncatalysedPeak: "Uncatalysed peak",
+      catalysedPeak: "Catalysed peak",
+      catalystSurface: "Catalyst surface",
+    },
+    view: "3D reaction coordinate energy profile contrasting uncatalysed and catalysed activation peaks above a catalyst surface",
+  }}
+/>
+
+Because the lower barrier lets a much larger fraction of existing collisions succeed at the same temperature, industrial plants like the Haber process save huge energy costs using solid catalysts.
+
+## Reading Barrier Heights
+
+Every energy profile can be read in **two directions**. The forward barrier is measured from the reactants up to the peak, and the reverse barrier from the products up to the same peak.
+
+### Forward Barrier
+
+An exothermic reaction has uncatalysed activation energy <InlineMath math="80\text{ kJ mol}^{-1}" />, catalysed activation energy <InlineMath math="50\text{ kJ mol}^{-1}" />, and enthalpy change <InlineMath math="-30\text{ kJ mol}^{-1}" />. Find the height of the catalysed peak above the product level.
+
+The catalyst lowers the forward barrier from <InlineMath math="80" /> to <InlineMath math="50\text{ kJ mol}^{-1}" />, **a drop of**:
+
+<BlockMath math="80 - 50 = 30\text{ kJ mol}^{-1}" />
+
+The reverse barrier falls by exactly the same amount, which is why a catalyst speeds up the forward and the reverse reaction equally.
+
+### Reverse Barrier
+
+The products sit below the reactants in an exothermic reaction, so the reverse barrier is **the forward barrier plus the energy released**:
+
+<BlockMath math="E_{\text{reverse}}' = 50 + 30 = 80\text{ kJ mol}^{-1}" />
+
+The catalyst trims <InlineMath math="30\text{ kJ mol}^{-1}" /> off the peak while leaving the <InlineMath math="30\text{ kJ mol}^{-1}" /> gap between reactants and products untouched.
+
+## Catalysts at Work
+
+Because a catalyst is not used up, industry spreads it thinly over a large area, for example as small pellets or a fine wire gauze, so that as many reactant particles as possible can touch its surface.
+
+Iron speeds up the Haber process for ammonia, and vanadium(V) oxide speeds up the Contact process for sulfuric acid. In car exhausts, **platinum and rhodium** in the catalytic converter turn carbon monoxide and nitrogen oxides into carbon dioxide and nitrogen.
+
+Living cells rely on enzymes, protein catalysts that work at body temperature. Amylase in saliva starts breaking starch into sugar while you are still chewing. Each enzyme fits only a few reactant molecules, and most stop working when heated far above body temperature because the protein changes shape.

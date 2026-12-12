@@ -1,6 +1,27 @@
-# Putaran lebih cepat menaikkan tegangan dan frekuensi, dan daya mengikuti kuadrat tegangan
+# Diketahui
 
-Menurut hukum Faraday, GGL bergantung pada **laju pemotongan fluks**. Kecepatan dua kali lipat menggandakan laju itu, jadi puncaknya menjadi <InlineMath math="12" /> V. Satu putaran menghasilkan satu siklus, jadi dua kali lebih banyak putaran per detik memberi <InlineMath math="100" /> Hz.
+Sebuah generator AC sederhana menyalakan **lampu <InlineMath math="12\,\Omega" />** dengan tegangan puncak <InlineMath math="6{,}0\text{ V}" /> pada <InlineMath math="50\text{ Hz}" />. Kumparannya lalu **diputar dua kali lebih cepat**, dan hambatan lampu tetap. Setelah itu kumparan dililit ulang dengan **setengah jumlah lilitan**, tetap diputar dua kali lebih cepat, dan dihubungkan ke dua lampu yang sama secara paralel.
+
+# Ditanyakan
+
+Tegangan puncak dan frekuensi saat kumparan diputar dua kali lebih cepat, dan daya rata-rata di tiap lampu setelah kumparan dililit ulang.
+
+# Penyelesaian
+
+Bayangkan pesepeda yang mengayuh dinamo. Kayuh dua kali lebih cepat dan lampu menyala lebih terang, bahkan **berkedip dua kali lebih sering**, karena tiap putaran roda adalah satu siklus. Kumparan dengan lilitan lebih sedikit memotong lebih sedikit fluks tiap putaran, jadi tegangannya lebih kecil pada kecepatan yang sama.
+
+> GGL puncak generator sebanding dengan jumlah lilitan dan laju putaran, sedangkan frekuensinya hanya bergantung pada laju putaran. Untuk sumber AC, daya rata-ratanya <InlineMath math="V_{\text{ef}}^2/R" />, dan tegangan efektifnya adalah tegangan puncak dibagi <InlineMath math="\sqrt{2}" />.
+
+## Diputar dua kali lebih cepat
+
+Menurut hukum Faraday, GGL bergantung pada **laju pemotongan fluks**, yang menjadi dua kali lipat bersama kecepatan. Tiap putaran kumparan adalah satu siklus, jadi frekuensinya juga menjadi dua kali lipat.
+
+<BlockMath math="\begin{aligned}
+V_0&=2\times 6{,}0=12\text{ V}\\
+f&=2\times 50=100\text{ Hz}
+\end{aligned}" />
+
+Diagram alir di bawah menelusuri satu perubahan, yaitu putaran lebih cepat, ke akibat-akibatnya. Perhatikan bagaimana satu penyebab bercabang menjadi cabang tegangan dan cabang frekuensi.
 
 <Mermaid
   title={<>Satu Perubahan, Tiga Akibat</>}
@@ -15,12 +36,26 @@ Menurut hukum Faraday, GGL bergantung pada **laju pemotongan fluks**. Kecepatan 
   `}
 />
 
-Dengan <InlineMath math="P = V^2 \div R" /> dan hambatan tetap, menggandakan tegangan membuat daya empat kali lipat. Daya rata-rata naik dari <InlineMath math="(6{,}0 \div \sqrt{2})^2 \div 12 = 1{,}5" /> W menjadi <InlineMath math="6{,}0" /> W.
+Diagram itu berakhir dengan daya satu lampu, yang naik dari <InlineMath math="1{,}5" /> ke <InlineMath math="6{,}0\text{ W}" />. **Menggandakan tegangan membuat daya menjadi empat kali lipat** pada hambatan yang tetap.
 
-**Lilitan berkurang, dua lampu**: membagi dua lilitan membagi dua GGL, jadi kecepatan ganda kini memberi puncak <InlineMath math="6{,}0" /> V, sedangkan frekuensi tetap <InlineMath math="100" /> Hz karena hanya bergantung pada laju putaran. Tiap lampu paralel mendapat seluruh puncak <InlineMath math="6{,}0" /> V dan mengambil <InlineMath math="(6{,}0 \div \sqrt{2})^2 \div 12 = 1{,}5" /> W, jadi generator memberi <InlineMath math="3{,}0" /> W seluruhnya.
+## Setengah lilitan dan dua lampu
 
-# Kenapa pilihan lain salah
+Mengurangi lilitan menjadi setengah membuat GGL tinggal setengah, jadi kecepatan dua kali lipat kini memberi puncak <InlineMath math="6{,}0\text{ V}" />. Frekuensi tetap <InlineMath math="100\text{ Hz}" />, dan tiap lampu paralel mendapat **seluruh tegangan keluaran**.
 
-- <InlineMath math="0{,}38\text{ W}" /> membagi dua <InlineMath math="6{,}0" /> V semula, bukan <InlineMath math="12" /> V yang baru, seolah putaran yang lebih cepat tidak lagi dihitung.
-- Frekuensi adalah banyaknya putaran per detik, jadi tidak bisa tetap <InlineMath math="50" /> Hz.
-- <InlineMath math="0{,}75\text{ W}" /> membagi daya satu lampu untuk dua, padahal lampu **paralel** masing-masing mendapat tegangan penuh.
+<BlockMath math="\begin{aligned}
+V_0&=\tfrac{1}{2}\times 12=6{,}0\text{ V}\\
+V_{\text{ef}}&=\frac{6{,}0}{\sqrt{2}}=4{,}24\text{ V}\\
+P_{\text{tiap}}&=\frac{V_{\text{ef}}^2}{R}=\frac{4{,}24^2}{12}=1{,}5\text{ W}
+\end{aligned}" />
+
+Generator kini memberikan <InlineMath math="3{,}0\text{ W}" /> seluruhnya, yaitu **<InlineMath math="1{,}5\text{ W}" /> ke tiap lampu**, karena dua lampu paralel masing-masing menarik arusnya sendiri.
+
+## Jawaban yang kehilangan faktor atau membagi daya
+
+- <InlineMath math="0{,}38\text{ W}" /> membagi dua <InlineMath math="6{,}0\text{ V}" /> semula, bukan <InlineMath math="12\text{ V}" /> yang baru, seolah **putaran yang lebih cepat** tidak lagi dihitung.
+- <InlineMath math="50\text{ Hz}" /> mempertahankan frekuensi lama, padahal frekuensi adalah jumlah putaran tiap detik dan menjadi dua kali lipat bersama kecepatan.
+- <InlineMath math="0{,}75\text{ W}" /> membagi daya satu lampu untuk dua lampu, padahal lampu yang dirangkai paralel masing-masing mendapat tegangan penuh.
+
+# Jawaban
+
+Saat diputar dua kali lebih cepat, generator memberi **puncak <InlineMath math="12\text{ V}" /> pada <InlineMath math="100\text{ Hz}" />, dan setelah dililit ulang tiap lampu dari kedua lampu menerima daya rata-rata <InlineMath math="1{,}5\text{ W}" />**.

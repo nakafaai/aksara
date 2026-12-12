@@ -6,7 +6,7 @@ import { visibleTextOffsets } from "#nakafa-content/mdx/visible";
 import type { LessonVoiceIssue } from "#nakafa-content/voice/types";
 
 const PLAIN_MATH_LABEL_PATTERN = /\b(?:QR|LU|SVD|PLU|PCA)\b/gu;
-const QR_CODE_PREFIX_PATTERN = /\b(?:code|kode)\s+$/iu;
+const QR_CODE_PREFIX_PATTERN = /\b(?:code|kode|kod)\s+$/iu;
 const QR_CODE_SUFFIX_PATTERN = /^(?:\s+codes?\b|\s*-\s*codes?\b)/iu;
 
 /** The scan of learner text for a bare matrix-method label. */

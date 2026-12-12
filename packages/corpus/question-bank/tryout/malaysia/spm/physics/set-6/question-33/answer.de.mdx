@@ -1,6 +1,20 @@
-# Leistung und Widerstand geben den induzierten Strom, dann die Spannungen das Windungsverhältnis
+# Gegeben
 
-Die Heizleistung im Boden ist <InlineMath math="I^2R" />, also <InlineMath math="I = \sqrt{2000 \div 0{,}010} = 447" /> A, etwa <InlineMath math="450" /> A, getrieben von nur <InlineMath math="447 \times 0{,}010 = 4{,}47" /> V induzierter Spannung.
+Ein Induktionskochfeld liefert <InlineMath math="2000\text{ W}" /> an eine Stahlpfanne, deren Boden als **eine geschlossene Windung mit <InlineMath math="0{,}010\,\Omega" />** wirkt. Die Spule des Kochfelds hängt am Netz mit <InlineMath math="230\text{ V}" />, und Spule und Boden bilden einen idealen Transformator.
+
+# Gesucht
+
+Die Windungszahl der Spule, und die Leistung in der Pfanne, wenn die Spule mit <InlineMath math="41" /> Windungen am selben Netz neu gewickelt wird.
+
+# Lösung
+
+Ein Hebel mit einem langen und einem kurzen Arm tauscht einen langen, sanften Druck gegen einen kurzen, kräftigen. **Ein Transformator tauscht Spannung gegen Strom auf dieselbe Weise**. Hier ist der Pfannenboden eine einwindige Sekundärseite, die nur wenige Volt, aber Hunderte Ampere braucht.
+
+> Weniger Windungen auf der Spule geben jeder Windung der Pfanne mehr Volt, und die Heizleistung wächst mit dem Quadrat dieser Spannung.
+
+## Strom und Spannung im Pfannenboden
+
+Heizleistung und Widerstand des Bodens legen **den induzierten Strom und die Spannung fest**. Das Flussdiagramm unten folgt ihnen bis zur Windungszahl. Lies es von links nach rechts.
 
 <Mermaid
   title={<>Ein Transformator mit einer Pfanne als Sekundärseite</>}
@@ -13,12 +27,34 @@ Die Heizleistung im Boden ist <InlineMath math="I^2R" />, also <InlineMath math=
   `}
 />
 
-Beim idealen Transformator verhalten sich die Spannungen wie die Windungszahlen. Der Boden ist **eine Windung**, die Spule hat also <InlineMath math="230 \div 4{,}47 = 51" /> Windungen. Auf der Netzseite fließen nur <InlineMath math="2000 \div 230 = 8{,}7" /> A.
+**Ein großer Strom braucht nur eine kleine Spannung am Boden**:
 
-**Weniger Windungen**: Mit <InlineMath math="41" /> Windungen steigt die Spannung der Pfanne auf <InlineMath math="230 \div 41 = 5{,}6" /> V, und die Leistung geht mit dem **Quadrat** dieser Spannung: <InlineMath math="5{,}6^2 \div 0{,}010 = 3{,}1" /> kW.
+<BlockMath math="\begin{aligned}
+I&=\sqrt{\tfrac{P}{R}}=\sqrt{\tfrac{2000}{0{,}010}}=447{,}2\text{ A}\\
+U_s&=IR=447{,}2\times0{,}010=4{,}472\text{ V}
+\end{aligned}" />
 
-# Warum die anderen Antworten falsch sind
+## Die Windungen der Spule
 
-- Eine Windung behandelt die Spule wie den Pfannenboden, doch an <InlineMath math="230" /> V muss sie die **Spannung heruntersetzen**.
-- <InlineMath math="1{,}6\text{ kW}" /> senkt die Leistung mit den Windungen, doch weniger Primärwindungen geben der Pfanne **mehr** Spannung.
-- <InlineMath math="2{,}5\text{ kW}" /> skaliert die Leistung mit der Spannung, doch bei festem Widerstand geht sie mit dem **Quadrat**.
+Beim idealen Transformator **folgen die Spannungen den Windungszahlen**, und der Boden ist eine Windung:
+
+<BlockMath math="N_p=N_s\times\tfrac{U_p}{U_s}=1\times\tfrac{230}{4{,}472}=51" />
+
+## Die neu gewickelte Spule
+
+Mit <InlineMath math="41" /> Windungen nimmt jede Windung mehr von der Netzspannung, also **bekommt der Pfannenboden mehr Volt**:
+
+<BlockMath math="\begin{aligned}
+U_s&=\tfrac{230}{41}=5{,}610\text{ V}\\
+P&=\tfrac{U_s^2}{R}=\tfrac{5{,}610^2}{0{,}010}=3{,}15\times10^3\text{ W}=3{,}1\text{ kW}
+\end{aligned}" />
+
+## Antworten mit Fehlern
+
+- Eine Windung behandelt die Spule wie den Pfannenboden, doch **eine Spule an <InlineMath math="230\text{ V}" /> muss die Spannung heruntersetzen**.
+- <InlineMath math="1{,}6\text{ kW}" /> senken die Leistung mit den Windungen, obwohl weniger Windungen der Pfanne mehr Spannung geben.
+- <InlineMath math="2{,}5\text{ kW}" /> skalieren die Leistung mit der Spannung, obwohl sie bei festem Widerstand mit dem Quadrat der Spannung geht.
+
+# Antwort
+
+**Die Spule des Kochfelds hat <InlineMath math="51" /> Windungen, und mit <InlineMath math="41" /> Windungen kämen etwa <InlineMath math="3{,}1\text{ kW}" /> in der Pfanne an**.

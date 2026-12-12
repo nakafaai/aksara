@@ -1,0 +1,118 @@
+export const metadata = {
+  title: "Efek Fotolistrik",
+  description:
+    "Jelaskan frekuensi ambang dan intensitas pada efek fotolistrik, terapkan persamaan Einstein dengan fungsi kerja, dan tentukan potensial penghenti.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Fisika Kuantum",
+};
+
+## Cahaya Membebaskan Elektron
+
+Saat cahaya yang sesuai mengenai pelat logam bersih di dalam tabung hampa, elektron lepas dari permukaannya. Inilah **efek fotolistrik**, dan elektron yang lepas disebut **fotoelektron**. Arus kecil lalu mengalir melintasi tabung menuju elektrode pengumpul.
+
+Heinrich Hertz pertama kali melihat efek ini pada tahun <InlineMath math="1887" />, ketika cahaya ultraungu membantu bunga api melompati celah. Pelat logam bermuatan negatif juga kehilangan muatannya lebih cepat saat disinari ultraungu.
+
+## Misteri bagi Teori Gelombang
+
+Jika cahaya hanya gelombang, cahaya terang berwarna apa pun lama-kelamaan seharusnya memberi elektron cukup energi untuk lepas. Percobaan menunjukkan **tiga hasil** yang tidak dapat dijelaskan model gelombang. Ketiganya menunjukkan bahwa cahaya datang dalam paket terpisah, bukan sebagai gelombang yang mulus.
+
+### Frekuensi Ambang
+
+Setiap logam memiliki **frekuensi ambang** <InlineMath math="f_0" />. Di bawahnya, tidak ada elektron yang lepas, seterang apa pun cahayanya. Cahaya merah yang terang tidak melepaskan elektron dari seng, sedangkan cahaya ultraungu yang redup langsung melepaskannya.
+
+### Intensitas dan Kelajuan
+
+Di atas ambang, cahaya yang lebih terang melepaskan **lebih banyak elektron**, tetapi tidak lebih cepat. Energi kinetik maksimum elektron hanya bergantung pada frekuensi. Pancaran juga langsung dimulai, tanpa jeda untuk mengumpulkan energi.
+
+> Frekuensi menentukan energi setiap foton, sedangkan intensitas hanya menentukan berapa banyak foton yang tiba setiap sekon.
+
+Uji aturan ini di bawah. Geser panjang gelombang melewati ambang logam, lalu ubah intensitasnya.
+
+<PhotoelectricLab
+  title={<>Pelepasan Fotoelektron dari Pelat Logam</>}
+  description={
+    <>
+      Cahaya menyinari pelat logam berfungsi kerja{" "}
+      <InlineMath math="2{,}3\text{ eV}" />. Bandingkan cahaya ungu{" "}
+      <InlineMath math="400\text{ nm}" /> dengan jingga{" "}
+      <InlineMath math="600\text{ nm}" /> pada intensitas berbeda.
+    </>
+  }
+  labels={{
+    energy: <>Energi foton</>,
+    intensity: <>Intensitas cahaya</>,
+    intensityName: "Intensitas",
+    kinetic: <>Energi kinetik maksimum</>,
+    none: <>Tidak ada elektron lepas</>,
+    viewLabel: "Tabung fotosel hampa memperlihatkan cahaya menumbuk katode logam dan melepas fotoelektron",
+    wavelength: <>Panjang gelombang</>,
+    wavelengthName: "Panjang gelombang",
+  }}
+  charge={1.6e-19}
+  lightSpeed={3e8}
+  planck={6.63e-34}
+  wavelength={400}
+  workFunction={2.3}
+/>
+
+Pada <InlineMath math="400\text{ nm}" />, setiap foton membawa <InlineMath math="3{,}1\text{ eV}" />, lebih dari <InlineMath math="2{,}3\text{ eV}" /> yang dibutuhkan. Pada <InlineMath math="600\text{ nm}" />, setiap foton hanya membawa <InlineMath math="2{,}1\text{ eV}" />, sehingga **tidak ada elektron yang lepas** seterang apa pun cahayanya.
+
+## Persamaan Einstein
+
+Einstein menjelaskan efek ini dengan kekekalan energi untuk **satu foton** yang diserap **satu elektron**. Sebagian energi foton membayar **fungsi kerja** <InlineMath math="W" />, yaitu energi minimum untuk keluar dari logam. Sisanya menjadi energi kinetik maksimum elektron. Einstein menerima Hadiah Nobel pada tahun <InlineMath math="1921" /> untuk penjelasan ini:
+
+<BlockMath math="hf = W + E_{k,\text{maks}}" />
+
+Pada ambang, energi kinetiknya nol, sehingga <InlineMath math="W = hf_0" />. Ubah frekuensi dan fungsi kerja di bawah untuk melihat garis lurus yang memotong sumbu di <InlineMath math="f_0" />.
+
+<MathVisual
+  title={<>Energi Kinetik Fotoelektron terhadap Frekuensi</>}
+  description={
+    <>
+      Energi kinetik maksimum dalam <InlineMath math="\text{eV}" /> terhadap
+      frekuensi cahaya dalam satuan <InlineMath math="10^{14}\text{ Hz}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 16 }, y: { min: -5, max: 5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "f", min: 0, max: 16, value: 7.5, step: 0.1, label: "f" },
+      { name: "w", min: 1.5, max: 5, value: 2.28, step: 0.01, label: "w" },
+    ],
+    objects: [
+      { id: "line", kind: "function", appearance: "primary", formula: "0.414x - w", domain: { min: 0, max: 16 } },
+      { id: "now", kind: "marker", x: "f", y: "0.414f - w", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "kinetic", formula: "0.414f - w" },
+      { key: "threshold", formula: "w/0.414" },
+    ],
+  }}
+  labels={{
+    f: <>Frekuensi <InlineMath math="f" /> (<InlineMath math="10^{14}\text{ Hz}" />)</>,
+    w: <>Fungsi kerja <InlineMath math="W" /> (<InlineMath math="\text{eV}" />)</>,
+    kinetic: <>Energi kinetik (<InlineMath math="\text{eV}" />)</>,
+    threshold: <>Ambang (<InlineMath math="10^{14}\text{ Hz}" />)</>,
+  }}
+/>
+
+**Kemiringan garis** sama dengan tetapan Planck untuk setiap logam, sedangkan titik potongnya bergantung pada logamnya. Logam dengan fungsi kerja kecil, seperti sesium, sudah melepaskan elektron di bawah cahaya tampak. Di atas ambang, intensitas dua kali lipat menggandakan arus, tetapi <InlineMath math="E_{k,\text{maks}}" /> tetap sama.
+
+## Potensial Penghenti
+
+Energi kinetik fotoelektron tercepat dapat diukur dengan tegangan balik. Tegangan yang tepat menghentikannya disebut **potensial penghenti** <InlineMath math="V_0" />:
+
+<BlockMath math="eV_0 = E_{k,\text{maks}}" />
+
+Untuk cahaya <InlineMath math="400\text{ nm}" /> pada logam dengan fungsi kerja <InlineMath math="2{,}3\text{ eV}" />, elektron keluar dengan energi hingga <InlineMath math="0{,}8\text{ eV}" />, sehingga tegangan balik <InlineMath math="0{,}8\text{ V}" /> menghentikan arus. Elektron lain keluar lebih lambat karena kehilangan sebagian energi di dalam logam sebelum mencapai permukaan.
+
+Menggambar potensial penghenti terhadap frekuensi untuk beberapa warna menghasilkan garis dengan kemiringan <InlineMath math="h/e" />, cara klasik untuk mengukur tetapan Planck.
+
+## Perangkat Fotolistrik
+
+Efek ini dipakai di mana pun cahaya harus diubah menjadi sinyal listrik. **Sel surya** mengubah sinar matahari menjadi arus, sensor kamera merekam gambar piksel demi piksel, dan sensor cahaya menyalakan lampu jalan saat senja atau membuka pintu otomatis. Tabung fotopengganda mendeteksi foton tunggal di pemindai medis dan percobaan fisika partikel.
+
+Pada sel surya, setiap foton harus membawa energi lebih besar daripada celah pita semikonduktor. Foton di bawah energi itu hanya menyumbang panas, dan itulah salah satu alasan sel surya hanya mengubah sebagian sinar matahari menjadi listrik.

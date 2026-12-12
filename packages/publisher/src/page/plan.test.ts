@@ -3,7 +3,7 @@ import { CorpusSourcePathSchema } from "@nakafa/aksara-contracts/ids";
 import type { PageHead } from "@nakafa/aksara-contracts/release/head";
 import { PageHeadSchema } from "@nakafa/aksara-contracts/release/head";
 import { PublicationScopeSchema } from "@nakafa/aksara-contracts/release/snapshot/scope";
-import { Array as Arr, Effect, Schema } from "effect";
+import { Array as Arr, Effect, Order, Schema } from "effect";
 import {
   collectPagePublication,
   collectPageResult,
@@ -14,7 +14,6 @@ import {
   changedSources,
   PageTestFixtures,
   pageFamilyScope,
-  pageFixtureIdentities,
   pageManifest,
 } from "#test/page/spec";
 
@@ -94,6 +93,19 @@ function replaceHead(
   );
 }
 
+/** Every registry page as content key and locale, in canonical order. */
+function registryIdentities(
+  entries: PageTestFixtures["Service"]["entries"]
+): readonly (readonly [string, string])[] {
+  return Arr.sort(
+    Arr.map(
+      entries,
+      ({ route }) => [route.contentKey, route.artifactLocale] as const
+    ),
+    Order.Tuple([Order.String, Order.String])
+  );
+}
+
 /** Reads the page fixtures and the published page fixtures as one record. */
 const planFixture = Effect.fn("PagePlanTest.fixture")(function* () {
   return {
@@ -112,15 +124,17 @@ layer(publishedPageTestLayer)("page plan", (it) => {
     "selects explicit rebuild=%s for matching heads",
     (rebuild) =>
       Effect.gen(function* () {
+        const { entries } = yield* PageTestFixtures;
         const { publishedHeads } = yield* PublishedPageTestFixtures;
+        const expected = rebuild ? entries.length : 0;
         expect(
           yield* collectPagePublication({
             heads: publishedHeads,
             rebuild,
             scope: pageFamilyScope,
           })
-        ).toHaveLength(rebuild ? 28 : 0);
-        expect(compilerState.calls).toBe(rebuild ? 28 : 0);
+        ).toHaveLength(expected);
+        expect(compilerState.calls).toBe(expected);
       })
   );
 
@@ -173,14 +187,15 @@ layer(publishedPageTestLayer)("page plan", (it) => {
 
   it.effect("recompiles every page whose renderer contract changes", () =>
     Effect.gen(function* () {
+      const { entries } = yield* PageTestFixtures;
       const { publishedHeads } = yield* PublishedPageTestFixtures;
       const renderer = yield* pageManifest(["BlockMath", "InlineMath"]);
       const records = yield* collectPagePublication({
         heads: publishedHeads,
         renderer,
       });
-      expect(records).toHaveLength(28);
-      expect(compilerState.calls).toBe(28);
+      expect(records).toHaveLength(entries.length);
+      expect(compilerState.calls).toBe(entries.length);
     })
   );
 
@@ -213,17 +228,19 @@ layer(publishedPageTestLayer)("page plan", (it) => {
 
   it.effect("compiles every canonical source for the first release", () =>
     Effect.gen(function* () {
+      const { entries } = yield* PageTestFixtures;
       const records = yield* collectPagePublication({ heads: [] });
-      expect(records).toHaveLength(28);
+      expect(records).toHaveLength(entries.length);
       expect(
         Arr.every(records, ({ record }) => record.change.operation === "upsert")
       ).toBe(true);
-      expect(compilerState.calls).toBe(28);
+      expect(compilerState.calls).toBe(entries.length);
     })
   );
 
   it.effect("compiles the complete selected family for scoped genesis", () =>
     Effect.gen(function* () {
+      const { entries } = yield* PageTestFixtures;
       const records = yield* collectPagePublication({
         heads: [],
         scope: pageFamilyScope,
@@ -233,8 +250,8 @@ layer(publishedPageTestLayer)("page plan", (it) => {
           record.change.contentKey,
           record.change.artifactLocale,
         ])
-      ).toEqual(pageFixtureIdentities);
-      expect(compilerState.calls).toBe(28);
+      ).toEqual(registryIdentities(entries));
+      expect(compilerState.calls).toBe(entries.length);
     })
   );
 

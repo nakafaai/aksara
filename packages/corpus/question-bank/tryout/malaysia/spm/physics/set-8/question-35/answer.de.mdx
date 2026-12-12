@@ -1,21 +1,48 @@
-# Erst raten, dann prüfen
+# Gegeben
 
-Zwei Regentonnen füllen einen Gartentrog über Rückschlagklappen, und die Klappe der tieferen Tonne öffnet sich nur, wenn der Wasserstand im Trog unter diese Tonne sinkt. Weil <InlineMath math="9{,}0\text{ V}" /> mehr sind als <InlineMath math="7{,}5\text{ V}" />, liegt es nahe, das Netzteil allein arbeiten zu lassen. Dann fließen <InlineMath math="(9{,}0-0{,}70)/(10+40)=0{,}166\text{ A}" />, und am Bedienteil liegen <InlineMath math="0{,}166\times40=6{,}64\text{ V}" />. Doch <InlineMath math="D_2" /> ist in Durchlassrichtung gepolt, sobald das Bedienteil unter <InlineMath math="7{,}5-0{,}70=6{,}80\text{ V}" /> liegt, und <InlineMath math="6{,}64\text{ V}" /> liegen darunter. **Die Batterie kann nicht untätig bleiben**, also sind <InlineMath math="0{,}166\text{ A}" /> mit <InlineMath math="0\text{ A}" /> aus der Batterie nur die Vermutung, nicht die Antwort. Die <InlineMath math="10\,\Omega" /> des Netzteils verschenken so viel Spannung, dass die schwächere Quelle mitmacht.
+Ein Netzteil mit **einer Quellenspannung von <InlineMath math="9{,}0\text{ V}" /> und einem Innenwiderstand von <InlineMath math="10\,\Omega" />** speist ein Alarm-Bedienteil über die Diode <InlineMath math="D_1" />. Eine Pufferbatterie mit <InlineMath math="7{,}5\text{ V}" /> und vernachlässigbarem Innenwiderstand speist dasselbe Bedienteil über die Diode <InlineMath math="D_2" />. Beide Dioden zeigen zum Bedienteil. An einer Diode in Durchlassrichtung liegen <InlineMath math="0{,}70\text{ V}" />, und das Bedienteil wirkt wie ein fester Widerstand von <InlineMath math="40\,\Omega" />.
 
-# Die Batterie stützt das Bedienteil
+# Gesucht
 
-Ein Hocker unter einem durchhängenden Regalbrett trägt mit, sobald das Brett auf ihm aufliegt, und das Brett sinkt nicht weiter. Leitet <InlineMath math="D_2" />, wird das Bedienteil bei den <InlineMath math="7{,}5\text{ V}" /> der Batterie minus den <InlineMath math="0{,}70\text{ V}" /> ihrer Diode gehalten. Das ohmsche Gesetz liefert den Strom durch das Bedienteil, und der Strom des Netzteils folgt aus der Spannung, die an seinen eigenen <InlineMath math="10\,\Omega" /> übrig bleibt.
+Der Strom durch das Bedienteil, der Strom aus der Pufferbatterie und der größte Strom des Bedienteils, bei dem die Batterie noch nichts liefert.
+
+# Lösung
+
+Zwei Regentonnen füllen einen Gartentrog über Rückschlagklappen, und **die Klappe der tieferen Tonne öffnet sich erst, wenn der Trog unter diese Tonne sinkt**. Die Dioden sind diese Klappen, und die Spannung am Bedienteil ist der Wasserstand im Trog.
+
+> Eine Diode leitet nur, wenn ihre Quellenseite mehr als <InlineMath math="0{,}70\text{ V}" /> über dem Bedienteil liegt. Rate, welche Dioden leiten, und prüfe die Vermutung an der Spannung des Bedienteils.
+
+## Probe mit dem Netzteil allein
+
+Weil <InlineMath math="9{,}0\text{ V}" /> mehr sind als <InlineMath math="7{,}5\text{ V}" />, liegt es nahe, das Netzteil allein arbeiten zu lassen. **Diese Vermutung legt eine Spannung am Bedienteil fest**, die mit der Schwelle von <InlineMath math="D_2" /> verglichen werden muss:
+
+<BlockMath math="\begin{aligned}
+I&=\frac{9{,}0-0{,}70}{10+40}=0{,}166\text{ A}\\
+V&=0{,}166\times40=6{,}64\text{ V}\\
+V_2&=7{,}5-0{,}70=6{,}80\text{ V}
+\end{aligned}" />
+
+Das Bedienteil läge unter der Schwelle, bei der <InlineMath math="D_2" /> leitet, also **kann die Batterie nicht untätig bleiben**.
+
+## Die Ströme mit beiden Quellen
+
+Ein Hocker unter einem durchhängenden Regalbrett trägt mit, sobald das Brett auf ihm aufliegt. Leitet <InlineMath math="D_2" />, **hält die Batterie das Bedienteil auf <InlineMath math="6{,}80\text{ V}" />**, und das Netzteil liefert, was seine eigenen <InlineMath math="10\,\Omega" /> zulassen:
 
 <BlockMath math="\begin{aligned}
 I&=\frac{6{,}80}{40}=0{,}170\text{ A}\\
 I_1&=\frac{9{,}0-0{,}70-6{,}80}{10}=0{,}150\text{ A},\qquad I_2=0{,}170-0{,}150=0{,}0200\text{ A}
 \end{aligned}" />
 
-**Das Bedienteil zieht <InlineMath math="0{,}170\text{ A}" />, davon liefert die Batterie <InlineMath math="0{,}0200\text{ A}" />**. Wer die <InlineMath math="0{,}70\text{ V}" /> an <InlineMath math="D_2" /> weglässt, legt die vollen <InlineMath math="7{,}5\text{ V}" /> an das Bedienteil und erhält <InlineMath math="0{,}188\text{ A}" />, <InlineMath math="0{,}108\text{ A}" /> und <InlineMath math="0{,}0800\text{ A}" />, als koste die Diode der Batterie nichts.
+## Der größte Strom aus dem Netzteil allein
 
-# Wie viel das Netzteil allein schafft
+Ein ermüdender Radfahrer bleibt vor einem gleichmäßigen Fußgänger nur, solange er noch schneller ist. Das Netzteil hält das Bedienteil auf <InlineMath math="8{,}30-10I" /> Volt, und **die Batterie bleibt außen vor, solange das mindestens <InlineMath math="6{,}80\text{ V}" /> sind**:
 
-Ein ermüdender Radfahrer bleibt nur so lange vor einem gleichmäßigen Fußgänger, wie er noch schneller ist als dieser. Das Netzteil hält das Bedienteil bei <InlineMath math="8{,}30-10I" /> Volt, und die Batterie bleibt nur draußen, solange das mindestens <InlineMath math="6{,}80\text{ V}" /> sind. Das heißt <InlineMath math="10I\le1{,}50" />. **Bis <InlineMath math="0{,}150\text{ A}" /> liefe ein Bedienteil allein am Netzteil**. Die beiden Diodenspannungen heben sich hier auf, also ist die Grenze einfach <InlineMath math="(9{,}0-7{,}5)/10" />. Wer <InlineMath math="D_1" /> vergisst und mit <InlineMath math="9{,}0-6{,}80" /> rechnet, erhält <InlineMath math="0{,}220\text{ A}" /> und nimmt dem Netzteil die eigene Diode aus dem Weg.
+<BlockMath math="\begin{aligned}
+8{,}30-10I&\ge6{,}80\\
+I&\le0{,}150\text{ A}
+\end{aligned}" />
+
+Das Diagramm unten trägt die Spannung, die jeder Versorgungsweg am Bedienteil halten kann, gegen den Strom des Bedienteils auf. Suche die Stelle, an der die Linie des Netzteils auf die Höhe der Batterie fällt.
 
 <Chart
   title={<>Spannung, die jeder Zweig am Bedienteil halten kann</>}
@@ -28,3 +55,15 @@ Ein ermüdender Radfahrer bleibt nur so lange vor einem gleichmäßigen Fußgän
   ]}
   valueLabel="Spannung (V)"
 />
+
+**Links von <InlineMath math="0{,}150\text{ A}" /> schafft das Netzteil es allein**, und weil sich die beiden Diodenspannungen aufheben, ist die Grenze einfach der Unterschied von <InlineMath math="1{,}5\text{ V}" /> zwischen den Quellen geteilt durch <InlineMath math="10\,\Omega" />.
+
+## Antworten ohne eine der Dioden
+
+- <InlineMath math="0{,}166\text{ A}" /> ohne Batteriestrom ist die Vermutung mit dem Netzteil allein, bei der das Bedienteil zu tief liegt, um <InlineMath math="D_2" /> gesperrt zu halten.
+- <InlineMath math="0{,}188\text{ A}" />, <InlineMath math="0{,}108\text{ A}" /> und <InlineMath math="0{,}0800\text{ A}" /> lassen die <InlineMath math="0{,}70\text{ V}" /> an <InlineMath math="D_2" /> weg, als **würde die Diode der Batterie keine Spannung kosten**.
+- <InlineMath math="0{,}220\text{ A}" /> rechnet mit <InlineMath math="9{,}0-6{,}80" /> und lässt die eigene Diode des Netzteils aus seinem Weg heraus.
+
+# Antwort
+
+Das Bedienteil zieht **<InlineMath math="0{,}170\text{ A}" />, die Batterie liefert <InlineMath math="0{,}0200\text{ A}" />, und ohne Batteriehilfe könnte das Bedienteil bis zu <InlineMath math="0{,}150\text{ A}" /> ziehen**.

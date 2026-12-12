@@ -1,6 +1,49 @@
-# Hitung selangnya, pakai jatuh bebas dari diam, lalu gandakan kesalahan waktu
+# Diketahui
 
-Percikan pertama dihitung "satu", jadi <InlineMath math="101" /> percikan hanya menandai **seratus selang**, masing-masing <InlineMath math="0{,}400" /> s. Tiap tetes jatuh <InlineMath math="0{,}80" /> m dari diam dalam waktu itu, jadi <InlineMath math="0{,}80 = \tfrac{1}{2}g \times 0{,}400^2" /> dan <InlineMath math="g = 10{,}0\text{ m s}^{-2}" />.
+Sebuah keran meneteskan air ke pelat logam <InlineMath math="0{,}80\text{ m}" /> di bawahnya, dan **tiap tetes meninggalkan keran tepat saat tetes sebelumnya mengenai pelat**. Stopwatch dimulai pada percikan yang dihitung "satu", dihentikan pada percikan yang dihitung "seratus satu", dan menunjukkan <InlineMath math="40{,}0\text{ s}" />. **Tiap tekanan stopwatch bisa terlalu cepat atau terlambat hingga <InlineMath math="0{,}10\text{ s}" />**. Hambatan udara diabaikan.
+
+# Ditanyakan
+
+Seberapa besar kesalahan pada <InlineMath math="g" /> akibat tekanan stopwatch, pertama untuk pengukuran sampai percikan seratus satu lalu untuk pengukuran yang dihentikan pada percikan dua puluh satu.
+
+# Penyelesaian
+
+Bayangkan kamu mengukur waktu lari di lintasan dengan stopwatch tangan. Jempolmu sama lambatnya entah kamu mengukur satu putaran atau dua puluh putaran, tetapi pada dua puluh putaran keterlambatan itu hanya bagian kecil dari total waktu. Di sini pun **kesalahan jempol tetap sementara rentang waktu yang diukur berubah**.
+
+> Kesalahan reaksi yang tetap hanya berarti sebagai pecahan dari seluruh waktu yang diukur. Jika suatu hasil bergantung pada kuadrat waktu, persentase kesalahannya dua kali persentase kesalahan waktu itu.
+
+## Menghitung banyaknya jatuhan
+
+Percikan yang dihitung "satu" hanya memulai stopwatch, jadi percikan itu tidak mengakhiri jatuhan mana pun. **Hitung selang antarpercikan**, bukan banyaknya percikan.
+
+<BlockMath math="\begin{aligned}
+\text{banyak selang} &= 101-1 = 100\\
+t &= \frac{40{,}0\text{ s}}{100} = 0{,}400\text{ s}
+\end{aligned}" />
+
+Tiap tetes meninggalkan keran saat tetes sebelumnya mendarat, jadi satu selang tepat sama dengan **satu waktu jatuh dari diam**.
+
+## Mencari g dari satu jatuhan
+
+Tiap tetes mulai dari diam dan jatuh <InlineMath math="0{,}80\text{ m}" /> dalam <InlineMath math="0{,}400\text{ s}" />, jadi pakai persamaan jatuh bebas dengan **kecepatan awal nol**.
+
+<BlockMath math="\begin{aligned}
+s &= \tfrac12\,g\,t^2\\
+0{,}80 &= \tfrac12\,g\,(0{,}400)^2\\
+g &= \frac{2(0{,}80)}{0{,}160} = 10{,}0\text{ m s}^{-2}
+\end{aligned}" />
+
+## Dari kesalahan tekanan ke kesalahan g
+
+Dua tekanan bersama bisa meleset <InlineMath math="0{,}20\text{ s}" />. Bandingkan nilai itu dengan seluruh <InlineMath math="40{,}0\text{ s}" />, lalu **gandakan persentasenya** karena <InlineMath math="g" /> sebanding dengan satu per kuadrat waktu.
+
+<BlockMath math="\begin{aligned}
+\frac{\Delta T}{T} &= \frac{0{,}20}{40{,}0} = 0{,}5\%\\
+\frac{\Delta g}{g} &= 2\times 0{,}5\% = 1\%\\
+\Delta g &= 1\%\times 10{,}0 = 0{,}1\text{ m s}^{-2}
+\end{aligned}" />
+
+Diagram alir di bawah mengikuti seluruh jalur untuk pengukuran panjang. Cari langkah saat percikan berubah menjadi selang dan langkah saat persentasenya digandakan.
 
 <Mermaid
   title={<>Dari Percikan yang Dihitung ke g</>}
@@ -15,12 +58,27 @@ Percikan pertama dihitung "satu", jadi <InlineMath math="101" /> percikan hanya 
   `}
 />
 
-Dua tekanan bersama bisa meleset <InlineMath math="0{,}20" /> s dalam <InlineMath math="40{,}0" /> s, yaitu <InlineMath math="0{,}5\%" />. Karena <InlineMath math="g" /> sebanding <InlineMath math="1 \div t^2" />, kesalahannya **berlipat dua** menjadi <InlineMath math="1\%" />, sekitar <InlineMath math="0{,}1\text{ m s}^{-2}" />.
+Setiap langkah memakai **seratus selang**, bukan seratus satu percikan, dan hanya langkah terakhir yang menggandakan persentasenya.
 
-**Menghitung lebih sedikit percikan**: dua puluh satu percikan hanya <InlineMath math="20" /> selang, terukur <InlineMath math="8{,}0" /> s. <InlineMath math="0{,}20" /> s yang sama lalu menjadi <InlineMath math="2{,}5\%" /> dari waktu dan <InlineMath math="5\%" /> dari <InlineMath math="g" />, sekitar <InlineMath math="0{,}5\text{ m s}^{-2}" />, karena itu **mengukur banyak selang** menguntungkan.
+## Mengukur dua puluh selang saja
 
-# Kenapa pilihan lain salah
+Berhenti pada percikan yang dihitung "dua puluh satu" hanya menyisakan dua puluh selang. <InlineMath math="0{,}20\text{ s}" /> yang sama kini menjadi **bagian yang jauh lebih besar** dari waktu yang jauh lebih pendek.
 
-- Tetap <InlineMath math="0{,}1" /> menganggap kesalahan tekanan tetap besarnya untuk <InlineMath math="g" />, padahal itu **waktu tetap** yang tersebar di total yang lebih pendek.
-- <InlineMath math="0{,}05" /> dan <InlineMath math="0{,}25" /> mempertahankan kesalahan relatif waktu, padahal mengkuadratkan waktu **menggandakannya**.
-- <InlineMath math="0{,}5" /> lalu <InlineMath math="0{,}1" /> menukar kedua kasus, padahal **pengukuran lebih lama** memberi kesalahan lebih kecil.
+<BlockMath math="\begin{aligned}
+T &= 20\times 0{,}400 = 8{,}0\text{ s}\\
+\frac{\Delta T}{T} &= \frac{0{,}20}{8{,}0} = 2{,}5\%\\
+\frac{\Delta g}{g} &= 2\times 2{,}5\% = 5\%\\
+\Delta g &= 5\%\times 10{,}0 = 0{,}5\text{ m s}^{-2}
+\end{aligned}" />
+
+Selang yang lima kali lebih sedikit membuat kesalahan lima kali lebih besar, karena itu **mengukur banyak selang** sangat menguntungkan.
+
+## Pilihan yang salah menilai kesalahan tekanan
+
+- Tetap dalam <InlineMath math="0{,}1\text{ m s}^{-2}" /> untuk keduanya menganggap kesalahan tekanan tetap besarnya pada <InlineMath math="g" />, padahal itu **waktu tetap** yang tersebar pada total lima kali lebih pendek.
+- Dalam <InlineMath math="0{,}05" /> lalu <InlineMath math="0{,}25\text{ m s}^{-2}" /> membawa persentase kesalahan waktu langsung ke <InlineMath math="g" /> dan lupa bahwa **mengkuadratkan waktu menggandakan persentase itu**.
+- Dalam <InlineMath math="0{,}5" /> lalu <InlineMath math="0{,}1\text{ m s}^{-2}" /> menukar kedua kasus, padahal **pengukuran yang lebih panjang** memberi kesalahan lebih kecil.
+
+# Jawaban
+
+Mengukur seratus selang menjaga <InlineMath math="g" /> **dalam sekitar <InlineMath math="0{,}1\text{ m s}^{-2}" />**, sedangkan mengukur dua puluh selang saja membuatnya **dalam sekitar <InlineMath math="0{,}5\text{ m s}^{-2}" />**.

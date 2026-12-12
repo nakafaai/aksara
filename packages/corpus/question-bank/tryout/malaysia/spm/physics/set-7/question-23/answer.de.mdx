@@ -1,14 +1,46 @@
-# Das Spannseil trägt das Schild
+# Gegeben
 
-Denk an einen Besenstiel, der gerade aus der Wand ragt, mit einer Tasche am Ende und einer Schnur hinauf zur Wand. Die Schnur zieht nach oben und nach innen, der Stiel drückt nach außen. Hier bilden Wand, Stange und Spannseil ein Dreieck mit <InlineMath math="0{,}90" />, <InlineMath math="1{,}2" /> und <InlineMath math="1{,}5\text{ m}" />, also steigt das Seil unter einem Winkel <InlineMath math="\theta" /> mit <InlineMath math="\sin\theta=0{,}60" /> und <InlineMath math="\cos\theta=0{,}80" /> an. **Nur das Seil kann das Schild halten, also trägt sein senkrechter Anteil die ganzen <InlineMath math="30\text{ N}" />**: <InlineMath math="0{,}60T=30" /> und <InlineMath math="T=50\text{ N}" />.
+Ein Schild mit der Gewichtskraft <InlineMath math="30\text{ N}" /> hängt am äußeren Ende einer **leichten waagerechten Stange von <InlineMath math="1{,}2\text{ m}" /> Länge**, die gelenkig an einer Wand sitzt. Ein leichtes Spannseil von <InlineMath math="1{,}5\text{ m}" /> führt von diesem Ende zu einem Punkt <InlineMath math="0{,}90\text{ m}" /> über dem Gelenk. Die Stange **knickt bei mehr als <InlineMath math="45\text{ N}" /> Druck**, und das Seil **reißt bei <InlineMath math="100\text{ N}" />**.
 
-# Die Stange drückt zurück
+# Gesucht
 
-Lehn dich mit gestreckten Armen an eine Wand, und deine Arme drücken entlang ihrer Länge zurück. Die Stange macht dasselbe. Das Seil zieht das Stangenende auch zur Wand hin, und **die Stange drückt genauso stark nach außen, <InlineMath math="0{,}80\times50=40\text{ N}" />**. Das liegt unter den <InlineMath math="45\text{ N}" />, die die Stange aushält, also ist dieses Schild sicher. Vertauschst du Sinus und Kosinus, kommen <InlineMath math="38\text{ N}" /> und <InlineMath math="23\text{ N}" /> heraus, als stiege das Seil unter dem steileren Winkel an.
+Die Kraft im Spannseil, die Druckkraft in der Stange und das schwerste Schild, das die Halterung tragen kann.
 
-# Welches Teil zuerst nachgibt
+# Lösung
 
-Eine Kette reißt am schwächsten Glied, und bei der Halterung ist es genauso. Häng das doppelte Gewicht an, und jede Kraft in der Halterung verdoppelt sich. **Jedes Newton Schild bringt <InlineMath math="1{,}33\text{ N}" /> Druck auf die Stange und <InlineMath math="1{,}67\text{ N}" /> Zug auf das Seil**. Die Stange erreicht ihre <InlineMath math="45\text{ N}" /> bei einem Schild von <InlineMath math="45/1{,}33=34\text{ N}" />, das Seil hielte bis <InlineMath math="100/1{,}67=60\text{ N}" />. Das schwächere Teil setzt die Grenze, also hält die Halterung höchstens <InlineMath math="34\text{ N}" />. Ein Schild von <InlineMath math="60\text{ N}" /> würde die Stange knicken, lange bevor das Seil reißt, und <InlineMath math="45\text{ N}" /> ist die Grenze der Stange selbst, kein Schildgewicht.
+Stell dir einen Besenstiel vor, der gerade aus der Wand ragt, mit einer Tasche am Ende und einer Schnur hinauf zur Wand. Die Schnur **zieht nach oben und nach innen**, und der Stiel drückt nach außen gegen die Wand zurück.
+
+> Eine leichte, gelenkig gelagerte Stange kann nur entlang ihrer eigenen Länge drücken oder ziehen, also muss jede Kraft nach oben auf das Schild vom Seil kommen.
+
+## Der Winkel des Spannseils
+
+Wand, Stange und Seil bilden ein **rechtwinkliges Dreieck mit den Seiten <InlineMath math="0{,}90" />, <InlineMath math="1{,}2" /> und <InlineMath math="1{,}5\text{ m}" />**. Das Seil steigt unter dem Winkel <InlineMath math="\theta" /> über der Stange an:
+
+<BlockMath math="\begin{aligned}
+\sin\theta&=\frac{0{,}90}{1{,}5}=0{,}60\\
+\cos\theta&=\frac{1{,}2}{1{,}5}=0{,}80
+\end{aligned}" />
+
+## Die Kraft im Spannseil
+
+Die Stange liegt waagerecht, also kann **nur der nach oben gerichtete Anteil des Seilzugs** das Schild mit <InlineMath math="30\text{ N}" /> tragen:
+
+<BlockMath math="\begin{aligned}
+T\sin\theta&=30\\
+T&=\frac{30}{0{,}60}=50\text{ N}
+\end{aligned}" />
+
+## Die Druckkraft in der Stange
+
+Das Seil zieht das Stangenende außerdem zur Wand hin, und die Stange drückt **genauso stark nach außen zurück**:
+
+<BlockMath math="P=T\cos\theta=0{,}80\times50=40\text{ N}" />
+
+Diese Druckkraft liegt unter den <InlineMath math="45\text{ N}" />, die die Stange aushält, also ist das Schild mit <InlineMath math="30\text{ N}" /> sicher.
+
+## Welches Teil zuerst nachgibt
+
+Jede Kraft in der Halterung wächst im Verhältnis zur Gewichtskraft des Schilds. Das Diagramm unten vergleicht Seilkraft und Druckkraft für drei Schilder. Achte auf den Balken, der zuerst seine eigene Grenze erreicht.
 
 <Chart
   title={<>Wie die Kräfte der Halterung mit dem Schild wachsen</>}
@@ -22,8 +54,21 @@ Eine Kette reißt am schwächsten Glied, und bei der Halterung ist es genauso. H
   valueLabel="Kraft (N)"
 />
 
+Die Druckkraft der Stange erreicht **ihre Grenze von <InlineMath math="45\text{ N}" /> schon bei einem Schild mit <InlineMath math="34\text{ N}" />**, während das Seil noch Reserven hat. Skaliert man die Kräfte des Schilds mit <InlineMath math="30\text{ N}" />, erhält man, was jedes Teil allein tragen könnte:
+
 <BlockMath math="\begin{aligned}
-\sin\theta&=\frac{0{,}90}{1{,}5}=0{,}60,\qquad\cos\theta=\frac{1{,}2}{1{,}5}=0{,}80\\
-T&=\frac{30}{0{,}60}=50\text{ N},\qquad P=0{,}80\times50=40\text{ N}\\
-W_{\max}&=30\times\frac{45}{40}=34\text{ N}
+W_{\text{Stange}}&=30\times\frac{45}{40}=33{,}75\text{ N}\approx34\text{ N}\\
+W_{\text{Seil}}&=30\times\frac{100}{50}=60\text{ N}
 \end{aligned}" />
+
+**Der kleinere Wert** setzt die Grenze, also trägt die Halterung höchstens <InlineMath math="34\text{ N}" />.
+
+## Antworten mit der falschen Grenze
+
+- Ein schwerstes Schild von <InlineMath math="60\text{ N}" /> prüft **nur das Seil**, doch dieses Schild drückt die Stange mit <InlineMath math="80\text{ N}" /> und lässt sie knicken.
+- Eine Seilkraft von <InlineMath math="38\text{ N}" /> mit <InlineMath math="23\text{ N}" /> Druck vertauscht Sinus und Kosinus, als stiege das Seil steiler an.
+- Ein schwerstes Schild von <InlineMath math="45\text{ N}" /> hält die Druckgrenze der Stange für die Gewichtskraft des Schilds.
+
+# Antwort
+
+Das Seil zieht mit **<InlineMath math="50\text{ N}" />, die Stange drückt mit <InlineMath math="40\text{ N}" />, und das schwerste tragbare Schild hat <InlineMath math="34\text{ N}" />**.

@@ -1,0 +1,167 @@
+export const metadata = {
+  title: "Ranks and Six Kingdoms",
+  description:
+    "Count the ranks two organisms share from kingdom to species, and use four questions about cells, walls and food to place any organism in one of six kingdoms.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-20",
+  subject: "Classification and Naming of Organisms",
+};
+
+## Seven Ranks from Kingdom Down
+
+Every organism sits on seven ranks from top to bottom: **kingdom, phylum, class, order, family, genus and species**. Any named group at any rank is a **taxon**, such as the family Felidae.
+
+How a species gets its two-word name, and how a key identifies it, comes in [naming and identifying species](/en/subjects/biology/classification-and-naming/naming-and-identifying-species).
+
+### Fewer Kinds Lower Down
+
+Moving down, each taxon holds **fewer kinds of organisms** sharing more features, until a species holds one kind. Comparing many features at once makes this [a natural classification rather than an artificial one](/en/subjects/biology/biodiversity/classification).
+
+> The lower the taxonomic rank two organisms still share, the more features they have in common and the closer they are related.
+
+### Counting Shared Ranks
+
+A tiger and a sun bear match from kingdom Animalia down to order Carnivora, then split at family into Felidae and Ursidae. So **the lowest rank they share** is order, four of the seven ranks.
+
+<TaxonRankLab
+  title={<>Where Two Organisms Part Ways</>}
+  description={
+    <>
+      Seven nested trays, from kingdom on the outside to species in the
+      middle. Pick two organisms and find the last tray that still holds both.
+    </>
+  }
+  organisms={["tiger", "leopard", "leopardCat", "sunBear", "tapir", "hornbill", "birdwing", "padi"]}
+  pair={["tiger", "sunBear"]}
+  labels={{
+    first: "First organism",
+    second: "Second organism",
+    organisms: {
+      tiger: "Tiger",
+      leopard: "Leopard",
+      leopardCat: "Leopard cat",
+      sunBear: "Sun bear",
+      tapir: "Malayan tapir",
+      hornbill: "Rhinoceros hornbill",
+      birdwing: "Rajah Brooke's birdwing",
+      padi: "Rice",
+    },
+    ranks: {
+      kingdom: "Kingdom",
+      phylum: "Phylum",
+      class: "Class",
+      order: "Order",
+      family: "Family",
+      genus: "Genus",
+      species: "Species",
+    },
+    shared: <>Lowest shared rank</>,
+    count: <>Ranks shared</>,
+    none: <>None, not even the kingdom</>,
+    view: "Seven nested trays with small models of the organisms inside",
+  }}
+/>
+
+Predict before you pick in the model. What's the lowest rank a tiger shares with a leopard cat? And a sun bear with a Malayan tapir?
+
+The tiger and the leopard cat are both in Felidae but in different genera, *Panthera* and *Prionailurus*, so they share **five ranks, from kingdom to family**. The sun bear (order Carnivora) and the tapir (order Perissodactyla) split at order, so they share only three ranks, down to the class Mammalia.
+
+## Six Kingdoms in Four Questions
+
+Four questions place almost any organism in its kingdom. Do its cells have a nucleus? Is it one cell or many, and do the cells form tissues? What's the cell wall made of? How does it get food? **Read all four answers together**, because one feature on its own often misleads.
+
+| Kingdom | Nucleus | Cells | Cell wall | How it gets food | Examples |
+| --- | --- | --- | --- | --- | --- |
+| Archaebacteria | None | One | No peptidoglycan | Autotroph or heterotroph | Sulfur bacteria, *Sulfolobus* |
+| Eubacteria | None | One | Peptidoglycan | Autotroph or heterotroph | *Thermus aquaticus* |
+| Protista | Yes | One, or many without tissues | In most algae, none in protozoa | Photosynthesis, eating or absorbing | Protozoa, algae, slime moulds |
+| Fungi | Yes | One in yeast, many in hyphae | Chitin | Absorbs food digested outside its body | Yeast, mushrooms |
+| Plantae | Yes | Many, with tissues | Cellulose | Photosynthesis | Ferns without seeds, rice with seeds |
+| Animalia | Yes | Many | None | Eats food | Hydra (invertebrate), tiger (vertebrate) |
+
+## Cells without a Nucleus
+
+Archaebacteria and Eubacteria are both **prokaryotes**, tiny cells whose DNA has no nuclear membrane around it. Their genes differ, and so do their walls: the wall of Eubacteria contains **peptidoglycan**, and the wall of Archaebacteria doesn't.
+
+Don't assume every microbe in a hot spring belongs to Archaebacteria. Compare two microbes that both live in hot springs:
+
+| Feature | *Sulfolobus* | *Thermus aquaticus* |
+| --- | --- | --- |
+| Where it was found | Acidic hot springs | A hot spring in Yellowstone National Park |
+| Fastest growth | <InlineMath math="70" /> to <InlineMath math="75^\circ\text{C}" /> | <InlineMath math="70^\circ\text{C}" /> |
+| Peptidoglycan in the wall | No | Yes |
+| Kingdom | Archaebacteria | Eubacteria |
+
+Both like water at <InlineMath math="70^\circ\text{C}" />, but only *Thermus aquaticus* has peptidoglycan in its wall. So **where an organism lives doesn't decide its kingdom**.
+
+## Cells with a Nucleus
+
+The other four kingdoms are **eukaryotes**, with DNA inside a nucleus. Here, outward looks can easily fool you.
+
+A mushroom grows from soil like a plant, yet its chitin walls and food absorption place it in Fungi. A hydra clings to a pond leaf like a tiny plant, yet its wall-less cells and prey-catching tentacles place it in **Animalia**.
+
+<KingdomSortLab
+  title={<>Put Each Specimen in Its Kingdom</>}
+  description={
+    <>
+      Ten specimens at true size, under a microscope or a hand lens. Check
+      four features, then drop each specimen into one of the six kingdom
+      trays.
+    </>
+  }
+  specimens={["sulfolobus", "thermus", "paramecium", "spirogyra", "slimeMould", "yeast", "mushroom", "fern", "padi", "hydra"]}
+  labels={{
+    specimen: "Specimen",
+    specimens: {
+      sulfolobus: <em>Sulfolobus</em>,
+      thermus: <em>Thermus aquaticus</em>,
+      paramecium: <em>Paramecium</em>,
+      spirogyra: <em>Spirogyra</em>,
+      slimeMould: <>Slime mould</>,
+      yeast: <>Yeast</>,
+      mushroom: <>Oyster mushroom</>,
+      fern: <>Fern</>,
+      padi: <>Rice</>,
+      hydra: <>Hydra</>,
+    },
+    kingdoms: {
+      archaebacteria: "Archaebacteria",
+      eubacteria: "Eubacteria",
+      protista: "Protista",
+      fungi: "Fungi",
+      plantae: "Plantae",
+      animalia: "Animalia",
+    },
+    checks: {
+      nucleus: "Nucleus",
+      cells: "Cells",
+      wall: "Cell wall",
+      food: "How it gets food",
+    },
+    values: {
+      yes: "Yes",
+      no: "No",
+      one: "One cell",
+      many: "Many cells, no tissues",
+      tissue: "Many cells with tissues",
+      none: "No wall",
+      peptidoglycan: "Peptidoglycan",
+      noPeptidoglycan: "No peptidoglycan",
+      chitin: "Chitin",
+      cellulose: "Cellulose",
+      photosynthesis: "Photosynthesis",
+      absorbs: "Absorbs",
+      ingests: "Eats",
+      either: "Autotroph or heterotroph",
+    },
+    place: "Place it",
+    right: <>Right, all four features match this kingdom.</>,
+    wrong: <>Not yet. Compare each feature with the kingdom table again.</>,
+    kingdom: <>Correct kingdom</>,
+    view: "Lab bench with a microscope, ten specimens and six kingdom trays",
+  }}
+/>
+
+Test yourself with *Spirogyra* in the model. Its green filament is made of cells with a nucleus, chloroplasts and a cellulose wall. Why isn't it in Plantae?
+
+Look at the second question. The cells line up end to end, each just like its neighbour, and none of them form a root, a stem or a leaf. So **the filament has no tissues**, and *Spirogyra* is an alga in Protista. Rice has tissues such as xylem and phloem, so it stays in Plantae.

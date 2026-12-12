@@ -1,0 +1,189 @@
+export const metadata = {
+  title: "Aloi dan Sifatnya",
+  description:
+    "Terangkan sebab atom asing menahan lapisan logam, bandingkan gangsa, loyang, keluli, dan duralumin, hitung jisim komponen, dan lihat cara kromium menghalang karat.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Bahan Buatan dalam Industri",
+};
+
+## Bahan Kejuruteraan
+
+**Bahan buatan** direka oleh industri untuk memperoleh sifat yang tidak dimiliki bahan mentahnya. Empat kelas utama meliputi **aloi**, **kaca**, **seramik**, dan **bahan komposit**, disokong oleh bahan kimia industri pukal seperti asid sulfurik.
+
+> Setiap sifat bahan buatan berpunca daripada saiz zarah, kekuatan ikatan, dan susunan lapisan.
+
+## Mengapa Aloi Lebih Keras
+
+**Aloi** ialah campuran dua atau lebih unsur dengan unsur utamanya ialah logam. Dalam logam tulen, atom yang sama saiz duduk dalam satah teratur yang **mudah menggelongsor** di atas satu sama lain apabila daya dikenakan, menjadikan logam tulen lembut, mulur, dan boleh ditempa.
+
+Dalam aloi, atom asing yang berlainan saiz **mengganggu satah teratur itu**. Jangan katakan aloi lebih keras semata-mata kerana atom asingnya lebih kuat. Kekerasan meningkat kerana saiz atom yang tidak sepadan mengunci satah daripada menggelongsor. Gerakkan <InlineMath math="s" /> dan besarkan atom asing <InlineMath math="f" /> di bawah untuk melihat lapisan atas terangkat melepasi halangan.
+
+<MathVisual
+  title={<>Lapisan Atom dalam Logam Tulen dan Aloi</>}
+  description={
+    <>
+      Bulatan mewakili atom logam dengan satu atom asing berjejari{" "}
+      <InlineMath math="f" /> pada baris bawah. Pada <InlineMath math="f = 0.5" />,
+      semua atom sama saiz seperti logam tulen.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 8.5 }, y: { min: -0.75, max: 3.75 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "s", min: 0, max: 1, value: 0, step: 0.05, label: "s" },
+      { name: "f", min: 0.5, max: 0.8, value: 0.5, step: 0.05, label: "f" },
+    ],
+    objects: [
+      { id: "bottom-1", kind: "circle", appearance: "reference", center: { x: 0.5, y: 0.5 }, radius: 0.5 },
+      { id: "bottom-2", kind: "circle", appearance: "reference", center: { x: 1.5, y: 0.5 }, radius: 0.5 },
+      { id: "bottom-3", kind: "circle", appearance: "reference", center: { x: 2.5, y: 0.5 }, radius: 0.5 },
+      { id: "foreign", kind: "parametric", appearance: "warning", x: "3.5 + f cos(t)", y: "0.5 + f sin(t)", parameter: { min: 0, max: 2 * Math.PI } },
+      { id: "bottom-5", kind: "circle", appearance: "reference", center: { x: 4.5, y: 0.5 }, radius: 0.5 },
+      { id: "bottom-6", kind: "circle", appearance: "reference", center: { x: 5.5, y: 0.5 }, radius: 0.5 },
+      { id: "bottom-7", kind: "circle", appearance: "reference", center: { x: 6.5, y: 0.5 }, radius: 0.5 },
+      { id: "bottom-8", kind: "circle", appearance: "reference", center: { x: 7.5, y: 0.5 }, radius: 0.5 },
+      { id: "top-1", kind: "parametric", appearance: "primary", x: "0.5 + s + 0.5cos(t)", y: "1.5 + 2max(0, f - 0.5)exp(-(s - 3)^2/0.3) + 0.5sin(t)", parameter: { min: 0, max: 2 * Math.PI } },
+      { id: "top-2", kind: "parametric", appearance: "primary", x: "1.5 + s + 0.5cos(t)", y: "1.5 + 2max(0, f - 0.5)exp(-(s - 2)^2/0.3) + 0.5sin(t)", parameter: { min: 0, max: 2 * Math.PI } },
+      { id: "top-3", kind: "parametric", appearance: "primary", x: "2.5 + s + 0.5cos(t)", y: "1.5 + 2max(0, f - 0.5)exp(-(s - 1)^2/0.3) + 0.5sin(t)", parameter: { min: 0, max: 2 * Math.PI } },
+      { id: "top-4", kind: "parametric", appearance: "primary", x: "3.5 + s + 0.5cos(t)", y: "1.5 + 2max(0, f - 0.5)exp(-s^2/0.3) + 0.5sin(t)", parameter: { min: 0, max: 2 * Math.PI } },
+      { id: "top-5", kind: "parametric", appearance: "primary", x: "4.5 + s + 0.5cos(t)", y: "1.5 + 2max(0, f - 0.5)exp(-(s + 1)^2/0.3) + 0.5sin(t)", parameter: { min: 0, max: 2 * Math.PI } },
+      { id: "top-6", kind: "parametric", appearance: "primary", x: "5.5 + s + 0.5cos(t)", y: "1.5 + 2max(0, f - 0.5)exp(-(s + 2)^2/0.3) + 0.5sin(t)", parameter: { min: 0, max: 2 * Math.PI } },
+      { id: "top-7", kind: "parametric", appearance: "primary", x: "6.5 + s + 0.5cos(t)", y: "1.5 + 2max(0, f - 0.5)exp(-(s + 3)^2/0.3) + 0.5sin(t)", parameter: { min: 0, max: 2 * Math.PI } },
+    ],
+    readouts: [
+      { key: "lift", formula: "2max(0, f - 0.5)" },
+    ],
+  }}
+  labels={{
+    s: <>Anjakan lapisan <InlineMath math="s" /></>,
+    f: <>Jejari atom asing <InlineMath math="f" /></>,
+    lift: <>Ketinggian angkat lapisan</>,
+  }}
+/>
+
+Sekarang bandingkan ferum tulen dengan keluli, gangsa, dan loyang dalam tiga dimensi dengan mengenakan daya ricih merentasi satah gelongsor hablur di bawah.
+
+<AlloySlipPlaneLab
+  title={<>Satah Gelongsor Tiga Dimensi bagi Logam Tulen dan Aloi</>}
+  description={
+    <>
+      Pilih ferum tulen atau aloi lalu tingkatkan daya ricih untuk melihat cara
+      atom karbon celahan atau atom stanum dan zink menyekat satah atom.
+    </>
+  }
+  metals={["pureIron", "steel", "bronze", "brass"]}
+  shearForce={{ min: 0, max: 100, value: 45 }}
+  labels={{
+    metal: "Pilih logam atau aloi",
+    shearForce: "Daya ricih dikenakan (%)",
+    structureNote: <>Susunan kekisi</>,
+    hardnessNote: <>Kekerasan mekanikal</>,
+    view: "Model satah gelongsor aloi tiga dimensi",
+    metals: {
+      pureIron: {
+        name: "Ferum tulen",
+        structureNote: <>Atom <InlineMath math="\mathrm{Fe}" /> seragam tersusun pada satah gelongsor licin.</>,
+        hardnessNote: <>Lapisan menggelongsor pada daya ricih rendah, menjadikan logam lembut.</>,
+      },
+      steel: {
+        name: "Keluli karbon",
+        structureNote: <>Atom karbon kecil mengisi ruang di antara lapisan ferum.</>,
+        hardnessNote: <>Satah ferum terganggu menahan gelongsoran dan meningkatkan kekuatan regangan.</>,
+      },
+      bronze: {
+        name: "Gangsa",
+        structureNote: <>Atom stanum lebih besar menggantikan atom kuprum dalam kekisi induk.</>,
+        hardnessNote: <>Lapisan terkunci menjadikan gangsa keras dan tahan haus.</>,
+      },
+      brass: {
+        name: "Loyang",
+        structureNote: <>Atom zink berjejari berbeza mengganggu baris atom kuprum.</>,
+        hardnessNote: <>Lebih keras daripada kuprum tulen sambil kekal mudah dimesin.</>,
+      },
+    },
+    parts: {
+      hostAtom: "Atom logam induk",
+      foreignAtom: "Atom aloi asing",
+      slipPlane: "Satah gelongsor atom",
+      shearArrow: "Arah daya ricih",
+    },
+  }}
+/>
+
+Penerangan lengkap tentang kekerasan aloi sentiasa menghubungkan tiga fakta: **atom berlainan saiz**, **susunan hablur terganggu**, dan **lapisan sukar menggelongsor**.
+
+## Aloi yang Biasa
+
+Aloi industri menala **kekuatan, jisim, dan ketahanan kakisan** melalui imbangan antara logam utama dengan unsur tambahan.
+
+<Chart
+  title={<>Komposisi Enam Aloi</>}
+  bars="apart"
+  categories={["Gangsa", "Loyang", "Keluli", "Keluli nirkarat", "Duralumin", "Piuter"]}
+  series={[
+    { label: "Logam utama (%)", mark: "bar", values: [90, 70, 99, 74, 93, 96] },
+    { label: "Unsur lain (%)", mark: "bar", values: [10, 30, 1, 26, 7, 4] },
+  ]}
+  valueLabel="Peratus jisim (%)"
+  valueRange={{ min: 0, max: 100 }}
+  description={
+    <>
+      Gangsa: <InlineMath math="90\%" /> kuprum dan <InlineMath math="10\%" />{" "}
+      stanum. Loyang: <InlineMath math="70\%" /> kuprum dan{" "}
+      <InlineMath math="30\%" /> zink. Keluli: <InlineMath math="99\%" /> ferum
+      dan <InlineMath math="1\%" /> karbon. Keluli nirkarat:{" "}
+      <InlineMath math="74\%" /> ferum, <InlineMath math="18\%" /> kromium dan{" "}
+      <InlineMath math="8\%" /> nikel. Duralumin: <InlineMath math="93\%" />{" "}
+      aluminium dengan kuprum, magnesium dan mangan. Piuter:{" "}
+      <InlineMath math="96\%" /> stanum dengan kuprum dan antimoni.
+    </>
+  }
+/>
+
+Padankan setiap aloi dengan sifat yang diperbaiki serta peranan industrinya:
+
+| Aloi | Sifat yang diperbaiki | Kegunaan |
+| :--- | :--- | :--- |
+| Gangsa | Keras, tahan kakisan, berkilat | Pingat, tugu |
+| Loyang | Keras, tidak berkarat | Alat muzik, kunci |
+| Keluli nirkarat | Bebas karat, kuat | Sudu, alat pembedahan |
+| Duralumin | Ringan dan kuat | Badan kapal terbang |
+| Piuter | Berkilat, tahan kakisan | Cenderamata |
+
+### Jisim Pingat Gangsa
+
+Pingat gangsa menunjukkan cara **komposisi peratus** bertukar menjadi jisim sebenar.
+
+Hitung jisim kuprum dan stanum dalam pingat gangsa berjisim <InlineMath math="500\text{ g}" />:
+
+<MathContainer>
+<BlockMath math="m(\mathrm{Cu}) = \frac{90}{100} \times 500 = 450\text{ g}" />
+<BlockMath math="m(\mathrm{Sn}) = \frac{10}{100} \times 500 = 50\text{ g}" />
+</MathContainer>
+
+Semak jumlahnya: <InlineMath math="450 + 50 = 500\text{ g}" />.
+
+Dua langkah yang sama berlaku bagi mana-mana aloi dalam jadual: darabkan jumlah jisim dengan setiap pecahan, kemudian semak bahawa **jumlah bahagiannya** sama dengan jisim keseluruhan.
+
+### Jisim Aluminium
+
+Rangka pesawat mengandungi <InlineMath math="2.0\text{ kg}" /> duralumin yang <InlineMath math="93\%" /> daripadanya aluminium. Darabkan jumlah jisim dengan **pecahan aluminium**:
+
+<BlockMath math="m(\mathrm{Al}) = \frac{93}{100} \times 2.0 = 1.86\text{ kg}" />
+
+Baki <InlineMath math="0.14\text{ kg}" /> (<InlineMath math="7\%" />) terdiri daripada kuprum, magnesium, dan mangan.
+
+## Keluli Nirkarat
+
+Keluli biasa cepat berkarat apabila ferum bertemu oksigen dan air. Dalam **keluli nirkarat**, kromium bertindak balas dengan udara membentuk filem nipis kromium(III) oksida yang melekat kuat lalu **melindungi ferum di bawahnya** daripada oksigen dan kelembapan. Pengaloian dengan itu menaik taraf ketahanan kakisan, ketumpatan, dan rupa di samping kekerasan mekanikal.
+
+Gred keluli nirkarat yang biasa mengandungi kira-kira <InlineMath math="18\%" /> kromium dan <InlineMath math="8\%" /> nikel mengikut jisim. Sudu <InlineMath math="250\text{ g}" /> daripada gred itu mengandungi:
+
+<BlockMath math="m(\mathrm{Cr}) = \frac{18}{100} \times 250 = 45\text{ g}, \qquad m(\mathrm{Ni}) = \frac{8}{100} \times 250 = 20\text{ g}" />
+
+Kromium yang diperlukan untuk lapisan oksida pelindung **kurang daripada satu perlima jisim sudu**, namun mampu mengekalkan baki besi berkilat selama bertahun-tahun.
+
+Nikel mengekalkan keluli supaya liat dan mudah dibentuk, perkara penting bagi sinki dan periuk yang ditekan daripada kepingan rata tanpa retak.

@@ -1,14 +1,45 @@
-# Put the zero error back first
+# Given
 
-A bathroom scale that shows <InlineMath math="-1\text{ kg}" /> with nobody on it weighs everyone <InlineMath math="1\text{ kg}" /> too light, so you add that kilogram back. The closed calipers show <InlineMath math="-0.02\text{ cm}" />, so every reading is <InlineMath math="0.02\text{ cm}" /> too small. **The coil is really <InlineMath math="2.86+0.02=2.88\text{ cm}" /> long**. The <InlineMath math="40" /> turns lie side by side, and each turn adds one wire's thickness, so the diameter is <InlineMath math="2.88/40=0.0720\text{ cm}" />, which is <InlineMath math="0.720\text{ mm}" />. Subtracting the <InlineMath math="0.02\text{ cm}" /> instead gives <InlineMath math="2.84\text{ cm}" /> and a wire of <InlineMath math="0.710\text{ mm}" />, too thin.
+A coil of **<InlineMath math="40" /> turns wound side by side** reads <InlineMath math="2.86\text{ cm}" /> on vernier calipers that read <InlineMath math="-0.02\text{ cm}" /> when closed. A <InlineMath math="2.00\text{ m}" /> length of the wire has a resistance of <InlineMath math="2.4\,\Omega" />. The **only uncertainty is the reading** of <InlineMath math="\pm0.01\text{ cm}" />, and <InlineMath math="\pi=3.14" />.
 
-# From resistance to resistivity
+# Asked
 
-Water flows more easily through a fat hose than a thin one, and what counts is the size of the hole. The wire's cross-section is a circle whose radius is half the diameter, <InlineMath math="0.360\text{ mm}" />. **Its area is <InlineMath math="A=\pi r^2=3.14\times(0.360\times10^{-3})^2=4.07\times10^{-7}\text{ m}^2" />**. Resistivity is the resistance the metal would have as a piece <InlineMath math="1\text{ m}" /> long with <InlineMath math="1\text{ m}^2" /> of cross-section, so <InlineMath math="\rho=RA/L=2.4\times4.07\times10^{-7}/2.00=4.9\times10^{-7}\,\Omega\text{ m}" />. Putting the diameter in place of the radius makes the area four times too big and gives <InlineMath math="2.0\times10^{-6}\,\Omega\text{ m}" />.
+The diameter of the wire, the resistivity of its metal, and the least number of turns that keeps the coil's share of the resistivity uncertainty within <InlineMath math="0.50\%" />.
 
-# More turns shrink the error
+# Solution
 
-To find the thickness of one sheet of paper you measure a thick stack, because the ruler's small error is then shared by many sheets. The coil works the same way. The <InlineMath math="\pm0.01\text{ cm}" /> is spread over <InlineMath math="N" /> turns, so the diameter is uncertain by <InlineMath math="0.01/(0.0720N)" /> of itself. **The diameter is squared in the area, so its percentage uncertainty counts twice in the resistivity**. With <InlineMath math="40" /> turns that is <InlineMath math="2\times0.01/2.88=0.69\%" />, more than allowed. Asking for <InlineMath math="2\times0.01/(0.0720N)\le0.0050" /> gives <InlineMath math="N\ge55.6" />. Turns come whole, and <InlineMath math="55" /> turns still give <InlineMath math="0.505\%" />, so the student needs <InlineMath math="56" />. Forgetting the factor of two halves the answer to <InlineMath math="28" /> turns.
+To find how thick one sheet of paper is, you measure a whole stack and divide, because the ruler's small slip is then **shared by many sheets**. Winding many turns of wire does the same job, as long as the reading is first corrected for the calipers' own error.
+
+> A negative zero error is added back to every reading, and a quantity that is squared in a formula counts its percentage uncertainty twice.
+
+## Correcting the zero error
+
+The closed calipers show <InlineMath math="-0.02\text{ cm}" />, so **every reading is <InlineMath math="0.02\text{ cm}" /> too small** and that amount goes back on. Each turn adds one wire thickness, so the corrected length divided by the turns is the diameter.
+
+<BlockMath math="\begin{aligned}
+L&=2.86-(-0.02)=2.88\text{ cm}\\
+d&=\frac{2.88}{40}=0.0720\text{ cm}=0.720\text{ mm}
+\end{aligned}" />
+
+## From resistance to resistivity
+
+The current flows through the **circular cross-section of radius <InlineMath math="0.360\text{ mm}" />**, half the diameter. Resistivity is the resistance scaled to a piece one metre long with one square metre of cross-section.
+
+<BlockMath math="\begin{aligned}
+A&=\pi r^2=3.14\times(3.60\times10^{-4})^2=4.07\times10^{-7}\text{ m}^2\\
+\rho&=\frac{RA}{L}=\frac{2.4\times4.07\times10^{-7}}{2.00}=4.9\times10^{-7}\,\Omega\text{ m}
+\end{aligned}" />
+
+## Enough turns for the limit
+
+The <InlineMath math="\pm0.01\text{ cm}" /> is spread over a coil <InlineMath math="0.0720N\text{ cm}" /> long. **The diameter is squared in the area**, so its fractional uncertainty is doubled in the resistivity.
+
+<BlockMath math="\begin{aligned}
+2\times\frac{0.01}{0.0720N}&\le0.0050\\
+N&\ge\frac{0.02}{0.0720\times0.0050}=55.6
+\end{aligned}" />
+
+The chart below plots that share against the number of turns. Look for the first coil whose curve drops under the flat limit line.
 
 <Chart
   title={<>Uncertainty in the resistivity against the number of turns</>}
@@ -21,8 +52,14 @@ To find the thickness of one sheet of paper you measure a thick stack, because t
   valueLabel="Uncertainty (%)"
 />
 
-<BlockMath math="\begin{aligned}
-L&=2.86-(-0.02)=2.88\text{ cm},\quad d=\frac{2.88}{40}=0.0720\text{ cm}\\
-\rho&=\frac{RA}{L}=\frac{2.4\times3.14\times(0.360\times10^{-3})^2}{2.00}=4.9\times10^{-7}\,\Omega\text{ m}\\
-2\times\frac{0.01}{0.0720N}&\le0.0050\ \Rightarrow\ N\ge55.6\ \Rightarrow\ N=56
-\end{aligned}" />
+The curve sits at <InlineMath math="0.69\%" /> for the student's <InlineMath math="40" /> turns, and <InlineMath math="55" /> turns still give <InlineMath math="0.505\%" />. Turns come whole, so **<InlineMath math="56" /> is the least number** that meets the limit.
+
+## Slips with the zero error and the squared radius
+
+- Answers with <InlineMath math="0.710\text{ mm}" /> **subtract the zero error**, which shrinks the coil to <InlineMath math="2.84\text{ cm}" /> and carries the thinner wire into <InlineMath math="4.7\times10^{-7}\,\Omega\text{ m}" /> and <InlineMath math="57" /> turns.
+- The value <InlineMath math="2.0\times10^{-6}\,\Omega\text{ m}" /> puts the diameter in place of the radius, which makes the area four times too big.
+- Only <InlineMath math="28" /> turns forgets that the diameter is squared, so the factor of two in the uncertainty is lost.
+
+# Answer
+
+The wire is **<InlineMath math="0.720\text{ mm}" /> thick, its metal has a resistivity of <InlineMath math="4.9\times10^{-7}\,\Omega\text{ m}" />, and the student needs at least <InlineMath math="56" /> turns**.

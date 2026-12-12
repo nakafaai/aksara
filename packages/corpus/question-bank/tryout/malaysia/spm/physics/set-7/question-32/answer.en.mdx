@@ -1,28 +1,37 @@
-# Why the liquid metal gets a push
+# Given
 
-Picture the liquid alloy as a crowd of tiny wires lying across the channel, wall to wall. Each one carries current, and a current in a magnetic field gets a sideways shove. Here the shove points along the channel, so **the field pushes the liquid forward**, with no moving parts at all.
+The alloy has a **density of <InlineMath math="850\text{ kg m}^{-3}" />**, and the channel is <InlineMath math="4.0\text{ cm}" /> wide and <InlineMath math="1.0\text{ cm}" /> high. Along <InlineMath math="10\text{ cm}" /> of it, a **vertical field of <InlineMath math="0.50\text{ T}" />** acts and a **current of <InlineMath math="500\text{ A}" /> crosses the liquid from wall to wall**. Take <InlineMath math="g=9.81\text{ m s}^{-2}" />.
 
-The current crosses the <InlineMath math="4.0\text{ cm}" /> width, so that width is the length of wire in the field, and the force is <InlineMath math="F=BIw" />.
+# Asked
 
-# A force spread over the channel's face
+The pressure difference the pump produces, the height of alloy it can support in a vertical pipe, and the current needed to support a <InlineMath math="4.5\text{ m}" /> column if the channel were <InlineMath math="2.0\text{ cm}" /> high.
 
-Pressure is a force shared out over an area. The push acts on the liquid that fills the channel's cross-section, the little rectangle you would see looking down the pipe, <InlineMath math="w\times h" />. Watch what happens: the width cancels, and **only the channel height is left** under the line.
+# Solution
+
+Picture the liquid alloy as a crowd of tiny wires lying across the channel from wall to wall. Each one carries current, and a current in a magnetic field **gets a sideways shove**. Here that shove points along the channel, so the liquid is pushed with no moving parts at all.
+
+> The length in <InlineMath math="F=BIL" /> is the distance the current travels through the field, here the width of the channel, not the length of the field region.
+
+## The pressure from the magnetic force
+
+The force acts on the liquid filling the channel, so it is shared over **the cross-section the liquid flows through**, width times height:
 
 <BlockMath math="\begin{aligned}
 F&=BIw=0.50\times500\times0.040=10\text{ N}\\
 \Delta p&=\frac{F}{wh}=\frac{BI}{h}=\frac{0.50\times500}{0.010}=2.5\times10^{4}\text{ Pa}
 \end{aligned}" />
 
-Two tempting areas give the wrong pressure. Dividing by the channel's floor, <InlineMath math="10\text{ cm}\times4.0\text{ cm}" />, gives <InlineMath math="2.5\text{ kPa}" />. Letting the current run up the <InlineMath math="1.0\text{ cm}" /> height instead of across the width gives <InlineMath math="6.3\text{ kPa}" />.
+The width cancels, so **only the height of the channel** is left under the line.
 
-# How tall a column that push can hold
+## The column the pump holds
 
-A column of liquid presses down with <InlineMath math="\rho g H" /> at its foot. The pump holds the column up as long as **its push matches that weight per area**.
+A column of alloy presses down with <InlineMath math="\rho gH" /> at its foot, so the pump holds it up while **its pressure difference matches that**:
 
-<BlockMath math="\begin{aligned}
-H&=\frac{\Delta p}{\rho g}=\frac{2.5\times10^{4}}{850\times9.81}=3.0\text{ m}\\
-I&=\frac{\rho g H h}{B}=\frac{850\times9.81\times4.5\times0.020}{0.50}=1.5\times10^{3}\text{ A}
-\end{aligned}" />
+<BlockMath math="H=\frac{\Delta p}{\rho g}=\frac{2.5\times10^{4}}{850\times9.81}=3.0\text{ m}" />
+
+## The current for the taller channel
+
+The chart below plots the column height against the current for both channel heights. Look at the current each channel needs for a <InlineMath math="4.5\text{ m}" /> column.
 
 <Chart
   title={<>Column held up against pump current</>}
@@ -35,4 +44,16 @@ I&=\frac{\rho g H h}{B}=\frac{850\times9.81\times4.5\times0.020}{0.50}=1.5\times
   valueLabel="Column height (m)"
 />
 
-In the taller channel the same force is spread over a face twice as big, so you need twice the current. Keeping the old <InlineMath math="750\text{ A}" /> forgets that the height of the channel sits in <InlineMath math="\Delta p=BI/h" />.
+In the taller channel the same force is spread over **a face twice as big**, so the current must double. Solve the pressure formula for the current:
+
+<BlockMath math="I=\frac{\rho gHh}{B}=\frac{850\times9.81\times4.5\times0.020}{0.50}=1.50\times10^{3}\text{ A}" />
+
+## Answers that use the wrong area or length
+
+- A pressure of <InlineMath math="2.5\text{ kPa}" />, with the <InlineMath math="0.30\text{ m}" /> and <InlineMath math="7500\text{ A}" /> that follow, divides by **the floor of the channel** instead of its cross-section.
+- A pressure of <InlineMath math="6.3\text{ kPa}" />, with the <InlineMath math="0.75\text{ m}" /> and <InlineMath math="3000\text{ A}" /> that follow, lets the current run up the height instead of across the width.
+- A current of <InlineMath math="750\text{ A}" /> keeps the old channel height, forgetting that <InlineMath math="h" /> sits in <InlineMath math="\Delta p=BI/h" />.
+
+# Answer
+
+The pump produces **<InlineMath math="25\text{ kPa}" />, enough to hold a <InlineMath math="3.0\text{ m}" /> column of alloy, and a channel <InlineMath math="2.0\text{ cm}" /> high needs <InlineMath math="1500\text{ A}" />** for a <InlineMath math="4.5\text{ m}" /> column.

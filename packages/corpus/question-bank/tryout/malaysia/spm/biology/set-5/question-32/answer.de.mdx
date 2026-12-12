@@ -1,6 +1,20 @@
-# Beide Gene getrennt behandeln und dann multiplizieren
+# Gegeben
 
-Die Gene liegen auf verschiedenen Chromosomen und werden daher **unabhängig** vererbt. Für jedes Merkmal wird die Wahrscheinlichkeit unter allen Kindern bestimmt, dann wird multipliziert.
+G6PD-Mangel wird durch ein rezessives Allel <InlineMath math="X^g" /> auf dem X-Chromosom verursacht, und **Thalassaemia major durch zwei Kopien eines rezessiven Allels <InlineMath math="t" /> auf einem Autosom**. Eine gesunde Frau hat den Genotyp <InlineMath math="X^GX^gTt" />, ihr gesunder Mann den Genotyp <InlineMath math="X^GYTt" />.
+
+# Gesucht
+
+Die Wahrscheinlichkeit, dass ihr nächstes Kind ein Sohn mit G6PD-Mangel ohne Thalassaemia major ist.
+
+# Lösung
+
+Wirft man gleichzeitig eine Münze und einen Würfel, **beeinflussen sich die Ergebnisse nicht**, also ist die Wahrscheinlichkeit für beides die eine mal die andere. Gene auf verschiedenen Chromosomen werden genauso unabhängig vererbt.
+
+> Bestimme die Wahrscheinlichkeit jedes Merkmals unter allen Kindern, nicht nur unter den Söhnen, und multipliziere dann beide Werte.
+
+## Die zwei Kreuzungen
+
+Die G6PD-Kreuzung enthält schon die Wahrscheinlichkeit für einen Sohn, und **die Thalassämie-Kreuzung ist eine gewöhnliche Kreuzung zweier Träger**:
 
 <MathContainer>
 <BlockMath math="X^GX^g\times X^GY:\quad X^GX^G,\ X^GX^g,\ X^GY,\ X^gY\ \Rightarrow\ P(\text{Sohn mit G6PD-Mangel})=\tfrac{1}{4}" />
@@ -8,21 +22,27 @@ Die Gene liegen auf verschiedenen Chromosomen und werden daher **unabhängig** v
 <BlockMath math="\tfrac{1}{4}\cdot\tfrac{3}{4}=\tfrac{3}{16}" />
 </MathContainer>
 
+Das Diagramm unten vergleicht die Wahrscheinlichkeit eines Sohnes nur mit G6PD-Mangel mit der eines Sohnes mit beiden Krankheiten. Vergleiche die beiden Balken.
+
 <Chart
   title={<>Wahrscheinlichkeit jedes Ergebnisses beim nächsten Kind</>}
   bars="apart"
-  categories={["Sohn nur mit G6PD-Mangel", "Sohn mit beiden Krankheiten", "Tochter mit G6PD-Mangel"]}
+  categories={["Sohn nur mit G6PD-Mangel", "Sohn mit beiden Krankheiten"]}
   series={[
-    { label: "Wahrscheinlichkeit", mark: "bar", values: [18.75, 6.25, 0] },
+    { label: "Wahrscheinlichkeit", mark: "bar", values: [18.75, 6.25] },
   ]}
   valueLabel="Wahrscheinlichkeit (%)"
-  description={<>Ein Sohn nur mit G6PD-Mangel hat eine Wahrscheinlichkeit von <InlineMath math="18{,}75\,\%" />, ein Sohn mit beiden Krankheiten <InlineMath math="6{,}25\,\%" />, eine Tochter mit G6PD-Mangel keine.</>}
+  description={<>Ein Sohn nur mit G6PD-Mangel hat eine Wahrscheinlichkeit von <InlineMath math="18{,}75\,\%" /> und ein Sohn mit beiden Krankheiten <InlineMath math="6{,}25\,\%" />.</>}
 />
 
-Gefragt ist nach dem **nächsten Kind**, das Sohn oder Tochter sein kann, die Wahrscheinlichkeit eines Sohnes mit G6PD-Mangel enthält also schon die <InlineMath math="\tfrac{1}{2}" /> für einen Sohn. Die Antwort ist <InlineMath math="\tfrac{3}{16}" />.
+**Drei Viertel der betroffenen Söhne entgehen der Thalassaemia major**, was drei Sechzehntel aller Kinder ergibt.
 
-# Warum die anderen Antworten falsch sind
+## Antworten mit dem falschen Bruch
 
 - <InlineMath math="\tfrac{3}{8}" /> setzt <InlineMath math="\tfrac{1}{2}" /> für G6PD-Mangel an, die Wahrscheinlichkeit **nur unter Söhnen**, nicht unter allen Kindern.
-- <InlineMath math="\tfrac{1}{16}" /> ist die Wahrscheinlichkeit eines Sohnes mit G6PD-Mangel, der **auch** Thalassämia major hat, <InlineMath math="\tfrac{1}{4}\cdot\tfrac{1}{4}" />.
-- <InlineMath math="\tfrac{1}{4}" /> ist die Wahrscheinlichkeit eines Sohnes mit G6PD-Mangel und **übergeht das Thalassämie-Gen** ganz.
+- <InlineMath math="\tfrac{1}{16}" /> ist die Wahrscheinlichkeit eines Sohnes mit G6PD-Mangel, der auch Thalassaemia major hat.
+- <InlineMath math="\tfrac{1}{4}" /> ist die Wahrscheinlichkeit eines Sohnes mit G6PD-Mangel und übergeht das Thalassämie-Gen ganz.
+
+# Antwort
+
+Die Wahrscheinlichkeit beträgt **<InlineMath math="\tfrac{3}{16}" />**.

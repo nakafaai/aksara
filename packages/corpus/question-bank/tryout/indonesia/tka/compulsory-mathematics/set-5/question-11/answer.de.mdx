@@ -1,12 +1,24 @@
-# Die Teile des Riemens
+# Gegeben
 
-Gesucht ist die Länge eines Riemens um drei Riemenscheiben. Der Riemen besteht aus **geraden Stücken**, die die Scheiben berühren, und **gebogenen Stücken**, die auf den Scheiben aufliegen. Berechne jedes Stück und addiere dann.
+Drei Riemenscheiben haben ihre Mittelpunkte auf einer Geraden. Die Scheiben <InlineMath math="P" /> und <InlineMath math="Q" /> haben den Radius <InlineMath math="8\text{ cm}" /> und einen Mittelpunktsabstand von <InlineMath math="20\text{ cm}" />, die Scheibe <InlineMath math="S" /> hat den Radius <InlineMath math="2\text{ cm}" />, und ihr Mittelpunkt liegt <InlineMath math="12\text{ cm}" /> vom Mittelpunkt von <InlineMath math="Q" /> entfernt. **Ein Riemen läuft außen um alle drei Scheiben und ist straff gespannt**, seine Dicke wird vernachlässigt.
+
+# Gesucht
+
+Die Länge des Riemens um die drei Scheiben.
+
+# Lösung
+
+> Eine Riemenlänge besteht immer aus geraden Stücken und den Bögen, auf denen der Riemen aufliegt. Sind zwei Scheiben verschieden groß, läuft das gerade Stück dazwischen schräg, und der Bogen auf jeder Scheibe ist kein Halbkreis mehr.
+
+Zerlege den Riemen in **gerade Stücke**, die die Scheiben berühren, und **gebogene Stücke**, die auf den Scheiben aufliegen. Die Neigung des Stücks zwischen <InlineMath math="Q" /> und <InlineMath math="S" /> bestimmt die Länge jedes Bogens.
+
+## Die Teile des Riemens
 
 Laut Abbildung gibt es vier gerade Stücke: zwei waagerechte von <InlineMath math="P" /> nach <InlineMath math="Q" /> und zwei schräge von <InlineMath math="Q" /> nach <InlineMath math="S" />. Gebogene Stücke liegen auf allen drei Scheiben.
 
-Die Scheiben <InlineMath math="P" /> und <InlineMath math="Q" /> sind gleich groß, ihre obere und untere Tangente verlaufen also parallel zur Mittelpunktslinie. Jedes waagerechte Stück ist so lang wie der Mittelpunktsabstand, <InlineMath math="20\text{ cm}" />.
+Die Scheiben <InlineMath math="P" /> und <InlineMath math="Q" /> sind gleich groß, ihre obere und untere Tangente verlaufen also parallel zur Mittelpunktslinie. **Jedes waagerechte Stück ist so lang wie der Mittelpunktsabstand, <InlineMath math="20\text{ cm}" />**.
 
-# Die schrägen geraden Stücke
+## Die schrägen geraden Stücke
 
 Ein Radius zum Berührpunkt steht immer senkrecht auf der Tangente, also sind der Radius <InlineMath math="8" /> bei <InlineMath math="Q" /> und der Radius <InlineMath math="2" /> bei <InlineMath math="S" /> parallel. Verschiebe die Tangente um <InlineMath math="2" /> zu den Mittelpunkten hin. Es entsteht ein rechtwinkliges Dreieck mit der Hypotenuse <InlineMath math="QS=12" /> und einer Kathete <InlineMath math="8-2=6" />:
 
@@ -17,9 +29,9 @@ Ein Radius zum Berührpunkt steht immer senkrecht auf der Tangente, also sind de
 
 Der Winkel <InlineMath math="\theta" /> ist **die Neigung dieses Stücks gegen die Mittelpunktslinie**. Er bestimmt, wie lang die Bögen auf <InlineMath math="Q" /> und <InlineMath math="S" /> sind.
 
-# Der Bogen auf jeder Scheibe
+## Der Bogen auf jeder Scheibe
 
-Bei <InlineMath math="Q" /> kommt der Riemen waagerecht an und läuft um <InlineMath math="30^\circ" /> geneigt weiter. Der Radius zum Berührpunkt dreht sich ebenfalls um <InlineMath math="30^\circ" />, der Riemen liegt also oben <InlineMath math="30^\circ" /> und unten <InlineMath math="30^\circ" /> auf. Bei <InlineMath math="S" /> liegt er auf der rechten Seite über <InlineMath math="180^\circ-2\cdot30^\circ=120^\circ" /> auf. Bei <InlineMath math="P" /> liegt er auf einem Halbkreis:
+Bei <InlineMath math="Q" /> kommt der Riemen waagerecht an und läuft um <InlineMath math="30^\circ" /> geneigt weiter. Der Radius zum Berührpunkt dreht sich ebenfalls um <InlineMath math="30^\circ" />, der Riemen liegt also oben <InlineMath math="30^\circ" /> und unten <InlineMath math="30^\circ" /> auf. Bei <InlineMath math="S" /> liegt er auf der rechten Seite über <InlineMath math="120^\circ" /> auf, das sind <InlineMath math="180^\circ" /> minus zweimal <InlineMath math="30^\circ" />. Bei <InlineMath math="P" /> liegt er auf einem Halbkreis:
 
 <BlockMath math="\begin{aligned}
 \text{Bogen auf }P&=\tfrac{180}{360}\cdot2\pi\cdot8=8\pi \\
@@ -73,9 +85,13 @@ Beginne mit der Figur der Aufgabe und ergänze ein Hilfsdreieck zwischen <Inline
   }}
 />
 
-Prüfe die Winkel: <InlineMath math="180^\circ+60^\circ+120^\circ=360^\circ" />. Der Riemen dreht sich **genau einmal ganz herum**, wie es bei einem geschlossenen Riemen sein muss.
+Prüfe die Winkel:
 
-# Der ganze Riemen
+<BlockMath math="180^\circ+60^\circ+120^\circ=360^\circ" />
+
+Der Riemen dreht sich **genau einmal ganz herum**, wie es bei einem geschlossenen Riemen sein muss.
+
+## Der ganze Riemen
 
 Addiere **die vier geraden Stücke und alle Bögen**:
 
@@ -84,11 +100,15 @@ L&=2\cdot20+2\cdot6\sqrt3+12\pi \\
 &=\left(40+12\sqrt3+12\pi\right)\text{ cm}
 \end{aligned}" />
 
-Der Riemen ist also <InlineMath math="\left(40+12\sqrt3+12\pi\right)\text{ cm}" /> lang.
+## Fallen bei Bögen auf verschieden großen Scheiben
 
-# Warum die anderen Antworten falsch sind
+Jede andere Antwort **rechnet das schräge Stück oder die Größe eines Bogens falsch**.
 
 - <InlineMath math="40+12\sqrt3+10\pi" /> setzt Halbkreise auf <InlineMath math="P" /> und <InlineMath math="S" /> und **lässt den Bogen auf <InlineMath math="Q" /> weg**. Weil die Stücke schräg sind, liegt der Riemen auch auf <InlineMath math="Q" /> auf, und der Bogen auf <InlineMath math="S" /> ist kleiner als ein Halbkreis.
 - <InlineMath math="64+10\pi" /> nimmt die Formel für zwei gleiche Scheiben: gerade Stücke gleich den Mittelpunktsabständen, <InlineMath math="2(20+12)" />, plus Halbkreise an beiden Enden. Für verschieden große Scheiben gilt diese Formel nicht.
 - <InlineMath math="64+12\pi" /> hat die Bögen richtig, nimmt aber <InlineMath math="12" /> als Länge des schrägen Stücks. Es ist <InlineMath math="6\sqrt3" /> lang, also kürzer als der Mittelpunktsabstand.
 - <InlineMath math="40+12\sqrt3+14\pi" /> nimmt eine Neigung von <InlineMath math="60^\circ" />, etwa aus <InlineMath math="\cos\theta=\frac12" />. Die Seite <InlineMath math="6" /> liegt dem Neigungswinkel gegenüber, richtig ist also <InlineMath math="\sin\theta=\frac12" />.
+
+# Antwort
+
+**Der Riemen ist <InlineMath math="\left(40+12\sqrt3+12\pi\right)\text{ cm}" /> lang**, zusammengesetzt aus vier geraden Stücken mit zusammen <InlineMath math="40+12\sqrt3" /> und Bögen mit zusammen <InlineMath math="12\pi" />.

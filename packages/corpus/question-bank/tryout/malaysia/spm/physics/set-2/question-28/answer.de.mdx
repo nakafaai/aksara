@@ -1,17 +1,37 @@
-# <InlineMath math="R" /> für normale Helligkeit bestimmen
+# Gegeben
 
-Jede Lampe zieht <InlineMath math="3{,}0/6{,}0=0{,}50\text{ A}" /> und hat den Widerstand <InlineMath math="6{,}0^2/3{,}0=12\,\Omega" />. Das Paar zieht <InlineMath math="1{,}0\text{ A}" /> bei <InlineMath math="6{,}0\text{ V}" />, und **der Innenwiderstand nimmt seinen Anteil an den übrigen <InlineMath math="6{,}0\text{ V}" />**.
+Zwei gleiche Lampen, **jede mit den Nennwerten <InlineMath math="6{,}0\text{ V}" /> und <InlineMath math="3{,}0\text{ W}" />**, sind parallel geschaltet, und das Paar liegt in Reihe mit einem Widerstand <InlineMath math="R" /> an einer Batterie mit der Quellenspannung <InlineMath math="12\text{ V}" /> und **dem Innenwiderstand <InlineMath math="1{,}0\,\Omega" />**. Beide Lampen leuchten normal, und ihr Widerstand bleibt konstant. Dann reißt ein Glühfaden.
 
-<BlockMath math="12-6{,}0=1{,}0\times(R+1{,}0)\ \Rightarrow\ R=5{,}0\,\Omega" />
+# Gesucht
 
-# Nur noch eine Lampe
+Der Wert von <InlineMath math="R" /> und die Leistung der verbleibenden Lampe, nachdem der andere Glühfaden gerissen ist.
 
-**Die verbleibende Lampe liegt jetzt allein in Reihe mit <InlineMath math="R" /> und dem Innenwiderstand**. Der Gesamtwiderstand steigt, doch die Lampe erhält jetzt den ganzen Strom statt der Hälfte.
+# Lösung
+
+Stell dir zwei Gartenschläuche vor, die über ein enges Rohr an einem Wasserhahn hängen. Drehst du einen Schlauch zu, **muss das enge Rohr nicht mehr den doppelten Durchfluss tragen**, es geht unterwegs weniger Druck verloren, und der andere Schlauch spritzt stärker. Der Widerstand und der Innenwiderstand der Batterie spielen hier das enge Rohr.
+
+> Die Nennwerte einer Lampe gelten nur bei ihrer Nennspannung. Ändert sich der Stromkreis, behalt den Widerstand der Lampe und berechne den neuen Strom aus der Quellenspannung.
+
+## R für normale Helligkeit wählen
+
+Normale Helligkeit heißt, jede Lampe läuft mit ihren Nennwerten. Bestimm **Strom und Widerstand einer Lampe**, dann teilen sich der Widerstand und der Innenwiderstand die übrigen <InlineMath math="6{,}0\text{ V}" />:
 
 <BlockMath math="\begin{aligned}
-I&=\frac{12}{12+5{,}0+1{,}0}=0{,}667\text{ A}\\
-P&=0{,}667^2\times12=5{,}3\text{ W}
+I_L&=\frac{P}{V}=\frac{3{,}0}{6{,}0}=0{,}50\text{ A},\qquad R_L=\frac{V^2}{P}=\frac{6{,}0^2}{3{,}0}=12\,\Omega\\
+E&=V+I(R+r)\ \Rightarrow\ 12=6{,}0+1{,}0(R+1{,}0)\\
+R&=5{,}0\,\Omega
 \end{aligned}" />
+
+## Die Lampe allein im Kreis
+
+Mit gerissenem Glühfaden **liegt die verbleibende Lampe von <InlineMath math="12\,\Omega" /> allein in Reihe** mit <InlineMath math="R" /> und dem Innenwiderstand. Der Gesamtwiderstand steigt, doch diese Lampe führt jetzt den ganzen Strom statt der Hälfte:
+
+<BlockMath math="\begin{aligned}
+I&=\frac{E}{R_L+R+r}=\frac{12}{12+5{,}0+1{,}0}=0{,}6667\text{ A}\\
+P&=I^2R_L=(0{,}6667)^2\times12=5{,}33\text{ W}\approx5{,}3\text{ W}
+\end{aligned}" />
+
+Das Diagramm unten zeigt die Leistung einer Lampe vor und nach dem Ausfall. Vergleich den zweiten Balken mit der Nennleistung von <InlineMath math="3{,}0\text{ W}" />.
 
 <Chart
   title={<>Leistung einer Lampe vorher und nachher</>}
@@ -24,8 +44,14 @@ P&=0{,}667^2\times12=5{,}3\text{ W}
   valueLabel="Leistung (W)"
 />
 
-# Warum die anderen Antworten falsch sind
+Die verbleibende Lampe setzt jetzt etwa <InlineMath math="5{,}3\text{ W}" /> um, **fast das Doppelte ihrer Nennleistung**, und leuchtet viel heller als normal. Ihre Spannung steigt von <InlineMath math="6{,}0\text{ V}" /> auf <InlineMath math="8{,}0\text{ V}" />, weil der Widerstand und der Innenwiderstand jetzt nur noch <InlineMath math="4{,}0\text{ V}" /> abnehmen.
 
-- <InlineMath math="3{,}0\text{ W}" /> **nimmt an, die verbleibende Lampe leuchte unverändert weiter**.
-- <InlineMath math="6{,}0\,\Omega" /> vergisst den Innenwiderstand, und die <InlineMath math="4{,}8\text{ W}" /> tragen diesen Fehler weiter.
-- <InlineMath math="4{,}0\,\Omega" /> zählt den Innenwiderstand doppelt.
+## Fehler bei Widerstand und Leistung
+
+- <InlineMath math="5{,}0\,\Omega" /> mit <InlineMath math="3{,}0\text{ W}" /> **nimmt an, die verbleibende Lampe leuchte unverändert**, obwohl ihre Spannung auf <InlineMath math="8{,}0\text{ V}" /> steigt.
+- <InlineMath math="6{,}0\,\Omega" /> mit <InlineMath math="4{,}8\text{ W}" /> vergisst beim Bemessen von <InlineMath math="R" /> den Innenwiderstand, und die Leistung trägt diesen Fehler weiter.
+- <InlineMath math="4{,}0\,\Omega" /> mit <InlineMath math="6{,}0\text{ W}" /> zählt den Innenwiderstand doppelt.
+
+# Antwort
+
+Der Widerstand beträgt **<InlineMath math="R=5{,}0\,\Omega" />**, und nach dem Reißen des Glühfadens setzt die verbleibende Lampe **<InlineMath math="5{,}3\text{ W}" />** um.

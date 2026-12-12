@@ -1,12 +1,32 @@
-# Jeden Patienten daran messen, was der Regelkreis tun sollte
+# Gegeben
 
-In einem gesunden Regelkreis **drückt viel Thyroxin das TSH nach unten**, und wenig Thyroxin lässt es steigen. Ein Ergebnis, das diese Regel bricht, zeigt, wo die Störung liegt, und die Größe der Drüse zeigt, ob TSH sie angetrieben hat.
+Bei fünf Patienten P bis T werden TSH, Thyroxin und die Größe der Schilddrüse bestimmt. **Normales TSH liegt bei <InlineMath math="0{,}5" /> bis <InlineMath math="5{,}0\text{ mU/L}" />**, normales Thyroxin bei <InlineMath math="60" /> bis <InlineMath math="150\text{ nmol/L}" />.
+
+# Gesucht
+
+Der Patient, der am wahrscheinlichsten einen Hypophysentumor hat, der zu viel TSH ausschüttet, und der Patient, der am wahrscheinlichsten zu viele Thyroxintabletten nimmt.
+
+# Lösung
+
+Ein Thermostat schaltet die Heizung ab, sobald der Raum warm ist. **Läuft die Heizung in einem heißen Raum weiter, liegt der Fehler am Thermostat**. Die Hypophyse ist der Thermostat für Thyroxin, die Schilddrüse die Heizung.
+
+> Hohes Thyroxin sollte TSH senken, also zeigt ein Wert, der diese Regel bricht, wo der Fehler liegt, und die Größe der Drüse zeigt, ob TSH sie angetrieben hat.
+
+## Der Regelkreis
+
+Das Flussdiagramm unten zeigt, wie TSH und Thyroxin einander steuern. Folge den Pfeilen ab der Hypophyse.
 
 <Mermaid
   title={<>Rückkopplung bei Thyroxin</>}
   description={<>Die Hypophyse schüttet TSH aus, das die Schilddrüse wachsen und aus Iod Thyroxin bilden lässt. Thyroxin im Blut, aus der Drüse oder aus Tabletten, bremst die TSH-Ausschüttung.</>}
   chart={"flowchart LR\n  PI[Hypophyse] -- TSH --> TH[Schilddrüse]\n  I[Iod aus der Nahrung] --> TH\n  TB[Thyroxintabletten] --> BL[Thyroxin im Blut]\n  TH -- Thyroxin --> BL\n  BL -. viel Thyroxin bremst TSH .-> PI"}
 />
+
+**Thyroxin aus Tabletten gelangt ins Blut, ohne die Schilddrüse zu durchlaufen**.
+
+## Jeden Patienten prüfen
+
+Die Tabelle unten vergleicht **jeden Befund mit dem, was der Regelkreis tun sollte**. Lies sie Zeile für Zeile.
 
 | Patient | Thyroxin | TSH | Passt zum Regelkreis? | Wahrscheinlichste Ursache |
 | --- | --- | --- | --- | --- |
@@ -16,14 +36,16 @@ In einem gesunden Regelkreis **drückt viel Thyroxin das TSH nach unten**, und w
 | S | hoch | niedrig | ja | Schilddrüse von sich aus überaktiv |
 | T | hoch | hoch | nein | Hypophyse schüttet trotz viel Thyroxin weiter TSH aus |
 
-- T: Thyroxin ist hoch, TSH müsste also unterdrückt sein, liegt aber bei <InlineMath math="12" />. Die Hypophyse ignoriert die Rückkopplung und reizt die Schilddrüse weiter, die anschwillt. Das passt zu einem **TSH bildenden Tumor**.
-- R: Thyroxin ist hoch und TSH unterdrückt, aber die Drüse ist **klein**. Mit wenig TSH wird die Drüse weder angeregt noch bildet sie das Thyroxin, es muss also aus Tabletten stammen.
-- S hat dieselben Blutwerte wie R, aber eine geschwollene Drüse, ihre eigene Drüse ist also überaktiv.
+- T hat hohes Thyroxin und trotzdem ein TSH von <InlineMath math="12" />, also **übergeht die Hypophyse die Rückmeldung** und treibt eine geschwollene Drüse weiter an, passend zu einem TSH-bildenden Tumor.
+- R hat hohes Thyroxin, unterdrücktes TSH und eine kleine Drüse, also stammt sein Thyroxin nicht aus der eigenen, nicht angeregten Drüse, sondern aus Tabletten.
+- S hat dieselben Blutwerte wie R, aber eine geschwollene Drüse, also arbeitet seine eigene Drüse zu stark.
 
-Patient T hat also am wahrscheinlichsten den Hypophysentumor, und Patient R nimmt am wahrscheinlichsten zu viele Thyroxintabletten.
+## Antworten mit Fehlern
 
-# Warum die anderen Antworten falsch sind
+- P und S deutet das hohe TSH von P als Fehler der Hypophyse, doch **hohes TSH bei niedrigem Thyroxin ist der Regelkreis im Normalbetrieb**.
+- T und S wählt die geschwollene Drüse für die Tabletten, obwohl eine Drüse ohne TSH-Reiz nicht anschwillt.
+- P und R hält die normale Reaktion der Hypophyse von P für einen Tumor.
 
-- P und S hält das hohe TSH von P für eine Störung der Hypophyse, **doch hohes TSH bei wenig Thyroxin ist der normal arbeitende Regelkreis**, und die geschwollene Drüse von S bildet ihr Thyroxin selbst.
-- T und S wählt die geschwollene Drüse für die Tabletten, **doch eine Drüse, die TSH nicht anregt, schwillt nicht an**.
-- P und R hält die normale Antwort der Hypophyse von P für einen Tumor.
+# Antwort
+
+**Patient T hat am wahrscheinlichsten den Hypophysentumor, und Patient R nimmt am wahrscheinlichsten zu viele Thyroxintabletten**.

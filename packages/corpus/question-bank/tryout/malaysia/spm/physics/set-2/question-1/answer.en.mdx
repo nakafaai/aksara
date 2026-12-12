@@ -1,11 +1,40 @@
-# Read the whole spring, then halve it
+# Given
 
-The gradient is <InlineMath math="4\pi^2/k" /> and the intercept divided by the gradient is <InlineMath math="m_s/3" />. **Cutting the spring in half changes two things**: each half stretches half as much under the same force, so its spring constant doubles, and it has half the mass.
+A load of mass <InlineMath math="m" /> oscillates on a uniform spring that has **a mass <InlineMath math="m_s" /> of its own**, and its period <InlineMath math="T" /> follows this relation.
+
+<BlockMath math="T^2=\frac{4\pi^2}{k}\left(m+\frac{m_s}{3}\right)" />
+
+The graph of <InlineMath math="T^2" /> against <InlineMath math="m" /> has **a gradient of <InlineMath math="0.16\text{ s}^2\text{ kg}^{-1}" /> and an intercept of <InlineMath math="0.008\text{ s}^2" />**. The spring is then **cut into two equal halves**, and one half is used on its own.
+
+# Asked
+
+The load on the half spring that gives a period of <InlineMath math="0.40\text{ s}" />.
+
+# Solution
+
+Pull a long spring and a short piece of the same spring with the same hand force. The short piece stretches only half as far, so it feels **twice as stiff**, and it drags along only half as many coils with the load.
+
+> The gradient of a <InlineMath math="T^2" /> against <InlineMath math="m" /> line gives <InlineMath math="4\pi^2/k" />, and the intercept divided by the gradient gives the spring's own mass term <InlineMath math="m_s/3" />.
+
+## Reading the whole spring
+
+Match the straight line to the relation. The gradient is the factor in front of the bracket, and **the intercept is that gradient times <InlineMath math="m_s/3" />**, so dividing the two isolates the mass term.
 
 <BlockMath math="\begin{aligned}
-\frac{m_s}{3}&=\frac{0.008}{0.16}=0.050\text{ kg}\\
-\text{half spring: gradient}&=\frac{0.16}{2}=0.08,\quad \frac{m_s}{3}\to0.025\text{ kg}
+\frac{4\pi^2}{k}&=0.16\text{ s}^2\text{ kg}^{-1}\\
+\frac{m_s}{3}&=\frac{0.008}{0.16}=0.050\text{ kg}
 \end{aligned}" />
+
+## Halving the spring
+
+Each half stretches half as far under the same force, so **its spring constant doubles** and the gradient halves. Each half also has half the mass, so its mass term halves as well.
+
+<BlockMath math="\begin{aligned}
+\frac{4\pi^2}{2k}&=\frac{0.16}{2}=0.080\text{ s}^2\text{ kg}^{-1}\\
+\frac{m_s}{6}&=\frac{0.050}{2}=0.025\text{ kg}
+\end{aligned}" />
+
+The graph below draws both lines. Follow the level <InlineMath math="T^2=0.16\text{ s}^2" /> to the right until it meets the flatter half-spring line.
 
 <MathVisual
   title={<>The whole spring and the half spring</>}
@@ -35,10 +64,24 @@ The gradient is <InlineMath math="4\pi^2/k" /> and the intercept divided by the 
   }}
 />
 
-<BlockMath math="0.40^2=0.08\,(m+0.025)\ \Rightarrow\ m=2.000-0.025=1.98\text{ kg}" />
+The half-spring line rises half as steeply and starts at only <InlineMath math="0.002\text{ s}^2" />. It reaches the level at **a load close to <InlineMath math="2\text{ kg}" />**, while the whole spring would reach it at only <InlineMath math="0.95\text{ kg}" />.
 
-# Why the other options are wrong
+## Solving for the load
 
-- <InlineMath math="1.95\text{ kg}" /> **doubles <InlineMath math="k" /> but keeps the whole spring's mass term of <InlineMath math="0.050\text{ kg}" />**.
-- <InlineMath math="0.98\text{ kg}" /> halves the mass but keeps the old spring constant.
+Square the period, put it into the half-spring relation, and **subtract the half spring's own mass term** at the end.
+
+<BlockMath math="\begin{aligned}
+0.40^2&=0.080\,(m+0.025)\\
+m+0.025&=\frac{0.16}{0.080}=2.000\text{ kg}\\
+m&=2.000-0.025=1.975\approx1.98\text{ kg}
+\end{aligned}" />
+
+## Mistakes in handling the cut spring
+
+- <InlineMath math="1.95\text{ kg}" /> doubles <InlineMath math="k" /> but keeps the whole spring's mass term of <InlineMath math="0.050\text{ kg}" />, **forgetting that a half carries half the coils**.
+- <InlineMath math="0.98\text{ kg}" /> halves the mass term but keeps the old gradient, as if cutting a spring left its stiffness unchanged.
 - <InlineMath math="0.95\text{ kg}" /> uses the whole spring as if it had never been cut.
+
+# Answer
+
+The half spring oscillates with a period of <InlineMath math="0.40\text{ s}" /> when it carries **a load of <InlineMath math="1.98\text{ kg}" />**.

@@ -1,0 +1,79 @@
+export const metadata = {
+  title: "Impulse and Impulsive Force",
+  description:
+    "Link impulse to the change in momentum, estimate impulsive forces in kicks and falls, and see how airbags and soft landings reduce peak force.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Force and Motion I",
+};
+
+## Force Changes Momentum
+
+The second law can be written in terms of momentum. Acceleration is the change in velocity divided by the time taken, so a constant force <InlineMath math="F" /> acting for a time <InlineMath math="t" /> changes the velocity of a mass <InlineMath math="m" /> from <InlineMath math="u" /> to <InlineMath math="v" />:
+
+<BlockMath math="F = \frac{mv - mu}{t} \qquad \Longrightarrow \qquad Ft = mv - mu" />
+
+The product <InlineMath math="Ft" /> is the **impulse**. It equals the **change in momentum** of the body, and its unit, the newton second, is the same as <InlineMath math="\text{kg m s}^{-1}" />. Like momentum, impulse is a vector that points along the force.
+
+Impulse also equals the **area under a graph** of force against time. For a constant force that area is a rectangle. For a force that rises and falls, as when a foot strikes a ball, the area follows the shape of the force curve.
+
+## Impulsive Forces
+
+An **impulsive force** is a large force that acts for a very short time, as in a kick, a hammer blow or a collision. You can estimate its average size from the change in momentum. Kicking a <InlineMath math="0.45\text{ kg}" /> ball from rest to <InlineMath math="30\text{ m s}^{-1}" /> with a contact time of <InlineMath math="0.015\text{ s}" /> gives:
+
+<BlockMath math="F = \frac{0.45 \times 30 - 0}{0.015} = 900\text{ N}" />
+
+That force is about the weight of a <InlineMath math="90\text{ kg}" /> person, yet it lasts only fifteen thousandths of a second. Players **follow through** with the kick to keep the foot in contact longer, which increases the impulse and sends the ball off faster.
+
+## Stretching the Impact Time
+
+For a fixed change in momentum, the impulse is fixed too. A longer contact time therefore means a **smaller average force**. In the graph below the area under each force curve stays at <InlineMath math="2\text{ N s}" /> while you stretch the contact time.
+
+<MathVisual
+  title={<>The Same Impulse with Different Impact Times</>}
+  description={
+    <>
+      Force curve <InlineMath math="F = \dfrac{\pi}{c}\sin\!\left(\dfrac{\pi t}{c}\right)" />{" "}
+      over contact time <InlineMath math="c" /> seconds with fixed area{" "}
+      <InlineMath math="2\text{ N s}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -0.7, max: 3.9 }, y: { min: 0, max: 6.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "c", min: 0.5, max: 3, value: 1, step: 0.1, label: "c" },
+    ],
+    objects: [
+      { id: "force", kind: "parametric", appearance: "primary", x: "c t", y: "(pi/c) sin(pi t)", parameter: { min: 0, max: 1 } },
+    ],
+    readouts: [
+      { key: "peak", formula: "pi/c" },
+      { key: "impulse", formula: "2" },
+    ],
+  }}
+  labels={{
+    c: <>Impact time <InlineMath math="c" /></>,
+    peak: <>Maximum force in N</>,
+    impulse: <>Impulse in N s</>,
+  }}
+/>
+
+Doubling the contact time halves the **peak force**, while the area under the curve does not move. This trade between force and time explains almost every safety device that protects people in collisions.
+
+> When the change in momentum cannot be avoided, make it last longer. The same impulse spread over more time arrives as a gentler force.
+
+## Designing for Safety
+
+Engineers rarely reduce the momentum change itself, because a crashing car must stop anyway. Instead they **lengthen the stopping time** with parts that crumple, stretch or compress, so the people inside feel a smaller force.
+
+### Airbags and Crumpling
+
+The front and rear of a car are built to **crumple** in a crash, which stretches the collision time from a few hundredths to about a tenth of a second. An airbag and a slightly stretchy seat belt then extend the time over which the passenger stops, so the force on the chest and head drops.
+
+### Landing and Catching
+
+A gymnast bends the knees on landing, and a cricket player pulls the hands back while catching. Both moves **extend the contact time**. Thick mats, padded helmets and running shoes with soft soles work the same way. On roads, water filled barrels and flexible crash barriers on bends also slow vehicles down gradually.
+
+A quick self check shows the size of the effect. A <InlineMath math="0.060\text{ kg}" /> egg hitting the ground at <InlineMath math="5.0\text{ m s}^{-1}" /> feels about <InlineMath math="150\text{ N}" /> on a hard floor that stops it in <InlineMath math="0.002\text{ s}" />, but only <InlineMath math="3.0\text{ N}" /> on a cushion that takes <InlineMath math="0.10\text{ s}" />.

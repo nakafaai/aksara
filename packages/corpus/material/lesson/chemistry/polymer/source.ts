@@ -11,7 +11,7 @@ const lesson: LessonModule = {
     de: "polymere",
     ms: "polimer",
   },
-  sections: ["polymerisation"],
+  sections: ["addition", "condensation", "rubber", "plastics"],
   slug: "polymer",
   translations: {
     en: {

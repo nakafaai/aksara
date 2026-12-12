@@ -1,0 +1,114 @@
+export const metadata = {
+  title: "The Photoelectric Effect",
+  description:
+    "Explain threshold frequency and intensity in photoelectric emission, apply the Einstein equation with work function, and find stopping potential.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Quantum Physics",
+};
+
+## Light Frees Electrons
+
+When suitable light falls on a clean metal plate inside an evacuated tube, electrons escape from the surface. This is the **photoelectric effect**, and the escaping electrons are called **photoelectrons**. A small current then flows across the tube to a collecting electrode. Heinrich Hertz first noticed the effect in <InlineMath math="1887" />, when ultraviolet light helped sparks jump across a gap.
+
+## Puzzles for Wave Theory
+
+If light were only a wave, brighter light of any colour should eventually give the electrons enough energy to escape. Experiments showed **three results** that the wave model could not explain. Each of them points to light arriving in separate packets rather than as a smooth wave.
+
+### Threshold Frequency
+
+Each metal has a **threshold frequency** <InlineMath math="f_0" />. Below it, no electrons escape, however bright the light. Bright red light releases no electrons from zinc, while dim ultraviolet light releases them immediately.
+
+### Intensity and Speed
+
+Above the threshold, brighter light releases **more electrons**, but not faster ones. The maximum kinetic energy of the electrons depends only on the frequency. Emission also starts at once, with no delay for energy to build up.
+
+> Frequency sets the energy of each photon, while intensity only sets how many photons arrive each second.
+
+Test this rule below. Shift the wavelength across the threshold of the metal, then change the intensity.
+
+<PhotoelectricLab
+  title={<>Photoelectric Emission from a Metal Plate</>}
+  description={
+    <>
+      Light illuminates a sodium-like plate with work function{" "}
+      <InlineMath math="2.3\text{ eV}" />. Compare violet{" "}
+      <InlineMath math="400\text{ nm}" /> light against orange{" "}
+      <InlineMath math="600\text{ nm}" /> light at different intensities.
+    </>
+  }
+  labels={{
+    energy: <>Photon energy</>,
+    intensity: <>Light intensity</>,
+    intensityName: "Intensity",
+    kinetic: <>Maximum kinetic energy</>,
+    none: <>No electrons emitted</>,
+    viewLabel: "Evacuated photocell showing light hitting a metal cathode and ejecting photoelectrons",
+    wavelength: <>Wavelength</>,
+    wavelengthName: "Wavelength",
+  }}
+  charge={1.6e-19}
+  lightSpeed={3e8}
+  planck={6.63e-34}
+  wavelength={400}
+  workFunction={2.3}
+/>
+
+At <InlineMath math="400\text{ nm}" />, each photon carries <InlineMath math="3.1\text{ eV}" />, more than the <InlineMath math="2.3\text{ eV}" /> needed. At <InlineMath math="600\text{ nm}" />, each photon carries only <InlineMath math="2.1\text{ eV}" />, so **no electron escapes** however bright the light.
+
+## The Einstein Equation
+
+Einstein explained the effect with energy conservation for **one photon** absorbed by **one electron**. Part of the photon energy pays the **work function** <InlineMath math="W" />, the minimum energy needed to leave the metal. The rest becomes the maximum kinetic energy of the electron. Einstein received the Nobel Prize in <InlineMath math="1921" /> for this explanation:
+
+<BlockMath math="hf = W + K_{\text{max}}" />
+
+At the threshold the kinetic energy is zero, so <InlineMath math="W = hf_0" />. Change the frequency and the work function below to see the straight line that crosses the axis at <InlineMath math="f_0" />.
+
+<MathVisual
+  title={<>Photoelectron Kinetic Energy against Frequency</>}
+  description={
+    <>
+      Maximum kinetic energy in <InlineMath math="\text{eV}" /> against light
+      frequency in units of <InlineMath math="10^{14}\text{ Hz}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 16 }, y: { min: -5, max: 5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "f", min: 0, max: 16, value: 7.5, step: 0.1, label: "f" },
+      { name: "w", min: 1.5, max: 5, value: 2.28, step: 0.01, label: "w" },
+    ],
+    objects: [
+      { id: "line", kind: "function", appearance: "primary", formula: "0.414x - w", domain: { min: 0, max: 16 } },
+      { id: "now", kind: "marker", x: "f", y: "0.414f - w", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "kinetic", formula: "0.414f - w" },
+      { key: "threshold", formula: "w/0.414" },
+    ],
+  }}
+  labels={{
+    f: <>Frequency <InlineMath math="f" /> (<InlineMath math="10^{14}\text{ Hz}" />)</>,
+    w: <>Work function <InlineMath math="W" /> (<InlineMath math="\text{eV}" />)</>,
+    kinetic: <>Kinetic energy (<InlineMath math="\text{eV}" />)</>,
+    threshold: <>Threshold (<InlineMath math="10^{14}\text{ Hz}" />)</>,
+  }}
+/>
+
+The **gradient of the line** is the Planck constant for every metal, while the intercept depends on the metal. Above the threshold, doubling the intensity doubles the current, but <InlineMath math="K_{\text{max}}" /> stays the same.
+
+## Stopping Potential
+
+The kinetic energy of the fastest photoelectrons can be measured with a reverse voltage. The voltage that just stops them is the **stopping potential** <InlineMath math="V_s" />:
+
+<BlockMath math="eV_s = K_{\text{max}}" />
+
+For <InlineMath math="400\text{ nm}" /> light on a metal with a <InlineMath math="2.3\text{ eV}" /> work function, the electrons leave with up to <InlineMath math="0.8\text{ eV}" />, so a reverse voltage of <InlineMath math="0.8\text{ V}" /> stops the current. Plotting the stopping potential against frequency for several colours gives a line with gradient <InlineMath math="h/e" />, a classic way to measure the Planck constant.
+
+## Photoelectric Devices
+
+The effect is used wherever light must become an electric signal. **Solar cells** turn sunlight into current, camera sensors record images pixel by pixel, and light sensors switch on street lamps at dusk or open automatic doors. Photomultiplier tubes detect single photons in medical scanners and particle physics experiments.
+
+In a solar cell, each photon must carry more energy than a gap in the semiconductor. Photons below that energy pass their energy on only as heat, which is one reason why solar cells convert just part of the sunlight into electricity.

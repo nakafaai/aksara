@@ -1,6 +1,20 @@
-# Find the wavelength, then shrink it to the size of the detail
+# Given
 
-In tissue <InlineMath math="\lambda = v \div f = 1540 \div 2.0 \times 10^6 = 7.7 \times 10^{-4}" /> m, or <InlineMath math="0.77" /> mm, too coarse for a <InlineMath math="0.30" /> mm structure.
+An ultrasound scanner sends <InlineMath math="2.0\text{ MHz}" /> pulses into body tissue, where sound travels at <InlineMath math="1540\text{ m s}^{-1}" />. **A scan shows detail only down to about one wavelength**, and the doctor needs to see a structure <InlineMath math="0.30\text{ mm}" /> across, <InlineMath math="3.0\text{ cm}" /> deep. At <InlineMath math="2.0\text{ MHz}" /> the intensity halves every <InlineMath math="2.0\text{ cm}" />, and that halving distance is inversely proportional to the frequency.
+
+# Asked
+
+The wavelength now, the frequency the doctor needs, and the fraction of the intensity sent in at that frequency that comes back from the structure.
+
+# Solution
+
+Think of feeling a coin through a thick glove. **A coarse probe cannot pick out fine detail**, so you need a finer one, but a finer probe also wears out faster. Ultrasound trades sharper detail for a weaker echo in the same way.
+
+> A shorter wavelength shows finer detail, but the higher frequency it needs is absorbed faster, on the way in and on the way back.
+
+## The wavelength and the frequency needed
+
+At a fixed speed, **a shorter wavelength needs a higher frequency**. The flowchart below follows the wavelength down to the size of the detail. Read it from left to right.
 
 <Mermaid
   title={<>Finer Detail Needs a Shorter Wavelength</>}
@@ -13,12 +27,31 @@ In tissue <InlineMath math="\lambda = v \div f = 1540 \div 2.0 \times 10^6 = 7.7
   `}
 />
 
-The wavelength must come down to <InlineMath math="0.30" /> mm, and at a fixed speed that needs a **higher frequency**: <InlineMath math="f = 1540 \div 0.30 \times 10^{-3} = 5.1 \times 10^6" /> Hz, at least <InlineMath math="5.1" /> MHz.
+**The present wavelength is more than twice the structure's size**, as the steps below show:
 
-**The price of the higher frequency**: at <InlineMath math="5.1" /> MHz the halving distance shrinks to <InlineMath math="2.0 \times 2.0 \div 5.1 = 0.78" /> cm. The echo travels <InlineMath math="3.0" /> cm in and <InlineMath math="3.0" /> cm back, <InlineMath math="6.0" /> cm, which is <InlineMath math="7.7" /> halvings: <InlineMath math="1 \div 2^{7.7} \approx 1 \div 210" />, about <InlineMath math="0.5\%" />.
+<BlockMath math="\begin{aligned}
+\lambda&=\tfrac{1540}{2.0\times10^6}=7.7\times10^{-4}\text{ m}\\
+f&=\tfrac{1540}{0.30\times10^{-3}}=5.1\times10^6\text{ Hz}
+\end{aligned}" />
 
-# Why the other options are wrong
+## The price of the higher frequency
 
-- <InlineMath math="0.17\text{ mm}" /> uses the speed of sound in **air**, but the waves travel through tissue.
-- About <InlineMath math="7\%" /> counts only the trip in, but the echo must also travel **back out** through the same tissue.
-- About <InlineMath math="12\%" /> keeps the halving distance of the <InlineMath math="2.0" /> MHz beam, but a higher frequency is absorbed faster.
+The halving distance shrinks with the frequency, and **the echo crosses <InlineMath math="3.0\text{ cm}" /> twice**:
+
+<BlockMath math="\begin{aligned}
+d_{1/2}&=2.0\times\tfrac{2.0}{5.13}=0.78\text{ cm}\\
+n&=\tfrac{6.0}{0.78}=7.7\\
+\tfrac{I}{I_0}&=\left(\tfrac{1}{2}\right)^{7.7}\approx\tfrac{1}{210}
+\end{aligned}" />
+
+That is about <InlineMath math="0.5\%" />.
+
+## Answers that slip
+
+- <InlineMath math="0.17\text{ mm}" /> uses the speed of sound in air, though **the waves travel through tissue**.
+- About <InlineMath math="7\%" /> counts only the trip in, though the echo must also travel back out.
+- About <InlineMath math="12\%" /> keeps the halving distance of the <InlineMath math="2.0\text{ MHz}" /> beam, though a higher frequency is absorbed faster.
+
+# Answer
+
+**The wavelength is now <InlineMath math="0.77\text{ mm}" />, the doctor needs about <InlineMath math="5.1\text{ MHz}" />, and only about <InlineMath math="0.5\%" /> of the intensity comes back**.

@@ -1,6 +1,20 @@
-# The resistor takes only what the LEDs leave, at the same current
+# Given
 
-The resistor has <InlineMath math="9.0 - 2.0 = 7.0" /> V across it and carries <InlineMath math="0.020" /> A, so <InlineMath math="R = 7.0 \div 0.020 = 350\,\Omega" />. It dissipates <InlineMath math="P = 7.0 \times 0.020 = 0.14" /> W. The current is set by the LED, so the **voltage left over** decides the resistor.
+Each red LED needs **<InlineMath math="2.0\text{ V}" /> across it and <InlineMath math="20\text{ mA}" />**. Three LEDs are connected in series with one resistor to a <InlineMath math="9.0\text{ V}" /> battery that has an **internal resistance of <InlineMath math="5.0\,\Omega" />**. Later the e.m.f. falls to <InlineMath math="8.0\text{ V}" />, while each LED still takes <InlineMath math="2.0\text{ V}" />.
+
+# Asked
+
+The resistor that gives the three LEDs exactly <InlineMath math="20\text{ mA}" />, and the current through them once the e.m.f. has fallen to <InlineMath math="8.0\text{ V}" />.
+
+# Solution
+
+Think of the battery's voltage as a budget. The LEDs take a **fixed share each**, like rent that never changes, and only what is left over pays for pushing current through the resistances. When the budget shrinks, the rent stays the same, so the leftover shrinks much faster.
+
+> With LEDs in series, the current equals the voltage left after the LEDs divided by every resistance in the loop, the internal resistance included. A small drop in e.m.f. can therefore cut the current sharply.
+
+## Voltage left for the resistances
+
+Three LEDs in series take <InlineMath math="3\times 2.0=6.0\text{ V}" />. The chart below compares how a <InlineMath math="9.0\text{ V}" /> supply is shared with one LED and with three. Look at how small the resistor's share becomes.
 
 <Chart
   title={<>How the <InlineMath math="9.0\text{ V}" /> Is Shared</>}
@@ -14,12 +28,34 @@ The resistor has <InlineMath math="9.0 - 2.0 = 7.0" /> V across it and carries <
   description={<>The battery voltage splits between the LEDs and the resistor. The same <InlineMath math="20\text{ mA}" /> flows through all of them, so the resistor takes whatever the LEDs leave.</>}
 />
 
-Three LEDs in series take <InlineMath math="6.0" /> V, leaving <InlineMath math="3.0" /> V at the same <InlineMath math="0.020" /> A, so the resistor must be <InlineMath math="3.0 \div 0.020 = 150\,\Omega" />.
+With three LEDs only <InlineMath math="3.0\text{ V}" /> remains for the resistances, and the **internal resistance takes part of it** because the battery is not ideal.
 
-**Internal resistance, then a run-down battery**: at <InlineMath math="20" /> mA the battery itself loses <InlineMath math="0.020 \times 5.0 = 0.10" /> V, so the resistor gets <InlineMath math="9.0 - 6.0 - 0.10 = 2.9" /> V and must be <InlineMath math="2.9 \div 0.020 = 145\,\Omega" />. At <InlineMath math="8.0" /> V the LEDs still take <InlineMath math="6.0" /> V, leaving only <InlineMath math="2.0" /> V across <InlineMath math="145 + 5.0 = 150\,\Omega" />: <InlineMath math="I = 2.0 \div 150 = 0.013" /> A. A small fall in e.m.f. makes a large fall in current, because the LEDs keep their voltage.
+## Resistor for exactly twenty milliamps
 
-# Why the other options are wrong
+The leftover <InlineMath math="3.0\text{ V}" /> must drive <InlineMath math="0.020\text{ A}" /> through the resistor **and the internal resistance together**.
 
-- <InlineMath math="150\,\Omega" /> ignores the **internal resistance**, which already takes <InlineMath math="0.10" /> V at <InlineMath math="20" /> mA.
-- <InlineMath math="18\text{ mA}" /> scales the current with the e.m.f., but the LEDs keep their <InlineMath math="6.0" /> V, so only the leftover <InlineMath math="2.0" /> V drives the current.
+<BlockMath math="\begin{aligned}
+R+r&=\frac{9.0-6.0}{0.020}=150\,\Omega\\
+R&=150-5.0=145\,\Omega
+\end{aligned}" />
+
+## Current from the weaker battery
+
+At <InlineMath math="8.0\text{ V}" /> the LEDs still take <InlineMath math="6.0\text{ V}" />, so **only <InlineMath math="2.0\text{ V}" /> is left** to drive the current through the same <InlineMath math="150\,\Omega" />.
+
+<BlockMath math="\begin{aligned}
+I&=\frac{8.0-6.0}{145+5.0}=\frac{2.0}{150}\\
+&=0.0133\text{ A}\approx 13\text{ mA}
+\end{aligned}" />
+
+The e.m.f. falls by about a ninth, yet the current falls by a third, because the **LEDs keep their full <InlineMath math="6.0\text{ V}" />** and the whole loss comes out of the leftover.
+
+## Answers that drop the internal resistance or scale the current
+
+- <InlineMath math="150\,\Omega" /> ignores the **internal resistance**, which already takes <InlineMath math="0.10\text{ V}" /> at <InlineMath math="20\text{ mA}" />.
+- About <InlineMath math="18\text{ mA}" /> scales the current with the e.m.f., although only the leftover <InlineMath math="2.0\text{ V}" /> drives the current.
 - <InlineMath math="155\,\Omega" /> adds the internal resistance to the resistor instead of taking it away.
+
+# Answer
+
+The LEDs need a **<InlineMath math="145\,\Omega" /> resistor, and once the e.m.f. falls to <InlineMath math="8.0\text{ V}" /> the current drops to about <InlineMath math="13\text{ mA}" />**.

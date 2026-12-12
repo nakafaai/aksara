@@ -11,7 +11,12 @@ const lesson: LessonModule = {
     de: "kernphysik",
     ms: "fizik-nuklear",
   },
-  sections: ["radioactive-decay"],
+  sections: [
+    "atomic-nucleus",
+    "nuclear-radiation",
+    "half-life",
+    "nuclear-energy",
+  ],
   slug: "nuclear-physics",
   translations: {
     en: {

@@ -1,10 +1,36 @@
-# Lilitan mengikuti tegangan
+# Diketahui
 
-Transformator membagi tegangan seperti tangga membagi ketinggian, dengan anak tangga yang sama untuk tiap lilitan. **<InlineMath math="240\text{ V}" /> untuk <InlineMath math="2400" /> lilitan berarti <InlineMath math="0{,}10\text{ V}" /> per lilitan, jadi <InlineMath math="16\text{ V}" /> butuh <InlineMath math="160" /> lilitan**. Membalik perbandingannya memberi <InlineMath math="36\,000" /> lilitan, yang justru menaikkan tegangan.
+Kumparan primer memiliki **<InlineMath math="2400" /> lilitan pada jaringan listrik <InlineMath math="240\text{ V}" />**. Kumparan rel memberi <InlineMath math="16\text{ V}" /> kepada kereta yang menarik <InlineMath math="1{,}5\text{ A}" />, dan kumparan aksesori memberi <InlineMath math="12\text{ V}" /> kepada **enam lampu <InlineMath math="12\text{ V}" />, <InlineMath math="3{,}0\text{ W}" />** yang paralel. Saat semuanya menyala, efisiensi transformator <InlineMath math="84\%" />, dan **daya yang hilang tetap sama berapa pun bebannya**.
 
-# Kerugian yang tidak berubah
+# Ditanyakan
 
-Sebuah toko membayar sewa yang sama di bulan ramai maupun bulan sepi. Kerugian kalor transformator seperti sewa itu. **Dengan kedua beban, keluarannya <InlineMath math="16\times1{,}5+6\times3{,}0=42\text{ W}" /> dan masukannya <InlineMath math="42/0{,}84=50\text{ W}" />, jadi transformator kehilangan <InlineMath math="8{,}0\text{ W}" />**, dan tetap kehilangan <InlineMath math="8{,}0\text{ W}" /> saat lampu dimatikan.
+Jumlah lilitan kumparan rel, arus di kumparan primer saat lampu dimatikan dan kereta masih menarik <InlineMath math="1{,}5\text{ A}" />, serta efisiensinya saat itu.
+
+# Penyelesaian
+
+Sebuah toko membayar sewa yang sama di bulan ramai maupun bulan sepi, jadi di bulan sepi **sewa memakan bagian yang lebih besar** dari pemasukan. Kalor yang hilang di kumparan dan inti transformator bekerja seperti sewa itu.
+
+> Arus primer berasal dari daya masukan, yaitu daya keluaran ditambah daya yang hilang, bukan daya keluaran saja.
+
+## Lilitan kumparan rel
+
+Perbandingan lilitan sama dengan **perbandingan tegangan**, dan hanya tegangan kumparan rel sendiri yang dihitung:
+
+<BlockMath math="N_s=2400\times\frac{16}{240}=160" />
+
+## Daya hilang yang tetap
+
+Dengan kedua beban menyala, cari daya keluaran, lalu daya masukan dari efisiensi. Selisihnya adalah **daya hilang yang tidak pernah berubah**:
+
+<BlockMath math="\begin{aligned}
+P_{\text{keluar}}&=16\times1{,}5+6\times3{,}0=42\text{ W}\\
+P_{\text{masuk}}&=\frac{42}{0{,}84}=50\text{ W}\\
+P_{\text{hilang}}&=50-42=8{,}0\text{ W}
+\end{aligned}" />
+
+## Lampu dimatikan
+
+Grafik di bawah membandingkan daya dari jaringan, daya ke beban, dan daya yang hilang, saat lampu menyala dan dimatikan. Lihat batang daya hilang pada kedua keadaan.
 
 <Chart
   title={<>Ke mana daya dari jaringan pergi</>}
@@ -19,12 +45,20 @@ Sebuah toko membayar sewa yang sama di bulan ramai maupun bulan sepi. Kerugian k
   valueLabel="Daya (W)"
 />
 
-# Lampu dimatikan
-
-Kalau tamu yang datang ke pesta lebih sedikit, sewa gedung tetap sama, jadi lebih banyak uang habis untuk gedung. **Jaringan listrik kini memasok <InlineMath math="24+8{,}0=32\text{ W}" />, jadi <InlineMath math="I_p=32/240=0{,}13\text{ A}" />, dan efisiensinya turun menjadi <InlineMath math="24/32=75\%" />**. Mempertahankan <InlineMath math="84\%" /> memberi <InlineMath math="0{,}12\text{ A}" />, seolah-olah kerugian ikut mengecil bersama beban. Membiarkan masukan tetap <InlineMath math="50\text{ W}" /> memberi <InlineMath math="0{,}21\text{ A}" /> dan <InlineMath math="48\%" />, seolah-olah lampu yang padam masih memakai daya.
+Daya hilang tetap <InlineMath math="8{,}0\text{ W}" /> sementara daya berguna turun menjadi <InlineMath math="24\text{ W}" />, jadi **daya hilang menjadi bagian yang lebih besar** dari masukan:
 
 <BlockMath math="\begin{aligned}
-N_s&=2400\times\frac{16}{240}=160\\
-P_p&=\frac{16\times1{,}5+6\times3{,}0}{0{,}84}=50\text{ W},\quad P_L=50-42=8{,}0\text{ W}\\
-I_p&=\frac{24+8{,}0}{240}=0{,}13\text{ A},\quad \eta=\frac{24}{32}=75\%
+P_{\text{masuk}}&=24+8{,}0=32\text{ W}\\
+I_p&=\frac{32}{240}=0{,}133\text{ A}\approx0{,}13\text{ A}\\
+\eta&=\frac{24}{32}\times100\%=75\%
 \end{aligned}" />
+
+## Jawaban yang membiarkan daya hilang berubah
+
+- Kumparan <InlineMath math="36\,000" /> lilitan membalik perbandingan, yang akan **menaikkan tegangan**, bukan menurunkannya.
+- Arus <InlineMath math="0{,}12\text{ A}" /> dengan <InlineMath math="84\%" /> mempertahankan efisiensi, seolah daya hilang ikut mengecil bersama beban.
+- Arus <InlineMath math="0{,}21\text{ A}" /> dengan <InlineMath math="48\%" /> mempertahankan masukan <InlineMath math="50\text{ W}" />, seolah lampu yang padam masih memakai daya.
+
+# Jawaban
+
+Kumparan rel memiliki **<InlineMath math="160" /> lilitan, arus primer saat lampu dimatikan <InlineMath math="0{,}13\text{ A}" />, dan efisiensinya turun menjadi <InlineMath math="75\%" />**.

@@ -1,0 +1,111 @@
+export const metadata = {
+  title: "Pembelahan dan Pelakuran Nukleus",
+  description:
+    "Tukar cacat jisim kepada tenaga, ikuti pembelahan uranium-235 dan tindak balas berantai dalam reaktor, dan lihat cara pelakuran menghidupkan Matahari.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Fizik Nuklear",
+};
+
+## Jisim Menjadi Tenaga
+
+Dalam setiap tindak balas nuklear yang membebaskan tenaga, hasilnya sedikit **lebih ringan** daripada bahan tindak balas. Persamaan Einstein menukar cacat jisim itu kepada tenaga:
+
+<BlockMath math="E = \Delta m\,c^2" />
+
+Di sini <InlineMath math="c" /> bernilai <InlineMath math="3.00 \times 10^8\text{ m s}^{-1}" />. Jisim nukleus biasanya diberikan dalam **unit jisim atom**, jadi tukar dengan <InlineMath math="1\text{ u} = 1.66 \times 10^{-27}\text{ kg}" /> sebelum mengira joule. Sebagai jalan pintas, satu unit jisim atom setara dengan <InlineMath math="931.5\text{ MeV}" />.
+
+Oleh sebab <InlineMath math="c^2" /> sangat besar, jisim yang kecil membawa **tenaga yang amat besar**. Satu kilogram jisim setara dengan <InlineMath math="9 \times 10^{16}\text{ J}" />, lebih banyak daripada tenaga yang dihasilkan stesen janakuasa besar dalam setahun.
+
+## Membelah Uranium
+
+Dalam **pembelahan nukleus**, nukleus berat membelah kepada dua serpihan yang lebih ringan. Uranium-235 menyerap neutron perlahan, menjadi tidak stabil, lalu membelah sambil membebaskan tenaga dan dua atau tiga neutron baharu:
+
+<BlockMath math="{}^{235}_{92}\mathrm{U} + {}^{1}_{0}n \rightarrow {}^{141}_{56}\mathrm{Ba} + {}^{92}_{36}\mathrm{Kr} + 3\,{}^{1}_{0}n + \text{tenaga}" />
+
+Bandingkan jumlah jisim sebelum dan selepas pembelahan dalam makmal di bawah.
+
+<FissionLab
+  title={<>Cacat Jisim dalam Pembelahan Uranium-235</>}
+  description={
+    <>
+      Satu neutron perlahan membelah uranium-235 kepada barium-141, kripton-92,
+      dan tiga neutron, menukarkan <InlineMath math="0.1859\text{ u}" /> kepada
+      tenaga.
+    </>
+  }
+  labels={{
+    defect: <>Cacat jisim</>,
+    energy: <>Tenaga dibebaskan</>,
+    kilograms: <>Cacat jisim dalam kg</>,
+    viewLabel: "Nukleus uranium-235 terbelah menjadi barium-141, kripton-92, dan tiga neutron",
+  }}
+  fragments={[140.9144, 91.9262]}
+  lightSpeed={3e8}
+  neutron={1.0087}
+  parent={235.0439}
+  released={3}
+  unit={1.66e-27}
+/>
+
+Hasilnya kira-kira <InlineMath math="0.19\text{ u}" /> lebih ringan daripada bahan tindak balas. Satu pembelahan oleh itu membebaskan kira-kira <InlineMath math="2.8 \times 10^{-11}\text{ J}" />, atau <InlineMath math="173\text{ MeV}" />. Nilai itu **berjuta kali lebih besar** daripada satu tindak balas kimia, misalnya pembakaran satu molekul metana. Serpihan nukleus terpelanting dengan laju tinggi, dan tenaga kinetiknya menjadi haba dalam bahan api.
+
+## Tindak Balas Berantai
+
+Neutron yang dibebaskan oleh satu pembelahan boleh membelah nukleus uranium yang lain. **Tindak balas berantai** ini boleh kekal stabil atau berkembang tanpa kawalan, bergantung pada bilangan neutron yang mencetuskan pembelahan baharu. Reaktor mengawal rantaian itu dengan teliti, manakala senjata nuklear direka untuk berkembang tanpa had.
+
+### Faktor Pendaraban
+
+Jika secara purata <InlineMath math="k" /> neutron daripada setiap pembelahan mencetuskan pembelahan lain, generasi <InlineMath math="g" /> mengandungi <InlineMath math="k^g" /> pembelahan. Ubah <InlineMath math="k" /> di bawah untuk membandingkan keluaran stabil dengan pertumbuhan tanpa kawalan.
+
+<MathVisual
+  title={<>Bilangan Pembelahan dalam Tindak Balas Berantai</>}
+  description={
+    <>
+      Bilangan pembelahan pada generasi <InlineMath math="g" /> bagi faktor{" "}
+      <InlineMath math="k" />, mencecah <InlineMath math="1024" /> pada generasi
+      sepuluh apabila <InlineMath math="k" /> ialah dua.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10 }, y: { min: 0, max: 1100 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "k", min: 1, max: 2, value: 1.5, step: 0.05, label: "k" },
+      { name: "g", min: 0, max: 10, value: 10, step: 1, label: "g" },
+    ],
+    objects: [
+      { id: "chain", kind: "function", appearance: "primary", formula: "k^x", domain: { min: 0, max: 10 } },
+      { id: "now", kind: "marker", x: "g", y: "k^g", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "fissions", formula: "k^g" },
+    ],
+  }}
+  labels={{
+    k: <>Faktor neutron <InlineMath math="k" /></>,
+    g: <>Generasi <InlineMath math="g" /></>,
+    fissions: <>Bilangan pembelahan</>,
+  }}
+/>
+
+Dengan <InlineMath math="k = 1" />, bilangan pembelahan kekal malar, dan itulah yang diperlukan oleh stesen janakuasa. Dengan <InlineMath math="k = 2" />, sepuluh generasi sudah menghasilkan <InlineMath math="1024" /> pembelahan, dan **tindak balas itu terlepas kawalan**.
+
+### Di Dalam Reaktor
+
+**Moderator** seperti air atau grafit memperlahankan neutron laju supaya mudah ditangkap oleh uranium-235. **Rod kawalan** daripada boron atau kadmium menyerap neutron berlebihan dan mengekalkan <InlineMath math="k" /> pada satu. Penyejuk membawa haba ke dandang, dan stim memutarkan turbin.
+
+Bahan api terpakai kekal radioaktif selama beribu tahun dan mesti disimpan dengan selamat. Dinding konkrit tebal di sekeliling teras reaktor menyerap sinaran supaya pekerja kekal selamat.
+
+## Mencantum Nukleus Ringan
+
+Dalam **pelakuran nukleus**, dua nukleus ringan bercantum membentuk nukleus yang lebih berat. Deuterium dan tritium bercantum menjadi helium-4 dan satu neutron sambil membebaskan <InlineMath math="17.6\text{ MeV}" />:
+
+<BlockMath math="{}^{2}_{1}\mathrm{H} + {}^{3}_{1}\mathrm{H} \rightarrow {}^{4}_{2}\mathrm{He} + {}^{1}_{0}n + \text{tenaga}" />
+
+> Pelakuran hanya berlaku pada suhu berjuta kelvin, apabila nukleus bergerak cukup laju untuk mengatasi tolakan elektrik antara satu sama lain.
+
+Matahari mencantumkan hidrogen menjadi helium dalam terasnya dan kehilangan kira-kira <InlineMath math="4 \times 10^{9}\text{ kg}" /> jisim setiap saat sebagai tenaga sinaran. Jurutera masih berusaha membina **reaktor pelakuran** di Bumi, kerana menahan plasma sepanas itu amat sukar.
+
+Ganjarannya besar, kerana deuterium boleh diekstrak daripada air laut dan pelakuran meninggalkan sisa berhayat panjang yang jauh lebih sedikit daripada pembelahan.

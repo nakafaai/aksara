@@ -1,6 +1,44 @@
-# Count the small droplets from the volume, then add up their area
+# Given
 
-Emulsification keeps the total volume of fat the same, so first find **how many** small droplets the big one makes. The diameter shrinks <InlineMath math="100" /> times, and volume goes with the cube of the diameter:
+In the duodenum, **bile salts break a fat droplet into many smaller droplets without digesting it**. One droplet of diameter <InlineMath math="1\text{ mm}" /> is broken completely into droplets of diameter <InlineMath math="0.01\text{ mm}" />. Every droplet is treated as a sphere of diameter <InlineMath math="d" />.
+
+<BlockMath math="\begin{aligned}
+\text{surface area} &= \pi d^2\\
+\text{volume} &= \frac{\pi d^3}{6}
+\end{aligned}" />
+
+# Asked
+
+How many times the total surface area of fat exposed to lipase increases.
+
+# Solution
+
+Chop a potato into small cubes and it cooks much faster, because the hot water reaches far more of its surface. **Emulsification chops the fat in the same way**, keeping its volume but exposing more surface to lipase.
+
+> The total volume of fat stays the same, so the volumes give the number of small droplets. Multiply that number by the area of one small droplet and compare with the area of the original droplet.
+
+## Number of small droplets
+
+The volume of fat does not change, so divide the big volume by **the volume of one small droplet**. The <InlineMath math="\frac{\pi}{6}" /> cancels.
+
+<BlockMath math="\begin{aligned}
+\text{number} &= \frac{1^3}{0.01^3}\\
+&= 100^3\\
+&= 1\,000\,000
+\end{aligned}" />
+
+## Total surface area
+
+Compare the area of the original droplet with **the combined area of the small droplets**.
+
+<BlockMath math="\begin{aligned}
+\text{original area} &= \pi \times 1^2 = \pi\text{ mm}^2\\
+\text{one small droplet} &= \pi \times 0.01^2 = 0.0001\pi\text{ mm}^2\\
+\text{all small droplets} &= 1\,000\,000 \times 0.0001\pi = 100\pi\text{ mm}^2\\
+\text{increase} &= \frac{100\pi}{\pi} = 100
+\end{aligned}" />
+
+The diagram follows the droplet from one to a million and shows how the two effects combine.
 
 <Mermaid
   title={<>One Droplet Into a Million</>}
@@ -8,16 +46,14 @@ Emulsification keeps the total volume of fat the same, so first find **how many*
   chart={"flowchart LR\n  A[1 droplet, d = 1 mm] -->|same volume| B[100³ = 1 000 000 droplets, d = 0.01 mm]\n  B --> C[each area ÷ 100² = ÷ 10 000]\n  C --> D[total area × 1 000 000 ÷ 10 000 = × 100]"}
 />
 
-<BlockMath math="\text{number of droplets}=\left(\frac{1}{0.01}\right)^3=100^3=1\,000\,000." />
+A million droplets each with a ten-thousandth of the area gives **a total area <InlineMath math="100" /> times larger**, which is why bile speeds up fat digestion although it digests nothing itself.
 
-Each small droplet has a diameter <InlineMath math="100" /> times smaller, so its surface area is <InlineMath math="100^2=10\,000" /> times smaller than the big droplet's. The total area is then
+## Numbers that track the wrong quantity
 
-<BlockMath math="\frac{\text{total new area}}{\text{original area}}=\frac{1\,000\,000}{10\,000}=100." />
+- <InlineMath math="1\,000\,000" /> times is **the number of droplets**, not the change in area.
+- <InlineMath math="10\,000" /> times is how much **smaller one droplet's area** is, used as if it were the gain.
+- Staying the same holds for **the volume only**, because splitting a fixed volume into smaller pieces always exposes more surface.
 
-So the surface area exposed to lipase rises <InlineMath math="100" /> times, which is why bile speeds up fat digestion although it digests nothing itself.
+# Answer
 
-# Why the other options are wrong
-
-- <InlineMath math="1\,000\,000" /> is the number of droplets, not the change in area.
-- <InlineMath math="10\,000" /> is how much smaller **one** droplet's area is, used as if it were the gain.
-- "It stays the same" holds for the volume only. Splitting a fixed volume into smaller pieces always exposes more surface.
+The total surface area of fat exposed to lipase increases **<InlineMath math="100" /> times**.
