@@ -11,7 +11,7 @@ const lesson: LessonModule = {
     id: "homeostasis",
     ms: "homeostasis",
   },
-  sections: ["kidney-feedback"],
+  sections: ["negative-feedback", "water-balance"],
   slug: "homeostasis",
   translations: {
     de: {
