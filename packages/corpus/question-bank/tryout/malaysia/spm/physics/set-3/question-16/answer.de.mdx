@@ -1,6 +1,28 @@
-# Ein Klatschabstand ist ein Hin- und Rückweg
+# Gegeben
 
-Vom ersten bis zum sechsundzwanzigsten Klatscher liegen <InlineMath math="25" /> Abstände in <InlineMath math="10{,}0" /> s, jeder Abstand also <InlineMath math="0{,}40" /> s. In dieser Zeit läuft der Schall jedes Klatschers zur Wand **und zurück**: <InlineMath math="2 \times 68 = 136" /> m. Geschwindigkeit: <InlineMath math="136 \div 0{,}40 = 340\text{ m s}^{-1}" />.
+Der Schüler steht <InlineMath math="68\text{ m}" /> vor einer Wand und klatscht so, dass **jedes Klatschen mit dem Echo des vorigen zusammenfällt**. Vom ersten bis zum sechsundzwanzigsten Klatschen zeigt die Stoppuhr <InlineMath math="10{,}0\text{ s}" />. Die zweite Wand ist <InlineMath math="85\text{ m}" /> entfernt, und am Nachmittag läuft der Schall mit <InlineMath math="352\text{ m s}^{-1}" />, während der Schüler **denselben Klatschtakt beibehält**.
+
+# Gesucht
+
+Die Schallgeschwindigkeit, der nötige Klatschtakt an der zweiten Wand und wann jedes Echo am Nachmittag im Vergleich zum nächsten Klatschen ankommt.
+
+# Lösung
+
+Denk an einen Zaun mit sechsundzwanzig Pfosten in einer Reihe. Dazwischen liegen nur fünfundzwanzig Lücken, und beim Zählen von Klatschern ist es genauso, denn **die Lücken, nicht die Klatscher, messen die Zeit**.
+
+> Fällt jedes Klatschen auf das Echo des vorigen, ist die Zeit zwischen zwei Klatschern die Zeit, die der Schall zur Wand und zurück braucht. Es gibt immer eine Lücke weniger als Klatscher.
+
+## Schallgeschwindigkeit an der ersten Wand
+
+Vom ersten bis zum sechsundzwanzigsten Klatschen gibt es <InlineMath math="25" /> Lücken. In einer Lücke läuft der Schall **zur Wand und zurück**.
+
+<BlockMath math="\begin{aligned}
+t &= \frac{10{,}0}{25} = 0{,}40\text{ s}\\
+d &= 2\times68 = 136\text{ m}\\
+v &= \frac{136}{0{,}40} = 340\text{ m s}^{-1}
+\end{aligned}" />
+
+Die Schallgeschwindigkeit an diesem Tag beträgt **<InlineMath math="340\text{ m s}^{-1}" />**. Das Flussdiagramm unten verbindet die Zahl der Klatscher, den Hin- und Rückweg und die zweite Wand. Folge ihm bis zum letzten Kästchen, wo die weitere Wand einen längeren Abstand vorgibt.
 
 <Mermaid
   title={<>Klatschabstand gleich Echozeit</>}
@@ -14,12 +36,36 @@ Vom ersten bis zum sechsundzwanzigsten Klatscher liegen <InlineMath math="25" />
   `}
 />
 
-An der zweiten Wand ist der Hin- und Rückweg <InlineMath math="170" /> m, das dauert <InlineMath math="170 \div 340 = 0{,}50" /> s, also muss man **langsamer** klatschen, <InlineMath math="2{,}0" />-mal je Sekunde.
+Eine weitere Wand bedeutet einen längeren Hin- und Rückweg, also muss der Schüler dort **langsamer klatschen**.
 
-**Ein wärmerer Nachmittag**: Das Echo braucht jetzt nur <InlineMath math="170 \div 352 = 0{,}483" /> s, die Klatscher kommen aber weiter alle <InlineMath math="0{,}50" /> s. Jedes Echo kommt also <InlineMath math="0{,}50 - 0{,}483 = 0{,}017" /> s, das heißt <InlineMath math="17" /> ms, vor dem nächsten Klatscher. Schnellerer Schall bringt das Echo früher zurück.
+## Klatschtakt an der zweiten Wand
 
-# Warum die anderen Antworten falsch sind
+Der Hin- und Rückweg beträgt jetzt <InlineMath math="170\text{ m}" /> bei **derselben Schallgeschwindigkeit**.
 
-- <InlineMath math="354\text{ m s}^{-1}" /> teilt durch sechsundzwanzig Klatscher, doch sechsundzwanzig Klatscher schließen nur **fünfundzwanzig Abstände** ein.
-- <InlineMath math="2{,}5" /> Klatscher je Sekunde behalten den alten Takt, doch eine fernere Wand lässt das Echo später kommen.
-- Ein Echo **nach** dem nächsten Klatscher bräuchte langsameren Schall, doch bei <InlineMath math="352\text{ m s}^{-1}" /> dauert der Hin- und Rückweg weniger als <InlineMath math="0{,}50" /> s.
+<BlockMath math="\begin{aligned}
+t &= \frac{2\times85}{340} = 0{,}50\text{ s}\\
+f &= \frac{1}{0{,}50} = 2{,}0\text{ Klatscher pro Sekunde}
+\end{aligned}" />
+
+Der Schüler klatscht **<InlineMath math="2{,}0" />-mal pro Sekunde**, also alle <InlineMath math="0{,}50\text{ s}" /> einmal.
+
+## Zeitpunkt des Echos am wärmeren Nachmittag
+
+Der Schüler behält den Abstand von <InlineMath math="0{,}50\text{ s}" />, doch **der schnellere Schall** braucht für Hin- und Rückweg weniger Zeit.
+
+<BlockMath math="\begin{aligned}
+t_{\text{Echo}} &= \frac{170}{352} = 0{,}483\text{ s}\\
+\Delta t &= 0{,}500-0{,}483 = 0{,}017\text{ s} = 17\text{ ms}
+\end{aligned}" />
+
+Jedes Echo kommt **<InlineMath math="17\text{ ms}" /> vor dem nächsten Klatschen** an, weil schnellerer Schall das Echo früher zurückbringt.
+
+## Antworten mit falsch gezählten Lücken oder umgekehrter Reihenfolge
+
+- <InlineMath math="354\text{ m s}^{-1}" /> mit etwa <InlineMath math="2{,}1" /> Klatschern pro Sekunde teilt <InlineMath math="10{,}0\text{ s}" /> durch sechsundzwanzig, doch sechsundzwanzig Klatscher umschließen nur **fünfundzwanzig Lücken**.
+- <InlineMath math="2{,}5" /> Klatscher pro Sekunde behalten den alten Takt, obwohl die weitere Wand jeden Hin- und Rückweg verlängert.
+- <InlineMath math="2{,}0" /> Klatscher pro Sekunde mit dem Echo <InlineMath math="17\text{ ms}" /> nach dem nächsten Klatschen drehen die Reihenfolge um, denn schnellerer Schall schafft den Hin- und Rückweg in weniger als <InlineMath math="0{,}50\text{ s}" />.
+
+# Antwort
+
+Die Schallgeschwindigkeit beträgt **<InlineMath math="340\text{ m s}^{-1}" />**, an der zweiten Wand muss der Schüler **<InlineMath math="2{,}0" />-mal pro Sekunde** klatschen, und am Nachmittag kommt jedes Echo **<InlineMath math="17\text{ ms}" /> vor dem nächsten Klatschen** an.
