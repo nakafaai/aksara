@@ -1,4 +1,18 @@
-# Splitting the lane into simple pieces
+# Given
+
+The track has two straights of <InlineMath math="85\text{ m}" /> and two semicircular bends. **Every lane is <InlineMath math="1.25\text{ m}" /> wide**, the inner edge of lane 1 on the bends has radius <InlineMath math="36\text{ m}" />, and <InlineMath math="\pi=3.14" />. **Lane 1 lies between its own inner edge and the inner edge of lane 2**.
+
+# Asked
+
+The area of lane 1 over one full lap.
+
+# Solution
+
+> The inner edge is used to measure running distance, but a lane's area is the whole strip between two edges, so the length of the inner edge cannot simply be borrowed to compute the area.
+
+Picture painting lane 1 from end to end. The paint covers the whole strip, <InlineMath math="1.25\text{ m}" /> wide, including the curves of both bends. **Split that strip into pieces whose area formulas you already know**.
+
+## Splitting the lane into simple pieces
 
 Lane 1 is made of **two rectangles on the straights and two half rings on the bends**. The lane is <InlineMath math="1.25\text{ m}" /> wide. On the bends, its inner edge has radius <InlineMath math="36\text{ m}" /> and its outer edge, the inner edge of lane 2, has radius <InlineMath math="37.25\text{ m}" />.
 
@@ -14,7 +28,9 @@ Split lane 1 into parts whose areas are easy to find. **The two half-rings at th
   T --> S`}
 />
 
-# The area of each piece
+The diagram shows that **the area of lane 1 is just the sum of two shapes whose formulas you already know**, a rectangle and a ring. All that is left is to compute each one and add them.
+
+## The area of each piece
 
 **The two half rings make one full ring**, a big circle minus a small one:
 
@@ -24,17 +40,27 @@ Split lane 1 into parts whose areas are easy to find. **The two half-rings at th
 \text{lane area}&=212.5+287.50625=500.00625\approx500.01
 \end{aligned}" />
 
-# A quick check
+## A quick check
 
-A ring's area can be written <InlineMath math="\pi\left(R^2-r^2\right)=2\pi\cdot\frac{R+r}{2}\cdot(R-r)" />, the length of the middle circle times the width. So **a lane's area equals the length of its middle line times its width**. Lane 1's middle line has radius <InlineMath math="36.625" /> on the bends:
+A ring's area can be rewritten as the length of its middle circle times the width of the ring.
+
+<BlockMath math="\pi\left(R^2-r^2\right)=2\pi\cdot\frac{R+r}{2}\cdot(R-r)" />
+
+So **a lane's area equals the length of its middle line times its width**. Lane 1's middle line has radius <InlineMath math="36.625" /> on the bends:
 
 <BlockMath math="\left(170+2\cdot3.14\cdot36.625\right)\cdot1.25=400.005\cdot1.25=500.00625" />
 
-Same result. So lane 1 covers about <InlineMath math="500.01\text{ m}^2" />.
+Same result, so the two methods confirm each other.
 
-# Why the other options are wrong
+## Traps about which edge measures the area
+
+The wrong options use the wrong edge as the length of the lane or count only part of the lane.
 
 - <InlineMath math="495.10\text{ m}^2" /> is the length of lane 1's inner edge times the width. **The inner edge is the shortest path in the lane**, so this is too small.
 - <InlineMath math="504.91\text{ m}^2" /> uses the outer edge, so it's too big.
 - <InlineMath math="287.51\text{ m}^2" /> is only the bends.
 - <InlineMath math="212.50\text{ m}^2" /> is only the straights.
+
+# Answer
+
+**The area of lane 1 is about <InlineMath math="500.01\text{ m}^2" />**, made of <InlineMath math="212.5\text{ m}^2" /> from the two straights and <InlineMath math="287.50625\text{ m}^2" /> from the two bends.

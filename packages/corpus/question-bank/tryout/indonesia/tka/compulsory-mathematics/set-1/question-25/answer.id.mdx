@@ -1,4 +1,18 @@
-# Peluang dalam bentuk r
+# Diketahui
+
+Kantong berisi <InlineMath math="8" /> bola, yaitu <InlineMath math="r" /> bola merah dan sisanya putih, dengan <InlineMath math="r" /> antara <InlineMath math="1" /> dan <InlineMath math="7" /> yang tidak diketahui. **Dua bola diambil satu per satu tanpa pengembalian**. Kejadian <InlineMath math="A" /> berarti bola pertama merah, dan <InlineMath math="B" /> berarti bola kedua merah.
+
+# Ditanyakan
+
+Pernyataan yang pasti benar untuk setiap nilai <InlineMath math="r" />.
+
+# Penyelesaian
+
+> Sebelum hasil pengambilan pertama dilihat, bola kedua sama acaknya dengan bola pertama, jadi peluang tanpa syaratnya sama walaupun pengambilannya tanpa pengembalian.
+
+Bayangkan kedelapan bola dikocok lalu dijajarkan dalam satu baris tertutup. Bola pertama dan bola kedua hanyalah dua posisi di baris itu, dan tidak ada posisi yang lebih istimewa. **Pegang gambaran ini, lalu buktikan dengan rumus dalam <InlineMath math="r" />**.
+
+## Peluang dalam bentuk r
 
 Karena <InlineMath math="r" /> tidak diketahui, **tulis setiap peluang sebagai rumus dalam <InlineMath math="r" />**. Bola kedua bisa merah setelah bola pertama merah atau setelah bola pertama putih.
 
@@ -9,7 +23,7 @@ P(B)&=\frac{r(r-1)}{56}+\frac{8-r}{8}\cdot\frac{r}{7}=\frac{7r}{56}=\frac{r}{8} 
 P(B\mid A)&=\frac{r-1}{7}
 \end{aligned}" />
 
-Pohon peluang berikut memuat keempat kemungkinan urutan warna. **Peluang bola kedua merah adalah jumlah dua cabang yang berakhir merah**, yaitu <InlineMath math="\frac{r(r-1)+r(8-r)}{56}=\frac{7r}{56}" />.
+Pohon peluang berikut memuat keempat kemungkinan urutan warna. **Peluang bola kedua merah adalah jumlah dua cabang yang berakhir merah**, persis seperti baris ketiga perhitungan di atas.
 
 <Mermaid
   title={<>Pohon peluang dua pengambilan tanpa pengembalian</>}
@@ -25,12 +39,30 @@ Pohon peluang berikut memuat keempat kemungkinan urutan warna. **Peluang bola ke
 
 Hasilnya **<InlineMath math="P(B)" /> sama dengan <InlineMath math="P(A)" />**. Masuk akal, karena sebelum apa pun dilihat, bola kedua sama acaknya dengan bola pertama.
 
-# Menilai setiap pernyataan
+## Lima pernyataan untuk semua nilai r
 
-1. **Salah**. Kedua peluang sama, <InlineMath math="P(B)=P(A)=\frac r8" />.
-2. **Benar**. <InlineMath math="\frac{r-1}{7}<\frac r8" /> sama dengan <InlineMath math="8r-8<7r" />, yaitu <InlineMath math="r<8" />. Ini selalu terpenuhi.
-3. **Salah**. Peluang sewarna adalah <InlineMath math="\frac{r(r-1)+(8-r)(7-r)}{56}" />. Untuk <InlineMath math="r=4" /> nilainya <InlineMath math="\frac{24}{56}=\frac37" />, sedangkan untuk <InlineMath math="r=1" /> nilainya <InlineMath math="\frac{42}{56}=\frac34" />. Justru <InlineMath math="r=4" /> memberi peluang paling kecil.
-4. **Benar**. Saling bebas berarti <InlineMath math="P(B\mid A)=P(B)" />. Tetapi <InlineMath math="\frac{r-1}{7}" /> selalu lebih kecil daripada <InlineMath math="\frac r8" />, seperti di pernyataan kedua.
-5. **Benar**. <InlineMath math="P(A\mid B)=\frac{P(A\cap B)}{P(B)}" /> dan <InlineMath math="P(B\mid A)=\frac{P(A\cap B)}{P(A)}" />. Pembilangnya sama dan penyebutnya juga sama, karena <InlineMath math="P(A)=P(B)" />.
+Pernyataan pertama **Salah**, karena perhitungan tadi memberi <InlineMath math="P(B)=P(A)" />. Bola kedua tidak lebih jarang merah daripada bola pertama.
 
-Jadi, pernyataan yang benar adalah pernyataan kedua, keempat, dan kelima.
+Pernyataan kedua **Benar**. Kalikan kedua ruas ketaksamaan dengan <InlineMath math="56" />, maka syaratnya menjadi <InlineMath math="r<8" />, dan ini selalu terpenuhi karena paling banyak ada tujuh bola merah.
+
+<BlockMath math="\frac{r-1}{7}<\frac r8\iff8r-8<7r\iff r<8" />
+
+Pernyataan ketiga **Salah**. Peluang kedua bola sewarna adalah jumlah cabang merah-merah dan putih-putih. Coba dua nilai <InlineMath math="r" />.
+
+<BlockMath math="\begin{aligned}
+P(\text{sewarna})&=\frac{r(r-1)+(8-r)(7-r)}{56} \\
+r=4&:\quad\frac{12+12}{56}=\frac37 \\
+r=1&:\quad\frac{0+42}{56}=\frac34
+\end{aligned}" />
+
+**Justru <InlineMath math="r=4" /> memberi peluang sewarna paling kecil**, karena warnanya paling seimbang sehingga dua bola paling mudah berbeda warna.
+
+Pernyataan keempat **Benar**. Saling bebas berarti mengetahui <InlineMath math="A" /> tidak mengubah peluang <InlineMath math="B" />. Pernyataan kedua sudah menunjukkan <InlineMath math="P(B\mid A)" /> selalu lebih kecil daripada <InlineMath math="P(B)" />, jadi kedua kejadian tidak saling bebas.
+
+Pernyataan kelima **Benar**. Kedua peluang bersyarat punya pembilang yang sama, dan penyebutnya juga sama karena <InlineMath math="P(A)=P(B)" />.
+
+<BlockMath math="P(A\mid B)=\frac{P(A\cap B)}{P(B)}=\frac{P(A\cap B)}{P(A)}=P(B\mid A)" />
+
+# Jawaban
+
+**Pernyataan yang pasti benar adalah pernyataan kedua, keempat, dan kelima**. Ketiganya berlaku untuk setiap <InlineMath math="r" /> dari <InlineMath math="1" /> sampai <InlineMath math="7" />, sedangkan pernyataan pertama gagal karena <InlineMath math="P(B)=P(A)" /> dan pernyataan ketiga gagal karena <InlineMath math="r=4" /> justru meminimalkan peluang sewarna.

@@ -1,6 +1,26 @@
-# Wann eine Potenz gleich eins ist
+# Gegeben
 
-Gefragt ist die Summe aller Lösungen, also musst du **jede** Lösung <InlineMath math="x" /> finden, ohne eine zu vergessen und ohne eine zu viel. Nenn die Basis <InlineMath math="B=x^2-7x+11" /> und den Exponenten <InlineMath math="E=x-1" />.
+Die folgende Gleichung gilt für reelles <InlineMath math="x" />.
+
+<BlockMath math="\left(x^2-7x+11\right)^{x-1}=1" />
+
+In dieser Aufgabe **darf eine negative Basis nur ganzzahlige Exponenten haben**, und <InlineMath math="0^b" /> ist **nur für <InlineMath math="b>0" /> definiert**.
+
+# Gesucht
+
+Die Summe aller reellen Zahlen <InlineMath math="x" />, die die Gleichung erfüllen.
+
+# Lösung
+
+> Eine Potenz mit dem Wert eins hat mehrere Eingänge, und jeder Eingang bringt seine eigene Bedingung mit, also hat ein Kandidat, der seine Gleichung löst, die Bedingung seines Eingangs noch nicht bestanden.
+
+Stell dir drei Türen vor, die zur Zahl <InlineMath math="1" /> führen. Die Basis ist <InlineMath math="1" />, der Exponent ist <InlineMath math="0" />, oder die Basis ist <InlineMath math="-1" /> mit geradem Exponenten. **Öffne jede Tür, sammle ihre Kandidaten und wirf jeden Kandidaten hinaus, der die Bedingung seiner eigenen Tür verletzt**.
+
+## Wann eine Potenz gleich eins ist
+
+Gefragt ist die Summe aller Lösungen, also musst du **jede** Lösung <InlineMath math="x" /> finden, ohne eine zu vergessen und ohne eine zu viel. Nenn die Basis <InlineMath math="B" /> und den Exponenten <InlineMath math="E" />.
+
+<BlockMath math="B=x^2-7x+11,\qquad E=x-1" />
 
 Eine Potenz <InlineMath math="B^E" /> ist nur auf drei Arten gleich <InlineMath math="1" />:
 
@@ -28,7 +48,9 @@ Der Baum unten führt die drei Fälle bis zu jedem Lösungskandidaten. **Jeder Z
 
 Ist <InlineMath math="B" /> positiv und nicht <InlineMath math="1" />, muss der Exponent <InlineMath math="0" /> sein. Ist <InlineMath math="B" /> negativ, erlaubt die Regel der Aufgabe nur ganzzahlige Exponenten, und eine ganzzahlige Potenz einer negativen Zahl außer <InlineMath math="-1" /> ist nie <InlineMath math="1" />, außer der Exponent ist null. Also **decken die drei Fälle der Tabelle alles ab**.
 
-# Basis eins
+## Basis eins
+
+Setz die Basis gleich <InlineMath math="1" /> und faktorisiere die quadratische Gleichung.
 
 <BlockMath math="\begin{aligned}
 x^2-7x+11&=1 \\
@@ -38,13 +60,17 @@ x^2-7x+10&=0 \\
 
 Du bekommst <InlineMath math="x=2" /> und <InlineMath math="x=5" />. Die Exponenten sind <InlineMath math="1" /> und <InlineMath math="4" />, und <InlineMath math="1" /> hoch irgendetwas bleibt <InlineMath math="1" />. Beide werden **angenommen**.
 
-# Exponent null
+## Exponent null
+
+Der Exponent ist nur an einer Stelle <InlineMath math="x" /> null, und dort musst du prüfen, dass die Basis nicht null ist.
 
 <BlockMath math="x-1=0\iff x=1,\qquad B(1)=1-7+11=5\ne0" />
 
 Das ergibt <InlineMath math="5^0=1" />, also wird <InlineMath math="x=1" /> **angenommen**. Die Probe <InlineMath math="B\ne0" /> brauchst du, weil <InlineMath math="0^0" /> nicht definiert ist.
 
-# Basis minus eins
+## Basis minus eins
+
+Setz die Basis gleich <InlineMath math="-1" /> und prüf, ob der Exponent jedes Kandidaten gerade ist.
 
 <BlockMath math="\begin{aligned}
 x^2-7x+11&=-1 \\
@@ -58,11 +84,15 @@ Die Lösungen sind <InlineMath math="1" />, <InlineMath math="2" />, <InlineMath
 
 <BlockMath math="1+2+3+5=11" />
 
-# Warum die anderen Antworten falsch sind
+## Fallen mit vergessenen oder zusätzlichen Fällen
+
+Jede falsche Option entsteht aus einer Tür, die nicht geöffnet wurde, oder aus einem Kandidaten, dessen Türbedingung nie geprüft wurde.
 
 - <InlineMath math="7" /> nutzt nur den Fall Basis eins, <InlineMath math="2+5" />.
 - <InlineMath math="8" /> nutzt Basis eins und Exponent null, **vergisst aber den Fall Basis <InlineMath math="-1" />**.
 - <InlineMath math="10" /> vergisst den Fall Exponent null und rechnet <InlineMath math="2+5+3" />.
 - <InlineMath math="15" /> zählt auch <InlineMath math="x=4" /> mit, obwohl der Exponent dort ungerade ist und das Ergebnis <InlineMath math="-1" /> lautet.
 
-Die Summe aller Lösungen ist also <InlineMath math="11" />.
+# Antwort
+
+**Die Summe aller Werte <InlineMath math="x" />, die die Gleichung erfüllen, ist <InlineMath math="11" />**, aus den Lösungen <InlineMath math="1" />, <InlineMath math="2" />, <InlineMath math="3" /> und <InlineMath math="5" />.

@@ -1,4 +1,18 @@
-# How the point and its image are linked
+# Given
+
+Point <InlineMath math="P" /> moves on the circle with centre <InlineMath math="O(0,0)" /> and radius <InlineMath math="3" />. Point <InlineMath math="Q" /> is the image of <InlineMath math="P" /> under the dilation with centre <InlineMath math="C(5,12)" /> and **scale factor <InlineMath math="-2" />**.
+
+# Asked
+
+The largest possible distance between <InlineMath math="P" /> and <InlineMath math="Q" />.
+
+# Solution
+
+> A negative scale factor throws the image to the far side of the centre, so the distance from a point to its image is the sum of two distances to the centre, not their difference.
+
+Picture <InlineMath math="C" /> as a lamp and <InlineMath math="P" /> as a marble rolling around the rim of a round plate. The image <InlineMath math="Q" /> always lands on the other side of the lamp, twice as far away. **The farther the marble is from the lamp, the farther its image is on the other side**, so you only need the point of the plate farthest from <InlineMath math="C" />.
+
+## How the point and its image are linked
 
 The question asks for the largest possible distance between point <InlineMath math="P" /> and its image <InlineMath math="Q" /> while <InlineMath math="P" /> moves around the circle. There are two steps: turn <InlineMath math="PQ" /> into a distance that's easier to handle, then find the point on the circle that makes it largest.
 
@@ -10,9 +24,9 @@ P-Q&=(P-C)-(Q-C)=(P-C)+2\,(P-C)=3\,(P-C) \\
 PQ&=3\cdot CP
 \end{aligned}" />
 
-In other words, <InlineMath math="PQ=PC+CQ=CP+2\,CP" />. So <InlineMath math="PQ" /> is largest exactly when <InlineMath math="CP" /> is largest.
+In other words, <InlineMath math="P" /> and <InlineMath math="Q" /> sit on opposite sides of <InlineMath math="C" />, so <InlineMath math="PQ" /> is the sum of <InlineMath math="CP" /> and <InlineMath math="CQ" />, while <InlineMath math="CQ" /> is twice <InlineMath math="CP" />. So <InlineMath math="PQ" /> is largest exactly when <InlineMath math="CP" /> is largest.
 
-# The farthest point of the circle
+## The farthest point of the circle
 
 First find the distance from the centre of the circle to <InlineMath math="C" />. Since <InlineMath math="OC=13" /> is bigger than the radius <InlineMath math="3" />, point <InlineMath math="C" /> is outside the circle. By the triangle inequality, <InlineMath math="CP\le CO+OP" />, with equality when <InlineMath math="P" /> lies on line <InlineMath math="CO" /> extended past <InlineMath math="O" />. So **the farthest point from <InlineMath math="C" /> is <InlineMath math="OC" /> plus the radius away**.
 
@@ -65,13 +79,15 @@ Draw that farthest position. **<InlineMath math="P" />, <InlineMath math="O" />,
 
 For comparison, the point of the circle nearest to <InlineMath math="C" /> is <InlineMath math="13-3=10" /> away, so the smallest <InlineMath math="PQ" /> is <InlineMath math="3\cdot10=30" />. So <InlineMath math="PQ" /> always lies between <InlineMath math="30" /> and <InlineMath math="48" />.
 
-# Why the other options are wrong
+## Traps with the minus sign and the farthest point
 
 Each wrong option comes from one slipped step, either in reading the dilation or in picking the farthest point. **The factor <InlineMath math="3" /> and the added radius** are the two things that most often go missing.
 
 - <InlineMath math="39" /> uses <InlineMath math="OC=13" />, the distance to the centre of the circle, instead of the farthest point on it. The radius <InlineMath math="3" /> was never added.
 - <InlineMath math="32" /> is <InlineMath math="2\cdot16" />, the length <InlineMath math="CQ" />. The question wants <InlineMath math="PQ=CP+CQ" />.
 - <InlineMath math="30" /> is the smallest distance, not the largest.
-- <InlineMath math="16" /> comes from ignoring the minus sign, so <InlineMath math="Q" /> lands on the same side as <InlineMath math="P" />. Then <InlineMath math="PQ=2\,CP-CP=CP" />.
+- <InlineMath math="16" /> comes from ignoring the minus sign, so <InlineMath math="Q" /> lands on the same side as <InlineMath math="P" />. Then <InlineMath math="PQ" /> is only the difference between <InlineMath math="CQ" /> and <InlineMath math="CP" />, which equals <InlineMath math="CP" /> itself.
 
-So the largest possible distance between <InlineMath math="P" /> and <InlineMath math="Q" /> is <InlineMath math="48" />.
+# Answer
+
+**The largest distance between <InlineMath math="P" /> and <InlineMath math="Q" /> is <InlineMath math="48" />**, reached when <InlineMath math="P" /> is the point of the circle <InlineMath math="16" /> units from <InlineMath math="C" />.
