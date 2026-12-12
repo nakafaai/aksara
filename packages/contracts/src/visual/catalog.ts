@@ -18,7 +18,7 @@ import { politicsVisuals } from "#contracts/visual/politics";
 export type VisualCatalogOf<E> = ReturnType<typeof baseVisuals<E>> &
   ReturnType<typeof biologyVisuals<E>> &
   ReturnType<typeof chemistryVisuals<E>> &
-  ReturnType<typeof marketingVisuals<E>> &
+  ReturnType<typeof marketingVisuals> &
   ReturnType<typeof mathematicsVisuals<E>> &
   ReturnType<typeof physicsVisuals<E>> &
   ReturnType<typeof politicsVisuals<E>>;
@@ -37,7 +37,7 @@ export function visualCatalog<E>(rich: RichSlot<E>): VisualCatalogOf<E> {
     ...baseVisuals(rich),
     ...biologyVisuals(rich),
     ...chemistryVisuals(rich),
-    ...marketingVisuals(rich),
+    ...marketingVisuals(),
     ...mathematicsVisuals(rich),
     ...physicsVisuals(rich),
     ...politicsVisuals(rich),

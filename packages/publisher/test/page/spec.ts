@@ -28,36 +28,6 @@ export const pageFamilyScope = PublicationScopeSchema.make({
   families: ["page"],
   snapshots: [],
 });
-export const pageFixtureIdentities = [
-  ["pages/about", "de"],
-  ["pages/about", "en"],
-  ["pages/about", "id"],
-  ["pages/about", "ms"],
-  ["pages/data-processing-agreement", "de"],
-  ["pages/data-processing-agreement", "en"],
-  ["pages/data-processing-agreement", "id"],
-  ["pages/data-processing-agreement", "ms"],
-  ["pages/developers", "de"],
-  ["pages/developers", "en"],
-  ["pages/developers", "id"],
-  ["pages/developers", "ms"],
-  ["pages/imprint", "de"],
-  ["pages/imprint", "en"],
-  ["pages/imprint", "id"],
-  ["pages/imprint", "ms"],
-  ["pages/privacy-policy", "de"],
-  ["pages/privacy-policy", "en"],
-  ["pages/privacy-policy", "id"],
-  ["pages/privacy-policy", "ms"],
-  ["pages/security-policy", "de"],
-  ["pages/security-policy", "en"],
-  ["pages/security-policy", "id"],
-  ["pages/security-policy", "ms"],
-  ["pages/terms-of-service", "de"],
-  ["pages/terms-of-service", "en"],
-  ["pages/terms-of-service", "id"],
-  ["pages/terms-of-service", "ms"],
-] as const;
 
 /** Creates one exact test renderer while varying its compiler fingerprint. */
 export const pageManifest = Effect.fn("PageTest.manifest")(

@@ -34,7 +34,7 @@ describe("public page registry", () => {
       Effect.gen(function* () {
         const entries = yield* decodePageRegistry();
 
-        expect(entries).toHaveLength(28);
+        expect(entries).toHaveLength(112);
         expect(
           Rec.fromEntries(
             Arr.map(["en", "id", "de", "ms"], (appLocale) => [
@@ -45,7 +45,7 @@ describe("public page registry", () => {
               ).length,
             ])
           )
-        ).toEqual({ de: 7, en: 7, id: 7, ms: 7 });
+        ).toEqual({ de: 28, en: 28, id: 28, ms: 28 });
         const englishImprint = Option.getOrUndefined(
           Arr.findFirst(
             entries,
