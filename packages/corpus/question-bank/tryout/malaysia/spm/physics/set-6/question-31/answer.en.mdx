@@ -1,25 +1,53 @@
-# At a steady temperature the heater’s average power equals the heat loss
+# Given
 
-To keep the temperature steady the heater must replace the <InlineMath math="600" /> W that leaks out, so it runs <InlineMath math="600 \div 1500 = 40\%" /> of the time. Its **rating does not matter**: each day it delivers <InlineMath math="0.60 \times 24 = 14.4" /> kWh, which costs RM <InlineMath math="7.20" />.
+A room loses heat at an average <InlineMath math="600\text{ W}" /> day and night. A <InlineMath math="1.5\text{ kW}" /> heater with a thermostat **keeps the room at a steady temperature**. Electricity costs RM <InlineMath math="0.50" /> per kilowatt-hour. Insulation cuts the loss to two thirds of that rate, and a heat pump gives <InlineMath math="3\text{ J}" /> of heat for every <InlineMath math="1\text{ J}" /> of electricity.
+
+# Asked
+
+The daily cost of heating the insulated room, and the extra saving over a <InlineMath math="30" /> day month from a heat pump.
+
+# Solution
+
+A leaking bucket kept full under a tap needs, on average, exactly as much water in as leaks out. **However big the tap, the average flow equals the leak**. The heater is the tap and the heat loss is the leak.
+
+> At a steady temperature the heater's average power is set by the heat lost, never by its rating.
+
+## The insulated room
+
+The thermostat makes the heater replace **only the <InlineMath math="400\text{ W}" /> that now leaks out**:
+
+<BlockMath math="\begin{aligned}
+P&=\tfrac{2}{3}\times600=400\text{ W}\\
+E&=0.40\times24=9.6\text{ kWh a day}\\
+\text{cost}&=9.6\times0.50=\text{RM }4.80\text{ a day}
+\end{aligned}" />
+
+## The heat pump
+
+The pump gives the same heat for **a third of the electricity**. The flowchart below starts from the insulated loss and splits into the heater and the pump. Read it from left to right.
 
 <Mermaid
   title={<>The Heater Only Replaces What Leaks Out</>}
-  description={<>At a steady temperature the heater supplies exactly the heat lost, so its average power is the loss rate, whatever its rating. Cutting the loss cuts the bill in the same proportion.</>}
+  description={<>At a steady temperature the heater supplies exactly the heat lost, whatever its rating. A heat pump supplies the same heat for a third of the electricity.</>}
   chart={`
     flowchart LR
-      N0["Average heater power = loss = 600 W"] --> N1["On for 600 ÷ 1500 = 40% of the time"]
-      N0 --> N2["Per day: 0.60 × 24 = 14.4 kWh, RM 7.20"]
-      N2 --> N4["Saving: 4.8 kWh a day × 30 × RM 0.50 = RM 72"]
-      N3["Insulated: loss a third smaller, 400 W"] --> N4
+      N0["Insulated loss: 2/3 × 600 = 400 W"] --> N1["Heater: 0.40 × 24 = 9.6 kWh, RM 4.80 a day"]
+      N0 --> N2["Pump: 9.6 ÷ 3 = 3.2 kWh, RM 1.60 a day"]
+      N1 --> N3["Saving: (4.80 − 1.60) × 30 = RM 96"]
+      N2 --> N3
   `}
 />
 
-Insulation cuts the loss by a third, to <InlineMath math="400" /> W, so the heater saves <InlineMath math="0.20 \times 24 = 4.8" /> kWh a day, and <InlineMath math="4.8 \times 30 \times 0.50 = 72" /> ringgit a month.
+**The pump saves RM <InlineMath math="3.20" /> every day**:
 
-**Adding a heat pump**: the insulated room still needs <InlineMath math="400" /> W of heat, but the pump draws only a third of that, so the daily bill falls from RM <InlineMath math="4.80" /> to RM <InlineMath math="1.60" />. That saves a further RM <InlineMath math="3.20 \times 30 = 96" /> a month.
+<BlockMath math="\text{saving}=(4.80-1.60)\times30=\text{RM }96\text{ a month}" />
 
-# Why the other options are wrong
+## Answers that slip
 
-- RM <InlineMath math="12" /> and RM <InlineMath math="240" /> run the heater **non-stop**, ignoring the thermostat.
-- RM <InlineMath math="7.20" /> and RM <InlineMath math="144" /> leave out the **insulation**.
-- RM <InlineMath math="48" /> saves only a third of the bill, but the pump cuts it **to** a third.
+- RM <InlineMath math="12" /> and RM <InlineMath math="240" /> run the heater all day at two thirds of its rating, though **the thermostat switches it off once the loss is replaced**.
+- RM <InlineMath math="7.20" /> and RM <InlineMath math="144" /> leave out the insulation, though the question asks for the insulated room.
+- RM <InlineMath math="48" /> cuts the bill by a third, though the pump cuts it to a third.
+
+# Answer
+
+**Heating the insulated room costs RM <InlineMath math="4.80" /> a day, and the heat pump saves a further RM <InlineMath math="96" /> a month**.
