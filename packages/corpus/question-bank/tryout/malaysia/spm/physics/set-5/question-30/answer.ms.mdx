@@ -1,6 +1,40 @@
-# Kedua-dua arus menghilangkan voltan di dalam bateri, jadi selesaikan voltan terminal
+# Diberi
 
-Lampu hadapan mempunyai <InlineMath math="12^2 \div 110 = 1.31\,\Omega" />, jadi pada voltan terminal <InlineMath math="V" /> ia menarik <InlineMath math="V \div 1.31" />. Bateri menghantar **kedua-dua arus** melalui rintangan dalamnya: <InlineMath math="V = 12.6 - 0.020\,(150 + V \div 1.31)" />.
+Bateri itu mempunyai daya gerak elektrik <InlineMath math="12.6\text{ V}" /> dan rintangan dalam <InlineMath math="0.020\,\Omega" />. **Motor penghidup menarik arus <InlineMath math="150\text{ A}" />** semasa enjin dihidupkan.
+
+Lampu hadapan berkadar <InlineMath math="110\text{ W}" /> pada <InlineMath math="12\text{ V}" />, disambung merentasi terminal bateri pada masa yang sama, dan **rintangannya kekal malar**.
+
+# Ditanya
+
+Kuasa yang dikeluarkan oleh lampu hadapan semasa motor penghidup berjalan, dan pecahan kuasa yang dihasilkan oleh bateri yang dibazirkan di dalamnya.
+
+# Penyelesaian
+
+Buka paip dapur semasa seseorang sedang mandi dan pancuran menjadi lemah, kerana kedua-dua saluran berkongsi satu paip sempit. Rintangan dalam bateri ialah paip sempit itu, jadi **setiap arus tambahan merendahkan voltan** di terminal.
+
+> Lampu hadapan mengekalkan rintangannya, bukan kuasa berkadarnya, jadi apabila voltan terminal turun, kuasanya berkurang mengikut kuasa dua voltan itu.
+
+## Rintangan lampu hadapan
+
+Kadar lampu memberi rintangannya, dan rintangan itu **kekal sama** pada sebarang voltan.
+
+<BlockMath math="R=\frac{V^2}{P}=\frac{12^2}{110}=1.309\,\Omega" />
+
+Pada voltan terminal <InlineMath math="V" />, lampu hadapan menarik arus <InlineMath math="V/1.309" />.
+
+## Voltan terminal dengan dua beban
+
+Arus motor penghidup dan arus lampu hadapan sama-sama melalui rintangan dalam. Arus lampu hadapan pula bergantung pada <InlineMath math="V" />, jadi **tulis satu persamaan dan selesaikan untuk <InlineMath math="V" />**.
+
+<BlockMath math="\begin{aligned}
+V&=E-Ir\\
+V&=12.6-0.020\left(150+\frac{V}{1.309}\right)\\
+V&=12.6-3.0-0.0153V\\
+1.0153V&=9.6\\
+V&=9.455\text{ V}
+\end{aligned}" />
+
+Carta alir di bawah mengikut rantai yang sama daripada rintangan lampu hadapan hingga kuasanya. Perhatikan gelungnya: arus lampu hadapan memerlukan <InlineMath math="V" />, dan <InlineMath math="V" /> memerlukan arus lampu hadapan.
 
 <Mermaid
   title={<>Lampu Hadapan Berkongsi Voltan yang Hilang dalam Bateri</>}
@@ -15,12 +49,35 @@ Lampu hadapan mempunyai <InlineMath math="12^2 \div 110 = 1.31\,\Omega" />, jadi
   `}
 />
 
-Itu memberi <InlineMath math="1.0153\,V = 9.6" />, jadi <InlineMath math="V = 9.46" /> V. Lampu hadapan mengeluarkan <InlineMath math="9.46^2 \div 1.31 = 68" /> W, kerana pada rintangan tetap kuasa berkadar dengan **kuasa dua voltan**.
+Menulis semuanya dalam sebutan <InlineMath math="V" /> memutuskan gelung itu, dan voltan terminal **turun kepada kira-kira <InlineMath math="9.46\text{ V}" />** semasa motor penghidup berjalan.
 
-**Pembaziran di dalam bateri**: bateri membekalkan <InlineMath math="150 + 9.46 \div 1.31 = 157" /> A. Ia menghasilkan <InlineMath math="12.6 \times 157 = 1980" /> W, dan rintangan dalamnya membazirkan <InlineMath math="157^2 \times 0.020 = 494" /> W, kira-kira <InlineMath math="25\%" />, pecahan yang sama dengan **voltan yang hilang**.
+## Kuasa lampu hadapan
 
-# Mengapa pilihan lain salah
+Pada rintangan tetap, **kuasa bergantung pada kuasa dua voltan**.
 
-- <InlineMath math="110\text{ W}" /> mengabaikan voltan yang hilang di dalam bateri apabila **arus besar** mengalir.
-- <InlineMath math="70\text{ W}" /> dan <InlineMath math="24\%" /> meninggalkan **arus lampu hadapan sendiri**, yang juga melalui rintangan dalam.
-- <InlineMath math="87\text{ W}" /> mengubah kuasa berkadar dengan voltan, tetapi pada rintangan tetap ia berkadar dengan **kuasa dua**.
+<BlockMath math="P=\frac{V^2}{R}=\frac{9.455^2}{1.309}=68.3\text{ W}\approx68\text{ W}" />
+
+Lampu hadapan malap kepada kira-kira <InlineMath math="68\text{ W}" />, **lebih kurang tiga perlima daripada kadarnya**, kerana voltan terminal jauh di bawah <InlineMath math="12\text{ V}" />.
+
+## Kuasa yang dibazirkan di dalam bateri
+
+Bateri menghasilkan <InlineMath math="EI" /> kesemuanya, dan **rintangan dalamnya membazirkan <InlineMath math="I^2r" />** daripada jumlah itu. Mula-mula jumlahkan dua arus.
+
+<BlockMath math="\begin{aligned}
+I&=150+\frac{9.455}{1.309}=150+7.22=157.2\text{ A}\\
+P_{\text{jumlah}}&=EI=(12.6)(157.2)=1981\text{ W}\\
+P_{\text{hilang}}&=I^2r=(157.2)^2(0.020)=494.2\text{ W}\\
+\frac{P_{\text{hilang}}}{P_{\text{jumlah}}}&=\frac{494.2}{1981}=0.249\approx25\%
+\end{aligned}" />
+
+Kira-kira satu perempat kuasa bertukar menjadi haba di dalam bateri, pecahan yang sama dengan **voltan yang hilang daripada <InlineMath math="12.6\text{ V}" />**.
+
+## Silap dengan voltan yang hilang
+
+- <InlineMath math="110\text{ W}" /> tanpa pembaziran mengabaikan rintangan dalam, sedangkan **arus yang besar menghilangkan voltan di dalam bateri**.
+- <InlineMath math="70\text{ W}" /> dengan kira-kira <InlineMath math="24\%" /> meninggalkan **arus lampu hadapan sendiri**, yang juga melalui rintangan dalam.
+- <InlineMath math="87\text{ W}" /> membiarkan kuasa lampu hadapan berkurang berkadar terus dengan voltan, sedangkan pada rintangan tetap kuasa berkadar dengan **kuasa dua voltan**.
+
+# Jawapan
+
+Semasa motor penghidup berjalan, lampu hadapan mengeluarkan **kira-kira <InlineMath math="68\text{ W}" />, dan kira-kira <InlineMath math="25\%" /> daripada kuasa bateri dibazirkan di dalamnya**.
