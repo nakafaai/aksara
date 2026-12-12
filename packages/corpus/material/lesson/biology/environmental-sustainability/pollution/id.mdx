@@ -1,0 +1,137 @@
+export const metadata = {
+  title: "Lima Jenis Pencemaran",
+  description:
+    "Cocokkan lima jenis pencemaran dengan sumber dan dampaknya, jelaskan hujan asam dan penumpukan pestisida, lalu hitung oksigen di air hangat dan jarak aman dari bunyi.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Kelestarian Lingkungan",
+};
+
+## Lima Bentuk Pencemaran
+
+Penggundulan hutan dan kisah oksigen di sungai tercemar dibahas di [penggundulan hutan dan pencemaran air](/id/materi/biologi/kelestarian-lingkungan/penggundulan-hutan-dan-pencemaran-air). Halaman ini membahas **jenis pencemaran lainnya** dan menghitung dua di antaranya.
+
+Air hanyalah satu dari lima jenis pencemaran. Tabel ini menyebut sumber utama dan akibat masing-masing. Baca setiap baris sebagai sebab dan akibatnya.
+
+| Pencemaran | Sumber utama | Akibat bagi makhluk hidup |
+| :--- | :--- | :--- |
+| Udara | Asap kendaraan dan pabrik, pembakaran terbuka | Partikel kabut asap merusak paru-paru, serta sulfur dioksida dan nitrogen oksida membentuk hujan asam |
+| Air | Limbah rumah tangga, limpasan ladang, limbah pabrik | BOD tinggi, eutrofikasi, ikan mati |
+| Tanah | Pestisida, logam berat, air lindi dari tempat pembuangan sampah | Racun menumpuk di sepanjang rantai makanan dan membunuh organisme tanah |
+| Termal | Air pendingin panas dari pembangkit listrik dan pabrik | Air hangat menampung lebih sedikit oksigen, jadi ikan sesak napas |
+| Suara | Proyek bangunan, lalu lintas, mesin | Gangguan pendengaran, stres, dan tidur terganggu |
+
+## Hujan Asam dan Pestisida
+
+**Hujan asam** terbentuk saat sulfur dioksida dan nitrogen oksida larut dalam air hujan menjadi asam sulfat dan asam nitrat. Hujan asam menurunkan pH danau dan tanah, merusak daun, dan mengikis bangunan.
+
+Pestisida di tanah menunjukkan bahaya lain: racun yang tidak terurai berpindah dari mangsa ke pemangsa dan **makin pekat di setiap tingkat rantai makanan**, jadi pemangsa puncak menanggung kadar paling tinggi.
+
+> Pencemaran udara tidak tinggal di tempat asalnya. Angin membawa sulfur dioksida dan nitrogen oksida melintasi batas negara, sehingga hujan asam bisa turun di hutan yang jauh dari pabrik mana pun.
+
+## Pencemaran Termal
+
+Pencemaran termal bekerja lewat satu fakta fisika: **air hangat menampung lebih sedikit oksigen terlarut** daripada air dingin. Geser penggeser suhu dan baca jumlah oksigen terbanyak yang bisa ditampung air tawar.
+
+<MathVisual
+  title={<>Air yang Lebih Hangat Menampung Lebih Sedikit Oksigen</>}
+  description={
+    <>
+      Oksigen terbanyak yang bisa larut dalam air tawar di permukaan laut,
+      dalam mg/L, dari <InlineMath math="0^\circ\text{C}" /> sampai{" "}
+      <InlineMath math="40^\circ\text{C}" />, menurut persamaan Benson dan
+      Krause yang dipakai laboratorium air.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 40 }, y: { min: 0, max: 16 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "w", min: 0, max: 40, value: 28, step: 1, label: "w" },
+    ],
+    objects: [
+      { id: "solubility", kind: "function", appearance: "primary", formula: "exp(-139.34411 + 157570.1/(x + 273.15) - 66423080/(x + 273.15)^2 + 12438000000/(x + 273.15)^3 - 862194900000/(x + 273.15)^4)", domain: { min: 0, max: 40 } },
+      { id: "river", kind: "marker", appearance: "answer", x: "w", y: "exp(-139.34411 + 157570.1/(w + 273.15) - 66423080/(w + 273.15)^2 + 12438000000/(w + 273.15)^3 - 862194900000/(w + 273.15)^4)" },
+    ],
+    labels: [
+      { key: "river", objectId: "river", at: { x: "w", y: "exp(-139.34411 + 157570.1/(w + 273.15) - 66423080/(w + 273.15)^2 + 12438000000/(w + 273.15)^3 - 862194900000/(w + 273.15)^4)" }, placement: "above-right" },
+    ],
+    readouts: [
+      { key: "saturation", formula: "exp(-139.34411 + 157570.1/(w + 273.15) - 66423080/(w + 273.15)^2 + 12438000000/(w + 273.15)^3 - 862194900000/(w + 273.15)^4)" },
+    ],
+  }}
+  labels={{
+    w: <>Suhu air <InlineMath math="w" /> dalam <InlineMath math="^\circ\text{C}" /></>,
+    river: <>Air sungai</>,
+    saturation: <>Oksigen terlarut terbanyak dalam mg/L</>,
+  }}
+/>
+
+Sungai bersuhu <InlineMath math="28^\circ\text{C}" /> bisa menampung <InlineMath math="7{,}83\text{ mg/L}" /> oksigen. Air panas dari pembangkit listrik menghangatkannya sampai <InlineMath math="32^\circ\text{C}" />, dan pada suhu itu air hanya bisa menampung <InlineMath math="7{,}31\text{ mg/L}" />. Walau panas tidak menambahkan zat kimia asing, panas tetap tergolong pencemaran karena kehilangan <InlineMath math="0{,}52\text{ mg/L}" /> oksigen saat ikan bernapas lebih cepat sama-sama mencekik kehidupan sungai.
+
+## Bunyi Melemah oleh Jarak
+
+Bunyi adalah satu-satunya pencemaran yang bisa kamu ukur dengan ponsel. Dampaknya bergantung pada **seberapa keras sumbernya dan seberapa jauh kamu berdiri**, sehingga mesin yang sama bisa aman dari seberang jalan tetapi berbahaya di dekatnya.
+
+### Mesin Pancang
+
+Bunyi melemah seiring jarak. Dari sumber kecil di ruang terbuka, tingkat bunyi turun sebesar <InlineMath math="20\log r" /> desibel pada jarak <InlineMath math="r" /> meter, dibandingkan tingkatnya pada jarak <InlineMath math="1" /> meter. Pendengaran bisa rusak oleh bunyi <InlineMath math="85" /> desibel yang didengar sepanjang hari kerja. Keraskan sumbernya dan cari jarak saat tingkat bunyinya turun ke batas itu.
+
+<MathVisual
+  title={<>Mesin Bising Terdengar Lebih Pelan dari Jauh</>}
+  description={
+    <>
+      Tingkat bunyi <InlineMath math="L = s - 20\log r" /> desibel pada jarak{" "}
+      <InlineMath math="r" /> meter, dengan <InlineMath math="s" /> tingkat
+      bunyi pada <InlineMath math="1" /> meter. Daerah yang diarsir ada di atas{" "}
+      <InlineMath math="85" /> desibel.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 40 }, y: { min: 40, max: 120 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "s", min: 90, max: 115, value: 110, step: 1, label: "s" },
+    ],
+    objects: [
+      { id: "level", kind: "function", appearance: "primary", formula: "s - 20 log(x)", domain: { min: 1, max: 40 } },
+      { id: "loud", kind: "region", appearance: "warning", inequalities: ["y > 85", "y < 120", "x > 0", "x < 40"] },
+      { id: "limit", kind: "marker", appearance: "answer", x: "10^((s - 85)/20)", y: "85" },
+    ],
+    labels: [
+      { key: "limit", objectId: "limit", at: { x: "10^((s - 85)/20)", y: "85" }, placement: "below-right" },
+    ],
+    readouts: [
+      { key: "distance", formula: "10^((s - 85)/20)" },
+    ],
+  }}
+  labels={{
+    s: <>Tingkat bunyi pada <InlineMath math="1" /> meter <InlineMath math="s" /> dalam dB</>,
+    limit: <>Turun ke <InlineMath math="85" /> dB</>,
+    distance: <>Jarak sampai <InlineMath math="85" /> dB dalam meter</>,
+  }}
+/>
+
+Ambil contoh mesin pancang yang berbunyi <InlineMath math="110" /> desibel saat diukur <InlineMath math="1" /> meter dari mesin. Samakan tingkat bunyinya dengan <InlineMath math="85" /> lalu cari <InlineMath math="r" />:
+
+<MathContainer>
+<BlockMath math="110 - 20\log r = 85" />
+<BlockMath math="\log r = \frac{25}{20} = 1{,}25 \quad\Rightarrow\quad r = 10^{1{,}25} = 17{,}8\text{ m}" />
+</MathContainer>
+
+Cek dengan melipatgandakan jarak: setiap kali jarak menjadi dua kali, tingkat bunyi turun <InlineMath math="20\log 2 = 6{,}0" /> desibel, bukan langsung memotong angka desibelnya menjadi separuh. Pada <InlineMath math="16\text{ m}" />, yaitu empat kali lipat dua dari <InlineMath math="1\text{ m}" />, tingkatnya <InlineMath math="110 - 24 = 86" /> desibel, sedikit di atas batas, jadi <InlineMath math="17{,}8\text{ m}" /> memang pas. Pekerja yang lebih dekat dari jarak itu butuh **pelindung telinga**.
+
+### Sebuah Genset
+
+Sebuah genset berbunyi <InlineMath math="100" /> desibel pada jarak <InlineMath math="1" /> meter. **Pada jarak berapa** tingkat bunyinya turun ke <InlineMath math="85" /> desibel?
+
+Samakan tingkat bunyinya dengan <InlineMath math="85" /> desibel lalu selesaikan:
+
+<MathContainer>
+<BlockMath math="100 - 20\log r = 85" />
+<BlockMath math="\log r = \frac{15}{20} = 0{,}75 \quad\Rightarrow\quad r = 10^{0{,}75} = 5{,}6\text{ m}" />
+</MathContainer>
+
+Uji dengan melipatgandakan jarak: pada <InlineMath math="4\text{ m}" />, yaitu dua kali lipat dua, tingkatnya <InlineMath math="100 - 12 = 88" /> desibel, dan pada <InlineMath math="8\text{ m}" /> tingkatnya <InlineMath math="82" />. Jawaban <InlineMath math="5{,}6\text{ m}" /> ada di antara keduanya, sesuai harapan.

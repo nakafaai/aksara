@@ -1,0 +1,119 @@
+export const metadata = {
+  title: "Penggundulan Hutan dan Pencemaran Air",
+  description:
+    "Ikuti cara penggundulan hutan memicu banjir, modelkan penurunan oksigen di hilir saluran limbah, jelaskan eutrofikasi, dan urutkan sampel air menurut BOD.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Kelestarian Lingkungan",
+};
+
+## Memakai Alam Secara Lestari
+
+**Kelestarian lingkungan** berarti memenuhi kebutuhan manusia sekarang sambil menjaga ekosistem tetap cukup sehat untuk memenuhi kebutuhan manusia di masa depan. Ancaman utamanya datang dari kegiatan manusia: **penggundulan hutan, pencemaran, hilangnya keanekaragaman hayati, eutrofikasi, dan pertumbuhan penduduk yang pesat**.
+
+Kebutuhan manusia akan lahan, energi, dan pembuangan limbah menekan ekosistem lewat tiga jalur utama: **pembukaan hutan**, **pencemaran air yang menguras oksigen**, serta **pencemaran udara, tanah, panas, dan bunyi**. Setiap jalur merusak habitat secara langsung dan memicu dampak berantai jauh dari sumber awalnya.
+
+Halaman ini membahas hutan dan sungai. Pencemaran udara, tanah, panas, dan bunyi dibahas di [lima jenis pencemaran](/id/materi/biologi/kelestarian-lingkungan/lima-jenis-pencemaran), sedangkan upaya manusia menghadapinya dibahas di [konservasi dan pertanian berkelanjutan](/id/materi/biologi/kelestarian-lingkungan/konservasi-dan-pertanian-berkelanjutan) serta [teknologi hijau](/id/materi/biologi/kelestarian-lingkungan/teknologi-hijau).
+
+Perubahan iklim juga termasuk ancaman. Cara gas rumah kaca memerangkap panas punya ceritanya sendiri di [penyebab perubahan iklim](/id/materi/biologi/perubahan-iklim/penyebab-perubahan-iklim), jadi di sini fokusnya pada ancaman lain dan pada apa yang dilakukan manusia untuk menghadapinya.
+
+## Saat Hutan Ditebang
+
+**Penggundulan hutan** atau deforestasi adalah pembukaan hutan secara permanen untuk ladang, perkebunan, jalan, tambang, atau kota. Penduduk yang terus bertambah butuh lebih banyak lahan, pangan, air, dan kayu, jadi tekanan terhadap hutan ikut naik. Hilangnya pohon memicu rantai akibat, karena **akar, daun, dan serasah menahan tanah dan air di tempatnya**.
+
+<Mermaid
+  title={<>Yang Terjadi setelah Hutan Dibuka</>}
+  description={<>Setiap panah menghubungkan satu perubahan dengan akibatnya, memperlihatkan kenapa tanah gundul di hulu memicu banjir di hilir.</>}
+  chart={`flowchart TD
+    A["Hutan dibuka"] --> B["Habitat hilang"]
+    A --> C["Tanah terbuka terkena hujan"]
+    B --> D["Spesies berkurang atau punah"]
+    C --> E["Erosi tanah dan longsor"]
+    E --> F["Sungai dipenuhi lumpur"]
+    C --> G["Air hujan mengalir lebih cepat"]
+    G --> H["Banjir bandang di hilir"]`}
+/>
+
+Baca bagannya dari atas. Hujan di hutan meresap ke serasah yang gembur dan sampai ke sungai perlahan-lahan. Hujan di tanah gundul langsung mengalir di permukaan sambil membawa tanah.
+
+Lumpur itu membuat air sungai keruh, menghalangi cahaya untuk tumbuhan air, dan mendangkalkan alur sungai, sehingga hujan badai yang sama kini membanjiri daerah hilir. Hewan yang hanya hidup di hutan itu kehilangan makanan dan tempat berlindung. Begitulah **hilangnya habitat mendorong hilangnya keanekaragaman hayati**.
+
+## Oksigen di Sungai Tercemar
+
+Limbah rumah tangga, limbah peternakan, dan limbah pabrik membawa bahan organik ke sungai. Bakteri menguraikan bahan itu dan memakai oksigen terlarut saat melakukannya. Banyaknya oksigen yang dipakai mikroorganisme untuk menguraikan bahan organik dalam sampel air disebut **kebutuhan oksigen biokimia (BOD)**. **Makin tinggi BOD, makin tercemar airnya**, karena makin banyak makanan bagi bakteri berarti makin banyak oksigen yang direbut dari ikan.
+
+Di hilir saluran limbah, kadar oksigen mula-mula turun, lalu pulih saat bahan organiknya habis terurai dan udara larut kembali ke air. Penurunan ini disebut **kurva penurunan oksigen**. Model di bawah menganggap air bersih menampung <InlineMath math="8\text{ mg/L}" /> oksigen, dengan laju penguraian dan laju pencampuran dengan udara yang tetap. Naikkan BOD air yang masuk ke sungai dan perhatikan titik terendahnya.
+
+<MathVisual
+  title={<>Penurunan Oksigen di Hilir Saluran Limbah</>}
+  description={
+    <>
+      Oksigen terlarut{" "}
+      <InlineMath math="O(t) = 8 - b(e^{-0{,}3t} - e^{-0{,}6t})" /> mg/L,
+      dengan <InlineMath math="t" /> lama air mengalir dalam hari dan{" "}
+      <InlineMath math="b" /> BOD di mulut saluran. Daerah yang diarsir ada di
+      bawah <InlineMath math="5\text{ mg/L}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10 }, y: { min: 0, max: 9 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "b", min: 0, max: 30, value: 20, step: 1, label: "b" },
+    ],
+    objects: [
+      { id: "oxygen", kind: "function", appearance: "primary", formula: "8 - b(exp(-0.3x) - exp(-0.6x))", domain: { min: 0, max: 10 } },
+      { id: "fish", kind: "region", appearance: "warning", inequalities: ["y < 5", "y > 0", "x > 0", "x < 10"] },
+      { id: "lowest", kind: "marker", appearance: "answer", x: "ln(2)/0.3", y: "8 - 0.25b" },
+    ],
+    labels: [
+      { key: "lowest", objectId: "lowest", at: { x: "ln(2)/0.3", y: "8 - 0.25b" }, placement: "below-right" },
+    ],
+    readouts: [
+      { key: "minimum", formula: "8 - 0.25b" },
+    ],
+  }}
+  labels={{
+    b: <>BOD di mulut saluran <InlineMath math="b" /> dalam mg/L</>,
+    lowest: <>Oksigen terendah</>,
+    minimum: <>Oksigen terlarut terendah dalam mg/L</>,
+  }}
+/>
+
+Hitung untuk BOD <InlineMath math="20\text{ mg/L}" />. Dalam model ini titik terendah muncul saat faktor <InlineMath math="e^{-0{,}3t}" /> turun menjadi setengah, sehingga bagian dalam kurungnya bernilai seperempat:
+
+<MathContainer>
+<BlockMath math="e^{-0{,}3t} = \frac{1}{2} \quad\Rightarrow\quad t = \frac{\ln 2}{0{,}3} = 2{,}31\text{ hari}" />
+<BlockMath math="O_{\min} = 8 - b\left(\frac{1}{2} - \frac{1}{4}\right) = 8 - \frac{20}{4} = 3\text{ mg/L}" />
+</MathContainer>
+
+Oksigen di bawah sekitar <InlineMath math="5\text{ mg/L}" /> membuat ikan dan hewan air lain tertekan, jadi bagian sungai di sekitar hari kedua akan membuat mereka sesak napas. Cek dengan penggeser: pada <InlineMath math="b = 20" />, pembacaan menunjukkan <InlineMath math="3" />. BOD terbesar yang menjaga kurva tetap di atas daerah arsiran memenuhi <InlineMath math="8 - b/4 = 5" />, jadi <InlineMath math="b = 12\text{ mg/L}" />.
+
+> BOD tinggi bukan berarti air kaya oksigen, melainkan mikroba sedang rakus menyedot oksigen terlarut. Itulah sebabnya biru metilena paling cepat pudar pada sampel air yang paling kotor.
+
+## Pupuk dan Ledakan Alga
+
+Pupuk yang terbawa air dari ladang memicu masalah serupa yang lebih lambat, yaitu **eutrofikasi**. Nitrat dan fosfat menyuburkan ledakan alga di permukaan air. Lapisan alga menghalangi cahaya, tumbuhan di bawahnya mati, dan saat alga ikut mati, bakteri menguraikan semuanya. **Para pengurai menaikkan BOD**, oksigen turun, dan ikan mati karena kekurangan oksigen, bukan karena pupuknya beracun langsung.
+
+Dalam percobaan air di laboratorium, banyak siswa keliru membaca warna biru metilena. Karena biru metilena kehilangan warnanya saat oksigen habis dipakai, **makin cepat sampel menjadi tidak berwarna, makin tinggi BOD-nya** dan makin berat pencemaran organiknya.
+
+## Dua Kasus Sungai
+
+Sekarang gunakan **BOD dan penurunan oksigen** untuk dua keputusan yang mungkin dihadapi petugas pengawas air. Kerjakan setiap kasus di kertas lebih dulu, lalu bandingkan alasanmu dengan pembahasan di bawahnya.
+
+### Mengurutkan Tiga Sampel
+
+Biru metilena diteteskan ke tiga sampel air. Warnanya hilang setelah <InlineMath math="40" /> menit di sampel P, <InlineMath math="3" /> jam di sampel Q, dan <InlineMath math="5" /> hari di sampel R. Urutkan sampel dari yang paling tercemar sampai yang paling sedikit tercemar, lalu jelaskan.
+
+Urutan dari yang paling tercemar adalah **P, Q, R**. Biru metilena kehilangan warnanya saat oksigen habis dipakai. Sampel P menghabiskan oksigennya paling cepat, jadi sampel itu berisi paling banyak mikroorganisme dan bahan organik serta punya BOD tertinggi. Sampel R mempertahankan oksigennya berhari-hari, cocok dengan air yang hampir bersih.
+
+### Limbah dari Pabrik
+
+Dalam model penurunan oksigen <InlineMath math="O_{\min} = 8 - b/4" />, sebuah pabrik membuang limbah dengan BOD <InlineMath math="16\text{ mg/L}" />. Apakah ikan bisa bertahan di hilir? Berapa BOD yang membuat titik terendahnya tepat <InlineMath math="5\text{ mg/L}" />?
+
+Masukkan <InlineMath math="b = 16" /> ke model:
+
+<BlockMath math="O_{\min} = 8 - \frac{16}{4} = 4\text{ mg/L}" />
+
+Titik terendahnya di bawah <InlineMath math="5\text{ mg/L}" />, jadi **ikan akan tertekan dan bisa mati** di sekitar hari kedua di hilir. Agar titik terendahnya tepat <InlineMath math="5\text{ mg/L}" />, selesaikan <InlineMath math="8 - b/4 = 5" />, yang memberi <InlineMath math="b = 12\text{ mg/L}" />.
