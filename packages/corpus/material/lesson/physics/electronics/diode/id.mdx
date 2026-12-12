@@ -1,0 +1,116 @@
+export const metadata = {
+  title: "Dioda Semikonduktor dan Penyearahan",
+  description:
+    "Lihat cara doping membuat silikon tipe n dan p, kenapa dioda menghantar satu arah, dan cara jembatan dioda serta kapasitor menyearahkan arus bolak-balik.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Elektronika",
+};
+
+## Doping pada Silikon Murni
+
+**Dioda** adalah komponen yang hanya membiarkan arus mengalir satu arah. Dioda dibuat dari silikon dengan dua bagian yang diolah berbeda. Silikon murni menghantar listrik dengan buruk, jadi pembuatnya menambahkan sedikit atom lain, proses yang disebut **doping**, supaya silikon punya pembawa muatan.
+
+Menambahkan fosfor menghasilkan **silikon tipe n**, yang arusnya dibawa elektron bebas tambahan. Menambahkan boron menghasilkan **silikon tipe p**, yang kekurangan elektronnya, disebut **hole**, berperan sebagai pembawa positif. Grafik arus terhadap tegangan dan meja penyearah nanti menunjukkan akibat penghantaran satu arah ini pada rangkaian.
+
+Kesalahan yang sering muncul adalah mengira silikon tipe n bermuatan negatif. Setiap atom fosfor membawa satu elektron tambahan, tetapi juga satu proton tambahan di intinya, jadi **kedua kristal hasil doping tetap netral**. Namanya menunjukkan pembawa muatan mayoritas, bukan muatan kristalnya.
+
+## Pertemuan Dua Jenis Silikon
+
+Sambungkan silikon tipe p dan tipe n, maka elektron bebas di dekat batasnya mengisi hole di sekitarnya. Tersisa daerah tipis tanpa pembawa muatan bebas, yaitu **lapisan deplesi**, yang bekerja seperti penghalang. Arah dorongan baterai menentukan apakah penghalang itu menyempit atau melebar.
+
+### Bias Maju Menghantar
+
+Hubungkan sisi p ke kutub positif, maka penghalangnya menyempit. Mula-mula hampir tidak ada arus, lalu arusnya melonjak begitu dioda silikon mencapai sekitar <InlineMath math="0{,}7\text{ V}" />. Geser tegangan maju dan perhatikan di mana kurvanya melesat.
+
+<MathVisual
+  title={<>Kurva Arus Dioda Silikon pada Bias Maju</>}
+  description={
+    <>
+      Model dioda <InlineMath math="I = 0{,}0001\,e^{V/0{,}05}" /> dalam mA. Pada{" "}
+      <InlineMath math="0{,}4\ \text{V}" /> arusnya di bawah{" "}
+      <InlineMath math="0{,}3\ \text{mA}" />, lalu pada{" "}
+      <InlineMath math="0{,}7\ \text{V}" /> melampaui{" "}
+      <InlineMath math="100\ \text{mA}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 0.72 }, y: { min: 0, max: 200 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "d", min: 0, max: 0.72, value: 0.6, step: 0.01, label: "d" },
+    ],
+    objects: [
+      { id: "diode", kind: "function", appearance: "primary", formula: "0.0001*exp(x/0.05)", domain: { min: 0, max: 0.72 } },
+      { id: "now", kind: "marker", x: "d", y: "0.0001*exp(d/0.05)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "current", formula: "0.0001*exp(d/0.05)" },
+    ],
+  }}
+  labels={{
+    d: <>Tegangan bias maju dalam <InlineMath math="\text{V}" /></>,
+    current: <>Arus dioda dalam <InlineMath math="\text{mA}" /></>,
+  }}
+/>
+
+Arusnya masih di bawah <InlineMath math="0{,}3\text{ mA}" /> pada <InlineMath math="0{,}4\text{ V}" />, tetapi sudah lebih dari <InlineMath math="100\text{ mA}" /> pada <InlineMath math="0{,}7\text{ V}" />. **Tegangan ambang** yang tajam itulah alasan dioda silikon di rangkaian selalu mengambil sekitar <InlineMath math="0{,}7\text{ V}" /> untuk dirinya sendiri.
+
+### Bias Mundur Menghambat
+
+Hubungkan sisi p ke kutub negatif, maka lapisan deplesi melebar, jadi **hampir tidak ada arus yang mengalir**. Dioda bekerja seperti katup satu arah di pipa air: dorongan dari belakang justru membuatnya makin rapat.
+
+**Dioda pancaran cahaya** atau LED bekerja dengan cara yang sama, tetapi saat diberi bias maju, elektron dan hole-nya bertemu dan melepaskan energi sebagai cahaya. Itulah sebabnya LED yang terpasang terbalik tetap padam.
+
+## Menyearahkan Arus Listrik
+
+Listrik rumah berupa arus bolak-balik, sedangkan pengisi daya ponsel dan radio butuh arus searah. **Penyearahan** mengubah yang satu menjadi yang lain. Satu dioda hanya meloloskan setengah gelombang positif dari setiap siklus, yang disebut **penyearahan setengah gelombang**. Jembatan empat dioda ikut membalik setengah gelombang negatif, yang disebut **penyearahan gelombang penuh**.
+
+Bandingkan ketiga mode pada sumber <InlineMath math="12\text{ V}" />, <InlineMath math="50\text{ Hz}" />. Dioda mana yang menyala di setiap setengah siklus, dan bagaimana keluaran di osiloskop berubah?
+
+<RectifierDiodeLab
+  title={<>Meja Penyearah Dioda dan Osiloskop</>}
+  description={
+    <>
+      Bandingkan penyearah setengah gelombang, jembatan empat dioda, dan
+      penyearah dengan kapasitor perata pada sumber bolak-balik{" "}
+      <InlineMath math="12\ \text{V}" /> dan frekuensi{" "}
+      <InlineMath math="50\ \text{Hz}" />.
+    </>
+  }
+  frequency={{ max: 100, min: 25, value: 50 }}
+  modes={["halfWave", "fullWave", "smoothed"]}
+  peakVoltage={12}
+  labels={{
+    conduction: <>Jalur dioda menghantar</>,
+    frequency: "Frekuensi AC (Hz)",
+    inputWave: <>Gelombang masukan AC</>,
+    mode: "Mode penyearah",
+    modes: {
+      fullWave: "Gelombang penuh",
+      halfWave: "Setengah gelombang",
+      smoothed: "Perata kapasitor",
+    },
+    outputWave: <>Gelombang keluaran DC</>,
+    parts: {
+      acSource: "Sumber AC",
+      capacitor: "Kapasitor perata",
+      diodeBridge: "Jembatan dioda",
+      loadResistor: "Resistor beban",
+      oscilloscope: "Osiloskop",
+    },
+    ripple: <>Faktor riak tegangan</>,
+    view: "Meja rangkaian penyearah dioda tiga dimensi dengan osiloskop langsung",
+  }}
+/>
+
+Pada sumber <InlineMath math="50\text{ Hz}" />, penyearahan setengah gelombang memberi <InlineMath math="50" /> denyut per detik, sedangkan jembatan gelombang penuh memberi <InlineMath math="100" />, karena **jembatan itu memakai kedua setengah dari setiap siklus**. Kedua keluarannya searah karena tidak pernah berganti tanda, tetapi masih naik turun.
+
+## Meratakan Riak Tegangan
+
+**Kapasitor** yang dipasang paralel dengan beban meratakan naik turun itu. Kapasitor terisi sampai tegangan puncak, lalu melepaskan muatannya ke beban saat tegangan hasil penyearahan turun, sehingga lembah di antara puncak terisi.
+
+> Jembatan empat dioda membalik setengah siklus negatif sehingga jumlah denyutnya dua kali lipat, dan kapasitor yang paralel dengan beban terisi di setiap puncak lalu melepas muatan ke lembah untuk meratakan riak.
+
+Kapasitor yang lebih besar, atau arus beban yang lebih kecil, membuat tegangan turun lebih sedikit di antara puncak. Keluaran gelombang penuh juga lebih mudah diratakan, karena puncak berikutnya datang setelah <InlineMath math="0{,}01\text{ s}" />, bukan <InlineMath math="0{,}02\text{ s}" />, jadi kapasitor hanya punya **separuh waktu untuk melepas muatan**.

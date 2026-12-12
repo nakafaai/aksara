@@ -114,7 +114,7 @@ export const merdekaClass12PhysicsTopicNodes = [
             ...merdekaLearningOutcomes,
           },
           {
-            code: "Bab 6 Pengantar Instrumental Digital, A Sistem Elektronika dan B Semikonduktor",
+            code: "Bab 6 Pengantar Instrumental Digital, A sampai C",
             ...physicsBookXII,
           },
         ],
