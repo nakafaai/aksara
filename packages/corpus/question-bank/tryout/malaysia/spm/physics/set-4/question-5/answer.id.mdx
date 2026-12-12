@@ -1,6 +1,20 @@
-# Jumlahkan dua jarak berhenti, lalu cari gaya dan waktunya
+# Diketahui
 
-Terhadap tanah pengemudi menempuh jarak zona remuk **ditambah** regangan sabuk, <InlineMath math="0{,}40 + 0{,}20 = 0{,}60" /> m, sambil melambat dari <InlineMath math="15" /> m/s sampai diam.
+Sebuah mobil berkelajuan <InlineMath math="15\text{ m s}^{-1}" /> menabrak tembok. Zona remuknya terlipat <InlineMath math="0{,}40\text{ m}" /> saat mobil berhenti, dan **sabuk pengaman meregang <InlineMath math="0{,}20\text{ m}" /> lagi** saat pengemudi <InlineMath math="70\text{ kg}" /> berhenti, dengan sabuk sebagai satu-satunya gaya pada pengemudi. Tanpa sabuk, pengemudi akan mencapai dasbor <InlineMath math="0{,}40\text{ m}" /> di depan masih pada <InlineMath math="15\text{ m s}^{-1}" /> dan berhenti dalam <InlineMath math="5{,}0\text{ cm}" />. Tiap perlambatan dianggap tetap.
+
+# Ditanyakan
+
+Gaya rata-rata yang diberikan sabuk, dan berapa kali lebih besar gaya rata-rata dari dasbor.
+
+# Penyelesaian
+
+Bayangkan menangkap bola yang cepat. Menarik tangan ke belakang saat menangkap memperpanjang jarak henti, dan **makin panjang jarak hentinya, makin lembut gayanya**. Sabuk dan zona remuk memberi pengemudi tangkapan yang panjang, sedangkan dasbor memberi tangkapan yang sangat pendek.
+
+> Untuk kehilangan kelajuan yang sama, gaya henti rata-rata berbanding terbalik dengan jarak henti.
+
+## Jarak henti dengan sabuk
+
+Terhadap tanah, pengemudi bergerak bersama mobil yang remuk lalu ke sabuk yang meregang, jadi **kedua jarak itu dijumlahkan**. Diagram alir berikut mengikuti jarak itu sampai ke gaya sabuk. Baca dari kiri ke kanan.
 
 <Mermaid
   title={<>Jarak yang Ditempuh Pengemudi Saat Berhenti</>}
@@ -9,17 +23,32 @@ Terhadap tanah pengemudi menempuh jarak zona remuk **ditambah** regangan sabuk, 
     flowchart LR
       N0["Zona remuk 0,40 m + sabuk 0,20 m = 0,60 m"] --> N1["a = 15² ÷ (2 × 0,60) = 188 m s⁻²"]
       N1 --> N2["F = 70 × 188 = 1,3 × 10⁴ N"]
-      N0 --> N4["t = 0,60 ÷ 7,5 = 0,080 s"]
-      N3["Kelajuan rata-rata 7,5 m s⁻¹"] --> N4
   `}
 />
 
-Perlambatannya <InlineMath math="15^2 \div (2 \times 0{,}60) = 188\text{ m s}^{-2}" />, jadi sabuk menarik dengan <InlineMath math="70 \times 188 = 1{,}3 \times 10^4" /> N. Kelajuan rata-ratanya <InlineMath math="7{,}5" /> m/s, jadi pengereman memakan <InlineMath math="0{,}60 \div 7{,}5 = 0{,}080" /> s.
+**Seluruh <InlineMath math="0{,}60\text{ m}" /> itu memperlambat pengemudi**, seperti langkah berikut:
 
-**Tanpa sabuk**: pengemudi mencapai dasbor masih pada <InlineMath math="15" /> m/s dan berhenti dalam <InlineMath math="0{,}050" /> m: <InlineMath math="a = 15^2 \div (2 \times 0{,}050) = 2250\text{ m s}^{-2}" />, gaya <InlineMath math="70 \times 2250 = 1{,}6 \times 10^5" /> N. Itu <InlineMath math="0{,}60 \div 0{,}050 = 12" /> kali gaya sabuk, karena energi kinetik yang sama dihilangkan dalam seperdua belas jaraknya.
+<BlockMath math="\begin{aligned}
+a&=\dfrac{v^2}{2s}=\dfrac{15^2}{2\times0{,}60}=187{,}5\text{ m s}^{-2}\\
+F&=70\times187{,}5=1{,}3\times10^4\text{ N}
+\end{aligned}" />
 
-# Kenapa pilihan lain salah
+## Tanpa sabuk
 
-- <InlineMath math="3{,}9 \times 10^4\text{ N}" /> hanya memakai <InlineMath math="0{,}20" /> m sabuk dan lupa pengemudi juga bergerak bersama **mobil yang remuk**.
-- <InlineMath math="1{,}3" /> kali membiarkan dasbor menghentikan pengemudi sepanjang jarak remuk juga, padahal pengemudi tanpa sabuk mencapainya masih pada kecepatan penuh.
-- <InlineMath math="2{,}6 \times 10^4\text{ N}" /> membagi jarak dengan kelajuan awal untuk waktunya, padahal pengemudi melambat, jadi kelajuan rata-ratanya separuhnya.
+Pengemudi tanpa sabuk mencapai dasbor **masih dengan kelajuan penuh** dan berhenti dalam <InlineMath math="0{,}050\text{ m}" />:
+
+<BlockMath math="\begin{aligned}
+a'&=\dfrac{15^2}{2\times0{,}050}=2250\text{ m s}^{-2}\\
+F'&=70\times2250=1{,}6\times10^5\text{ N}\\
+\tfrac{F'}{F}&=\tfrac{0{,}60}{0{,}050}=12
+\end{aligned}" />
+
+## Gaya yang meleset
+
+- <InlineMath math="3{,}9\times10^4\text{ N}" /> hanya memakai <InlineMath math="0{,}20\text{ m}" /> sabuk, padahal **pengemudi juga bergerak bersama mobil yang remuk**.
+- <InlineMath math="1{,}3" /> kali membiarkan dasbor menghentikan pengemudi sepanjang jarak remuk juga, padahal pengemudi tanpa sabuk mencapainya dengan kelajuan penuh.
+- <InlineMath math="2{,}6\times10^4\text{ N}" /> menghitung waktu henti dari kelajuan awal, padahal kelajuan rata-ratanya hanya separuhnya.
+
+# Jawaban
+
+**Sabuk memberi gaya rata-rata sekitar <InlineMath math="1{,}3\times10^4\text{ N}" />, dan gaya dasbor sekitar <InlineMath math="12" /> kali lebih besar**.

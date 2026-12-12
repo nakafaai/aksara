@@ -1,6 +1,20 @@
-# Add the two stopping distances, then find the force and the time
+# Given
 
-Relative to the ground the driver travels the crumple distance **plus** the belt stretch, <InlineMath math="0.40 + 0.20 = 0.60" /> m, while slowing from <InlineMath math="15" /> m/s to rest.
+A car at <InlineMath math="15\text{ m s}^{-1}" /> hits a wall. Its crumple zone folds by <InlineMath math="0.40\text{ m}" /> as the car stops, and **the seat belt stretches a further <InlineMath math="0.20\text{ m}" />** as the <InlineMath math="70\text{ kg}" /> driver stops, the belt being the only force on the driver. Without a belt the driver would reach the dashboard <InlineMath math="0.40\text{ m}" /> ahead still at <InlineMath math="15\text{ m s}^{-1}" /> and stop within <InlineMath math="5.0\text{ cm}" />. Each deceleration is uniform.
+
+# Asked
+
+The average force the belt exerts, and how many times as large the average force from the dashboard would be.
+
+# Solution
+
+Think of catching a fast ball. Pulling your hands back as you catch it stretches the stop over a longer distance, and **the longer the stopping distance, the gentler the force**. A belt plus a crumple zone gives the driver a long catch, while a dashboard gives a very short one.
+
+> For the same speed lost, the average stopping force is inversely proportional to the stopping distance.
+
+## The belt stopping distance
+
+Relative to the ground the driver moves with the crumpling car and then into the stretching belt, so **the two distances add up**. The flowchart below follows that distance to the belt's force. Read it from left to right.
 
 <Mermaid
   title={<>How Far the Driver Travels While Stopping</>}
@@ -9,17 +23,32 @@ Relative to the ground the driver travels the crumple distance **plus** the belt
     flowchart LR
       N0["Crumple 0.40 m + belt 0.20 m = 0.60 m"] --> N1["a = 15² ÷ (2 × 0.60) = 188 m s⁻²"]
       N1 --> N2["F = 70 × 188 = 1.3 × 10⁴ N"]
-      N0 --> N4["t = 0.60 ÷ 7.5 = 0.080 s"]
-      N3["Average speed 7.5 m s⁻¹"] --> N4
   `}
 />
 
-The deceleration is <InlineMath math="15^2 \div (2 \times 0.60) = 188\text{ m s}^{-2}" />, so the belt pulls with <InlineMath math="70 \times 188 = 1.3 \times 10^4" /> N. The average speed is <InlineMath math="7.5" /> m/s, so the stop takes <InlineMath math="0.60 \div 7.5 = 0.080" /> s.
+**The whole <InlineMath math="0.60\text{ m}" /> slows the driver**, as the steps below show:
 
-**Without the belt**: the driver reaches the dashboard still at <InlineMath math="15" /> m/s and stops within <InlineMath math="0.050" /> m: <InlineMath math="a = 15^2 \div (2 \times 0.050) = 2250\text{ m s}^{-2}" />, a force of <InlineMath math="70 \times 2250 = 1.6 \times 10^5" /> N. That is <InlineMath math="0.60 \div 0.050 = 12" /> times the belt's force, because the same kinetic energy is removed over a twelfth of the distance.
+<BlockMath math="\begin{aligned}
+a&=\dfrac{v^2}{2s}=\dfrac{15^2}{2\times0.60}=187.5\text{ m s}^{-2}\\
+F&=70\times187.5=1.3\times10^4\text{ N}
+\end{aligned}" />
 
-# Why the other options are wrong
+## Without the belt
 
-- <InlineMath math="3.9 \times 10^4\text{ N}" /> uses only the belt's <InlineMath math="0.20" /> m and forgets the driver also moves with the **crumpling car**.
-- <InlineMath math="1.3" /> times lets the dashboard stop the driver over the crumple distance too, but the unbelted driver reaches it still at full speed.
-- <InlineMath math="2.6 \times 10^4\text{ N}" /> divides the distance by the starting speed for the time, but the driver slows down, so the average speed is half of that.
+The unbelted driver reaches the dashboard **still at full speed** and stops within <InlineMath math="0.050\text{ m}" />:
+
+<BlockMath math="\begin{aligned}
+a'&=\dfrac{15^2}{2\times0.050}=2250\text{ m s}^{-2}\\
+F'&=70\times2250=1.6\times10^5\text{ N}\\
+\tfrac{F'}{F}&=\tfrac{0.60}{0.050}=12
+\end{aligned}" />
+
+## Forces that slip
+
+- <InlineMath math="3.9\times10^4\text{ N}" /> uses only the belt's <InlineMath math="0.20\text{ m}" />, though **the driver also moves with the crumpling car**.
+- <InlineMath math="1.3" /> times lets the dashboard stop the driver over the crumple distance too, though the unbelted driver reaches it at full speed.
+- <InlineMath math="2.6\times10^4\text{ N}" /> takes the stopping time from the starting speed, though the average speed is only half of it.
+
+# Answer
+
+**The belt exerts an average force of about <InlineMath math="1.3\times10^4\text{ N}" />, and the dashboard's force would be about <InlineMath math="12" /> times as large**.
