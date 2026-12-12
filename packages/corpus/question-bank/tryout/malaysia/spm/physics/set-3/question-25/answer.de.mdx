@@ -1,6 +1,28 @@
-# Auftrieb aus der kalten Luft, Gewicht der Heißluft und des Rests
+# Gegeben
 
-Der Auftrieb ist das Gewicht der **verdrängten kalten Luft**: <InlineMath math="1{,}20 \times 2000 \times 10 = 24\,000" /> N. Die Heißluft innen wiegt <InlineMath math="0{,}90 \times 2000 \times 10 = 18\,000" /> N, also bleiben <InlineMath math="6000" /> N für alles Übrige.
+Der Ballon enthält <InlineMath math="2000\text{ m}^3" /> **heiße Luft der Dichte <InlineMath math="0{,}90\text{ kg m}^{-3}" />**, und die **umgebende Luft hat die Dichte <InlineMath math="1{,}20\text{ kg m}^{-3}" />**. Hülle, Korb und Brenner haben zusammen die Masse <InlineMath math="400\text{ kg}" />, und <InlineMath math="g=10\text{ N kg}^{-1}" />. Nur die heiße Luft nimmt Volumen ein.
+
+# Gesucht
+
+Die größte Last, die der Ballon gerade noch in der Luft hält, und die Dichte, die die heiße Luft mit dieser Last braucht, damit der Ballon aus der Ruhe mit <InlineMath math="0{,}50\text{ m s}^{-2}" /> nach oben beschleunigt.
+
+# Lösung
+
+Ein Ballon ist eine große Blase aus leichter Luft inmitten schwererer Luft. Die Außenluft drückt mit dem **Gewicht der kalten Luft nach oben, die die Blase verdrängt hat**. Alles, was am Ballon hängt, die heiße Luft eingeschlossen, muss in diesen Auftrieb passen, damit der Ballon schwebt.
+
+> Der Auftrieb ist gleich dem Gewicht des verdrängten Fluids. Wenn der Ballon beschleunigt, gehört die heiße Luft in seinem Inneren zur Masse, die mitbeschleunigt werden muss.
+
+## Auftrieb gegen alle Gewichte
+
+Der Ballon verdrängt <InlineMath math="2000\text{ m}^3" /> kalte Luft, und die heiße Luft im selben Volumen ist leichter. Berechne beide Kräfte, denn **auch die heiße Luft hat ein Gewicht**.
+
+<BlockMath math="\begin{aligned}
+F_{\text{A}}&=1{,}20\times 2000\times 10=24\,000\text{ N}\\
+W_{\text{heiß}}&=0{,}90\times 2000\times 10=18\,000\text{ N}\\
+W_{\text{Hülle}}&=400\times 10=4000\text{ N}
+\end{aligned}" />
+
+Das Diagramm unten stellt den Auftrieb neben jedes Gewicht, das er tragen muss. Achte darauf, wie viel vom Auftriebsbalken frei bleibt, wenn heiße Luft und Hülle getragen sind.
 
 <Chart
   title={<>Kräfte am Ballon</>}
@@ -13,12 +35,36 @@ Der Auftrieb ist das Gewicht der **verdrängten kalten Luft**: <InlineMath math=
   description={<>Auftrieb <InlineMath math="24\,000\text{ N}" /> gegen die Heißluft <InlineMath math="18\,000\text{ N}" />, Hülle und Korb <InlineMath math="4000\text{ N}" /> und eine Last von <InlineMath math="2000\text{ N}" />.</>}
 />
 
-Hülle, Korb und Brenner wiegen <InlineMath math="4000" /> N, für die Last bleiben <InlineMath math="2000" /> N: eine Masse von <InlineMath math="200" /> kg.
+Von den <InlineMath math="24\,000\text{ N}" /> nimmt die heiße Luft <InlineMath math="18\,000\text{ N}" /> und die Hülle <InlineMath math="4000\text{ N}" />. **Nur <InlineMath math="2000\text{ N}" /> bleiben frei** für die Last.
 
-**Beschleunigen nach oben**: Der Auftrieb bleibt <InlineMath math="2000 \times 1{,}20 \times 10 = 24\,000" /> N. Die bewegte Masse ist <InlineMath math="600" /> kg plus die heiße Luft, <InlineMath math="2000\rho" />, also <InlineMath math="24\,000 - (600 + 2000\rho) \times 10 = (600 + 2000\rho) \times 0{,}50" />. Das gibt <InlineMath math="17\,700 = 21\,000\rho" /> und <InlineMath math="\rho = 0{,}84\text{ kg m}^{-3}" />: Auch die heiße Luft muss beschleunigt werden.
+## Größte Last im Schwebezustand
 
-# Warum die anderen Antworten falsch sind
+Bei der größten Last sind die Kräfte gerade im Gleichgewicht, also wiegt die Last die freien <InlineMath math="2000\text{ N}" />. Teile durch <InlineMath math="g" />, um die **Masse der Last** zu erhalten.
 
-- <InlineMath math="600\text{ kg}" /> gibt den ganzen Nettoauftrieb der Last und **vergisst die eigenen** <InlineMath math="400" /> kg des Ballons.
-- Bei <InlineMath math="0{,}90\text{ kg m}^{-3}" /> sind die Kräfte nur im Gleichgewicht, es gibt keine resultierende Kraft zum Anfahren.
-- <InlineMath math="0{,}89\text{ kg m}^{-3}" /> lässt die heiße Luft aus der beschleunigten Masse heraus.
+<BlockMath math="\begin{aligned}
+W_{\text{Last}}&=24\,000-18\,000-4000=2000\text{ N}\\
+m_{\text{Last}}&=\frac{2000}{10}=200\text{ kg}
+\end{aligned}" />
+
+## Dichte der heißen Luft für den Start nach oben
+
+Mit der Last haben die festen Teile die Masse <InlineMath math="600\text{ kg}" />, und die heiße Luft fügt <InlineMath math="2000\rho" /> hinzu. Der Auftrieb bleibt <InlineMath math="24\,000\text{ N}" />, und die **resultierende Kraft nach oben muss die ganze Masse beschleunigen**, die heiße Luft eingeschlossen.
+
+<BlockMath math="\begin{aligned}
+F_{\text{A}}-Mg&=Ma,\quad M=600+2000\rho\\
+24\,000&=M(g+a)=M\times 10{,}5\\
+M&=\frac{24\,000}{10{,}5}=2285{,}7\text{ kg}\\
+\rho&=\frac{2285{,}7-600}{2000}=0{,}843\approx 0{,}84\text{ kg m}^{-3}
+\end{aligned}" />
+
+Die heiße Luft muss **dünner als <InlineMath math="0{,}90\text{ kg m}^{-3}" />** werden, also muss der Brenner weiter heizen. So wird genug Auftrieb frei, um dem Ballon eine resultierende Kraft nach oben zu geben.
+
+## Antworten mit fehlender Masse
+
+- <InlineMath math="600\text{ kg}" /> gibt den freien Auftrieb ganz der Last und **vergisst die <InlineMath math="400\text{ kg}" />** von Hülle, Korb und Brenner.
+- Bei <InlineMath math="0{,}90\text{ kg m}^{-3}" /> herrscht nur Gleichgewicht, also fehlt eine resultierende Kraft, die den Ballon nach oben in Bewegung setzt.
+- <InlineMath math="0{,}89\text{ kg m}^{-3}" /> lässt die heiße Luft aus der beschleunigten Masse heraus und rechnet nur mit den <InlineMath math="600\text{ kg}" /> der festen Teile.
+
+# Antwort
+
+Der Ballon hält gerade eine **Last von <InlineMath math="200\text{ kg}" />, und mit ihr muss die heiße Luft eine Dichte von etwa <InlineMath math="0{,}84\text{ kg m}^{-3}" /> haben**, damit er mit <InlineMath math="0{,}50\text{ m s}^{-2}" /> nach oben beschleunigt.

@@ -1,6 +1,36 @@
-# Nur die Vorwärtsanteile der Züge schlagen den Widerstand
+# Gegeben
 
-Jeden Zug zerlegen. Die seitlichen Anteile, je <InlineMath math="800 \sin 30^\circ" />, **heben sich auf**. Die Vorwärtsanteile addieren sich: <InlineMath math="2 \times 800 \times 0{,}866 = 1386" /> N.
+Zwei Schlepper ziehen ein **Boot von <InlineMath math="400\text{ kg}" /> aus der Ruhe**, je ein Seil auf jeder Seite. Jedes Seil bildet <InlineMath math="30^\circ" /> mit der Bewegungsrichtung und zieht mit <InlineMath math="800\text{ N}" />. Das Wasser bremst mit einer **etwa konstanten Kraft von <InlineMath math="1000\text{ N}" />**, und <InlineMath math="\cos 30^\circ=0{,}866" />. Die Seile ziehen <InlineMath math="5{,}0\text{ s}" /> lang und werden dann gelöst.
+
+# Gesucht
+
+Die Beschleunigung des Boots, seine Geschwindigkeit nach <InlineMath math="5{,}0\text{ s}" /> und die Strecke, die es nach dem Lösen beider Seile noch gleitet.
+
+# Lösung
+
+Stell dir zwei Freunde vor, die einen Bollerwagen an Seilen ziehen, die schräg nach links und rechts gespannt sind. Jeder Zug zerrt den Wagen ein wenig zur eigenen Seite, und der andere hebt das wieder auf. Nur der **Vorwärtsanteil jedes Zugs** bringt den Wagen voran, und das Wasser zweigt davon noch seinen Widerstand ab.
+
+> Zerlege eine schräge Kraft, bevor du sie addierst. Nur der Anteil in Bewegungsrichtung ändert die Geschwindigkeit, und sobald die Antriebskraft wegfällt, bestimmt der Widerstand allein die Verzögerung.
+
+## Die Züge der beiden Seile zerlegen
+
+Jedes Seil zieht teils nach vorn und teils zur Seite. Die beiden seitlichen Anteile zeigen in entgegengesetzte Richtungen und **heben sich auf**, also addieren sich nur die Vorwärtsanteile.
+
+<BlockMath math="\begin{aligned}
+F_{\text{vorn}}&=2\times 800\cos 30^\circ\\
+&=2\times 800\times 0{,}866\\
+&=1385{,}6\text{ N}
+\end{aligned}" />
+
+Das Wasser nimmt <InlineMath math="1000\text{ N}" /> von diesem Vorwärtszug weg. Das zweite newtonsche Gesetz macht aus dem Rest, der **resultierenden Kraft**, die Beschleunigung.
+
+<BlockMath math="\begin{aligned}
+F_{\text{res}}&=1385{,}6-1000=385{,}6\text{ N}\\
+a&=\frac{F_{\text{res}}}{m}=\frac{385{,}6}{400}\\
+&=0{,}964\text{ m s}^{-2}\approx 0{,}96\text{ m s}^{-2}
+\end{aligned}" />
+
+Das Flussdiagramm unten verfolgt die Kraft von den Seilen bis zur Geschwindigkeit. Achte darauf, wo die seitlichen Anteile wegfallen und wo der Widerstand abgezogen wird.
 
 <Mermaid
   title={<>Zerlegen, abziehen, teilen</>}
@@ -14,12 +44,36 @@ Jeden Zug zerlegen. Die seitlichen Anteile, je <InlineMath math="800 \sin 30^\ci
   `}
 />
 
-Resultierende: <InlineMath math="1386 - 1000 = 386" /> N, also <InlineMath math="a = 386 \div 400 = 0{,}96\text{ m s}^{-2}" />. Aus der Ruhe nach <InlineMath math="5{,}0" /> s: <InlineMath math="v = 0{,}96 \times 5{,}0 = 4{,}8\text{ m s}^{-1}" />.
+Von den <InlineMath math="1600\text{ N}" /> Seilzug bleiben **nur etwa <InlineMath math="386\text{ N}" /> übrig**, um das Boot schneller zu machen. Winkel und Widerstand nehmen zusammen mehr als drei Viertel des Zugs weg.
 
-**Ausgleiten**: Sobald die Seile los sind, wirkt nur der Widerstand von <InlineMath math="1000" /> N, eine Verzögerung von <InlineMath math="1000 \div 400 = 2{,}5\text{ m s}^{-2}" />. Das Boot hält nach <InlineMath math="4{,}8^2 \div (2 \times 2{,}5) = 4{,}6" /> m.
+## Geschwindigkeit nach fünf Sekunden
 
-# Warum die anderen Antworten falsch sind
+Das Boot startet aus der Ruhe, und die Beschleunigung bleibt **konstant, solange die Seile ziehen**. Deshalb gilt die Gleichung der gleichmäßig beschleunigten Bewegung.
 
-- <InlineMath math="1{,}5\text{ m s}^{-2}" /> addiert die vollen <InlineMath math="1600" /> N, als zögen beide Seile **geradeaus**.
-- <InlineMath math="12\text{ m}" /> behält beim Ausgleiten die alten <InlineMath math="0{,}96\text{ m s}^{-2}" />, doch ohne Seile bremst allein der Widerstand.
-- <InlineMath math="3{,}5\text{ m s}^{-2}" /> zerlegt die Zugkräfte richtig, lässt aber den Widerstand während des Ziehens weg.
+<BlockMath math="\begin{aligned}
+v&=u+at\\
+&=0+0{,}964\times 5{,}0\\
+&=4{,}82\text{ m s}^{-1}\approx 4{,}8\text{ m s}^{-1}
+\end{aligned}" />
+
+## Gleiten gegen den Widerstand allein
+
+Sobald die Seile gelöst sind, **wirkt nur noch der Widerstand** auf das Boot. Er bremst das Boot jetzt ab, und es hält an, wenn seine Geschwindigkeit null erreicht.
+
+<BlockMath math="\begin{aligned}
+a_{\text{gleit}}&=\frac{1000}{400}=2{,}5\text{ m s}^{-2}\\
+s&=\frac{v^2}{2a_{\text{gleit}}}=\frac{4{,}82^2}{2\times 2{,}5}\\
+&=4{,}65\text{ m}\approx 4{,}6\text{ m}
+\end{aligned}" />
+
+Die Verzögerung von <InlineMath math="2{,}5\text{ m s}^{-2}" /> ist viel stärker als die Beschleunigung von <InlineMath math="0{,}96\text{ m s}^{-2}" />, weil jetzt der ganze Widerstand **ohne Gegenzug gegen das Boot arbeitet**. Darum gleitet es nur so kurz.
+
+## Antworten ohne Winkel oder ohne Widerstand
+
+- <InlineMath math="1{,}5\text{ m s}^{-2}" /> nimmt die vollen <InlineMath math="1600\text{ N}" />, als zögen beide Seile **geradeaus**, und Geschwindigkeit und Gleitstrecke folgen aus diesem Fehler.
+- Eine Gleitstrecke von <InlineMath math="12\text{ m}" /> behält <InlineMath math="0{,}96\text{ m s}^{-2}" /> als Verzögerung, obwohl ohne Seile allein der Widerstand bremst.
+- <InlineMath math="3{,}5\text{ m s}^{-2}" /> zerlegt die Züge richtig, lässt aber den Widerstand weg, solange die Seile noch ziehen.
+
+# Antwort
+
+Das Boot beschleunigt mit **<InlineMath math="0{,}96\text{ m s}^{-2}" />, erreicht nach <InlineMath math="5{,}0\text{ s}" /> eine Geschwindigkeit von <InlineMath math="4{,}8\text{ m s}^{-1}" /> und gleitet dann <InlineMath math="4{,}6\text{ m}" />**, bevor es anhält.
