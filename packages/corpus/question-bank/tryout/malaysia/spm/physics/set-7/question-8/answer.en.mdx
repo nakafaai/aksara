@@ -1,22 +1,49 @@
-# The balance point needs a square root
+# Given
 
-Equal pulls mean <InlineMath math="M_E/x^2=M_M/(D-x)^2" />, so <InlineMath math="x/(D-x)=\sqrt{81}=9" /> and the point is nine tenths of the way to the Moon. **The distances go as the square root of the masses**, not as the masses. Using <InlineMath math="81" /> itself would put the point at <InlineMath math="3.79\times10^{8}\text{ m}" />, almost on the Moon.
+The Earth's mass is **<InlineMath math="81" /> times the Moon's mass**, and their centres are <InlineMath math="D=3.84\times10^{8}\text{ m}" /> apart. The Earth has radius <InlineMath math="6.4\times10^{6}\text{ m}" /> and surface gravitational acceleration <InlineMath math="9.8\text{ m s}^{-2}" />, and the Moon has radius <InlineMath math="1.74\times10^{6}\text{ m}" />. **Neither mass nor G is given**, and the spacecraft stays on the line between the centres.
 
-# The Earth's strength from its own surface
+# Asked
 
-No mass is given, but <InlineMath math="GM_E=gR^2" /> follows from the surface data, <InlineMath math="4.01\times10^{14}\text{ N m}^2\text{ kg}^{-1}" />. **The Moon's <InlineMath math="GM" /> is that divided by <InlineMath math="81" />**, <InlineMath math="4.96\times10^{12}\text{ N m}^2\text{ kg}^{-1}" />.
+The distance of the balance point from the Earth's centre, the resultant gravitational acceleration at <InlineMath math="3.6\times10^{8}\text{ m}" /> from the Earth's centre with its direction, and the gravitational acceleration at the Moon's surface.
 
-# Past the balance point the Moon wins
+# Solution
 
-At <InlineMath math="3.6\times10^{8}\text{ m}" /> from the Earth the craft is only <InlineMath math="2.4\times10^{7}\text{ m}" /> from the Moon. The Earth pulls with <InlineMath math="3.10\times10^{-3}\text{ m s}^{-2}" />, the Moon with <InlineMath math="8.60\times10^{-3}\text{ m s}^{-2}" />, and **the two pulls point in opposite directions**, so they subtract.
+Stand between a loud speaker and a quiet one. The spot where both sound equally loud lies **much closer to the quiet speaker**, because loudness fades fast as you move away. Gravity fades the same way, and the Moon is the quiet speaker.
+
+> Gravitational acceleration falls as the inverse square of the distance, so find each body's pull as GM over r squared and combine the pulls with their directions.
+
+## The balance point
+
+Equal pulls need the same <InlineMath math="GM/r^2" /> from each body, and the ratio of the masses is known.
 
 <BlockMath math="\begin{aligned}
-\frac{x}{D-x}&=\sqrt{81}=9\ \Rightarrow\ x=0.9\times3.84\times10^{8}=3.46\times10^{8}\text{ m},\qquad GM_E=gR^2=4.01\times10^{14}\text{ N m}^2\text{ kg}^{-1}\\
-g_E&=\frac{4.01\times10^{14}}{(3.6\times10^{8})^2}=3.10\times10^{-3},\qquad g_M=\frac{4.96\times10^{12}}{(2.4\times10^{7})^2}=8.60\times10^{-3}\\
-g_M-g_E&=5.5\times10^{-3}\text{ m s}^{-2},\qquad g_{M,0}=\frac{4.96\times10^{12}}{(1.74\times10^{6})^2}=1.6\text{ m s}^{-2}
+\frac{GM_E}{x^2}&=\frac{GM_M}{(D-x)^2}\\
+\frac{x}{D-x}&=\sqrt{81}=9\\
+x&=0.9(3.84\times10^{8})=3.46\times10^{8}\text{ m}\approx3.5\times10^{8}\text{ m}
 \end{aligned}" />
 
-The result, <InlineMath math="5.5\times10^{-3}\text{ m s}^{-2}" />, points to the Moon. Adding the pulls gives <InlineMath math="1.2\times10^{-2}\text{ m s}^{-2}" />, and sending the result towards the heavier Earth ignores where the craft sits.
+**The distances go as the square root of the masses**, so the point sits nine tenths of the way to the Moon.
+
+## Each pull from the surface data
+
+No mass is given, but the Earth's surface data fix <InlineMath math="GM_E" />, and **the Moon's <InlineMath math="GM" /> is that value divided by <InlineMath math="81" />**.
+
+<BlockMath math="\begin{aligned}
+GM_E&=gR^2=9.8(6.4\times10^{6})^2=4.014\times10^{14}\text{ N m}^2\text{ kg}^{-1}\\
+GM_M&=\frac{4.014\times10^{14}}{81}=4.956\times10^{12}\text{ N m}^2\text{ kg}^{-1}
+\end{aligned}" />
+
+## Past the balance point the Moon wins
+
+At <InlineMath math="3.6\times10^{8}\text{ m}" /> from the Earth the craft is only <InlineMath math="2.4\times10^{7}\text{ m}" /> from the Moon, and **the two pulls point in opposite directions**.
+
+<BlockMath math="\begin{aligned}
+g_E&=\frac{4.014\times10^{14}}{(3.6\times10^{8})^2}=3.10\times10^{-3}\text{ m s}^{-2}\\
+g_M&=\frac{4.956\times10^{12}}{(2.4\times10^{7})^2}=8.60\times10^{-3}\text{ m s}^{-2}\\
+g&=8.60\times10^{-3}-3.10\times10^{-3}=5.5\times10^{-3}\text{ m s}^{-2}
+\end{aligned}" />
+
+The chart below plots the resultant pull along the line, with positive values pointing towards the Moon. Look at where the curve crosses zero and at its sign beyond that point.
 
 <Chart
   title={<>Resultant pull along the Earth and Moon line</>}
@@ -28,6 +55,23 @@ The result, <InlineMath math="5.5\times10^{-3}\text{ m s}^{-2}" />, points to th
   valueLabel="Pull towards the Moon (mm s⁻²)"
 />
 
-# The Moon's own surface
+The curve crosses zero near <InlineMath math="3.46\times10^{8}\text{ m}" /> and is **positive at <InlineMath math="3.6\times10^{8}\text{ m}" />**, so the craft there is pulled towards the Moon at about <InlineMath math="5.5\text{ mm s}^{-2}" />.
 
-On the Moon's surface the distance to its centre is just <InlineMath math="1.74\times10^{6}\text{ m}" />, **far smaller than the Earth's radius**, so the Moon's weak <InlineMath math="GM" /> still gives <InlineMath math="1.6\text{ m s}^{-2}" />. Dividing <InlineMath math="9.8" /> by <InlineMath math="81" /> gives <InlineMath math="0.12\text{ m s}^{-2}" /> and quietly keeps the Earth's radius.
+## Gravity at the surface of the Moon
+
+On the Moon's surface the distance to its centre is only <InlineMath math="1.74\times10^{6}\text{ m}" />, **much smaller than the Earth's radius**, so the Moon's small <InlineMath math="GM" /> still gives a sizeable pull.
+
+<BlockMath math="\begin{aligned}
+g_{\text{Moon}}&=\frac{4.956\times10^{12}}{(1.74\times10^{6})^2}\\
+&=1.64\text{ m s}^{-2}\approx1.6\text{ m s}^{-2}
+\end{aligned}" />
+
+## Choices that add the pulls or keep the wrong radius
+
+- <InlineMath math="1.2\times10^{-2}\text{ m s}^{-2}" /> **adds the two pulls**, although they point in opposite directions.
+- <InlineMath math="5.5\times10^{-3}\text{ m s}^{-2}" /> towards the Earth sends the result to the heavier body, ignoring that the craft is already past the balance point.
+- <InlineMath math="0.12\text{ m s}^{-2}" /> divides <InlineMath math="9.8" /> by <InlineMath math="81" /> and quietly keeps the Earth's radius for the Moon.
+
+# Answer
+
+The balance point is **<InlineMath math="3.5\times10^{8}\text{ m}" /> from the centre of the Earth**, the craft at <InlineMath math="3.6\times10^{8}\text{ m}" /> has a resultant of **<InlineMath math="5.5\times10^{-3}\text{ m s}^{-2}" /> towards the Moon**, and the Moon's surface has **a gravitational acceleration of <InlineMath math="1.6\text{ m s}^{-2}" />**.
