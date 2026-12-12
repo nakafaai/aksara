@@ -1,10 +1,40 @@
-# Each break shortens the string a little
+# Given
 
-Picture a line of people passing buckets. Swap one slow person for a quick helper and the whole line moves a little faster. A broken bulb does that, because its <InlineMath math="36\,\Omega" /> filament is replaced by a <InlineMath math="1.5\,\Omega" /> shunt. **With <InlineMath math="3" /> filaments broken the string has <InlineMath math="37\times36+3\times1.5=1336.5\,\Omega" />, so <InlineMath math="I=240/1336.5=0.180\text{ A}" />**. Forgetting the breaks leaves the first current, <InlineMath math="240/1440=0.167\text{ A}" />.
+A string of **<InlineMath math="40" /> identical bulbs in series** runs on <InlineMath math="240\text{ V}" />, and each bulb has a constant <InlineMath math="36\,\Omega" />. Each bulb holds a **<InlineMath math="1.5\,\Omega" /> shunt** that carries the current once its filament breaks. A lit bulb overheats above **<InlineMath math="1.25\text{ W}" />**, and a shunt above **<InlineMath math="0.050\text{ W}" />**.
 
-# Two kinds of part can overheat
+# Asked
 
-A rope bridge can fail at a plank or at a knot, so you check both. **Each break raises the current, and with it both a lit bulb's power <InlineMath math="I^2\times36" /> and a shunt's power <InlineMath math="I^2\times1.5" />**. The bulbs reach <InlineMath math="1.25\text{ W}" /> only at <InlineMath math="0.186\text{ A}" />, but a shunt reaches <InlineMath math="0.050\text{ W}" /> already at <InlineMath math="0.183\text{ A}" />. After <InlineMath math="3" /> breaks the current is <InlineMath math="0.180\text{ A}" /> and every part is safe. After <InlineMath math="4" /> it is <InlineMath math="0.184\text{ A}" />. The bulbs still cope with <InlineMath math="1.22\text{ W}" />, but each shunt now takes <InlineMath math="0.051\text{ W}" />.
+The current with <InlineMath math="3" /> filaments broken, the greatest number of breaks with no part overheating, and which part overheats first after one more break.
+
+# Solution
+
+Picture a line of people passing buckets. Swap one slow person for a quick helper and **the whole line moves a little faster**. A broken bulb swaps a <InlineMath math="36\,\Omega" /> filament for a <InlineMath math="1.5\,\Omega" /> shunt, so the current rises with every break.
+
+> Every part of a series string carries the same current, so the part with the lowest safe current fails first, even when it is one of the dark ones.
+
+## The current with three breaks
+
+Now <InlineMath math="37" /> lit bulbs and **<InlineMath math="3" /> shunts share the <InlineMath math="240\text{ V}" />**:
+
+<BlockMath math="\begin{aligned}
+R&=37\times36+3\times1.5=1336.5\,\Omega\\
+I&=\frac{240}{1336.5}=0.180\text{ A}
+\end{aligned}" />
+
+## The safe current for each part
+
+Each part has its own power limit, so turn **each limit into a current** with <InlineMath math="P=I^2R" />:
+
+<BlockMath math="\begin{aligned}
+I_{\text{bulb}}&=\sqrt{\frac{1.25}{36}}=0.186\text{ A}\\
+I_{\text{shunt}}&=\sqrt{\frac{0.050}{1.5}}=0.183\text{ A}
+\end{aligned}" />
+
+The shunt has the **lower safe current**, although it carries far less power.
+
+## The fourth break
+
+The chart below shows the current after each break, with the two safe currents as flat lines. Look for the first bar that rises above a line.
 
 <Chart
   title={<>Current in the string as filaments break</>}
@@ -19,12 +49,22 @@ A rope bridge can fail at a plank or at a knot, so you check both. **Each break 
   valueLabel="Current (A)"
 />
 
-# The dark bulbs fail first
-
-It is easy to watch the bright bulbs and forget the dark ones, like checking the lit rooms of a house and never the cupboard. **So at most <InlineMath math="3" /> filaments may break, and the next break overheats a shunt, not a lit bulb**. Checking only the bulbs allows <InlineMath math="4" /> breaks and blames a lit bulb.
+After <InlineMath math="3" /> breaks the bar is still below both lines. The fourth break lifts it **above the shunt line but not yet above the bulb line**, and the powers confirm it:
 
 <BlockMath math="\begin{aligned}
-I_3&=\frac{240}{37\times36+3\times1.5}=0.180\text{ A},\quad I_4=\frac{240}{36\times36+4\times1.5}=0.184\text{ A}\\
-P_B&=0.184^2\times36=1.22\text{ W}\le1.25\text{ W}\\
-P_S&=0.184^2\times1.5=0.051\text{ W}>0.050\text{ W}
+I_4&=\frac{240}{36\times36+4\times1.5}=0.184\text{ A}\\
+P_{\text{bulb}}&=0.184^2\times36=1.22\text{ W}\le1.25\text{ W}\\
+P_{\text{shunt}}&=0.184^2\times1.5=0.051\text{ W}>0.050\text{ W}
 \end{aligned}" />
+
+So at most <InlineMath math="3" /> filaments may break, and the next break overheats a shunt.
+
+## Answers that watch only the bright bulbs
+
+- A current of <InlineMath math="0.167\text{ A}" /> ignores the three breaks and uses the first resistance of <InlineMath math="1440\,\Omega" />.
+- Four breaks with a lit bulb overheating checks **only the lit bulbs** and never the dark shunts.
+- Three breaks with a lit bulb overheating gets the count right but blames the wrong part, since the bulbs still have spare power at <InlineMath math="0.184\text{ A}" />.
+
+# Answer
+
+With <InlineMath math="3" /> filaments broken the current is **<InlineMath math="0.180\text{ A}" />, at most <InlineMath math="3" /> filaments may break, and the next break overheats a shunt**.
