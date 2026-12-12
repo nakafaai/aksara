@@ -1,0 +1,84 @@
+export const metadata = {
+  title: "Reaktionsgeschwindigkeit messen",
+  description:
+    "Definiere die Reaktionsgeschwindigkeit, verfolge sie über Gasvolumen, Massenverlust oder ein verschwindendes Kreuz und berechne mittlere Geschwindigkeiten mit Einheit.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Reaktionsgeschwindigkeit",
+};
+
+## Schnell und langsam
+
+Ein Feuerwerkskörper verglüht in Bruchteilen einer Sekunde, während ein Eisentor über Jahre rostet. Die **Reaktionsgeschwindigkeit** erfasst, wie schnell Edukte verbraucht oder Produkte pro Zeitspanne gebildet werden, und lässt sich mikroskopisch mit der **Stoßtheorie** begründen.
+
+<BlockMath math="v = \frac{\Delta\text{Menge}}{\Delta t}" />
+
+Chemiker verfolgen Gasvolumen, Massenverlust oder Trübungszeit, um Industrieprozesse zu steuern und Verderb zu bremsen. Zwei Informationen trennt jede Messkurve klar: Die Endhöhe zeigt die Ausbeute, die Steigung hingegen das Tempo.
+
+Reaktionsgeschwindigkeiten unterscheiden sich enorm. Eine Explosion ist in Bruchteilen einer Sekunde vorbei, eine Neutralisation im Reagenzglas wirkt sofort, ein angeschnittener Apfel wird in Minuten braun, und Regen verwittert Kalkstein über viele Jahre.
+
+## Gas auffangen
+
+Reagiert festes Calciumcarbonat mit überschüssiger Salzsäure, strömt Kohlenstoffdioxid in einen skalierten Kolbenprober:
+
+<BlockMath math="\mathrm{CaCO_3(s)} + 2\mathrm{HCl(aq)} \rightarrow \mathrm{CaCl_2(aq)} + \mathrm{H_2O(l)} + \mathrm{CO_2(g)}" />
+
+Vergleiche unten gleiche Massen aus Marmorstücken und feinem Marmorpulver mit überschüssiger Säure.
+
+<GasRateLab
+  title={<>Kohlenstoffdioxid aus Marmorstücken und Pulver</>}
+  description={
+    <>
+      Gleiche Stoffmengen Calciumcarbonat reagieren mit überschüssiger
+      Salzsäure in zwei Kolben, einmal als Stücke und einmal als feines Pulver.
+    </>
+  }
+  runs={[
+    { amount: 0.02, solid: "chips" },
+    { amount: 0.02, solid: "powder" },
+  ]}
+  showCurves
+  labels={{
+    final: <>Endmenge an Kohlenstoffdioxid</>,
+    runs: [<>Marmorstücke</>, <>Marmorpulver</>],
+    solids: { chips: <>Stücke</>, granules: <>Granulat</>, powder: <>Pulver</> },
+    time: "Zeit",
+    view: "Zwei Erlenmeyerkolben an Kolbenprobern im Vergleich von Marmorstücken und Pulver",
+  }}
+/>
+
+Pulver steigt zu Beginn steiler an, weil seine freiliegende Oberfläche viel größer ist. Beide Kurven laufen jedoch auf **exakt dasselbe Endvolumen** hinaus, weil die Masse des limitierenden Feststoffs gleich bleibt.
+
+Ein umgedrehter, mit Wasser gefüllter Messzylinder fängt ebenfalls Gase auf, die sich kaum lösen, zum Beispiel Wasserstoff. Kohlenstoffdioxid löst sich etwas in Wasser, deshalb liefert eine Gasspritze bei der Marmorreaktion genauere Werte.
+
+## Andere Messmethoden
+
+Jede Eigenschaft, die sich während einer Reaktion stetig ändert, kann ihre Geschwindigkeit anzeigen. Die Wahl hängt davon ab, **was die Reaktion bildet**: ein Gas, das entweicht, oder einen Feststoff, der die Lösung trübt.
+
+### Massenverlust
+
+Stell den Kolben mit Marmor und Säure mit einem Wattebausch im Hals auf eine Waage. Kohlenstoffdioxid entweicht durch die Watte, Säurespritzer bleiben drin, also sinkt die Anzeige. Notierst du sie alle <InlineMath math="30\text{ s}" />, erhältst du **eine Massenverlustkurve**, die der Kurve aus der Gasspritze entspricht.
+
+### Verschwindendes Kreuz
+
+Natriumthiosulfatlösung reagiert mit verdünnter Salzsäure zu **einem gelben Schwefelniederschlag**. Stell den Kolben auf ein Kreuz auf Papier und miss, wie lange es dauert, bis das Kreuz verschwindet:
+
+<BlockMath math="\mathrm{Na_2S_2O_3(aq)} + 2\mathrm{HCl(aq)} \rightarrow 2\mathrm{NaCl(aq)} + \mathrm{S(s)} + \mathrm{SO_2(g)} + \mathrm{H_2O(l)}" />
+
+Jedes Mal verdeckt dieselbe Menge Schwefel das Kreuz, eine kürzere Zeit bedeutet also eine schnellere Reaktion. Wiederholst du den Versuch bei mehreren Temperaturen oder Konzentrationen, erhältst du eine Reihe von Zeiten, die du direkt vergleichen kannst.
+
+## Mittlere Geschwindigkeit
+
+Zink reagiert mit Schwefelsäure und liefert <InlineMath math="36\text{ cm}^3" /> Wasserstoff in <InlineMath math="90\text{ s}" />. Bestimme die mittlere Reaktionsgeschwindigkeit.
+
+<BlockMath math="v_{\text{mittel}} = \frac{36}{90} = 0{,}40\text{ cm}^3\text{ s}^{-1}" />
+
+Multipliziert man <InlineMath math="0{,}40\text{ cm}^3\text{ s}^{-1}" /> mit <InlineMath math="90\text{ s}" />, erhält man genau das aufgefangene Volumen von <InlineMath math="36\text{ cm}^3" />.
+
+Beim verschwindenden Kreuz dient **der Kehrwert der Zeit** als Geschwindigkeit. Verschwindet das Kreuz nach <InlineMath math="50\text{ s}" />, gilt:
+
+<BlockMath math="v = \frac{1}{50} = 0{,}020\text{ s}^{-1}" />
+
+Die Einheit folgt der Messgröße: <InlineMath math="\text{cm}^3\text{ s}^{-1}" /> für ein Gasvolumen, <InlineMath math="\text{g s}^{-1}" /> für einen Massenverlust und <InlineMath math="\text{s}^{-1}" /> für den Kehrwert einer Zeit.
+
+> Eine Geschwindigkeit vergleicht immer eine Änderung mit der dafür nötigen Zeit. Jede Geschwindigkeit hat deshalb eine Zeiteinheit im Nenner.
