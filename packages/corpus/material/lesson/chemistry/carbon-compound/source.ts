@@ -11,7 +11,7 @@ const lesson: LessonModule = {
     de: "kohlenstoffverbindungen",
     ms: "sebatian-karbon",
   },
-  sections: ["homologous-series"],
+  sections: ["series", "crude-oil", "hydrocarbons", "functional-groups"],
   slug: "carbon-compound",
   translations: {
     en: {

@@ -1,0 +1,137 @@
+export const metadata = {
+  title: "Homologe Reihen der Kohlenstoffverbindungen",
+  description:
+    "Ordne Kohlenstoffverbindungen nach allgemeiner Formel und funktioneller Gruppe in homologe Reihen, verfolge den gleichen Massenschritt und lies die Vorsilben.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Kohlenstoffverbindungen",
+};
+
+## Kohlenstoff bildet Familien
+
+Vom Kochgas am Herd bis zum süßen Duft reifer Birnen beruht die Vielfalt organischer Moleküle auf der Fähigkeit des Kohlenstoffs, vier starke kovalente Bindungen einzugehen und lange Ketten zu knüpfen. Eine **Kohlenstoffverbindung** enthält Kohlenstoff, während ein **Kohlenwasserstoff** ausschließlich aus Kohlenstoff und Wasserstoff besteht.
+
+Die meisten Kohlenstoffverbindungen stammen aus Lebewesen oder fossilen Rohstoffen und heißen deshalb **organische Verbindungen**. Einige kleine Stoffe wie Kohlenstoffdioxid und Calciumcarbonat verhalten sich eher wie Mineralien und zählen zu den **anorganischen Kohlenstoffverbindungen**.
+
+## Eine Formel pro Reihe
+
+Chemiker ordnen Millionen organischer Stoffe in **homologe Reihen**, also Familien mit derselben allgemeinen Formel, derselben **funktionellen Gruppe** und genau einer <InlineMath math="\mathrm{CH_2}" />-Einheit Unterschied zwischen benachbarten Gliedern.
+
+| Homologe Reihe | Allgemeine Formel | Funktionelle Gruppe | Beispiel |
+| :--- | :--- | :--- | :--- |
+| Alkane | <InlineMath math="\mathrm{C_nH_{2n+2}}" /> | Einfachbindung <InlineMath math="\mathrm{C{-}C}" /> | Ethan, <InlineMath math="\mathrm{C_2H_6}" /> |
+| Alkene | <InlineMath math="\mathrm{C_nH_{2n}}" /> | Doppelbindung <InlineMath math="\mathrm{C{=}C}" /> | Ethen, <InlineMath math="\mathrm{C_2H_4}" /> |
+| Alkine | <InlineMath math="\mathrm{C_nH_{2n-2}}" /> | Dreifachbindung <InlineMath math="\mathrm{C{\equiv}C}" /> | Ethin, <InlineMath math="\mathrm{C_2H_2}" /> |
+| Alkohole | <InlineMath math="\mathrm{C_nH_{2n+1}OH}" /> | Hydroxygruppe, <InlineMath math="\mathrm{-OH}" /> | Ethanol, <InlineMath math="\mathrm{C_2H_5OH}" /> |
+| Carbonsäuren | <InlineMath math="\mathrm{C_nH_{2n+1}COOH}" /> | Carboxygruppe, <InlineMath math="\mathrm{-COOH}" /> | Essigsäure, <InlineMath math="\mathrm{CH_3COOH}" /> |
+| Ester | <InlineMath math="\mathrm{C_nH_{2n+1}COOC_mH_{2m+1}}" /> | Estergruppe, <InlineMath math="\mathrm{-COO-}" /> | Ethylacetat |
+
+> Jedes Glied einer homologen Reihe trägt dieselbe funktionelle Gruppe, deshalb sagen die Reaktionen eines Glieds die Reaktionen der ganzen Familie voraus.
+
+## Gleichmäßig steigende Masse
+
+Jeder Schritt in einer homologen Reihe fügt eine <InlineMath math="\mathrm{CH_2}" />-Gruppe ein und erhöht die **molare Masse** exakt um <InlineMath math="14\ \text{g/mol}" />. Dieser feste Schritt macht aus jeder Reihe eine Gerade.
+
+### Drei Kohlenwasserstoffe
+
+Alle Kohlenwasserstoffreihen steigen pro Kohlenstoffatom gleich steil an, deshalb **verlaufen ihre Geraden parallel**. Sie unterscheiden sich nur durch die zwei Wasserstoffatome zwischen Alkanen (<InlineMath math="14n + 2" />), Alkenen (<InlineMath math="14n" />) und Alkinen (<InlineMath math="14n - 2" />). Wie weit liegen die drei Familien auseinander? Stell <InlineMath math="n" /> unten um und verfolge sie.
+
+<MathVisual
+  title={<>Molare Masse von Alkanen, Alkenen und Alkinen</>}
+  description={
+    <>
+      Alkane <InlineMath math="14n + 2" />, Alkene <InlineMath math="14n" /> und
+      Alkine <InlineMath math="14n - 2" />, in <InlineMath math="\text{g/mol}" />.
+      Für <InlineMath math="n = 6" /> hat Hexan die molare Masse{" "}
+      <InlineMath math="86" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 1, max: 10 }, y: { min: 0, max: 150 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "n", min: 2, max: 10, value: 6, step: 1, label: "n" },
+    ],
+    objects: [
+      { id: "alkane", kind: "function", appearance: "primary", formula: "14x + 2", domain: { min: 1, max: 10 } },
+      { id: "alkene", kind: "function", appearance: "secondary", formula: "14x", domain: { min: 2, max: 10 } },
+      { id: "alkane-now", kind: "marker", x: "n", y: "14n + 2", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "alkane-mass", formula: "14n + 2" },
+      { key: "alkene-mass", formula: "14n" },
+      { key: "alkyne-mass", formula: "14n - 2" },
+    ],
+  }}
+  labels={{
+    n: <>Kohlenstoffzahl <InlineMath math="n" /></>,
+    "alkane-mass": <>Molare Masse Alkan</>,
+    "alkene-mass": <>Molare Masse Alken</>,
+    "alkyne-mass": <>Molare Masse Alkin</>,
+  }}
+/>
+
+Diese lineare Regel macht Formelrechnungen besonders schnell. Für Octan (<InlineMath math="n = 8" />) liefert <InlineMath math="\mathrm{C_nH_{2n+2}}" /> direkt <InlineMath math="\mathrm{C_8H_{18}}" />, und Atomsummen wie Abkürzungsformel ergeben exakt dieselbe molare Masse:
+
+<MathContainer>
+<BlockMath math="M(\mathrm{C_8H_{18}}) = 8 \cdot 12 + 18 \cdot 1 = 114\ \text{g/mol}" />
+<BlockMath math="14 \cdot 8 + 2 = 114\ \text{g/mol}" />
+</MathContainer>
+
+### Alkohole liegen höher
+
+Ersetzt man ein Wasserstoffatom eines Alkans durch eine **Hydroxygruppe**, <InlineMath math="\mathrm{-OH}" />, bleibt die Zahl der Wasserstoffatome gleich, während ein Sauerstoffatom mit <InlineMath math="16\ \text{g/mol}" /> hinzukommt. Deshalb folgen Alkohole der Beziehung <InlineMath math="14n + 18" />. Ändert sich der Abstand mit wachsender Kette? Variiere <InlineMath math="n" /> unten von <InlineMath math="1" /> bis <InlineMath math="10" /> und vergleich Alkohole mit Alkanen und Alkenen.
+
+<MathVisual
+  title={<>Massenverschiebung von Alkenen und Alkanen zu Alkoholen</>}
+  description={
+    <>
+      Alkohole <InlineMath math="14n + 18" />, Alkane <InlineMath math="14n + 2" />{" "}
+      und Alkene <InlineMath math="14n" /> in <InlineMath math="\text{g/mol}" />{" "}
+      für Kohlenstoffzahlen von <InlineMath math="1" /> bis <InlineMath math="10" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 1, max: 10 }, y: { min: 0, max: 170 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "n", min: 1, max: 10, value: 4, step: 1, label: "n" },
+    ],
+    objects: [
+      { id: "alcohol", kind: "function", appearance: "primary", formula: "14x + 18", domain: { min: 1, max: 10 } },
+      { id: "alkane", kind: "function", appearance: "secondary", formula: "14x + 2", domain: { min: 1, max: 10 } },
+      { id: "alkene", kind: "function", appearance: "reference", formula: "14x", domain: { min: 2, max: 10 } },
+      { id: "alcohol-now", kind: "marker", x: "n", y: "14n + 18", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "alcohol-mass", formula: "14n + 18" },
+      { key: "alkane-mass", formula: "14n + 2" },
+      { key: "alkene-mass", formula: "14n" },
+    ],
+  }}
+  labels={{
+    n: <>Kohlenstoffzahl <InlineMath math="n" /></>,
+    "alcohol-mass": <>Molare Masse Alkohol</>,
+    "alkane-mass": <>Molare Masse Alkan</>,
+    "alkene-mass": <>Molare Masse Alken</>,
+  }}
+/>
+
+Der senkrechte Abstand zwischen Alkoholgerade und Alkangerade bleibt über alle Kettenlängen bei <InlineMath math="16\ \text{g/mol}" />. Jedes Glied wächst um denselben <InlineMath math="\mathrm{CH_2}" />-Schritt, während die funktionelle Gruppe allein den Höhenversatz bestimmt.
+
+## Vorsilben zählen Kohlenstoff
+
+Ein systematischer Name verrät die Struktur, bevor du sie zeichnest. Die **Vorsilbe** zählt die Kohlenstoffatome der längsten Kette, und die **Endung** nennt die homologe Reihe, etwa -an, -en, -ol oder -säure.
+
+| Kohlenstoffatome | Vorsilbe | Alkan | Alkohol |
+| :--- | :--- | :--- | :--- |
+| <InlineMath math="1" /> | Meth- | Methan | Methanol |
+| <InlineMath math="2" /> | Eth- | Ethan | Ethanol |
+| <InlineMath math="3" /> | Prop- | Propan | Propanol |
+| <InlineMath math="4" /> | But- | Butan | Butanol |
+| <InlineMath math="5" /> | Pent- | Pentan | Pentanol |
+| <InlineMath math="6" /> | Hex- | Hexan | Hexanol |
+
+Lies den Namen Propansäure mit dieser Tabelle. Die Vorsilbe Prop- bedeutet drei Kohlenstoffatome, und die Endung nennt die Reihe der Carbonsäuren, also muss die Formel <InlineMath math="\mathrm{C_2H_5COOH}" /> lauten. Prüf das mit der allgemeinen Formel und <InlineMath math="n = 2" /> für die Kette an der Carboxygruppe.

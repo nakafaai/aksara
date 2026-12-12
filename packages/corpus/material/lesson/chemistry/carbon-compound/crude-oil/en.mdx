@@ -1,0 +1,133 @@
+export const metadata = {
+  title: "Crude Oil Fractions and Hydrocarbon Fuels",
+  description:
+    "See why longer alkanes boil higher, follow crude oil through a fractionating column, crack long chains into petrol and alkenes, and calculate what burning fuel releases.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Carbon Compound",
+};
+
+## Longer Chains Boil Higher
+
+Crude oil can be sorted into useful fuels because hydrocarbons with longer chains boil at higher temperatures. As molecules grow longer and heavier, the **intermolecular forces** between neighbouring chains strengthen, demanding more thermal energy to pull molecules apart into a vapour.
+
+At room temperature, the smallest alkanes bounce freely as gases because their tiny electron clouds attract one another weakly. Once chains reach five carbon atoms, stronger attractions hold the molecules together as **volatile liquids**. How steadily does the **boiling point rise** across the first six straight-chain alkanes? Compare them below.
+
+<Chart
+  title={<>Boiling Points of the First Six Alkanes</>}
+  bars="apart"
+  categories={["Methane", "Ethane", "Propane", "Butane", "Pentane", "Hexane"]}
+  series={[
+    {
+      label: "Boiling point",
+      mark: "bar",
+      values: [-162, -89, -42, -1, 36, 69],
+    },
+  ]}
+  valueLabel="°C"
+  valueRange={{ min: -180, max: 80 }}
+  description={
+    <>
+      Boiling points at atmospheric pressure. Methane to butane are gases at
+      room temperature, while pentane and hexane are liquids.
+    </>
+  }
+/>
+
+Methane boils at <InlineMath math="-162^\circ\text{C}" />, butane sits just below freezing at <InlineMath math="-1^\circ\text{C}" />, and pentane crosses above room temperature at <InlineMath math="36^\circ\text{C}" />. That smooth rise is the physical lever refineries use to sort crude petroleum.
+
+## Fractional Distillation
+
+Raw **crude oil** is a dark mixture of hundreds of hydrocarbons, from one-carbon gases to thick bitumen with dozens of carbons. Inside a **fractionating column**, a furnace vapourises the crude oil at the hot base, and the rising vapour cools steadily as it climbs through bubble-cap trays.
+
+Each fraction condenses on the tray whose temperature matches its boiling range. Where does each fraction leave the tower? Explore five industrial fractions inside the column below.
+
+<FractionalDistillationLab
+  title={<>Crude Oil Separation in a Fractionating Column</>}
+  description={
+    <>
+      Select refinery gas, petrol, kerosene, diesel, or bitumen to trace where
+      each hydrocarbon fraction condenses along the column's temperature gradient.
+    </>
+  }
+  fractions={["refineryGas", "petrol", "kerosene", "diesel", "bitumen"]}
+  labels={{
+    fraction: "Petroleum fraction",
+    fractions: {
+      refineryGas: {
+        name: "Refinery gas",
+        boilingRange: <>Below <InlineMath math="40^\circ\text{C}" /></>,
+        useNote: <>Bottled cooking gas and heating fuel.</>,
+      },
+      petrol: {
+        name: "Petrol",
+        boilingRange: <><InlineMath math="40^\circ\text{C}" /> to <InlineMath math="175^\circ\text{C}" /></>,
+        useNote: <>Volatile fuel for car engines.</>,
+      },
+      kerosene: {
+        name: "Kerosene",
+        boilingRange: <><InlineMath math="175^\circ\text{C}" /> to <InlineMath math="250^\circ\text{C}" /></>,
+        useNote: <>Aviation jet fuel and paraffin lamps.</>,
+      },
+      diesel: {
+        name: "Diesel",
+        boilingRange: <><InlineMath math="250^\circ\text{C}" /> to <InlineMath math="350^\circ\text{C}" /></>,
+        useNote: <>Fuel for lorries, buses, and locomotives.</>,
+      },
+      bitumen: {
+        name: "Bitumen",
+        boilingRange: <>Above <InlineMath math="350^\circ\text{C}" /></>,
+        useNote: <>Thick residue for surfacing roads and roofs.</>,
+      },
+    },
+    parts: {
+      furnace: "Heating furnace",
+      column: "Fractionating column",
+      bubbleCap: "Bubble-cap tray",
+      vaporStream: "Rising vapour",
+      outletPipe: "Fraction outlet",
+    },
+    boilingRange: <>Boiling range</>,
+    useNote: <>Primary use</>,
+    view: "3D crude-oil fractionating column",
+  }}
+/>
+
+Follow the gradient from bottom to top. Heavy bitumen never vapourises and drains from the base, diesel and kerosene condense midway, and short-chain refinery gases escape from the coolest top outlet.
+
+> Longer hydrocarbon chains experience stronger intermolecular attractions, so they condense near the hot base of a fractionating column while shorter chains rise to the cooler top.
+
+## Cracking Long Chains
+
+Distillation gives far more heavy fractions than people need, and too little petrol. Refineries fix the mismatch by **cracking**, heating long alkanes over a hot catalyst such as aluminium oxide so the chains break into shorter alkanes and alkenes:
+
+<BlockMath math="\mathrm{C_{10}H_{22}} \rightarrow \mathrm{C_8H_{18}} + \mathrm{C_2H_4}" />
+
+Check the equation by counting atoms. Ten carbons split into eight plus two, and twenty-two hydrogens split into eighteen plus four. The octane joins the petrol supply, while the ethene becomes the starting material for plastics.
+
+## Burning Hydrocarbon Fuels
+
+Refinery gas, petrol, kerosene and diesel all end up as fuels. In plenty of oxygen, **complete combustion** turns all the carbon into carbon dioxide and all the hydrogen into water.
+
+### Mass of Carbon Dioxide
+
+Combustion calculations follow directly from counting carbon atoms. When <InlineMath math="8.6\text{ g}" /> of hexane (<InlineMath math="86\text{ g mol}^{-1}" />) burns completely, every hexane molecule delivers **six carbon dioxide molecules** (<InlineMath math="44\text{ g mol}^{-1}" />):
+
+<MathContainer>
+<BlockMath math="2\mathrm{C_6H_{14}} + 19\mathrm{O_2} \rightarrow 12\mathrm{CO_2} + 14\mathrm{H_2O}" />
+<BlockMath math="n(\mathrm{C_6H_{14}}) = \frac{8.6}{86} = 0.10\text{ mol} \Rightarrow n(\mathrm{CO_2}) = 6 \times 0.10 = 0.60\text{ mol}" />
+<BlockMath math="m(\mathrm{CO_2}) = 0.60 \times 44 = 26.4\text{ g}" />
+</MathContainer>
+
+Check the oxygen balance too. The left side has <InlineMath math="38" /> oxygen atoms, and the right side has <InlineMath math="24" /> in carbon dioxide plus <InlineMath math="14" /> in water.
+
+### Sooty and Toxic Flames
+
+With too little oxygen, **incomplete combustion** leaves some carbon as poisonous carbon monoxide or as black soot. Alkenes burn with a **sootier flame** than alkanes because their carbon percentage by mass is higher. Compare ethene with ethane using relative atomic masses <InlineMath math="12" /> for carbon and <InlineMath math="1" /> for hydrogen:
+
+<MathContainer>
+<BlockMath math="\mathrm{C_2H_4}: \frac{2 \times 12}{28} \times 100\% = 85.7\%" />
+<BlockMath math="\mathrm{C_2H_6}: \frac{2 \times 12}{30} \times 100\% = 80.0\%" />
+</MathContainer>
+
+The extra carbon in ethene needs more oxygen to burn away completely, so more of it escapes unburnt as glowing soot particles.
