@@ -1,6 +1,44 @@
-# Cari arus kumparan di tiap tingkat cahaya, lalu ubah dengan resistor paralel
+# Diketahui
 
-Saat senja arusnya <InlineMath math="6{,}0 \div (50 + 30) = 0{,}075" /> A, di bawah <InlineMath math="0{,}10" /> A. Jangkar **lepas**, jadi kontak normal tertutup sudah menyalakan lampu.
+Kumparan relai <InlineMath math="50\,\Omega" /> dirangkai seri dengan LDR pada sumber <InlineMath math="6{,}0\text{ V}" />. Relai **menarik jangkarnya saat arus paling sedikit <InlineMath math="0{,}10\text{ A}" />**, dan lampu dipasang melalui kontak normal tertutup, jadi lampu **menyala hanya selama jangkar dilepas**. Hambatan LDR <InlineMath math="5\,\Omega" /> di siang terang, <InlineMath math="30\,\Omega" /> saat senja, dan <InlineMath math="200\,\Omega" /> dalam gelap total.
+
+# Ditanyakan
+
+Apa yang terjadi pada lampu saat senja, dan perubahan yang membuat lampu menyala hanya dalam gelap total.
+
+# Penyelesaian
+
+Relai itu seperti penjaga pintu yang menahan pintu tetap tertutup hanya selama ia **didorong cukup kuat**. Arus kumparan adalah dorongan itu, dan LDR melemahkannya saat cahaya meredup. Agar lampu tetap padam saat senja, dorongan harus tetap kuat saat senja tetapi tetap gagal dalam gelap total.
+
+> Arus kumparan yang lebih besar menahan jangkar dan membuat lampu pada kontak normal tertutup tetap padam. Resistor paralel menurunkan hambatan cabang LDR, sedangkan resistor seri menaikkannya.
+
+## Arus kumparan saat senja
+
+Saat senja, kumparan dan LDR bersama-sama berhambatan <InlineMath math="80\,\Omega" />. Bandingkan arusnya dengan **nilai tarik <InlineMath math="0{,}10\text{ A}" />**.
+
+<BlockMath math="\begin{aligned}
+I_{\text{senja}}&=\frac{6{,}0}{50+30}=0{,}075\text{ A}<0{,}10\text{ A}
+\end{aligned}" />
+
+Jangkar dilepas, jadi kontak normal tertutup **sudah menyalakan lampu saat senja**.
+
+## Cabang LDR terbesar yang masih menahan jangkar
+
+Untuk arus paling sedikit <InlineMath math="0{,}10\text{ A}" />, seluruh rangkaian paling besar boleh berhambatan <InlineMath math="60\,\Omega" />. Kumparan mengambil <InlineMath math="50\,\Omega" />, jadi **cabang LDR paling besar <InlineMath math="10\,\Omega" />** saat senja.
+
+<BlockMath math="\begin{aligned}
+R_{\text{total}}&\le\frac{6{,}0}{0{,}10}=60\,\Omega\\
+R_{\text{cabang LDR}}&\le 60-50=10\,\Omega
+\end{aligned}" />
+
+Resistor <InlineMath math="12\,\Omega" /> yang paralel dengan LDR membawa cabang itu di bawah batas ini saat senja tetapi **tidak dalam gelap**.
+
+<BlockMath math="\begin{aligned}
+\text{senja: }R&=\frac{12\times 30}{12+30}=8{,}6\,\Omega,\quad I=\frac{6{,}0}{58{,}6}=0{,}102\text{ A}\\
+\text{gelap: }R&=\frac{12\times 200}{12+200}=11{,}3\,\Omega,\quad I=\frac{6{,}0}{61{,}3}=0{,}098\text{ A}
+\end{aligned}" />
+
+Grafik di bawah membandingkan arus kumparan pada tiap tingkat cahaya, dengan dan tanpa resistor paralel. Cari batang yang berada di atas <InlineMath math="0{,}10\text{ A}" />.
 
 <Chart
   title={<>Arus Kumparan pada Tiap Tingkat Cahaya</>}
@@ -8,16 +46,20 @@ Saat senja arusnya <InlineMath math="6{,}0 \div (50 + 30) = 0{,}075" /> A, di ba
   categories={["Terang", "Senja", "Gelap"]}
   series={[
     { label: "Rangkaian asli", mark: "bar", values: [0.109, 0.075, 0.024] },
-    { label: "Dengan 12 Ω paralel", mark: "bar", values: [0.113, 0.102, 0.098] },
+    { label: "Dengan 12 Ω paralel", mark: "bar", values: [0.112, 0.102, 0.098] },
   ]}
   valueLabel="Arus kumparan (A)"
   description={<>Jangkar tertahan hanya pada atau di atas <InlineMath math="0{,}10\text{ A}" />. Rangkaian asli sudah melepasnya saat senja. Dengan <InlineMath math="12\,\Omega" /> sejajar LDR, jangkar tertahan saat senja dan lepas hanya dalam gelap.</>}
 />
 
-Agar jangkar tertahan saat senja, cabang LDR paling besar <InlineMath math="60 - 50 = 10\,\Omega" />. Resistor <InlineMath math="12\,\Omega" /> paralel dengan <InlineMath math="30\,\Omega" /> memberi <InlineMath math="8{,}6\,\Omega" />, arusnya <InlineMath math="0{,}102" /> A dan lampu tetap padam. Dalam gelap pasangan itu <InlineMath math="12 \parallel 200 = 11{,}3\,\Omega" />, arus turun ke <InlineMath math="0{,}098" /> A, jangkar lepas dan lampu menyala.
+Dengan resistor <InlineMath math="12\,\Omega" />, arus **tetap di atas <InlineMath math="0{,}10\text{ A}" /> saat senja** dan turun sedikit di bawahnya dalam gelap total. Jangkar kini baru dilepas, dan lampu menyala, saat hambatan LDR melewati <InlineMath math="60\,\Omega" />.
 
-# Kenapa pilihan lain salah
+## Pilihan yang salah membaca relai atau resistor
 
-- Arus saat senja hanya <InlineMath math="0{,}075" /> A, jadi jangkar sudah lepas dan lampu **sudah menyala**.
-- Resistor seri dengan LDR menambah hambatan dan makin menurunkan arus, jadi lampu menyala lebih awal lagi.
-- <InlineMath math="60\,\Omega" /> paralel dengan <InlineMath math="30\,\Omega" /> adalah <InlineMath math="20\,\Omega" />, memberi <InlineMath math="0{,}086" /> A saat senja, masih terlalu kecil untuk menahan jangkar.
+- Menyebut lampu masih padam saat senja melewatkan bahwa <InlineMath math="0{,}075\text{ A}" /> **di bawah arus tarik**, jadi jangkar sudah dilepas.
+- Resistor <InlineMath math="12\,\Omega" /> yang dipasang seri menaikkan hambatan dan makin menurunkan arus, jadi lampu bahkan menyala di siang hari.
+- <InlineMath math="60\,\Omega" /> paralel dengan <InlineMath math="30\,\Omega" /> memberi <InlineMath math="20\,\Omega" />, dan <InlineMath math="0{,}086\text{ A}" /> saat senja masih terlalu kecil untuk menahan jangkar.
+
+# Jawaban
+
+Saat senja **lampu sudah menyala, dan resistor <InlineMath math="12\,\Omega" /> yang paralel dengan LDR membuatnya tetap padam sampai gelap total**.

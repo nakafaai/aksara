@@ -1,8 +1,29 @@
-# Subtract the two runs so the unknown loss cancels
+# Given
 
-Let <InlineMath math="h" /> watts be lost. In each run the solid receives <InlineMath math="(P - h)t" />: run <InlineMath math="1" /> gives <InlineMath math="(50 - h) \times 300 = 0.0375L" />, run <InlineMath math="2" /> gives <InlineMath math="(80 - h) \times 300 = 0.0643L" />.
+A solid at its melting point is melted by an electric heater, and **heat is lost to the surroundings at the same constant rate** in both runs. In run <InlineMath math="1" /> the heater supplies <InlineMath math="50\text{ W}" /> for <InlineMath math="300\text{ s}" /> and <InlineMath math="37.5\text{ g}" /> melts. In run <InlineMath math="2" /> it supplies <InlineMath math="80\text{ W}" /> for <InlineMath math="300\text{ s}" /> and <InlineMath math="64.3\text{ g}" /> melts.
 
-**Subtracting** removes <InlineMath math="h" />: <InlineMath math="30 \times 300 = 0.0268L" />, so <InlineMath math="L = 9000 \div 0.0268 = 3.36 \times 10^5\text{ J kg}^{-1}" />.
+# Asked
+
+The specific latent heat of fusion, the rate of heat loss, and the mass melted in a third run at <InlineMath math="100\text{ W}" /> for <InlineMath math="300\text{ s}" />.
+
+# Solution
+
+Think of filling a bath with the plug slightly open. You do not know how fast it leaks, but if you run the tap at two different rates for the same time, **the leak is the same both times**. The difference in the water collected then comes only from the difference in the tap's flow.
+
+> When an unknown heat loss is the same in two runs, subtracting one run from the other cancels it. The extra energy supplied then melts exactly the extra mass.
+
+## Latent heat from the difference of the runs
+
+Let <InlineMath math="h" /> be the power lost. In each run the solid receives only <InlineMath math="(P-h)t" />, so write both runs and **subtract them**.
+
+<BlockMath math="\begin{aligned}
+(50-h)(300) &= 0.0375\,L\\
+(80-h)(300) &= 0.0643\,L\\
+(80-50)(300) &= (0.0643-0.0375)\,L\\
+9000 &= 0.0268\,L \quad\Rightarrow\quad L = 3.358\times10^5\text{ J kg}^{-1}
+\end{aligned}" />
+
+The flowchart below shows how the two runs combine. Notice that the unknown loss sits in both starting boxes and is gone after the subtraction.
 
 <Mermaid
   title={<>Two Runs Cancel the Loss</>}
@@ -16,12 +37,33 @@ Let <InlineMath math="h" /> watts be lost. In each run the solid receives <Inlin
   `}
 />
 
-Back in run <InlineMath math="1" />: <InlineMath math="(50 - h) \times 300 = 0.0375 \times 3.36 \times 10^5 = 12\,600" />, so <InlineMath math="50 - h = 42" /> and <InlineMath math="h = 8" /> W.
+Only the extra <InlineMath math="30\text{ W}" />, running for <InlineMath math="300\text{ s}" />, **melts the extra <InlineMath math="26.8\text{ g}" />**, so the loss never enters <InlineMath math="L" />.
 
-**A third run**: at <InlineMath math="100" /> W for <InlineMath math="300" /> s the heater supplies <InlineMath math="30\,000" /> J, and <InlineMath math="8 \times 300 = 2400" /> J is lost, leaving <InlineMath math="27\,600" /> J to melt <InlineMath math="27\,600 \div 3.36 \times 10^5 = 0.082" /> kg, about <InlineMath math="82" /> g. Twice the power of the first run melts more than twice the mass, because the loss stays the same.
+## Rate of heat loss
 
-# Why the other options are wrong
+Put <InlineMath math="L" /> back into run <InlineMath math="1" /> to find how much of the <InlineMath math="50\text{ W}" /> **actually reached the solid**.
 
-- <InlineMath math="4.0 \times 10^5\text{ J kg}^{-1}" /> uses run <InlineMath math="1" /> alone and ignores the loss, so the third run would simply scale to <InlineMath math="75" /> g.
-- <InlineMath math="3.73 \times 10^5\text{ J kg}^{-1}" /> uses run <InlineMath math="2" /> alone, again with **no loss** taken into account.
-- <InlineMath math="16\text{ W}" /> doubles the loss, which leaves exactly <InlineMath math="75" /> g for the third run.
+<BlockMath math="\begin{aligned}
+(50-h)(300) &= 0.0375\times3.358\times10^5 = 12\,590\text{ J}\\
+50-h &= 41.97 \quad\Rightarrow\quad h = 8.0\text{ W}
+\end{aligned}" />
+
+About <InlineMath math="8\text{ W}" /> escapes to the surroundings in **every run**, whatever the heater power.
+
+## Mass melted in a third run
+
+At <InlineMath math="100\text{ W}" /> the same <InlineMath math="8.0\text{ W}" /> is lost, so only the rest of the power melts the solid.
+
+<BlockMath math="m = \frac{(100-8.0)(300)}{3.358\times10^5} = \frac{27\,600}{3.358\times10^5} = 0.0822\text{ kg} \approx 82\text{ g}" />
+
+Twice the power of run <InlineMath math="1" /> melts **more than twice the mass**, because the loss stays the same while the useful power more than doubles.
+
+## Choices that ignore or misjudge the loss
+
+- <InlineMath math="4.0\times10^5\text{ J kg}^{-1}" /> with no loss and <InlineMath math="75\text{ g}" /> uses run <InlineMath math="1" /> alone and **treats all <InlineMath math="50\text{ W}" /> as reaching the solid**.
+- <InlineMath math="3.73\times10^5\text{ J kg}^{-1}" /> with no loss and <InlineMath math="80\text{ g}" /> uses run <InlineMath math="2" /> alone, again leaving the loss out.
+- <InlineMath math="3.36\times10^5\text{ J kg}^{-1}" /> with <InlineMath math="16\text{ W}" /> and <InlineMath math="75\text{ g}" /> finds <InlineMath math="L" /> correctly but counts the loss twice, which leaves too little power for the third run.
+
+# Answer
+
+The specific latent heat of fusion is **<InlineMath math="3.36\times10^5\text{ J kg}^{-1}" />**, heat is lost at **<InlineMath math="8\text{ W}" />**, and the third run melts **about <InlineMath math="82\text{ g}" />**.

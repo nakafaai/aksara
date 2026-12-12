@@ -1,8 +1,28 @@
-# Lilitan dari perbandingan efektif, puncak dari akar dua, riak dari jembatan
+# Diketahui
 
-Lilitan mengikuti perbandingan tegangan: <InlineMath math="N_s = 1200 \times 12 \div 240 = 60" />. Kedua tegangan dalam perbandingan itu nilai efektif, jadi perbandingannya harus memakai <InlineMath math="12" /> V, bukan puncak.
+Sebuah transformator menurunkan tegangan jala-jala <InlineMath math="240\text{ V}" />, <InlineMath math="50\text{ Hz}" /> menjadi **<InlineMath math="12\text{ V}" /> efektif** dan mengalirkannya ke **penyearah jembatan empat dioda**, dengan kapasitor untuk meratakan keluarannya. Tiap dioda yang menghantar menurunkan tegangan <InlineMath math="0{,}70\text{ V}" />. Keluaran yang sudah rata menyalakan lampu <InlineMath math="12\text{ V}" />, <InlineMath math="6{,}0\text{ W}" /> melalui resistor seri, dan dianggap **tetap pada puncaknya**.
 
-Kapasitor terisi sampai **puncak**, bukan nilai efektif, dikurangi dua dioda yang menghantar di tiap setengah siklus: <InlineMath math="12 \times \sqrt{2} - 2 \times 0{,}70 = 15{,}6" /> V.
+# Ditanyakan
+
+Tegangan puncak yang dicapai kapasitor, dan hambatan resistor seri yang membuat lampu bekerja sesuai ratingnya.
+
+# Penyelesaian
+
+<InlineMath math="12\text{ V}" /> pada label adalah nilai yang mirip rata-rata, yaitu tegangan efektif. Gelombangnya sebenarnya berayun **lebih tinggi, sampai puncaknya**, dan kapasitor terisi sampai puncak itu. Di perjalanan, arus harus melewati dua dioda, dan tiap dioda mengambil sedikit tegangan.
+
+> Kapasitor perata menyimpan nilai maksimum gelombang, sebesar <InlineMath math="\sqrt{2}" /> kali nilai efektifnya. Penyearah jembatan selalu menyalurkan arus lewat dua dari empat dioda sekaligus.
+
+## Tegangan puncak setelah jembatan
+
+Jumlah lilitan primer tidak diperlukan, karena keluaran <InlineMath math="12\text{ V}" /> efektif sudah diberikan. Ubah nilai itu menjadi puncak lalu kurangi **dua penurunan dioda** pada tiap setengah siklus.
+
+<BlockMath math="\begin{aligned}
+V_0&=12\times\sqrt{2}=16{,}97\text{ V}\\
+V_{\text{C}}&=16{,}97-2\times 0{,}70\\
+&=15{,}57\text{ V}\approx 15{,}6\text{ V}
+\end{aligned}" />
+
+Grafik di bawah menggambar keluaran jembatan selama satu siklus jala-jala <InlineMath math="20\text{ ms}" />. Perhatikan setinggi apa tiap punuk mencapai dan berapa punuk dalam satu siklus.
 
 <Chart
   title={<>Keluaran Jembatan dalam Satu Siklus Jala-Jala</>}
@@ -14,12 +34,25 @@ Kapasitor terisi sampai **puncak**, bukan nilai efektif, dikurangi dua dioda yan
   description={<>Dalam satu siklus jala-jala <InlineMath math="20\text{ ms}" />, keluaran jembatan memuncak dua kali pada <InlineMath math="15{,}6\text{ V}" />, jadi kapasitor diisi ulang <InlineMath math="100" /> kali per detik. Waktu dalam milidetik.</>}
 />
 
-Jembatan membalik tiap setengah siklus negatif menjadi positif, jadi tiap siklus <InlineMath math="50" /> Hz memberi dua pulsa, dan riaknya <InlineMath math="100" /> Hz.
+Tiap punuk mencapai <InlineMath math="15{,}6\text{ V}" />, dan jembatan **membalik tiap setengah siklus negatif menjadi positif**, jadi kapasitor diisi ulang <InlineMath math="100" /> kali tiap detik.
 
-**Menyalakan lampu**: pada nilai nominalnya lampu mengambil <InlineMath math="6{,}0 \div 12 = 0{,}50" /> A. Resistor harus menurunkan sisa tegangan yang diratakan, <InlineMath math="15{,}6 - 12 = 3{,}6" /> V, pada arus itu, jadi <InlineMath math="R = 3{,}6 \div 0{,}50 = 7{,}2\,\Omega" />.
+## Resistor untuk lampu
 
-# Kenapa pilihan lain salah
+Sesuai ratingnya, lampu menarik <InlineMath math="6{,}0/12=0{,}50\text{ A}" /> dengan tegangan <InlineMath math="12\text{ V}" />. Resistor seri harus **menurunkan sisa dari <InlineMath math="15{,}6\text{ V}" />** pada arus yang sama.
 
-- <InlineMath math="16{,}3\text{ V}" /> mengurangi satu penurunan dioda, padahal dalam jembatan arus melewati **dua dioda** di tiap setengah siklus.
-- <InlineMath math="17{,}0\text{ V}" /> mengabaikan penurunan dioda, yang di soal diberikan <InlineMath math="0{,}70" /> V tiap dioda.
-- <InlineMath math="14{,}2\text{ V}" /> mengurangi keempat penurunan, padahal hanya dua dari empat dioda yang menghantar pada satu saat.
+<BlockMath math="\begin{aligned}
+V_R&=15{,}6-12=3{,}6\text{ V}\\
+R&=\frac{V_R}{I}=\frac{3{,}6}{0{,}50}=7{,}2\,\Omega
+\end{aligned}" />
+
+Jika <InlineMath math="15{,}57\text{ V}" /> tanpa pembulatan dipakai, hasilnya sekitar <InlineMath math="7{,}1\,\Omega" />, jadi **selisih kecil itu hanya berasal dari pembulatan** puncak, dan <InlineMath math="7{,}2\,\Omega" /> adalah nilai yang cocok.
+
+## Jawaban yang salah menghitung dioda
+
+- <InlineMath math="16{,}3\text{ V}" /> dengan <InlineMath math="8{,}6\,\Omega" /> mengurangi satu penurunan dioda, padahal pada jembatan arus melewati **dua dioda** di tiap setengah siklus.
+- <InlineMath math="17{,}0\text{ V}" /> dengan <InlineMath math="10\,\Omega" /> mengabaikan penurunan dioda, yang di soal diberikan <InlineMath math="0{,}70\text{ V}" /> tiap dioda.
+- <InlineMath math="14{,}2\text{ V}" /> dengan <InlineMath math="4{,}4\,\Omega" /> mengurangi keempat penurunan, padahal hanya dua dari empat dioda yang menghantar pada satu saat.
+
+# Jawaban
+
+Kapasitor terisi sampai **tegangan puncak <InlineMath math="15{,}6\text{ V}" />, dan resistor seri <InlineMath math="7{,}2\,\Omega" /> membuat lampu bekerja sesuai ratingnya**.

@@ -1,6 +1,28 @@
-# Arus selari ditambah, jadi bandingkan setiap jumlah dengan fius
+# Diberi
 
-Setiap perkakas menarik <InlineMath math="I = P \div V" />: cerek <InlineMath math="2200 \div 240 = 9.17" /> A, pembakar roti <InlineMath math="5.0" /> A, ketuhar <InlineMath math="3.33" /> A. Secara selari **arusnya ditambah** melalui fius.
+Soket sambungan itu mempunyai **fius <InlineMath math="13\text{ A}" />** dan menggunakan bekalan <InlineMath math="240\text{ V}" />. Cerek berkadar <InlineMath math="2.2\text{ kW}" />, pembakar roti <InlineMath math="1.2\text{ kW}" /> dan ketuhar gelombang mikro <InlineMath math="0.80\text{ kW}" />, dan **perkakas disambung secara selari**. Kabel ke soket dinding mempunyai rintangan <InlineMath math="0.40\,\Omega" />.
+
+# Ditanya
+
+Pasangan perkakas yang memutuskan fius, dan kuasa yang dibazirkan oleh kabel apabila cerek dan ketuhar gelombang mikro dihidupkan bersama.
+
+# Penyelesaian
+
+Bayangkan kabel itu sebagai satu pintu yang mesti dilalui oleh arus setiap perkakas. Setiap perkakas yang disambung selari menghantar **alirannya sendiri melalui pintu itu**, jadi aliran-aliran itu bertambah. Fius memeriksa jumlahnya, dan kabel menjadi panas mengikut kuasa dua jumlah itu.
+
+> Arus perkakas yang disambung selari bertambah dalam kabel dan fius yang dikongsi. Kuasa yang dibazirkan dalam kabel ialah <InlineMath math="I^2R" />, bukan <InlineMath math="IR" />, yang hanya voltan yang disusutkannya.
+
+## Arus setiap perkakas
+
+Setiap perkakas bekerja pada <InlineMath math="240\text{ V}" /> penuh, jadi arusnya ialah **kuasa dibahagi dengan voltan**.
+
+<BlockMath math="\begin{aligned}
+I_{\text{cerek}}&=\frac{2200}{240}=9.17\text{ A}\\
+I_{\text{pembakar roti}}&=\frac{1200}{240}=5.00\text{ A}\\
+I_{\text{ketuhar}}&=\frac{800}{240}=3.33\text{ A}
+\end{aligned}" />
+
+Carta di bawah menjumlahkan arus ini untuk setiap gabungan. Bandingkan setiap bar dengan kadar fius <InlineMath math="13\text{ A}" />.
 
 <Chart
   title={<>Jumlah Arus Setiap Gabungan</>}
@@ -13,12 +35,26 @@ Setiap perkakas menarik <InlineMath math="I = P \div V" />: cerek <InlineMath ma
   description={<>Cerek dan pembakar roti <InlineMath math="14.2\text{ A}" />, cerek dan ketuhar <InlineMath math="12.5\text{ A}" />, pembakar roti dan ketuhar <InlineMath math="8.3\text{ A}" />, ketiga-tiganya <InlineMath math="17.5\text{ A}" />, berbanding fius <InlineMath math="13\text{ A}" />.</>}
 />
 
-Cerek dan pembakar roti: <InlineMath math="14.2" /> A, melebihi <InlineMath math="13" /> A, jadi fius putus. Cerek dan ketuhar: <InlineMath math="12.5" /> A, sedikit di bawah, jadi fius bertahan. Pembakar roti dan ketuhar: <InlineMath math="8.3" /> A, selamat.
+Antara pasangan, hanya **cerek dengan pembakar roti** melebihi <InlineMath math="13\text{ A}" />, iaitu <InlineMath math="14.2\text{ A}" />. Cerek dengan ketuhar gelombang mikro menarik <InlineMath math="12.5\text{ A}" /> dan pembakar roti dengan ketuhar <InlineMath math="8.3\text{ A}" />, jadi kedua-dua pasangan itu selamat.
 
-**Kabel**: dengan cerek dan ketuhar gelombang mikro dihidupkan, <InlineMath math="12.5" /> A mengalir melalui kabel, jadi ia membazirkan <InlineMath math="I^2 R = 12.5^2 \times 0.40 = 63" /> W sambil menyusutkan <InlineMath math="12.5 \times 0.40 = 5.0" /> V daripada bekalan.
+## Kuasa yang dibazirkan dalam kabel
 
-# Mengapa pilihan lain salah
+Apabila cerek dan ketuhar gelombang mikro dihidupkan, seluruh <InlineMath math="12.5\text{ A}" /> mengalir melalui kabel. Kabel menukar tenaga kepada haba pada kadar **<InlineMath math="I^2R" />**.
 
-- Pembakar roti dan ketuhar bersama hanya menarik <InlineMath math="8.3" /> A, jadi **bukan setiap pasangan** meniupkan fius.
-- <InlineMath math="5\text{ W}" /> mengambil <InlineMath math="IR" />, iaitu susutan <InlineMath math="5.0" /> V, seolah-olah itu kuasa.
-- Cerek bersama pembakar roti sudah mencapai <InlineMath math="14.2" /> A, jadi fius tidak memerlukan ketiga-tiganya.
+<BlockMath math="\begin{aligned}
+P_{\text{kabel}}&=I^2R=12.5^2\times 0.40\\
+&=62.5\text{ W}\approx 63\text{ W}\\
+V_{\text{kabel}}&=IR=12.5\times 0.40=5.0\text{ V}
+\end{aligned}" />
+
+Kabel juga menyusutkan <InlineMath math="5.0\text{ V}" />, tetapi itu voltan, **bukan kuasa**, dan tidak boleh disangka sebagai watt yang dibazirkan.
+
+## Pernyataan yang salah menilai pasangan atau kabel
+
+- Mengatakan mana-mana dua perkakas memutuskan fius mengabaikan **pembakar roti dengan ketuhar gelombang mikro**, yang bersama-sama hanya menarik <InlineMath math="8.3\text{ A}" />.
+- Kira-kira <InlineMath math="5\text{ W}" /> mengambil <InlineMath math="IR" />, iaitu susutan <InlineMath math="5.0\text{ V}" />, seolah-olah itu kuasa.
+- Mengatakan hanya ketiga-tiganya yang memutuskan fius terlepas pandang bahawa cerek dengan pembakar roti sudah mencapai <InlineMath math="14.2\text{ A}" />.
+
+# Jawapan
+
+**Cerek dengan pembakar roti memutuskan fius, cerek dengan ketuhar gelombang mikro tidak, dan kabel ketika itu membazirkan kira-kira <InlineMath math="63\text{ W}" />**.

@@ -1,8 +1,30 @@
-# Jumlahkan luas setiap peringkat graf laju-masa
+# Diberi
 
-**Jatuh bebas**: selepas <InlineMath math="4.0" /> s laju ialah <InlineMath math="10 \times 4.0 = 40\text{ m s}^{-1}" />, dan jarak <InlineMath math="\tfrac{1}{2} \times 10 \times 4.0^2 = 80" /> m.
+Penerjun udara bermula dari pegun dan **jatuh bebas selama <InlineMath math="4.0\text{ s}" />** dengan rintangan udara yang boleh diabaikan. Payung terjun kemudian memperlahankan jatuhan **secara seragam** kepada <InlineMath math="5.0\text{ m s}^{-1}" /> dalam <InlineMath math="3.0\text{ s}" /> berikutnya, dan selepas itu lajunya kekal malar. Jisim penerjun dan peralatannya ialah <InlineMath math="80\text{ kg}" />, dengan <InlineMath math="g=10\text{ m s}^{-2}" />.
 
-**Memperlahan**: laju berkurang secara seragam daripada <InlineMath math="40" /> kepada <InlineMath math="5\text{ m s}^{-1}" />, jadi puratanya <InlineMath math="22.5\text{ m s}^{-1}" /> dan jaraknya <InlineMath math="22.5 \times 3.0 = 67.5" /> m.
+# Ditanya
+
+Jarak jatuhan dalam <InlineMath math="10.0\text{ s}" /> pertama, dan daya purata ke atas oleh udara semasa jatuhan diperlahankan.
+
+# Penyelesaian
+
+Bayangkan perjalanan kereta dalam tiga bahagian: memecut, membrek, kemudian bergerak pada laju tetap. Untuk mencari jarak perjalanan, kamu menjumlahkan jarak setiap bahagian, dan pada graf laju-masa **setiap bahagian ialah satu luas** yang boleh dikira secara berasingan.
+
+> Jarak yang dilalui ialah luas di bawah graf laju-masa. Daya yang memperlahankan jasad yang jatuh mesti menampung beratnya dan juga menghasilkan nyahpecutan.
+
+## Tiga peringkat jatuhan
+
+Kira setiap peringkat secara berasingan, dan gunakan laju purata apabila laju berubah secara seragam. Peringkat perlahan berakhir pada <InlineMath math="5.0\text{ m s}^{-1}" />, **bukan pada keadaan pegun**.
+
+<BlockMath math="\begin{aligned}
+v &= gt = 10\times4.0 = 40\text{ m s}^{-1}\\
+s_1 &= \tfrac{1}{2}(10)(4.0)^2 = 80\text{ m}\\
+s_2 &= \frac{40+5.0}{2}\times3.0 = 67.5\text{ m}\\
+s_3 &= 5.0\times3.0 = 15\text{ m}\\
+s &= 80+67.5+15 = 162.5\text{ m}
+\end{aligned}" />
+
+Graf di bawah memplot laju melawan masa bagi keseluruhan <InlineMath math="10\text{ s}" />. Baca tiga bahagian lurusnya sebagai tiga luas, iaitu segi tiga, trapezium dan segi empat tepat.
 
 <Chart
   title={<>Laju Penerjun</>}
@@ -14,12 +36,26 @@
   description={<>Masa dalam saat di paksi bawah. Laju meningkat kepada <InlineMath math="40\text{ m s}^{-1}" /> pada <InlineMath math="4\text{ s}" />, turun kepada <InlineMath math="5\text{ m s}^{-1}" /> pada <InlineMath math="7\text{ s}" />, kemudian kekal. Jarak ialah luas di bawah garis.</>}
 />
 
-**Malar**: dari <InlineMath math="7" /> s hingga <InlineMath math="10" /> s, <InlineMath math="5.0 \times 3.0 = 15" /> m. Jumlah: <InlineMath math="80 + 67.5 + 15 = 162.5" /> m.
+Trapezium dari <InlineMath math="4\text{ s}" /> hingga <InlineMath math="7\text{ s}" /> memberi <InlineMath math="67.5\text{ m}" />, kerana sisi kanannya **berdiri pada <InlineMath math="5\text{ m s}^{-1}" />** dan tidak jatuh ke sifar.
 
-**Daya udara**: laju turun daripada <InlineMath math="40" /> kepada <InlineMath math="5.0" /> m/s dalam <InlineMath math="3.0" /> s, nyahpecutan <InlineMath math="35 \div 3.0 = 11.7\text{ m s}^{-2}" />. Udara mesti menampung berat dan juga menyahpecut: <InlineMath math="F - mg = ma" />, jadi <InlineMath math="F = 80 \times (10 + 11.7) = 1.73 \times 10^3" /> N.
+## Daya udara semasa jatuhan diperlahankan
 
-# Mengapa pilihan lain salah
+Laju turun daripada <InlineMath math="40\text{ m s}^{-1}" /> kepada <InlineMath math="5.0\text{ m s}^{-1}" /> dalam <InlineMath math="3.0\text{ s}" />. Ambil arah ke atas sebagai positif, jadi udara menolak ke atas, berat menarik ke bawah, dan **beza antara keduanya** menghasilkan pecutan ke atas.
 
-- <InlineMath math="155\text{ m}" /> mempuratakan <InlineMath math="40" /> dan <InlineMath math="0" /> pada peringkat perlahan, tetapi laju hanya turun kepada <InlineMath math="5\text{ m s}^{-1}" />.
-- <InlineMath math="930\text{ N}" /> ialah daya paduan, <InlineMath math="80 \times 11.7" />, tetapi udara mesti **juga menampung berat**.
-- <InlineMath math="110\text{ m}" /> menurunkan laju kepada <InlineMath math="5\text{ m s}^{-1}" /> serta-merta apabila payung terjun terbuka.
+<BlockMath math="\begin{aligned}
+a &= \frac{40-5.0}{3.0} = 11.667\text{ m s}^{-2}\\
+F-mg &= ma\\
+F &= m(g+a) = 80(10+11.667) = 1733\text{ N} \approx 1730\text{ N}
+\end{aligned}" />
+
+Udara menolak ke atas dengan **lebih daripada dua kali berat** <InlineMath math="800\text{ N}" /> semasa payung terjun memperlahankan jatuhan.
+
+## Pilihan yang tertinggal sebahagian gerakan
+
+- <InlineMath math="155\text{ m}" /> dengan <InlineMath math="1730\text{ N}" /> mengambil purata <InlineMath math="40" /> dan <InlineMath math="0" /> dalam peringkat perlahan, sedangkan laju hanya **turun kepada <InlineMath math="5.0\text{ m s}^{-1}" />**.
+- <InlineMath math="162.5\text{ m}" /> dengan <InlineMath math="930\text{ N}" /> hanya memberi daya paduan <InlineMath math="ma" />, dan terlupa bahawa udara juga mesti menampung berat.
+- <InlineMath math="110\text{ m}" /> dengan <InlineMath math="930\text{ N}" /> menurunkan laju kepada <InlineMath math="5.0\text{ m s}^{-1}" /> serta-merta apabila payung terjun terbuka, dan turut mengabaikan berat.
+
+# Jawapan
+
+Penerjun itu jatuh sejauh **<InlineMath math="162.5\text{ m}" />** dalam <InlineMath math="10.0\text{ s}" /> pertama, dan udara menolak ke atas dengan daya purata **kira-kira <InlineMath math="1730\text{ N}" />** semasa jatuhan diperlahankan.

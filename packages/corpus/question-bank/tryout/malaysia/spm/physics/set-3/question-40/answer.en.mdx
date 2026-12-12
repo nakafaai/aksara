@@ -1,6 +1,28 @@
-# Energy of one photon, then power divided by that energy
+# Given
 
-One photon carries <InlineMath math="E = \dfrac{hc}{\lambda} = \dfrac{6.63 \times 10^{-34} \times 3.0 \times 10^8}{650 \times 10^{-9}} = 3.06 \times 10^{-19}" /> J. The power is <InlineMath math="5.0 \times 10^{-3}" /> J each second, so the laser emits <InlineMath math="5.0 \times 10^{-3} \div 3.06 \times 10^{-19} = 1.6 \times 10^{16}" /> photons each second.
+The red laser emits light of **wavelength <InlineMath math="650\text{ nm}" />** with an output power of <InlineMath math="5.0\text{ mW}" />. The green laser has a wavelength of <InlineMath math="520\text{ nm}" /> and the **same output power**. The metal has a **work function of <InlineMath math="3.2\times 10^{-19}\text{ J}" />**, with <InlineMath math="h=6.63\times 10^{-34}\text{ J s}" /> and <InlineMath math="c=3.0\times 10^8\text{ m s}^{-1}" />.
+
+# Asked
+
+The number of photons the red laser emits each second, which of the two lasers ejects electrons from the metal, and the greatest kinetic energy of those electrons.
+
+# Solution
+
+Picture the metal as a fence that a ball must clear in one throw. Throwing a thousand weak balls never gets one over, while **a single strong throw** does. A photon is one throw, so only the energy of each photon, not how many arrive, decides whether electrons leave.
+
+> Photoelectric emission depends on the energy of one photon, <InlineMath math="hf=hc/\lambda" />, compared with the work function. The brightness of the light changes only how many electrons leave, not whether they can.
+
+## Energy of one red photon and the photon rate
+
+Find the energy of **one red photon**, then divide the power, the energy delivered each second, by that energy.
+
+<BlockMath math="\begin{aligned}
+E_{\text{red}}&=\frac{hc}{\lambda}=\frac{6.63\times 10^{-34}\times 3.0\times 10^8}{650\times 10^{-9}}\\
+&=3.06\times 10^{-19}\text{ J}\\
+n&=\frac{P}{E_{\text{red}}}=\frac{5.0\times 10^{-3}}{3.06\times 10^{-19}}=1.6\times 10^{16}\text{ s}^{-1}
+\end{aligned}" />
+
+The flowchart below runs the same chain from wavelength to photon count and adds the green laser at the end. Look at how a larger photon energy means fewer photons for the same power.
 
 <Mermaid
   title={<>From Power to Photons</>}
@@ -14,12 +36,33 @@ One photon carries <InlineMath math="E = \dfrac{hc}{\lambda} = \dfrac{6.63 \time
   `}
 />
 
-A green photon has a shorter wavelength and so **more energy**, <InlineMath math="3.83 \times 10^{-19}" /> J. The same <InlineMath math="5.0" /> mW then buys only <InlineMath math="1.3 \times 10^{16}" /> photons each second.
+At the same <InlineMath math="5.0\text{ mW}" /> the green laser sends only about <InlineMath math="1.3\times 10^{16}" /> photons each second, because **each green photon carries more energy**.
 
-**The metal surface**: a red photon carries <InlineMath math="3.06 \times 10^{-19}" /> J, less than the <InlineMath math="3.2 \times 10^{-19}" /> J needed, so no electron leaves however many photons arrive. A green photon carries <InlineMath math="3.83 \times 10^{-19}" /> J, so electrons leave with at most <InlineMath math="(3.83 - 3.2) \times 10^{-19} = 6.3 \times 10^{-20}" /> J.
+## Which laser ejects electrons
 
-# Why the other options are wrong
+Compare each photon energy with the work function. A red photon falls **short of <InlineMath math="3.2\times 10^{-19}\text{ J}" />**, so no electron leaves however many red photons arrive.
 
-- More photons cannot make up for too little energy in each one: emission depends on the energy of **a single photon**.
-- <InlineMath math="1.6 \times 10^{19}" /> uses <InlineMath math="5.0" /> W, leaving out the milli in milliwatts.
-- <InlineMath math="3.8 \times 10^{-19}\text{ J}" /> is the whole photon energy, but the work function must be paid first.
+<BlockMath math="\begin{aligned}
+E_{\text{green}}&=\frac{6.63\times 10^{-34}\times 3.0\times 10^8}{520\times 10^{-9}}=3.825\times 10^{-19}\text{ J}\\
+E_{\text{red}}&=3.06\times 10^{-19}\text{ J}<3.2\times 10^{-19}\text{ J}
+\end{aligned}" />
+
+## Greatest kinetic energy of the electrons
+
+A green photon pays the **work function first**, and whatever is left becomes the kinetic energy of the fastest electrons.
+
+<BlockMath math="\begin{aligned}
+K_{\max}&=E_{\text{green}}-W\\
+&=3.825\times 10^{-19}-3.2\times 10^{-19}\\
+&=6.25\times 10^{-20}\text{ J}\approx 6.3\times 10^{-20}\text{ J}
+\end{aligned}" />
+
+## Answers that count photons instead of energy
+
+- Choosing only the red laser because it sends more photons forgets that emission depends on the energy of **a single photon**, which is too small for red light.
+- <InlineMath math="1.6\times 10^{19}" /> uses <InlineMath math="5.0\text{ W}" /> and leaves out the milli in milliwatts.
+- <InlineMath math="3.8\times 10^{-19}\text{ J}" /> is the whole energy of a green photon, although the work function must be paid before the electron moves off.
+
+# Answer
+
+The red laser emits **about <InlineMath math="1.6\times 10^{16}" /> photons each second, and only the green laser ejects electrons, with a greatest kinetic energy of about <InlineMath math="6.3\times 10^{-20}\text{ J}" />**.

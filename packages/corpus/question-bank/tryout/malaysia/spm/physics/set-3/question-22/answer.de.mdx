@@ -1,6 +1,27 @@
-# Erst Meter und Kilogramm, dann die Energiekette
+# Gegeben
 
-**Zuerst umrechnen**: <InlineMath math="x = 0{,}20" /> m und <InlineMath math="m = 0{,}050" /> kg. Gespeicherte Energie: <InlineMath math="\tfrac{1}{2} \times 400 \times 0{,}20^2 = 8{,}0" /> J.
+Das Gummiband der Schleuder wirkt wie eine Feder mit <InlineMath math="k=400\text{ N m}^{-1}" /> und wird **um <InlineMath math="20\text{ cm}" /> gedehnt**. Es schießt einen Stein von <InlineMath math="50\text{ g}" /> senkrecht nach oben, und **ein Viertel der gespeicherten Energie geht verloren**, im Band und an die Luft. Die Spannenergie ist <InlineMath math="\tfrac{1}{2}kx^2" />, und <InlineMath math="g=10\text{ m s}^{-2}" />.
+
+# Gesucht
+
+Wie hoch der Stein steigt und wie lange nach dem Loslassen er wieder auf seine Abschusshöhe fällt.
+
+# Lösung
+
+Stell dir das gedehnte Band als kleinen Energiespeicher vor. Ein Teil der Ladung versickert als Wärme im Gummi und gegen den Luftwiderstand, und **nur der Rest hebt den Stein**. Am höchsten Punkt steht der Stein kurz still, also ist dieser ganze Rest dort zu Höhe geworden.
+
+> Rechne Zentimeter in Meter und Gramm in Kilogramm um, bevor du <InlineMath math="\tfrac{1}{2}kx^2" /> oder <InlineMath math="mgh" /> verwendest. Ein senkrecht geworfener Stein braucht für den Rückweg genauso lange wie für den Aufstieg.
+
+## Die Energie für den Stein
+
+Mit <InlineMath math="x=0{,}20\text{ m}" /> und <InlineMath math="m=0{,}050\text{ kg}" /> berechnest du die **im Band gespeicherte Energie** und behältst die drei Viertel, die nicht verloren gehen.
+
+<BlockMath math="\begin{aligned}
+E_{\text{gesp}}&=\tfrac{1}{2}kx^2=\tfrac{1}{2}\times 400\times 0{,}20^2=8{,}0\text{ J}\\
+E_{\text{Stein}}&=\tfrac{3}{4}\times 8{,}0=6{,}0\text{ J}
+\end{aligned}" />
+
+Das Flussdiagramm unten verfolgt die Energie vom gedehnten Band bis zum höchsten Punkt. Achte auf den Schritt, an dem ein Viertel die Kette verlässt.
 
 <Mermaid
   title={<>Gespeichert, verloren, gehoben</>}
@@ -13,12 +34,36 @@
   `}
 />
 
-Ein Viertel geht verloren, also werden <InlineMath math="\tfrac{3}{4} \times 8{,}0 = 6{,}0" /> J zu Lageenergie: <InlineMath math="h = 6{,}0 \div (0{,}050 \times 10) = 12" /> m.
+Nur <InlineMath math="6{,}0\text{ J}" /> der <InlineMath math="8{,}0\text{ J}" /> erreichen den Stein, und oben ist **alles davon Lageenergie**.
 
-**Flugzeit**: Die <InlineMath math="6{,}0" /> J schießen den Stein mit <InlineMath math="v = \sqrt{2 \times 6{,}0 \div 0{,}050} = 15{,}5" /> m/s ab. Er steigt <InlineMath math="15{,}5 \div 10 = 1{,}55" /> s und braucht ebenso lange zurück, zusammen <InlineMath math="3{,}1" /> s.
+## Die Höhe am höchsten Punkt
 
-# Warum die anderen Antworten falsch sind
+Setze die verbleibende Energie gleich <InlineMath math="mgh" /> und löse nach der Höhe auf. Der Stein hat am höchsten Punkt **keine Bewegungsenergie mehr**.
 
-- <InlineMath math="16\text{ m}" /> und <InlineMath math="3{,}6\text{ s}" /> lassen die **ganze** gespeicherte Energie den Stein abschießen.
-- <InlineMath math="4{,}0\text{ m}" /> und <InlineMath math="1{,}8\text{ s}" /> behalten nur das verlorene Viertel.
-- <InlineMath math="1{,}6\text{ s}" /> ist nur die Steigzeit, doch der Stein muss auch wieder herunter.
+<BlockMath math="\begin{aligned}
+mgh&=6{,}0\\
+h&=\frac{6{,}0}{0{,}050\times 10}=12\text{ m}
+\end{aligned}" />
+
+## Steigzeit und Rückweg
+
+Dieselben <InlineMath math="6{,}0\text{ J}" /> sind die **Bewegungsenergie beim Abschuss**, also liefern sie die Abschussgeschwindigkeit. Die Schwerkraft nimmt dem Stein dann jede Sekunde <InlineMath math="10\text{ m s}^{-1}" /> weg, bis er stillsteht.
+
+<BlockMath math="\begin{aligned}
+\tfrac{1}{2}mv^2&=6{,}0\\
+v&=\sqrt{\frac{2\times 6{,}0}{0{,}050}}=15{,}49\text{ m s}^{-1}\\
+t_{\text{auf}}&=\frac{15{,}49}{10}=1{,}549\text{ s}\\
+t_{\text{ges}}&=2\times 1{,}549=3{,}10\text{ s}\approx 3{,}1\text{ s}
+\end{aligned}" />
+
+Der Fall zurück auf die Abschusshöhe spiegelt den Aufstieg, also ist der Stein **doppelt so lange wie die Steigzeit** in der Luft, etwa <InlineMath math="3{,}1\text{ s}" />.
+
+## Antworten mit falschem Energieanteil oder halbem Flug
+
+- <InlineMath math="16\text{ m}" /> mit <InlineMath math="3{,}6\text{ s}" /> lässt **alle <InlineMath math="8{,}0\text{ J}" />** den Stein abschießen und übersieht das verlorene Viertel.
+- <InlineMath math="4{,}0\text{ m}" /> mit <InlineMath math="1{,}8\text{ s}" /> rechnet mit dem verlorenen Viertel, also <InlineMath math="2{,}0\text{ J}" />, statt mit den drei Vierteln, die bleiben.
+- <InlineMath math="12\text{ m}" /> mit <InlineMath math="1{,}6\text{ s}" /> hat die richtige Höhe, nennt aber nur die Steigzeit und nicht den Fall zurück.
+
+# Antwort
+
+Der Stein steigt **<InlineMath math="12\text{ m}" /> hoch und ist etwa <InlineMath math="3{,}1\text{ s}" /> nach dem Loslassen wieder auf Abschusshöhe**.

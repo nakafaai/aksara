@@ -1,8 +1,38 @@
-# Einen negativen Nullpunktfehler abziehen, dann den Radius hoch drei
+# Gegeben
 
-Der richtige Wert ist die Ablesung **minus den Nullpunktfehler**: <InlineMath math="6{,}38 - (-0{,}02) = 6{,}40" /> mm. Ein Nullpunktfehler unter null heißt, jede Ablesung fällt zu klein aus.
+Die Bügelmessschraube hat einen **negativen Nullpunktfehler** von <InlineMath math="-0{,}02\text{ mm}" />, denn bei geschlossenem Amboss und geschlossener Spindel steht die Null der Trommelskala zwei Teilstriche über der Bezugslinie. Mit der Stahlkugel dazwischen zeigt sie <InlineMath math="6{,}38\text{ mm}" />. Die Kugel hat eine Masse von <InlineMath math="1{,}070\text{ g}" />, und **massiver Stahl** hat eine Dichte von <InlineMath math="7{,}85\text{ g cm}^{-3}" />.
 
-Radius <InlineMath math="0{,}320" /> cm, also <InlineMath math="V = \tfrac{4}{3}\pi (0{,}320)^3 = 0{,}1373\text{ cm}^3" /> und <InlineMath math="\rho = 1{,}070 \div 0{,}1373 = 7{,}80\text{ g cm}^{-3}" />, die Dichte von Stahl.
+# Gesucht
+
+Die Dichte der Stahlkugel und was diese Dichte über das Innere der Kugel verrät.
+
+# Lösung
+
+Stell dir eine Küchenwaage vor, die schon minus zwei Gramm anzeigt, bevor etwas daraufliegt. Jede Wägung fällt zwei Gramm zu leicht aus, also **zählst du die fehlenden zwei Gramm wieder dazu**. Eine Bügelmessschraube mit negativem Nullpunktfehler verhält sich genauso.
+
+> Zieh den Nullpunktfehler immer mit seinem Vorzeichen von der Ablesung ab. Das Kugelvolumen hängt von der dritten Potenz des Radius ab, darum wächst ein kleiner Fehler im Durchmesser in der Dichte auf etwa das Dreifache.
+
+## Den Durchmesser korrigieren
+
+Zieh den Nullpunktfehler mit seinem Vorzeichen ab, halbiere dann den Durchmesser und rechne in Zentimeter um, denn die Dichte ist in <InlineMath math="\text{g cm}^{-3}" /> gefragt.
+
+<BlockMath math="\begin{aligned}
+d &= 6{,}38-(-0{,}02) = 6{,}40\text{ mm}\\
+r &= \frac{6{,}40}{2} = 3{,}20\text{ mm} = 0{,}320\text{ cm}
+\end{aligned}" />
+
+Der **wahre Durchmesser ist größer** als die Ablesung, weil das Messgerät unter null begann.
+
+## Volumen und Dichte der Kugel
+
+Setz den Radius in die Formel für das Kugelvolumen ein und teile dann die Masse durch dieses Volumen.
+
+<BlockMath math="\begin{aligned}
+V &= \tfrac{4}{3}\pi r^3 = \tfrac{4}{3}\pi(0{,}320)^3 = 0{,}13726\text{ cm}^3\\
+\rho &= \frac{m}{V} = \frac{1{,}070}{0{,}13726} = 7{,}80\text{ g cm}^{-3}
+\end{aligned}" />
+
+Die Kugel hat **eine kleinere Dichte als massiver Stahl** mit <InlineMath math="7{,}85\text{ g cm}^{-3}" />. Das Flussdiagramm unten führt von der Ablesung bis zur Dichte. Schau auf das letzte Kästchen, es zeigt, was ohne Korrektur des Nullpunktfehlers herauskommt.
 
 <Mermaid
   title={<>Von der Ablesung zur Dichte</>}
@@ -16,12 +46,25 @@ Radius <InlineMath math="0{,}320" /> cm, also <InlineMath math="V = \tfrac{4}{3}
   `}
 />
 
-Ohne Korrektur ist der Durchmesser <InlineMath math="6{,}38" /> mm, das Volumen kleiner, und die Dichte kommt auf <InlineMath math="7{,}87\text{ g cm}^{-3}" />: <InlineMath math="(7{,}87 - 7{,}80) \div 7{,}80 = 0{,}9\%" /> zu hoch. Ein nur <InlineMath math="0{,}3\%" /> zu kleiner Durchmesser gibt einen etwa dreimal so großen Dichtefehler, weil das Volumen mit der dritten Potenz geht.
+Ohne Korrektur ergibt sich <InlineMath math="7{,}87\text{ g cm}^{-3}" />, etwa <InlineMath math="0{,}9\,\%" /> zu viel, obwohl der Durchmesser nur um <InlineMath math="0{,}3\,\%" /> zu klein ist. **Die dritte Potenz des Radius verdreifacht den Fehler**, deshalb entscheidet die Korrektur über die richtige Antwort.
 
-**Verborgener Hohlraum**: Massiver Stahl dieser Masse füllte <InlineMath math="1{,}070 \div 7{,}85 = 0{,}1363\text{ cm}^3" />. Die Kugel füllt <InlineMath math="0{,}1373\text{ cm}^3" />, also sind etwa <InlineMath math="0{,}00095\text{ cm}^3" />, das heißt <InlineMath math="0{,}95\text{ mm}^3" />, leer. Mit den unkorrigierten <InlineMath math="6{,}38" /> mm füllte die Kugel nur <InlineMath math="0{,}1360\text{ cm}^3" />, weniger als ihr eigener Stahl, und das ist unmöglich.
+## Den verborgenen Hohlraum finden
 
-# Warum die anderen Antworten falsch sind
+Vergleich das Volumen der Kugel mit dem Volumen, das <InlineMath math="1{,}070\text{ g}" /> massiver Stahl ausfüllen würden.
 
-- <InlineMath math="7{,}94\text{ g cm}^{-3}" /> rechnet den Nullpunktfehler falsch herum ein, liest <InlineMath math="6{,}36" /> mm, und die Kugel wirkt **dichter als massiver Stahl**.
-- <InlineMath math="0{,}975\text{ g cm}^{-3}" /> nimmt den Durchmesser als Radius, das achtfache Volumen, die Kugel wäre also größtenteils leer.
-- <InlineMath math="7{,}87\text{ g cm}^{-3}" /> lässt den Nullpunktfehler weg, dann ist das Kugelvolumen kleiner als das Volumen ihres eigenen Stahls.
+<BlockMath math="\begin{aligned}
+V_{\text{Stahl}} &= \frac{1{,}070}{7{,}85} = 0{,}13631\text{ cm}^3\\
+V_{\text{Hohlraum}} &= 0{,}13726-0{,}13631 = 0{,}00095\text{ cm}^3 = 0{,}95\text{ mm}^3
+\end{aligned}" />
+
+Die Kugel nimmt **mehr Raum ein, als ihr Stahl braucht**, also sind in ihr etwa <InlineMath math="0{,}95\text{ mm}^3" /> leer.
+
+## Antworten mit falsch behandeltem Nullpunktfehler
+
+- <InlineMath math="7{,}94\text{ g cm}^{-3}" /> addiert den Nullpunktfehler, statt ihn abzuziehen, dann wird der Durchmesser <InlineMath math="6{,}36\text{ mm}" /> und die Kugel wirkt **dichter als massiver Stahl**.
+- <InlineMath math="0{,}975\text{ g cm}^{-3}" /> nimmt den Durchmesser als Radius, wodurch das Volumen achtmal zu groß wird.
+- <InlineMath math="7{,}87\text{ g cm}^{-3}" /> lässt den Nullpunktfehler weg, und dann füllte die Kugel weniger Raum als ihr eigener Stahl, was unmöglich ist.
+
+# Antwort
+
+Die Stahlkugel hat eine Dichte von **<InlineMath math="7{,}80\text{ g cm}^{-3}" />, weniger als massiver Stahl, also verbirgt sie einen Hohlraum von etwa <InlineMath math="0{,}95\text{ mm}^3" />**.

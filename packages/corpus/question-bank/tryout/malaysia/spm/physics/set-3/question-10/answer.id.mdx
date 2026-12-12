@@ -1,6 +1,29 @@
-# Jumlahkan kedua tahap, lalu bagi dengan daya berguna
+# Diketahui
 
-**Pemanasan**: <InlineMath math="1{,}5 \times 4200 \times 75 = 472\,500" /> J. **Pendidihan**: hanya uap yang mengambil kalor laten, <InlineMath math="0{,}15 \times 2{,}26 \times 10^6 = 339\,000" /> J. Air butuh <InlineMath math="811\,500" /> J seluruhnya.
+Ketel itu **berdaya <InlineMath math="2{,}0\text{ kW}" /> untuk sumber <InlineMath math="240\text{ V}" />**. Ketel memanaskan <InlineMath math="1{,}5\text{ kg}" /> air dari <InlineMath math="25^\circ\text{C}" /> menjadi <InlineMath math="100^\circ\text{C}" />, lalu mendidihkannya sampai <InlineMath math="0{,}15\text{ kg}" /> menjadi uap, dan **hanya <InlineMath math="80\%" /> energi listrik yang sampai ke air**. Kalor jenis air <InlineMath math="4200\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" />, dan kalor laten penguapannya <InlineMath math="2{,}26\times10^6\text{ J kg}^{-1}" />.
+
+# Ditanyakan
+
+Berapa lama ketel dinyalakan pada <InlineMath math="240\text{ V}" />, dan berapa lama pekerjaan yang sama pada sumber <InlineMath math="220\text{ V}" />.
+
+# Penyelesaian
+
+Bayangkan kamu mengisi ember dengan selang yang bocor. Hanya sebagian aliran sampai ke ember, jadi pekerjaan itu **butuh waktu lebih lama daripada yang dijanjikan keran**, dan jika keran dikecilkan, pekerjaan makin lambat.
+
+> Memanaskan air dan mendidihkannya adalah dua tahap energi terpisah yang dijumlahkan. Elemen pemanas mempertahankan hambatannya, jadi dayanya turun menurut kuadrat tegangan saat tegangan sumber turun.
+
+## Energi yang dibutuhkan air
+
+Jumlahkan kalor yang menaikkan suhu dengan kalor laten yang mengubah <InlineMath math="0{,}15\text{ kg}" /> air menjadi uap. Hanya uap yang mengambil kalor laten, **bukan seluruh <InlineMath math="1{,}5\text{ kg}" />**, dan sumber harus memberi lebih banyak daripada yang disimpan air.
+
+<BlockMath math="\begin{aligned}
+Q_1 &= mc\Delta T = 1{,}5\times4200\times(100-25) = 472\,500\text{ J}\\
+Q_2 &= mL = 0{,}15\times2{,}26\times10^6 = 339\,000\text{ J}\\
+Q &= 472\,500+339\,000 = 811\,500\text{ J}\\
+E &= \frac{Q}{0{,}80} = \frac{811\,500}{0{,}80} = 1\,014\,375\text{ J}
+\end{aligned}" />
+
+Diagram batang di bawah membandingkan tiap tahap dengan energi listrik yang dipakai. Perhatikan bahwa batang terakhir lebih tinggi daripada total air, karena seperlima energi hilang.
 
 <Chart
   title={<>Energi Tiap Tahap</>}
@@ -13,12 +36,34 @@
   description={<>Pemanasan <InlineMath math="472{,}5\text{ kJ}" />, pendidihan <InlineMath math="339\text{ kJ}" />, total air <InlineMath math="811{,}5\text{ kJ}" />, pasokan listrik <InlineMath math="1014\text{ kJ}" />.</>}
 />
 
-Hanya <InlineMath math="80\%" /> dari <InlineMath math="2000" /> W yang sampai ke air, jadi **daya bergunanya <InlineMath math="1600" /> W**. Waktu: <InlineMath math="811\,500 \div 1600 = 507" /> s, sekitar <InlineMath math="8{,}5" /> menit.
+Sumber harus memberi **sekitar <InlineMath math="1014\text{ kJ}" />**, padahal air hanya menyimpan <InlineMath math="811{,}5\text{ kJ}" />.
 
-**Pada tegangan lebih rendah**: elemen tetap berhambatan <InlineMath math="R = 240^2 \div 2000 = 28{,}8\,\Omega" />, jadi pada <InlineMath math="220" /> V dayanya hanya <InlineMath math="220^2 \div 28{,}8 = 1681" /> W. Air tetap butuh <InlineMath math="811{,}5 \div 0{,}80 = 1014" /> kJ energi listrik, yang memakan <InlineMath math="1\,014\,000 \div 1681 = 604" /> s.
+## Waktu pada tegangan pengenal
 
-# Kenapa pilihan lain salah
+Pada <InlineMath math="240\text{ V}" />, ketel memakai **daya pengenalnya, <InlineMath math="2000\text{ W}" />**.
 
-- <InlineMath math="406\text{ s}" /> dan <InlineMath math="483\text{ s}" /> melupakan bahwa hanya <InlineMath math="80\%" /> energi yang **sampai ke air**.
-- <InlineMath math="553\text{ s}" /> menurunkan daya sebanding tegangan, padahal dengan hambatan tetap daya sebanding kuadrat tegangan.
-- <InlineMath math="507\text{ s}" /> yang tetap menganggap daya <InlineMath math="2{,}0" /> kW tidak berubah, padahal itu hanya berlaku pada <InlineMath math="240" /> V.
+<BlockMath math="t = \frac{E}{P} = \frac{1\,014\,375}{2000} = 507\text{ s}" />
+
+Ketel menyala selama sekitar <InlineMath math="507\text{ s}" />, atau **kira-kira delapan setengah menit**.
+
+## Waktu pada tegangan yang lebih rendah
+
+Elemen pemanas mempertahankan hambatannya, jadi cari <InlineMath math="R" /> dari daya pengenalnya, lalu daya pada <InlineMath math="220\text{ V}" />.
+
+<BlockMath math="\begin{aligned}
+R &= \frac{V^2}{P} = \frac{240^2}{2000} = 28{,}8\ \Omega\\
+P' &= \frac{220^2}{28{,}8} = 1680{,}6\text{ W}\\
+t' &= \frac{1\,014\,375}{1680{,}6} = 604\text{ s}
+\end{aligned}" />
+
+Tegangan yang sekitar <InlineMath math="8\%" /> lebih rendah mengurangi daya sekitar <InlineMath math="16\%" />, sehingga pekerjaan itu **hampir seratus sekon lebih lama**.
+
+## Pilihan yang salah menilai daya
+
+- <InlineMath math="406\text{ s}" /> dan <InlineMath math="483\text{ s}" /> lupa bahwa hanya <InlineMath math="80\%" /> energi yang **sampai ke air**.
+- <InlineMath math="507\text{ s}" /> dan <InlineMath math="553\text{ s}" /> menurunkan daya sebanding dengan tegangan, padahal dengan hambatan tetap daya sebanding dengan kuadrat tegangan.
+- <InlineMath math="507\text{ s}" /> pada kedua sumber menganggap daya <InlineMath math="2{,}0\text{ kW}" /> tetap, padahal nilai itu hanya berlaku pada <InlineMath math="240\text{ V}" />.
+
+# Jawaban
+
+Ketel dinyalakan selama **sekitar <InlineMath math="507\text{ s}" />** pada <InlineMath math="240\text{ V}" />, dan pekerjaan yang sama butuh **sekitar <InlineMath math="604\text{ s}" />** pada <InlineMath math="220\text{ V}" />.

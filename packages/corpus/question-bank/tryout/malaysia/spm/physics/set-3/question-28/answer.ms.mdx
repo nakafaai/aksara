@@ -1,6 +1,27 @@
-# Voltmeter selari mengubah rintangan yang diukurnya
+# Diberi
 
-Tanpa meter, setiap perintang mengambil separuh bekalan, <InlineMath math="6.0" /> V. Tetapi voltmeter <InlineMath math="10\text{ k}\Omega" /> berada **secara selari** dengan perintang bawah: <InlineMath math="(10 \times 10) \div (10 + 10) = 5\text{ k}\Omega" />.
+Dua perintang <InlineMath math="10\text{ k}\Omega" /> disambung secara bersiri merentasi bekalan <InlineMath math="12\text{ V}" /> dengan rintangan dalam yang boleh diabaikan. Voltmeter **<InlineMath math="10\text{ k}\Omega" />** disambung merentasi perintang bawah, kemudian diganti dengan voltmeter **<InlineMath math="1\text{ M}\Omega" />**. Bacaan mesti berada **dalam lingkungan <InlineMath math="1\%" /> daripada <InlineMath math="6.0\text{ V}" /> yang sebenar**.
+
+# Ditanya
+
+Bacaan setiap voltmeter, dan rintangan terkecil yang boleh dimiliki oleh voltmeter supaya bacaannya dalam lingkungan <InlineMath math="1\%" /> daripada <InlineMath math="6.0\text{ V}" />.
+
+# Penyelesaian
+
+Mengukur kedalaman lopak air dengan span yang besar akan mengubah kedalaman yang diukur. Voltmeter yang disambung selari seperti span itu, kerana ia **membuka laluan kedua untuk arus** di sekeliling perintang yang diukurnya. Hanya meter yang rintangannya jauh lebih tinggi membiarkan litar hampir tidak berubah.
+
+> Voltmeter menjadi sebahagian daripada litar, selari dengan komponen yang diukurnya. Semakin kecil rintangannya berbanding perintang itu, semakin banyak ia menurunkan voltan yang cuba dibacanya.
+
+## Bacaan meter sepuluh kiloohm
+
+Meter dan perintang bawah membentuk **pasangan selari**, dan pasangan itu bersiri dengan perintang atas.
+
+<BlockMath math="\begin{aligned}
+R_{\text{pasangan}}&=\frac{10\times 10}{10+10}=5.0\text{ k}\Omega\\
+V&=12\times\frac{5.0}{10+5.0}=4.0\text{ V}
+\end{aligned}" />
+
+Carta alir di bawah menjalankan pembahagi voltan yang sama dua kali, sekali untuk setiap meter. Perhatikan berapa banyak bahagian bawah pembahagi mengecil dalam setiap kes.
 
 <Mermaid
   title={<>Meter Menjadi Sebahagian Litar</>}
@@ -13,12 +34,43 @@ Tanpa meter, setiap perintang mengambil separuh bekalan, <InlineMath math="6.0" 
   `}
 />
 
-Kini pembahagi ialah <InlineMath math="10\text{ k}\Omega" /> dan <InlineMath math="5\text{ k}\Omega" />, jadi bahagian bawah mendapat <InlineMath math="12 \times 5 \div 15 = 4.0" /> V. Dengan meter <InlineMath math="1\text{ M}\Omega" /> bahagian bawah kira-kira <InlineMath math="9.9\text{ k}\Omega" />, dan bacaannya kira-kira <InlineMath math="6.0" /> V, kerana meter yang jauh lebih besar daripada perintang hampir tidak menarik arus.
+Meter <InlineMath math="10\text{ k}\Omega" /> menjadikan rintangan bawah separuh, jadi bahagian bawah hanya mendapat satu pertiga bekalan. Meter <InlineMath math="1\text{ M}\Omega" /> **hampir tidak mengubah bahagian bawah**.
 
-**Rintangan terkecil bagi <InlineMath math="1\%" />**: bacaan mesti sekurang-kurangnya <InlineMath math="5.94" /> V, jadi pasangan bawah memerlukan <InlineMath math="12 R_p \div (10\,000 + R_p) \ge 5.94" />, yang memberi <InlineMath math="R_p \ge 9802\,\Omega" />. Selari dengan <InlineMath math="10\text{ k}\Omega" />, ini memerlukan <InlineMath math="R_V \ge 9802 \times 10\,000 \div 198 = 4.95 \times 10^5\,\Omega" />, kira-kira <InlineMath math="0.50\text{ M}\Omega" />.
+## Bacaan meter satu megaohm
 
-# Mengapa pilihan lain salah
+Meter kedua seratus kali lebih besar daripada perintang, jadi pasangan selari kekal hampir <InlineMath math="10\text{ k}\Omega" /> dan bacaannya kekal **hampir dengan nilai sebenar**.
 
-- <InlineMath math="6.0\text{ V}" /> dengan mana-mana meter menganggap kedua-dua voltmeter **unggul**, tetapi yang pertama tidak lebih besar daripada perintang yang direntasinya.
-- <InlineMath math="1.0\text{ M}\Omega" /> selamat tetapi bukan yang terkecil: meter separuh rintangan itu sudah dalam lingkungan <InlineMath math="1\%" />.
-- <InlineMath math="8.0\text{ V}" /> ialah voltan merentasi perintang **atas** apabila meter pertama disambung.
+<BlockMath math="\begin{aligned}
+R_{\text{pasangan}}&=\frac{10\times 1000}{10+1000}=9.90\text{ k}\Omega\\
+V&=12\times\frac{9.90}{10+9.90}=5.97\text{ V}\approx 6.0\text{ V}
+\end{aligned}" />
+
+## Rintangan terkecil untuk ralat satu peratus
+
+Bacaan mesti sekurang-kurangnya <InlineMath math="0.99\times 6.0=5.94\text{ V}" />. Cari dahulu **pasangan selari terkecil** yang memberi bacaan itu, kemudian meter yang membentuk pasangan itu.
+
+<BlockMath math="\begin{aligned}
+12\times\frac{R_p}{10\,000+R_p}&\ge 5.94\\
+6.06\,R_p&\ge 59\,400\\
+R_p&\ge 9802\,\Omega
+\end{aligned}" />
+
+Pasangan itu ialah perintang bawah dan meter yang disambung selari, jadi selesaikan hubungan itu untuk meter.
+
+<BlockMath math="\begin{aligned}
+\frac{1}{R_V}&=\frac{1}{R_p}-\frac{1}{10\,000}\\
+R_V&=\frac{9802\times 10\,000}{10\,000-9802}\\
+&=4.95\times 10^5\,\Omega\approx 0.50\text{ M}\Omega
+\end{aligned}" />
+
+Meter dengan **kira-kira lima puluh kali rintangan** komponen yang diukurnya mengekalkan ralat dalam lingkungan <InlineMath math="1\%" />.
+
+## Jawapan yang menganggap meter unggul atau menukar perintang
+
+- <InlineMath math="6.0\text{ V}" /> dengan mana-mana meter menganggap kedua-dua voltmeter **unggul**, sedangkan meter pertama tidak lebih besar daripada perintang yang diukurnya.
+- <InlineMath math="1.0\text{ M}\Omega" /> selamat tetapi bukan yang terkecil, kerana meter dengan separuh rintangan itu sudah dalam lingkungan <InlineMath math="1\%" />.
+- <InlineMath math="8.0\text{ V}" /> ialah voltan merentasi perintang atas apabila meter pertama disambung, bukan bacaan merentasi perintang bawah.
+
+# Jawapan
+
+Meter <InlineMath math="10\text{ k}\Omega" /> membaca **<InlineMath math="4.0\text{ V}" />, meter <InlineMath math="1\text{ M}\Omega" /> membaca kira-kira <InlineMath math="6.0\text{ V}" />, dan voltmeter memerlukan sekurang-kurangnya <InlineMath math="0.50\text{ M}\Omega" />** supaya kekal dalam lingkungan <InlineMath math="1\%" />.

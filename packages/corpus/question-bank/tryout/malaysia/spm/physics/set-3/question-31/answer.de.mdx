@@ -1,8 +1,37 @@
-# Millisekunden in Sekunden, Energie in Zeit, dann Sekunden in Tage
+# Gegeben
 
-Die Zeit muss **in Sekunden** stehen, <InlineMath math="0{,}50 \times 10^{-3}" /> s, also <InlineMath math="I = Q \div t = 20 \div 5{,}0 \times 10^{-4} = 4{,}0 \times 10^4" /> A.
+Der Blitz transportiert <InlineMath math="20\text{ C}" /> Ladung in **<InlineMath math="0{,}50\text{ ms}" />** über eine Potentialdifferenz von <InlineMath math="1{,}0\times 10^8\text{ V}" />. Das Heizgerät hat <InlineMath math="2{,}0\text{ kW}" />, und **nur <InlineMath math="5{,}0\%" /> der Energie** gelangen in Teichwasser von <InlineMath math="30^\circ\text{C}" />. Für Wasser gilt <InlineMath math="c=4200\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" /> und <InlineMath math="L=2{,}26\times 10^6\text{ J kg}^{-1}" />.
 
-Energie: <InlineMath math="E = QV = 20 \times 1{,}0 \times 10^8 = 2{,}0 \times 10^9" /> J. Ein <InlineMath math="2000" /> W-Heizer verbraucht das in <InlineMath math="2{,}0 \times 10^9 \div 2000 = 1{,}0 \times 10^6" /> s.
+# Gesucht
+
+Die mittlere Stromstärke im Blitz, wie lange seine Energie das Heizgerät etwa betreiben könnte, und die Masse Teichwasser, die sein Anteil von <InlineMath math="5{,}0\%" /> vollständig verdampfen könnte.
+
+# Lösung
+
+Ein Blitz ist, als würde ein riesiger Eimer Ladung in einem Augenblick ausgeleert. Weil dieser Augenblick so kurz ist, ist der **Strom gewaltig**, doch die transportierte Energie würde ein gewöhnliches Heizgerät nur einige Tage lang betreiben. Wasser zu verdampfen kostet dann zwei Zahlungen, eine fürs Erwärmen und eine fürs Verdampfen.
+
+> Rechne jede Zeit in Sekunden um, bevor du <InlineMath math="Q=It" /> verwendest. Wasser unter seinem Siedepunkt muss zuerst auf <InlineMath math="100^\circ\text{C}" /> erwärmt werden, bevor die Verdampfungswärme es in Dampf verwandeln kann.
+
+## Stromstärke im Blitz
+
+Schreibe <InlineMath math="0{,}50\text{ ms}" /> als <InlineMath math="5{,}0\times 10^{-4}\text{ s}" /> und **teile die Ladung durch die Zeit**.
+
+<BlockMath math="\begin{aligned}
+I&=\frac{Q}{t}=\frac{20}{5{,}0\times 10^{-4}}\\
+&=4{,}0\times 10^4\text{ A}
+\end{aligned}" />
+
+## Energie und Heizdauer
+
+Die Ladung durchläuft die ganze Potentialdifferenz, also ist die **Energie <InlineMath math="QV" />**. Das Heizgerät verbraucht <InlineMath math="2000\text{ J}" /> pro Sekunde.
+
+<BlockMath math="\begin{aligned}
+E&=QV=20\times 1{,}0\times 10^8=2{,}0\times 10^9\text{ J}\\
+t&=\frac{E}{P}=\frac{2{,}0\times 10^9}{2000}=1{,}0\times 10^6\text{ s}\\
+&=\frac{1{,}0\times 10^6}{86\,400}\text{ Tage}=11{,}6\text{ Tage}\approx 12\text{ Tage}
+\end{aligned}" />
+
+Das Flussdiagramm unten verfolgt beide Ketten, von der Ladung zum Strom und von der Energie zur Heizdauer. Achte darauf, wo jede Kette ihre Einheit wechselt.
 
 <Mermaid
   title={<>Von einem Blitz zu Tagen Heizen</>}
@@ -15,12 +44,26 @@ Energie: <InlineMath math="E = QV = 20 \times 1{,}0 \times 10^8 = 2{,}0 \times 1
   `}
 />
 
-Ein Tag hat <InlineMath math="86\,400" /> s, also sind <InlineMath math="1{,}0 \times 10^6" /> s etwa <InlineMath math="12" /> Tage.
+Der Blitz dauert eine halbe Millisekunde, doch seine Energie könnte ein Heizgerät **fast zwei Wochen lang** betreiben.
 
-**Teichwasser verdampfen**: Nur <InlineMath math="0{,}050 \times 2{,}0 \times 10^9 = 1{,}0 \times 10^8" /> J erreichen das Wasser. Jedes Kilogramm braucht <InlineMath math="4200 \times 70 = 2{,}94 \times 10^5" /> J bis <InlineMath math="100^\circ\text{C}" /> und <InlineMath math="2{,}26 \times 10^6" /> J zum Verdampfen, zusammen <InlineMath math="2{,}55 \times 10^6" /> J. Also <InlineMath math="1{,}0 \times 10^8 \div 2{,}55 \times 10^6 \approx 39" /> kg.
+## Verdampftes Wasser
 
-# Warum die anderen Antworten falsch sind
+Nur <InlineMath math="5{,}0\%" /> der Energie erreichen den Teich. Jedes Kilogramm Wasser braucht Wärme, um **von <InlineMath math="30" /> auf <InlineMath math="100^\circ\text{C}" /> zu steigen**, und danach Verdampfungswärme.
 
-- <InlineMath math="40\text{ A}" /> lässt die Zeit in **Millisekunden**.
-- <InlineMath math="44\text{ kg}" /> nimmt nur die Verdampfungswärme und vergisst, dass das Wasser erst von <InlineMath math="30^\circ\text{C}" /> auf <InlineMath math="100^\circ\text{C}" /> erwärmt werden muss.
-- Etwa <InlineMath math="6" /> Tage und <InlineMath math="20\text{ kg}" /> nehmen <InlineMath math="\tfrac{1}{2}QV" />, doch die Ladung durchläuft die ganze Spannung, die Energie ist also <InlineMath math="QV" />.
+<BlockMath math="\begin{aligned}
+E_{\text{Wasser}}&=0{,}050\times 2{,}0\times 10^9=1{,}0\times 10^8\text{ J}\\
+\text{pro kg}&=4200\times 70+2{,}26\times 10^6=2{,}554\times 10^6\text{ J}\\
+m&=\frac{1{,}0\times 10^8}{2{,}554\times 10^6}=39{,}2\text{ kg}\approx 39\text{ kg}
+\end{aligned}" />
+
+Der Anteil fürs Erwärmen ist klein neben der Verdampfungswärme, doch ihn wegzulassen **ändert die Masse um etwa fünf Kilogramm**.
+
+## Antworten ohne Umrechnung oder ohne Erwärmen
+
+- <InlineMath math="40\text{ A}" /> lässt die Zeit in **Millisekunden** statt in Sekunden.
+- <InlineMath math="44\text{ kg}" /> nutzt nur die Verdampfungswärme und vergisst, dass das Wasser zuerst von <InlineMath math="30^\circ\text{C}" /> auf <InlineMath math="100^\circ\text{C}" /> erwärmt werden muss.
+- Etwa <InlineMath math="6" /> Tage mit <InlineMath math="20\text{ kg}" /> verwenden <InlineMath math="\tfrac{1}{2}QV" />, obwohl jedes Coulomb die volle Potentialdifferenz durchläuft, also ist die Energie <InlineMath math="QV" />.
+
+# Antwort
+
+Der Blitz führt eine mittlere Stromstärke von **<InlineMath math="4{,}0\times 10^4\text{ A}" />, seine Energie könnte das Heizgerät etwa <InlineMath math="12" /> Tage betreiben, und sein Anteil von <InlineMath math="5{,}0\%" /> könnte etwa <InlineMath math="39\text{ kg}" /> Wasser verdampfen**.

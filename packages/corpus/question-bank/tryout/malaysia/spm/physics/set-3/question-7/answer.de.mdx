@@ -1,8 +1,30 @@
-# Die Flächen jeder Phase im Geschwindigkeit-Zeit-Diagramm addieren
+# Gegeben
 
-**Freier Fall**: nach <InlineMath math="4{,}0" /> s ist die Geschwindigkeit <InlineMath math="10 \times 4{,}0 = 40\text{ m s}^{-1}" />, der Weg <InlineMath math="\tfrac{1}{2} \times 10 \times 4{,}0^2 = 80" /> m.
+Der Fallschirmspringer startet aus der Ruhe und **fällt <InlineMath math="4{,}0\text{ s}" /> lang frei**, mit vernachlässigbarem Luftwiderstand. Danach bremst der Fallschirm den Fall **gleichmäßig** in den nächsten <InlineMath math="3{,}0\text{ s}" /> auf <InlineMath math="5{,}0\text{ m s}^{-1}" />, und anschließend bleibt die Geschwindigkeit konstant. Springer und Ausrüstung haben eine Masse von <InlineMath math="80\text{ kg}" />, mit <InlineMath math="g=10\text{ m s}^{-2}" />.
 
-**Abbremsen**: die Geschwindigkeit sinkt gleichmäßig von <InlineMath math="40" /> auf <InlineMath math="5\text{ m s}^{-1}" />, im Mittel also <InlineMath math="22{,}5\text{ m s}^{-1}" />, der Weg <InlineMath math="22{,}5 \times 3{,}0 = 67{,}5" /> m.
+# Gesucht
+
+Die Fallstrecke in den ersten <InlineMath math="10{,}0\text{ s}" /> und die mittlere Kraft der Luft nach oben, während der Fall gebremst wird.
+
+# Lösung
+
+Denk an eine Autofahrt in drei Abschnitten: Beschleunigen, Bremsen, dann gleichmäßiges Fahren. Für die gesamte Strecke addierst du die Strecken der Abschnitte, und im Geschwindigkeit-Zeit-Diagramm ist **jeder Abschnitt eine Fläche**, die du einzeln ausrechnen kannst.
+
+> Die zurückgelegte Strecke ist die Fläche unter dem Geschwindigkeit-Zeit-Diagramm. Eine Kraft, die einen fallenden Körper bremst, muss sein Gewicht tragen und zusätzlich die Verzögerung erzeugen.
+
+## Drei Abschnitte der Fallbewegung
+
+Rechne jeden Abschnitt für sich, und nimm die mittlere Geschwindigkeit, wo sich die Geschwindigkeit gleichmäßig ändert. Der Bremsabschnitt endet bei <InlineMath math="5{,}0\text{ m s}^{-1}" />, **nicht im Stillstand**.
+
+<BlockMath math="\begin{aligned}
+v &= gt = 10\times4{,}0 = 40\text{ m s}^{-1}\\
+s_1 &= \tfrac{1}{2}(10)(4{,}0)^2 = 80\text{ m}\\
+s_2 &= \frac{40+5{,}0}{2}\times3{,}0 = 67{,}5\text{ m}\\
+s_3 &= 5{,}0\times3{,}0 = 15\text{ m}\\
+s &= 80+67{,}5+15 = 162{,}5\text{ m}
+\end{aligned}" />
+
+Das Diagramm unten zeigt die Geschwindigkeit über die ganzen <InlineMath math="10\text{ s}" />. Lies seine drei geraden Stücke als drei Flächen, nämlich Dreieck, Trapez und Rechteck.
 
 <Chart
   title={<>Geschwindigkeit des Fallschirmspringers</>}
@@ -14,12 +36,26 @@
   description={<>Zeit in Sekunden auf der Achse. Die Geschwindigkeit steigt bis <InlineMath math="4\text{ s}" /> auf <InlineMath math="40\text{ m s}^{-1}" />, sinkt bis <InlineMath math="7\text{ s}" /> auf <InlineMath math="5\text{ m s}^{-1}" /> und bleibt dann. Der Weg ist die Fläche unter der Linie.</>}
 />
 
-**Gleichförmig**: von <InlineMath math="7" /> s bis <InlineMath math="10" /> s, <InlineMath math="5{,}0 \times 3{,}0 = 15" /> m. Summe: <InlineMath math="80 + 67{,}5 + 15 = 162{,}5" /> m.
+Das Trapez von <InlineMath math="4\text{ s}" /> bis <InlineMath math="7\text{ s}" /> enthält <InlineMath math="67{,}5\text{ m}" />, weil seine rechte Kante **bei <InlineMath math="5\text{ m s}^{-1}" /> steht** und nicht auf null fällt.
 
-**Die Kraft der Luft**: Die Geschwindigkeit sinkt in <InlineMath math="3{,}0" /> s von <InlineMath math="40" /> auf <InlineMath math="5{,}0" /> m/s, eine Verzögerung von <InlineMath math="35 \div 3{,}0 = 11{,}7\text{ m s}^{-2}" />. Die Luft muss das Gewicht tragen und zugleich bremsen: <InlineMath math="F - mg = ma" />, also <InlineMath math="F = 80 \times (10 + 11{,}7) = 1{,}73 \times 10^3" /> N.
+## Kraft der Luft beim Abbremsen
 
-# Warum die anderen Antworten falsch sind
+Die Geschwindigkeit sinkt in <InlineMath math="3{,}0\text{ s}" /> von <InlineMath math="40\text{ m s}^{-1}" /> auf <InlineMath math="5{,}0\text{ m s}^{-1}" />. Nimm nach oben als positiv, dann drückt die Luft nach oben, die Gewichtskraft zieht nach unten, und **ihre Differenz** erzeugt die Beschleunigung nach oben.
 
-- <InlineMath math="155\text{ m}" /> mittelt im Bremsabschnitt <InlineMath math="40" /> und <InlineMath math="0" />, doch die Geschwindigkeit sinkt nur auf <InlineMath math="5\text{ m s}^{-1}" />.
-- <InlineMath math="930\text{ N}" /> ist die resultierende Kraft, <InlineMath math="80 \times 11{,}7" />, doch die Luft muss **auch das Gewicht tragen**.
-- <InlineMath math="110\text{ m}" /> senkt die Geschwindigkeit beim Öffnen sofort auf <InlineMath math="5\text{ m s}^{-1}" />.
+<BlockMath math="\begin{aligned}
+a &= \frac{40-5{,}0}{3{,}0} = 11{,}667\text{ m s}^{-2}\\
+F-mg &= ma\\
+F &= m(g+a) = 80(10+11{,}667) = 1733\text{ N} \approx 1730\text{ N}
+\end{aligned}" />
+
+Die Luft drückt mit **mehr als dem Doppelten der Gewichtskraft** von <InlineMath math="800\text{ N}" /> nach oben, während der Fallschirm bremst.
+
+## Antworten mit fehlendem Bewegungsabschnitt
+
+- <InlineMath math="155\text{ m}" /> mit <InlineMath math="1730\text{ N}" /> mittelt im Bremsabschnitt <InlineMath math="40" /> und <InlineMath math="0" />, doch die Geschwindigkeit **sinkt nur auf <InlineMath math="5{,}0\text{ m s}^{-1}" />**.
+- <InlineMath math="162{,}5\text{ m}" /> mit <InlineMath math="930\text{ N}" /> nennt nur die resultierende Kraft <InlineMath math="ma" /> und vergisst, dass die Luft auch das Gewicht tragen muss.
+- <InlineMath math="110\text{ m}" /> mit <InlineMath math="930\text{ N}" /> lässt die Geschwindigkeit beim Öffnen des Schirms sofort auf <InlineMath math="5{,}0\text{ m s}^{-1}" /> fallen und lässt dazu das Gewicht weg.
+
+# Antwort
+
+Der Springer fällt in den ersten <InlineMath math="10{,}0\text{ s}" /> **<InlineMath math="162{,}5\text{ m}" />** tief, und die Luft drückt beim Abbremsen mit einer mittleren Kraft von **etwa <InlineMath math="1730\text{ N}" />** nach oben.

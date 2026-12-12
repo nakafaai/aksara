@@ -1,8 +1,30 @@
-# Add the area of each stage of the speed-time graph
+# Given
 
-**Free fall**: after <InlineMath math="4.0" /> s the speed is <InlineMath math="10 \times 4.0 = 40\text{ m s}^{-1}" />, and the distance is <InlineMath math="\tfrac{1}{2} \times 10 \times 4.0^2 = 80" /> m.
+The skydiver starts from rest and **falls freely for <InlineMath math="4.0\text{ s}" />** with negligible air resistance. The parachute then slows the fall **uniformly** to <InlineMath math="5.0\text{ m s}^{-1}" /> over the next <InlineMath math="3.0\text{ s}" />, after which the speed stays steady. The skydiver and equipment have a mass of <InlineMath math="80\text{ kg}" />, with <InlineMath math="g=10\text{ m s}^{-2}" />.
 
-**Slowing**: the speed falls uniformly from <InlineMath math="40" /> to <InlineMath math="5\text{ m s}^{-1}" />, so the average is <InlineMath math="22.5\text{ m s}^{-1}" /> and the distance <InlineMath math="22.5 \times 3.0 = 67.5" /> m.
+# Asked
+
+The distance fallen in the first <InlineMath math="10.0\text{ s}" />, and the average upward force of the air while the fall is being slowed.
+
+# Solution
+
+Think of a car trip in three parts: speeding up, braking, then cruising. To find how far you went, you add the distance of each part, and on a speed-time graph **each part is an area** you can measure on its own.
+
+> The distance travelled is the area under a speed-time graph. A force that slows a falling body must hold up its weight as well as produce the deceleration.
+
+## Three stages of the fall
+
+Work out each stage on its own, using the average speed where the speed changes uniformly. The slowing stage ends at <InlineMath math="5.0\text{ m s}^{-1}" />, **not at rest**.
+
+<BlockMath math="\begin{aligned}
+v &= gt = 10\times4.0 = 40\text{ m s}^{-1}\\
+s_1 &= \tfrac{1}{2}(10)(4.0)^2 = 80\text{ m}\\
+s_2 &= \frac{40+5.0}{2}\times3.0 = 67.5\text{ m}\\
+s_3 &= 5.0\times3.0 = 15\text{ m}\\
+s &= 80+67.5+15 = 162.5\text{ m}
+\end{aligned}" />
+
+The graph below plots the speed against time for the whole <InlineMath math="10\text{ s}" />. Read its three straight pieces as three areas: a triangle, a trapezium and a rectangle.
 
 <Chart
   title={<>Speed of the Skydiver</>}
@@ -14,12 +36,26 @@
   description={<>Time in seconds along the bottom. The speed rises to <InlineMath math="40\text{ m s}^{-1}" /> at <InlineMath math="4\text{ s}" />, falls to <InlineMath math="5\text{ m s}^{-1}" /> at <InlineMath math="7\text{ s}" />, then stays there. The distance is the area under the line.</>}
 />
 
-**Steady**: from <InlineMath math="7" /> s to <InlineMath math="10" /> s, <InlineMath math="5.0 \times 3.0 = 15" /> m. Total: <InlineMath math="80 + 67.5 + 15 = 162.5" /> m.
+The trapezium from <InlineMath math="4\text{ s}" /> to <InlineMath math="7\text{ s}" /> holds <InlineMath math="67.5\text{ m}" />, because its right edge **stands at <InlineMath math="5\text{ m s}^{-1}" />** instead of dropping to zero.
 
-**The air's force**: the speed falls from <InlineMath math="40" /> to <InlineMath math="5.0" /> m/s in <InlineMath math="3.0" /> s, a deceleration of <InlineMath math="35 \div 3.0 = 11.7\text{ m s}^{-2}" />. The air must hold up the weight and also decelerate: <InlineMath math="F - mg = ma" />, so <InlineMath math="F = 80 \times (10 + 11.7) = 1.73 \times 10^3" /> N.
+## Force from the air while slowing
 
-# Why the other options are wrong
+The speed falls from <InlineMath math="40\text{ m s}^{-1}" /> to <InlineMath math="5.0\text{ m s}^{-1}" /> in <InlineMath math="3.0\text{ s}" />. Take upwards as positive, so the air pushes up, the weight pulls down, and **their difference** produces the upward acceleration.
 
-- <InlineMath math="155\text{ m}" /> averages <InlineMath math="40" /> and <InlineMath math="0" /> in the slowing stage, but the speed only drops to <InlineMath math="5\text{ m s}^{-1}" />.
-- <InlineMath math="930\text{ N}" /> is the resultant force, <InlineMath math="80 \times 11.7" />, but the air must **also hold up the weight**.
-- <InlineMath math="110\text{ m}" /> drops the speed to <InlineMath math="5\text{ m s}^{-1}" /> instantly when the parachute opens.
+<BlockMath math="\begin{aligned}
+a &= \frac{40-5.0}{3.0} = 11.667\text{ m s}^{-2}\\
+F-mg &= ma\\
+F &= m(g+a) = 80(10+11.667) = 1733\text{ N} \approx 1730\text{ N}
+\end{aligned}" />
+
+The air pushes up with **more than twice the weight** of <InlineMath math="800\text{ N}" /> while the parachute slows the fall.
+
+## Choices that miss a piece of the motion
+
+- <InlineMath math="155\text{ m}" /> with <InlineMath math="1730\text{ N}" /> averages <InlineMath math="40" /> and <InlineMath math="0" /> in the slowing stage, but the speed only **drops to <InlineMath math="5.0\text{ m s}^{-1}" />**.
+- <InlineMath math="162.5\text{ m}" /> with <InlineMath math="930\text{ N}" /> gives only the resultant force <InlineMath math="ma" />, forgetting that the air must also hold up the weight.
+- <InlineMath math="110\text{ m}" /> with <InlineMath math="930\text{ N}" /> drops the speed to <InlineMath math="5.0\text{ m s}^{-1}" /> the instant the parachute opens and leaves out the weight as well.
+
+# Answer
+
+The skydiver falls **<InlineMath math="162.5\text{ m}" />** in the first <InlineMath math="10.0\text{ s}" />, and the air pushes up with an average force of **about <InlineMath math="1730\text{ N}" />** while the fall is slowed.

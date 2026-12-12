@@ -1,8 +1,29 @@
-# Beide Versuche voneinander abziehen, damit sich der Verlust aufhebt
+# Gegeben
 
-Es gehen <InlineMath math="h" /> Watt verloren. In jedem Versuch erhält der Feststoff <InlineMath math="(P - h)t" />: Versuch <InlineMath math="1" /> gibt <InlineMath math="(50 - h) \times 300 = 0{,}0375L" />, Versuch <InlineMath math="2" /> gibt <InlineMath math="(80 - h) \times 300 = 0{,}0643L" />.
+Ein Feststoff am Schmelzpunkt wird mit einem elektrischen Heizer geschmolzen, und **in beiden Versuchen geht Wärme mit derselben konstanten Rate an die Umgebung verloren**. In Versuch <InlineMath math="1" /> liefert der Heizer <InlineMath math="50\text{ W}" /> für <InlineMath math="300\text{ s}" />, und <InlineMath math="37{,}5\text{ g}" /> schmelzen. In Versuch <InlineMath math="2" /> liefert er <InlineMath math="80\text{ W}" /> für <InlineMath math="300\text{ s}" />, und <InlineMath math="64{,}3\text{ g}" /> schmelzen.
 
-**Abziehen** entfernt <InlineMath math="h" />: <InlineMath math="30 \times 300 = 0{,}0268L" />, also <InlineMath math="L = 9000 \div 0{,}0268 = 3{,}36 \times 10^5\text{ J kg}^{-1}" />.
+# Gesucht
+
+Die spezifische Schmelzwärme, die Rate des Wärmeverlusts und die Masse, die in einem dritten Versuch mit <InlineMath math="100\text{ W}" /> für <InlineMath math="300\text{ s}" /> schmilzt.
+
+# Lösung
+
+Stell dir vor, du lässt eine Badewanne volllaufen, während der Stöpsel leicht offen ist. Du weißt nicht, wie schnell sie leckt, doch wenn du den Hahn zweimal gleich lange unterschiedlich weit aufdrehst, **ist das Leck beide Male gleich**. Der Unterschied im gesammelten Wasser kommt dann nur vom Unterschied im Zufluss.
+
+> Ist ein unbekannter Wärmeverlust in zwei Versuchen gleich, hebt er sich auf, wenn du einen Versuch vom anderen abziehst. Die zusätzlich zugeführte Energie schmilzt dann genau die zusätzliche Masse.
+
+## Schmelzwärme aus der Differenz der Versuche
+
+Sei <InlineMath math="h" /> die verlorene Leistung. In jedem Versuch erhält der Feststoff nur <InlineMath math="(P-h)t" />, also schreib beide Versuche auf und **zieh sie voneinander ab**.
+
+<BlockMath math="\begin{aligned}
+(50-h)(300) &= 0{,}0375\,L\\
+(80-h)(300) &= 0{,}0643\,L\\
+(80-50)(300) &= (0{,}0643-0{,}0375)\,L\\
+9000 &= 0{,}0268\,L \quad\Rightarrow\quad L = 3{,}358\times10^5\text{ J kg}^{-1}
+\end{aligned}" />
+
+Das Flussdiagramm unten zeigt, wie die beiden Versuche zusammenkommen. Achte darauf, dass der unbekannte Verlust in beiden Anfangskästchen steckt und nach der Subtraktion verschwunden ist.
 
 <Mermaid
   title={<>Zwei Versuche heben den Verlust auf</>}
@@ -16,12 +37,33 @@ Es gehen <InlineMath math="h" /> Watt verloren. In jedem Versuch erhält der Fes
   `}
 />
 
-Zurück in Versuch <InlineMath math="1" />: <InlineMath math="(50 - h) \times 300 = 0{,}0375 \times 3{,}36 \times 10^5 = 12\,600" />, also <InlineMath math="50 - h = 42" /> und <InlineMath math="h = 8" /> W.
+Nur die zusätzlichen <InlineMath math="30\text{ W}" /> über <InlineMath math="300\text{ s}" /> **schmelzen die zusätzlichen <InlineMath math="26{,}8\text{ g}" />**, also geht der Verlust nie in <InlineMath math="L" /> ein.
 
-**Ein dritter Versuch**: Bei <InlineMath math="100" /> W über <InlineMath math="300" /> s liefert der Heizer <InlineMath math="30\,000" /> J, und <InlineMath math="8 \times 300 = 2400" /> J gehen verloren, es bleiben <InlineMath math="27\,600" /> J zum Schmelzen von <InlineMath math="27\,600 \div 3{,}36 \times 10^5 = 0{,}082" /> kg, etwa <InlineMath math="82" /> g. Die doppelte Leistung des ersten Versuchs schmilzt mehr als die doppelte Masse, weil der Verlust gleich bleibt.
+## Rate des Wärmeverlusts
 
-# Warum die anderen Antworten falsch sind
+Setz <InlineMath math="L" /> wieder in Versuch <InlineMath math="1" /> ein, um zu finden, wie viel der <InlineMath math="50\text{ W}" /> **wirklich beim Feststoff ankam**.
 
-- <InlineMath math="4{,}0 \times 10^5\text{ J kg}^{-1}" /> nimmt nur Versuch <InlineMath math="1" /> und übersieht den Verlust, der dritte Versuch skalierte dann einfach auf <InlineMath math="75" /> g.
-- <InlineMath math="3{,}73 \times 10^5\text{ J kg}^{-1}" /> nimmt nur Versuch <InlineMath math="2" />, wieder **ohne Verlust**.
-- <InlineMath math="16\text{ W}" /> verdoppelt den Verlust, was für den dritten Versuch genau <InlineMath math="75" /> g lässt.
+<BlockMath math="\begin{aligned}
+(50-h)(300) &= 0{,}0375\times3{,}358\times10^5 = 12\,590\text{ J}\\
+50-h &= 41{,}97 \quad\Rightarrow\quad h = 8{,}0\text{ W}
+\end{aligned}" />
+
+Etwa <InlineMath math="8\text{ W}" /> gehen in **jedem Versuch** an die Umgebung verloren, egal wie stark der Heizer ist.
+
+## Geschmolzene Masse im dritten Versuch
+
+Bei <InlineMath math="100\text{ W}" /> gehen dieselben <InlineMath math="8{,}0\text{ W}" /> verloren, also schmilzt nur der Rest der Leistung den Feststoff.
+
+<BlockMath math="m = \frac{(100-8{,}0)(300)}{3{,}358\times10^5} = \frac{27\,600}{3{,}358\times10^5} = 0{,}0822\text{ kg} \approx 82\text{ g}" />
+
+Die doppelte Leistung von Versuch <InlineMath math="1" /> schmilzt **mehr als die doppelte Masse**, weil der Verlust gleich bleibt, während sich die nutzbare Leistung mehr als verdoppelt.
+
+## Antworten mit übersehenem oder falsch bewertetem Verlust
+
+- <InlineMath math="4{,}0\times10^5\text{ J kg}^{-1}" /> ohne Verlust und <InlineMath math="75\text{ g}" /> nutzen nur Versuch <InlineMath math="1" /> und **lassen die ganzen <InlineMath math="50\text{ W}" /> beim Feststoff ankommen**.
+- <InlineMath math="3{,}73\times10^5\text{ J kg}^{-1}" /> ohne Verlust und <InlineMath math="80\text{ g}" /> nutzen nur Versuch <InlineMath math="2" /> und lassen den Verlust wieder weg.
+- <InlineMath math="3{,}36\times10^5\text{ J kg}^{-1}" /> mit <InlineMath math="16\text{ W}" /> und <InlineMath math="75\text{ g}" /> treffen <InlineMath math="L" />, zählen den Verlust aber doppelt, sodass für den dritten Versuch zu wenig Leistung bleibt.
+
+# Antwort
+
+Die spezifische Schmelzwärme beträgt **<InlineMath math="3{,}36\times10^5\text{ J kg}^{-1}" />**, die Wärme geht mit **<InlineMath math="8\text{ W}" />** verloren, und im dritten Versuch schmelzen **etwa <InlineMath math="82\text{ g}" />**.

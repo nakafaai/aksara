@@ -1,6 +1,44 @@
-# Find the coil current at each light level, then reshape it with a parallel resistor
+# Given
 
-At dusk the current is <InlineMath math="6.0 \div (50 + 30) = 0.075" /> A, below <InlineMath math="0.10" /> A. The armature is **released**, so the normally closed contacts already light the lamp.
+A <InlineMath math="50\,\Omega" /> relay coil is in series with an LDR across a <InlineMath math="6.0\text{ V}" /> supply. The relay **pulls its armature in at <InlineMath math="0.10\text{ A}" /> or more**, and the lamp is wired through the normally closed contacts, so it is **lit only while the armature is released**. The LDR has <InlineMath math="5\,\Omega" /> in daylight, <InlineMath math="30\,\Omega" /> at dusk and <InlineMath math="200\,\Omega" /> in full darkness.
+
+# Asked
+
+What the lamp does at dusk, and which change makes it light only in full darkness.
+
+# Solution
+
+The relay is a doorman who holds the door shut only while he is **pushed hard enough**. The coil current is that push, and the LDR weakens it as the light fades. To keep the lamp off at dusk, the push must stay strong at dusk and still fail in full darkness.
+
+> A larger current through the coil holds the armature in and keeps a normally closed lamp off. A resistor in parallel lowers the resistance of the LDR branch, while a resistor in series raises it.
+
+## Coil current at dusk
+
+At dusk the coil and the LDR together have <InlineMath math="80\,\Omega" />. Compare the current with the **pull-in value of <InlineMath math="0.10\text{ A}" />**.
+
+<BlockMath math="\begin{aligned}
+I_{\text{dusk}}&=\frac{6.0}{50+30}=0.075\text{ A}<0.10\text{ A}
+\end{aligned}" />
+
+The armature is released, so the normally closed contacts **already light the lamp at dusk**.
+
+## Largest LDR branch that still holds
+
+For at least <InlineMath math="0.10\text{ A}" />, the whole circuit may have at most <InlineMath math="60\,\Omega" />. The coil takes <InlineMath math="50\,\Omega" />, so the **LDR branch may have at most <InlineMath math="10\,\Omega" />** at dusk.
+
+<BlockMath math="\begin{aligned}
+R_{\text{total}}&\le\frac{6.0}{0.10}=60\,\Omega\\
+R_{\text{LDR branch}}&\le 60-50=10\,\Omega
+\end{aligned}" />
+
+A <InlineMath math="12\,\Omega" /> resistor in parallel with the LDR brings the branch below this limit at dusk but **not in darkness**.
+
+<BlockMath math="\begin{aligned}
+\text{dusk: }R&=\frac{12\times 30}{12+30}=8.6\,\Omega,\quad I=\frac{6.0}{58.6}=0.102\text{ A}\\
+\text{dark: }R&=\frac{12\times 200}{12+200}=11.3\,\Omega,\quad I=\frac{6.0}{61.3}=0.098\text{ A}
+\end{aligned}" />
+
+The chart below compares the coil current at each light level, with and without the parallel resistor. Look for the bars that sit above <InlineMath math="0.10\text{ A}" />.
 
 <Chart
   title={<>Coil Current at Each Light Level</>}
@@ -8,16 +46,20 @@ At dusk the current is <InlineMath math="6.0 \div (50 + 30) = 0.075" /> A, below
   categories={["Bright", "Dusk", "Dark"]}
   series={[
     { label: "Original circuit", mark: "bar", values: [0.109, 0.075, 0.024] },
-    { label: "With 12 Ω in parallel", mark: "bar", values: [0.113, 0.102, 0.098] },
+    { label: "With 12 Ω in parallel", mark: "bar", values: [0.112, 0.102, 0.098] },
   ]}
   valueLabel="Coil current (A)"
   description={<>The armature is held in only at or above <InlineMath math="0.10\text{ A}" />. The original circuit lets go already at dusk. With <InlineMath math="12\,\Omega" /> across the LDR it holds at dusk and lets go only in darkness.</>}
 />
 
-To hold the armature at dusk, the LDR branch may be at most <InlineMath math="60 - 50 = 10\,\Omega" />. A <InlineMath math="12\,\Omega" /> resistor in parallel with <InlineMath math="30\,\Omega" /> gives <InlineMath math="8.6\,\Omega" />, the current is <InlineMath math="0.102" /> A and the lamp stays off. In darkness the pair is <InlineMath math="12 \parallel 200 = 11.3\,\Omega" />, the current falls to <InlineMath math="0.098" /> A, the armature drops and the lamp lights.
+With the <InlineMath math="12\,\Omega" /> resistor the current **stays above <InlineMath math="0.10\text{ A}" /> at dusk** and falls just below it in full darkness. The armature now lets go, and the lamp lights, only once the LDR rises past <InlineMath math="60\,\Omega" />.
 
-# Why the other options are wrong
+## Choices that misread the relay or the resistor
 
-- The dusk current is only <InlineMath math="0.075" /> A, so the armature is already released and the lamp is **already lit**.
-- A resistor in series with the LDR raises the resistance and lowers the current further, so the lamp would light even earlier.
-- <InlineMath math="60\,\Omega" /> in parallel with <InlineMath math="30\,\Omega" /> is <InlineMath math="20\,\Omega" />, giving <InlineMath math="0.086" /> A at dusk, still too small to hold the armature.
+- Saying that the lamp is still off at dusk misses that <InlineMath math="0.075\text{ A}" /> is **below the pull-in current**, so the armature is already released.
+- A <InlineMath math="12\,\Omega" /> resistor in series raises the resistance and lowers the current further, so the lamp would light even in daylight.
+- <InlineMath math="60\,\Omega" /> in parallel with <InlineMath math="30\,\Omega" /> gives <InlineMath math="20\,\Omega" />, and <InlineMath math="0.086\text{ A}" /> at dusk is still too small to hold the armature.
+
+# Answer
+
+At dusk the **lamp is already lit, and a <InlineMath math="12\,\Omega" /> resistor in parallel with the LDR keeps it off until full darkness**.

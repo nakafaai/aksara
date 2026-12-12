@@ -1,8 +1,28 @@
-# g und R in GM umrechnen, dann drei Geschwindigkeiten vergleichen
+# Gegeben
 
-Aus <InlineMath math="g = GM \div R^2" /> folgt <InlineMath math="GM = gR^2" />. Die Bahngeschwindigkeit dicht über der Oberfläche ist also <InlineMath math="\sqrt{GM \div R} = \sqrt{gR} = \sqrt{3{,}7 \times 3{,}4 \times 10^6} = 3{,}5\text{ km s}^{-1}" />.
+Der Planet hat den Radius <InlineMath math="R=3{,}4\times10^6\text{ m}" />, eine Fallbeschleunigung von <InlineMath math="3{,}7\text{ m s}^{-2}" /> an der Oberfläche und **keine Atmosphäre**. Die Sonde wird **waagerecht** von der Oberfläche mit <InlineMath math="4{,}0\text{ km s}^{-1}" /> gestartet. Die Aufgabe nennt die Formeln für <InlineMath math="g" />, die Bahngeschwindigkeit und die Fluchtgeschwindigkeit.
 
-Fluchtgeschwindigkeit: <InlineMath math="\sqrt{2GM \div R} = \sqrt{2gR} = 5{,}0\text{ km s}^{-1}" />, das <InlineMath math="\sqrt{2}" />-Fache der Bahngeschwindigkeit.
+# Gesucht
+
+Die Geschwindigkeit für eine Bahn knapp über der Oberfläche, die Fluchtgeschwindigkeit, was mit der Sonde geschieht und wie lange ein Umlauf auf der niedrigen Bahn dauert.
+
+# Lösung
+
+Stell dir vor, du lässt eine Murmel innen an einer Schüssel entlangrollen. Zu langsam rutscht sie auf den Boden, genau richtig kreist sie auf einer Höhe, schneller schwingt sie höher die Wand hinauf, und schnell genug **fliegt sie aus der Schüssel**. Ein Start vom Planeten hat dieselben Möglichkeiten, festgelegt durch zwei Geschwindigkeiten.
+
+> Ein waagerechter Start zwischen der Geschwindigkeit der niedrigen Bahn und der Fluchtgeschwindigkeit ergibt eine gestreckte Bahn, die über die Oberfläche steigt, aber an den Planeten gebunden bleibt. Die Fluchtgeschwindigkeit ist immer das <InlineMath math="\sqrt{2}" />-Fache der Geschwindigkeit der niedrigen Bahn.
+
+## Die zwei kritischen Geschwindigkeiten
+
+Ersetze mit <InlineMath math="g=GM/R^2" /> das Produkt <InlineMath math="GM" /> durch <InlineMath math="gR^2" />, dann **hängen beide Geschwindigkeiten nur von <InlineMath math="g" /> und <InlineMath math="R" /> ab**.
+
+<BlockMath math="\begin{aligned}
+GM &= gR^2\\
+v_{\text{Bahn}} &= \sqrt{\frac{GM}{R}} = \sqrt{gR} = \sqrt{3{,}7\times3{,}4\times10^6} = 3{,}55\times10^3\text{ m s}^{-1}\\
+v_{\text{Flucht}} &= \sqrt{\frac{2GM}{R}} = \sqrt{2gR} = \sqrt{2\times3{,}7\times3{,}4\times10^6} = 5{,}02\times10^3\text{ m s}^{-1}
+\end{aligned}" />
+
+Die niedrige Bahn braucht etwa <InlineMath math="3{,}5\text{ km s}^{-1}" />, die Flucht etwa <InlineMath math="5{,}0\text{ km s}^{-1}" />, also **die größere der beiden**. Das Balkendiagramm unten stellt die Startgeschwindigkeit der Sonde neben beide. Prüf, ob der Balken der Sonde über oder unter jeder kritischen Geschwindigkeit liegt.
 
 <Chart
   title={<>Drei Geschwindigkeiten im Vergleich</>}
@@ -15,12 +35,25 @@ Fluchtgeschwindigkeit: <InlineMath math="\sqrt{2GM \div R} = \sqrt{2gR} = 5{,}0\
   description={<>Niedrige Umlaufbahn <InlineMath math="3{,}5\text{ km s}^{-1}" />, Sonde <InlineMath math="4{,}0\text{ km s}^{-1}" />, Flucht <InlineMath math="5{,}0\text{ km s}^{-1}" />. Die Sonde liegt dazwischen.</>}
 />
 
-Die <InlineMath math="4{,}0\text{ km s}^{-1}" /> der Sonde sind **mehr als** die Geschwindigkeit der niedrigen Bahn, sie fällt also nicht sofort zurück und schwingt über eine niedrige Kreisbahn hinaus. Sie sind **weniger als** die Fluchtgeschwindigkeit, die Schwerkraft hält sie also, und sie bleibt an den Planeten gebunden.
+Die <InlineMath math="4{,}0\text{ km s}^{-1}" /> der Sonde liegen **über der Geschwindigkeit der niedrigen Bahn, aber unter der Fluchtgeschwindigkeit**. Die Sonde schwingt auf einer Ellipsenbahn über eine niedrige Kreisbahn hinaus, kommt wieder herum und bleibt an den Planeten gebunden.
 
-**Umlaufzeit einer niedrigen Bahn**: Eine Runde ist <InlineMath math="2\pi R = 2\pi \times 3{,}4 \times 10^6 = 2{,}14 \times 10^7" /> m bei der Bahngeschwindigkeit <InlineMath math="3{,}55 \times 10^3" /> m/s, also <InlineMath math="T = 2{,}14 \times 10^7 \div 3{,}55 \times 10^3 = 6{,}0 \times 10^3" /> s, etwa <InlineMath math="100" /> Minuten.
+## Umlaufzeit der niedrigen Bahn
 
-# Warum die anderen Antworten falsch sind
+Ein Umlauf der niedrigen Bahn ist der Umfang <InlineMath math="2\pi R" />, zurückgelegt mit der Bahngeschwindigkeit.
 
-- Die Fluchtgeschwindigkeit ist **immer größer** als die Bahngeschwindigkeit, um den Faktor <InlineMath math="\sqrt{2}" />, die beiden können also nicht vertauscht sein.
-- Eine Sonde, schneller als die Geschwindigkeit der niedrigen Bahn, fällt nicht gerade zurück, sie hat mehr als genug Geschwindigkeit für einen Umlauf.
-- <InlineMath math="71" /> Minuten teilt die Runde durch die Fluchtgeschwindigkeit, doch auf einer Kreisbahn bewegt sich ein Körper mit der **Bahngeschwindigkeit**.
+<BlockMath math="\begin{aligned}
+T &= \frac{2\pi R}{v_{\text{Bahn}}} = \frac{2\pi\times3{,}4\times10^6}{3{,}55\times10^3} = 6{,}02\times10^3\text{ s}\\
+T &= \frac{6{,}02\times10^3}{60} \approx 100\text{ min}
+\end{aligned}" />
+
+Ein Umlauf auf der niedrigen Bahn dauert **etwa <InlineMath math="100" /> Minuten**, denn ein Körper auf einer Kreisbahn bewegt sich mit der Bahngeschwindigkeit und nicht mit der Fluchtgeschwindigkeit.
+
+## Antworten mit vertauschten Geschwindigkeiten
+
+- Bahngeschwindigkeit <InlineMath math="5{,}0\text{ km s}^{-1}" /> mit Fluchtgeschwindigkeit <InlineMath math="3{,}5\text{ km s}^{-1}" /> vertauscht beide, doch die Fluchtgeschwindigkeit ist **immer das <InlineMath math="\sqrt{2}" />-Fache** der Geschwindigkeit der niedrigen Bahn.
+- Sofortiges Zurückfallen ohne Umlauf übersieht, dass <InlineMath math="4{,}0\text{ km s}^{-1}" /> schon über der Geschwindigkeit der niedrigen Bahn von <InlineMath math="3{,}5\text{ km s}^{-1}" /> liegen.
+- Die richtigen Geschwindigkeiten mit einem Umlauf von <InlineMath math="71" /> Minuten teilen den Umfang durch die Fluchtgeschwindigkeit, obwohl sich ein Körper auf einer Kreisbahn mit der Bahngeschwindigkeit bewegt.
+
+# Antwort
+
+Die Geschwindigkeit der niedrigen Bahn beträgt **<InlineMath math="3{,}5\text{ km s}^{-1}" />** und die Fluchtgeschwindigkeit **<InlineMath math="5{,}0\text{ km s}^{-1}" />**, also **steigt die Sonde über eine niedrige Bahn, ohne zu entkommen**, und ein niedriger Umlauf dauert **etwa <InlineMath math="100" /> Minuten**.
