@@ -1,8 +1,20 @@
-# Die Möglichkeiten je Paar verdoppeln und dann die beiden Eltern multiplizieren
+# Gegeben
 
-Jedes Paar kann sich auf zwei Arten anordnen, unabhängig von den anderen, <InlineMath math="n" /> Paare ergeben also <InlineMath math="2^n" /> Gametensorten. Jede Gamete des einen Elternteils kann jede des anderen treffen, die **beiden Zahlen multiplizieren sich** also.
+Ein Tier hat <InlineMath math="2n=8" />, seine Zellen enthalten also vier Paare homologer Chromosomen. **In der Meiose ordnet sich jedes Paar unabhängig von den anderen an und trennt sich**, und Crossing-over wird nicht berücksichtigt, außer eine Aussage nennt es.
 
-<BlockMath math="2^4=16,\qquad 16\cdot16=256,\qquad 2^{23}=8\,388\,608" />
+# Gesucht
+
+Welche der vier Aussagen über die Vielfalt der Gameten und Nachkommen richtig sind.
+
+# Lösung
+
+Stell dir vor, du ziehst dich aus vier Schubladen an, jede mit einem roten und einem blauen Teil. Jede Schublade verdoppelt die Zahl der Outfits, vier Schubladen ergeben also **zwei mal zwei mal zwei mal zwei** Outfits. Wählen zwei Menschen je ein Outfit, kann jedes Outfit des einen mit jedem Outfit des anderen zusammentreffen.
+
+> Die unabhängige Verteilung homologer Chromosomen in der Meiose I ergibt für <InlineMath math="n" /> Paare <InlineMath math="2^{n}" /> Gametensorten, und Crossing-over in der Prophase I erhöht die Vielfalt noch weiter.
+
+## Gameten eines Tieres zählen
+
+Das Balkendiagramm unten zeigt, wie die Gametensorten mit jedem weiteren Chromosomenpaar wachsen.
 
 <Chart
   title={<>Gametensorten je Zahl der Chromosomenpaare</>}
@@ -15,15 +27,29 @@ Jedes Paar kann sich auf zwei Arten anordnen, unabhängig von den anderen, <Inli
   description={<>Jedes weitere Paar verdoppelt die Gametensorten: <InlineMath math="2" />, <InlineMath math="4" />, <InlineMath math="8" /> und <InlineMath math="16" /> für ein bis vier Paare.</>}
 />
 
-- I: Vier Paare ergeben <InlineMath math="2^4=16" /> Gametensorten. Aussage I stimmt.
-- II: Jede der <InlineMath math="16" /> Eizellen kann jedes der <InlineMath math="16" /> Spermien treffen, es gibt also <InlineMath math="16\cdot16=256" /> Kombinationen, nicht <InlineMath math="16+16=32" />. Aussage II ist falsch.
-- III: <InlineMath math="2^{23}" /> sind etwa <InlineMath math="8{,}4" /> Millionen. Aussage III stimmt.
-- IV: Crossing-over tauscht Stücke zwischen homologen Chromosomen aus und schafft neue Allelkombinationen auf jedem Chromosom, die wahre Zahl der Gameten ist also weit größer. Aussage IV stimmt.
+Jedes weitere Paar verdoppelt die Zahl, vier Paare ergeben also **<InlineMath math="2^{4}=16" /> Gametensorten**.
 
-Richtig sind also die Aussagen I, III und IV.
+## Auf Nachkommen und Menschen übertragen
 
-# Warum die anderen Antworten falsch sind
+Jede Eizelle kann jedes Spermium treffen, also multipliziert die Rechnung unten die Gameten zweier Eltern und wendet dann dieselbe Verdopplung auf <InlineMath math="23" /> menschliche Paare an.
 
-- Nur I, II und III addiert in II die Gameten beider Eltern, **obwohl sich Kombinationen multiplizieren**, und verwirft IV.
-- Nur II und IV verwirft I und III, **die Verdopplung mit jedem Paar**.
-- I, II, III und IV akzeptiert <InlineMath math="32" />, **das addiert, wo multipliziert werden muss**.
+<BlockMath math="\begin{aligned} 16\cdot16 &= 256 \\ 2^{23} &= 8\,388\,608 \end{aligned}" />
+
+Zwei Eltern ergeben **<InlineMath math="256" /> Kombinationen**, und ein Mensch kann mehr als acht Millionen Gametensorten bilden.
+
+## Jede Aussage prüfen
+
+- Aussage I stimmt, denn vier unabhängig getrennte Paare ergeben **<InlineMath math="16" /> Gametensorten**.
+- Aussage II ist falsch, denn jede der <InlineMath math="16" /> Eizellen kann jedes der <InlineMath math="16" /> Spermien treffen, was **<InlineMath math="256" /> Kombinationen** ergibt, nicht <InlineMath math="16+16=32" />.
+- Aussage III stimmt, denn <InlineMath math="2^{23}" /> sind **etwa <InlineMath math="8{,}4" /> Millionen**, also mehr als acht Millionen.
+- Aussage IV stimmt, denn Crossing-over tauscht Abschnitte zwischen homologen Chromosomen aus und schafft **neue Allelkombinationen** auf jedem Chromosom.
+
+## Fehler bei der unabhängigen Verteilung
+
+- Nur I, II und III nimmt die <InlineMath math="32" /> aus Aussage II an, die **addiert, wo multipliziert werden muss**, und verwirft Crossing-over.
+- Nur II und IV verwirft die Aussagen I und III, die **die Zahl mit jedem Paar verdoppeln**.
+- I, II, III und IV nimmt Aussage II an, obwohl **sich die Gameten zweier Eltern multiplizieren** und <InlineMath math="256" /> ergeben.
+
+# Antwort
+
+**Die Aussagen I, III und IV sind richtig**, weil zwei Eltern <InlineMath math="256" /> Chromosomenkombinationen ergeben, nicht <InlineMath math="32" />.

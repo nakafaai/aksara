@@ -1,29 +1,55 @@
-# Separate growth in size from growth in mass
+# Given
 
-A hard exoskeleton fixes the body's outer size, so **length** can only jump when the old skeleton is shed and the new, soft one expands. **Mass**, made of new tissue inside, can build up all the time.
+A young locust grows through four stages and **sheds its exoskeleton at each moult**. Its body length is <InlineMath math="8" />, <InlineMath math="12" />, <InlineMath math="18" /> and <InlineMath math="27\text{ mm}" /> in the four stages, and its dry mass rises from <InlineMath math="10" /> to <InlineMath math="20\text{ mg}" />, <InlineMath math="20" /> to <InlineMath math="45\text{ mg}" />, <InlineMath math="45" /> to <InlineMath math="100\text{ mg}" /> and <InlineMath math="100" /> to <InlineMath math="220\text{ mg}" /> within the stages.
 
-<BlockMath math="8\to12\to18\to27:\quad \frac{12}{8}=\frac{18}{12}=\frac{27}{18}=1.5,\qquad \text{volume}: 1.5^3\approx3.4" />
+# Asked
+
+Which of the four statements about the growth of the locust are correct.
+
+# Solution
+
+Picture a child wearing a stiff suit of armour. The child can eat and fill out inside it, but **the suit only gets bigger when it is swapped** for a larger one, so the outside size jumps while the weight climbs smoothly.
+
+> Insects with a hard exoskeleton grow in length only at each moult, while the soft new exoskeleton can still stretch, but their mass increases throughout each stage.
+
+## Length and mass through the stages
+
+The graph below shows the length and dry mass at the start and end of each stage.
 
 <Chart
   title={<>Length and Dry Mass of a Growing Locust</>}
-  categories={["0", "4", "5", "11", "12", "19", "20", "26"]}
+  categories={["Stage 1 start", "Stage 1 end", "Stage 2 start", "Stage 2 end", "Stage 3 start", "Stage 3 end", "Stage 4 start", "Stage 4 end"]}
   series={[
     { label: "Length (mm)", mark: "line", values: [8, 8, 12, 12, 18, 18, 27, 27] },
-    { label: "Dry mass (tens of milligrams)", mark: "line", values: [1, 2, 2, 4.5, 4.5, 10, 10, 22] },
+    { label: "Dry mass (mg)", mark: "line", values: [10, 20, 20, 45, 45, 100, 100, 220] },
   ]}
   valueLabel="Value"
-  description={<>Length jumps from <InlineMath math="8" /> to <InlineMath math="12" />, <InlineMath math="18" /> and <InlineMath math="27" /> mm only at the moults on days <InlineMath math="5" />, <InlineMath math="12" /> and <InlineMath math="20" />. Dry mass keeps rising within each stage.</>}
+  description={<>Length jumps from <InlineMath math="8" /> to <InlineMath math="12" />, <InlineMath math="18" /> and <InlineMath math="27" /> mm only at the moults between stages. Dry mass keeps rising within each stage.</>}
 />
 
-- I: length stays fixed within each stage and jumps only at a moult, when the new exoskeleton is still soft and can be stretched before it hardens. Statement I is correct.
-- II: within each stage the dry mass roughly doubles, for example <InlineMath math="20" /> to <InlineMath math="45\text{ mg}" />, while the length stays at <InlineMath math="12\text{ mm}" />. Statement II is correct.
-- III: every length grows by <InlineMath math="1.5" /> at each moult, and so do the width and depth if the shape is kept, so volume grows by <InlineMath math="1.5^3\approx3.4" />. Statement III is correct.
-- IV: a child has an internal skeleton that grows continuously, giving a smooth curve without steps. Statement IV is wrong.
+Length stays flat within each stage and **jumps only at a moult**, while dry mass rises within every stage.
 
-So statements I, II and III are correct.
+## How much the body grows at each moult
 
-# Why the other options are wrong
+The working below divides each length by the one before it, then cubes the factor to find how much the volume grows if the shape stays the same.
 
-- I and II only rejects III, **although a length factor of <InlineMath math="1.5" /> cubed is about <InlineMath math="3.4" />**.
-- II and IV only rejects I and **gives a child the stepwise growth of an exoskeleton**.
-- I and IV only rejects II, **although the mass doubles within each stage**.
+<BlockMath math="\begin{aligned} \frac{12}{8} &= 1.5 \\ \frac{18}{12} &= 1.5 \\ \frac{27}{18} &= 1.5 \\ 1.5^{3} &\approx 3.4 \end{aligned}" />
+
+Length, width and depth all grow by <InlineMath math="1.5" />, so **the volume grows about <InlineMath math="3.4" /> times** at each moult.
+
+## Judging each statement
+
+- Statement I is correct, because the length stays fixed within each stage and **rises only just after a moult**, before the new exoskeleton hardens.
+- Statement II is correct, because the dry mass **roughly doubles within each stage**, for example from <InlineMath math="20" /> to <InlineMath math="45\text{ mg}" /> while the length stays at <InlineMath math="12\text{ mm}" />.
+- Statement III is correct, because every length grows by <InlineMath math="1.5" />, so **the volume grows by <InlineMath math="1.5^{3}" />**, about <InlineMath math="3.4" /> times.
+- Statement IV is wrong, because a child has **an endoskeleton that grows continuously**, so height rises along a smooth curve with no steps.
+
+## Slips with growth curves
+
+- I and II only rejects statement III, although **a length factor of <InlineMath math="1.5" /> cubed** is about <InlineMath math="3.4" />.
+- II and IV only rejects statement I and **gives a child the stepwise growth** of an exoskeleton.
+- I and IV only rejects statement II, although **the mass keeps rising within each stage**.
+
+# Answer
+
+**Statements I, II and III are correct**, because length grows in steps at each moult while mass grows throughout each stage.

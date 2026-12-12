@@ -1,11 +1,32 @@
-# Jeden Prozentsatz in eine Zellzahl umrechnen
+# Gegeben
 
-Ein Prozentsatz teilt nur die weißen Zellen **dieser Probe** auf. Ändert sich die Gesamtzahl, werden die tatsächlichen Zellzahlen je Kubikmillimeter verglichen.
+Normales Blut hat <InlineMath math="7000" /> weiße Zellen je Kubikmillimeter mit <InlineMath math="60\,\%" /> Neutrophilen und <InlineMath math="30\,\%" /> Lymphozyten. **Patient X hat <InlineMath math="15\,000" /> weiße Zellen** mit <InlineMath math="85\,\%" /> Neutrophilen und <InlineMath math="10\,\%" /> Lymphozyten, Patient Y hat <InlineMath math="9000" /> mit <InlineMath math="35\,\%" /> Neutrophilen und <InlineMath math="60\,\%" /> Lymphozyten. Neutrophile sind Fresszellen, und Lymphozyten bilden Antikörper oder töten infizierte Zellen.
 
-<MathContainer>
-<BlockMath math="\text{X}: 15\,000\cdot0{,}85=12\,750\ \text{Neutrophile},\quad 15\,000\cdot0{,}10=1500\ \text{Lymphozyten}" />
-<BlockMath math="\text{Y}: 9000\cdot0{,}35=3150,\quad 9000\cdot0{,}60=5400,\qquad \text{normal}: 4200,\ 2100" />
-</MathContainer>
+# Gesucht
+
+Welche der vier Aussagen über die Zahl weißer Blutzellen der beiden Patienten richtig sind.
+
+# Lösung
+
+Stell dir zwei Klassen vor, eine mit <InlineMath math="20" /> und eine mit <InlineMath math="40" /> Kindern. Die Hälfte der kleinen Klasse mit Brille sind <InlineMath math="10" /> Kinder, ein Viertel der großen Klasse sind ebenfalls <InlineMath math="10" />, also **sagt ein Prozentsatz erst etwas, wenn die Gesamtzahl bekannt ist**.
+
+> Fresszellen wie Neutrophile steigen bei bakteriellen Infektionen stark an, während Lymphozyten, die Antikörper bilden und infizierte Zellen töten, bei Virusinfektionen ansteigen.
+
+## Die Neutrophilen zählen
+
+Jede Zahl ist die Gesamtzahl weißer Zellen mal den Neutrophilenanteil, und die Rechnung unten vergleicht Patient X mit normalem Blut.
+
+<BlockMath math="\begin{aligned} 7000\cdot0{,}60 &= 4200 \\ 15\,000\cdot0{,}85 &= 12\,750 \\ 9000\cdot0{,}35 &= 3150 \\ \frac{12\,750}{4200} &\approx 3{,}0 \end{aligned}" />
+
+Patient X hat **etwa dreimal so viele Neutrophile wie normal**, Patient Y trotz höherer Gesamtzahl weniger als normal.
+
+## Die Lymphozyten zählen
+
+Dieselben Schritte für die Lymphozyten zeigen, was mit der Zahl bei Patient X geschieht.
+
+<BlockMath math="\begin{aligned} 7000\cdot0{,}30 &= 2100 \\ 15\,000\cdot0{,}10 &= 1500 \\ \frac{1500}{2100} &\approx 0{,}71 \end{aligned}" />
+
+Das Balkendiagramm unten zeigt beide Zellarten je Kubikmillimeter für jede Probe.
 
 <Chart
   title={<>Neutrophile und Lymphozyten je Kubikmillimeter</>}
@@ -19,15 +40,21 @@ Ein Prozentsatz teilt nur die weißen Zellen **dieser Probe** auf. Ändert sich 
   description={<>Patient X hat etwa <InlineMath math="12\,750" /> Neutrophile und <InlineMath math="1500" /> Lymphozyten, Patient Y <InlineMath math="3150" /> Neutrophile und <InlineMath math="5400" /> Lymphozyten. Normales Blut hat <InlineMath math="4200" /> und <InlineMath math="2100" />.</>}
 />
 
-- I: <InlineMath math="\tfrac{12\,750}{4200}\approx3" />, X hat also etwa dreimal so viele Neutrophile wie normal. Aussage I stimmt.
-- II: Y hat <InlineMath math="3150" /> Neutrophile gegenüber normalen <InlineMath math="4200" />, also weniger, obwohl seine Gesamtzahl weißer Zellen höher ist. Aussage II stimmt.
-- III: Ein starker Anstieg der Fresszellen wie bei X ist typisch für Bakterien. Ein Anstieg der Lymphozyten wie bei Y ist typisch für ein Virus, das mit Antikörpern und dem Töten infizierter Zellen bekämpft wird. Aussage III stimmt.
-- IV: Der **Anteil** der Lymphozyten bei X fällt auf ein Drittel, von <InlineMath math="30" /> auf <InlineMath math="10" />, die Zahl aber nur von <InlineMath math="2100" /> auf <InlineMath math="1500" />, etwa <InlineMath math="71\,\%" /> des Normalwerts. Aussage IV ist falsch.
+Der Lymphozytenanteil von Patient X fällt auf ein Drittel, doch **seine Lymphozytenzahl liegt noch bei etwa <InlineMath math="71\,\%" /> des Normalwerts**.
 
-Richtig sind also die Aussagen I, II und III.
+## Jede Aussage prüfen
 
-# Warum die anderen Antworten falsch sind
+- Aussage I stimmt, denn <InlineMath math="12\,750" /> gegenüber <InlineMath math="4200" /> sind **etwa dreimal so viele** Neutrophile wie normal.
+- Aussage II stimmt, denn Patient Y hat <InlineMath math="3150" /> Neutrophile gegenüber normalen <InlineMath math="4200" />, **weniger trotz höherer Gesamtzahl**.
+- Aussage III stimmt, denn **ein starker Anstieg der Fresszellen** passt zu einer bakteriellen Infektion und ein Anstieg der Lymphozyten zu einer Virusinfektion.
+- Aussage IV ist falsch, denn nur **der Anteil fällt auf ein Drittel**, während die Zahl von <InlineMath math="2100" /> auf <InlineMath math="1500" /> fällt.
 
-- Nur I und III verwirft II und **liest die hohe Gesamtzahl von Y als mehr Neutrophile**.
-- Nur II, III und IV verwirft I und akzeptiert IV und **vergleicht in beiden Prozentsätze statt Zahlen**.
-- I, II, III und IV akzeptiert IV, **obwohl 1500 kein Drittel von 2100 ist**.
+## Fehler beim Blutbild
+
+- Nur I und III verwirft Aussage II, was passiert, wenn **die höhere Gesamtzahl von Patient Y** als mehr Neutrophile gelesen wird.
+- Nur II, III und IV verwirft Aussage I und nimmt Aussage IV an und **vergleicht in beiden Prozentsätze statt Zahlen**.
+- I, II, III und IV nimmt Aussage IV an, obwohl **<InlineMath math="1500" /> kein Drittel von <InlineMath math="2100" /> ist**.
+
+# Antwort
+
+**Die Aussagen I, II und III sind richtig**, während die Lymphozytenzahl von Patient X nur auf etwa <InlineMath math="71\,\%" /> des Normalwerts fällt.

@@ -1,8 +1,35 @@
-# Den Heterozygoten folgen, denn nur sie bringen neue Homozygote hervor
+# Gegeben
 
-Ein Homozygoter, der sich selbst bestäubt, bringt nur seinesgleichen hervor. Eine <InlineMath math="Aa" />-Pflanze ergibt <InlineMath math="\tfrac{1}{4}AA" />, <InlineMath math="\tfrac{1}{2}Aa" /> und <InlineMath math="\tfrac{1}{4}aa" />, **jede Generation halbiert also die Heterozygoten** und verteilt die verlorene Hälfte gleich auf beide Homozygoten.
+Ein Züchter beginnt mit **einer Pflanze des Genotyps <InlineMath math="Aa" />** und lässt sie sich selbst bestäuben. Jede Pflanze der nächsten Generation wird ebenfalls selbst bestäubt, **insgesamt vier Generationen lang**, und jede Pflanze hinterlässt gleich viele Nachkommen.
 
-<BlockMath math="Aa\text{ nach vier Generationen}: \left(\tfrac{1}{2}\right)^4=\tfrac{1}{16},\qquad aa: \frac{1-\tfrac{1}{16}}{2}=\frac{15}{32}" />
+# Gesucht
+
+Der Anteil heterozygoter Pflanzen und der Anteil mit rezessivem Phänotyp nach vier Generationen Selbstbestäubung.
+
+# Lösung
+
+Teilt sich in einer Menschenmenge nur eine Gruppe immer weiter, während die anderen bleiben, schrumpft diese Gruppe bald fast auf null. **Die Heterozygoten sind die Gruppe, die sich teilt**, denn nur <InlineMath math="Aa" />-Pflanzen bringen Nachkommen hervor, die ihnen nicht gleichen.
+
+> Ein Homozygoter bringt bei Selbstbestäubung nur seinesgleichen hervor, eine <InlineMath math="Aa" />-Pflanze dagegen ein Viertel <InlineMath math="AA" />, die Hälfte <InlineMath math="Aa" /> und ein Viertel <InlineMath math="aa" />. Jede Generation halbiert also die Heterozygoten und verteilt die verlorene Hälfte gleich auf beide Homozygoten.
+
+## Heterozygote in jeder Generation
+
+Halbiere den heterozygoten Anteil **einmal pro Generation Selbstbestäubung**.
+
+<BlockMath math="\begin{aligned}
+\text{erste} &: \tfrac{1}{2}\\
+\text{zweite} &: \tfrac{1}{4}\\
+\text{dritte} &: \tfrac{1}{8}\\
+\text{vierte} &: \left(\tfrac{1}{2}\right)^4 = \tfrac{1}{16}
+\end{aligned}" />
+
+## Pflanzen mit rezessivem Phänotyp
+
+Alles, was nicht heterozygot ist, ist homozygot, und **die Hälfte der Homozygoten ist <InlineMath math="aa" />**.
+
+<BlockMath math="aa = \frac{1 - \tfrac{1}{16}}{2} = \frac{15}{32}" />
+
+Das Diagramm verfolgt beide Anteile über die vier Generationen.
 
 <Chart
   title={<>Heterozygote Pflanzen in jeder Selbstungsgeneration</>}
@@ -16,10 +43,14 @@ Ein Homozygoter, der sich selbst bestäubt, bringt nur seinesgleichen hervor. Ei
   description={<>Heterozygote halbieren sich in jeder Generation, von <InlineMath math="100\,\%" /> auf <InlineMath math="6{,}25\,\%" />. Pflanzen mit rezessivem Phänotyp steigen von <InlineMath math="0" /> auf etwa <InlineMath math="47\,\%" />.</>}
 />
 
-Nach vier Generationen sind nur noch <InlineMath math="\tfrac{1}{16}" /> der Pflanzen heterozygot, und <InlineMath math="\tfrac{15}{32}" />, fast die Hälfte, sind <InlineMath math="aa" /> und zeigen den rezessiven Phänotyp. Deshalb liefert Selbstung rasch reinerbige Linien.
+Die Heterozygoten sinken auf <InlineMath math="\tfrac{1}{16}" />, während die rezessiven Pflanzen gegen die Hälfte steigen, deshalb **liefert Selbstbestäubung schnell reinerbige Linien**.
 
-# Warum die anderen Antworten falsch sind
+## Anteile aus falscher Generation oder falscher Kreuzung
 
-- <InlineMath math="\tfrac{1}{16}" /> und <InlineMath math="\tfrac{1}{4}" /> hält den rezessiven Anteil bei **dem <InlineMath math="\frac{1}{4}" /> der ersten Generation**, obwohl jede Generation mehr <InlineMath math="aa" /> hinzufügt.
-- <InlineMath math="\tfrac{1}{8}" /> und <InlineMath math="\tfrac{7}{16}" /> ist das Ergebnis nach **drei Generationen**, nicht vier.
-- <InlineMath math="\tfrac{1}{2}" /> und <InlineMath math="\tfrac{1}{4}" /> behandelt jede Generation als **neue Kreuzung** <InlineMath math="Aa\times Aa" /> und übersieht, dass Homozygote reinerbig weiterzüchten.
+- <InlineMath math="\tfrac{1}{16}" /> und <InlineMath math="\tfrac{1}{4}" /> hält den rezessiven Anteil beim **Wert der ersten Generation, <InlineMath math="\tfrac{1}{4}" />**, obwohl jede Generation mehr <InlineMath math="aa" /> hinzufügt.
+- <InlineMath math="\tfrac{1}{8}" /> und <InlineMath math="\tfrac{7}{16}" /> ist das Ergebnis nach **drei Generationen**, nicht nach vier.
+- <InlineMath math="\tfrac{1}{2}" /> und <InlineMath math="\tfrac{1}{4}" /> behandelt jede Generation wie eine neue **Kreuzung** <InlineMath math="Aa \times Aa" /> und übersieht, dass Homozygote reinerbig bleiben.
+
+# Antwort
+
+Nach vier Generationen sind **<InlineMath math="\tfrac{1}{16}" /> der Pflanzen heterozygot**, und **<InlineMath math="\tfrac{15}{32}" /> zeigen den rezessiven Phänotyp**.

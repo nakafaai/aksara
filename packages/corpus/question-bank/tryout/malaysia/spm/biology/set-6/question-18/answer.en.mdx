@@ -1,11 +1,20 @@
-# Take the difference across the liver, then times the flow
+# Given
 
-What the liver takes or gives is the **difference between blood in and blood out**, multiplied by the blood flow. The concentration entering is not what the liver keeps.
+Blood from the small intestine reaches the liver through the hepatic portal vein **at <InlineMath math="1.0\text{ L}" /> per minute** and leaves through the hepatic vein. After a meal the glucose concentration is <InlineMath math="12" /> entering and <InlineMath math="7\text{ mmol/L}" /> leaving, and after an overnight fast it is <InlineMath math="4.5" /> entering and <InlineMath math="5.0\text{ mmol/L}" /> leaving. Glucose has a molar mass of <InlineMath math="180\text{ g}" />.
 
-<MathContainer>
-<BlockMath math="\text{after the meal}: (12-7)\times1.0=5\text{ mmol/min},\qquad 5\times30=150\text{ mmol}=0.150\times180=27\text{ g}" />
-<BlockMath math="\text{after the fast}: (4.5-5.0)\times1.0=-0.5\text{ mmol/min, released}" />
-</MathContainer>
+# Asked
+
+Which of the four statements about glucose and the liver are correct.
+
+# Solution
+
+Picture a toll gate that counts cars going in and coming out of a car park. The car park keeps **only the difference between the two counts**, not every car that drives in, and on a quiet night more cars may leave than arrive.
+
+> After a meal, insulin makes the liver take up glucose and store it as glycogen, while during fasting glucagon makes the liver break down glycogen and release glucose into the blood.
+
+## Reading the glucose levels
+
+The bar chart below shows the glucose entering and leaving the liver after a meal and after a fast.
 
 <Chart
   title={<>Glucose Entering and Leaving the Liver</>}
@@ -19,15 +28,37 @@ What the liver takes or gives is the **difference between blood in and blood out
   description={<>After a meal blood enters at <InlineMath math="12" /> and leaves at <InlineMath math="7" /> mmol/L. After a fast it enters at <InlineMath math="4.5" /> and leaves at <InlineMath math="5.0" /> mmol/L.</>}
 />
 
-- I: the liver keeps the difference, <InlineMath math="12-7=5\text{ mmol}" /> per minute. The <InlineMath math="12" /> is what arrives, not what is removed. Statement I is wrong.
-- II: <InlineMath math="5\text{ mmol}" /> per minute for <InlineMath math="30" /> minutes is <InlineMath math="150\text{ mmol}" />, or <InlineMath math="27\text{ g}" />, which insulin makes the liver store as glycogen. Statement II is correct.
-- III: after the fast, blood leaves richer than it entered, so the liver is adding glucose. Glucagon triggers the breakdown of glycogen to supply it. Statement III is correct.
-- IV: insulin lowers blood glucose by making the liver **store** it. Release is triggered by glucagon. Statement IV is wrong.
+After the meal the blood loses glucose across the liver, while **after the fast it gains glucose**.
 
-So statements II and III are correct.
+## Glucose taken up after the meal
 
-# Why the other options are wrong
+The liver keeps the difference between the two concentrations, multiplied by the flow. The working below finds the rate, then the amount over <InlineMath math="30" /> minutes in moles and in grams.
 
-- I, II and III only accepts I, **taking the glucose that arrives as the glucose removed**.
-- III and IV only rejects II and **swaps the roles of insulin and glucagon**.
-- I and II only accepts I and rejects III, **missing the release after the fast**.
+<BlockMath math="\begin{aligned} (12-7)\times1.0 &= 5\text{ mmol/min} \\ 5\times30 &= 150\text{ mmol} \\ 0.150\times180 &= 27\text{ g} \end{aligned}" />
+
+The liver removes **<InlineMath math="5\text{ mmol}" /> per minute**, which adds up to <InlineMath math="27\text{ g}" /> in half an hour.
+
+## Glucose released after the fast
+
+The same steps after the fast give a difference in the other direction.
+
+<BlockMath math="\begin{aligned} 5.0-4.5 &= 0.5\text{ mmol/L} \\ 0.5\times1.0 &= 0.5\text{ mmol/min} \end{aligned}" />
+
+The liver now **releases <InlineMath math="0.5\text{ mmol}" /> of glucose per minute** into the blood.
+
+## Judging each statement
+
+- Statement I is wrong, because the liver removes only the difference, **<InlineMath math="5\text{ mmol}" /> per minute**, while <InlineMath math="12" /> is what arrives.
+- Statement II is correct, because <InlineMath math="150\text{ mmol}" /> of glucose is <InlineMath math="27\text{ g}" />, which insulin makes the liver **store mainly as glycogen**.
+- Statement III is correct, because blood leaves richer than it arrived, and **glucagon makes the liver break down glycogen** to supply that glucose.
+- Statement IV is wrong, because insulin makes the liver **store glucose**, while glucagon triggers its release.
+
+## Slips with liver and glucose
+
+- I, II and III only accepts statement I, which **takes the glucose that arrives as the glucose removed**.
+- III and IV only rejects the calculation in statement II and **swaps the roles of insulin and glucagon**.
+- I and II only accepts statement I and rejects statement III, so it **misses the release of glucose after the fast**.
+
+# Answer
+
+**Statements II and III are correct**, because the liver keeps only the difference of <InlineMath math="5\text{ mmol}" /> per minute after a meal and releases glucose under glucagon after a fast.

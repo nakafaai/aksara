@@ -1,11 +1,33 @@
-# Zuerst den Genotyp der Tochter, dann ihre Kinder bestimmen
+# Gegeben
 
-Ein Vater gibt sein einziges X-Chromosom an **jede Tochter** weiter. Jede Tochter des betroffenen Mannes trägt also <InlineMath math="X^R" />, und da ihre Mutter gesund ist, ist sie <InlineMath math="X^RX^r" />.
+Eine seltene Form der Rachitis wird durch **ein dominantes Allel <InlineMath math="X^R" /> auf dem X-Chromosom** verursacht. Ein betroffener Mann hat Kinder mit einer gesunden Frau, und **eine ihrer Töchter bekommt später Kinder mit einem gesunden Mann**.
 
-<MathContainer>
-<BlockMath math="X^RY\times X^rX^r\ \Rightarrow\ \text{jede Tochter }X^RX^r" />
-<BlockMath math="X^RX^r\times X^rY:\quad X^RX^r,\ X^rX^r,\ X^RY,\ X^rY\ \Rightarrow\ P(X^RY)=\tfrac{1}{4}" />
-</MathContainer>
+# Gesucht
+
+Die Wahrscheinlichkeit, dass das erste Kind der Tochter ein betroffener Sohn ist.
+
+# Lösung
+
+Ein Vater mit nur einem Exemplar eines Buches, das er jeder Tochter gibt, sorgt dafür, dass jede Tochter sicher dieses Buch hat. **Das einzige X-Chromosom des Vaters wirkt genauso**, also erhält jede Tochter des betroffenen Mannes <InlineMath math="X^R" />.
+
+> Bestimme zuerst den Genotyp der Tochter aus ihren Eltern und kreuze sie dann mit einem gesunden Mann. Ein betroffener Sohn braucht ein Y vom Vater und das <InlineMath math="X^R" /> von der Mutter.
+
+## Genotyp der Tochter
+
+Der Vater gibt sein einziges X an jede Tochter weiter, und **die gesunde Mutter kann nur <InlineMath math="X^r" /> geben**.
+
+<BlockMath math="X^RY \times X^rX^r \Rightarrow \text{jede Tochter } X^RX^r" />
+
+## Die Kinder der Tochter
+
+Kreuze die Tochter mit einem gesunden Mann und liste **die vier gleich wahrscheinlichen Kinder** auf.
+
+<BlockMath math="\begin{aligned}
+X^RX^r \times X^rY &\Rightarrow X^RX^r,\ X^rX^r,\ X^RY,\ X^rY\\
+P(\text{betroffener Sohn}) &= P(X^RY) = \frac{1}{4}
+\end{aligned}" />
+
+Das Diagramm zeigt die Wahrscheinlichkeit jeder Art von erstem Kind.
 
 <Chart
   title={<>Wahrscheinlichkeit jeder Art erstes Kind der Tochter</>}
@@ -18,10 +40,14 @@ Ein Vater gibt sein einziges X-Chromosom an **jede Tochter** weiter. Jede Tochte
   description={<>Jede der vier Kinderarten hat eine Wahrscheinlichkeit von <InlineMath math="25\,\%" />, ein betroffener Sohn also eins zu vier.</>}
 />
 
-Die Tochter gibt <InlineMath math="X^R" /> an die Hälfte ihrer Kinder weiter, und die Hälfte ihrer Kinder sind Söhne, ein betroffener Sohn hat also eine Wahrscheinlichkeit von <InlineMath math="\tfrac{1}{2}\cdot\tfrac{1}{2}=\tfrac{1}{4}" />.
+Die Hälfte der Kinder sind Söhne, und die Hälfte erhält <InlineMath math="X^R" />, also **hat ein betroffener Sohn eine Wahrscheinlichkeit von eins zu vier**.
 
-# Warum die anderen Antworten falsch sind
+## Werte mit einem fehlenden oder zusätzlichen Schritt
 
 - <InlineMath math="\tfrac{1}{2}" /> ist die Wahrscheinlichkeit, dass **ein Sohn** betroffen ist, nicht dass das erste Kind ein betroffener Sohn ist.
-- <InlineMath math="0" /> nimmt an, Söhne könnten nicht betroffen sein, und verwechselt die Regel **Vater zu Tochter** mit der Mutter, die auch an Söhne ein X weitergibt.
-- <InlineMath math="\tfrac{1}{8}" /> halbiert noch einmal, als wäre die Tochter **nur mit halber Wahrscheinlichkeit betroffen**, obwohl jede Tochter des Mannes <InlineMath math="X^R" /> trägt.
+- <InlineMath math="0" /> nimmt an, Söhne könnten nicht betroffen sein, und verwechselt **die Regel vom Vater zur Tochter** mit der Mutter, die auch Söhnen ein X gibt.
+- <InlineMath math="\tfrac{1}{8}" /> halbiert noch einmal, als trüge die Tochter <InlineMath math="X^R" /> **nur in der Hälfte der Fälle**.
+
+# Antwort
+
+Die Wahrscheinlichkeit, dass das erste Kind der Tochter ein betroffener Sohn ist, beträgt **<InlineMath math="\tfrac{1}{4}" />**.

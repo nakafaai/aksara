@@ -1,29 +1,55 @@
-# Wachstum der Größe vom Wachstum der Masse trennen
+# Gegeben
 
-Ein hartes Außenskelett legt die äußere Größe fest, die **Länge** kann also nur springen, wenn das alte Skelett abgeworfen wird und das neue, weiche sich ausdehnt. Die **Masse**, also neues Gewebe im Inneren, kann jederzeit zunehmen.
+Eine junge Heuschrecke wächst durch vier Stadien und **wirft bei jeder Häutung ihr Außenskelett ab**. Ihre Körperlänge beträgt in den vier Stadien <InlineMath math="8" />, <InlineMath math="12" />, <InlineMath math="18" /> und <InlineMath math="27\text{ mm}" />, und ihre Trockenmasse steigt innerhalb der Stadien von <InlineMath math="10" /> auf <InlineMath math="20\text{ mg}" />, von <InlineMath math="20" /> auf <InlineMath math="45\text{ mg}" />, von <InlineMath math="45" /> auf <InlineMath math="100\text{ mg}" /> und von <InlineMath math="100" /> auf <InlineMath math="220\text{ mg}" />.
 
-<BlockMath math="8\to12\to18\to27:\quad \frac{12}{8}=\frac{18}{12}=\frac{27}{18}=1{,}5,\qquad \text{Volumen}: 1{,}5^3\approx3{,}4" />
+# Gesucht
+
+Welche der vier Aussagen über das Wachstum der Heuschrecke richtig sind.
+
+# Lösung
+
+Stell dir ein Kind in einer steifen Ritterrüstung vor. Das Kind kann darin essen und kräftiger werden, doch **die Rüstung wird nur größer, wenn man sie austauscht**, also springt die äußere Größe, während das Gewicht gleichmäßig steigt.
+
+> Insekten mit hartem Außenskelett werden nur bei jeder Häutung länger, solange das weiche neue Außenskelett noch dehnbar ist, ihre Masse nimmt aber während jedes Stadiums zu.
+
+## Länge und Masse durch die Stadien
+
+Die Grafik unten zeigt Länge und Trockenmasse zu Beginn und am Ende jedes Stadiums.
 
 <Chart
   title={<>Länge und Trockenmasse einer wachsenden Heuschrecke</>}
-  categories={["0", "4", "5", "11", "12", "19", "20", "26"]}
+  categories={["Beginn Stadium 1", "Ende Stadium 1", "Beginn Stadium 2", "Ende Stadium 2", "Beginn Stadium 3", "Ende Stadium 3", "Beginn Stadium 4", "Ende Stadium 4"]}
   series={[
     { label: "Länge (mm)", mark: "line", values: [8, 8, 12, 12, 18, 18, 27, 27] },
-    { label: "Trockenmasse (Zehnermilligramm)", mark: "line", values: [1, 2, 2, 4.5, 4.5, 10, 10, 22] },
+    { label: "Trockenmasse (mg)", mark: "line", values: [10, 20, 20, 45, 45, 100, 100, 220] },
   ]}
   valueLabel="Wert"
-  description={<>Die Länge springt nur bei den Häutungen an den Tagen <InlineMath math="5" />, <InlineMath math="12" /> und <InlineMath math="20" /> von <InlineMath math="8" /> auf <InlineMath math="12" />, <InlineMath math="18" /> und <InlineMath math="27" /> mm. Die Trockenmasse steigt innerhalb jedes Stadiums weiter.</>}
+  description={<>Die Länge springt nur bei den Häutungen zwischen den Stadien von <InlineMath math="8" /> auf <InlineMath math="12" />, <InlineMath math="18" /> und <InlineMath math="27" /> mm. Die Trockenmasse steigt innerhalb jedes Stadiums weiter.</>}
 />
 
-- I: Die Länge bleibt in jedem Stadium gleich und springt nur bei einer Häutung, solange das neue Außenskelett noch weich und dehnbar ist, bevor es aushärtet. Aussage I stimmt.
-- II: Innerhalb jedes Stadiums verdoppelt sich die Trockenmasse etwa, zum Beispiel von <InlineMath math="20" /> auf <InlineMath math="45\text{ mg}" />, während die Länge bei <InlineMath math="12\text{ mm}" /> bleibt. Aussage II stimmt.
-- III: Jede Länge wächst bei jeder Häutung um den Faktor <InlineMath math="1{,}5" />, bei gleicher Form auch Breite und Tiefe, das Volumen wächst also um <InlineMath math="1{,}5^3\approx3{,}4" />. Aussage III stimmt.
-- IV: Ein Kind hat ein Innenskelett, das stetig wächst, was eine glatte Kurve ohne Stufen ergibt. Aussage IV ist falsch.
+Die Länge bleibt innerhalb jedes Stadiums flach und **springt nur bei einer Häutung**, während die Trockenmasse in jedem Stadium steigt.
 
-Richtig sind also die Aussagen I, II und III.
+## Wie stark der Körper bei jeder Häutung wächst
 
-# Warum die anderen Antworten falsch sind
+Die Rechnung unten teilt jede Länge durch die vorige und nimmt den Faktor dann hoch drei, um das Wachstum des Volumens bei gleicher Form zu finden.
 
-- Nur I und II verwirft III, **obwohl ein Längenfaktor von <InlineMath math="1{,}5" /> hoch drei etwa <InlineMath math="3{,}4" /> ergibt**.
-- Nur II und IV verwirft I und **gibt einem Kind das stufenweise Wachstum eines Außenskeletts**.
-- Nur I und IV verwirft II, **obwohl sich die Masse in jedem Stadium verdoppelt**.
+<BlockMath math="\begin{aligned} \frac{12}{8} &= 1{,}5 \\ \frac{18}{12} &= 1{,}5 \\ \frac{27}{18} &= 1{,}5 \\ 1{,}5^{3} &\approx 3{,}4 \end{aligned}" />
+
+Länge, Breite und Tiefe wachsen alle um den Faktor <InlineMath math="1{,}5" />, also **wächst das Volumen bei jeder Häutung etwa auf das <InlineMath math="3{,}4" />-Fache**.
+
+## Jede Aussage prüfen
+
+- Aussage I stimmt, denn die Länge bleibt in jedem Stadium gleich und **steigt nur kurz nach einer Häutung**, bevor das neue Außenskelett aushärtet.
+- Aussage II stimmt, denn die Trockenmasse **verdoppelt sich in jedem Stadium etwa**, zum Beispiel von <InlineMath math="20" /> auf <InlineMath math="45\text{ mg}" />, während die Länge bei <InlineMath math="12\text{ mm}" /> bleibt.
+- Aussage III stimmt, denn jede Länge wächst um den Faktor <InlineMath math="1{,}5" />, also **wächst das Volumen um <InlineMath math="1{,}5^{3}" />**, etwa das <InlineMath math="3{,}4" />-Fache.
+- Aussage IV ist falsch, denn ein Kind hat **ein Innenskelett, das stetig wächst**, seine Größe steigt also entlang einer glatten Kurve ohne Stufen.
+
+## Fehler bei Wachstumskurven
+
+- Nur I und II verwirft Aussage III, obwohl **ein Längenfaktor von <InlineMath math="1{,}5" /> hoch drei** etwa <InlineMath math="3{,}4" /> ergibt.
+- Nur II und IV verwirft Aussage I und **gibt einem Kind das stufenweise Wachstum** eines Außenskeletts.
+- Nur I und IV verwirft Aussage II, obwohl **die Masse innerhalb jedes Stadiums weiter steigt**.
+
+# Antwort
+
+**Die Aussagen I, II und III sind richtig**, weil die Länge bei jeder Häutung in Stufen wächst, während die Masse während jedes Stadiums zunimmt.

@@ -1,8 +1,35 @@
-# Follow the heterozygotes, since only they produce new homozygotes
+# Given
 
-A homozygote that selfs gives only its own kind. An <InlineMath math="Aa" /> plant that selfs gives <InlineMath math="\tfrac{1}{4}AA" />, <InlineMath math="\tfrac{1}{2}Aa" /> and <InlineMath math="\tfrac{1}{4}aa" />, so **each generation halves the heterozygotes** and shares the lost half equally between the two homozygotes.
+A breeder starts with **one plant of genotype <InlineMath math="Aa" />** and lets it self-pollinate. Every plant of the next generation is also self-pollinated, for **four generations in all**, and each plant leaves the same number of offspring.
 
-<BlockMath math="Aa\text{ after four generations}: \left(\tfrac{1}{2}\right)^4=\tfrac{1}{16},\qquad aa: \frac{1-\tfrac{1}{16}}{2}=\frac{15}{32}" />
+# Asked
+
+The share of plants that is heterozygous and the share that shows the recessive phenotype after four generations of self-pollination.
+
+# Solution
+
+A crowd where only one group keeps splitting while the others stay put soon has that group shrinking to almost nothing. **Heterozygotes are the group that splits**, because only <InlineMath math="Aa" /> plants produce offspring unlike themselves.
+
+> A homozygote that selfs gives only its own kind, while an <InlineMath math="Aa" /> plant gives one quarter <InlineMath math="AA" />, one half <InlineMath math="Aa" /> and one quarter <InlineMath math="aa" />. So each generation halves the heterozygotes and shares the lost half equally between the two homozygotes.
+
+## Heterozygotes in each generation
+
+Halve the heterozygous share **once for every generation of selfing**.
+
+<BlockMath math="\begin{aligned}
+\text{first} &: \tfrac{1}{2}\\
+\text{second} &: \tfrac{1}{4}\\
+\text{third} &: \tfrac{1}{8}\\
+\text{fourth} &: \left(\tfrac{1}{2}\right)^4 = \tfrac{1}{16}
+\end{aligned}" />
+
+## Plants with the recessive phenotype
+
+Everything that is not heterozygous is homozygous, and **half of the homozygotes are <InlineMath math="aa" />**.
+
+<BlockMath math="aa = \frac{1 - \tfrac{1}{16}}{2} = \frac{15}{32}" />
+
+The chart follows both shares through the four generations.
 
 <Chart
   title={<>Heterozygous Plants in Each Generation of Selfing</>}
@@ -16,10 +43,14 @@ A homozygote that selfs gives only its own kind. An <InlineMath math="Aa" /> pla
   description={<>Heterozygotes halve each generation, from <InlineMath math="100\%" /> to <InlineMath math="6.25\%" />. Plants with the recessive phenotype rise from <InlineMath math="0" /> to about <InlineMath math="47\%" />.</>}
 />
 
-After four generations only <InlineMath math="\tfrac{1}{16}" /> of the plants are heterozygous, and <InlineMath math="\tfrac{15}{32}" />, almost half, are <InlineMath math="aa" /> and show the recessive phenotype. This is why selfing quickly produces true-breeding lines.
+The heterozygotes fall to <InlineMath math="\tfrac{1}{16}" /> while the recessive plants climb towards one half, which is why **selfing quickly produces true-breeding lines**.
 
-# Why the other options are wrong
+## Shares from the wrong generation or the wrong cross
 
-- <InlineMath math="\tfrac{1}{16}" /> and <InlineMath math="\tfrac{1}{4}" /> keeps the recessive share at **the first generation's <InlineMath math="\frac{1}{4}" />**, although every generation adds more <InlineMath math="aa" />.
+- <InlineMath math="\tfrac{1}{16}" /> and <InlineMath math="\tfrac{1}{4}" /> keeps the recessive share at **the first generation value of <InlineMath math="\tfrac{1}{4}" />**, although every generation adds more <InlineMath math="aa" />.
 - <InlineMath math="\tfrac{1}{8}" /> and <InlineMath math="\tfrac{7}{16}" /> is the result after **three generations**, not four.
-- <InlineMath math="\tfrac{1}{2}" /> and <InlineMath math="\tfrac{1}{4}" /> treats every generation as a fresh <InlineMath math="Aa\times Aa" /> **cross**, ignoring that the homozygotes breed true.
+- <InlineMath math="\tfrac{1}{2}" /> and <InlineMath math="\tfrac{1}{4}" /> treats every generation as a fresh <InlineMath math="Aa \times Aa" /> **cross**, ignoring that the homozygotes breed true.
+
+# Answer
+
+After four generations **<InlineMath math="\tfrac{1}{16}" /> of the plants are heterozygous** and **<InlineMath math="\tfrac{15}{32}" /> show the recessive phenotype**.
