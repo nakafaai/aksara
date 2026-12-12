@@ -1,8 +1,27 @@
-# Druck unter jedem Kolben
+# Gegeben
 
-Die Last braucht <InlineMath math="16\,000/0{,}20=80\,000\text{ Pa}" /> unter dem großen Kolben. **Der kleine Kolben sitzt <InlineMath math="0{,}50\text{ m}" /> tiefer im Öl, also ist der Druck dort um <InlineMath math="\rho gh" /> größer**.
+In einem hydraulischen Wagenheber **vervielfacht ein Hebel die Kraft am Griff um den Faktor <InlineMath math="5" />**. Der kleine Kolben hat die Fläche <InlineMath math="4{,}0\text{ cm}^2" />, der große <InlineMath math="0{,}20\text{ m}^2" />, und die Last beträgt <InlineMath math="16\,000\text{ N}" />. **Die Unterseite des großen Kolbens liegt <InlineMath math="0{,}50\text{ m}" /> höher als die des kleinen**. Das Öl hat die Dichte <InlineMath math="800\text{ kg m}^{-3}" />, <InlineMath math="g=10\text{ N kg}^{-1}" />, und jeder Hub des kleinen Kolbens ist <InlineMath math="8{,}0\text{ cm}" /> lang.
 
-<BlockMath math="p_{\text{klein}}=80\,000+800\times10\times0{,}50=84\,000\text{ Pa}" />
+# Gesucht
+
+Die Kraft am Griff, die die Last in Ruhe hält, und die Zahl voller Hübe, die die Last um <InlineMath math="10\text{ cm}" /> heben.
+
+# Lösung
+
+Stell dir vor, du drückst Zahnpasta aus einer dünnen Tube in ein breites Glas. **Ein langer Druck auf die dünne Tube hebt den Spiegel im Glas kaum an**, und doch hält ein sanfter Druck einen schweren Deckel. Ein Wagenheber tauscht Weg gegen Kraft auf dieselbe Weise, und hier fügt die Höhe des Öls am tieferen Kolben noch etwas Druck hinzu.
+
+> Der Druck ist auf einer Höhe in einer ruhenden Flüssigkeit überall gleich, nimmt aber nach unten um <InlineMath math="\rho gh" /> zu. Wie weit sich jeder Kolben bewegt, bestimmt das Ölvolumen, nicht die Kraft.
+
+## Druck und Kraft am kleinen Kolben
+
+Die Last legt den Druck unter dem großen Kolben fest. Der kleine Kolben liegt <InlineMath math="0{,}50\text{ m}" /> tiefer, also ist **der Druck dort um <InlineMath math="\rho gh" /> größer**:
+
+<BlockMath math="\begin{aligned}
+p_{\text{groß}}&=\frac{F}{A}=\frac{16\,000}{0{,}20}=80\,000\text{ Pa}\\
+p_{\text{klein}}&=80\,000+800(10)(0{,}50)=84\,000\text{ Pa}
+\end{aligned}" />
+
+Das Diagramm unten stellt beide Drücke nebeneinander. Achte darauf, welcher Kolben den höheren Druck braucht.
 
 <Chart
   title={<>Druck an jedem Kolben</>}
@@ -15,18 +34,28 @@ Die Last braucht <InlineMath math="16\,000/0{,}20=80\,000\text{ Pa}" /> unter de
   valueLabel="Druck (kPa)"
 />
 
-# Kraft am Hebel
+Der kleine Kolben muss <InlineMath math="84\text{ kPa}" /> statt <InlineMath math="80\text{ kPa}" /> liefern, denn **der tiefere Kolben trägt auch das Öl über seiner Höhe**. Dieser Druck bestimmt die Kraft auf den Kolben, und der Hebel teilt sie durch fünf:
 
-<BlockMath math="F_{\text{Kolben}}=84\,000\times4{,}0\times10^{-4}=33{,}6\text{ N},\qquad F_{\text{Hebel}}=\frac{33{,}6}{5}=6{,}7\text{ N}" />
+<BlockMath math="\begin{aligned}
+F_{\text{Kolben}}&=pA=84\,000\times4{,}0\times10^{-4}=33{,}6\text{ N}\\
+F_{\text{Griff}}&=\frac{33{,}6}{5}=6{,}72\text{ N}\approx6{,}7\text{ N}
+\end{aligned}" />
 
-# Hübe
+## Die Hübe zählen
 
-**Das vom kleinen Kolben verdrängte Öl füllt den Raum unter dem großen**.
+Das vom kleinen Kolben verdrängte Öl **füllt den Raum unter dem großen**, also setz beide Volumen gleich:
 
-<BlockMath math="n=\frac{0{,}20\times0{,}10}{4{,}0\times10^{-4}\times0{,}080}=625" />
+<BlockMath math="\begin{aligned}
+n&=\frac{A_{\text{groß}}\,h}{A_{\text{klein}}\,s}=\frac{0{,}20\times0{,}10}{4{,}0\times10^{-4}\times0{,}080}\\
+&=\frac{0{,}020}{3{,}2\times10^{-5}}=625
+\end{aligned}" />
 
-# Warum die anderen Antworten falsch sind
+## Fehler bei Kraft oder Hubzahl
 
-- <InlineMath math="6{,}4\text{ N}" /> **übergeht den Höhenunterschied im Öl**.
-- <InlineMath math="6{,}1\text{ N}" /> zieht <InlineMath math="\rho gh" /> ab, als läge der kleine Kolben höher.
-- <InlineMath math="125" /> Hübe teilt durch das Hebelverhältnis, doch der Hebel ändert die Kraft, nicht das verschobene Ölvolumen.
+- <InlineMath math="6{,}4\text{ N}" /> mit <InlineMath math="625" /> Hüben **übergeht den Höhenunterschied** im Öl.
+- <InlineMath math="6{,}1\text{ N}" /> mit <InlineMath math="625" /> Hüben zieht <InlineMath math="\rho gh" /> ab, als läge der kleine Kolben höher.
+- <InlineMath math="6{,}7\text{ N}" /> mit <InlineMath math="125" /> Hüben teilt durch das Hebelverhältnis, doch der Hebel ändert die Kraft, nicht das verschobene Ölvolumen.
+
+# Antwort
+
+Eine Kraft von **<InlineMath math="6{,}7\text{ N}" />** am Griff hält die Last in Ruhe, und **<InlineMath math="625" /> volle Hübe** heben die Last um <InlineMath math="10\text{ cm}" />.

@@ -1,15 +1,29 @@
-# Baca satu sel
+# Diketahui
 
-**Titik potong <InlineMath math="V" /> adalah GGL, <InlineMath math="1{,}5\text{ V}" />, dan titik potong <InlineMath math="I" /> adalah arus hubung singkat, jadi <InlineMath math="r=1{,}5/3{,}0=0{,}50\,\Omega" />**.
+Grafik <InlineMath math="V" /> terhadap <InlineMath math="I" /> untuk satu sel berupa garis lurus yang **memotong sumbu <InlineMath math="V" /> di <InlineMath math="1{,}5\text{ V}" /> dan sumbu <InlineMath math="I" /> di <InlineMath math="3{,}0\text{ A}" />**. Tiga sel itu dirangkai seri ke resistor <InlineMath math="2{,}0\,\Omega" />, dengan **satu sel terpasang terbalik**.
 
-# Sel terbalik mengurangi GGL tetapi tetap menambah hambatannya
+# Ditanyakan
 
-**Sel yang terbalik melawan salah satu sel lainnya**, jadi GGL total <InlineMath math="1{,}5+1{,}5-1{,}5=1{,}5\text{ V}" />. Hambatan dalamnya tetap berada di jalur arus, jadi ketiga hambatan dijumlahkan.
+Arus pada resistor dan beda potensial di antara ujung-ujungnya.
+
+# Penyelesaian
+
+Bayangkan tiga teman mendorong mobil mogok, tetapi salah satunya keliru mendorong dari depan. **Dorongannya meniadakan dorongan satu teman lain**, namun badannya tetap menghalangi jalan. Sel yang terbalik mirip teman itu: GGL-nya melawan sel lain, tetapi arus tetap harus melewatinya.
+
+> Sel yang terbalik mengurangi GGL-nya tetapi tidak pernah menghapus hambatan dalamnya, karena arus tetap mengalir melewatinya.
+
+## Membaca satu sel dari grafiknya
+
+Garis itu mengikuti <InlineMath math="V=E-Ir" />. **Titik potong <InlineMath math="V" /> adalah GGL**, yaitu saat tidak ada arus, dan titik potong <InlineMath math="I" /> adalah arus hubung singkat, yaitu saat tegangan jepit nol:
 
 <BlockMath math="\begin{aligned}
-I&=\frac{1{,}5}{2{,}0+3(0{,}50)}=0{,}43\text{ A}\\
-V&=0{,}43\times2{,}0=0{,}86\text{ V}
+E&=1{,}5\text{ V}\\
+r&=\frac{E}{I_{\text{singkat}}}=\frac{1{,}5}{3{,}0}=0{,}50\,\Omega
 \end{aligned}" />
+
+## Tiga sel dengan satu terbalik
+
+Grafik di bawah membandingkan tiga sel saat semuanya terpasang benar dan saat satu terbalik. Perhatikan batang mana yang berubah dan mana yang tetap.
 
 <Chart
   title={<>Tiga sel tersusun seri</>}
@@ -23,8 +37,20 @@ V&=0{,}43\times2{,}0=0{,}86\text{ V}
   valueLabel="Nilai"
 />
 
-# Kenapa pilihan lain salah
+GGL turun dari <InlineMath math="4{,}5\text{ V}" /> menjadi <InlineMath math="1{,}5\text{ V}" /> karena **sel yang terbalik meniadakan salah satu sel lain**, sedangkan hambatan dalam tetap <InlineMath math="1{,}5\,\Omega" />. Pakai kedua nilai itu dalam rangkaian:
 
-- <InlineMath math="1{,}29\text{ A}" /> **mengabaikan sel yang terbalik dan memakai <InlineMath math="4{,}5\text{ V}" />**.
-- <InlineMath math="0{,}50\text{ A}" /> menghilangkan hambatan dalam sel yang terbalik.
-- <InlineMath math="0{,}75\text{ A}" /> mengabaikan semua hambatan dalam.
+<BlockMath math="\begin{aligned}
+E_{\text{total}}&=1{,}5+1{,}5-1{,}5=1{,}5\text{ V}\\
+I&=\frac{E_{\text{total}}}{R+3r}=\frac{1{,}5}{2{,}0+3(0{,}50)}=0{,}4286\text{ A}\approx0{,}43\text{ A}\\
+V&=IR=0{,}4286\times2{,}0=0{,}857\text{ V}\approx0{,}86\text{ V}
+\end{aligned}" />
+
+## Sel dan hambatan yang salah hitung
+
+- <InlineMath math="1{,}29\text{ A}" /> dengan <InlineMath math="2{,}57\text{ V}" /> **mengabaikan sel yang terbalik** dan memakai <InlineMath math="4{,}5\text{ V}" />.
+- <InlineMath math="0{,}50\text{ A}" /> dengan <InlineMath math="1{,}00\text{ V}" /> menghilangkan hambatan dalam sel yang terbalik, seolah membalik sel juga menghapus hambatannya.
+- <InlineMath math="0{,}75\text{ A}" /> dengan <InlineMath math="1{,}50\text{ V}" /> mengabaikan semua hambatan dalam.
+
+# Jawaban
+
+Arus pada resistor sebesar **<InlineMath math="0{,}43\text{ A}" />**, dan beda potensial di antara ujung-ujungnya **<InlineMath math="0{,}86\text{ V}" />**.
