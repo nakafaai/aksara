@@ -1,0 +1,91 @@
+export const metadata = {
+  title: "Kesetimbangan Termal dan Pemuaian",
+  description:
+    "Kalor dan suhu dalam model partikel, kesetimbangan termal antara benda yang bersentuhan, cara kerja termometer, serta pemuaian zat padat, cair, dan gas.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Kalor",
+};
+
+## Kalor dan Suhu
+
+Sentuh sendok logam yang terendam di sup panas, dan energi langsung mengalir ke jarimu. **Kalor** adalah energi termal yang berpindah dari benda bersuhu tinggi ke benda bersuhu rendah dan diukur dalam joule, sedangkan **suhu** menunjukkan energi kinetik rata-rata partikel dalam derajat Celsius atau kelvin.
+
+Setiap partikel dalam zat padat, cair, atau gas terus bergerak. Jumlah energi kinetik dan energi potensial seluruh partikel itu disebut **energi dalam** benda. Menaikkan suhu benda berarti menaikkan energi dalamnya, karena partikelnya bergerak lebih cepat secara rata-rata.
+
+Air hangat satu bak mandi menyimpan energi dalam jauh lebih besar daripada secangkir air mendidih, padahal air di cangkir lebih panas. Suhu menggambarkan setiap partikel, sedangkan energi dalam menjumlahkan seluruh partikel dalam benda.
+
+## Menuju Kesetimbangan Termal
+
+Ketika dua benda bersentuhan, kalor mengalir sampai keduanya mencapai suhu yang sama, keadaan yang disebut **kesetimbangan termal**. Geser pengatur waktu di bawah untuk melihat dua balok logam identik yang bermula pada <InlineMath math="80^\circ\text{C}" /> dan <InlineMath math="20^\circ\text{C}" /> saling mendekat.
+
+<MathVisual
+  title={<>Dua Balok Mencapai Kesetimbangan Termal</>}
+  description={
+    <>
+      Suhu balok panas dan balok dingin identik yang saling bersentuhan,
+      bertemu mulus pada <InlineMath math="50^\circ\text{C}" /> tanpa kebocoran
+      kalor ke luar.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 50 }, y: { min: 0, max: 90 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 0, max: 50, value: 10, step: 1, label: "a" },
+    ],
+    objects: [
+      { id: "hot", kind: "function", appearance: "warning", formula: "50 + 30exp(-x/10)", domain: { min: 0, max: 50 } },
+      { id: "cold", kind: "function", appearance: "primary", formula: "50 - 30exp(-x/10)", domain: { min: 0, max: 50 } },
+      { id: "now", kind: "path", appearance: "reference", points: [{ x: "a", y: "50 - 30exp(-a/10)" }, { x: "a", y: "50 + 30exp(-a/10)" }] },
+    ],
+    readouts: [
+      { key: "hot-reading", formula: "50 + 30exp(-a/10)" },
+      { key: "cold-reading", formula: "50 - 30exp(-a/10)" },
+    ],
+  }}
+  labels={{
+    a: <>Waktu <InlineMath math="a" /> (s)</>,
+    "hot-reading": <>Balok panas (<InlineMath math="^\circ\text{C}" />)</>,
+    "cold-reading": <>Balok dingin (<InlineMath math="^\circ\text{C}" />)</>,
+  }}
+/>
+
+Kedua balok bertemu di tengah karena massa dan bahannya sama. Jika massanya berbeda, suhu akhir lebih dekat ke benda yang lebih berat, karena energi yang dilepas benda panas sama dengan **energi yang diterima benda dingin**.
+
+> Kalor selalu mengalir dari benda yang lebih panas ke benda yang lebih dingin dan berhenti hanya ketika suhu keduanya sama.
+
+## Cara Kerja Termometer
+
+Termometer mengukur suhu dengan mencapai **kesetimbangan termal** dengan benda yang disentuhnya. Biarkan termometer di dalam sampel sampai angkanya berhenti berubah, karena baru saat itu termometer dan sampel memiliki suhu yang sama.
+
+Pada termometer zat cair dalam kaca, cairan di dalam bola kaca memuai saat menghangat lalu naik di pipa kapiler yang sempit. Dua titik tetap menera skalanya, yaitu titik lebur es murni pada <InlineMath math="0^\circ\text{C}" /> dan titik didih air murni pada <InlineMath math="100^\circ\text{C}" /> pada tekanan udara standar.
+
+Termometer digital memakai sensor kecil yang hambatan listriknya berubah mengikuti suhu. Termometer ini tetap memerlukan beberapa detik untuk mencapai kesetimbangan sebelum angkanya dapat dipercaya.
+
+## Pemuaian Zat
+
+Sebagian besar zat sedikit membesar ketika dipanaskan, karena partikelnya bergetar atau bergerak lebih kuat dan saling mendorong menjauh. **Pemuaian** ini terjadi pada zat padat, cair, dan gas, tetapi dengan besar yang sangat berbeda.
+
+### Pemuaian Terbesar
+
+Partikel zat padat terikat kuat, sehingga zat padat memuai paling sedikit. Zat cair memuai lebih besar karena ikatan partikelnya lebih longgar. Partikel gas hampir bebas, sehingga pada tekanan tetap gas memuai **jauh lebih besar daripada zat cair atau zat padat** untuk kenaikan suhu yang sama.
+
+### Celah Muai dan Bimetal
+
+Insinyur menyisakan **celah muai** pada jembatan dan rel kereta agar logam dapat memanjang pada hari panas tanpa melengkung. Kabel listrik dipasang agak kendur supaya tidak putus saat menyusut pada cuaca dingin.
+
+Keping bimetal menyatukan kuningan dan besi. Kuningan memuai lebih besar, sehingga keping melengkung saat dipanaskan dan dapat membuka atau menutup kontak pada termostat atau alarm kebakaran.
+
+### Menghitung Pemuaian
+
+Untuk batang padat, pertambahan panjang bergantung pada panjang awal <InlineMath math="L_0" />, kenaikan suhu <InlineMath math="\Delta\theta" />, dan **koefisien muai panjang** <InlineMath math="\alpha" /> bahannya.
+
+<BlockMath math="\Delta L = \alpha L_0 \Delta\theta" />
+
+Rel baja sepanjang <InlineMath math="12\text{ m}" /> memiliki koefisien muai panjang <InlineMath math="1{,}2 \times 10^{-5}\,^\circ\text{C}^{-1}" />. Jika suhunya naik <InlineMath math="40^\circ\text{C}" /> pada siang yang terik, panjangnya bertambah sebesar nilai berikut.
+
+<BlockMath math="\Delta L = (1{,}2 \times 10^{-5})(12)(40) = 5{,}8 \times 10^{-3}\text{ m}" />
+
+Pertambahan itu hampir <InlineMath math="6\text{ mm}" />, jadi setiap sambungan rel memerlukan celah minimal sebesar itu.

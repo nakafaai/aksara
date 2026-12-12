@@ -1,0 +1,92 @@
+export const metadata = {
+  title: "Konduksi Konveksi dan Radiasi",
+  description:
+    "Perpindahan kalor melalui konduksi, konveksi, dan radiasi inframerah, alasan minuman panas cepat mendingin di awal, serta keseimbangan kalor termos dan Bumi.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Kalor",
+};
+
+## Tiga Cara Kalor Berpindah
+
+Kalor selalu mengalir dari tempat yang lebih panas ke tempat yang lebih dingin, tetapi kalor dapat berpindah dengan **tiga cara berbeda**. Konduksi meneruskan energi melalui bahan, konveksi membawanya bersama fluida yang bergerak, dan radiasi memancarkannya melintasi ruang hampa sebagai gelombang inframerah.
+
+Api unggun menunjukkan ketiganya sekaligus. Gagang tusuk sate dari logam menghangat karena konduksi, udara panas dan percikan api naik karena konveksi, dan wajahmu merasakan hangatnya karena radiasi.
+
+## Konduksi pada Zat Padat
+
+Pada **konduksi**, energi berpindah dari partikel ke partikel sementara bahannya sendiri tetap di tempat. Logam seperti tembaga dan aluminium adalah konduktor kalor yang baik, sedangkan kayu, plastik, wol, dan udara adalah konduktor buruk yang disebut **isolator kalor**.
+
+### Partikel yang Bergetar
+
+Ketika salah satu ujung zat padat dipanaskan, partikelnya bergetar lebih kuat dan mendorong tetangganya, yang kemudian mendorong tetangga berikutnya. **Getaran kisi** ini meneruskan energi secara perlahan pada semua zat padat. Zat cair dan gas menghantarkan kalor dengan buruk karena partikelnya berjauhan dan lebih jarang bertumbukan.
+
+Kamu dapat membandingkan konduktor dengan menempelkan butiran lilin kecil di sepanjang batang tembaga, aluminium, besi, dan kaca, lalu memanaskan salah satu ujung setiap batang dengan sama rata. Butiran pada **konduktor terbaik** jatuh paling dulu.
+
+### Elektron Bebas
+
+Logam menghantarkan kalor jauh lebih baik karena logam juga memiliki **elektron bebas**. Elektron ini bergerak cepat di seluruh logam dan membawa energi dari ujung panas ke ujung dingin jauh lebih cepat daripada getaran saja. Itulah sebabnya sendok logam di dalam teh panas lebih cepat hangat daripada sendok kayu.
+
+## Arus Konveksi
+
+Zat cair dan gas memindahkan kalor terutama melalui **konveksi**. Fluida di dekat pemanas menghangat, memuai, dan massa jenisnya berkurang, sehingga fluida itu naik. Fluida yang lebih dingin dan lebih rapat turun menggantikannya lalu ikut dipanaskan, sehingga terbentuk arus konveksi yang berputar.
+
+Karena itu pemanas ruangan dipasang dekat lantai, sedangkan pendingin ruangan dipasang dekat langit-langit. Angin laut juga termasuk arus konveksi, karena udara di atas daratan yang hangat naik pada siang hari dan udara yang lebih sejuk mengalir masuk dari laut.
+
+Untuk melihat arus konveksi, jatuhkan sebutir kristal kalium permanganat ke dasar gelas kimia berisi air di dekat salah satu sisinya, lalu panaskan perlahan tepat di bawahnya. Aliran ungu naik di atas api, menyeberang di permukaan, lalu turun di sisi seberang.
+
+## Radiasi Inframerah
+
+Setiap benda memancarkan **radiasi inframerah**, dan benda yang lebih panas memancarkan lebih banyak. Radiasi tidak memerlukan medium, sehingga radiasi membawa energi Matahari melintasi ruang hampa. Permukaan yang lebih luas juga memancarkan lebih banyak radiasi setiap detik.
+
+Jenis permukaan berpengaruh. Permukaan hitam kusam adalah penyerap dan pemancar inframerah yang baik, sedangkan permukaan putih atau perak mengilap adalah penyerap dan pemancar yang buruk karena memantulkan sebagian besar radiasi.
+
+Letakkan dua kaleng identik berisi air panas berdampingan, satu dicat hitam kusam dan satu lagi perak mengilap. Setelah sepuluh menit kaleng hitam lebih dingin, karena permukaannya memancarkan radiasi inframerah lebih cepat.
+
+> Suhu benda tetap hanya jika benda melepas energi secepat benda itu menerima energi.
+
+## Mendinginnya Teh Panas
+
+Secangkir teh kehilangan kalor melalui ketiga cara sekaligus, dan teh itu kehilangan kalor lebih cepat ketika **jauh lebih panas daripada ruangan**. Geser pengatur waktu di bawah untuk mengikuti teh bersuhu <InlineMath math="80^\circ\text{C}" /> yang mendingin di ruangan bersuhu <InlineMath math="20^\circ\text{C}" />.
+
+<MathVisual
+  title={<>Kurva Pendinginan Secangkir Teh</>}
+  description={
+    <>
+      Suhu teh terhadap waktu di ruangan bersuhu{" "}
+      <InlineMath math="20^\circ\text{C}" />, mulai dari{" "}
+      <InlineMath math="80^\circ\text{C}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 60 }, y: { min: 0, max: 90 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 0, max: 60, value: 20, step: 1, label: "a" },
+    ],
+    objects: [
+      { id: "tea", kind: "function", appearance: "warning", formula: "20 + 60exp(-x/20)", domain: { min: 0, max: 60 } },
+      { id: "room", kind: "function", appearance: "reference", formula: "20", domain: { min: 0, max: 60 } },
+      { id: "gap", kind: "path", appearance: "primary", points: [{ x: "a", y: "20" }, { x: "a", y: "20 + 60exp(-a/20)" }] },
+      { id: "now", kind: "marker", x: "a", y: "20 + 60exp(-a/20)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "tea-reading", formula: "20 + 60exp(-a/20)" },
+      { key: "gap-reading", formula: "60exp(-a/20)" },
+    ],
+  }}
+  labels={{
+    a: <>Waktu <InlineMath math="a" /> (menit)</>,
+    "tea-reading": <>Teh (<InlineMath math="^\circ\text{C}" />)</>,
+    "gap-reading": <>Di atas suhu ruang (<InlineMath math="^\circ\text{C}" />)</>,
+  }}
+/>
+
+Setelah <InlineMath math="20" /> menit suhu teh sekitar <InlineMath math="42^\circ\text{C}" />, masih <InlineMath math="22^\circ\text{C}" /> di atas suhu ruangan. Kurva turun **curam di awal** lalu melandai, karena selisih suhu yang lebih kecil menghasilkan aliran kalor yang lebih lambat.
+
+## Menahan Kalor
+
+**Termos** menghambat ketiga cara perpindahan kalor. Ruang hampa di antara dinding gandanya menghentikan konduksi dan konveksi, dinding berlapis perak memantulkan radiasi inframerah kembali, dan tutupnya mengurangi konveksi dan penguapan di bagian atas.
+
+Bumi juga bekerja sebagai sebuah keseimbangan. Bumi menyerap radiasi dari Matahari dan memancarkan radiasi inframerah kembali ke angkasa. Gas rumah kaca menyerap sebagian inframerah yang keluar, sehingga Bumi menghangat sampai pancarannya kembali sama dengan energi yang diterimanya.

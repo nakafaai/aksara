@@ -1,0 +1,117 @@
+export const metadata = {
+  title: "Spezifische Wärmekapazität",
+  description:
+    "Spezifische Wärmekapazität und innere Energie, ein Vergleich alltäglicher Stoffe, die Messung mit einem elektrischen Kalorimeter und die Mischungstemperatur von Wasser.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Wärme",
+};
+
+## Thermische Energie speichern
+
+Führst du einem Stoff Wärme zu, steigt seine **innere Energie** auf eine von zwei Arten. Die Teilchen werden schneller und die Temperatur steigt, oder die Kräfte zwischen den Teilchen werden gelöst und der Aggregatzustand ändert sich. Die spezifische Wärmekapazität beschreibt den ersten Fall, in dem die Temperatur stetig steigt.
+
+Stell einen Topf mit Wasser und einen Topf mit gleich viel Speiseöl auf zwei gleiche Herdplatten. Das Öl wird viel schneller heiß, also brauchen verschiedene Stoffe offensichtlich unterschiedlich viel Energie für dieselbe Erwärmung.
+
+## Die Wärmekapazität
+
+Die **spezifische Wärmekapazität** <InlineMath math="c" /> ist die Energie, die <InlineMath math="1\text{ kg}" /> eines Stoffes um <InlineMath math="1^\circ\text{C}" /> erwärmt.
+
+<BlockMath math="Q = m \cdot c \cdot \Delta\theta" />
+
+Dabei ist <InlineMath math="Q" /> die Wärme in Joule, <InlineMath math="m" /> die Masse in Kilogramm und <InlineMath math="\Delta\theta" /> die Temperaturänderung in Grad Celsius.
+
+Multiplizierst du <InlineMath math="c" /> mit der Masse, erhältst du die **Wärmekapazität** des ganzen Körpers, also die Energie für jedes Grad. Ein Wasserkocher mit <InlineMath math="1{,}5\text{ kg}" /> Wasser hat eine Wärmekapazität von <InlineMath math="6{.}300\text{ J }^\circ\text{C}^{-1}" />, also kostet jedes Grad Erwärmung <InlineMath math="6{,}3\text{ kJ}" />.
+
+### Sechs Stoffe verglichen
+
+Stoffe mit großem <InlineMath math="c" /> nehmen viel Wärme auf und erwärmen sich dabei nur langsam. Vergleiche **sechs alltägliche Stoffe** unten.
+
+<Chart
+  title={<>Spezifische Wärmekapazität von sechs Stoffen</>}
+  bars="apart"
+  categories={["Wasser", "Eis", "Aluminium", "Eisen", "Kupfer", "Blei"]}
+  series={[
+    { label: "Spezifische Wärmekapazität (J/kg °C)", mark: "bar", values: [4200, 2100, 900, 450, 390, 130] },
+  ]}
+  valueLabel="Spezifische Wärmekapazität (J/kg °C)"
+  description={
+    <>
+      Gerundete Richtwerte von Wasser mit <InlineMath math="4{.}200" /> bis Blei
+      mit <InlineMath math="130\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" />.
+    </>
+  }
+/>
+
+Wasser braucht pro Kilogramm mehr als dreißigmal so viel Energie wie Blei für dieselbe Erwärmung. Deshalb kostet es viel Energie, <InlineMath math="2{,}0\text{ kg}" /> Wasser von <InlineMath math="25^\circ\text{C}" /> auf <InlineMath math="100^\circ\text{C}" /> zu erhitzen.
+
+<BlockMath math="Q = 2{,}0 \cdot 4{.}200 \cdot 75 = 6{,}3 \cdot 10^{5}\text{ J}" />
+
+### Wasser als Kühlmittel
+
+Weil die spezifische Wärmekapazität von Wasser so groß ist, kann Wasser viel Wärme abtransportieren und erwärmt sich dabei kaum. Das macht Wasser zu einem idealen **Kühlmittel im Motor** und hält Küstenorte milder als Wüsten im Landesinneren, weil sich das Meer viel langsamer erwärmt und abkühlt als das Land.
+
+## Messen mit dem Kalorimeter
+
+Im Labor führt ein wärmeisoliertes elektrisches **Kalorimeter** der Probe eine bekannte Energie <InlineMath math="P \cdot t" /> direkt zu, während ein Rührer die Temperatur gleichmäßig hält. Wechsle unten das Material und stelle Masse, Heizleistung und Heizdauer ein.
+
+<SpecificHeatCalorimeterLab
+  title={<>Elektrisches Kalorimeter zur Wärmekapazität</>}
+  description={
+    <>
+      Vergleiche Wasser, Aluminium, Kupfer, Eisen und Öl im isolierten
+      Kalorimeter bei veränderlicher Masse, Heizleistung und Heizdauer.
+    </>
+  }
+  materials={["water", "aluminium", "copper", "iron", "oil"]}
+  mass={{ min: 0.2, max: 2, value: 0.5 }}
+  power={{ min: 50, max: 500, value: 200 }}
+  minutes={{ min: 1, max: 15, value: 5 }}
+  labels={{
+    material: "Probenstoff",
+    materials: {
+      water: "Wasser",
+      aluminium: "Aluminium",
+      copper: "Kupfer",
+      iron: "Eisen",
+      oil: "Speiseöl",
+    },
+    mass: "Probenmasse",
+    power: "Heizleistung",
+    time: "Heizdauer",
+    energy: <>Zugeführte elektrische Energie</>,
+    specificHeat: <>Spezifische Wärmekapazität</>,
+    temperatureRise: <>Temperaturanstieg</>,
+    parts: {
+      heater: "Tauchsieder",
+      thermometer: "Thermometer",
+      stirrer: "Rührer",
+      insulation: "Isoliermantel",
+      sample: "Probe",
+    },
+    view: "Isoliertes 3D-Kalorimeter mit Tauchsieder, Thermometer, Rührer und wählbarer Stoffprobe",
+  }}
+/>
+
+Doppelte Probenmasse halbiert die Erwärmung bei gleicher Heizenergie, und der Wechsel von Wasser zu Kupfer vervielfacht die Erwärmung um mehr als das Zehnfache.
+
+Ein Heizer mit <InlineMath math="50\text{ W}" /> läuft <InlineMath math="600\text{ s}" /> lang in einem Aluminiumblock von <InlineMath math="1{,}0\text{ kg}" />, und die Temperatur steigt um <InlineMath math="33^\circ\text{C}" />.
+
+<BlockMath math="c = \frac{P \cdot t}{m \cdot \Delta\theta} = \frac{50 \cdot 600}{1{,}0 \cdot 33} = 909\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" />
+
+Das Ergebnis liegt etwas über dem Tabellenwert von <InlineMath math="900" />, weil etwas Wärme entweicht und die **gemessene Erwärmung deshalb kleiner** ausfällt, als sie sein sollte.
+
+Eine dickere Isolierung um den Block und ein Deckel auf dem Kalorimeter verringern diesen Verlust. Wiederholte Messungen mit anschließender Mittelwertbildung liefern außerdem ein zuverlässigeres Ergebnis.
+
+## Mischungstemperatur
+
+Mischst du heißes und kaltes Wasser in einem isolierten Becher, ist die vom heißen Wasser abgegebene Wärme gleich der **vom kalten Wasser aufgenommenen Wärme**. Mische <InlineMath math="0{,}4\text{ kg}" /> Wasser mit <InlineMath math="90^\circ\text{C}" /> und <InlineMath math="0{,}1\text{ kg}" /> Wasser mit <InlineMath math="15^\circ\text{C}" /> und bestimme die Mischungstemperatur <InlineMath math="\theta" />.
+
+<MathContainer>
+<BlockMath math="0{,}4 \cdot 4{.}200 \cdot (90 - \theta) = 0{,}1 \cdot 4{.}200 \cdot (\theta - 15)" />
+<BlockMath math="36 - 0{,}4\theta = 0{,}1\theta - 1{,}5 \implies \theta = 75^\circ\text{C}" />
+</MathContainer>
+
+> Setze bei Mischungsaufgaben die abgegebene Wärme gleich der aufgenommenen Wärme und halte jede Temperaturdifferenz positiv.
+
+Die Mischungstemperatur liegt viel näher an <InlineMath math="90^\circ\text{C}" />, weil viermal so viel heißes Wasser eingegossen wurde. Bei gleichen Massen läge die Mischungstemperatur genau in der Mitte, bei <InlineMath math="52{,}5^\circ\text{C}" />.

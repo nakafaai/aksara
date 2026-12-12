@@ -1,0 +1,151 @@
+export const metadata = {
+  title: "Gas Laws and Absolute Temperature",
+  description:
+    "Gas pressure in the kinetic particle model, Boyle, Charles and Gay-Lussac laws, absolute zero and the kelvin scale, with syringe and tyre pressure calculations.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Heat",
+};
+
+## Molecules and Gas Pressure
+
+A trapped gas builds **gas pressure** because billions of fast molecules strike the container walls every second. Each collision pushes on the wall, and the total force on each square metre is the pressure.
+
+Pressure rises when molecules hit the walls more often or harder. Squeezing the gas into a smaller space makes collisions more frequent, and heating it makes the molecules move faster so each collision is harder.
+
+Pressure is measured in pascals, where <InlineMath math="1\text{ Pa}" /> is a force of one newton on each square metre. The air around you presses with about <InlineMath math="101\text{ kPa}" />, the **atmospheric pressure** at sea level.
+
+## Three Gas Laws
+
+Holding one variable constant links pressure <InlineMath math="P" />, volume <InlineMath math="V" />, and absolute temperature <InlineMath math="T" /> through **three classic laws**.
+
+| Law | Held constant | Relation |
+| :--- | :--- | :--- |
+| Boyle's law | Temperature | Inverse pressure and volume |
+| Charles's law | Pressure | Direct volume and kelvin temperature |
+| Gay-Lussac's law | Volume | Direct pressure and kelvin temperature |
+
+<MathContainer>
+<BlockMath math="P_1 V_1 = P_2 V_2" />
+<BlockMath math="\frac{V_1}{T_1} = \frac{V_2}{T_2}" />
+<BlockMath math="\frac{P_1}{T_1} = \frac{P_2}{T_2}" />
+</MathContainer>
+
+Switch between all three gas laws and vary piston volume and heater temperature below to watch wall collision rates and gauge pressure respond in real time.
+
+<GasLawThermalLab
+  title={<>Gas Laws and Molecular Collisions in a Cylinder</>}
+  description={
+    <>
+      Choose Boyle's, Charles's, or Gay-Lussac's law and adjust temperature or
+      volume to link microscopic wall impacts with macroscopic gas pressure.
+    </>
+  }
+  laws={["boyle", "charles", "gayLussac"]}
+  temperature={{ min: 200, max: 600, value: 300 }}
+  volume={{ min: 1, max: 8, value: 4 }}
+  labels={{
+    law: "Gas law",
+    laws: {
+      boyle: {
+        name: "Boyle's law",
+        relation: <>Constant temperature keeps pressure times volume constant.</>,
+      },
+      charles: {
+        name: "Charles's law",
+        relation: <>Constant pressure makes volume proportional to kelvin temperature.</>,
+      },
+      gayLussac: {
+        name: "Gay-Lussac's law",
+        relation: <>Constant volume makes pressure proportional to kelvin temperature.</>,
+      },
+    },
+    temperature: "Gas temperature",
+    volume: "Cylinder volume",
+    constant: <>Held constant</>,
+    collisions: <>Wall collision rate</>,
+    pressure: <>Gas pressure</>,
+    parts: {
+      piston: "Movable piston",
+      cylinder: "Gas cylinder",
+      gauge: "Pressure gauge",
+      heater: "Thermal base",
+      molecules: "Gas molecules",
+    },
+    view: "3D piston-cylinder gas chamber with pressure gauge, thermal base, and moving gas molecules",
+  }}
+/>
+
+Compressing a gas to one third of its volume at fixed temperature triples the **collision frequency** per unit wall area, tripling the pressure.
+
+## Absolute Zero and Kelvin
+
+Plot gas volume against Celsius temperature at constant pressure and extend the straight line backward. Every ideal gas extrapolates to zero volume at <InlineMath math="-273^\circ\text{C}" />, which defines **absolute zero**, or <InlineMath math="0\text{ K}" />.
+
+<BlockMath math="T = \theta + 273" />
+
+> Every gas-law ratio requires absolute kelvin temperature because zero Celsius is merely the freezing point of water, not zero molecular motion.
+
+Drag the temperature slider below to compare Celsius readings, kelvin temperatures, and gas volume along Charles's straight line.
+
+<MathVisual
+  title={<>Charles's Law and Extrapolation to Absolute Zero</>}
+  description={
+    <>
+      Gas volume in <InlineMath math="\text{cm}^3" /> versus Celsius
+      temperature, with the dashed extrapolation reaching zero at{" "}
+      <InlineMath math="-273^\circ\text{C}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -300, max: 120 }, y: { min: 0, max: 420 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "c", min: 0, max: 100, value: 27, step: 1, label: "c" },
+    ],
+    objects: [
+      { id: "extrapolation", kind: "function", appearance: "construction", formula: "x + 273", domain: { min: -273, max: 0 } },
+      { id: "measured", kind: "function", appearance: "primary", formula: "x + 273", domain: { min: 0, max: 100 } },
+      { id: "zero", kind: "point", appearance: "answer", at: { x: -273, y: 0 } },
+      { id: "state", kind: "marker", x: "c", y: "c + 273", appearance: "warning" },
+    ],
+    labels: [
+      { key: "zero", objectId: "zero", at: { x: -273, y: 0 }, placement: "above-right" },
+    ],
+    readouts: [
+      { key: "volume", formula: "c + 273" },
+      { key: "kelvin", formula: "c + 273" },
+    ],
+  }}
+  labels={{
+    c: <>Temperature <InlineMath math="\theta" /> (<InlineMath math="^\circ\text{C}" />)</>,
+    zero: <>Absolute zero</>,
+    volume: <>Volume (<InlineMath math="\text{cm}^3" />)</>,
+    kelvin: <>Kelvin (<InlineMath math="\text{K}" />)</>,
+  }}
+/>
+
+Real gases liquefy before reaching <InlineMath math="0\text{ K}" />, yet the linear extrapolation fixes the universal kelvin scale used across thermodynamics.
+
+At absolute zero the particles would have the **least possible kinetic energy**, so no temperature can go below <InlineMath math="0\text{ K}" />. That is why kelvin temperatures are never negative.
+
+## Using the Gas Laws
+
+Each gas law problem starts by spotting which quantity stays fixed, because that tells you which of the three laws applies. Then convert every temperature to **kelvin** before substituting, and keep pressure and volume in the same units on both sides of the equation.
+
+### Compressing a Syringe
+
+A sealed syringe holds <InlineMath math="120\text{ cm}^3" /> of air at <InlineMath math="100\text{ kPa}" />. You push the plunger slowly, so the temperature stays constant, until the volume is <InlineMath math="40\text{ cm}^3" />.
+
+<BlockMath math="P_2 = \frac{P_1 V_1}{V_2} = \frac{(100)(120)}{40} = 300\text{ kPa}" />
+
+One third of the volume gives **three times the pressure**, as Boyle's law predicts.
+
+### Hot Tyre Pressure
+
+Air inside a rigid tyre sits at <InlineMath math="150\text{ kPa}" /> and <InlineMath math="27^\circ\text{C}" />, which is <InlineMath math="300\text{ K}" />. After driving, it warms to <InlineMath math="127^\circ\text{C}" />, which is <InlineMath math="400\text{ K}" />.
+
+<BlockMath math="P_2 = \frac{P_1 T_2}{T_1} = \frac{(150)(400)}{300} = 200\text{ kPa}" />
+
+Using Celsius by mistake would falsely predict <InlineMath math="706\text{ kPa}" />, which shows why the **kelvin conversion** always comes first.

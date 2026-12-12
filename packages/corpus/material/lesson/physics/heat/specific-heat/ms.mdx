@@ -1,0 +1,119 @@
+export const metadata = {
+  title: "Muatan Haba Tentu",
+  description:
+    "Muatan haba tentu dan tenaga dalam, perbandingan bahan harian, cara mengukur muatan haba tentu dengan kalorimeter elektrik, dan suhu akhir campuran air panas dan sejuk.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Haba",
+};
+
+## Menyimpan Tenaga Terma
+
+Haba yang dibekalkan kepada sesuatu bahan menambah **tenaga dalamnya** dengan salah satu daripada dua cara. Haba boleh melajukan zarah lalu menaikkan suhu, atau memutuskan daya antara zarah lalu mengubah keadaan jirim. Muatan haba tentu menghuraikan cara pertama, apabila suhu naik secara berterusan.
+
+Letakkan periuk berisi air dan periuk berisi minyak masak yang sama jisimnya di atas dua dapur yang serupa. Minyak menjadi panas jauh lebih cepat, jadi bahan yang berbeza jelas memerlukan jumlah tenaga yang berbeza untuk kenaikan suhu yang sama.
+
+## Takrif Muatan Haba Tentu
+
+**Muatan haba tentu** <InlineMath math="c" /> ialah tenaga yang diperlukan untuk menaikkan suhu <InlineMath math="1\text{ kg}" /> bahan sebanyak <InlineMath math="1^\circ\text{C}" />.
+
+<BlockMath math="Q = mc\Delta\theta" />
+
+Di sini <InlineMath math="Q" /> ialah haba dalam joule, <InlineMath math="m" /> ialah jisim dalam kilogram, dan <InlineMath math="\Delta\theta" /> ialah perubahan suhu dalam darjah Celsius.
+
+Mendarabkan <InlineMath math="c" /> dengan jisim memberikan **muatan haba** bagi seluruh objek, iaitu tenaga yang diperlukan bagi setiap darjah. Cerek berisi <InlineMath math="1.5\text{ kg}" /> air mempunyai muatan haba <InlineMath math="6{,}300\text{ J }^\circ\text{C}^{-1}" />, jadi setiap kenaikan satu darjah memerlukan <InlineMath math="6.3\text{ kJ}" />.
+
+### Enam Bahan Dibandingkan
+
+Bahan dengan <InlineMath math="c" /> yang besar menyerap banyak haba tetapi suhunya naik perlahan. Bandingkan **enam bahan harian** di bawah.
+
+<Chart
+  title={<>Muatan Haba Tentu Enam Bahan Lazim</>}
+  bars="apart"
+  categories={["Air", "Ais", "Aluminium", "Besi", "Kuprum", "Plumbum"]}
+  series={[
+    { label: "Muatan haba tentu (J/kg °C)", mark: "bar", values: [4200, 2100, 900, 450, 390, 130] },
+  ]}
+  valueLabel="Muatan haba tentu (J/kg °C)"
+  description={
+    <>
+      Nilai muatan haba tentu dibundarkan daripada air pada{" "}
+      <InlineMath math="4{,}200" /> hingga plumbum pada{" "}
+      <InlineMath math="130\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" />.
+    </>
+  }
+/>
+
+Air memerlukan tenaga lebih daripada tiga puluh kali tenaga plumbum sekilogram untuk kenaikan suhu yang sama. Oleh itu, memanaskan <InlineMath math="2.0\text{ kg}" /> air dari <InlineMath math="25^\circ\text{C}" /> hingga <InlineMath math="100^\circ\text{C}" /> memerlukan tenaga yang besar.
+
+<BlockMath math="Q = (2.0)(4{,}200)(75) = 6.3 \times 10^{5}\text{ J}" />
+
+### Air sebagai Penyejuk
+
+Oleh sebab muatan haba tentu air sangat tinggi, air boleh membawa banyak haba sambil hanya menjadi sedikit panas. Sifat ini menjadikan air **penyejuk enjin** yang ideal dan mengekalkan bandar pesisir lebih nyaman daripada gurun di pedalaman, kerana laut menjadi panas dan sejuk jauh lebih perlahan daripada daratan.
+
+## Mengukur dengan Kalorimeter
+
+Di makmal, **kalorimeter** elektrik yang bertebat membekalkan tenaga <InlineMath math="Pt" /> yang diketahui terus kepada sampel, manakala pengacau memastikan suhu sentiasa seragam. Tukar bahan dan laraskan jisim, kuasa pemanas dan masa pemanasan di bawah.
+
+<SpecificHeatCalorimeterLab
+  title={<>Kalorimeter Elektrik bagi Muatan Haba Tentu</>}
+  description={
+    <>
+      Bandingkan air, aluminium, kuprum, besi, dan minyak di dalam kalorimeter
+      bertebat sambil melaraskan jisim sampel, kuasa pemanas, dan tempoh
+      pemanasan.
+    </>
+  }
+  materials={["water", "aluminium", "copper", "iron", "oil"]}
+  mass={{ min: 0.2, max: 2, value: 0.5 }}
+  power={{ min: 50, max: 500, value: 200 }}
+  minutes={{ min: 1, max: 15, value: 5 }}
+  labels={{
+    material: "Bahan sampel",
+    materials: {
+      water: "Air",
+      aluminium: "Aluminium",
+      copper: "Kuprum",
+      iron: "Besi",
+      oil: "Minyak masak",
+    },
+    mass: "Jisim sampel",
+    power: "Kuasa pemanas",
+    time: "Masa pemanasan",
+    energy: <>Tenaga elektrik dibekalkan</>,
+    specificHeat: <>Muatan haba tentu</>,
+    temperatureRise: <>Kenaikan suhu</>,
+    parts: {
+      heater: "Pemanas rendam",
+      thermometer: "Termometer",
+      stirrer: "Pengacau",
+      insulation: "Jaket penebat",
+      sample: "Sampel ujian",
+    },
+    view: "Kalorimeter elektrik bertebat 3D dengan pemanas rendam, termometer, pengacau, dan sampel pilihan",
+  }}
+/>
+
+Menggandakan jisim sampel mengurangkan kenaikan suhu kepada separuh bagi tenaga pemanas yang sama, manakala menukar air kepada kuprum menggandakan kenaikan suhu lebih daripada sepuluh kali.
+
+Pemanas <InlineMath math="50\text{ W}" /> dihidupkan selama <InlineMath math="600\text{ s}" /> di dalam blok aluminium <InlineMath math="1.0\text{ kg}" />, dan suhunya naik <InlineMath math="33^\circ\text{C}" />.
+
+<BlockMath math="c = \frac{Pt}{m\Delta\theta} = \frac{(50)(600)}{(1.0)(33)} = 909\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" />
+
+Hasilnya sedikit melebihi nilai jadual <InlineMath math="900" /> kerana sebahagian haba terlepas, jadi **kenaikan suhu yang diukur lebih kecil** daripada sepatutnya.
+
+Membalut blok dengan penebat yang lebih tebal dan menutup kalorimeter mengurangkan kehilangan ini. Mengulang eksperimen dan mengambil purata keputusan juga menghasilkan nilai akhir yang lebih boleh dipercayai.
+
+## Mencampur Air Panas dan Sejuk
+
+Apabila air panas dan air sejuk dicampurkan dalam cawan bertebat, haba yang dibebaskan oleh air panas sama dengan **haba yang diserap oleh air sejuk**. Campurkan <InlineMath math="0.4\text{ kg}" /> air pada <InlineMath math="90^\circ\text{C}" /> dengan <InlineMath math="0.1\text{ kg}" /> air pada <InlineMath math="15^\circ\text{C}" />, kemudian cari suhu akhir <InlineMath math="\theta" />.
+
+<MathContainer>
+<BlockMath math="(0.4)(4{,}200)(90 - \theta) = (0.1)(4{,}200)(\theta - 15)" />
+<BlockMath math="36 - 0.4\theta = 0.1\theta - 1.5 \implies \theta = 75^\circ\text{C}" />
+</MathContainer>
+
+> Dalam masalah pencampuran, tuliskan haba dibebaskan sama dengan haba diserap dan pastikan setiap beza suhu bernilai positif.
+
+Suhu akhir jauh lebih hampir dengan <InlineMath math="90^\circ\text{C}" /> kerana air panas yang dituang empat kali lebih banyak. Jika kedua-dua jisim sama, suhu akhir tepat berada di tengah, iaitu <InlineMath math="52.5^\circ\text{C}" />.
