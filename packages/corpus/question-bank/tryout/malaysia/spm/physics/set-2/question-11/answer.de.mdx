@@ -1,18 +1,51 @@
-# Der Luftdruck auf dem Berg ist unbekannt
+# Gegeben
 
-Mit dem offenen Ende nach oben addiert der Faden seine <InlineMath math="10\text{ cmHg}" /> zum Luftdruck <InlineMath math="P" />, mit dem offenen Ende nach unten zieht er sie ab. **Boyle-Mariotte für beide Lagen liefert eine Gleichung für <InlineMath math="P" />**, die üblichen <InlineMath math="76\text{ cmHg}" /> werden also nicht gebraucht und sind hier falsch.
+Ein dünnes, einseitig geschlossenes Glasrohr schließt Luft hinter **einem Quecksilberfaden von <InlineMath math="10\text{ cm}" />** ein. Auf einem Berg ist die Luftsäule bei senkrechtem Rohr **<InlineMath math="15{,}0\text{ cm}" /> lang, wenn das offene Ende nach oben zeigt**, und **<InlineMath math="20{,}0\text{ cm}" /> lang, wenn es nach unten zeigt**. Die Temperatur bleibt konstant.
 
-<BlockMath math="(P+10)(15{,}0)=(P-10)(20{,}0)\ \Rightarrow\ 15P+150=20P-200\ \Rightarrow\ P=70\text{ cmHg}" />
+# Gesucht
 
-# Die Röhre waagerecht legen
+Der Luftdruck auf dem Berg und die Länge der Luftsäule, wenn das Rohr waagerecht liegt.
 
-**Waagerecht trägt der Faden nichts bei, also steht das Gas unter <InlineMath math="70\text{ cmHg}" />**.
+# Lösung
 
-<BlockMath math="L=\frac{80\times15{,}0}{70}=17{,}1\text{ cm}" />
+Der Quecksilberfaden wirkt wie ein kleines Gewicht auf einem Deckel. Zeigt das offene Ende nach oben, drückt das Gewicht auf die eingeschlossene Luft, also **wird die Luftsäule kürzer**. Dreh das Rohr um, und dasselbe Gewicht zieht den Faden von der Luft weg, also wird die Säule länger.
+
+> Auf einem Berg ist der Luftdruck unbekannt, also behandle ihn als Variable und lass zwei Messungen derselben eingeschlossenen Luft ihn festlegen, statt zu <InlineMath math="76\text{ cmHg}" /> zu greifen.
+
+## Druck der eingeschlossenen Luft in jeder Lage
+
+Nenn den Luftdruck <InlineMath math="P" /> in cmHg. Mit dem offenen Ende oben addiert der Faden seine <InlineMath math="10\text{ cmHg}" />, mit dem offenen Ende unten zieht er <InlineMath math="10\text{ cmHg}" /> ab, und **waagerecht trägt er nichts bei**.
+
+<BlockMath math="\begin{aligned}
+P_{\text{oben}}&=P+10\\
+P_{\text{unten}}&=P-10\\
+P_{\text{waagerecht}}&=P
+\end{aligned}" />
+
+## Luftdruck aus dem Gesetz von Boyle
+
+Temperatur und Luftmenge bleiben gleich, und das Rohr hat einen gleichmäßigen Querschnitt, also **ist das Produkt aus Druck und Säulenlänge konstant**.
+
+<BlockMath math="\begin{aligned}
+(P+10)(15{,}0)&=(P-10)(20{,}0)\\
+15P+150&=20P-200\\
+P&=70\text{ cmHg}
+\end{aligned}" />
+
+## Länge bei waagerechtem Rohr
+
+Waagerecht steht die eingeschlossene Luft unter **dem Luftdruck von <InlineMath math="70\text{ cmHg}" />**. Vergleich das mit der Messung bei offenem Ende oben, also <InlineMath math="80\text{ cmHg}" /> und <InlineMath math="15{,}0\text{ cm}" />.
+
+<BlockMath math="\begin{aligned}
+P_{\text{oben}}L_{\text{oben}}&=P_{\text{waagerecht}}L\\
+L&=\frac{80\times15{,}0}{70}=\frac{1200}{70}=17{,}14\approx17{,}1\text{ cm}
+\end{aligned}" />
+
+Das Diagramm unten zeigt Druck und Länge der eingeschlossenen Luft in allen drei Lagen. Prüf, dass ein höherer Druckbalken immer mit einem kürzeren Längenbalken einhergeht.
 
 <Chart
   title={<>Druck und Länge der eingeschlossenen Luft</>}
-  description={<>Balkendiagramm für die drei Lagen: offenes Ende oben, <InlineMath math="80\text{ cmHg}" /> und <InlineMath math="15{,}0\text{ cm}" />, then waagerecht, <InlineMath math="70\text{ cmHg}" /> und <InlineMath math="17{,}1\text{ cm}" />, then offenes Ende unten, <InlineMath math="60\text{ cmHg}" /> und <InlineMath math="20{,}0\text{ cm}" />. Jedes Produkt aus Druck und Länge ist <InlineMath math="1200" />.</>}
+  description={<>Balkendiagramm für die drei Lagen: offenes Ende oben, <InlineMath math="80\text{ cmHg}" /> und <InlineMath math="15{,}0\text{ cm}" />, dann waagerecht, <InlineMath math="70\text{ cmHg}" /> und <InlineMath math="17{,}1\text{ cm}" />, dann offenes Ende unten, <InlineMath math="60\text{ cmHg}" /> und <InlineMath math="20{,}0\text{ cm}" />. Jedes Produkt aus Druck und Länge ist <InlineMath math="1200" />.</>}
   bars="apart"
   categories={["Offenes Ende oben", "Waagerecht", "Offenes Ende unten"]}
   series={[
@@ -22,8 +55,14 @@ Mit dem offenen Ende nach oben addiert der Faden seine <InlineMath math="10\text
   valueLabel="Wert"
 />
 
-# Warum die anderen Antworten falsch sind
+Jedes Balkenpaar ergibt das Produkt <InlineMath math="1200" />, also **ändern sich Druck und Länge umgekehrt proportional**. Deshalb liegt die waagerechte Länge von <InlineMath math="17{,}1\text{ cm}" /> näher an <InlineMath math="15{,}0\text{ cm}" /> als an <InlineMath math="20{,}0\text{ cm}" /> und nicht in der Mitte.
 
-- <InlineMath math="17{,}5\text{ cm}" /> **mittelt die beiden Längen, doch die Länge geht mit <InlineMath math="1/P" />, nicht linear mit der Wirkung des Fadens**.
-- <InlineMath math="76\text{ cmHg}" /> setzt den Luftdruck auf Meereshöhe an, was den beiden gemessenen Längen widerspricht.
-- <InlineMath math="80\text{ cmHg}" /> ist der Gasdruck bei offenem Ende oben, nicht der Luftdruck.
+## Wo die eingeschlossene Luft falsch gelesen wird
+
+- <InlineMath math="70\text{ cmHg}" /> mit <InlineMath math="17{,}5\text{ cm}" /> hat den richtigen Druck, **mittelt aber die beiden Längen**, obwohl die Länge mit <InlineMath math="1/P" /> geht.
+- <InlineMath math="76\text{ cmHg}" /> mit <InlineMath math="17{,}0\text{ cm}" /> nimmt den Druck auf Meereshöhe an, was den beiden auf dem Berg gemessenen Längen widerspricht.
+- <InlineMath math="80\text{ cmHg}" /> mit <InlineMath math="15{,}0\text{ cm}" /> hält den Druck der eingeschlossenen Luft bei offenem Ende oben für den Luftdruck.
+
+# Antwort
+
+Auf dem Berg herrscht **ein Luftdruck von <InlineMath math="70\text{ cmHg}" />**, und das waagerechte Rohr enthält **eine Luftsäule von <InlineMath math="17{,}1\text{ cm}" /> Länge**.
