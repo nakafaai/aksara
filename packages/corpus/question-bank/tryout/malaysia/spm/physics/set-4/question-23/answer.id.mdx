@@ -1,6 +1,37 @@
-# Hapus arus dengan sebagian kecepatan perahu, lalu menyeberang dengan sisanya
+# Diketahui
 
-Komponen ke hulu harus menghapus arus: <InlineMath math="2{,}5\sin\theta = 1{,}5" />, jadi <InlineMath math="\sin\theta = 0{,}60" /> dan <InlineMath math="\theta = 37^\circ" />. Kecepatan perahu adalah **sisi miring**, jadi sudutnya dari sinus, bukan tangen.
+Sebuah sungai selebar <InlineMath math="80\text{ m}" /> mengalir dengan kecepatan <InlineMath math="1{,}5\text{ m s}^{-1}" />. Sebuah perahu bergerak <InlineMath math="2{,}5\text{ m s}^{-1}" /> **relatif terhadap air**. Pengemudi ingin mendarat di titik yang **tepat berseberangan dengan titik awal**, jadi perahu harus bergerak lurus menyeberang.
+
+# Ditanyakan
+
+Sudut arah perahu dari arah lurus menyeberang dan waktu penyeberangannya, lalu waktu dan titik mendarat penyeberangan yang paling cepat.
+
+# Penyelesaian
+
+Bayangkan kamu berjalan menyeberangi travelator di bandara. Supaya sampai di titik yang tepat berseberangan, kamu harus **memiringkan langkah melawan arah ban berjalan**, dan hanya sebagian usahamu yang membawamu menyeberang. Perahu melakukan hal yang sama melawan arus.
+
+> Kecepatan perahu terhadap air adalah sisi miring segitiga kecepatan. Bagian yang mengarah ke hulu menghapus arus, dan hanya sisanya yang membawa perahu menyeberang.
+
+## Arah yang menghapus arus
+
+Komponen kecepatan perahu ke arah hulu harus **menghapus arus dengan tepat**:
+
+<BlockMath math="\begin{aligned}
+2{,}5\sin\theta &= 1{,}5\\
+\sin\theta &= 0{,}60\\
+\theta &= 36{,}9^\circ\approx37^\circ
+\end{aligned}" />
+
+## Sisa kecepatan untuk menyeberang
+
+Komponen menyeberang adalah sisi lain dari segitiga siku-siku yang sama, jadi penyeberangan memakai **hanya <InlineMath math="2{,}0\text{ m s}^{-1}" /> dari kecepatan perahu**:
+
+<BlockMath math="\begin{aligned}
+v_\perp &= \sqrt{2{,}5^2-1{,}5^2}=2{,}0\text{ m s}^{-1}\\
+t &= \frac{80}{2{,}0}=40\text{ s}
+\end{aligned}" />
+
+Diagram alir di bawah menghubungkan kedua langkah itu. Baca dari komponen ke hulu di kiri sampai waktu penyeberangan di kanan.
 
 <Mermaid
   title={<>Menghapus Arus</>}
@@ -13,12 +44,25 @@ Komponen ke hulu harus menghapus arus: <InlineMath math="2{,}5\sin\theta = 1{,}5
   `}
 />
 
-Sisa yang menyeberangi sungai <InlineMath math="2{,}5\cos 37^\circ = 2{,}0" /> m/s, jadi penyeberangan memakan <InlineMath math="80 \div 2{,}0 = 40" /> s.
+Rantai itu menunjukkan bahwa **sudut arah menentukan kecepatan menyeberang**, dan kecepatan menyeberang saja yang menentukan waktunya.
 
-**Penyeberangan tercepat**: mengarah lurus menyeberang memakai seluruh <InlineMath math="2{,}5" /> m/s untuk menyeberang, <InlineMath math="80 \div 2{,}5 = 32" /> s, tetapi arus membawa perahu <InlineMath math="1{,}5 \times 32 = 48" /> m ke hilir selama itu. Jalur tercepat bukan jalur terpendek.
+## Penyeberangan tercepat
 
-# Kenapa pilihan lain salah
+Mengarah lurus menyeberang memakai **seluruh <InlineMath math="2{,}5\text{ m s}^{-1}" /> untuk menyeberang**, sementara arus tetap membawa perahu ke samping selama perjalanan:
 
-- <InlineMath math="31^\circ" /> memakai <InlineMath math="\tan\theta = 1{,}5 \div 2{,}5" />, menganggap kecepatan perahu sebagai sisi pendek, bukan **sisi miring**.
-- Mendarat tepat di seberang butuh sebagian kecepatan untuk melawan arus, jadi tidak mungkin sekaligus menjadi penyeberangan tercepat.
-- <InlineMath math="60\text{ m}" /> membiarkan arus bekerja selama <InlineMath math="40" /> s, padahal penyeberangan tercepat hanya <InlineMath math="32" /> s.
+<BlockMath math="\begin{aligned}
+t_{\min} &= \frac{80}{2{,}5}=32\text{ s}\\
+\text{hanyut} &= 1{,}5\times32=48\text{ m ke hilir}
+\end{aligned}" />
+
+Jadi, jalur tercepat bukan jalur terpendek.
+
+## Jawaban yang memakai sisi atau waktu yang keliru
+
+- <InlineMath math="31^\circ" /> memakai tangen <InlineMath math="1{,}5" /> per <InlineMath math="2{,}5" />, sehingga menganggap kecepatan perahu sebagai sisi pendek, bukan **sisi miring**.
+- Mendarat tepat di seberang pada penyeberangan tercepat mustahil, karena tidak ada bagian kecepatan yang dipakai melawan arus.
+- <InlineMath math="60\text{ m}" /> membiarkan arus bekerja selama <InlineMath math="40\text{ s}" />, padahal penyeberangan tercepat hanya <InlineMath math="32\text{ s}" />.
+
+# Jawaban
+
+Perahu harus mengarah **<InlineMath math="37^\circ" /> ke hulu dan menyeberang dalam <InlineMath math="40\text{ s}" />, sedangkan penyeberangan tercepat memakan <InlineMath math="32\text{ s}" /> dan mendarat <InlineMath math="48\text{ m}" /> ke hilir**.

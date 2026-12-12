@@ -1,6 +1,37 @@
-# Cancel the current with part of the boat's velocity, then cross with the rest
+# Given
 
-The upstream component must cancel the current: <InlineMath math="2.5\sin\theta = 1.5" />, so <InlineMath math="\sin\theta = 0.60" /> and <InlineMath math="\theta = 37^\circ" />. The boat's speed is the **hypotenuse**, so the angle comes from the sine, not the tangent.
+A river <InlineMath math="80\text{ m}" /> wide flows at <InlineMath math="1.5\text{ m s}^{-1}" />. A boat moves at <InlineMath math="2.5\text{ m s}^{-1}" /> **relative to the water**. The driver wants to land at the point **directly opposite the start**, so the boat must travel straight across.
+
+# Asked
+
+The heading angle from the straight-across direction and the crossing time, then the time and landing point of the quickest possible crossing.
+
+# Solution
+
+Walk across a moving travelator at an airport. To reach the spot straight opposite, you have to **angle your steps against the belt**, and only part of your effort carries you across. The boat does the same against the current.
+
+> The boat's speed through the water is the hypotenuse of the velocity triangle. The part pointing upstream cancels the current, and only the part left over carries the boat across.
+
+## The heading that cancels the current
+
+The upstream component of the boat's velocity must **exactly cancel the current**:
+
+<BlockMath math="\begin{aligned}
+2.5\sin\theta &= 1.5\\
+\sin\theta &= 0.60\\
+\theta &= 36.9^\circ\approx37^\circ
+\end{aligned}" />
+
+## The speed left for crossing
+
+The across component is the other side of the same right-angled triangle, so the crossing uses **only <InlineMath math="2.0\text{ m s}^{-1}" /> of the boat's speed**:
+
+<BlockMath math="\begin{aligned}
+v_\perp &= \sqrt{2.5^2-1.5^2}=2.0\text{ m s}^{-1}\\
+t &= \frac{80}{2.0}=40\text{ s}
+\end{aligned}" />
+
+The flowchart below links the two steps. Read it from the upstream part on the left to the crossing time on the right.
 
 <Mermaid
   title={<>Cancelling the Current</>}
@@ -13,12 +44,25 @@ The upstream component must cancel the current: <InlineMath math="2.5\sin\theta 
   `}
 />
 
-What is left across the river is <InlineMath math="2.5\cos 37^\circ = 2.0" /> m/s, so the crossing takes <InlineMath math="80 \div 2.0 = 40" /> s.
+The chain shows that **the angle fixes the across speed**, and the across speed alone fixes the time.
 
-**The quickest crossing**: heading straight across uses the whole <InlineMath math="2.5" /> m/s for crossing, <InlineMath math="80 \div 2.5 = 32" /> s, but the current carries the boat <InlineMath math="1.5 \times 32 = 48" /> m downstream meanwhile. The quickest path is not the shortest one.
+## The quickest crossing
 
-# Why the other options are wrong
+Heading straight across puts **the whole <InlineMath math="2.5\text{ m s}^{-1}" /> into crossing**, while the current still carries the boat sideways for the whole trip:
 
-- <InlineMath math="31^\circ" /> uses <InlineMath math="\tan\theta = 1.5 \div 2.5" />, treating the boat's speed as one of the shorter sides instead of the **hypotenuse**.
-- Landing straight opposite needs part of the speed spent on the current, so it cannot also be the quickest crossing.
-- <InlineMath math="60\text{ m}" /> lets the current act for <InlineMath math="40" /> s, but the quickest crossing lasts only <InlineMath math="32" /> s.
+<BlockMath math="\begin{aligned}
+t_{\min} &= \frac{80}{2.5}=32\text{ s}\\
+\text{drift} &= 1.5\times32=48\text{ m downstream}
+\end{aligned}" />
+
+The quickest path is therefore not the shortest one.
+
+## Answers that use the wrong side or the wrong time
+
+- <InlineMath math="31^\circ" /> takes the tangent of <InlineMath math="1.5" /> over <InlineMath math="2.5" />, treating the boat's speed as a shorter side instead of **the hypotenuse**.
+- Landing straight opposite on the quickest crossing is impossible, because no part of the speed is then spent against the current.
+- <InlineMath math="60\text{ m}" /> lets the current act for <InlineMath math="40\text{ s}" />, but the quickest crossing lasts only <InlineMath math="32\text{ s}" />.
+
+# Answer
+
+The boat must head **<InlineMath math="37^\circ" /> upstream and crosses in <InlineMath math="40\text{ s}" />, while the quickest crossing takes <InlineMath math="32\text{ s}" /> and lands <InlineMath math="48\text{ m}" /> downstream**.

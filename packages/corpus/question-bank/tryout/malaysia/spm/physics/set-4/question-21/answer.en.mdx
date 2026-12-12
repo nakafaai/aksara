@@ -1,6 +1,52 @@
-# Follow the crate through three stages, then compare the forces at the top
+# Given
 
-Gravity pulls <InlineMath math="500 \times 0.342 = 171" /> N down the ramp. While pushed, <InlineMath math="a = (300 - 171 - 80) \div 50 = 0.98\text{ m s}^{-2}" />, so after <InlineMath math="4.0" /> s the crate moves at <InlineMath math="3.9" /> m/s and has gone <InlineMath math="7.8" /> m.
+A <InlineMath math="50\text{ kg}" /> crate starts from rest at the bottom of a ramp inclined at <InlineMath math="20^\circ" />. A worker pushes it up the ramp with <InlineMath math="300\text{ N}" /> **for the first <InlineMath math="4.0\text{ s}" /> only**, then lets go. Friction is <InlineMath math="80\text{ N}" /> whenever the crate moves, and it can hold the crate still against **at most <InlineMath math="80\text{ N}" />**. Take <InlineMath math="g=10\text{ m s}^{-2}" /> and <InlineMath math="\sin 20^\circ=0.342" />.
+
+# Asked
+
+The total distance the crate travels up the ramp, and what it does after it stops.
+
+# Solution
+
+Push a shopping trolley up a car park ramp and let go. It rolls on for a moment, slows, stops and then **rolls back towards you**, because the slope never stops pulling. The crate does the same, except that friction also fights it on the way up.
+
+> Friction always opposes the motion. On the way up it adds to the pull of gravity along the ramp, and at the top it can hold the crate only if that pull stays within its limit.
+
+## Gravity along the ramp
+
+Only **the part of the weight along the slope** moves the crate up or down the ramp:
+
+<BlockMath math="\begin{aligned}
+W_\parallel &= mg\sin 20^\circ\\
+&= 50\times10\times0.342\\
+&= 171\text{ N}
+\end{aligned}" />
+
+This force acts down the ramp in every stage of the motion.
+
+## While the worker pushes
+
+Up the ramp, the push has to beat **gravity along the ramp and friction together**:
+
+<BlockMath math="\begin{aligned}
+a_1 &= \frac{300-171-80}{50}=0.98\text{ m s}^{-2}\\
+v &= a_1t=0.98\times4.0=3.92\text{ m s}^{-1}\\
+s_1 &= \tfrac12a_1t^2=\tfrac12\times0.98\times4.0^2=7.84\text{ m}
+\end{aligned}" />
+
+The crate is still moving at <InlineMath math="3.92\text{ m s}^{-1}" /> when the push ends, so it does not stop there.
+
+## Coasting after the push
+
+Once released, the crate still slides up the ramp, so friction points down the ramp and **both forces slow it**. Its deceleration and the extra distance are:
+
+<BlockMath math="\begin{aligned}
+a_2 &= \frac{171+80}{50}=5.02\text{ m s}^{-2}\\
+s_2 &= \frac{v^2}{2a_2}=\frac{3.92^2}{2\times5.02}=1.53\text{ m}\\
+s &= s_1+s_2=7.84+1.53=9.37\text{ m}\approx9.4\text{ m}
+\end{aligned}" />
+
+The flowchart below follows the crate through the three stages. Trace the arrows from the weight along the ramp, since that force feeds both the push stage and the coasting stage.
 
 <Mermaid
   title={<>Pushed, Coasting, Then Stopped</>}
@@ -16,10 +62,18 @@ Gravity pulls <InlineMath math="500 \times 0.342 = 171" /> N down the ramp. Whil
   `}
 />
 
-Released, it keeps moving up, slowed by **both** gravity and friction: <InlineMath math="(171 + 80) \div 50 = 5.0\text{ m s}^{-2}" />, a further <InlineMath math="3.9^2 \div (2 \times 5.0) = 1.5" /> m, so <InlineMath math="9.4" /> m in all. At the top, <InlineMath math="171" /> N down the ramp is more than the <InlineMath math="80" /> N friction can hold, so it slides back.
+The flowchart ends with **two separate results**. The coast adds about <InlineMath math="1.5\text{ m}" /> to the pushed distance, and the comparison of forces at the top decides what happens next.
 
-# Why the other options are wrong
+## What happens at the top
 
-- <InlineMath math="7.8\text{ m}" /> stops the crate the moment the push ends, but it is still moving at <InlineMath math="3.9" /> m/s.
-- Staying at rest needs friction to balance <InlineMath math="171" /> N, but it can hold **at most** <InlineMath math="80" /> N.
+At rest, friction can hold the crate only while gravity along the ramp is **no bigger than <InlineMath math="80\text{ N}" />**. Here <InlineMath math="171\text{ N}" /> is more than twice that limit, so the crate slides back down with a net force of <InlineMath math="91\text{ N}" /> down the ramp.
+
+## Where the other distances come from
+
+- <InlineMath math="7.8\text{ m}" /> stops the crate the moment the push ends, though it is **still moving at <InlineMath math="3.92\text{ m s}^{-1}" />**.
+- Staying at rest needs friction to balance <InlineMath math="171\text{ N}" />, but friction can hold only <InlineMath math="80\text{ N}" />.
 - <InlineMath math="12.6\text{ m}" /> slows the coasting crate with friction alone and forgets gravity along the ramp.
+
+# Answer
+
+The crate travels **<InlineMath math="9.4\text{ m}" /> up the ramp in total and then slides back down**, because <InlineMath math="171\text{ N}" /> down the ramp beats the <InlineMath math="80\text{ N}" /> that friction can hold.
