@@ -21,6 +21,11 @@ export function lesson(...blocks: readonly string[]): string {
   ].join("\n\n")}\n`;
 }
 
+/** Writes one self-closing catalog element. */
+export function element(name: string): string {
+  return `<${name} title="${name}" description="A ${name}." />`;
+}
+
 /** Draws y = x^2 with the points computed from its formula. */
 export const COMPUTED_CURVE = `<FunctionChart
   title="Parabola"
