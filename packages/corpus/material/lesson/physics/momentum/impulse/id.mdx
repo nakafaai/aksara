@@ -1,0 +1,79 @@
+export const metadata = {
+  title: "Impuls dan Gaya Impulsif",
+  description:
+    "Hubungkan impuls dengan perubahan momentum, taksir gaya impulsif pada tendangan dan benturan, dan lihat cara kantong udara mengurangi gaya puncak.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Gaya dan Gerak I",
+};
+
+## Gaya Mengubah Momentum
+
+Hukum kedua dapat ditulis dalam bentuk momentum. Percepatan adalah perubahan kecepatan dibagi selang waktunya, jadi gaya tetap <InlineMath math="F" /> yang bekerja selama <InlineMath math="\Delta t" /> mengubah kecepatan benda bermassa <InlineMath math="m" /> dari <InlineMath math="u" /> menjadi <InlineMath math="v" />:
+
+<BlockMath math="F = \frac{mv - mu}{\Delta t} \qquad \Longrightarrow \qquad F\Delta t = mv - mu" />
+
+Hasil kali <InlineMath math="F\Delta t" /> disebut **impuls**. Impuls sama dengan **perubahan momentum** benda, dan satuannya, newton sekon, setara dengan <InlineMath math="\text{kg m/s}" />. Seperti momentum, impuls adalah vektor yang searah dengan gaya.
+
+Impuls juga sama dengan **luas di bawah grafik** gaya terhadap waktu. Untuk gaya tetap, luas itu berbentuk persegi panjang. Untuk gaya yang naik lalu turun, seperti saat kaki menendang bola, luasnya mengikuti bentuk kurva gaya.
+
+## Gaya Besar Sesaat
+
+**Gaya impulsif** adalah gaya besar yang bekerja dalam waktu sangat singkat, seperti pada tendangan, pukulan palu, atau tabrakan. Besar rata-ratanya dapat ditaksir dari perubahan momentum. Menendang bola <InlineMath math="0{,}45\ \text{kg}" /> dari diam hingga <InlineMath math="30\ \text{m/s}" /> dengan waktu kontak <InlineMath math="0{,}015\ \text{s}" /> menghasilkan:
+
+<BlockMath math="F = \frac{0{,}45 \cdot 30 - 0}{0{,}015} = 900\ \text{N}" />
+
+Gaya itu kira-kira sebesar berat orang bermassa <InlineMath math="90\ \text{kg}" />, padahal hanya berlangsung lima belas perseribu detik. Pemain **mengayunkan kaki sampai tuntas** agar kaki menyentuh bola lebih lama, sehingga impulsnya bertambah dan bola melesat lebih cepat.
+
+## Memperpanjang Waktu Tumbukan
+
+Untuk perubahan momentum yang tetap, impulsnya juga tetap. Karena itu, waktu kontak yang lebih lama berarti **gaya rata-rata yang lebih kecil**. Pada grafik di bawah, luas di bawah setiap kurva gaya tetap <InlineMath math="2\ \text{N s}" /> sementara kamu memperpanjang waktu kontaknya.
+
+<MathVisual
+  title={<>Impuls Sama dengan Waktu Tumbukan Berbeda</>}
+  description={
+    <>
+      Kurva gaya <InlineMath math="F = \dfrac{\pi}{c}\sin\!\left(\dfrac{\pi t}{c}\right)" />{" "}
+      untuk waktu kontak <InlineMath math="c" /> detik dengan luas tetap{" "}
+      <InlineMath math="2\ \text{N s}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -0.7, max: 3.9 }, y: { min: 0, max: 6.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "c", min: 0.5, max: 3, value: 1, step: 0.1, label: "c" },
+    ],
+    objects: [
+      { id: "force", kind: "parametric", appearance: "primary", x: "c t", y: "(pi/c) sin(pi t)", parameter: { min: 0, max: 1 } },
+    ],
+    readouts: [
+      { key: "peak", formula: "pi/c" },
+      { key: "impulse", formula: "2" },
+    ],
+  }}
+  labels={{
+    c: <>Waktu tumbukan <InlineMath math="c" /></>,
+    peak: <>Gaya maksimum dalam N</>,
+    impulse: <>Impuls dalam N s</>,
+  }}
+/>
+
+Menggandakan waktu kontak membuat **gaya puncak** menjadi setengahnya, sedangkan luas di bawah kurva tidak berubah. Pertukaran antara gaya dan waktu ini menjelaskan hampir semua alat keselamatan yang melindungi orang saat bertabrakan.
+
+> Jika perubahan momentum tidak bisa dihindari, buatlah berlangsung lebih lama. Impuls yang sama, bila tersebar dalam waktu lebih panjang, datang sebagai gaya yang lebih lembut.
+
+## Desain untuk Keselamatan
+
+Insinyur jarang bisa mengurangi perubahan momentum itu sendiri, karena mobil yang menabrak memang harus berhenti. Sebagai gantinya, mereka **memperpanjang waktu berhenti** dengan bagian yang bisa penyok, meregang, atau tertekan, sehingga orang di dalamnya merasakan gaya yang lebih kecil.
+
+### Kantong Udara Mobil
+
+Bagian depan dan belakang mobil dirancang agar **penyok** saat tabrakan, sehingga waktu tumbukan memanjang dari beberapa perseratus detik menjadi sekitar sepersepuluh detik. Kantong udara dan sabuk pengaman yang sedikit elastis lalu memperpanjang waktu berhentinya penumpang, sehingga gaya pada dada dan kepala berkurang.
+
+### Mendarat dan Menangkap
+
+Pesenam menekuk lutut saat mendarat, dan pemain kasti menarik tangan ke belakang saat menangkap bola. Kedua gerakan itu **memperpanjang waktu kontak**. Matras tebal, helm berbantalan, dan sepatu lari bersol lunak bekerja dengan cara yang sama. Di jalan raya, drum berisi air dan pagar pengaman yang lentur di tikungan juga memperlambat kendaraan secara bertahap.
+
+Uji cepat berikut menunjukkan besarnya efek itu. Telur <InlineMath math="0{,}060\ \text{kg}" /> yang jatuh mengenai tanah dengan kelajuan <InlineMath math="5{,}0\ \text{m/s}" /> merasakan sekitar <InlineMath math="150\ \text{N}" /> di lantai keras yang menghentikannya dalam <InlineMath math="0{,}002\ \text{s}" />, tetapi hanya <InlineMath math="3{,}0\ \text{N}" /> di atas bantal yang butuh <InlineMath math="0{,}10\ \text{s}" />.

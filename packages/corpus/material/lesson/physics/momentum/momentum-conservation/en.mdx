@@ -1,0 +1,140 @@
+export const metadata = {
+  title: "Momentum and Collisions",
+  description:
+    "Define momentum as mass times velocity, conserve it in elastic and inelastic collisions, and solve bullet impacts and rifle recoil.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Force and Motion I",
+};
+
+## Momentum of a Moving Body
+
+A slow truck and a fast tennis ball are both hard to stop, for different reasons. **Momentum** combines both factors as the product of mass and velocity:
+
+<BlockMath math="p = mv" />
+
+Its unit is <InlineMath math="\text{kg m s}^{-1}" />. Momentum is a **vector**, so it points in the direction of the velocity. A <InlineMath math="1200\text{ kg}" /> car at <InlineMath math="15\text{ m s}^{-1}" /> carries <InlineMath math="18{,}000\text{ kg m s}^{-1}" />, while the same car reversing at that speed carries the negative of that value.
+
+## Conservation of Momentum
+
+The **principle of conservation of momentum** states that the total momentum of a system stays constant when no external resultant force acts on it. In a collision or explosion, the forces between the bodies are equal and opposite by the third law, so whatever momentum one body loses, the other gains.
+
+<BlockMath math="m_1u_1 + m_2u_2 = m_1v_1 + m_2v_2" />
+
+Here <InlineMath math="u" /> stands for velocities before the event and <InlineMath math="v" /> for velocities after it. Choose one **positive direction** before you substitute, and give velocities in the opposite direction a negative sign.
+
+## Two Kinds of Collision
+
+Momentum is conserved in every collision, but kinetic energy is not. In an **elastic collision** the bodies bounce apart and the total kinetic energy is also conserved. When two equal trolleys collide elastically, the moving one stops and the stationary one leaves with the full velocity.
+
+In an **inelastic collision** some kinetic energy turns into heat, sound and deformation. The extreme case is a **completely inelastic collision**, where the bodies stick together and move off with one common velocity. The graph below shows trolley A hitting trolley B and coupling to it.
+
+<MathVisual
+  title={<>Velocities of Two Trolleys in an Inelastic Collision</>}
+  description={
+    <>
+      Trolley A (<InlineMath math="1\text{ kg}" />,{" "}
+      <InlineMath math="2\text{ m s}^{-1}" />) hits stationary trolley B of mass{" "}
+      <InlineMath math="m" /> at <InlineMath math="t = 2\text{ s}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 5 }, y: { min: -0.3, max: 2.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "m", min: 0.5, max: 3, value: 1, step: 0.1, label: "m" },
+    ],
+    objects: [
+      { id: "trolley-b", kind: "path", appearance: "secondary", points: [{ x: "0", y: "0" }, { x: "2", y: "0" }, { x: "2", y: "2/(1 + m)" }, { x: "5", y: "2/(1 + m)" }] },
+      { id: "trolley-a", kind: "path", appearance: "primary", points: [{ x: "0", y: "2" }, { x: "2", y: "2" }, { x: "2", y: "2/(1 + m)" }, { x: "5", y: "2/(1 + m)" }] },
+    ],
+    labels: [
+      { key: "trolley-a", objectId: "trolley-a", at: { x: 1, y: 2 }, placement: "above" },
+      { key: "trolley-b", objectId: "trolley-b", at: { x: 1, y: 0 }, placement: "above" },
+    ],
+    readouts: [
+      { key: "common", formula: "2/(1 + m)" },
+      { key: "before", formula: "1 * 2" },
+      { key: "after", formula: "(1 + m) * 2/(1 + m)" },
+    ],
+  }}
+  labels={{
+    m: <>Mass of trolley B in kg</>,
+    "trolley-a": <>Trolley A</>,
+    "trolley-b": <>Trolley B</>,
+    common: <>Common velocity in <InlineMath math="\text{m s}^{-1}" /></>,
+    before: <>Total momentum before</>,
+    after: <>Total momentum after</>,
+  }}
+/>
+
+The common velocity falls as trolley B gets heavier, yet the **total momentum stays** at <InlineMath math="2\text{ kg m s}^{-1}" />. The same rule works for cars. A <InlineMath math="1200\text{ kg}" /> car at <InlineMath math="15\text{ m s}^{-1}" /> that locks onto a stationary <InlineMath math="800\text{ kg}" /> car gives:
+
+<BlockMath math="v = \frac{1200 \times 15}{1200 + 800} = 9.0\text{ m s}^{-1}" />
+
+The kinetic energy drops from <InlineMath math="135{,}000\text{ J}" /> to <InlineMath math="81{,}000\text{ J}" />, so <InlineMath math="54{,}000\text{ J}" /> goes into crumpled metal, heat and sound.
+
+## Impacts and Explosions
+
+The same principle solves two classic laboratory cases. In the first, a bullet hits a block and both move together. In the second, a rifle and its bullet start at rest and fly apart in a small **explosion**, which works like a collision played backwards.
+
+### Bullet and Block Impact
+
+When a bullet embeds in a wooden block, **momentum is conserved during impact** even though most kinetic energy becomes heat and sound. Floor friction then slows the sliding block to rest.
+
+> Use momentum conservation for the shared velocity right after impact, then use friction for the deceleration and the sliding distance.
+
+<BulletBlockLab
+  title={<>A Bullet Embedding in a Wooden Block</>}
+  description={
+    <>
+      A <InlineMath math="20\text{ g}" /> bullet at{" "}
+      <InlineMath math="300\text{ m s}^{-1}" /> embeds in a stationary{" "}
+      <InlineMath math="1.98\text{ kg}" /> block sliding against{" "}
+      <InlineMath math="4.0\text{ N}" /> of friction.
+    </>
+  }
+  blockMass={1.98}
+  bulletMass={20}
+  friction={4}
+  labels={{
+    deceleration: <>Deceleration</>,
+    distance: <>Sliding distance</>,
+    lost: <>Energy lost in the collision</>,
+    velocity: <>Speed after the collision</>,
+    viewLabel: "A bullet striking a wooden block on a floor",
+  }}
+  speed={300}
+/>
+
+Convert the bullet mass to <InlineMath math="0.020\text{ kg}" /> first. The combined mass is <InlineMath math="2.0\text{ kg}" />, the shared velocity is <InlineMath math="3.0\text{ m s}^{-1}" />, the deceleration is <InlineMath math="2.0\text{ m s}^{-2}" />, and the block **slides** <InlineMath math="2.25\text{ m}" />.
+
+### Rifle Recoil
+
+Before firing, the total momentum is zero. Afterwards the **forward bullet momentum and the backward rifle momentum** have equal size and opposite direction, so they still add to zero. Run the lab to compare the two momenta.
+
+<RecoilLab
+  title={<>Rifle Recoil and Shoulder Stopping Force</>}
+  description={
+    <>
+      A <InlineMath math="4.0\text{ kg}" /> rifle fires a{" "}
+      <InlineMath math="20\text{ g}" /> bullet at{" "}
+      <InlineMath math="400\text{ m s}^{-1}" />, and the shoulder halts it in{" "}
+      <InlineMath math="4.0\text{ cm}" />.
+    </>
+  }
+  bulletMass={20}
+  labels={{
+    energy: <>Kinetic energy of the rifle</>,
+    force: <>Force from the shoulder</>,
+    momentum: <>Momentum of each</>,
+    velocity: <>Recoil speed</>,
+    viewLabel: "A rifle firing a bullet and recoiling backward",
+  }}
+  rifleMass={4}
+  speed={400}
+  stop={4}
+/>
+
+Both carry <InlineMath math="8.0\text{ kg m s}^{-1}" />, but the much heavier rifle recoils at only <InlineMath math="2.0\text{ m s}^{-1}" />. It therefore carries **far less kinetic energy** than the bullet, which is why a firm grip against the shoulder is enough to stop it.

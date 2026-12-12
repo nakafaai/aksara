@@ -1,0 +1,79 @@
+export const metadata = {
+  title: "Impuls dan Daya Impuls",
+  description:
+    "Kaitkan impuls dengan perubahan momentum, anggar daya impuls dalam tendangan dan hentaman, dan lihat cara beg udara mengurangkan daya puncak.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Daya dan Gerakan I",
+};
+
+## Daya Mengubah Momentum
+
+Hukum kedua boleh ditulis dalam sebutan momentum. Pecutan ialah perubahan halaju dibahagi dengan masa yang diambil, jadi daya malar <InlineMath math="F" /> yang bertindak selama <InlineMath math="t" /> mengubah halaju objek berjisim <InlineMath math="m" /> daripada <InlineMath math="u" /> kepada <InlineMath math="v" />:
+
+<BlockMath math="F = \frac{mv - mu}{t} \qquad \Longrightarrow \qquad Ft = mv - mu" />
+
+Hasil darab <InlineMath math="Ft" /> dinamakan **impuls**. Impuls sama dengan **perubahan momentum** objek, dan unitnya, newton saat, setara dengan <InlineMath math="\text{kg m s}^{-1}" />. Seperti momentum, impuls ialah vektor yang searah dengan daya.
+
+Impuls juga sama dengan **luas di bawah graf** daya melawan masa. Bagi daya malar, luas itu berbentuk segi empat tepat. Bagi daya yang naik lalu turun, seperti semasa kaki menendang bola, luasnya mengikut bentuk lengkung daya.
+
+## Daya Besar Sekelip Mata
+
+**Daya impuls** ialah daya besar yang bertindak dalam masa yang sangat singkat, seperti dalam tendangan, pukulan tukul atau perlanggaran. Magnitud puratanya boleh dianggarkan daripada perubahan momentum. Menendang bola <InlineMath math="0.45\text{ kg}" /> dari pegun hingga <InlineMath math="30\text{ m s}^{-1}" /> dengan masa sentuhan <InlineMath math="0.015\text{ s}" /> menghasilkan:
+
+<BlockMath math="F = \frac{0.45 \times 30 - 0}{0.015} = 900\text{ N}" />
+
+Daya itu lebih kurang sama dengan berat orang berjisim <InlineMath math="90\text{ kg}" />, sedangkan ia hanya berlangsung lima belas perseribu saat. Pemain **menghabiskan hayunan kaki** supaya kaki bersentuhan dengan bola lebih lama, jadi impulsnya bertambah dan bola meluncur lebih laju.
+
+## Memanjangkan Masa Hentaman
+
+Bagi perubahan momentum yang tetap, impulsnya juga tetap. Oleh itu, masa sentuhan yang lebih panjang bermakna **daya purata yang lebih kecil**. Dalam graf di bawah, luas di bawah setiap lengkung daya kekal <InlineMath math="2\text{ N s}" /> sementara kamu memanjangkan masa sentuhan.
+
+<MathVisual
+  title={<>Impuls Sama dengan Masa Hentaman Berbeza</>}
+  description={
+    <>
+      Lengkung daya <InlineMath math="F = \dfrac{\pi}{c}\sin\!\left(\dfrac{\pi t}{c}\right)" />{" "}
+      bagi masa sentuhan <InlineMath math="c" /> saat dengan luas tetap{" "}
+      <InlineMath math="2\text{ N s}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -0.7, max: 3.9 }, y: { min: 0, max: 6.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "c", min: 0.5, max: 3, value: 1, step: 0.1, label: "c" },
+    ],
+    objects: [
+      { id: "force", kind: "parametric", appearance: "primary", x: "c t", y: "(pi/c) sin(pi t)", parameter: { min: 0, max: 1 } },
+    ],
+    readouts: [
+      { key: "peak", formula: "pi/c" },
+      { key: "impulse", formula: "2" },
+    ],
+  }}
+  labels={{
+    c: <>Masa hentaman <InlineMath math="c" /></>,
+    peak: <>Daya maksimum dalam N</>,
+    impulse: <>Impuls dalam N s</>,
+  }}
+/>
+
+Menggandakan masa sentuhan menjadikan **daya puncak** separuh, manakala luas di bawah lengkung tidak berubah. Pertukaran antara daya dan masa ini menerangkan hampir semua alat keselamatan yang melindungi orang semasa perlanggaran.
+
+> Jika perubahan momentum tidak dapat dielakkan, panjangkan tempohnya. Impuls yang sama, apabila tersebar dalam masa yang lebih panjang, tiba sebagai daya yang lebih lembut.
+
+## Reka Bentuk Keselamatan
+
+Jurutera jarang dapat mengurangkan perubahan momentum itu sendiri, kerana kereta yang berlanggar memang perlu berhenti. Sebaliknya, mereka **memanjangkan masa berhenti** dengan bahagian yang boleh kemek, meregang atau termampat, supaya orang di dalamnya merasai daya yang lebih kecil.
+
+### Beg Udara dan Zon Remuk
+
+Bahagian hadapan dan belakang kereta direka supaya **remuk** semasa perlanggaran, lalu memanjangkan masa perlanggaran daripada beberapa perseratus saat kepada kira-kira sepersepuluh saat. Beg udara dan tali pinggang keledar yang sedikit kenyal kemudian memanjangkan masa penumpang berhenti, jadi daya pada dada dan kepala berkurang.
+
+### Mendarat dan Menangkap
+
+Ahli gimnastik membengkokkan lutut semasa mendarat, dan pemain kriket menarik tangan ke belakang semasa menangkap bola. Kedua-dua gerakan itu **memanjangkan masa sentuhan**. Tilam tebal, topi keledar berlapik dan kasut lari bertapak lembut berfungsi dengan cara yang sama. Di jalan raya, tong berisi air dan penghadang lentur di selekoh juga memperlahankan kenderaan secara beransur-ansur.
+
+Semakan pantas berikut menunjukkan besarnya kesan itu. Telur <InlineMath math="0.060\text{ kg}" /> yang menghentam tanah pada <InlineMath math="5.0\text{ m s}^{-1}" /> merasai kira-kira <InlineMath math="150\text{ N}" /> di lantai keras yang menghentikannya dalam <InlineMath math="0.002\text{ s}" />, tetapi hanya <InlineMath math="3.0\text{ N}" /> di atas kusyen yang mengambil masa <InlineMath math="0.10\text{ s}" />.

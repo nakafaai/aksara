@@ -1,0 +1,104 @@
+export const metadata = {
+  title: "Resultierende Kraft und Beschleunigung",
+  description:
+    "Wende das zweite newtonsche Gesetz auf Autos und Kisten an, berücksichtige Reibung in der resultierenden Kraft und bestimme die Seilkraft zwischen zwei gezogenen Blöcken.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Kraft und Bewegung I",
+};
+
+## Das Aktionsprinzip
+
+Das erste Gesetz beschreibt, was passiert, wenn sich die Kräfte ausgleichen. Das **zweite newtonsche Gesetz** behandelt den umgekehrten Fall: Eine unausgeglichene Kraft ändert die Geschwindigkeit, und die entstehende **Beschleunigung** ist proportional zur resultierenden Kraft und umgekehrt proportional zur Masse.
+
+<BlockMath math="F = m \cdot a" />
+
+Dabei ist <InlineMath math="F" /> die resultierende Kraft in Newton, <InlineMath math="m" /> die Masse in Kilogramm und <InlineMath math="a" /> die Beschleunigung in <InlineMath math="\text{m/s}^2" />. Die Gleichung legt auch die Einheit fest: **Ein Newton** ist die Kraft, die einer Masse von <InlineMath math="1\ \text{kg}" /> die Beschleunigung <InlineMath math="1\ \text{m/s}^2" /> erteilt.
+
+Kraft und Beschleunigung sind **Vektoren**, und die Beschleunigung zeigt immer in Richtung der resultierenden Kraft. Wirkt die Kraft gegen die Bewegung, bremst sie den Körper ab. So erteilt eine resultierende Kraft von <InlineMath math="12\ \text{N}" /> einem Körper mit <InlineMath math="3{,}0\ \text{kg}" /> die Beschleunigung <InlineMath math="4{,}0\ \text{m/s}^2" />.
+
+## Einfluss der Masse
+
+Bei gleicher Kraft halbiert doppelte Masse die Beschleunigung. Die Gerade unten zeigt die Beschleunigung gegen die Kraft, der Regler stellt die Masse ein, und die Markierung folgt der Beschleunigung bei <InlineMath math="6\ \text{N}" />.
+
+<MathVisual
+  title={<>Beschleunigung gegen resultierende Kraft</>}
+  description={
+    <>
+      Gerade <InlineMath math="a = F/m" /> mit Kraft <InlineMath math="F" /> in
+      N und Beschleunigung in <InlineMath math="\text{m/s}^2" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10.5 }, y: { min: 0, max: 10.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "m", min: 1, max: 5, value: 2, step: 0.5, label: "m" },
+    ],
+    objects: [
+      { id: "line", kind: "function", appearance: "primary", formula: "x/m", domain: { min: 0, max: 10 } },
+      { id: "sample", kind: "marker", x: "6", y: "6/m", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "acceleration", formula: "6/m" },
+    ],
+  }}
+  labels={{
+    m: <>Masse <InlineMath math="m" /> in kg</>,
+    acceleration: <>Beschleunigung bei <InlineMath math="F = 6\ \text{N}" /></>,
+  }}
+/>
+
+Ein schwererer Körper ergibt eine **flachere Gerade**, weil er für dieselbe Beschleunigung mehr Kraft braucht. Nach demselben Prinzip wird die Antriebskraft eines Autos ausgelegt. Ein <InlineMath math="1500\ \text{kg}" />-Auto in <InlineMath math="8{,}0\ \text{s}" /> aus dem Stand auf <InlineMath math="20\ \text{m/s}" /> zu bringen erfordert diese resultierende Kraft:
+
+<BlockMath math="a = \frac{20 - 0}{8{,}0} = 2{,}5\ \text{m/s}^2, \qquad F = 1500 \cdot 2{,}5 = 3750\ \text{N}" />
+
+## Reibung bremst Bewegung
+
+Die **Reibungskraft** wirkt entlang der Berührfläche und richtet sich immer gegen das Gleiten oder die Neigung zu gleiten. Sie wandelt einen Teil der Bewegungsenergie in Wärme um, deshalb werden Bremsen und Reifen warm. Reibung hilft beim Gehen und Bremsen, verschwendet aber in Maschinen Energie, weshalb man Schmiermittel und Kugellager einsetzt.
+
+Schiebst du eine <InlineMath math="5{,}0\ \text{kg}" />-Kiste mit <InlineMath math="30\ \text{N}" /> gegen <InlineMath math="10\ \text{N}" /> Reibung, beschleunigt nur die **Differenz** die Kiste:
+
+<BlockMath math="a = \frac{30 - 10}{5{,}0} = 4{,}0\ \text{m/s}^2" />
+
+Bevor sich die Kiste bewegt, wächst die **Haftreibung** mit deinem Schub bis zu einer Grenze. Sobald die Kiste gleitet, übernimmt die etwas kleinere Gleitreibung. Deshalb lässt sich eine schwere Kiste leichter in Bewegung halten als in Bewegung setzen.
+
+> Bestimme immer zuerst die resultierende Kraft. In das zweite Gesetz gehört die Schubkraft minus Reibung, nicht die Schubkraft allein.
+
+## Verbundene Körper lösen
+
+Viele Aufgaben verbinden zwei Körper mit einem leichten Seil, etwa ein Auto mit Anhänger oder eine Reihe von Wagen. Ein straffes Seil hält beide zusammen, sodass sie **dieselbe Beschleunigung** haben. Du wendest das zweite Gesetz zweimal an, einmal auf das ganze System und einmal auf einen einzelnen Körper. Die Reihenfolge zählt, denn die Seilkraft bleibt unbekannt, bis die Beschleunigung feststeht.
+
+### Erst das Gesamtsystem
+
+Betrachte beide Blöcke als einen Körper. Die Seilkräfte sind innere Kräfte und heben sich auf, sodass allein die **Gesamtmasse** und die äußeren Kräfte die Beschleunigung des Systems bestimmen.
+
+### Einen Block isolieren
+
+Zeichne nun nur die Kräfte auf einen Block. Das Seil wirkt jetzt als äußere Kraft auf diesen Block, und das zweite Gesetz für ihn liefert die **Seilkraft**. Probiere beide Schritte im Labor unten aus.
+
+<ConnectedBlocksLab
+  title={<>Zwei über ein Seil verbundene Blöcke</>}
+  description={
+    <>
+      Der vordere <InlineMath math="2{,}0\ \text{kg}" />-Block wird mit{" "}
+      <InlineMath math="24\ \text{N}" /> gezogen und zieht den hinteren{" "}
+      <InlineMath math="6{,}0\ \text{kg}" />-Block gegen{" "}
+      <InlineMath math="4{,}0\ \text{N}" /> Reibung mit.
+    </>
+  }
+  back={6}
+  friction={4}
+  front={2}
+  labels={{
+    acceleration: <>Systembeschleunigung</>,
+    pull: <>Zugkraft vorn</>,
+    pullName: "Zugkraft vorn",
+    tension: <>Seilkraft</>,
+    viewLabel: "Zwei durch ein Seil verbundene Blöcke auf dem Boden",
+  }}
+  pull={24}
+/>
+
+Mit <InlineMath math="24\ \text{N}" /> Zugkraft, <InlineMath math="4{,}0\ \text{N}" /> Reibung und <InlineMath math="8{,}0\ \text{kg}" /> Gesamtmasse beschleunigt das System mit <InlineMath math="2{,}5\ \text{m/s}^2" />. Der hintere Block braucht <InlineMath math="15\ \text{N}" /> resultierende Kraft plus <InlineMath math="4{,}0\ \text{N}" /> gegen die Reibung, also beträgt die **Seilkraft** <InlineMath math="19\ \text{N}" />.

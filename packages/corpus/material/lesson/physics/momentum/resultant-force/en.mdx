@@ -1,0 +1,106 @@
+export const metadata = {
+  title: "Resultant Force and Acceleration",
+  description:
+    "Apply the second law of motion to cars and boxes, include friction in the resultant force, and find the tension in a string joining two pulled blocks.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Force and Motion I",
+};
+
+## Unbalanced Forces Accelerate
+
+The first law says what happens when forces balance. **Newton's second law** covers the opposite case: an unbalanced force changes velocity, and the **acceleration** it produces is proportional to the resultant force and inversely proportional to the mass.
+
+<BlockMath math="F = ma" />
+
+Here <InlineMath math="F" /> is the resultant force in newtons, <InlineMath math="m" /> is the mass in kilograms and <InlineMath math="a" /> is the acceleration in <InlineMath math="\text{m s}^{-2}" />. The equation also defines the unit: **one newton** is the force that gives a <InlineMath math="1\text{ kg}" /> mass an acceleration of <InlineMath math="1\text{ m s}^{-2}" />.
+
+Force and acceleration are both **vectors**, and the acceleration always points along the resultant force. A force that points against the motion produces a deceleration. For example, a resultant force of <InlineMath math="12\text{ N}" /> on a <InlineMath math="3.0\text{ kg}" /> body produces an acceleration of <InlineMath math="4.0\text{ m s}^{-2}" />.
+
+## Changing the Mass
+
+For a fixed force, doubling the mass halves the acceleration. The line below plots acceleration against force, the slider sets the mass, and the marker tracks the acceleration produced by <InlineMath math="6\text{ N}" />.
+
+<MathVisual
+  title={<>Acceleration against Resultant Force</>}
+  description={
+    <>
+      Line <InlineMath math="a = F/m" /> with force <InlineMath math="F" /> in N
+      and acceleration in <InlineMath math="\text{m s}^{-2}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10.5 }, y: { min: 0, max: 10.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "m", min: 1, max: 5, value: 2, step: 0.5, label: "m" },
+    ],
+    objects: [
+      { id: "line", kind: "function", appearance: "primary", formula: "x/m", domain: { min: 0, max: 10 } },
+      { id: "sample", kind: "marker", x: "6", y: "6/m", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "acceleration", formula: "6/m" },
+    ],
+  }}
+  labels={{
+    m: <>Mass <InlineMath math="m" /> in kg</>,
+    acceleration: <>Acceleration at <InlineMath math="F = 6\text{ N}" /></>,
+  }}
+/>
+
+A heavier body gives a **shallower line**, because it needs more force for the same acceleration. The same idea sizes a car engine. Accelerating a <InlineMath math="1500\text{ kg}" /> car from rest to <InlineMath math="20\text{ m s}^{-1}" /> in <InlineMath math="8.0\text{ s}" /> needs this resultant force:
+
+<BlockMath math="a = \frac{20 - 0}{8.0} = 2.5\text{ m s}^{-2}, \qquad F = 1500 \times 2.5 = 3750\text{ N}" />
+
+## Friction Opposes Sliding
+
+**Friction** acts along the contact surface and always opposes sliding, or the tendency to slide. It turns some kinetic energy into heat, which is why brakes and tyres warm up. Friction is useful for walking and braking, but it wastes energy in machines, so engineers add lubricants and bearings.
+
+When you push a <InlineMath math="5.0\text{ kg}" /> box with <InlineMath math="30\text{ N}" /> against <InlineMath math="10\text{ N}" /> of friction, only the **difference** accelerates it:
+
+<BlockMath math="a = \frac{30 - 10}{5.0} = 4.0\text{ m s}^{-2}" />
+
+Before a box moves, **static friction** grows to match your push, up to a limit. Once the box slides, a slightly smaller kinetic friction takes over, which is why a heavy box is easier to keep moving than to start.
+
+> Always find the resultant force first. Applied force minus friction, not the applied force alone, goes into the second law.
+
+## Solving Connected Bodies
+
+Many problems join two bodies with a light string, such as a car towing a trailer or a train of trolleys. A taut string keeps both bodies moving together, so they **share one acceleration**.
+
+The method uses the second law twice, once for the whole system and once for a single body. The order matters, because the tension stays unknown until the acceleration of the system is found.
+
+### Whole System First
+
+Treat both blocks as one body. The string pulls are internal and cancel, so the **total mass** and the external forces alone give the acceleration of the system.
+
+### Isolating One Block
+
+Next draw the forces on one block only. The string now acts as an external force on that block, and applying the second law to it gives the **string tension**. Try both steps with the lab below.
+
+<ConnectedBlocksLab
+  title={<>Two Blocks Pulled Together on One String</>}
+  description={
+    <>
+      Front block <InlineMath math="2.0\text{ kg}" /> is pulled with{" "}
+      <InlineMath math="24\text{ N}" />, dragging rear block{" "}
+      <InlineMath math="6.0\text{ kg}" /> against{" "}
+      <InlineMath math="4.0\text{ N}" /> of friction.
+    </>
+  }
+  back={6}
+  friction={4}
+  front={2}
+  labels={{
+    acceleration: <>System acceleration</>,
+    pull: <>Pull on front block</>,
+    pullName: "Pull on front block",
+    tension: <>Tension in the string</>,
+    viewLabel: "Two blocks joined by a light string across a floor",
+  }}
+  pull={24}
+/>
+
+With a <InlineMath math="24\text{ N}" /> pull, <InlineMath math="4.0\text{ N}" /> of friction and <InlineMath math="8.0\text{ kg}" /> in total, the system accelerates at <InlineMath math="2.5\text{ m s}^{-2}" />. The rear block needs <InlineMath math="15\text{ N}" /> of resultant force plus <InlineMath math="4.0\text{ N}" /> to beat friction, so the **tension is** <InlineMath math="19\text{ N}" />.

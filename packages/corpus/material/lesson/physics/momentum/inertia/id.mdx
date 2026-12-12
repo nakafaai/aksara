@@ -1,0 +1,83 @@
+export const metadata = {
+  title: "Kelembaman dan Hukum Pertama Newton",
+  description:
+    "Lihat mengapa benda menolak perubahan gerak, nyatakan hukum pertama Newton, dan jelaskan sabuk pengaman, sandaran kepala, serta sekat tangki.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Gaya dan Gerak I",
+};
+
+## Menolak Perubahan Gerak
+
+Bayangkan truk bermuatan penuh di samping sepeda kosong di jalan datar. Mendorong truk agar bergerak butuh usaha jauh lebih besar, dan menghentikannya saat sudah melaju juga sama sulitnya. **Kelembaman** atau inersia adalah kecenderungan benda untuk mempertahankan keadaannya, baik diam maupun bergerak lurus dengan kecepatan tetap.
+
+Besar kelembaman hanya bergantung pada **massa**. Truk <InlineMath math="2000\ \text{kg}" /> menolak perubahan kecepatan seratus kali lebih kuat daripada sepeda <InlineMath math="20\ \text{kg}" />, sehingga dorongan yang sama hanya mengubah kelajuan truk seperseratus dari perubahan kelajuan sepeda. Kamu juga merasakan kelembaman saat mengguncang botol saus: botolnya berhenti tiba-tiba, tetapi saus di dalamnya terus bergerak keluar.
+
+## Bunyi Hukum Pertama
+
+Isaac Newton merumuskan gagasan ini sebagai **hukum pertama Newton**: benda tetap diam, atau terus bergerak dengan kecepatan tetap, kecuali ada **gaya resultan** yang bekerja padanya. Gaya resultan adalah satu gaya yang efeknya sama dengan gabungan semua gaya pada benda itu.
+
+> Saat gaya pada benda seimbang, kecepatannya tidak berubah. Hanya gaya yang tidak seimbang yang dapat mempercepat, memperlambat, atau membelokkan benda.
+
+Mobil yang melaju <InlineMath math="25\ \text{m/s}" /> di jalan lurus tetap membutuhkan mesin, karena hambatan udara dan gesekan ban mendorong ke belakang. Gaya dorong mesin tepat mengimbangi keduanya, jadi **gaya resultannya nol** dan kelajuannya tetap.
+
+Grafik di bawah mengikuti troli <InlineMath math="2\ \text{kg}" /> yang mula-mula bergerak <InlineMath math="2\ \text{m/s}" />. Atur gaya resultan ke nol dulu, lalu coba nilai positif dan negatif.
+
+<MathVisual
+  title={<>Kecepatan Troli di Bawah Gaya Resultan Tetap</>}
+  description={
+    <>
+      Troli <InlineMath math="2\ \text{kg}" /> mula-mula bergerak{" "}
+      <InlineMath math="2\ \text{m/s}" /> sementara gaya resultan tetap{" "}
+      <InlineMath math="F" /> bekerja searah geraknya.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 6.5 }, y: { min: -4.5, max: 8.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "f", min: -2, max: 2, value: 0, step: 0.5, label: "f" },
+    ],
+    objects: [
+      { id: "start", kind: "function", appearance: "reference", formula: "2", domain: { min: 0, max: 6 } },
+      { id: "velocity", kind: "function", appearance: "primary", formula: "2 + f*x/2", domain: { min: 0, max: 6 } },
+      { id: "now", kind: "marker", x: "6", y: "2 + 3*f", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "acceleration", formula: "f/2" },
+      { key: "final", formula: "2 + 3*f" },
+    ],
+  }}
+  labels={{
+    f: <>Gaya resultan <InlineMath math="F" /> dalam N</>,
+    acceleration: <>Percepatan dalam <InlineMath math="\text{m/s}^2" /></>,
+    final: <>Kecepatan setelah <InlineMath math="6\ \text{s}" /> dalam <InlineMath math="\text{m/s}" /></>,
+  }}
+/>
+
+Dengan gaya nol, garisnya tetap datar di <InlineMath math="2\ \text{m/s}" />, dan itulah **hukum pertama yang sedang bekerja**. Gaya <InlineMath math="2\ \text{N}" /> menaikkan kelajuan menjadi <InlineMath math="8\ \text{m/s}" /> setelah <InlineMath math="6\ \text{s}" />, sedangkan gaya <InlineMath math="-2\ \text{N}" /> menghentikan troli lalu membuatnya bergerak mundur.
+
+## Kelembaman di Jalan
+
+Banyak fitur keselamatan ada karena penumpang dan muatan **terus bergerak** saat kendaraan tiba-tiba berubah kelajuan. Setiap contoh di bawah berangkat dari pertanyaan yang sama: bagian mana yang lebih dulu berubah geraknya, dan bagian mana yang tertinggal karena kelembamannya?
+
+### Pengereman Mendadak
+
+Saat bus mengerem keras, lantai dan kursi melambat, tetapi tubuhmu cenderung **terus maju** dengan kelajuan semula. **Sabuk pengaman** memberikan gaya ke belakang yang memperlambat tubuhmu bersama kendaraan, sehingga kamu tidak terlempar ke dasbor atau ke kursi di depan.
+
+### Sandaran Kepala Mobil
+
+Saat mobil ditabrak dari belakang, mobil terdorong maju. Punggungmu ikut bergerak bersama kursi, tetapi kepalamu **cenderung tetap diam** sehingga tersentak ke belakang terhadap tubuh. **Sandaran kepala** mendorong kepala maju pada saat yang sama, sehingga leher terlindungi.
+
+### Tangki dengan Sekat
+
+Truk tangki membawa cairan bermassa besar. Saat truk mengerem, cairan **terdorong ke depan** dan dapat membuat truk oleng. Membagi tangki menjadi **beberapa ruang bersekat** membatasi seberapa jauh tiap bagian cairan bisa bergeser, sehingga kelembamannya bekerja dalam jumlah yang lebih kecil dan lebih aman.
+
+## Mengukur Kelembaman
+
+**Neraca inersia** membandingkan massa tanpa memanfaatkan gravitasi. Sebuah wadah yang dijepit pada bilah lentur berayun ke kiri dan kanan. Dengan beban tambahan, setiap ayunan berlangsung lebih lambat, karena beban yang lebih berat **lebih kuat menolak perubahan arah** geraknya.
+
+Mencatat waktu <InlineMath math="10" /> ayunan untuk beberapa beban menghasilkan grafik periode terhadap massa. Periode naik teratur seiring bertambahnya massa, yang menunjukkan langsung bahwa **massa lebih besar berarti kelembaman lebih besar**.
+
+Cara ini bahkan berlaku di stasiun luar angkasa, tempat benda melayang tetapi tetap menolak saat didorong. Astronaut yang memindahkan peti besar di sana tetap harus mendorong pelan dan menahannya kembali, karena massa peti tidak hilang walaupun beratnya terasa nol.

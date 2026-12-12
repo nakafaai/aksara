@@ -1,0 +1,83 @@
+export const metadata = {
+  title: "Inertia and the First Law of Motion",
+  description:
+    "See why bodies resist changes in motion, state the first law of motion, and explain seat belts, headrests and tanker compartments with inertia.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Force and Motion I",
+};
+
+## Resisting a Change in Motion
+
+Picture a loaded truck beside an empty bicycle on flat ground. Pushing the truck into motion takes far more effort, and stopping it once it rolls is just as hard. **Inertia** is this tendency of a body to keep its present state, whether that state is rest or steady motion in a straight line.
+
+The amount of inertia depends on **mass** alone. A <InlineMath math="2000\text{ kg}" /> truck resists a change in velocity a hundred times more strongly than a <InlineMath math="20\text{ kg}" /> bicycle, so the same push gives the truck a hundred times smaller change in speed. You feel inertia when you shake a sauce bottle too: the bottle stops suddenly, but the sauce inside keeps moving out.
+
+## The First Law of Motion
+
+Isaac Newton turned this idea into his **first law of motion**: a body stays at rest, or keeps moving at constant velocity, unless a **resultant force** acts on it. A resultant force is the single force that has the same effect as all the forces on the body together.
+
+> When the forces on a body balance, its velocity stays the same. Only an unbalanced force can speed it up, slow it down or turn it.
+
+A car cruising at <InlineMath math="25\text{ m s}^{-1}" /> on a straight road still needs its engine, because air drag and rolling friction push backwards. The driving force exactly balances them, so the **resultant force is zero** and the speed holds steady.
+
+The graph below follows a <InlineMath math="2\text{ kg}" /> cart that starts at <InlineMath math="2\text{ m s}^{-1}" />. Set the resultant force to zero first, then try positive and negative values.
+
+<MathVisual
+  title={<>Velocity of a Cart under a Steady Resultant Force</>}
+  description={
+    <>
+      A <InlineMath math="2\text{ kg}" /> cart starts at{" "}
+      <InlineMath math="2\text{ m s}^{-1}" /> while a steady resultant force{" "}
+      <InlineMath math="F" /> acts along its motion.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 6.5 }, y: { min: -4.5, max: 8.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "f", min: -2, max: 2, value: 0, step: 0.5, label: "f" },
+    ],
+    objects: [
+      { id: "start", kind: "function", appearance: "reference", formula: "2", domain: { min: 0, max: 6 } },
+      { id: "velocity", kind: "function", appearance: "primary", formula: "2 + f*x/2", domain: { min: 0, max: 6 } },
+      { id: "now", kind: "marker", x: "6", y: "2 + 3*f", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "acceleration", formula: "f/2" },
+      { key: "final", formula: "2 + 3*f" },
+    ],
+  }}
+  labels={{
+    f: <>Resultant force <InlineMath math="F" /> in N</>,
+    acceleration: <>Acceleration in <InlineMath math="\text{m s}^{-2}" /></>,
+    final: <>Velocity after <InlineMath math="6\text{ s}" /> in <InlineMath math="\text{m s}^{-1}" /></>,
+  }}
+/>
+
+With zero force the line stays flat at <InlineMath math="2\text{ m s}^{-1}" />, which is the **first law in action**. A force of <InlineMath math="2\text{ N}" /> raises the speed to <InlineMath math="8\text{ m s}^{-1}" /> after <InlineMath math="6\text{ s}" />, while a force of <InlineMath math="-2\text{ N}" /> stops the cart and then sends it backwards.
+
+## Inertia on the Road
+
+Many safety features exist because passengers and loads **keep moving** when a vehicle suddenly changes speed. Each case below starts with the same question: which part changes its motion first, and which part lags behind because of its inertia?
+
+### Sudden Braking
+
+When a bus brakes hard, the floor and seats slow down, but your body tends to **continue forward** at the old speed. A **seat belt** supplies the backward force that slows you together with the vehicle, instead of letting you strike the dashboard or the seat in front.
+
+### Rear Impact Headrests
+
+In a rear impact, the car is shoved forward. Your back moves with the seat, yet your head **tends to stay at rest** and snaps backwards relative to the body. A **headrest** pushes the head forward at the same moment, which protects the neck.
+
+### Divided Tanker Lorries
+
+A tanker lorry carries liquid with a lot of mass. When it brakes, the liquid **surges forward** and can push the lorry off course. Dividing the tank into **separate compartments** limits how far each part of the liquid can slide, so its inertia acts in smaller, safer amounts.
+
+## Measuring Inertia
+
+An **inertia balance** compares masses without using gravity. A platform clamped to a flexible strip swings from side to side, and loading it with more mass makes each swing slower because the heavier load **resists the change in direction** more strongly.
+
+Timing <InlineMath math="10" /> swings for different loads gives a graph of period against mass. The period rises steadily with mass, which shows directly that **more mass means more inertia**.
+
+The method even works on a space station, where objects float but still resist being pushed. An astronaut moving a large crate there must still push gently and then hold it back, because the mass of the crate does not vanish even though it seems weightless.

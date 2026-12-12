@@ -103,7 +103,7 @@ export const merdekaClass11PhysicsTopicNodes = [
             ...merdekaLearningOutcomes,
           },
           {
-            code: "Bab 3 Dinamika Gerak Partikel, A Hukum Newton dan C Momentum dan Impuls",
+            code: "Bab 3 Dinamika Gerak Partikel, A sampai C",
             ...physicsBookXI,
           },
         ],

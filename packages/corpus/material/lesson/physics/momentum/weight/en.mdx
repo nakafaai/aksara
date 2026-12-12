@@ -1,0 +1,80 @@
+export const metadata = {
+  title: "Weight and Normal Force",
+  description:
+    "Tell mass from weight, calculate weight on Earth and the Moon, pair forces with the third law, and explain why lift scales change their reading.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Force and Motion I",
+};
+
+## Mass Compared with Weight
+
+**Mass** measures how much matter a body contains and how strongly it resists acceleration. It is a scalar in kilograms and stays the same everywhere. **Weight** is the gravitational force that a planet exerts on the body, so it is a vector in newtons that always points towards the centre of the planet.
+
+<BlockMath math="W = mg" />
+
+The **gravitational field strength** <InlineMath math="g" /> is the weight per kilogram. Near the surface of Earth it is about <InlineMath math="9.8\text{ N kg}^{-1}" />, and many problems round it to <InlineMath math="10\text{ N kg}^{-1}" />.
+
+On the Moon <InlineMath math="g" /> is only about <InlineMath math="1.6\text{ N kg}^{-1}" />. A <InlineMath math="60\text{ kg}" /> student therefore has a much smaller weight there, while the **mass does not change** at all:
+
+<BlockMath math="W_{\text{Earth}} = 60 \times 10 = 600\text{ N}, \qquad W_{\text{Moon}} = 60 \times 1.6 = 96\text{ N}" />
+
+A beam balance still reads <InlineMath math="60\text{ kg}" /> on the Moon, because it compares masses that are pulled equally. A **spring balance** or bathroom scale measures force, so its reading drops to about one sixth. In the laboratory, a newton meter hung with a <InlineMath math="100\text{ g}" /> mass reads about <InlineMath math="1\text{ N}" />, a handy value to remember when you estimate weights.
+
+## Action and Reaction Pairs
+
+**Newton's third law** states that when body A exerts a force on body B, body B exerts an equal and opposite force on body A. The two forces always act on **different bodies**, so they never cancel each other.
+
+> Earth pulls you down with your weight, and you pull Earth up with the same force. That pair, not the floor push, is the third law partner of your weight.
+
+A rocket pushes exhaust gas backwards and the gas pushes the rocket forwards. A swimmer pushes water backwards and the water drives the swimmer ahead. In each case the forces have equal size, opposite direction and the **same type**.
+
+## The Normal Reaction
+
+When you stand on a floor, the floor pushes up on you with a **normal reaction** <InlineMath math="R" /> that acts at right angles to the surface. At rest, the resultant force on you is zero, so the normal reaction equals your weight in size. Even so, the two are not a third law pair, because both act on you.
+
+The normal reaction does not always equal the weight. On a **slope**, only part of the weight presses at right angles to the surface, so the normal reaction is smaller. If you press a book onto a table with your hand, the table pushes back with more than the weight of the book.
+
+## Scales in a Moving Lift
+
+A bathroom scale shows the normal reaction it supplies, not your true weight. In a lift, that reaction changes whenever the lift **accelerates**, because the scale must provide the resultant force as well as support.
+
+### Accelerating Upwards
+
+When the acceleration points up, the scale pushes harder than your weight and the reading **rises above** <InlineMath math="mg" />. This happens while the lift speeds up going up or slows down going down. Test both cases in the lab below.
+
+<LiftScaleLab
+  title={<>Apparent Weight on Scales Inside a Lift</>}
+  description={
+    <>
+      A <InlineMath math="60\text{ kg}" /> student stands on lift scales showing{" "}
+      <InlineMath math="720\text{ N}" /> where{" "}
+      <InlineMath math="g = 10\text{ m s}^{-2}" />.
+    </>
+  }
+  gravity={10}
+  labels={{
+    acceleration: <>Lift acceleration</>,
+    cases: {
+      downFaster: <>Down, speeding up</>,
+      downSlower: <>Down, slowing down</>,
+      upFaster: <>Up, speeding up</>,
+      upSlower: <>Up, slowing down</>,
+    },
+    motion: "Motion of the lift",
+    reading: <>Scale reading</>,
+    viewLabel: "A student standing on scales inside a lift",
+  }}
+  mass={60}
+  reading={720}
+/>
+
+A <InlineMath math="60\text{ kg}" /> student reading <InlineMath math="720\text{ N}" /> where <InlineMath math="g = 10\text{ m s}^{-2}" /> feels an upward resultant force of <InlineMath math="120\text{ N}" />, so the lift accelerates upwards at <InlineMath math="2.0\text{ m s}^{-2}" />.
+
+### Accelerating Downwards
+
+When the acceleration points down, the reading **falls below** the true weight:
+
+<BlockMath math="R = m(g - a) = 60 \times (10 - 2.0) = 480\text{ N}" />
+
+If the cable snapped and the lift fell freely with <InlineMath math="a = g" />, the scale would read zero. This is the **weightless feeling** of astronauts in orbit, who still have weight but fall together with their craft.

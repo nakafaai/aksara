@@ -1,0 +1,83 @@
+export const metadata = {
+  title: "Trägheit und erstes newtonsches Gesetz",
+  description:
+    "Sieh, warum Körper sich Bewegungsänderungen widersetzen, formuliere das Trägheitsprinzip und erkläre Gurte, Kopfstützen und Tankkammern.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Kraft und Bewegung I",
+};
+
+## Widerstand gegen Änderungen
+
+Stell dir einen voll beladenen Lastwagen neben einem leeren Fahrrad auf ebener Straße vor. Den Lastwagen in Bewegung zu bringen kostet viel mehr Kraft, und ihn wieder anzuhalten ist genauso mühsam. **Trägheit** ist die Neigung eines Körpers, seinen Zustand beizubehalten, also in Ruhe zu bleiben oder sich geradlinig mit konstanter Geschwindigkeit weiterzubewegen.
+
+Wie groß die Trägheit ist, hängt allein von der **Masse** ab. Ein Lastwagen mit <InlineMath math="2000\ \text{kg}" /> widersetzt sich einer Geschwindigkeitsänderung hundertmal stärker als ein Fahrrad mit <InlineMath math="20\ \text{kg}" />. Derselbe Schub ändert sein Tempo deshalb nur um ein Hundertstel. Trägheit spürst du auch beim Schütteln einer Soßenflasche: Die Flasche stoppt abrupt, die Soße bewegt sich weiter nach außen.
+
+## Das Trägheitsprinzip
+
+Isaac Newton fasste diese Idee im **ersten newtonschen Gesetz** zusammen: Ein Körper bleibt in Ruhe oder bewegt sich mit konstanter Geschwindigkeit weiter, solange keine **resultierende Kraft** auf ihn wirkt. Die resultierende Kraft ist die eine Kraft, die dieselbe Wirkung hat wie alle Kräfte auf den Körper zusammen.
+
+> Heben sich die Kräfte auf einen Körper auf, bleibt seine Geschwindigkeit gleich. Nur eine unausgeglichene Kraft kann ihn schneller, langsamer oder auf eine andere Bahn bringen.
+
+Ein Auto, das mit <InlineMath math="25\ \text{m/s}" /> geradeaus fährt, braucht trotzdem seinen Motor, denn Luftwiderstand und Rollreibung wirken nach hinten. Die Antriebskraft gleicht beide genau aus, die **resultierende Kraft ist null** und das Tempo bleibt konstant.
+
+Das Diagramm unten verfolgt einen <InlineMath math="2\ \text{kg}" />-Wagen, der mit <InlineMath math="2\ \text{m/s}" /> startet. Stell die resultierende Kraft zuerst auf null und probiere dann positive und negative Werte aus.
+
+<MathVisual
+  title={<>Geschwindigkeit eines Wagens bei konstanter Kraft</>}
+  description={
+    <>
+      Ein <InlineMath math="2\ \text{kg}" />-Wagen startet mit{" "}
+      <InlineMath math="2\ \text{m/s}" />, während eine konstante resultierende
+      Kraft <InlineMath math="F" /> längs seiner Bewegung wirkt.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 6.5 }, y: { min: -4.5, max: 8.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "f", min: -2, max: 2, value: 0, step: 0.5, label: "f" },
+    ],
+    objects: [
+      { id: "start", kind: "function", appearance: "reference", formula: "2", domain: { min: 0, max: 6 } },
+      { id: "velocity", kind: "function", appearance: "primary", formula: "2 + f*x/2", domain: { min: 0, max: 6 } },
+      { id: "now", kind: "marker", x: "6", y: "2 + 3*f", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "acceleration", formula: "f/2" },
+      { key: "final", formula: "2 + 3*f" },
+    ],
+  }}
+  labels={{
+    f: <>Resultierende Kraft <InlineMath math="F" /> in N</>,
+    acceleration: <>Beschleunigung in <InlineMath math="\text{m/s}^2" /></>,
+    final: <>Geschwindigkeit nach <InlineMath math="6\ \text{s}" /> in <InlineMath math="\text{m/s}" /></>,
+  }}
+/>
+
+Ohne Kraft bleibt die Linie flach bei <InlineMath math="2\ \text{m/s}" />, genau das verlangt das **Trägheitsprinzip**. Eine Kraft von <InlineMath math="2\ \text{N}" /> hebt das Tempo nach <InlineMath math="6\ \text{s}" /> auf <InlineMath math="8\ \text{m/s}" />, während <InlineMath math="-2\ \text{N}" /> den Wagen erst stoppt und dann rückwärts fahren lässt.
+
+## Trägheit im Straßenverkehr
+
+Viele Sicherheitseinrichtungen gibt es, weil Insassen und Ladung **in Bewegung bleiben**, wenn ein Fahrzeug plötzlich sein Tempo ändert. Jedes Beispiel unten beginnt mit derselben Frage: Welcher Teil ändert seine Bewegung zuerst, und welcher bleibt wegen seiner Trägheit zurück?
+
+### Plötzliches Bremsen
+
+Bremst ein Bus scharf, werden Boden und Sitze langsamer, doch dein Körper bewegt sich **mit dem alten Tempo weiter** nach vorn. Der **Sicherheitsgurt** liefert die Kraft nach hinten, die dich zusammen mit dem Fahrzeug abbremst, statt dich gegen das Armaturenbrett oder den Vordersitz prallen zu lassen.
+
+### Kopfstützen im Auto
+
+Bei einem Heckaufprall wird das Auto nach vorn gestoßen. Dein Rücken bewegt sich mit dem Sitz, aber dein Kopf **bleibt zunächst in Ruhe** und kippt relativ zum Körper nach hinten. Die **Kopfstütze** schiebt den Kopf im selben Moment mit nach vorn und schützt so den Nacken.
+
+### Tankwagen mit Kammern
+
+Ein Tankwagen transportiert Flüssigkeit mit großer Masse. Beim Bremsen **schwappt die Flüssigkeit nach vorn** und kann den Wagen aus der Spur drücken. Ein in **mehrere Kammern** geteilter Tank begrenzt, wie weit jeder Teil der Flüssigkeit rutschen kann, sodass ihre Trägheit in kleineren, sichereren Portionen wirkt.
+
+## Trägheit messen
+
+Eine **Trägheitswaage** vergleicht Massen, ohne die Schwerkraft zu nutzen. Eine Plattform an einer federnden Blattfeder schwingt hin und her. Mit zusätzlicher Last dauert jede Schwingung länger, weil die schwerere Last sich der **Richtungsänderung stärker widersetzt**.
+
+Misst du die Zeit für <InlineMath math="10" /> Schwingungen bei verschiedenen Lasten, erhältst du ein Diagramm der Periode gegen die Masse. Die Periode steigt gleichmäßig mit der Masse, was direkt zeigt: **Mehr Masse bedeutet mehr Trägheit**.
+
+Die Methode funktioniert sogar auf einer Raumstation, wo Gegenstände schweben und sich trotzdem dem Anschieben widersetzen. Eine Astronautin, die dort eine große Kiste verschiebt, muss sie sanft anstoßen und danach wieder abbremsen, denn die Masse der Kiste verschwindet nicht, auch wenn sie schwerelos wirkt.
