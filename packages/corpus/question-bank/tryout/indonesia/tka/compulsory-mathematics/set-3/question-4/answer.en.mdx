@@ -1,8 +1,22 @@
-The question asks for <InlineMath math="8^{x}-8^{-x}" />, not for <InlineMath math="x" /> itself. So you don't have to solve for <InlineMath math="x" /> directly. **Rewrite every base as <InlineMath math="2" />**, then work with algebraic identities. The condition <InlineMath math="x<0" /> settles a sign along the way.
+# Given
 
-# Rewrite with base two
+The real number <InlineMath math="x" /> satisfies **the condition <InlineMath math="x<0" />** and the equation below.
 
-Let <InlineMath math="a=2^{x}" /> and <InlineMath math="b=2^{-x}" />. Both are positive, and **their product is always <InlineMath math="1" />**, because <InlineMath math="ab=2^{x}\cdot2^{-x}=2^{0}=1" />. Now rewrite both terms on the left-hand side.
+<BlockMath math="4^{x+1}+2^{2-2x}=72" />
+
+# Asked
+
+The value of <InlineMath math="8^{x}-8^{-x}" />.
+
+# Solution
+
+> You never need to find <InlineMath math="x" />. A difference of cubes follows from the difference and the product of the two powers, as long as the given condition picks the sign.
+
+Every base in this question is a power of <InlineMath math="2" />. **Rewrite everything with base <InlineMath math="2" />**, then use algebraic identities, while the condition <InlineMath math="x<0" /> settles a sign along the way.
+
+## Rewrite with base two
+
+Let <InlineMath math="a=2^{x}" /> and <InlineMath math="b=2^{-x}" />. Both are positive, and **their product is always <InlineMath math="1" />**, because the exponents <InlineMath math="x" /> and <InlineMath math="-x" /> cancel, so <InlineMath math="ab=2^{0}" />. Now rewrite both terms on the left-hand side.
 
 <BlockMath math="\begin{aligned}
 4^{x+1}&=4\cdot4^{x}=4\left(2^{x}\right)^{2}=4a^{2} \\
@@ -10,7 +24,7 @@ Let <InlineMath math="a=2^{x}" /> and <InlineMath math="b=2^{-x}" />. Both are p
 4a^{2}+4b^{2}&=72\ \Rightarrow\ a^{2}+b^{2}=18
 \end{aligned}" />
 
-# The sign from x being negative
+## The sign from x being negative
 
 You can get the square of the difference from <InlineMath math="a^{2}+b^{2}" /> and <InlineMath math="ab" />.
 
@@ -53,24 +67,35 @@ Draw the left side as a function of <InlineMath math="x" />. **The graph is symm
   }}
 />
 
-There are two possibilities, and the condition <InlineMath math="x<0" /> picks one. If <InlineMath math="x" /> is negative, then <InlineMath math="a=2^{x}<1" /> and <InlineMath math="b=2^{-x}>1" />. So <InlineMath math="a<b" />, which means **<InlineMath math="a-b" /> has to be negative**: <InlineMath math="a-b=-4" />.
+There are two possibilities, and the condition <InlineMath math="x<0" /> picks one. If <InlineMath math="x" /> is negative, then <InlineMath math="a<1" /> and <InlineMath math="b>1" />. So <InlineMath math="a<b" />, which means **<InlineMath math="a-b" /> has to be negative**: <InlineMath math="a-b=-4" />.
 
-# The difference of cubes
+## The difference of cubes
 
-Since <InlineMath math="8^{x}=\left(2^{x}\right)^{3}=a^{3}" /> and <InlineMath math="8^{-x}=b^{3}" />, you're looking for <InlineMath math="a^{3}-b^{3}" />. Use the **difference of two cubes** formula.
+Because <InlineMath math="8=2^{3}" />, you get <InlineMath math="8^{x}=a^{3}" /> and <InlineMath math="8^{-x}=b^{3}" />. So you're looking for <InlineMath math="a^{3}-b^{3}" />. Use the **difference of two cubes** formula.
 
 <BlockMath math="\begin{aligned}
 a^{3}-b^{3}&=(a-b)\left(a^{2}+ab+b^{2}\right) \\
 &=(-4)(18+1)=-76
 \end{aligned}" />
 
-Check with the actual values: from <InlineMath math="a-b=-4" /> and <InlineMath math="ab=1" /> you get <InlineMath math="a=\sqrt5-2" /> and <InlineMath math="b=\sqrt5+2" />. Their product is <InlineMath math="5-4=1" />, and <InlineMath math="a^{2}+b^{2}=(9-4\sqrt5)+(9+4\sqrt5)=18" />. Everything fits.
+Check with the actual values. From <InlineMath math="a-b=-4" /> and <InlineMath math="ab=1" /> you get the values of <InlineMath math="a" /> and <InlineMath math="b" /> below.
 
-# Why the other options are wrong
+<BlockMath math="\begin{aligned}
+a&=\sqrt5-2 \\
+b&=\sqrt5+2 \\
+ab&=5-4=1 \\
+a^{2}+b^{2}&=\left(9-4\sqrt5\right)+\left(9+4\sqrt5\right)=18
+\end{aligned}" />
+
+**Their product and the sum of their squares both match the original equation**.
+
+## Traps with cubes and signs
 
 - <InlineMath math="-72" /> forgets the <InlineMath math="ab" /> term in the second factor, so it works out <InlineMath math="(-4)\cdot18" />.
 - <InlineMath math="-64" /> treats <InlineMath math="a^{3}-b^{3}" /> as <InlineMath math="(a-b)^{3}" />. **The cube of a difference isn't the difference of the cubes**.
 - <InlineMath math="-4" /> stops at <InlineMath math="2^{x}-2^{-x}" /> and never moves on to the cubes.
 - <InlineMath math="76" /> uses <InlineMath math="a-b=4" /> and ignores the condition <InlineMath math="x<0" />.
 
-So <InlineMath math="8^{x}-8^{-x}=-76" />.
+# Answer
+
+**The value of <InlineMath math="8^{x}-8^{-x}" /> is <InlineMath math="-76" />**, the difference <InlineMath math="-4" /> times the factor <InlineMath math="19" />.

@@ -1,8 +1,22 @@
-Gesucht ist <InlineMath math="8^{x}-8^{-x}" />, nicht <InlineMath math="x" /> selbst. Du musst <InlineMath math="x" /> also gar nicht direkt ausrechnen. **Schreib alle Basen als <InlineMath math="2" />** und arbeite dann mit algebraischen Identitäten. Die Bedingung <InlineMath math="x<0" /> entscheidet unterwegs über ein Vorzeichen.
+# Gegeben
 
-# Alles zur Basis zwei
+Die reelle Zahl <InlineMath math="x" /> erfüllt **die Bedingung <InlineMath math="x<0" />** und die folgende Gleichung.
 
-Setze <InlineMath math="a=2^{x}" /> und <InlineMath math="b=2^{-x}" />. Beide sind positiv, und **ihr Produkt ist immer <InlineMath math="1" />**, denn <InlineMath math="ab=2^{x}\cdot2^{-x}=2^{0}=1" />. Jetzt schreibst du beide Summanden links neu.
+<BlockMath math="4^{x+1}+2^{2-2x}=72" />
+
+# Gesucht
+
+Der Wert von <InlineMath math="8^{x}-8^{-x}" />.
+
+# Lösung
+
+> Du musst <InlineMath math="x" /> gar nicht finden. Eine Differenz von Kuben folgt aus Differenz und Produkt der beiden Potenzen, solange die gegebene Bedingung das Vorzeichen festlegt.
+
+Jede Basis in dieser Aufgabe ist eine Potenz von <InlineMath math="2" />. **Schreib alles zur Basis <InlineMath math="2" />** und arbeite dann mit algebraischen Identitäten, während die Bedingung <InlineMath math="x<0" /> unterwegs ein Vorzeichen festlegt.
+
+## Alles zur Basis zwei
+
+Setze <InlineMath math="a=2^{x}" /> und <InlineMath math="b=2^{-x}" />. Beide sind positiv, und **ihr Produkt ist immer <InlineMath math="1" />**, denn die Exponenten <InlineMath math="x" /> und <InlineMath math="-x" /> heben sich auf, also <InlineMath math="ab=2^{0}" />. Jetzt schreibst du beide Summanden links neu.
 
 <BlockMath math="\begin{aligned}
 4^{x+1}&=4\cdot4^{x}=4\left(2^{x}\right)^{2}=4a^{2} \\
@@ -10,7 +24,7 @@ Setze <InlineMath math="a=2^{x}" /> und <InlineMath math="b=2^{-x}" />. Beide si
 4a^{2}+4b^{2}&=72\ \Rightarrow\ a^{2}+b^{2}=18
 \end{aligned}" />
 
-# Das Vorzeichen aus x kleiner null
+## Das Vorzeichen aus x kleiner null
 
 Das Quadrat der Differenz bekommst du aus <InlineMath math="a^{2}+b^{2}" /> und <InlineMath math="ab" />.
 
@@ -53,24 +67,35 @@ Zeichne die linke Seite als Funktion von <InlineMath math="x" />. **Der Graph is
   }}
 />
 
-Es gibt zwei Möglichkeiten, und die Bedingung <InlineMath math="x<0" /> wählt eine aus. Ist <InlineMath math="x" /> negativ, dann ist <InlineMath math="a=2^{x}<1" /> und <InlineMath math="b=2^{-x}>1" />. Also gilt <InlineMath math="a<b" />, und damit **muss <InlineMath math="a-b" /> negativ sein**: <InlineMath math="a-b=-4" />.
+Es gibt zwei Möglichkeiten, und die Bedingung <InlineMath math="x<0" /> wählt eine aus. Ist <InlineMath math="x" /> negativ, dann ist <InlineMath math="a<1" /> und <InlineMath math="b>1" />. Also gilt <InlineMath math="a<b" />, und damit **muss <InlineMath math="a-b" /> negativ sein**: <InlineMath math="a-b=-4" />.
 
-# Die Differenz der Kuben
+## Die Differenz der Kuben
 
-Wegen <InlineMath math="8^{x}=\left(2^{x}\right)^{3}=a^{3}" /> und <InlineMath math="8^{-x}=b^{3}" /> suchst du <InlineMath math="a^{3}-b^{3}" />. Nimm die Formel für die **Differenz zweier Kuben**.
+Wegen <InlineMath math="8=2^{3}" /> gilt <InlineMath math="8^{x}=a^{3}" /> und <InlineMath math="8^{-x}=b^{3}" />. Du suchst also <InlineMath math="a^{3}-b^{3}" />. Nimm die Formel für die **Differenz zweier Kuben**.
 
 <BlockMath math="\begin{aligned}
 a^{3}-b^{3}&=(a-b)\left(a^{2}+ab+b^{2}\right) \\
 &=(-4)(18+1)=-76
 \end{aligned}" />
 
-Kontrolle mit den echten Werten: Aus <InlineMath math="a-b=-4" /> und <InlineMath math="ab=1" /> folgt <InlineMath math="a=\sqrt5-2" /> und <InlineMath math="b=\sqrt5+2" />. Ihr Produkt ist <InlineMath math="5-4=1" />, und <InlineMath math="a^{2}+b^{2}=(9-4\sqrt5)+(9+4\sqrt5)=18" />. Alles passt.
+Kontrolle mit den echten Werten: Aus <InlineMath math="a-b=-4" /> und <InlineMath math="ab=1" /> folgen die Werte von <InlineMath math="a" /> und <InlineMath math="b" /> unten.
 
-# Warum die anderen Antworten falsch sind
+<BlockMath math="\begin{aligned}
+a&=\sqrt5-2 \\
+b&=\sqrt5+2 \\
+ab&=5-4=1 \\
+a^{2}+b^{2}&=\left(9-4\sqrt5\right)+\left(9+4\sqrt5\right)=18
+\end{aligned}" />
+
+**Produkt und Quadratsumme passen beide zur Ausgangsgleichung**.
+
+## Fallen bei Kuben und Vorzeichen
 
 - <InlineMath math="-72" /> vergisst den Summanden <InlineMath math="ab" /> im zweiten Faktor und rechnet <InlineMath math="(-4)\cdot18" />.
 - <InlineMath math="-64" /> hält <InlineMath math="a^{3}-b^{3}" /> für <InlineMath math="(a-b)^{3}" />. **Der Kubus einer Differenz ist nicht die Differenz der Kuben**.
 - <InlineMath math="-4" /> bleibt bei <InlineMath math="2^{x}-2^{-x}" /> stehen und geht nicht mehr zu den Kuben weiter.
 - <InlineMath math="76" /> nimmt <InlineMath math="a-b=4" /> und übersieht die Bedingung <InlineMath math="x<0" />.
 
-Also ist <InlineMath math="8^{x}-8^{-x}=-76" />.
+# Antwort
+
+**Der Wert von <InlineMath math="8^{x}-8^{-x}" /> ist <InlineMath math="-76" />**, also die Differenz <InlineMath math="-4" /> mal den Faktor <InlineMath math="19" />.

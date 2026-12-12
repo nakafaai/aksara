@@ -1,33 +1,49 @@
-The question asks how many tickets are in Fajar's order. Say the order has <InlineMath math="e" /> early-bird tickets and <InlineMath math="r" /> regular tickets. The phrase **it contains both kinds of ticket** means <InlineMath math="e\ge1" /> and <InlineMath math="r\ge1" />, and the order limit gives <InlineMath math="e+r\le9" />.
+# Given
 
-# The payment equation
+*Early bird* tickets cost <InlineMath math="\text{Rp}90{,}000" /> and regular tickets cost <InlineMath math="\text{Rp}150{,}000" />. Each complete group of <InlineMath math="5" /> tickets in one order gets a <InlineMath math="\text{Rp}90{,}000" /> discount, each order has a <InlineMath math="\text{Rp}25{,}000" /> service fee, and one order holds at most <InlineMath math="9" /> tickets.
 
-Let <InlineMath math="g" /> be the number of group discounts. Fajar pays the ticket prices minus the discounts, plus one service fee. To keep the numbers small, write every amount in thousands of rupiah.
+One order by Fajar contains *early bird* tickets **and** regular tickets, and Fajar pays <InlineMath math="\text{Rp}745{,}000" /> for it, including the discount and the service fee.
+
+# Asked
+
+The number of tickets in Fajar's order.
+
+# Solution
+
+> When the number of discounts depends on the number of tickets, split the problem by discount case and drop any case whose result breaks its own condition.
+
+Fajar's payment depends on three unknown numbers, the *early bird* tickets, the regular tickets, and the discounts. **The number of discounts is itself set by the number of tickets**, so check each possible discount count one at a time.
+
+Say the order has <InlineMath math="e" /> early-bird tickets and <InlineMath math="r" /> regular tickets. The phrase **it contains both kinds of ticket** means <InlineMath math="e\ge1" /> and <InlineMath math="r\ge1" />, and the order limit gives <InlineMath math="e+r\le9" />.
+
+## The payment equation
+
+Let <InlineMath math="g" /> be the number of group discounts. Fajar pays the ticket prices minus the discounts, plus one service fee. In rupiah, the equation reads as follows.
 
 <BlockMath math="\begin{aligned}
-90e+150r-90g+25&=745 \\
-90e+150r-90g&=720
+90{,}000e+150{,}000r-90{,}000g+25{,}000&=745{,}000 \\
+90{,}000e+150{,}000r-90{,}000g&=720{,}000
 \end{aligned}" />
 
 Since <InlineMath math="e+r\le9" />, **this order gets at most one discount**. So <InlineMath math="g=0" /> when <InlineMath math="e+r\le4" />, and <InlineMath math="g=1" /> when <InlineMath math="5\le e+r\le9" />. You have to check both cases.
 
-# The case without a discount
+## The case without a discount
 
-If <InlineMath math="g=0" />, divide both sides by <InlineMath math="30" />.
+If <InlineMath math="g=0" />, divide both sides by <InlineMath math="30{,}000" />.
 
 <BlockMath math="\begin{aligned}
-90e+150r&=720 \\
+90{,}000e+150{,}000r&=720{,}000 \\
 3e+5r&=24
 \end{aligned}" />
 
 With <InlineMath math="e,r\ge1" />, the only whole-number pair is <InlineMath math="e=3" /> and <InlineMath math="r=3" />, which makes <InlineMath math="6" /> tickets. But this case needs at most <InlineMath math="4" /> tickets. **The case contradicts itself**, so you drop it.
 
-# The case with one discount
+## The case with one discount
 
-If <InlineMath math="g=1" />, move the discount to the right-hand side and divide by <InlineMath math="30" />.
+If <InlineMath math="g=1" />, move the discount to the right-hand side and divide by <InlineMath math="30{,}000" />.
 
 <BlockMath math="\begin{aligned}
-90e+150r&=810 \\
+90{,}000e+150{,}000r&=810{,}000 \\
 3e+5r&=27 \\
 3e&=27-5r
 \end{aligned}" />
@@ -86,11 +102,13 @@ Check by working out the payment again:
 
 <BlockMath math="4\cdot90{,}000+3\cdot150{,}000-90{,}000+25{,}000=360{,}000+450{,}000-65{,}000=745{,}000" />
 
-# Why the other options are wrong
+## Traps with the discount and the ticket types
 
 - <InlineMath math="3" /> is only the number of regular tickets, without the early-bird ones.
 - <InlineMath math="4" /> is only the number of early-bird tickets, without the regular ones.
 - <InlineMath math="6" /> comes from forgetting the group discount. An order of <InlineMath math="6" /> tickets **does qualify for one discount**, so the pair <InlineMath math="(3,3)" /> actually pays <InlineMath math="\text{Rp}655{,}000" />.
 - <InlineMath math="9" /> comes from <InlineMath math="9" /> early-bird tickets only. The amount matches, but that order has no regular ticket, while the question says both kinds are in it.
 
-So Fajar's order contains <InlineMath math="7" /> tickets.
+# Answer
+
+**Fajar's order contains <InlineMath math="7" /> tickets**, that is <InlineMath math="4" /> *early bird* tickets and <InlineMath math="3" /> regular tickets with one group discount.
