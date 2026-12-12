@@ -1,35 +1,29 @@
-# The two object positions worked separately
+# Given
 
-Use the lens formula <InlineMath math="\dfrac1f=\dfrac1u+\dfrac1v" /> with the real-is-positive convention for each position, then compare the nature and the magnification. **The object crosses the focal point**, so the nature of the image must change.
+An object stands <InlineMath math="10\text{ cm}" /> in front of a **convex lens of focal length <InlineMath math="15\text{ cm}" />**. It is then moved away from the lens until it is <InlineMath math="20\text{ cm}" /> away, so it **crosses the focal point**.
 
-Drag the object in the lab from <InlineMath math="10\text{ cm}" /> to <InlineMath math="20\text{ cm}" />. Watch the image jump to the other side of the lens as the object crosses the focal point.
+# Asked
 
-<ConvexLensLab
-  title={<>Moving the object past the focal point</>}
-  description={<>An object in front of a convex lens of focal length <InlineMath math="15\text{ cm}" />.</>}
-  labels={{
-    distance: <>Object distance <InlineMath math="u" /></>,
-    distanceName: "Object distance",
-    image: <>Image distance</>,
-    magnification: <>Magnification</>,
-    nature: <>Image</>,
-    noImage: <>No image</>,
-    presets: "Object positions",
-    real: <>Real, inverted</>,
-    viewLabel: "A convex lens on an optical bench",
-    virtual: <>Virtual, upright</>,
-  }}
-  focal={15}
-  object={10}
-  presets={[10, 20]}
-/>
+How the nature and the magnification of the image change between the two positions.
+
+# Solution
+
+Hold a magnifying glass close to a page and the words look upright and bigger. Pull the glass farther back and at some point the picture **flips upside down**. That flip happens as the page passes the focal point of the lens.
+
+> An object inside the focal length of a convex lens gives a virtual, upright image on the same side. An object beyond the focal point gives a real, inverted image on the far side, so work out each position on its own.
+
+## Object inside the focal length
+
+Use the lens formula with real distances positive and virtual distances negative. Put in <InlineMath math="u=10\text{ cm}" /> and <InlineMath math="f=15\text{ cm}" />.
 
 <BlockMath math="\begin{aligned}
-u=10:\ \frac1v&=\frac1{15}-\frac1{10}=-\frac1{30}\ \Rightarrow\ v=-30\text{ cm},\ m=\frac{30}{10}=3\\
-u=20:\ \frac1v&=\frac1{15}-\frac1{20}=\frac1{60}\ \Rightarrow\ v=+60\text{ cm},\ m=\frac{60}{20}=3
+\frac1f &= \frac1u+\frac1v\\
+\frac1v &= \frac1{15}-\frac1{10} = -\frac1{30}\\
+v &= -30\text{ cm}\\
+m &= \frac{30}{10} = 3
 \end{aligned}" />
 
-Ray diagrams show the same change. With the object inside the focal length, the rays spread out after the lens, and only their backward extensions meet, on the object's side.
+The ray diagram below shows this first position. Look at where the two rays meet once they leave the lens.
 
 <MathVisual
   title={<>Object <InlineMath math="10\text{ cm}" /> from the lens</>}
@@ -66,7 +60,19 @@ Ray diagrams show the same change. With the object inside the focal length, the 
   }}
 />
 
-Move the object past the focal point and the rays really cross on the far side of the lens, upside down.
+The rays spread out after the lens, so **only their backward extensions meet**, <InlineMath math="30\text{ cm}" /> in front of the lens. The image is virtual, upright and three times as tall.
+
+## Object beyond the focal point
+
+Repeat the calculation with <InlineMath math="u=20\text{ cm}" />.
+
+<BlockMath math="\begin{aligned}
+\frac1v &= \frac1{15}-\frac1{20} = \frac1{60}\\
+v &= +60\text{ cm}\\
+m &= \frac{60}{20} = 3
+\end{aligned}" />
+
+The second ray diagram shows the object past the focal point. Look at which side of the lens the rays now cross.
 
 <MathVisual
   title={<>Object <InlineMath math="20\text{ cm}" /> from the lens</>}
@@ -101,10 +107,40 @@ Move the object past the focal point and the rays really cross on the far side o
   }}
 />
 
-At the first position the image is virtual and upright, at the second it is real and inverted on the far side. The magnification happens to be equal, because both object distances are the same <InlineMath math="5\text{ cm}" /> from the focal point. So the image changes from virtual and upright to real and inverted, and its magnification stays at <InlineMath math="3" /> times.
+The rays **really cross on the far side**, <InlineMath math="60\text{ cm}" /> from the lens, so the image is real and inverted. Its magnification is again three.
 
-# Why the other options are wrong
+## Both positions in the lab
 
-- <InlineMath math="1.5" /> times assumes the magnification falls in proportion to the object distance, but **magnification comes from <InlineMath math="v/u" />** at the new position.
-- The image does not stay virtual, because at <InlineMath math="20\text{ cm}" /> the object is beyond the focal length.
-- <InlineMath math="6" /> times divides the new image distance by the old object distance, <InlineMath math="60/10" />.
+Drag the object in the lab from <InlineMath math="10\text{ cm}" /> to <InlineMath math="20\text{ cm}" /> and watch the image jump to the other side of the lens.
+
+<ConvexLensLab
+  title={<>Moving the object past the focal point</>}
+  description={<>An object in front of a convex lens of focal length <InlineMath math="15\text{ cm}" />.</>}
+  labels={{
+    distance: <>Object distance <InlineMath math="u" /></>,
+    distanceName: "Object distance",
+    image: <>Image distance</>,
+    magnification: <>Magnification</>,
+    nature: <>Image</>,
+    noImage: <>No image</>,
+    presets: "Object positions",
+    real: <>Real, inverted</>,
+    viewLabel: "A convex lens on an optical bench",
+    virtual: <>Virtual, upright</>,
+  }}
+  focal={15}
+  object={10}
+  presets={[10, 20]}
+/>
+
+The magnification is the same at both positions because each object sits <InlineMath math="5\text{ cm}" /> from the focal point. **The nature changes but the size does not**, so check it with the formula instead of guessing.
+
+## Choices that guess the magnification
+
+- A fall to <InlineMath math="1.5" /> times divides the old image distance of <InlineMath math="30\text{ cm}" /> by the new object distance, but **each magnification needs its own <InlineMath math="v" /> and <InlineMath math="u" />**.
+- An image that stays virtual ignores that at <InlineMath math="20\text{ cm}" /> the object lies beyond the focal point.
+- A rise to <InlineMath math="6" /> times divides the new image distance of <InlineMath math="60\text{ cm}" /> by the old object distance of <InlineMath math="10\text{ cm}" />.
+
+# Answer
+
+The image changes **from virtual and upright to real and inverted, while its magnification stays at three times**.

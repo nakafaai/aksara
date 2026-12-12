@@ -1,27 +1,36 @@
-# Die Bildlage vom Boden aus gemessen
+# Gegeben
 
-Die scheinbare Tiefe wird von der obersten Oberfläche aus gemessen, doch diese Oberfläche steigt, wenn Öl hinzukommt. **Rechne die scheinbare Tiefe deshalb in die Höhe des Bildes über dem Boden um**, vorher und nachher.
+Eine Münze liegt am Boden von <InlineMath math="12\text{ cm}" /> tiefem Wasser und wird senkrecht von oben betrachtet. Dann wird eine **Ölschicht von <InlineMath math="6{,}0\text{ cm}" /> Dicke** auf das Wasser gegossen. Die Brechzahl von Wasser ist <InlineMath math="\tfrac43" />, die von Öl <InlineMath math="1{,}5" />. Die Verschiebung des Bildes wird **vom Gefäßboden aus gemessen**.
 
-Wechsle im Labor die obere Schicht. Jede Schicht trägt ihre eigene scheinbare Tiefe bei, ihre Dicke geteilt durch ihre Brechzahl, und das Bild steigt um den Unterschied.
+# Gesucht
 
-<ApparentDepthLab
-  title={<>Die Münze durch Öl und Wasser gesehen</>}
-  description={<><InlineMath math="6{,}0\text{ cm}" /> Öl auf <InlineMath math="12\text{ cm}" /> Wasser über einer Münze.</>}
-  labels={{
-    apparent: <>Scheinbare Tiefe</>,
-    image: <>Bild über dem Boden</>,
-    liquids: { alcohol: <>Alkohol</>, glycerine: <>Glycerin</>, oil: <>Öl</>, water: <>Wasser</> },
-    real: <>Wirkliche Tiefe</>,
-    top: "Obere Schicht",
-    viewLabel: "Eine Münze durch Flüssigkeitsschichten gesehen",
-  }}
-  layers={[
-    { index: 1.5, liquid: "oil", thickness: 6 },
-    { index: 4 / 3, liquid: "water", thickness: 12 },
-  ]}
-/>
+Wie weit und in welche Richtung sich das Bild der Münze verschiebt, nachdem das Öl eingefüllt ist.
 
-Zeichne beide Zustände und miss jede Höhe vom Boden aus, wo die Münze liegen bleibt. Dann ist die Verschiebung des Bildes eine Differenz zweier Höhen, nicht zweier scheinbarer Tiefen.
+# Lösung
+
+Stell dir eine Münze am Grund eines flachen Teichs vor, die beim senkrechten Hinsehen nach oben gehoben wirkt. Gieß eine klare Schicht darüber, und die Münze scheint tiefer unter der neuen Oberfläche zu liegen, doch die Oberfläche selbst ist höher gestiegen. Um zu sehen, ob das Bild steigt oder sinkt, **miss alles vom Boden aus**, denn der bewegt sich nie.
+
+> Die scheinbare Tiefe zählt von der obersten Oberfläche nach unten, und jede Schicht trägt ihre Dicke geteilt durch ihre Brechzahl bei. Steigt die oberste Oberfläche, rechne jede scheinbare Tiefe in eine Höhe über dem Boden um, bevor du vergleichst.
+
+## Bildhöhe vor dem Öl
+
+Die Münze wird nur durch Wasser gesehen, also ist ihre scheinbare Tiefe die echte Tiefe geteilt durch die Brechzahl. Zieh sie von der Wassertiefe ab, dann erhältst du **die Höhe des Bildes über dem Boden**.
+
+<BlockMath math="\begin{aligned}
+d_1 &= \frac{12}{4/3} = 9{,}0\text{ cm}\\
+h_1 &= 12-9{,}0 = 3{,}0\text{ cm}
+\end{aligned}" />
+
+## Bildhöhe nach dem Öl
+
+Jetzt liegt die oberste Oberfläche <InlineMath math="18\text{ cm}" /> über dem Boden, und **beide Schichten tragen ihre scheinbare Tiefe bei**.
+
+<BlockMath math="\begin{aligned}
+d_2 &= \frac{6{,}0}{1{,}5}+\frac{12}{4/3} = 4{,}0+9{,}0 = 13\text{ cm}\\
+h_2 &= 18-13 = 5{,}0\text{ cm}
+\end{aligned}" />
+
+Die Zeichnung unten zeigt beide Zustände, jede Höhe vom Boden aus gemessen. Vergleiche, wo das Bild jeweils liegt.
 
 <MathVisual
   title={<>Das Bild der Münze vor und nach dem Öl</>}
@@ -66,15 +75,42 @@ Zeichne beide Zustände und miss jede Höhe vom Boden aus, wo die Münze liegen 
   }}
 />
 
+Die scheinbare Tiefe wächst von <InlineMath math="9{,}0" /> auf <InlineMath math="13\text{ cm}" />, doch die oberste Oberfläche steigt um <InlineMath math="6{,}0\text{ cm}" />, **also um mehr als dieses Wachstum**. Das Bild steigt deshalb von <InlineMath math="3{,}0" /> auf <InlineMath math="5{,}0\text{ cm}" /> über dem Boden.
+
+## Größe der Verschiebung
+
+Wechsle im Labor die obere Schicht und beobachte die Höhe des Bildes über dem Boden.
+
+<ApparentDepthLab
+  title={<>Die Münze durch Öl und Wasser gesehen</>}
+  description={<><InlineMath math="6{,}0\text{ cm}" /> Öl auf <InlineMath math="12\text{ cm}" /> Wasser über einer Münze.</>}
+  labels={{
+    apparent: <>Scheinbare Tiefe</>,
+    image: <>Bild über dem Boden</>,
+    liquids: { alcohol: <>Alkohol</>, glycerine: <>Glycerin</>, oil: <>Öl</>, water: <>Wasser</> },
+    real: <>Wirkliche Tiefe</>,
+    top: "Obere Schicht",
+    viewLabel: "Eine Münze durch Flüssigkeitsschichten gesehen",
+  }}
+  layers={[
+    { index: 1.5, liquid: "oil", thickness: 6 },
+    { index: 4 / 3, liquid: "water", thickness: 12 },
+  ]}
+/>
+
+Die Ölschicht selbst bestimmt die Verschiebung, denn sie hebt die Oberfläche um ihre volle Dicke, fügt aber nur ihre scheinbare Dicke hinzu. **Das Bild steigt um diesen Unterschied**, passend zu den beiden Höhen.
+
 <BlockMath math="\begin{aligned}
-\text{vorher: }&d=\frac{12}{4/3}=9{,}0\text{ cm},\ h=12-9{,}0=3{,}0\text{ cm}\\
-\text{nachher: }&d=\frac{6{,}0}{1{,}5}+\frac{12}{4/3}=13\text{ cm},\ h=18-13=5{,}0\text{ cm}
+h_2-h_1 &= 5{,}0-3{,}0 = 2{,}0\text{ cm}\\
+t\left(1-\frac1n\right) &= 6{,}0\left(1-\frac1{1{,}5}\right) = 2{,}0\text{ cm}
 \end{aligned}" />
 
-Die scheinbare Tiefe wächst zwar von <InlineMath math="9{,}0" /> auf <InlineMath math="13\text{ cm}" />, aber die oberste Oberfläche steigt um <InlineMath math="6{,}0\text{ cm}" />, also um mehr. Das Bild der Münze steigt also um <InlineMath math="2{,}0\text{ cm}" /> über den Gefäßboden.
+## Antworten mit der falschen Bezugsfläche
 
-# Warum die anderen Antworten falsch sind
+- Steigen um <InlineMath math="4{,}0\text{ cm}" /> nimmt die scheinbare Dicke der Ölschicht als Verschiebung, doch die Oberfläche steigt zusätzlich um die echte Dicke.
+- Sinken um <InlineMath math="4{,}0\text{ cm}" /> liest das Wachsen der scheinbaren Tiefe als Absinken, doch **die Bezugsfläche steigt mit**.
+- Sinken um <InlineMath math="2{,}0\text{ cm}" /> hat den richtigen Betrag, nimmt aber an, die zusätzliche Schicht drücke das Bild nach unten, obwohl es tatsächlich steigt.
 
-- Steigen um <InlineMath math="4{,}0\text{ cm}" /> nimmt an, das Bild rücke um die scheinbare Dicke der Ölschicht, <InlineMath math="6{,}0/1{,}5" />.
-- Sinken um <InlineMath math="4{,}0\text{ cm}" /> liest das Wachsen der scheinbaren Tiefe von <InlineMath math="9" /> auf <InlineMath math="13\text{ cm}" /> als Absinken, doch **die Bezugsfläche steigt mit**.
-- Sinken um <InlineMath math="2{,}0\text{ cm}" /> hat den richtigen Betrag mit der falschen Richtung.
+# Antwort
+
+Nach dem Einfüllen des Öls **steigt das Bild der Münze um <InlineMath math="2{,}0\text{ cm}" />**, von <InlineMath math="3{,}0" /> auf <InlineMath math="5{,}0\text{ cm}" /> über dem Gefäßboden.
