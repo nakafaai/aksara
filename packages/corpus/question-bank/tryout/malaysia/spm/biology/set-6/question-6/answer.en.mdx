@@ -1,8 +1,20 @@
-# Double the choices for every pair, then multiply the two parents
+# Given
 
-Each pair can line up two ways, independently of the others, so <InlineMath math="n" /> pairs give <InlineMath math="2^n" /> kinds of gamete. Any gamete from one parent can meet any gamete from the other, so the **two numbers multiply**.
+An animal has <InlineMath math="2n=8" />, so its cells hold four pairs of homologous chromosomes. **In meiosis each pair lines up and separates independently** of the other pairs, and crossing over is ignored unless a statement mentions it.
 
-<BlockMath math="2^4=16,\qquad 16\times16=256,\qquad 2^{23}=8\,388\,608" />
+# Asked
+
+Which of the four statements about the variety of gametes and offspring are correct.
+
+# Solution
+
+Picture getting dressed with four drawers, each holding one red and one blue item. Every drawer doubles the number of outfits, so four drawers give **two times two times two times two** outfits. When two people each pick an outfit, every outfit of one can pair with every outfit of the other.
+
+> Independent assortment of homologous chromosomes in meiosis I gives <InlineMath math="2^{n}" /> kinds of gamete for <InlineMath math="n" /> pairs, and crossing over in prophase I adds even more variation.
+
+## Counting gametes from one animal
+
+The bar chart below shows how the kinds of gamete grow as each pair of chromosomes is added.
 
 <Chart
   title={<>Kinds of Gamete for Each Number of Chromosome Pairs</>}
@@ -15,15 +27,29 @@ Each pair can line up two ways, independently of the others, so <InlineMath math
   description={<>Each extra pair doubles the kinds of gamete: <InlineMath math="2" />, <InlineMath math="4" />, <InlineMath math="8" /> and <InlineMath math="16" /> for one to four pairs.</>}
 />
 
-- I: four pairs give <InlineMath math="2^4=16" /> kinds of gamete. Statement I is correct.
-- II: each of <InlineMath math="16" /> eggs can meet each of <InlineMath math="16" /> sperm, so there are <InlineMath math="16\times16=256" /> combinations, not <InlineMath math="16+16=32" />. Statement II is wrong.
-- III: <InlineMath math="2^{23}" /> is about <InlineMath math="8.4" /> million. Statement III is correct.
-- IV: crossing over swaps pieces between homologous chromosomes, making new combinations of alleles on each chromosome, so the true number of gametes is far larger. Statement IV is correct.
+Each extra pair doubles the count, so four pairs give **<InlineMath math="2^{4}=16" /> kinds of gamete**.
 
-So statements I, III and IV are correct.
+## Scaling up to offspring and to humans
 
-# Why the other options are wrong
+Any egg can meet any sperm, so the working below multiplies the gametes of two parents, then applies the same doubling to <InlineMath math="23" /> human pairs.
 
-- I, II and III only adds the two parents' gametes in II, **although combinations multiply**, and rejects IV.
-- II and IV only rejects I and III, **the doubling with each pair**.
-- I, II, III and IV accepts <InlineMath math="32" />, **which adds where it should multiply**.
+<BlockMath math="\begin{aligned} 16\times16 &= 256 \\ 2^{23} &= 8\,388\,608 \end{aligned}" />
+
+Two parents give **<InlineMath math="256" /> combinations**, and a human can make more than eight million kinds of gamete.
+
+## Judging each statement
+
+- Statement I is correct, because four pairs that separate independently give **<InlineMath math="16" /> kinds of gamete**.
+- Statement II is wrong, because each of <InlineMath math="16" /> eggs can meet each of <InlineMath math="16" /> sperm, giving **<InlineMath math="256" /> combinations**, not <InlineMath math="16+16=32" />.
+- Statement III is correct, because <InlineMath math="2^{23}" /> is **about <InlineMath math="8.4" /> million**, which is more than eight million.
+- Statement IV is correct, because crossing over swaps segments between homologous chromosomes and makes **new combinations of alleles** on each chromosome.
+
+## Slips with independent assortment
+
+- I, II and III only accepts <InlineMath math="32" /> in statement II, which **adds where it should multiply**, and rejects crossing over.
+- II and IV only rejects statements I and III, which **double the count with every pair**.
+- I, II, III and IV accepts statement II, although **the gametes of two parents multiply** and give <InlineMath math="256" />.
+
+# Answer
+
+**Statements I, III and IV are correct**, because two parents give <InlineMath math="256" /> combinations of chromosomes, not <InlineMath math="32" />.
