@@ -11,7 +11,7 @@ const lesson: LessonModule = {
     de: "gravitation",
     ms: "kegravitian",
   },
-  sections: ["universal-gravitation", "kepler-laws", "satellites"],
+  sections: ["newton-gravitation", "kepler-laws", "satellites"],
   slug: "gravitation",
   translations: {
     en: {
