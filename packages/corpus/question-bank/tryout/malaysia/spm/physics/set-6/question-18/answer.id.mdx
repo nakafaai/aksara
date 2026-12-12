@@ -1,27 +1,66 @@
-# Tiap cermin membentuk satu bayangan, dan dua bayangan dari bayangan berimpit di sudut
+# Diketahui
 
-Cermin pertama membentuk bayangan <InlineMath math="60" /> cm dari lampu dan cermin kedua bayangan <InlineMath math="80" /> cm darinya. Tiap bayangan ini juga dipantulkan di cermin lainnya, dan untuk cermin bersudut siku keduanya jatuh di **titik yang sama**, jadi ada <InlineMath math="360^\circ \div 90^\circ - 1 = 3" /> bayangan.
+Dua cermin datar berdiri di atas meja dan bertemu di sepanjang sisi tegak **dengan sudut <InlineMath math="90^\circ" /> satu sama lain**. Sebuah lampu kecil berdiri di antara keduanya, <InlineMath math="30\text{ cm}" /> dari cermin pertama dan <InlineMath math="40\text{ cm}" /> dari cermin kedua. **Lampu digeser <InlineMath math="10\text{ cm}" /> lurus ke arah cermin pertama**, dan sebuah mata diletakkan di tempat lampu semula berdiri.
+
+# Ditanyakan
+
+Jarak dari lampu di posisi barunya ke bayangan terjauhnya, dan panjang lintasan cahaya yang meninggalkan lampu, dipantulkan sekali oleh tiap cermin, lalu sampai ke mata.
+
+# Penyelesaian
+
+Berdirilah di sudut kamar pas yang punya dua cermin bersudut siku dan kamu akan melihat dirimu tiga kali, dengan bayangan di sudut tampak paling jauh. **Bayangan sudut itu adalah pantulan dari pantulan**.
+
+> Bayangan di cermin datar berada sejauh di belakang cermin seperti jarak benda di depannya. Cahaya yang dipantulkan kedua cermin merambat seolah-olah lurus dari bayangan sudut, jadi panjang lintasannya sama dengan jarak lurus dari bayangan itu ke mata.
+
+## Tiga bayangan setelah lampu digeser
+
+Setelah digeser, lampu berjarak <InlineMath math="20\text{ cm}" /> dari cermin pertama dan tetap <InlineMath math="40\text{ cm}" /> dari cermin kedua. Taruh sudut di titik asal dengan satu cermin di sepanjang tiap sumbu, sehingga **tiap cermin membalik satu koordinat**.
+
+<BlockMath math="\begin{aligned}
+\text{lampu} &= (20,\ 40)\text{ cm}\\
+\text{bayangan di cermin pertama} &= (-20,\ 40)\text{ cm}\\
+\text{bayangan di cermin kedua} &= (20,\ -40)\text{ cm}\\
+\text{bayangan sudut} &= (-20,\ -40)\text{ cm}
+\end{aligned}" />
+
+Diagram alir di bawah membangun bayangan-bayangan ini untuk posisi baru. Lihat bagaimana tiap bayangan tunggal dipantulkan lagi menjadi satu bayangan sudut bersama.
 
 <Mermaid
   title={<>Bayangan dari Bayangan</>}
   description={<>Tiap cermin membentuk satu bayangan. Tiap bayangan itu lalu dipantulkan di cermin lainnya, dan untuk cermin bersudut siku keduanya jatuh di titik yang sama, yaitu bayangan sudut.</>}
   chart={`
     flowchart LR
-      N0["Cermin 1: bayangan 30 cm di belakang, 60 cm dari lampu"] --> N2["Tiap bayangan dipantulkan di cermin lain: satu bayangan bersama"]
+      N0["Cermin 1: bayangan 20 cm di belakang, 40 cm dari lampu"] --> N2["Tiap bayangan dipantulkan di cermin lain: satu bayangan bersama"]
       N1["Cermin 2: bayangan 40 cm di belakang, 80 cm dari lampu"] --> N2
-      N2 --> N3["Jumlah: 360° ÷ 90° − 1 = 3 bayangan"]
-      N2 --> N4["Bayangan sudut: 2 × √(30² + 40²) = 100 cm dari lampu"]
+      N2 --> N4["Bayangan sudut: 2 × √(20² + 40²) = 89 cm dari lampu"]
   `}
 />
 
-Bayangan bersama terletak berseberangan diagonal dengan lampu melalui sudut. Lampu berjarak <InlineMath math="\sqrt{30^2 + 40^2} = 50" /> cm dari sudut, jadi bayangan ini berjarak <InlineMath math="100" /> cm, yang **terjauh** dari ketiganya.
+Kedua bayangan tunggal berjarak <InlineMath math="40\text{ cm}" /> dan <InlineMath math="80\text{ cm}" /> dari lampu, jadi **bayangan sudut adalah yang terjauh** di antara ketiganya.
 
-**Setelah lampu dipindah**: kini <InlineMath math="20" /> cm dari cermin pertama dan tetap <InlineMath math="40" /> cm dari cermin kedua, jadi berjarak <InlineMath math="\sqrt{20^2 + 40^2} = 44{,}7" /> cm dari sudut dan bayangan sudut berjarak <InlineMath math="89" /> cm, **dua kali jarak ke sudut**.
+## Jarak ke bayangan sudut
 
-**Lintasan lewat kedua cermin**: cahaya yang dipantulkan sekali oleh tiap cermin seolah datang langsung dari bayangan sudut. Dengan sudut sebagai titik asal, bayangan itu di <InlineMath math="(-20, -40)" /> cm dan mata di <InlineMath math="(30, 40)" /> cm, jadi lintasannya <InlineMath math="\sqrt{50^2 + 80^2} = 94" /> cm, **lebih panjang** dari jarak bayangan ke lampu karena mata berada di tempat lain.
+Bayangan sudut berada berseberangan dengan lampu melalui sudut, pada **dua kali jarak lampu ke sudut**.
 
-# Kenapa pilihan lain salah
+<BlockMath math="d = 2\sqrt{20^2 + 40^2} = 2(44{,}72) = 89{,}4\text{ cm}" />
 
-- <InlineMath math="80\text{ cm}" /> dan <InlineMath math="81\text{ cm}" /> memakai bayangan di **cermin kedua** saja, yang hanya butuh satu pemantulan.
-- <InlineMath math="89\text{ cm}" /> dua kali menganggap lintasan berakhir di lampu, padahal mata berada di **posisi awal** lampu.
-- <InlineMath math="45\text{ cm}" /> dan <InlineMath math="47\text{ cm}" /> adalah jarak ke **sudut**, setengah dari jarak sebenarnya.
+## Lintasan lewat kedua cermin ke mata
+
+Cahaya yang dipantulkan kedua cermin sampai ke mata seolah-olah datang lurus dari bayangan sudut. Mata berada di **posisi awal lampu, <InlineMath math="(30,\ 40)\text{ cm}" />**.
+
+<BlockMath math="\begin{aligned}
+L &= \sqrt{\bigl(30-(-20)\bigr)^2 + \bigl(40-(-40)\bigr)^2}\\
+&= \sqrt{50^2 + 80^2} = \sqrt{8900} = 94{,}3\text{ cm}
+\end{aligned}" />
+
+Lintasannya lebih panjang daripada <InlineMath math="89\text{ cm}" /> ke bayangan, karena mata berada <InlineMath math="10\text{ cm}" /> lebih jauh dari cermin pertama dibanding lampu sehingga **lebih jauh dari bayangan sudut**.
+
+## Pilihan yang memakai satu cermin atau berhenti di sudut
+
+- <InlineMath math="80\text{ cm}" /> dengan <InlineMath math="81\text{ cm}" /> memakai bayangan di **cermin kedua** saja, yang hanya butuh satu pemantulan.
+- <InlineMath math="89\text{ cm}" /> dengan <InlineMath math="89\text{ cm}" /> membuat lintasan berakhir di lampu, padahal mata berada di **posisi awal** lampu.
+- <InlineMath math="45\text{ cm}" /> dengan <InlineMath math="47\text{ cm}" /> mengukur ke **sudut** itu sendiri, sehingga memberi setengah dari tiap jarak sebenarnya.
+
+# Jawaban
+
+Bayangan terjauh berjarak **sekitar <InlineMath math="89\text{ cm}" /> dari lampu**, dan lintasan cahaya lewat kedua cermin ke mata panjangnya **sekitar <InlineMath math="94\text{ cm}" />**.
