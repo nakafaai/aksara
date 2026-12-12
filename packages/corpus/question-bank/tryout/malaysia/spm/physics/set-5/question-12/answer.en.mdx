@@ -1,6 +1,32 @@
-# Add the heat for all three stages, then divide by the freezer’s rate
+# Given
 
-Cooling the water to <InlineMath math="0^\circ\text{C}" /> removes <InlineMath math="0.50 \times 4200 \times 20 = 42\,000" /> J, freezing it removes <InlineMath math="0.50 \times 3.34 \times 10^5 = 167\,000" /> J, and cooling the ice removes <InlineMath math="0.50 \times 2100 \times 10 = 10\,500" /> J, using the **specific heat capacity of ice**.
+- The bottle holds <InlineMath math="0.50\text{ kg}" /> of water at <InlineMath math="20^\circ\text{C}" />, which ends as ice at <InlineMath math="-10^\circ\text{C}" />. The bottle itself is ignored.
+- The freezer removes heat at <InlineMath math="150\text{ W}" />, but the faulty seal **leaks <InlineMath math="30\text{ W}" /> back in** the whole time.
+- The specific heat capacity of water is <InlineMath math="4200\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" /> and of ice <InlineMath math="2100\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" />.
+- The specific latent heat of fusion of ice is <InlineMath math="3.34\times10^5\text{ J kg}^{-1}" />.
+
+# Asked
+
+How long the whole process takes, and what fraction of that time is spent turning the water at <InlineMath math="0^\circ\text{C}" /> into ice.
+
+# Solution
+
+Picture bailing out a boat with a bucket while a small hole lets water back in. What counts is how fast the water level **actually falls**, which is the bucket rate minus the leak. The freezer and the faulty seal work the same way with heat.
+
+> When heat flows in and out at the same time, only the net rate changes the temperature or the state. A steady leak slows every stage by the same factor.
+
+## Heat removed in each stage
+
+Three stages need heat taken out: cooling the water to <InlineMath math="0^\circ\text{C}" />, freezing it, and cooling the ice. The last stage uses the **specific heat capacity of ice**, not of water.
+
+<BlockMath math="\begin{aligned}
+Q_1 &= mc\,\Delta\theta=0.50\times4200\times20=42\,000\text{ J}\\
+Q_2 &= ml=0.50\times3.34\times10^5=167\,000\text{ J}\\
+Q_3 &= 0.50\times2100\times10=10\,500\text{ J}\\
+Q &= 42\,000+167\,000+10\,500=219\,500\text{ J}
+\end{aligned}" />
+
+The chart compares the three amounts. Look at how the freezing bar towers over the two cooling bars.
 
 <Chart
   title={<>Freezing Takes Most of the Heat</>}
@@ -13,12 +39,36 @@ Cooling the water to <InlineMath math="0^\circ\text{C}" /> removes <InlineMath m
   description={<>Cooling the water to zero and cooling the ice below zero together need about fifty kilojoules, while the change of state alone needs about one hundred sixty-seven.</>}
 />
 
-The total is <InlineMath math="219\,500" /> J, so at <InlineMath math="150" /> W it takes <InlineMath math="1463" /> s, about <InlineMath math="24" /> minutes. Freezing alone takes <InlineMath math="167\,000 \div 219\,500 = 76\%" /> of that time, because the **change of state** needs by far the most heat.
+The **change of state** needs about three quarters of all the heat, while both temperature changes together need less than a quarter.
 
-**With the leak**: the bottle loses only <InlineMath math="150 - 30 = 120" /> W net, so the job takes <InlineMath math="219\,500 \div 120 = 1830" /> s, about <InlineMath math="30" /> minutes. Every stage slows by the same factor, so freezing is **still** <InlineMath math="76\%" /> of the time.
+## Time with the leaking seal
 
-# Why the other options are wrong
+The freezer takes out <InlineMath math="150\text{ W}" />, but <InlineMath math="30\text{ W}" /> leaks back in, so the bottle loses heat at a **net rate of <InlineMath math="120\text{ W}" />**.
 
-- About <InlineMath math="29" /> minutes stops at <InlineMath math="0^\circ\text{C}" /> ice and forgets to **cool the ice** to <InlineMath math="-10^\circ\text{C}" />.
-- About <InlineMath math="32" /> minutes cools the ice with the specific heat capacity of **water**, which is twice that of ice.
-- About <InlineMath math="7.3" /> minutes leaves out the **latent heat**, the largest part of the job.
+<BlockMath math="\begin{aligned}
+P_{\text{net}} &= 150-30=120\text{ W}\\
+t &= \frac{Q}{P_{\text{net}}}=\frac{219\,500}{120}=1829\text{ s}=30.5\text{ min}
+\end{aligned}" />
+
+The whole process takes about <InlineMath math="30" /> minutes.
+
+## Share of the time spent freezing
+
+The net rate is the same in every stage, so each stage takes a share of the time **equal to its share of the heat**.
+
+<BlockMath math="\begin{aligned}
+\frac{t_{\text{freeze}}}{t} &= \frac{Q_2}{Q}=\frac{167\,000}{219\,500}\\
+&= 0.761=76\%
+\end{aligned}" />
+
+Freezing at <InlineMath math="0^\circ\text{C}" /> fills about <InlineMath math="23" /> of the <InlineMath math="30" /> minutes.
+
+## Choices that drop a stage or misuse a constant
+
+- About <InlineMath math="29" /> minutes with <InlineMath math="80\%" /> stops at ice at <InlineMath math="0^\circ\text{C}" /> and forgets to **cool the ice** to <InlineMath math="-10^\circ\text{C}" />.
+- About <InlineMath math="32" /> minutes with <InlineMath math="73\%" /> cools the ice with the specific heat capacity of **water**, which is twice that of ice.
+- About <InlineMath math="7.3" /> minutes with no freezing leaves out the **latent heat**, the largest part of the job.
+
+# Answer
+
+The whole process takes **about <InlineMath math="30" /> minutes**, and **<InlineMath math="76\%" /> of that time** goes into turning the water at <InlineMath math="0^\circ\text{C}" /> into ice.

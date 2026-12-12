@@ -1,6 +1,23 @@
-# Each delay gives a distance, and the change in distance gives the storm's speed
+# Given
 
-The light arrives at once, so the thunder's delay is its travel time, **one way only**: <InlineMath math="340 \times 6.0 = 2040" /> m, about <InlineMath math="2.0" /> km, then <InlineMath math="340 \times 4.0 = 1360" /> m.
+- The first thunder arrives <InlineMath math="6.0\text{ s}" /> after its flash, and three minutes later the second thunder arrives <InlineMath math="4.0\text{ s}" /> after its flash.
+- Sound travels at <InlineMath math="340\text{ m s}^{-1}" />, and the light arrives almost at once.
+- The storm front moves straight towards or away from the student at a **constant speed**.
+- The student later walks directly away from the storm at <InlineMath math="1.5\text{ m s}^{-1}" />.
+
+# Asked
+
+How long after the second flash the delay falls to <InlineMath math="1.0\text{ s}" />, and how much later the storm front then reaches the walking student.
+
+# Solution
+
+Count the seconds between a flash and its bang. Each second of delay stands for <InlineMath math="340\text{ m}" /> of distance, so the count works as a **ruler for the storm**.
+
+> The flash arrives at once, so the thunder delay is the one-way travel time of the sound. The delay times the speed of sound gives the distance to the storm.
+
+## Speed of the storm front
+
+The flowchart turns each delay into a distance and divides the change by the <InlineMath math="180\text{ s}" /> between the two flashes.
 
 <Mermaid
   title={<>Thunder Delays Measure the Distance</>}
@@ -14,16 +31,42 @@ The light arrives at once, so the thunder's delay is its travel time, **one way 
   `}
 />
 
-The storm came <InlineMath math="680" /> m closer in three minutes, which is <InlineMath math="180" /> s, so it approaches at <InlineMath math="680 \div 180 = 3.8" /> m/s.
+The delay got shorter, so the storm is **moving towards the student**. Work out the two distances and the speed.
 
-**When it arrives**: from the second flash the front is still <InlineMath math="1360" /> m away, so at <InlineMath math="3.8" /> m/s it arrives after <InlineMath math="1360 \div 3.78 = 360" /> s, about **six minutes**.
+<BlockMath math="\begin{aligned}
+d_1 &= 340\times6.0=2040\text{ m}\\
+d_2 &= 340\times4.0=1360\text{ m}\\
+v &= \frac{2040-1360}{180}=3.78\text{ m s}^{-1}
+\end{aligned}" />
 
-**A one-second delay**: that means the front is <InlineMath math="340" /> m away, so it must still close <InlineMath math="1360 - 340 = 1020" /> m, which takes <InlineMath math="1020 \div 3.78 = 270" /> s, about **four and a half minutes**.
+## Time until the delay is one second
 
-**Walking away**: the front is <InlineMath math="340" /> m behind and gains at <InlineMath math="3.78 - 1.5 = 2.3" /> m/s, so it catches the student after <InlineMath math="340 \div 2.3 = 150" /> s, about **two and a half minutes**.
+A delay of one second means the front is only <InlineMath math="340\text{ m}" /> away. From the second flash it must close the **remaining distance** at <InlineMath math="3.78\text{ m s}^{-1}" />.
 
-# Why the other options are wrong
+<BlockMath math="\begin{aligned}
+d_3 &= 340\times1.0=340\text{ m}\\
+t &= \frac{1360-340}{3.78}=\frac{1020}{3.78}=270\text{ s}
+\end{aligned}" />
 
-- About <InlineMath math="1.5" /> minutes divides by <InlineMath math="60" /> s, taking **three minutes** as one, which makes the storm far too fast.
-- About <InlineMath math="1.0" /> minute adds the walking speed, but walking away **reduces** the closing speed.
-- About <InlineMath math="1.5" /> minutes later ignores the student’s **own walking**.
+That is <InlineMath math="4.5" /> minutes. The delay also falls by <InlineMath math="2.0\text{ s}" /> every three minutes, so the next <InlineMath math="3.0\text{ s}" /> take four and a half minutes, which confirms the result.
+
+## Walking away from the storm
+
+The student now walks away at <InlineMath math="1.5\text{ m s}^{-1}" />, so the front gains on the student at only the **difference of the two speeds**.
+
+<BlockMath math="\begin{aligned}
+v_{\text{rel}} &= 3.78-1.5=2.28\text{ m s}^{-1}\\
+t &= \frac{340}{2.28}=149\text{ s}
+\end{aligned}" />
+
+The storm front reaches the student about <InlineMath math="2.5" /> minutes later.
+
+## Choices that misread the clock or the walking
+
+- About <InlineMath math="1.5" /> minutes and then <InlineMath math="35\text{ s}" /> takes the three minutes as **one minute**, which makes the storm three times too fast.
+- Caught about <InlineMath math="1.0" /> minute later adds the walking speed, as if the student walked **towards the storm**.
+- Caught about <InlineMath math="1.5" /> minutes later ignores the **walking of the student**.
+
+# Answer
+
+The delay falls to <InlineMath math="1.0\text{ s}" /> **about <InlineMath math="4.5" /> minutes after the second flash**, and the storm front then reaches the walking student **about <InlineMath math="2.5" /> minutes later**.

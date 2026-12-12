@@ -1,6 +1,32 @@
-# Jumlahkan kalor ketiga tahap, lalu bagi dengan laju pembeku
+# Diketahui
 
-Mendinginkan air ke <InlineMath math="0^\circ\text{C}" /> mengeluarkan <InlineMath math="0{,}50 \times 4200 \times 20 = 42\,000" /> J, membekukannya mengeluarkan <InlineMath math="0{,}50 \times 3{,}34 \times 10^5 = 167\,000" /> J, dan mendinginkan es mengeluarkan <InlineMath math="0{,}50 \times 2100 \times 10 = 10\,500" /> J, memakai **kalor jenis es**.
+- Botol berisi <InlineMath math="0{,}50\text{ kg}" /> air bersuhu <InlineMath math="20^\circ\text{C}" />, yang akhirnya menjadi es bersuhu <InlineMath math="-10^\circ\text{C}" />. Botolnya sendiri diabaikan.
+- Freezer mengeluarkan kalor dengan <InlineMath math="150\text{ W}" />, tetapi karet pintu yang rusak **membocorkan <InlineMath math="30\text{ W}" /> kembali** sepanjang waktu.
+- Kalor jenis air <InlineMath math="4200\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" /> dan kalor jenis es <InlineMath math="2100\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" />.
+- Kalor lebur es <InlineMath math="3{,}34\times10^5\text{ J kg}^{-1}" />.
+
+# Ditanyakan
+
+Berapa lama seluruh proses berlangsung, dan berapa bagian waktu itu yang dipakai untuk mengubah air bersuhu <InlineMath math="0^\circ\text{C}" /> menjadi es.
+
+# Penyelesaian
+
+Bayangkan kamu menimba air keluar dari perahu dengan ember sementara sebuah lubang kecil membiarkan air masuk lagi. Yang penting adalah seberapa cepat permukaan air **benar-benar turun**, yaitu laju ember dikurangi laju bocoran. Freezer dan karet pintu yang rusak berperilaku sama terhadap kalor.
+
+> Saat kalor mengalir masuk dan keluar bersamaan, hanya laju bersihnya yang mengubah suhu atau wujud zat. Bocoran yang tetap memperlambat setiap tahap dengan faktor yang sama.
+
+## Kalor yang dikeluarkan di setiap tahap
+
+Tiga tahap membutuhkan kalor dikeluarkan, yaitu mendinginkan air ke <InlineMath math="0^\circ\text{C}" />, membekukannya, dan mendinginkan es. Tahap terakhir memakai **kalor jenis es**, bukan air.
+
+<BlockMath math="\begin{aligned}
+Q_1 &= mc\,\Delta\theta=0{,}50\times4200\times20=42\,000\text{ J}\\
+Q_2 &= mL=0{,}50\times3{,}34\times10^5=167\,000\text{ J}\\
+Q_3 &= 0{,}50\times2100\times10=10\,500\text{ J}\\
+Q &= 42\,000+167\,000+10\,500=219\,500\text{ J}
+\end{aligned}" />
+
+Grafik ini membandingkan ketiga jumlah kalor. Lihat bagaimana batang pembekuan menjulang jauh di atas dua batang pendinginan.
 
 <Chart
   title={<>Pembekuan Mengambil Sebagian Besar Kalor</>}
@@ -13,12 +39,36 @@ Mendinginkan air ke <InlineMath math="0^\circ\text{C}" /> mengeluarkan <InlineMa
   description={<>Mendinginkan air ke nol dan mendinginkan es di bawah nol bersama-sama perlu sekitar lima puluh kilojoule, sedangkan perubahan wujud saja perlu sekitar seratus enam puluh tujuh.</>}
 />
 
-Totalnya <InlineMath math="219\,500" /> J, jadi pada <InlineMath math="150" /> W butuh <InlineMath math="1463" /> s, sekitar <InlineMath math="24" /> menit. Pembekuan saja memakan <InlineMath math="167\,000 \div 219\,500 = 76\%" /> dari waktu itu, karena **perubahan wujud** memerlukan kalor paling banyak.
+**Perubahan wujud** membutuhkan sekitar tiga perempat dari seluruh kalor, sedangkan kedua perubahan suhu bersama-sama butuh kurang dari seperempat.
 
-**Dengan kebocoran**: botol hanya kehilangan <InlineMath math="150 - 30 = 120" /> W bersih, jadi pekerjaannya butuh <InlineMath math="219\,500 \div 120 = 1830" /> s, sekitar <InlineMath math="30" /> menit. Tiap tahap melambat dengan faktor yang sama, jadi pembekuan **tetap** <InlineMath math="76\%" /> dari waktunya.
+## Waktu dengan karet pintu yang bocor
 
-# Kenapa pilihan lain salah
+Freezer mengeluarkan <InlineMath math="150\text{ W}" />, tetapi <InlineMath math="30\text{ W}" /> bocor masuk lagi, jadi botol kehilangan kalor dengan **laju bersih <InlineMath math="120\text{ W}" />**.
 
-- Sekitar <InlineMath math="29" /> menit berhenti pada es <InlineMath math="0^\circ\text{C}" /> dan lupa **mendinginkan es** ke <InlineMath math="-10^\circ\text{C}" />.
-- Sekitar <InlineMath math="32" /> menit mendinginkan es dengan kalor jenis **air**, yang dua kali kalor jenis es.
-- Sekitar <InlineMath math="7{,}3" /> menit melupakan **kalor laten**, bagian terbesar pekerjaan itu.
+<BlockMath math="\begin{aligned}
+P_{\text{bersih}} &= 150-30=120\text{ W}\\
+t &= \frac{Q}{P_{\text{bersih}}}=\frac{219\,500}{120}=1829\text{ s}=30{,}5\text{ menit}
+\end{aligned}" />
+
+Seluruh proses berlangsung sekitar <InlineMath math="30" /> menit.
+
+## Bagian waktu untuk membeku
+
+Laju bersihnya sama di setiap tahap, jadi setiap tahap mengambil bagian waktu yang **sama dengan bagian kalornya**.
+
+<BlockMath math="\begin{aligned}
+\frac{t_{\text{beku}}}{t} &= \frac{Q_2}{Q}=\frac{167\,000}{219\,500}\\
+&= 0{,}761=76\%
+\end{aligned}" />
+
+Pembekuan pada <InlineMath math="0^\circ\text{C}" /> mengisi sekitar <InlineMath math="23" /> dari <InlineMath math="30" /> menit itu.
+
+## Pilihan yang melewatkan tahap atau salah konstanta
+
+- Sekitar <InlineMath math="29" /> menit dengan <InlineMath math="80\%" /> berhenti pada es <InlineMath math="0^\circ\text{C}" /> dan lupa **mendinginkan es** sampai <InlineMath math="-10^\circ\text{C}" />.
+- Sekitar <InlineMath math="32" /> menit dengan <InlineMath math="73\%" /> mendinginkan es memakai kalor jenis **air**, yang dua kali kalor jenis es.
+- Sekitar <InlineMath math="7{,}3" /> menit tanpa pembekuan melupakan **kalor lebur**, bagian terbesar dari prosesnya.
+
+# Jawaban
+
+Seluruh proses berlangsung **sekitar <InlineMath math="30" /> menit**, dan **<InlineMath math="76\%" /> dari waktu itu** dipakai untuk mengubah air bersuhu <InlineMath math="0^\circ\text{C}" /> menjadi es.

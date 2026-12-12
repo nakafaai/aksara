@@ -1,6 +1,32 @@
-# Die Wärme aller drei Stufen addieren, dann durch die Leistung des Gefrierschranks teilen
+# Gegeben
 
-Das Abkühlen des Wassers auf <InlineMath math="0^\circ\text{C}" /> entzieht <InlineMath math="0{,}50 \times 4200 \times 20 = 42\,000" /> J, das Gefrieren <InlineMath math="0{,}50 \times 3{,}34 \times 10^5 = 167\,000" /> J und das Abkühlen des Eises <InlineMath math="0{,}50 \times 2100 \times 10 = 10\,500" /> J, mit der **spezifischen Wärmekapazität von Eis**.
+- Die Flasche enthält <InlineMath math="0{,}50\text{ kg}" /> Wasser bei <InlineMath math="20^\circ\text{C}" />, das am Ende Eis bei <InlineMath math="-10^\circ\text{C}" /> ist. Die Flasche selbst wird vernachlässigt.
+- Das Gefriergerät entzieht Wärme mit <InlineMath math="150\text{ W}" />, doch die defekte Türdichtung **lässt die ganze Zeit <InlineMath math="30\text{ W}" /> zurückströmen**.
+- Die spezifische Wärmekapazität von Wasser beträgt <InlineMath math="4200\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" /> und die von Eis <InlineMath math="2100\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" />.
+- Die spezifische Schmelzwärme von Eis beträgt <InlineMath math="3{,}34\times10^5\text{ J kg}^{-1}" />.
+
+# Gesucht
+
+Wie lange der ganze Vorgang dauert und welcher Anteil dieser Zeit darauf entfällt, das Wasser bei <InlineMath math="0^\circ\text{C}" /> zu Eis werden zu lassen.
+
+# Lösung
+
+Stell dir vor, du schöpfst mit einem Eimer Wasser aus einem Boot, während ein kleines Loch Wasser nachlaufen lässt. Entscheidend ist, wie schnell der Wasserstand **tatsächlich sinkt**, also die Eimerrate minus das Leck. Gefriergerät und defekte Dichtung wirken genauso auf die Wärme.
+
+> Strömt Wärme gleichzeitig hinein und hinaus, ändert nur die Nettorate die Temperatur oder den Aggregatzustand. Ein gleichmäßiges Leck verlangsamt jeden Abschnitt um denselben Faktor.
+
+## Entzogene Wärme in jedem Abschnitt
+
+Drei Abschnitte verlangen, dass Wärme entzogen wird, nämlich das Abkühlen des Wassers auf <InlineMath math="0^\circ\text{C}" />, das Gefrieren und das Abkühlen des Eises. Der letzte Abschnitt nutzt die **spezifische Wärmekapazität von Eis**, nicht die von Wasser.
+
+<BlockMath math="\begin{aligned}
+Q_1 &= mc\,\Delta\theta=0{,}50\times4200\times20=42\,000\text{ J}\\
+Q_2 &= mL=0{,}50\times3{,}34\times10^5=167\,000\text{ J}\\
+Q_3 &= 0{,}50\times2100\times10=10\,500\text{ J}\\
+Q &= 42\,000+167\,000+10\,500=219\,500\text{ J}
+\end{aligned}" />
+
+Das Diagramm vergleicht die drei Wärmemengen. Achte darauf, wie weit der Balken für das Gefrieren über die beiden Balken für das Abkühlen hinausragt.
 
 <Chart
   title={<>Das Gefrieren braucht den Großteil der Wärme</>}
@@ -13,12 +39,36 @@ Das Abkühlen des Wassers auf <InlineMath math="0^\circ\text{C}" /> entzieht <In
   description={<>Das Abkühlen des Wassers auf null und des Eises unter null brauchen zusammen etwa fünfzig Kilojoule, der Zustandswechsel allein etwa hundertsiebenundsechzig.</>}
 />
 
-Zusammen sind das <InlineMath math="219\,500" /> J, bei <InlineMath math="150" /> W also <InlineMath math="1463" /> s, etwa <InlineMath math="24" /> Minuten. Das Gefrieren allein braucht <InlineMath math="167\,000 \div 219\,500 = 76\%" /> dieser Zeit, denn der **Zustandswechsel** verlangt bei Weitem die meiste Wärme.
+Der **Wechsel des Aggregatzustands** braucht etwa drei Viertel der gesamten Wärme, beide Temperaturänderungen zusammen weniger als ein Viertel.
 
-**Mit dem Leck**: Die Flasche verliert netto nur <InlineMath math="150 - 30 = 120" /> W, der Vorgang dauert also <InlineMath math="219\,500 \div 120 = 1830" /> s, etwa <InlineMath math="30" /> Minuten. Jede Stufe wird um denselben Faktor langsamer, das Gefrieren bleibt **weiterhin** <InlineMath math="76\%" /> der Zeit.
+## Dauer mit undichter Tür
 
-# Warum die anderen Antworten falsch sind
+Das Gefriergerät entzieht <InlineMath math="150\text{ W}" />, aber <InlineMath math="30\text{ W}" /> strömen zurück, also verliert die Flasche Wärme mit einer **Nettorate von <InlineMath math="120\text{ W}" />**.
 
-- Etwa <InlineMath math="29" /> Minuten hört beim Eis von <InlineMath math="0^\circ\text{C}" /> auf und vergisst, **das Eis abzukühlen**.
-- Etwa <InlineMath math="32" /> Minuten kühlt das Eis mit der spezifischen Wärmekapazität von **Wasser**, die doppelt so groß ist.
-- Etwa <InlineMath math="7{,}3" /> Minuten lässt die **latente Wärme** weg, den größten Teil der Arbeit.
+<BlockMath math="\begin{aligned}
+P_{\text{netto}} &= 150-30=120\text{ W}\\
+t &= \frac{Q}{P_{\text{netto}}}=\frac{219\,500}{120}=1829\text{ s}=30{,}5\text{ min}
+\end{aligned}" />
+
+Der ganze Vorgang dauert etwa <InlineMath math="30" /> Minuten.
+
+## Anteil der Zeit für das Gefrieren
+
+Die Nettorate ist in jedem Abschnitt gleich, also bekommt jeder Abschnitt einen Anteil an der Zeit, der **seinem Anteil an der Wärme entspricht**.
+
+<BlockMath math="\begin{aligned}
+\frac{t_{\text{Gefrieren}}}{t} &= \frac{Q_2}{Q}=\frac{167\,000}{219\,500}\\
+&= 0{,}761=76\%
+\end{aligned}" />
+
+Das Gefrieren bei <InlineMath math="0^\circ\text{C}" /> füllt etwa <InlineMath math="23" /> der <InlineMath math="30" /> Minuten.
+
+## Antworten mit fehlendem Abschnitt oder falscher Konstante
+
+- Etwa <InlineMath math="29" /> Minuten mit <InlineMath math="80\%" /> hört bei Eis von <InlineMath math="0^\circ\text{C}" /> auf und vergisst das **Abkühlen des Eises** auf <InlineMath math="-10^\circ\text{C}" />.
+- Etwa <InlineMath math="32" /> Minuten mit <InlineMath math="73\%" /> kühlt das Eis mit der spezifischen Wärmekapazität von **Wasser** ab, die doppelt so groß ist wie die von Eis.
+- Etwa <InlineMath math="7{,}3" /> Minuten ohne Gefrieren lässt die **Schmelzwärme** weg, den größten Teil der Arbeit.
+
+# Antwort
+
+Der ganze Vorgang dauert **etwa <InlineMath math="30" /> Minuten**, und **<InlineMath math="76\%" /> dieser Zeit** entfallen darauf, das Wasser bei <InlineMath math="0^\circ\text{C}" /> zu Eis werden zu lassen.
