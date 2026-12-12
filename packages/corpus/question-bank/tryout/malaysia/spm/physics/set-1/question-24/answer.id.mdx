@@ -1,28 +1,20 @@
-# Tekanan sama dan volume sama
+# Diketahui
 
-Prinsip Pascal menyatakan **tekanan diteruskan sama besar ke seluruh cairan**, jadi gaya sebanding dengan luas penampang. Cairan juga tidak termampatkan, sehingga volume yang didorong omboh kecil sama dengan volume yang mengangkat omboh besar.
+Luas piston kecil <InlineMath math="0{,}0020\text{ m}^2" /> dan luas piston besar <InlineMath math="0{,}10\text{ m}^2" />. **Gaya <InlineMath math="150\text{ N}" /> menekan piston kecil turun sejauh <InlineMath math="20\text{ cm}" />**. Ambil <InlineMath math="g=10\text{ m s}^{-2}" /> dan abaikan gesekan.
 
-Tekan piston kecil di lab. Tekanannya sama di seluruh minyak, jadi gaya membesar sesuai perbandingan luas sedangkan jarak naik mengecil dengan perbandingan yang sama.
+# Ditanyakan
 
-<HydraulicJackLab
-  title={<>Dongkrak hidrolik</>}
-  description={<>Piston <InlineMath math="0{,}0020\text{ m}^2" /> dan <InlineMath math="0{,}10\text{ m}^2" />, dengan <InlineMath math="150\text{ N}" /> menekan piston kecil turun <InlineMath math="20\text{ cm}" />.</>}
-  labels={{
-    force: <>Gaya pada piston kecil</>,
-    forceName: "Gaya pada piston kecil",
-    lifted: <>Gaya pada piston besar</>,
-    mass: <>Massa yang terangkat</>,
-    pressure: <>Tekanan dalam minyak</>,
-    rise: <>Piston besar naik</>,
-    viewLabel: "Dongkrak hidrolik",
-  }}
-  force={150}
-  largeArea={0.1}
-  smallArea={0.002}
-  stroke={20}
-/>
+Massa maksimum yang dapat diangkat piston besar dan jarak naiknya piston besar.
 
-Tandai tekanan bersama pada dongkrak itu. Tekanan <InlineMath math="75{.}000\text{ Pa}" /> yang sama mendorong kedua piston, jadi gaya membesar mengikuti luas, sedangkan volume zat cair yang berpindah tetap sama.
+# Penyelesaian
+
+Seorang montir memompa tuas kecil dongkrak berkali-kali untuk menaikkan sebuah mobil hanya beberapa sentimeter. Dongkrak itu **menukar jarak dengan gaya**, sehingga dorongan kecil sepanjang langkah yang jauh menjadi dorongan besar sepanjang langkah yang pendek.
+
+> Tekanan pada kedua piston sama, dan volume cairan yang keluar dari silinder kecil sama dengan volume yang masuk ke silinder besar.
+
+## Gaya pada piston besar
+
+Gambar di bawah menandai tekanan yang dipakai bersama oleh kedua piston. Baca tekanan itu di piston kecil, lalu bawa nilai yang sama ke piston besar.
 
 <MathVisual
   title={<>Satu tekanan pada kedua piston</>}
@@ -55,15 +47,60 @@ Tandai tekanan bersama pada dongkrak itu. Tekanan <InlineMath math="75{.}000\tex
   }}
 />
 
+**Satu tekanan bekerja pada kedua piston**, jadi gaya pada tiap piston membesar sesuai luasnya. Cari tekanan dari piston kecil, kalikan dengan luas piston besar, lalu bagi dengan <InlineMath math="g" /> untuk mendapat massa.
+
 <BlockMath math="\begin{aligned}
-F_2&=F_1\cdot\frac{A_2}{A_1}=150\times\frac{0{,}10}{0{,}0020}=7500\text{ N}\ \Rightarrow\ m=\frac{7500}{10}=750\text{ kg}\\
-d_2&=d_1\cdot\frac{A_1}{A_2}=20\times\frac{0{,}0020}{0{,}10}=0{,}40\text{ cm}
+P&=\frac{F_1}{A_1}=\frac{150}{0{,}0020}=75{.}000\text{ Pa}\\
+F_2&=PA_2=75{.}000\times0{,}10=7500\text{ N}\\
+m&=\frac{F_2}{g}=\frac{7500}{10}=750\text{ kg}
 \end{aligned}" />
 
-Gaya diperbesar <InlineMath math="50" /> kali, tetapi jarak diperkecil <InlineMath math="50" /> kali, jadi kerja di kedua omboh sama, <InlineMath math="150\times0{,}20=7500\times0{,}0040=30\text{ J}" />. Jadi, omboh besar dapat mengangkat <InlineMath math="750\text{ kg}" /> dan naik <InlineMath math="0{,}40\text{ cm}" />.
+Piston besar mendorong dengan gaya <InlineMath math="50" /> kali lipat karena luasnya <InlineMath math="50" /> kali lebih besar.
 
-# Mengapa pilihan lain salah
+## Jarak naik piston besar
 
-- Naik <InlineMath math="20\text{ cm}" /> menganggap kedua omboh bergerak sejauh sama, padahal **volume cairan yang berpindah sama**, bukan jaraknya.
-- <InlineMath math="7500\text{ kg}" /> memakai gaya <InlineMath math="7500\text{ N}" /> sebagai massa tanpa membaginya dengan <InlineMath math="g" />.
-- <InlineMath math="0{,}30\text{ kg}" /> dan <InlineMath math="1000\text{ cm}" /> membalik perbandingan luas pada kedua langkah.
+Minyak tidak dapat dimampatkan, jadi **volume yang terdorong keluar** dari silinder kecil mengisi silinder besar. Luas yang besar hanya perlu naik sedikit untuk menampung volume itu.
+
+<BlockMath math="\begin{aligned}
+A_1d_1&=A_2d_2\\
+d_2&=\frac{A_1d_1}{A_2}=\frac{0{,}0020\times20}{0{,}10}=0{,}40\text{ cm}
+\end{aligned}" />
+
+Gaya membesar <InlineMath math="50" /> kali, sedangkan jarak mengecil <InlineMath math="50" /> kali. Usaha pada kedua piston memastikan tidak ada energi yang tercipta.
+
+<BlockMath math="\begin{aligned}
+W_1&=F_1d_1=150\times0{,}20=30\text{ J}\\
+W_2&=F_2d_2=7500\times0{,}0040=30\text{ J}
+\end{aligned}" />
+
+Geser penggeser gaya di lab berikut dan perhatikan tekanan, massa yang terangkat, dan kenaikan piston besar.
+
+<HydraulicJackLab
+  title={<>Dongkrak hidrolik</>}
+  description={<>Piston <InlineMath math="0{,}0020\text{ m}^2" /> dan <InlineMath math="0{,}10\text{ m}^2" />, dengan <InlineMath math="150\text{ N}" /> menekan piston kecil turun <InlineMath math="20\text{ cm}" />.</>}
+  labels={{
+    force: <>Gaya pada piston kecil</>,
+    forceName: "Gaya pada piston kecil",
+    lifted: <>Gaya pada piston besar</>,
+    mass: <>Massa yang terangkat</>,
+    pressure: <>Tekanan dalam minyak</>,
+    rise: <>Piston besar naik</>,
+    viewLabel: "Dongkrak hidrolik",
+  }}
+  force={150}
+  largeArea={0.1}
+  smallArea={0.002}
+  stroke={20}
+/>
+
+Tekanan dan massa yang terangkat mengikuti dorongan, tetapi **kenaikannya tetap <InlineMath math="0{,}40\text{ cm}" />**, karena kenaikan hanya bergantung pada langkah piston kecil dan kedua luas.
+
+## Tertukar antara gaya dan jarak
+
+- Kenaikan <InlineMath math="20\text{ cm}" /> menganggap kedua piston bergerak sejauh sama, padahal yang sama adalah **volume cairan yang berpindah**, bukan jaraknya.
+- <InlineMath math="7500\text{ kg}" /> menganggap gaya <InlineMath math="7500\text{ N}" /> sebagai massa tanpa membaginya dengan <InlineMath math="g" />.
+- <InlineMath math="0{,}30\text{ kg}" /> dengan kenaikan <InlineMath math="1000\text{ cm}" /> membalik perbandingan luas pada kedua langkah, seolah-olah dongkrak melemahkan dorongan.
+
+# Jawaban
+
+Piston besar dapat mengangkat **massa maksimum <InlineMath math="750\text{ kg}" /> dan naik sejauh <InlineMath math="0{,}40\text{ cm}" />**.
