@@ -1,6 +1,20 @@
-# Erst die Wellenlänge, dann jede Änderung prüfen
+# Gegeben
 
-Die Spaltformel liefert <InlineMath math="\lambda=\dfrac{ax}{D}=\dfrac{6{,}0\times12{,}5}{50}=1{,}5\text{ cm}" />, also ist I wahr, und <InlineMath math="f=\dfrac{v}{\lambda}=\dfrac{3{,}0\times10^8}{0{,}015}=2{,}0\times10^{10}\text{ Hz}=20\text{ GHz}" />, also ist II wahr.
+Mikrowellen gehen durch **zwei Spalte im Abstand <InlineMath math="6{,}0\text{ cm}" />**. Ein Detektor, der entlang einer Linie <InlineMath math="50\text{ cm}" /> hinter den Spalten bewegt wird, findet **starke Signale alle <InlineMath math="12{,}5\text{ cm}" />**. Die Geschwindigkeit von Mikrowellen ist <InlineMath math="3{,}0\times10^8\text{ m s}^{-1}" />, und die Aufgabe gibt <InlineMath math="\lambda=ax/D" /> vor.
+
+# Gesucht
+
+Welche der vier Aussagen über das Mikrowellenmuster richtig sind.
+
+# Lösung
+
+Zwei Lautsprecher, die denselben Ton spielen, erzeugen laute und leise Stellen im Raum. Eine laute Stelle liegt dort, wo **der Schall des einen Lautsprechers eine ganze Zahl von Wellenlängen hinter dem anderen ankommt**. Schalt einen Lautsprecher ab, und es gibt nichts mehr, womit sich der Schall abstimmen könnte.
+
+> Ein starkes Signal neben der Mitte braucht einen Gangunterschied von einer ganzen Wellenlänge, und zwei Spalte können nie einen größeren Gangunterschied erzeugen als ihren Abstand.
+
+## Wellenlänge in Aussage I
+
+Die Skizze unten zeigt die beiden Spalte, die Detektorlinie und die starken Signale darauf. Lies die drei Längen ab, die die Formel braucht.
 
 <MathVisual
   title={<>Starke Signale entlang der Detektorlinie</>}
@@ -15,8 +29,9 @@ Die Spaltformel liefert <InlineMath math="\lambda=\dfrac{ax}{D}=\dfrac{6{,}0\tim
     frame: { kind: "cartesian", x: { min: -8, max: 58 }, y: { min: -30, max: 30 } },
     view: { kind: "fit", padding: 0.1 },
     objects: [
-      { id: "wall", kind: "segment", appearance: "primary", from: { x: 0, y: -28 }, to: { x: 0, y: -3 } },
-      { id: "wall2", kind: "segment", appearance: "primary", from: { x: 0, y: 3 }, to: { x: 0, y: 28 } },
+      { id: "wall", kind: "segment", appearance: "primary", from: { x: 0, y: -28 }, to: { x: 0, y: -3.6 } },
+      { id: "mid", kind: "segment", appearance: "primary", from: { x: 0, y: -2.4 }, to: { x: 0, y: 2.4 } },
+      { id: "wall2", kind: "segment", appearance: "primary", from: { x: 0, y: 3.6 }, to: { x: 0, y: 28 } },
       { id: "d", kind: "segment", appearance: "construction", from: { x: 0, y: 0 }, to: { x: 50, y: 0 } },
       { id: "line", kind: "segment", appearance: "reference", from: { x: 50, y: -28 }, to: { x: 50, y: 28 } },
       { id: "m0", kind: "point", appearance: "answer", at: { x: 50, y: 0 } },
@@ -34,10 +49,44 @@ Die Spaltformel liefert <InlineMath math="\lambda=\dfrac{ax}{D}=\dfrac{6{,}0\tim
   }}
 />
 
-III ist wahr, denn das regelmäßige Muster entsteht durch die Interferenz zweier Quellen, ein einzelner Spalt fächert die Wellen nur auf. **IV verletzt die Bedingung, auf der die Formel beruht**: Ein starkes Signal neben der Mitte braucht <InlineMath math="a\sin\theta=\lambda" />, und mit <InlineMath math="a=1{,}0\text{ cm}" /> kleiner als <InlineMath math="\lambda=1{,}5\text{ cm}" /> wäre dafür <InlineMath math="\sin\theta=1{,}5" /> nötig. Es bleibt nur das mittlere starke Signal, die <InlineMath math="75\text{ cm}" /> aus <InlineMath math="\lambda=ax/D" /> treten also nie auf. Also sind I, II und III richtig.
+Die starken Signale liegen <InlineMath math="12{,}5\text{ cm}" /> auseinander auf einer Linie in <InlineMath math="50\text{ cm}" /> Entfernung, also **sind alle Längen schon in Zentimetern** und gehen direkt in die Formel.
 
-# Warum die anderen Antworten falsch sind
+<BlockMath math="\lambda=\frac{ax}{D}=\frac{6{,}0\times12{,}5}{50}=1{,}5\text{ cm}" />
 
-- I und II nur verwirft III, aber **mit einem Spalt gibt es nichts, womit die Welle interferieren könnte**, das regelmäßige Muster verschwindet also.
-- I, II und IV nur übernimmt IV und wendet <InlineMath math="\lambda=ax/D" /> an, wo neben der Mitte gar kein starkes Signal entstehen kann.
-- III und IV nur verwirft die beiden richtigen Rechnungen und behält das falsche IV.
+Aussage I ist wahr.
+
+## Frequenz in Aussage II
+
+Rechne die Wellenlänge vor dem Teilen in Meter um, denn **die Geschwindigkeit ist in Metern pro Sekunde angegeben**.
+
+<BlockMath math="\begin{aligned}
+f&=\frac{v}{\lambda}=\frac{3{,}0\times10^8}{0{,}015}\\
+&=2{,}0\times10^{10}\text{ Hz}=20\text{ GHz}
+\end{aligned}" />
+
+Aussage II ist wahr.
+
+## Ein Spalt in Aussage III
+
+Das gleichmäßige Muster entsteht durch **die Interferenz zweier kohärenter Quellen**. Ist ein Spalt abgedeckt, bleibt nur eine Quelle, die die Mikrowellen durch Beugung bloß auffächert, also verschwinden die regelmäßigen starken und schwachen Signale, und Aussage III ist wahr.
+
+## Engere Spalte in Aussage IV
+
+Die Formel blind angewendet liefert <InlineMath math="75\text{ cm}" />, doch **die Formel verschweigt eine Bedingung** für den Gangunterschied.
+
+<BlockMath math="\begin{aligned}
+x&=\frac{\lambda D}{a}=\frac{1{,}5\times50}{1{,}0}=75\text{ cm}\\
+\text{größter Gangunterschied}&=a=1{,}0\text{ cm}<\lambda=1{,}5\text{ cm}
+\end{aligned}" />
+
+Ein starkes Signal neben der Mitte verlangt, dass sich die beiden Wege um eine ganze Wellenlänge unterscheiden. Spalte im Abstand <InlineMath math="1{,}0\text{ cm}" /> schaffen nie einen Unterschied von <InlineMath math="1{,}5\text{ cm}" />, also bleibt nur das mittlere starke Signal, und Aussage IV ist falsch.
+
+## Wo die Auswahl der Aussagen entgleist
+
+- Nur I und II verwirft III, doch **mit einem Spalt gibt es nichts, womit die Welle interferieren könnte**, also verschwindet das regelmäßige Muster.
+- Nur I, II und IV nimmt IV an und wendet <InlineMath math="\lambda=ax/D" /> dort an, wo neben der Mitte gar kein starkes Signal entstehen kann.
+- Nur III und IV verwirft die beiden richtigen Rechnungen und behält die falsche Aussage IV.
+
+# Antwort
+
+Richtig sind **die Aussagen I, II und III**, die Wellenlänge von <InlineMath math="1{,}5\text{ cm}" />, die Frequenz von <InlineMath math="20\text{ GHz}" /> und das verschwindende Muster bei einem abgedeckten Spalt.
