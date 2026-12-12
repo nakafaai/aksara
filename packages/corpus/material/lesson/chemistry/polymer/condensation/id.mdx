@@ -1,0 +1,130 @@
+export const metadata = {
+  title: "Polimerisasi Kondensasi",
+  description:
+    "Gabungkan monomer berujung ganda menjadi nilon dan terilena, kenali ikatan amida dan ester, hitung air yang hilang, dan lihat protein sebagai poliamida alami.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Polimer",
+};
+
+## Melepas Molekul Kecil
+
+Tidak semua polimer tumbuh lewat pembukaan ikatan rangkap dua. Pada **polimerisasi kondensasi**, setiap monomer membawa dua gugus fungsi reaktif di kedua ujungnya, dan setiap sambungan baru melepaskan molekul kecil seperti air, <InlineMath math="\mathrm{H_2O}" />. Jalur ini menghasilkan serat sintetis kuat untuk tali, layar, dan kain tahan kusut.
+
+| Ciri | Adisi | Kondensasi |
+| :--- | :--- | :--- |
+| Syarat monomer | Ikatan rangkap karbon | Dua gugus reaktif |
+| Jenis monomer | Biasanya satu | Biasanya dua |
+| Hasil samping | Tidak ada | Air atau molekul kecil lain |
+| Contoh | Polietena, PVC | Nilon, terilena, protein |
+
+## Nilon dan Terilena
+
+Kedua serat dibuat dari **dua monomer berbeda** yang masing-masing membawa gugus reaktif di kedua ujungnya, sehingga setiap ikatan baru menyisakan gugus bebas yang siap bereaksi lagi dan rantai terus tumbuh ke dua arah.
+
+### Ikatan Amida pada Nilon
+
+**Nilon-6,6** adalah poliamida dari asam heksanadioat dan heksana-1,6-diamina. Gugus karboksil (<InlineMath math="\mathrm{-COOH}" />) bereaksi dengan gugus amina (<InlineMath math="\mathrm{-NH_2}" />) membentuk **ikatan amida** (<InlineMath math="\mathrm{-CONH-}" />) sambil melepaskan air:
+
+<BlockMath math="n\,\mathrm{HOOC(CH_2)_4COOH} + n\,\mathrm{H_2N(CH_2)_6NH_2} \rightarrow \mathrm{-[OC(CH_2)_4CONH(CH_2)_6NH]_n-} + 2n\,\mathrm{H_2O}" />
+
+Nilon ini pertama kali dibuat pada tahun <InlineMath math="1935" /> dan segera menggantikan sutra pada stoking dan parasut, karena banyaknya ikatan amida menahan rantai dalam **serat yang kuat dan halus**.
+
+### Ester pada Terilena
+
+Jika diamina diganti dengan diol, terbentuklah **terilena**, poliester dengan **ikatan ester** (<InlineMath math="\mathrm{-COO-}" />) yang juga melepaskan air pada tiap sambungan. Bandingkan kedua rantai berselang-seling di bawah dan amati letak lepasnya molekul air.
+
+<CondensationNylonLab
+  title={<>Ikatan Amida dan Ester pada Polimer Kondensasi</>}
+  description={
+    <>
+      Bandingkan nilon-6,6 dan terilena untuk melihat dua monomer bergugus
+      ganda berselang-seling sambil melepaskan molekul air di tiap sambungan.
+    </>
+  }
+  polymers={["nylon66", "terylene"]}
+  labels={{
+    polymer: "Polimer kondensasi",
+    polymers: {
+      nylon66: {
+        name: "Nilon-6,6",
+        linkage: <>Ikatan amida <InlineMath math="\mathrm{-CONH-}" /></>,
+        byproduct: <>Air, <InlineMath math="\mathrm{H_2O}" /></>,
+      },
+      terylene: {
+        name: "Terilena",
+        linkage: <>Ikatan ester <InlineMath math="\mathrm{-COO-}" /></>,
+        byproduct: <>Air, <InlineMath math="\mathrm{H_2O}" /></>,
+      },
+    },
+    parts: {
+      monomerA: "Diamina atau diol",
+      monomerB: "Asam dikarboksilat",
+      esterOrAmideLink: "Ikatan amida atau ester",
+      waterByproduct: "Air terlepas",
+      polymerChain: "Rantai berselang-seling",
+    },
+    byproduct: <>Molekul kecil terlepas</>,
+    linkage: <>Ikatan terbentuk</>,
+    view: "Model tiga dimensi polimerisasi kondensasi",
+  }}
+/>
+
+Amati pola balok berselang-seling pada rantai: polimer kondensasi selalu memadukan dua jenis unit monomer lewat jembatan amida atau ester, dan molekul air yang keluar membuat massa polimernya lebih ringan daripada total pereaksi awal.
+
+## Massa dan Ekonomi Atom
+
+Menganggap massa polimer kondensasi sama dengan massa monomernya adalah kekeliruan yang sering terjadi. Satu mol asam heksanadioat bermassa <InlineMath math="146\ \text{g}" /> dan satu mol heksana-1,6-diamina bermassa <InlineMath math="116\ \text{g}" />, totalnya <InlineMath math="262\ \text{g}" />. Karena dua mol air (<InlineMath math="36\ \text{g}" />) keluar pada tiap unit berulang, hanya <InlineMath math="226\ \text{g}" /> yang bertahan sebagai rantai nilon. Bandingkan **rendemen massa polimer** adisi dan kondensasi di bawah.
+
+<MathVisual
+  title={<>Massa Polimer dari Polimerisasi Adisi dan Kondensasi</>}
+  description={
+    <>
+      Polimerisasi adisi mengubah seluruh massa monomer menjadi polimer.
+      Polimerisasi kondensasi nilon menghasilkan{" "}
+      <InlineMath math="\dfrac{226}{262} \approx 86{,}3\%" /> massa monomer, dan
+      sisanya adalah air.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 1000 }, y: { min: 0, max: 1050 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "m", min: 0, max: 1000, value: 524, step: 1, label: "m" },
+    ],
+    objects: [
+      { id: "addition", kind: "function", appearance: "secondary", formula: "x", domain: { min: 0, max: 1000 } },
+      { id: "condensation", kind: "function", appearance: "primary", formula: "226x/262", domain: { min: 0, max: 1000 } },
+      { id: "now", kind: "marker", x: "m", y: "226m/262", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "nylon", formula: "226m/262" },
+      { key: "water", formula: "36m/262" },
+    ],
+  }}
+  labels={{
+    m: <>Massa monomer (<InlineMath math="\text{g}" />)</>,
+    nylon: <>Massa nilon (<InlineMath math="\text{g}" />)</>,
+    water: <>Massa air lepas (<InlineMath math="\text{g}" />)</>,
+  }}
+/>
+
+Cek posisi awal di <InlineMath math="524\ \text{g}" />, yang setara dua mol untuk masing-masing monomer:
+
+<MathContainer>
+<BlockMath math="m(\text{nilon}) = 2 \times 226 = 452\ \text{g}, \quad m(\mathrm{H_2O}) = 2 \times 36 = 72\ \text{g}" />
+<BlockMath math="452\ \text{g} + 72\ \text{g} = 524\ \text{g}" />
+</MathContainer>
+
+Massa tetap kekal begitu air yang lepas ikut dihitung. Analisis **ekonomi atom** yang sama berlaku saat membuat monomer etena lewat dehidrasi bioetanol dari tebu: karena air ikut terbuang, nilai ekonomi atomnya lebih rendah daripada polimerisasi adisi yang <InlineMath math="100\%" />:
+
+<BlockMath math="\text{Ekonomi atom} = \frac{28}{46} \times 100\% = 60{,}9\%" />
+
+## Protein dan Pati
+
+Sel hidup juga membangun polimer kondensasi. Asam amino bergabung melalui **ikatan amida yang sama** seperti pada nilon, yang dalam biologi disebut ikatan peptida, dan melepaskan satu molekul air untuk setiap ikatan yang terbentuk.
+
+Pati terbentuk dengan cara yang sama dari unit glukosa. Pencernaan menjalankan reaksi ini ke arah sebaliknya: enzim menambahkan air pada setiap ikatan dan **menghidrolisis** polimer kembali menjadi monomernya.
+
+> Polimerisasi kondensasi melepas molekul kecil pada setiap ikatan baru, sehingga polimer selalu lebih ringan daripada monomer pembentuknya.

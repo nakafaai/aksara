@@ -1,0 +1,130 @@
+export const metadata = {
+  title: "Pempolimeran Kondensasi",
+  description:
+    "Cantumkan monomer dua hujung menjadi nilon dan terilena, kenal pasti pautan amida dan ester, kira air yang hilang, dan lihat protein sebagai poliamida semula jadi.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Polimer",
+};
+
+## Membebaskan Molekul Kecil
+
+Tidak semua polimer dibina melalui pembukaan ikatan ganda dua. Dalam **pempolimeran kondensasi**, setiap monomer membawa dua kumpulan berfungsi reaktif pada hujung bertentangan, dan setiap sambungan baharu menyingkirkan satu molekul kecil seperti air, <InlineMath math="\mathrm{H_2O}" />. Laluan ini menghasilkan gentian sintetik teguh bagi tali, layar, dan fabrik tahan kedut.
+
+| Ciri | Penambahan | Kondensasi |
+| :--- | :--- | :--- |
+| Syarat monomer | Ikatan ganda dua karbon | Dua kumpulan reaktif |
+| Jenis monomer | Biasanya satu | Biasanya dua |
+| Hasil sampingan | Tiada | Air atau molekul kecil lain |
+| Contoh | Polietena, PVC | Nilon, terilena, protein |
+
+## Nilon dan Terilena
+
+Kedua-dua gentian dibuat daripada **dua monomer berbeza** yang masing-masing membawa kumpulan reaktif pada kedua-dua hujung, maka setiap pautan baharu meninggalkan kumpulan bebas yang sedia bertindak balas semula dan rantai terus memanjang ke dua arah.
+
+### Pautan Amida dalam Nilon
+
+**Nilon-6,6** ialah poliamida yang terbina daripada asid heksanadioik dan heksana-1,6-diamina. Kumpulan karboksil (<InlineMath math="\mathrm{-COOH}" />) bertindak balas dengan kumpulan amina (<InlineMath math="\mathrm{-NH_2}" />) untuk membentuk **pautan amida** (<InlineMath math="\mathrm{-CONH-}" />) sambil menyingkirkan air:
+
+<BlockMath math="n\,\mathrm{HOOC(CH_2)_4COOH} + n\,\mathrm{H_2N(CH_2)_6NH_2} \rightarrow \mathrm{-[OC(CH_2)_4CONH(CH_2)_6NH]_n-} + 2n\,\mathrm{H_2O}" />
+
+Nilon ini mula-mula dihasilkan pada tahun <InlineMath math="1935" /> dan tidak lama kemudian menggantikan sutera dalam stoking dan payung terjun, kerana banyak pautan amida memegang rantai dalam **gentian yang kuat dan licin**.
+
+### Ester dalam Terilena
+
+Apabila diamina digantikan dengan diol, terhasillah **terilena**, sejenis poliester yang disatukan oleh **pautan ester** (<InlineMath math="\mathrm{-COO-}" />) dengan penyingkiran air pada setiap sambungan. Teliti kedua-dua rantai berselang-seli di bawah dan perhatikan pelepasan molekul air.
+
+<CondensationNylonLab
+  title={<>Pautan Amida dan Ester dalam Polimer Kondensasi</>}
+  description={
+    <>
+      Bandingkan nilon-6,6 dengan terilena untuk melihat dua monomer berkumpulan
+      berfungsi ganda berselang-seli sambil menyingkirkan air pada setiap pautan.
+    </>
+  }
+  polymers={["nylon66", "terylene"]}
+  labels={{
+    polymer: "Polimer kondensasi",
+    polymers: {
+      nylon66: {
+        name: "Nilon-6,6",
+        linkage: <>Pautan amida <InlineMath math="\mathrm{-CONH-}" /></>,
+        byproduct: <>Air, <InlineMath math="\mathrm{H_2O}" /></>,
+      },
+      terylene: {
+        name: "Terilena",
+        linkage: <>Pautan ester <InlineMath math="\mathrm{-COO-}" /></>,
+        byproduct: <>Air, <InlineMath math="\mathrm{H_2O}" /></>,
+      },
+    },
+    parts: {
+      monomerA: "Diamina atau diol",
+      monomerB: "Asid dikarboksilik",
+      esterOrAmideLink: "Pautan amida atau ester",
+      waterByproduct: "Air tersingkir",
+      polymerChain: "Rantai berselang-seli",
+    },
+    byproduct: <>Molekul kecil tersingkir</>,
+    linkage: <>Pautan terbentuk</>,
+    view: "Model tiga dimensi pempolimeran kondensasi",
+  }}
+/>
+
+Perhatikan susunan blok berselang-seli pada rantai: polimer kondensasi sentiasa menggabungkan dua jenis unit monomer melalui pautan amida atau ester, dan air yang disingkirkan menjadikan jisim polimer lebih ringan daripada jumlah bahan tindak balas asal.
+
+## Jisim dan Ekonomi Atom
+
+Mengandaikan jisim polimer kondensasi menyamai jisim monomer asal ialah kesilapan pengiraan yang kerap berlaku. Satu mol asid heksanadioik berjisim <InlineMath math="146\text{ g}" /> dan satu mol heksana-1,6-diamina berjisim <InlineMath math="116\text{ g}" />, berjumlah <InlineMath math="262\text{ g}" />. Oleh sebab dua mol air (<InlineMath math="36\text{ g}" />) disingkirkan bagi setiap unit ulangan, hanya <InlineMath math="226\text{ g}" /> kekal dalam rantai nilon. Bandingkan **hasil jisim polimer** penambahan dengan kondensasi di bawah.
+
+<MathVisual
+  title={<>Jisim Polimer daripada Pempolimeran Penambahan dan Kondensasi</>}
+  description={
+    <>
+      Pempolimeran penambahan menukar semua jisim monomer kepada polimer.
+      Pempolimeran kondensasi nilon menghasilkan{" "}
+      <InlineMath math="\dfrac{226}{262} \approx 86.3\%" /> jisim monomer, dan
+      bakinya ialah air.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 1000 }, y: { min: 0, max: 1050 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "m", min: 0, max: 1000, value: 524, step: 1, label: "m" },
+    ],
+    objects: [
+      { id: "addition", kind: "function", appearance: "secondary", formula: "x", domain: { min: 0, max: 1000 } },
+      { id: "condensation", kind: "function", appearance: "primary", formula: "226x/262", domain: { min: 0, max: 1000 } },
+      { id: "now", kind: "marker", x: "m", y: "226m/262", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "nylon", formula: "226m/262" },
+      { key: "water", formula: "36m/262" },
+    ],
+  }}
+  labels={{
+    m: <>Jisim monomer (<InlineMath math="\text{g}" />)</>,
+    nylon: <>Jisim nilon (<InlineMath math="\text{g}" />)</>,
+    water: <>Jisim air tersingkir (<InlineMath math="\text{g}" />)</>,
+  }}
+/>
+
+Semak bacaan awal pada <InlineMath math="524\text{ g}" />, yang mewakili dua mol bagi setiap monomer:
+
+<MathContainer>
+<BlockMath math="m(\text{nilon}) = 2 \times 226 = 452\text{ g}, \quad m(\mathrm{H_2O}) = 2 \times 36 = 72\text{ g}" />
+<BlockMath math="452\text{ g} + 72\text{ g} = 524\text{ g}" />
+</MathContainer>
+
+Jumlah jisim tetap terabadi sebaik air yang tersingkir turut dijumlahkan. Semakan **ekonomi atom** yang sama turut berguna apabila menghasilkan monomer etena melalui penyahhidratan bioetanol daripada tebu: kerana air turut disingkirkan, ekonomi atomnya lebih rendah berbanding pempolimeran penambahan yang mencapai <InlineMath math="100\%" />:
+
+<BlockMath math="\text{Ekonomi atom} = \frac{28}{46} \times 100\% = 60.9\%" />
+
+## Protein dan Kanji
+
+Sel hidup juga membina polimer kondensasi. Asid amino bercantum melalui **pautan amida yang sama** seperti nilon, yang dipanggil ikatan peptida dalam biologi, dan membebaskan satu molekul air bagi setiap pautan yang terbentuk.
+
+Kanji terbentuk dengan cara yang sama daripada unit glukosa. Pencernaan menjalankan tindak balas ini secara songsang: enzim menambahkan air pada setiap pautan dan **menghidrolisis** polimer kembali kepada monomernya.
+
+> Pempolimeran kondensasi membebaskan molekul kecil pada setiap pautan baharu, maka polimer sentiasa lebih ringan daripada monomer yang membentuknya.
