@@ -1,151 +1,105 @@
 export const metadata = {
   title: "Multiplication and Division of Functions",
-    description: "Form products and quotients of functions, determine their domains, and exclude zeros of the denominator.",
+  description:
+    "Form products and quotients of functions, determine their domains, and exclude zeros of the denominator.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2025-04-27",
   dateModified: "2026-11-08",
   subject: "Function Composition and Inverse Function",
 };
 
-## Multiplication of Two Functions
+## Pointwise Multiplication
 
-The product function multiplies <InlineMath math="f(x)" /> and <InlineMath math="g(x)" /> at the same input <InlineMath math="x" />. This produces the new function <InlineMath math="(f\cdot g)" />.
+The product function multiplies <InlineMath math="f(x)" /> and <InlineMath math="g(x)" /> at the same input <InlineMath math="x" />, producing a new function written <InlineMath math="f \cdot g" />. Multiplying by a constant function stretches every vertical height on the graph by that constant factor.
 
-<ContentStack>
-  <MathVisual
-    title={<><InlineMath math="f(x) = x" />, <InlineMath math="g(x) = 2" /> and <InlineMath math="(f \cdot g)(x) = 2x" /></>}
-    description={<>At every input the product line is twice as high as <InlineMath math="f" />, because <InlineMath math="g(x) = 2" /> multiplies each output by <InlineMath math="2" />. At <InlineMath math="x = 2" />: <InlineMath math="2 \cdot 2 = 4" />.</>}
-    labels={{
-      f: <InlineMath math="f(x) = x" />,
-      g: <InlineMath math="g(x) = 2" />,
-      prod: <InlineMath math="(f \cdot g)(x) = 2x" />,
-    }}
-    scene={{
-      space: "plane",
-      frame: { kind: "cartesian", x: { min: -3.5, max: 3.5 }, y: { min: -6.5, max: 6.5 } },
-      view: { kind: "fit", padding: 0.3 },
-      objects: [
-        { id: "f", kind: "segment", from: { x: -3, y: -3 }, to: { x: 3, y: 3 }, appearance: "primary" },
-        { id: "g", kind: "segment", from: { x: -3, y: 2 }, to: { x: 3, y: 2 }, appearance: "construction" },
-        { id: "prod", kind: "segment", from: { x: -3, y: -6 }, to: { x: 3, y: 6 }, appearance: "secondary" },
-        { id: "f2", kind: "point", at: { x: 2, y: 2 }, appearance: "primary" },
-        { id: "prod2", kind: "point", at: { x: 2, y: 4 }, appearance: "secondary" },
-      ],
-      labels: [
-        { key: "f", objectId: "f", at: { x: 3, y: 3 }, placement: "right" },
-        { key: "g", objectId: "g", at: { x: -3, y: 2 }, placement: "above" },
-        { key: "prod", objectId: "prod", at: { x: 3, y: 6 }, placement: "left" },
-      ],
-    }}
-  />
+<MathVisual
+  title={<>Scaling <InlineMath math="f(x) = x" /> by <InlineMath math="g(x) = 2" /></>}
+  description={<>At every input, the product line rises twice as high as <InlineMath math="f" /> because <InlineMath math="g" /> doubles every output.</>}
+  labels={{
+    f: <InlineMath math="f(x) = x" />,
+    g: <InlineMath math="g(x) = 2" />,
+    prod: <InlineMath math="f \cdot g" />,
+  }}
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -3.5, max: 3.5 }, y: { min: -6.5, max: 6.5 } },
+    view: { kind: "fit", padding: 0.3 },
+    objects: [
+      { id: "f", kind: "segment", from: { x: -3, y: -3 }, to: { x: 3, y: 3 }, appearance: "primary" },
+      { id: "g", kind: "segment", from: { x: -3, y: 2 }, to: { x: 3, y: 2 }, appearance: "construction" },
+      { id: "prod", kind: "segment", from: { x: -3, y: -6 }, to: { x: 3, y: 6 }, appearance: "secondary" },
+      { id: "f2", kind: "point", at: { x: 2, y: 2 }, appearance: "primary" },
+      { id: "prod2", kind: "point", at: { x: 2, y: 4 }, appearance: "secondary" },
+    ],
+    labels: [
+      { key: "f", objectId: "f", at: { x: 3, y: 3 }, placement: "right" },
+      { key: "g", objectId: "g", at: { x: -3, y: 2 }, placement: "above" },
+      { key: "prod", objectId: "prod", at: { x: 3, y: 6 }, placement: "left" },
+    ],
+  }}
+/>
 
-  <BlockMath math="(f \cdot g)(x) = f(x) \cdot g(x)" />
-
-</ContentStack>
-
-A product requires <Highlight>a valid input for both functions</Highlight>. Its domain is the intersection of their domains.
-
-<BlockMath math="D_{f \cdot g} = D_f \cap D_g" />
-
-Use slightly different functions this time:
-
-1.  <InlineMath math="f(x) = x^2" />, with domain <InlineMath math="D_f = \{x | x \in \mathbb{R}\}" /> (all
-    real numbers).
-2.  <InlineMath math="g(x) = x - 1" />, with domain <InlineMath math="D_g = \{x | x \in \mathbb{R}\}" /> (all
-    real numbers).
-
-**Step 1**: Determine the resulting function from multiplication
+At <InlineMath math="x = 2" />, multiplying the height <InlineMath math="2" /> by the constant factor <InlineMath math="2" /> lifts the point straight from <InlineMath math="(2, 2)" /> to <InlineMath math="(2, 4)" />. A product requires <Highlight>a valid input for both functions</Highlight>, so its domain is the intersection of both original domains.
 
 <MathContainer>
   <BlockMath math="(f \cdot g)(x) = f(x) \cdot g(x)" />
-  <BlockMath math="(f \cdot g)(x) = (x^2) \cdot (x - 1)" />
-  <BlockMath math="(f \cdot g)(x) = x^3 - x^2" />
-</MathContainer>
-
-**Step 2**: Determine the domain of the resulting function
-
-We find the **intersection** of <InlineMath math="D_f" /> and <InlineMath math="D_g" />:
-
-<MathContainer>
   <BlockMath math="D_{f \cdot g} = D_f \cap D_g" />
-  <BlockMath math="D_{f \cdot g} = \{x | x \in \mathbb{R}\} \cap \{x | x \in \mathbb{R}\}" />
-  <BlockMath math="D_{f \cdot g} = \{x | x \in \mathbb{R}\}" />
 </MathContainer>
 
-So, the resulting function from multiplication is <InlineMath math="(f \cdot g)(x) = x^3 - x^2" /> with the domain of all real numbers.
+Consider two real polynomials defined for every real number.
 
-Multiply the outputs input by input: at <InlineMath math="x = 2" />, <InlineMath math="f(2) \cdot g(2) = 4 \cdot 1 = 4" />, and at <InlineMath math="x = 3" />, <InlineMath math="9 \cdot 2 = 18" />. The product is <InlineMath math="0" /> at <InlineMath math="x = 0" /> and <InlineMath math="x = 1" />, where one of the factors is <InlineMath math="0" />.
+<MathContainer>
+  <BlockMath math="f(x) = x^2, \quad g(x) = x - 1" />
+  <BlockMath math="(f \cdot g)(x) = x^2(x - 1) = x^3 - x^2" />
+  <BlockMath math="D_{f \cdot g} = \mathbb{R} \cap \mathbb{R} = \mathbb{R}" />
+</MathContainer>
+
+Evaluating this cubic product at five integer inputs reveals where it crosses zero and how quickly it grows once both factors turn positive.
 
 <BarChart
-  title={<>Values of <InlineMath math="(f \cdot g)(x) = x^3 - x^2" /></>}
-  description={<>Bars of <InlineMath math="(f \cdot g)(x) = x^2(x - 1)" /> for <InlineMath math="x = -1, 0, 1, 2, 3" />: <InlineMath math="-2" />, <InlineMath math="0" />, <InlineMath math="0" />, <InlineMath math="4" /> and <InlineMath math="18" />.</>}
+  title={<>Sample outputs of <InlineMath math="f \cdot g" /></>}
+  description={<>Bars of <InlineMath math="x^2(x - 1)" /> across the five integer inputs from <InlineMath math="-1" /> through <InlineMath math="3" />.</>}
   yAxisLabel="Product"
   data={[-1, 0, 1, 2, 3].map((x) => ({ name: String(x), value: x ** 2 * (x - 1) }))}
   chartConfig={{ value: { label: "Product", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-## Division of Two Functions
+The product vanishes at <InlineMath math="x = 0" /> and <InlineMath math="x = 1" /> because one factor equals zero there, then climbs to <InlineMath math="4" /> at <InlineMath math="x = 2" /> and <InlineMath math="18" /> at <InlineMath math="x = 3" />.
 
-Dividing function <InlineMath math="f" /> by function <InlineMath math="g" /> is also similar: we divide the result of <InlineMath math="f(x)" /> by <InlineMath math="g(x)" />. The result is a new function <InlineMath math="(\frac{f}{g})" />.
+## Pointwise Division
 
-<BlockMath math="\left(\frac{f}{g}\right)(x) = \frac{f(x)}{g(x)}" />
-
-Division has one additional condition. Besides being in the domains of <InlineMath math="f" /> and <InlineMath math="g" />, the input <InlineMath math="x" /> must satisfy <InlineMath math="g(x)\neq0" /> <Highlight>so that the denominator is nonzero</Highlight>.
-
-The domain of the division function <InlineMath math="(\frac{f}{g})" /> is the intersection of domains <InlineMath math="D_f" /> and <InlineMath math="D_g" />, but we must _exclude_ all values of <InlineMath math="x" /> that cause <InlineMath math="g(x) = 0" />.
-
-<BlockMath math="D_{\frac{f}{g}}=(D_f\cap D_g)\setminus\{x\mid g(x)=0\}" />
-
-The symbol <InlineMath math="\setminus" /> denotes set difference: remove the listed inputs from the domain intersection.
-
-### Example of Division
-
-We use the same functions as in the multiplication example:
-
-1.  <InlineMath math="f(x) = x^2" />, <InlineMath math="D_f = \{x | x \in \mathbb{R}\}" />
-2.  <InlineMath math="g(x) = x - 1" />, <InlineMath math="D_g = \{x | x \in \mathbb{R}\}" />
-
-**Step 1**: Determine the resulting function from division
-
-<BlockMath math="\left(\frac{f}{g}\right)(x) = \frac{f(x)}{g(x)} = \frac{x^2}{x-1}" />
-
-**Step 2**: Determine the domain of the resulting function
-
-First, find the intersection of <InlineMath math="D_f" /> and <InlineMath math="D_g" />:
-
-<BlockMath math="D_f \cap D_g = \{x | x \in \mathbb{R}\}" />
-
-Second, find the value of <InlineMath math="x" /> that makes <InlineMath math="g(x) = 0" />:
+Dividing <InlineMath math="f" /> by <InlineMath math="g" /> forms the quotient <InlineMath math="f(x)" /> over <InlineMath math="g(x)" /> at each shared input. Alongside intersecting both domains, division imposes one strict extra safeguard: every input must keep <InlineMath math="g(x) \neq 0" /> <Highlight>so that the denominator never equals zero</Highlight>.
 
 <MathContainer>
-  <BlockMath math="g(x) = 0" />
-  <BlockMath math="x - 1 = 0" />
-  <BlockMath math="x = 1" />
+  <BlockMath math="\left(\frac{f}{g}\right)(x) = \frac{f(x)}{g(x)}" />
+  <BlockMath math="D_{\frac{f}{g}} = (D_f \cap D_g) \setminus \{x \mid g(x) = 0\}" />
 </MathContainer>
 
-Third, **exclude the value** <InlineMath math="x=1" /> from the intersection of the domains:
+> Canceling a common algebraic factor simplifies the formula everywhere else, yet it never adds the excluded zero back into the domain.
 
-<BlockMath math="D_{\frac{f}{g}}=\{x\mid x\in\mathbb{R}\}\setminus\{1\}" />
+### Building a Quotient
 
-Or it can also be written as:
+Apply the quotient rule to the same pair <InlineMath math="f(x) = x^2" /> and <InlineMath math="g(x) = x - 1" />, both defined on all real numbers. Solving <InlineMath math="g(x) = 0" /> finds the single **excluded input**.
 
-<BlockMath math="D_{\frac{f}{g}} = \{x | x \in \mathbb{R}, x \neq 1\}" />
+<MathContainer>
+  <BlockMath math="\left(\frac{f}{g}\right)(x) = \frac{x^2}{x - 1}" />
+  <BlockMath math="x - 1 = 0 \implies x = 1" />
+  <BlockMath math="D_{\frac{f}{g}} = \mathbb{R} \setminus \{1\} = \{x \mid x \in \mathbb{R},\; x \neq 1\}" />
+</MathContainer>
 
-So, the resulting function from division is <InlineMath math="(\frac{f}{g})(x) = \frac{x^2}{x-1}" /> with the domain of all real numbers except <InlineMath math="x=1" />.
+The set-difference symbol <InlineMath math="\setminus" /> strips <InlineMath math="1" /> out of the real line so every remaining input produces a valid real quotient.
 
-### Simplifying does not enlarge the domain
+### Canceling Leaves a Hole
 
-If the numerator and denominator have a common factor, we may cancel that factor only where it is nonzero.
+When numerator and denominator share a factor, you may cancel it only where that factor is nonzero. Even after simplification, the rule keeps its **original domain restriction**.
 
-<BlockMath math="h(x)=\frac{x^2-1}{x-1}=\frac{(x-1)(x+1)}{x-1}=x+1,\quad x\neq1" />
+<BlockMath math="h(x) = \frac{x^2 - 1}{x - 1} = \frac{(x - 1)(x + 1)}{x - 1} = x + 1, \quad x \neq 1" />
 
-The simplified formula keeps the **original domain restriction**. At input two, the fraction and simplified expression both equal three. At input one, the original fraction is undefined even though the linear expression equals two.
-
-<InlineMath math="h(x) = \frac{x^2 - 1}{x - 1}" /> has the graph of <InlineMath math="y = x + 1" /> with one point removed. At <InlineMath math="x = 1" /> the fraction is undefined, so the line has a hole at <InlineMath math="(1, 2)" />. At <InlineMath math="x = 2" /> both formulas give <InlineMath math="3" />.
+At <InlineMath math="x = 2" />, both the original fraction and <InlineMath math="x + 1" /> yield <InlineMath math="3" />. At <InlineMath math="x = 1" />, the original fraction stays undefined, punching an open hole right out of the straight line.
 
 <MathVisual
   title={<>The line <InlineMath math="y = x + 1" /> with a hole at <InlineMath math="(1, 2)" /></>}
-  description={<>The graph of <InlineMath math="h(x) = \frac{x^2 - 1}{x - 1}" />: the line <InlineMath math="y = x + 1" /> with an open circle at <InlineMath math="(1, 2)" /> and the point <InlineMath math="(2, 3)" />.</>}
+  description={<>The graph of <InlineMath math="h" /> matches <InlineMath math="y = x + 1" /> with an open circle at <InlineMath math="(1, 2)" /> and a solid point at <InlineMath math="(2, 3)" />.</>}
   labels={{
     hole: <InlineMath math="(1, 2)" />,
     value: <InlineMath math="(2, 3)" />,
@@ -169,71 +123,41 @@ The simplified formula keeps the **original domain restriction**. At input two, 
   }}
 />
 
-## Practice Problems
+That open ring at <InlineMath math="(1, 2)" /> reminds you to determine the quotient's domain before canceling any factor from top and bottom.
 
-Given the function <InlineMath math="f(x) = \sqrt{x+4}" /> with <InlineMath math="D_f = \{x | x \ge -4, x \in \mathbb{R}\}" /> and function <InlineMath math="g(x) = x^2 - 9" /> with <InlineMath math="D_g = \{x | x \in \mathbb{R}\}" />.
+## Radical Product and Ratio
 
-1.  Determine <InlineMath math="(f \cdot g)(x)" /> and its **domain** <InlineMath math="D_{f \cdot g}" />.
-2.  Determine <InlineMath math="(\frac{f}{g})(x)" /> and its domain <InlineMath math="D_{\frac{f}{g}}" />.
-3.  Calculate the value of <InlineMath math="(f \cdot g)(5)" />.
-4.  Is <InlineMath math="(\frac{f}{g})(3)" /> defined? Explain.
-
-### Worked Solutions
-
-**Problem 1**. Multiply the two function values at the same input, then check both domain restrictions.
+Pairing a square-root function with a quadratic function demonstrates how a radical lower bound and denominator roots combine. Consider these two rules and their domains.
 
 <MathContainer>
-  <BlockMath math="(f \cdot g)(x) = f(x) \cdot g(x)" />
-  <BlockMath math="(f \cdot g)(x) = (\sqrt{x+4}) \cdot (x^2 - 9)" />
-  <BlockMath math="(f \cdot g)(x) = (x^2 - 9)\sqrt{x+4}" />
+  <BlockMath math="f(x) = \sqrt{x + 4}, \quad D_f = [-4, \infty)" />
+  <BlockMath math="g(x) = x^2 - 9, \quad D_g = \mathbb{R}" />
 </MathContainer>
 
-Finding **Domain** <InlineMath math="D_{f \cdot g}" />:
+For the **product**, multiply both rules directly and intersect the two domains, leaving every real number from <InlineMath math="-4" /> upward.
 
 <MathContainer>
-  <BlockMath math="D_{f \cdot g} = D_f \cap D_g" />
-  <BlockMath math="D_{f \cdot g} = \{x | x \ge -4, x \in \mathbb{R}\} \cap \{x | x \in \mathbb{R}\}" />
-  <BlockMath math="D_{f \cdot g} = \{x | x \ge -4, x \in \mathbb{R}\}" />
+  <BlockMath math="(f \cdot g)(x) = (x^2 - 9)\sqrt{x + 4}" />
+  <BlockMath math="D_{f \cdot g} = [-4, \infty) \cap \mathbb{R} = [-4, \infty)" />
 </MathContainer>
 
-So, <InlineMath math="(f \cdot g)(x) = (x^2 - 9)\sqrt{x+4}" /> with domain <InlineMath math="\{x | x \ge -4, x \in \mathbb{R}\}" />.
-
-**Problem 2**. Divide the first function value by the second. The denominator must be nonzero.
-
-<BlockMath math="\left(\frac{f}{g}\right)(x) = \frac{f(x)}{g(x)} = \frac{\sqrt{x+4}}{x^2 - 9}" />
-
-Finding Domain <InlineMath math="D_{\frac{f}{g}}" />:
-
-Domain intersection: <InlineMath math="D_f \cap D_g = \{x | x \ge -4, x \in \mathbb{R}\}" />.
-
-Find <InlineMath math="x" /> that makes <InlineMath math="g(x)=0" />:
+For the **quotient**, solve <InlineMath math="x^2 - 9 = 0" /> to locate both zeros of the denominator, namely <InlineMath math="x = -3" /> and <InlineMath math="x = 3" />, and strip both from the intersection.
 
 <MathContainer>
-  <BlockMath math="g(x) = 0" />
-  <BlockMath math="x^2 - 9 = 0" />
-  <BlockMath math="(x-3)(x+3) = 0" />
-  <BlockMath math="x = 3 \text{ or } x = -3" />
+  <BlockMath math="\left(\frac{f}{g}\right)(x) = \frac{\sqrt{x + 4}}{x^2 - 9}" />
+  <BlockMath math="D_{\frac{f}{g}} = [-4, \infty) \setminus \{-3, 3\}" />
 </MathContainer>
 
-Exclude <InlineMath math="x=3" /> and <InlineMath math="x=-3" /> from the **domain intersection**:
+Notice that both <InlineMath math="-3" /> and <InlineMath math="3" /> lie inside <InlineMath math="[-4, \infty)" />, so both must be explicitly removed from the quotient domain.
 
-<BlockMath math="D_{\frac fg}=\{x\in\mathbb R\mid x\geq-4\}\setminus\{-3,3\}" />
+## Testing Valid Inputs
 
-Or it can be written as:
+Always check the combined domain before plugging in a concrete number. First test <InlineMath math="x = 5" /> in the **product** <InlineMath math="f \cdot g" />: since <InlineMath math="5 \ge -4" />, the input is valid and evaluates cleanly.
 
-<BlockMath math="D_{\frac fg}=[-4,\infty)\setminus\{-3,3\}" />
+<BlockMath math="(f \cdot g)(5) = (5^2 - 9)\sqrt{5 + 4} = 16 \cdot 3 = 48" />
 
-So, <InlineMath math="(\frac{f}{g})(x) = \frac{\sqrt{x+4}}{x^2 - 9}" /> with domain <InlineMath math="\{x | x \ge -4, x \neq -3, x \neq 3\}" />.
+Now test <InlineMath math="x = 3" /> in the **quotient** <InlineMath math="\frac{f}{g}" />. Although <InlineMath math="3" /> satisfies <InlineMath math="3 \ge -4" /> inside the radical, substituting it into the denominator gives <InlineMath math="g(3) = 0" />.
 
-**Problem 3**. Substitute the requested input into the **product already calculated**: <InlineMath math="(f \cdot g)(x) = (x^2 - 9)\sqrt{x+4}" />.
+<BlockMath math="g(3) = 3^2 - 9 = 0" />
 
-Since <InlineMath math="5 \ge -4" />, <InlineMath math="x=5" /> is in the domain <InlineMath math="D_{f \cdot g}" />.
-
-<MathContainer>
-  <BlockMath math="(f \cdot g)(5) = (5^2 - 9)\sqrt{5+4}" />
-  <BlockMath math="(f \cdot g)(5) = (25 - 9)\sqrt{9}" />
-  <BlockMath math="(f \cdot g)(5) = (16)(3)" />
-  <BlockMath math="(f \cdot g)(5) = 48" />
-</MathContainer>
-
-**Problem 4**. Undefined. We look at the domain of <InlineMath math="(\frac{f}{g})(x)" /> from number <InlineMath math="2" />, which is <InlineMath math="\{x | x \ge -4, x \neq -3, x \neq 3\}" />. The value <InlineMath math="x=3" /> is explicitly excluded from the domain because it would cause the denominator <InlineMath math="g(x) = x^2 - 9" /> to become zero (<InlineMath math="3^2 - 9 = 0" />). **Division by zero** is not allowed in mathematics.
+Because **division by zero** is undefined, the quotient has no value at <InlineMath math="x = 3" />, confirming why denominator zeros must always be excluded first.

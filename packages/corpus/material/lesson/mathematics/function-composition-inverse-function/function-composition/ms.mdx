@@ -1,38 +1,25 @@
 export const metadata = {
   title: "Fungsi Gubahan",
-  description: "Gubah fungsi mengikut tertib dan bandingkan hasilnya apabila tertib itu diterbalikkan.",
+  description:
+    "Gubah fungsi mengikut tertib dan bandingkan hasilnya apabila tertib itu diterbalikkan.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2025-04-27",
   dateModified: "2026-11-08",
   subject: "Fungsi Gubahan dan Fungsi Songsang",
 };
 
-## Menggunakan Satu Fungsi Selepas Fungsi yang Lain
+## Menggubah Fungsi Berturutan
 
-Sebuah kedai mengenakan diskaun dan potongan harga tetap yang sama dalam dua tertib yang berbeza:
+Fungsi gubahan ialah <Highlight>gabungan dua atau lebih fungsi secara berturutan</Highlight> untuk menghasilkan satu fungsi baharu. Diberi <InlineMath math="g: A \to B" /> dan <InlineMath math="f: B \to C" />, gubahannya <InlineMath math="f \circ g" /> memetakan input terus dari <InlineMath math="A" /> ke <InlineMath math="C" /> dengan mengenakan <InlineMath math="g" /> dahulu lalu menghantar outputnya ke <InlineMath math="f" />.
 
-1.  **Promosi A**: Diskaun <InlineMath math="20\%" />, kemudian potongan lagi sebanyak <InlineMath math="\text{Rp}25{,}000.00" />.
-2.  **Promosi B**: Potongan harga sebanyak <InlineMath math="\text{Rp}25{,}000.00" />, kemudian diskaun <InlineMath math="20\%" />.
+<MathContainer>
+  <BlockMath math="(f \circ g)(x) = f(g(x))" />
+  <BlockMath math="D_{f \circ g} = \{x \in D_g \mid g(x) \in D_f\}" />
+</MathContainer>
 
-Adakah kedua-dua promosi menghasilkan harga akhir yang sama? Kita boleh menjawabnya dengan menulis setiap operasi sebagai fungsi, kemudian menggubah kedua-dua fungsi itu mengikut tertib yang dinyatakan.
+> Baca tatatanda gubahan dari kanan ke kiri: fungsi dalaman bertindak ke atas input terlebih dahulu, kemudian fungsi luaran memproses hasil perantaraan itu.
 
-### Takrif Gubahan Fungsi
-
-Gubahan fungsi ialah <Highlight>gabungan dua atau lebih fungsi secara berturutan</Highlight> untuk menghasilkan fungsi baharu.
-
-Jika kita ada fungsi <InlineMath math="g: A \to B" /> dan fungsi <InlineMath math="f: B \to C" />, maka gubahannya, yang ditulis sebagai <InlineMath math="(f \circ g)(x)" />, ialah fungsi baharu yang memetakan terus dari domain <InlineMath math="A" /> ke kodomain <InlineMath math="C" />.
-
-Maksudnya, kita kenakan fungsi <InlineMath math="g" /> dahulu, kemudian kita masukkan hasilnya ke dalam fungsi <InlineMath math="f" />.
-
-Secara matematik, ini ditulis sebagai:
-
-<BlockMath math="(f \circ g)(x) = f(g(x))" />
-
-Fungsi gubahan itu hanya tertakrif untuk input <InlineMath math="x" /> dalam domain <InlineMath math="g" /> yang outputnya, <InlineMath math="g(x)" />, berada dalam domain <InlineMath math="f" />:
-
-<BlockMath math="D_{f\circ g}=\{x\in D_g\mid g(x)\in D_f\}" />
-
-Ikut setiap input melalui mesin-mesin itu: mula-mula <InlineMath math="g(x) = x^2 - 3" />, kemudian <InlineMath math="f(u) = 2u + 1" />. Input <InlineMath math="2" /> pergi ke <InlineMath math="1" /> dan kemudian ke <InlineMath math="3" />. Input <InlineMath math="-1" /> dan <InlineMath math="1" /> kedua-duanya sampai ke <InlineMath math="-2" /> selepas <InlineMath math="g" />, jadi kedua-duanya berakhir pada output yang sama, iaitu <InlineMath math="-3" />.
+Jejak empat input melalui <InlineMath math="g(x) = x^2 - 3" /> dahulu dan kemudian melalui <InlineMath math="f(u) = 2u + 1" />. Input <InlineMath math="2" /> bergerak ke <InlineMath math="1" /> dan berakhir pada <InlineMath math="3" />, manakala <InlineMath math="-1" /> dan <InlineMath math="1" /> kedua-duanya tiba pada <InlineMath math="-2" /> sebelum berakhir bersama di <InlineMath math="-3" />.
 
 <MathVisual
   title={<>Menjejak input melalui g dan kemudian f</>}
@@ -79,40 +66,25 @@ Ikut setiap input melalui mesin-mesin itu: mula-mula <InlineMath math="g(x) = x^
   }}
 />
 
-### Pengiraan Promosi
+Setiap garis patah melintasi paksi tengah untuk menunjukkan bahawa **nilai perantaraan** daripada <InlineMath math="g" /> menjadi input tepat yang diserahkan kepada <InlineMath math="f" />.
 
-Kira harga akhir bagi barang yang bernilai <InlineMath math="\text{Rp}200{,}000.00" />. Contoh ringkas ini mengabaikan cukai, syarat pembelian minimum, dan had harga terendah supaya hanya tertib kedua-dua operasi itu yang berubah.
+## Membandingkan Tertib Promosi
 
-Katakan <InlineMath math="x" /> ialah harga asal barang itu.
+Katakan sebuah kedai menggabungkan diskaun <InlineMath math="20\%" /> dengan baucar tetap <InlineMath math="\text{Rp}25{,}000" /> pada barang bernilai <InlineMath math="\text{Rp}200{,}000" />, tanpa cukai atau had minimum. Tulis setiap pelarasan sebagai fungsi bagi harga asal <InlineMath math="x" />.
 
-- **Fungsi diskaun <InlineMath math="20\%" />**: <InlineMath math="d(x) = x - 0.20x = 0.80x" />
-- **Fungsi potongan <InlineMath math="\text{Rp}25{,}000.00" />**: <InlineMath math="p(x) = x - 25000" />
+<MathContainer>
+  <BlockMath math="d(x) = x - 0.20x = 0.80x" />
+  <BlockMath math="p(x) = x - 25000" />
+</MathContainer>
 
-Sekarang gubah kedua-dua fungsi ini mengikut urutan promosi:
+Mengenakan diskaun peratusan dahulu (**Promosi A**) mengira <InlineMath math="p \circ d" />, manakala menolak baucar dahulu (**Promosi B**) mengira <InlineMath math="d \circ p" />.
 
-**Promosi A (Diskaun dahulu, kemudian potongan harga)**: Kita mencari <InlineMath math="(p \circ d)(x)" />
+<MathContainer>
+  <BlockMath math="(p \circ d)(x) = 0.80x - 25000 \implies (p \circ d)(200000) = 135000" />
+  <BlockMath math="(d \circ p)(x) = 0.80(x - 25000) = 0.80x - 20000 \implies (d \circ p)(200000) = 140000" />
+</MathContainer>
 
-<BlockMath math="\begin{aligned} (p \circ d)(x) &amp;= p(d(x)) \\ &amp;= p(0.80x) \\ &amp;= 0.80x - 25000 \end{aligned}" />
-
-Untuk <InlineMath math="x = 200000" />:
-
-<BlockMath math="\begin{aligned} &amp;(p \circ d)(200000) \\ &amp;= 0.80(200000) - 25000 \\ &amp;= 160000 - 25000 \\ &amp;= 135000 \end{aligned}" />
-
-Jadi, harga akhir dengan Promosi A ialah <InlineMath math="\text{Rp}135{,}000.00" />.
-
-**Promosi B (Potongan harga dahulu, kemudian diskaun)**: Kita mencari <InlineMath math="(d \circ p)(x)" />
-
-<BlockMath math="\begin{aligned}(d \circ p)(x) &= d(p(x)) \\ &= d(x - 25000) \\ &= 0.80(x - 25000) \\ &= 0.80x - 20000\end{aligned}" />
-
-Untuk <InlineMath math="x = 200000" />:
-
-<BlockMath math="\begin{aligned} &amp;(d \circ p)(200000) \\ &amp;= 0.80(200000) - 20000 \\ &amp;= 160000 - 20000 \\ &amp;= 140000 \end{aligned}" />
-
-Jadi, harga akhir dengan Promosi B ialah <InlineMath math="\text{Rp}140{,}000.00" />.
-
-Bagi barang ini, Promosi A (<InlineMath math="p \circ d" />) memberikan harga akhir <InlineMath math="\text{Rp}135{,}000.00" />, manakala Promosi B (<InlineMath math="d \circ p" />) memberikan <InlineMath math="\text{Rp}140{,}000.00" />. Menukar tertib mengubah hasilnya, jadi secara umumnya <InlineMath math="(f \circ g)(x) \neq (g \circ f)(x)" />.
-
-Ikut **harga perantaraan** selepas operasi pertama. Dalam Promosi B, diskaun peratusan itu turut dikenakan pada potongan tetap, jadi nilai sebenar potongan itu menjadi lebih kecil.
+Ikut **harga perantaraan** selepas langkah pertama. Dalam Promosi B, diskaun peratusan mengecilkan nilai baucar sebanyak <InlineMath math="20\%" />, menjadikan potongan berkesannya hanya <InlineMath math="\text{Rp}20{,}000" /> bukannya <InlineMath math="\text{Rp}25{,}000" />.
 
 <Mermaid
   title={<>Dua Tertib Promosi</>}
@@ -124,7 +96,7 @@ Ikut **harga perantaraan** selepas operasi pertama. Dalam Promosi B, diskaun per
   B1 -->|"Diskaun 20%"| B2["Rp140000"]`}
 />
 
-Berikut ialah kedua-dua harga akhir secara bersebelahan. Jika diskaun <InlineMath math="20\%" /> diambil dahulu dan kemudian jumlah tetap ditolak, harga akhirnya <InlineMath math="\text{Rp}135{,}000" />, manakala tertib yang satu lagi berakhir pada <InlineMath math="\text{Rp}140{,}000" />. Dua fungsi yang sama dalam tertib yang berbeza memberikan hasil yang berbeza.
+Membandingkan kedua-dua titik akhir sebelah-menyebelah mengesahkan bahawa mengambil diskaun peratusan dahulu menjimatkan tambahan <InlineMath math="\text{Rp}5{,}000" />.
 
 <BarChart
   title={<>Harga akhir bagi setiap tertib promosi</>}
@@ -134,42 +106,24 @@ Berikut ialah kedua-dua harga akhir secara bersebelahan. Jika diskaun <InlineMat
   chartConfig={{ value: { label: "Harga akhir (Rp)", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-## Membandingkan Dua Tertib Gubahan
+Jurang antara kedua-dua palang menunjukkan secara visual mengapa menyongsangkan tertib dua fungsi lazimnya melahirkan dua keputusan berbeza.
 
-Katakan kita ada dua fungsi:
+## Membalikkan Tertib Algebra
+
+Menguji dua rumus asas mengesahkan secara algebra bahawa gubahan fungsi **tidak kalis tukar tertib**. Mulakan dengan petua linear dan kuadratik di bawah.
 
 <MathContainer>
-  <BlockMath math="f(x) = 2x + 1" />
-  <BlockMath math="g(x) = x^2 - 3" />
+  <BlockMath math="f(x) = 2x + 1, \quad g(x) = x^2 - 3" />
 </MathContainer>
 
-Tentukan <InlineMath math="(f \circ g)(x)" /> dan <InlineMath math="(g \circ f)(x)" />.
+Gantikan <InlineMath math="g(x)" /> ke dalam <InlineMath math="f" /> untuk membentuk <InlineMath math="f \circ g" />, kemudian gantikan <InlineMath math="f(x)" /> ke dalam <InlineMath math="g" /> untuk membentuk <InlineMath math="g \circ f" />.
 
-**Penyelesaian**:
+<MathContainer>
+  <BlockMath math="(f \circ g)(x) = 2(x^2 - 3) + 1 = 2x^2 - 5" />
+  <BlockMath math="(g \circ f)(x) = (2x + 1)^2 - 3 = 4x^2 + 4x - 2" />
+</MathContainer>
 
-**Mencari <InlineMath math="(f \circ g)(x)" />**:
-
-<BlockMath math="(f \circ g)(x) = f(g(x)) = f(x^2 - 3)" />
-
-Gantikan <InlineMath math="x" /> dalam <InlineMath math="f(x)" /> dengan <InlineMath math="g(x)" />:
-
-<BlockMath math="\begin{aligned} f(x^2 - 3) &amp;= 2(x^2 - 3) + 1 \\ &amp;= 2x^2 - 6 + 1 \\ &amp;= 2x^2 - 5 \end{aligned}" />
-
-Jadi, <InlineMath math="(f \circ g)(x) = 2x^2 - 5" />.
-
-**Mencari <InlineMath math="(g \circ f)(x)" />**:
-
-<BlockMath math="(g \circ f)(x) = g(f(x)) = g(2x + 1)" />
-
-Gantikan <InlineMath math="x" /> dalam <InlineMath math="g(x)" /> dengan <InlineMath math="f(x)" />:
-
-<BlockMath math="\begin{aligned} g(2x + 1) &amp;= (2x + 1)^2 - 3 \\ &amp;= (4x^2 + 4x + 1) - 3 \\ &amp;= 4x^2 + 4x - 2 \end{aligned}" />
-
-Jadi, <InlineMath math="(g \circ f)(x) = 4x^2 + 4x - 2" />.
-
-Oleh sebab <InlineMath math="(f \circ g)(x) \neq (g \circ f)(x)" />, gubahan fungsi tidak kalis tukar tertib.
-
-Kedua-dua tertib sebagai graf: <InlineMath math="(f \circ g)(x) = 2(x^2 - 3) + 1 = 2x^2 - 5" /> dan <InlineMath math="(g \circ f)(x) = (2x + 1)^2 - 3 = 4x^2 + 4x - 2" />. Kedua-duanya ialah dua parabola yang berbeza. Pada <InlineMath math="x = 1" />, yang pertama memberikan <InlineMath math="-3" /> dan yang kedua memberikan <InlineMath math="6" />, jadi menukar tertib mengubah fungsinya.
+Kedua-dua ungkapan itu mentakrifkan dua parabola yang berlainan sama sekali. Memplot kedua-duanya pada satu satah koordinat menonjolkan jurang outputnya pada <InlineMath math="x = 1" />.
 
 <MathVisual
   title={<>Dua tertib gubahan memberikan parabola yang berbeza</>}
@@ -199,30 +153,31 @@ Kedua-dua tertib sebagai graf: <InlineMath math="(f \circ g)(x) = 2(x^2 - 3) + 1
   }}
 />
 
-## Domain Mesti Mengikut Tertib
+Pada <InlineMath math="x = 1" />, <InlineMath math="f \circ g" /> menghasilkan <InlineMath math="-3" /> manakala <InlineMath math="g \circ f" /> menghasilkan <InlineMath math="6" />, membuktikan bahawa tertib mengubah fungsi yang terhasil.
 
-Gubahan tidak sama dengan pendaraban dua fungsi, dan domainnya tidak boleh dicari dengan melihat **rumus akhir** sahaja. Katakan
+## Domain Fungsi Gubahan
 
-<MathContainer>
-  <BlockMath math="f(u)=\sqrt{u-1}" />
-  <BlockMath math="g(x)=x^2" />
-</MathContainer>
+Gubahan berbeza daripada pendaraban titik demi titik, dan domainnya tidak boleh ditentukan daripada rumus ringkas semata-mata. Setiap input sah mesti melepasi **petua dalaman dan petua luaran** mengikut tertib. Jika mana-mana peringkat gagal menghasilkan nilai nyata, input itu terus disingkirkan daripada domain gubahan.
 
-Maka
+### Menyemak Dua Peringkat
 
-<BlockMath math="(f\circ g)(x)=\sqrt{x^2-1}" />
-
-Input itu mesti memenuhi <InlineMath math="x\in D_g=\mathbb{R}" /> dan <InlineMath math="g(x)=x^2\in D_f=[1,\infty)" />. Oleh itu,
+Pertimbangkan punca kuasa dua luaran yang menerima output fungsi kuasa dua dalaman. Nilai kuasa dua perantaraan mesti kekal dalam **domain luaran** <InlineMath math="[1, \infty)" />.
 
 <MathContainer>
-  <BlockMath math="x^2\ge 1" />
-  <BlockMath math="D_{f\circ g}=(-\infty,-1]\cup[1,\infty)" />
+  <BlockMath math="f(u) = \sqrt{u - 1}, \quad g(x) = x^2" />
+  <BlockMath math="(f \circ g)(x) = \sqrt{x^2 - 1}" />
+  <BlockMath math="x^2 \ge 1 \implies D_{f \circ g} = (-\infty, -1] \cup [1, \infty)" />
 </MathContainer>
 
-Semakan ini menerangkan sebab nilai di antara <InlineMath math="-1" /> dan <InlineMath math="1" /> dikecualikan: nilai-nilai itu menjadikan ungkapan di bawah tanda punca kuasa dua negatif.
+Sebarang input di antara <InlineMath math="-1" /> dan <InlineMath math="1" /> menghasilkan kuasa dua yang lebih kecil daripada <InlineMath math="1" />, lalu menjadikan ungkapan di bawah punca kuasa dua negatif dan dikecualikan.
 
-**Kekalkan sekatan domain selepas mempermudahkan**. Ambil <InlineMath math="a(u)=1/u" /> dan <InlineMath math="b(x)=1/x" />, kedua-duanya tertakrif pada nombor nyata bukan sifar:
+### Mengekalkan Had Awal
 
-<BlockMath math="(a\circ b)(x)=\frac1{1/x}=x,\qquad D_{a\circ b}=\mathbb{R}\setminus\{0\}" />
+Sentiasa **kekalkan sekatan domain dalaman** walaupun pemudahan algebra kelihatan menghapuskannya. Gubah dua fungsi salingan yang tertakrif bagi semua nombor nyata bukan sifar.
 
-Rumus akhir itu kelihatan seperti fungsi identiti, tetapi <InlineMath math="x=0" /> masih dikecualikan kerana operasi pertama, <InlineMath math="b(0)" />, tidak tertakrif.
+<MathContainer>
+  <BlockMath math="a(u) = \frac{1}{u}, \quad b(x) = \frac{1}{x}" />
+  <BlockMath math="(a \circ b)(x) = \frac{1}{1/x} = x, \quad D_{a \circ b} = \mathbb{R} \setminus \{0\}" />
+</MathContainer>
+
+Walaupun rumus ringkasnya kelihatan seperti fungsi identiti <InlineMath math="x" />, input <InlineMath math="x = 0" /> kekal dikecualikan kerana langkah dalaman <InlineMath math="b(0)" /> tidak tertakrif sejak awal. Mencatat syarat setiap langkah sebelum mempermudahkan memastikan domain akhir kekal tepat.

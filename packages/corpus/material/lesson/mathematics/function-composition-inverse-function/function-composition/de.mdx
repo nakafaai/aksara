@@ -1,38 +1,25 @@
 export const metadata = {
   title: "Funktionskomposition",
-  description: "Verknüpfe Funktionen nacheinander und vergleiche das Ergebnis, wenn ihre Reihenfolge vertauscht wird.",
+  description:
+    "Verknüpfe Funktionen nacheinander und vergleiche das Ergebnis, wenn ihre Reihenfolge vertauscht wird.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2026-08-22",
   dateModified: "2026-11-08",
   subject: "Funktionskomposition und Umkehrfunktion",
 };
 
-## Funktionen nacheinander anwenden
+## Funktionen verketten
 
-Ein Geschäft wendet denselben Rabatt und denselben festen Preisnachlass in zwei verschiedenen Reihenfolgen an:
+Unter Funktionskomposition versteht man <Highlight>die schrittweise Verkettung zweier oder mehrerer Funktionen</Highlight> zu einer neuen Funktion. Für <InlineMath math="g: A \to B" /> und <InlineMath math="f: B \to C" /> bildet <InlineMath math="f \circ g" /> direkt von <InlineMath math="A" /> nach <InlineMath math="C" /> ab, indem zuerst <InlineMath math="g" /> wirkt und sein Ergebnis in <InlineMath math="f" /> wandert.
 
-1.  **Aktion A**: <InlineMath math="20\%" /> Rabatt, dann ein weiterer Abzug von <InlineMath math="\text{Rp}25{.}000{,}00" />.
-2.  **Aktion B**: Preisnachlass von <InlineMath math="\text{Rp}25{.}000{,}00" />, dann ein Rabatt von <InlineMath math="20\%" />.
+<MathContainer>
+  <BlockMath math="(f \circ g)(x) = f(g(x))" />
+  <BlockMath math="D_{f \circ g} = \{x \in D_g \mid g(x) \in D_f\}" />
+</MathContainer>
 
-Führen beide Aktionen zum gleichen Endpreis? Dazu schreiben wir beide Rechenschritte als Funktionen und verknüpfen sie in der jeweils angegebenen Reihenfolge.
+> Lies Verkettungen immer von rechts nach links: Die innere Funktion verarbeitet die Eingabe zuerst, danach übernimmt die äußere Funktion das Zwischenergebnis.
 
-### Definition der Funktionszusammensetzung
-
-Unter Funktionskomposition versteht man <Highlight>die sequentielle Kombination von zwei oder mehr Funktionen</Highlight>, um eine neue Funktion zu erzeugen.
-
-Für Funktionen <InlineMath math="g: A \to B" /> und <InlineMath math="f: B \to C" /> ist ihre Zusammensetzung <InlineMath math="(f \circ g)(x)" /> eine neue Funktion von der Definitionsmenge <InlineMath math="A" /> in die Zielmenge <InlineMath math="C" />.
-
-Das bedeutet, dass wir zuerst die Funktion <InlineMath math="g" /> anwenden und dann ihr Ergebnis in die Funktion <InlineMath math="f" /> eingeben.
-
-Mathematisch wird dies wie folgt geschrieben:
-
-<BlockMath math="(f \circ g)(x) = f(g(x))" />
-
-Die Zusammensetzung ist nur für Eingaben <InlineMath math="x" /> aus der Definitionsmenge von <InlineMath math="g" /> definiert, deren Funktionswert <InlineMath math="g(x)" /> in der Definitionsmenge von <InlineMath math="f" /> liegt:
-
-<BlockMath math="D_{f\circ g}=\{x\in D_g\mid g(x)\in D_f\}" />
-
-Verfolg jede Eingabe durch die Maschinen: zuerst <InlineMath math="g(x) = x^2 - 3" />, dann <InlineMath math="f(u) = 2u + 1" />. Die Eingabe <InlineMath math="2" /> geht zu <InlineMath math="1" /> und dann zu <InlineMath math="3" />. Die Eingaben <InlineMath math="-1" /> und <InlineMath math="1" /> landen nach <InlineMath math="g" /> beide bei <InlineMath math="-2" />, also enden sie bei derselben Ausgabe <InlineMath math="-3" />.
+Verfolge vier Eingaben zuerst durch <InlineMath math="g(x) = x^2 - 3" /> und danach durch <InlineMath math="f(u) = 2u + 1" />. Die Eingabe <InlineMath math="2" /> wandert zu <InlineMath math="1" /> und endet bei <InlineMath math="3" />, während <InlineMath math="-1" /> und <InlineMath math="1" /> beide bei <InlineMath math="-2" /> landen und gemeinsam bei <InlineMath math="-3" /> ankommen.
 
 <MathVisual
   title={<>Eingaben durch g und dann f verfolgen</>}
@@ -79,40 +66,25 @@ Verfolg jede Eingabe durch die Maschinen: zuerst <InlineMath math="g(x) = x^2 - 
   }}
 />
 
-### Berechnung eines Rabatts
+Jeder geknickte Pfad überquert die mittlere Achse und zeigt, dass der **Zwischenwert** von <InlineMath math="g" /> unmittelbar als Eingabe in <InlineMath math="f" /> dient.
 
-Wir berechnen den Endpreis für einen Artikel im Wert von <InlineMath math="\text{Rp}200{.}000{,}00" />. Das vereinfachte Beispiel lässt Steuern, Mindestkaufbedingungen und Preisuntergrenzen unberücksichtigt, sodass nur die Reihenfolge der beiden Operationen variiert.
+## Rabattreihenfolge prüfen
 
-Sei <InlineMath math="x" /> der Anfangspreis des Artikels.
+Ein Geschäft kombiniert <InlineMath math="20\,\%" /> Rabatt und einen festen Abzug von <InlineMath math="\text{Rp}\,25{.}000" /> auf einen Artikel für <InlineMath math="\text{Rp}\,200{.}000" />, ohne Steuern oder Mindestgrenzen. Schreibe jeden Schritt als eigene Funktion des Startpreises <InlineMath math="x" />.
 
-- **<InlineMath math="20\%" /> Rabattfunktion**: <InlineMath math="d(x) = x - 0{,}20x = 0{,}80x" />
-- **<InlineMath math="\text{Rp}25{.}000{,}00" /> Reduktionsfunktion**: <InlineMath math="p(x) = x - 25000" />
+<MathContainer>
+  <BlockMath math="d(x) = x - 0{,}20x = 0{,}80x" />
+  <BlockMath math="p(x) = x - 25000" />
+</MathContainer>
 
-Nun verknüpfen wir die beiden Funktionen in der jeweiligen Reihenfolge der Aktion:
+Wird zuerst der Prozentrabatt angewendet (**Aktion A**), berechnen wir <InlineMath math="p \circ d" />, während der feste Abzug vorab (**Aktion B**) der Verkettung <InlineMath math="d \circ p" /> entspricht.
 
-**Aktion A (erst Rabatt, dann Preisnachlass)**: Wir suchen <InlineMath math="(p \circ d)(x)" />
+<MathContainer>
+  <BlockMath math="(p \circ d)(x) = 0{,}80x - 25000 \implies (p \circ d)(200000) = 135000" />
+  <BlockMath math="(d \circ p)(x) = 0{,}80(x - 25000) = 0{,}80x - 20000 \implies (d \circ p)(200000) = 140000" />
+</MathContainer>
 
-<BlockMath math="\begin{aligned} (p \circ d)(x) &amp;= p(d(x)) \\ &amp;= p(0{,}80x) \\ &amp;= 0{,}80x - 25000 \end{aligned}" />
-
-Für <InlineMath math="x = 200000" />:
-
-<BlockMath math="\begin{aligned} &amp;(p \circ d)(200000) \\ &amp;= 0{,}80(200000) - 25000 \\ &amp;= 160000 - 25000 \\ &amp;= 135000 \end{aligned}" />
-
-Der Endpreis für Aktion A beträgt also <InlineMath math="\text{Rp}135{.}000{,}00" />.
-
-**Aktion B (zuerst Preissenkung, dann Rabatt)**: Wir suchen <InlineMath math="(d \circ p)(x)" />
-
-<BlockMath math="\begin{aligned}(d \circ p)(x) &= d(p(x)) \\ &= d(x - 25000) \\ &= 0{,}80(x - 25000) \\ &= 0{,}80x - 20000\end{aligned}" />
-
-Für <InlineMath math="x = 200000" />:
-
-<BlockMath math="\begin{aligned} &amp;(d \circ p)(200000) \\ &amp;= 0{,}80(200000) - 20000 \\ &amp;= 160000 - 20000 \\ &amp;= 140000 \end{aligned}" />
-
-Der Endpreis mit Aktion B beträgt also <InlineMath math="\text{Rp}140{.}000{,}00" />.
-
-Bei diesem Artikel ergibt Aktion A (<InlineMath math="p \circ d" />) den Endpreis <InlineMath math="\text{Rp}135{.}000{,}00" />, Aktion B (<InlineMath math="d \circ p" />) dagegen <InlineMath math="\text{Rp}140{.}000{,}00" />. Die umgekehrte Reihenfolge verändert also das Ergebnis. Im Allgemeinen gilt <InlineMath math="(f \circ g)(x) \neq (g \circ f)(x)" />.
-
-Verfolge den **Zwischenpreis** nach dem ersten Schritt. Bei Aktion B verkleinert der prozentuale Rabatt auch den festen Abzug. Dessen wirksamer Preisnachlass fällt dadurch geringer aus.
+Verfolge den **Zwischenpreis** nach dem ersten Schritt. Bei Aktion B kürzt der Prozentrabatt den festen Abzug selbst um <InlineMath math="20\,\%" />, sodass effektiv nur <InlineMath math="\text{Rp}\,20{.}000" /> statt <InlineMath math="\text{Rp}\,25{.}000" /> abgezogen werden.
 
 <Mermaid
   title={<>Zwei Reihenfolgen für den Preisnachlass</>}
@@ -124,7 +96,7 @@ Verfolge den **Zwischenpreis** nach dem ersten Schritt. Bei Aktion B verkleinert
   B1 -->|"20% Rabatt"| B2["Rp140000"]`}
 />
 
-Hier stehen die beiden Endpreise nebeneinander. Zuerst <InlineMath math="20\,\%" /> Rabatt und dann den festen Betrag abziehen endet bei <InlineMath math="\text{Rp}\,135.000" />, die andere Reihenfolge bei <InlineMath math="\text{Rp}\,140.000" />. Dieselben zwei Funktionen in anderer Reihenfolge liefern ein anderes Ergebnis.
+Stellt man beide Endpreise nebeneinander, spart der Prozentrabatt am Anfang genau <InlineMath math="\text{Rp}\,5{.}000" /> zusätzlich.
 
 <BarChart
   title={<>Endpreis für jede Reihenfolge der Aktionen</>}
@@ -134,42 +106,24 @@ Hier stehen die beiden Endpreise nebeneinander. Zuerst <InlineMath math="20\,\%"
   chartConfig={{ value: { label: "Endpreis (Rp)", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-## Beide Reihenfolgen der Funktionskomposition vergleichen
+Der Höhenunterschied der beiden Balken macht sofort deutlich, warum das Vertauschen zweier Funktionen meist zwei verschiedene Ergebnisse erzeugt.
 
-Angenommen, wir haben zwei Funktionen:
+## Reihenfolge vertauschen
+
+Zwei einfache Terme zeigen algebraisch, dass die Funktionskomposition **nicht kommutativ** ist. Beginne mit der linearen und der quadratischen Regel unten.
 
 <MathContainer>
-  <BlockMath math="f(x) = 2x + 1" />
-  <BlockMath math="g(x) = x^2 - 3" />
+  <BlockMath math="f(x) = 2x + 1, \quad g(x) = x^2 - 3" />
 </MathContainer>
 
-Bestimme <InlineMath math="(f \circ g)(x)" /> und <InlineMath math="(g \circ f)(x)" />.
+Setze <InlineMath math="g(x)" /> in <InlineMath math="f" /> ein, um <InlineMath math="f \circ g" /> zu erhalten, und setze umgekehrt <InlineMath math="f(x)" /> in <InlineMath math="g" /> ein, um <InlineMath math="g \circ f" /> zu bilden.
 
-**Lösung**:
+<MathContainer>
+  <BlockMath math="(f \circ g)(x) = 2(x^2 - 3) + 1 = 2x^2 - 5" />
+  <BlockMath math="(g \circ f)(x) = (2x + 1)^2 - 3 = 4x^2 + 4x - 2" />
+</MathContainer>
 
-**Berechnung von <InlineMath math="(f \circ g)(x)" />**:
-
-<BlockMath math="(f \circ g)(x) = f(g(x)) = f(x^2 - 3)" />
-
-Ersetze <InlineMath math="x" /> in <InlineMath math="f(x)" /> durch <InlineMath math="g(x)" />:
-
-<BlockMath math="\begin{aligned} f(x^2 - 3) &amp;= 2(x^2 - 3) + 1 \\ &amp;= 2x^2 - 6 + 1 \\ &amp;= 2x^2 - 5 \end{aligned}" />
-
-Also <InlineMath math="(f \circ g)(x) = 2x^2 - 5" />.
-
-**Berechnung von <InlineMath math="(g \circ f)(x)" />**:
-
-<BlockMath math="(g \circ f)(x) = g(f(x)) = g(2x + 1)" />
-
-Ersetze <InlineMath math="x" /> in <InlineMath math="g(x)" /> durch <InlineMath math="f(x)" />:
-
-<BlockMath math="\begin{aligned} g(2x + 1) &amp;= (2x + 1)^2 - 3 \\ &amp;= (4x^2 + 4x + 1) - 3 \\ &amp;= 4x^2 + 4x - 2 \end{aligned}" />
-
-Also <InlineMath math="(g \circ f)(x) = 4x^2 + 4x - 2" />.
-
-Die beiden Ergebnisse sind im Allgemeinen verschieden. Damit ist die Funktionskomposition nicht kommutativ.
-
-Beide Reihenfolgen als Graphen: <InlineMath math="(f \circ g)(x) = 2(x^2 - 3) + 1 = 2x^2 - 5" /> und <InlineMath math="(g \circ f)(x) = (2x + 1)^2 - 3 = 4x^2 + 4x - 2" />. Das sind zwei verschiedene Parabeln. Bei <InlineMath math="x = 1" /> liefert die erste <InlineMath math="-3" /> und die zweite <InlineMath math="6" />, die Reihenfolge zu tauschen ändert also die Funktion.
+Beide Ausdrücke beschreiben völlig verschiedene Parabeln. Im gemeinsamen Koordinatensystem tritt ihr Abstand bei <InlineMath math="x = 1" /> deutlich hervor.
 
 <MathVisual
   title={<>Die beiden Verkettungsreihenfolgen ergeben verschiedene Parabeln</>}
@@ -199,30 +153,31 @@ Beide Reihenfolgen als Graphen: <InlineMath math="(f \circ g)(x) = 2(x^2 - 3) + 
   }}
 />
 
-## Die Definitionsmenge hängt von der Reihenfolge ab
+An der Stelle <InlineMath math="x = 1" /> liefert <InlineMath math="f \circ g" /> den Wert <InlineMath math="-3" />, während <InlineMath math="g \circ f" /> den Wert <InlineMath math="6" /> ergibt, was die Bedeutung der Reihenfolge unterstreicht.
 
-Eine Funktionszusammensetzung ist nicht dasselbe wie das Produkt zweier Funktionen. Für ihre Definitionsmenge müssen die Bedingungen beider Funktionen geprüft werden. Sei
+## Definitionsmenge der Kette
 
-<MathContainer>
-  <BlockMath math="f(u)=\sqrt{u-1}" />
-  <BlockMath math="g(x)=x^2" />
-</MathContainer>
+Eine Verkettung ist etwas anderes als die punktweise Multiplikation, und ihre Definitionsmenge folgt nie allein aus dem vereinfachten Term. Jede gültige Eingabe muss **sowohl die innere als auch die äußere Regel** bestehen. Scheitert nur einer der beiden Schritte, fällt die Eingabe sofort aus der Definitionsmenge heraus.
 
-Dann gilt
+### Beide Schritte prüfen
 
-<BlockMath math="(f\circ g)(x)=\sqrt{x^2-1}" />
-
-Die Eingabe muss sowohl <InlineMath math="x\in D_g=\mathbb{R}" /> als auch <InlineMath math="g(x)=x^2\in D_f=[1,\infty)" /> erfüllen. Daher gilt
+Kombiniere eine äußere Wurzelfunktion mit einer inneren Quadratfunktion. Das Zwischenergebnis muss in der **äußeren Definitionsmenge** <InlineMath math="[1, \infty)" /> liegen.
 
 <MathContainer>
-  <BlockMath math="x^2\ge 1" />
-  <BlockMath math="D_{f\circ g}=(-\infty,-1]\cup[1,\infty)" />
+  <BlockMath math="f(u) = \sqrt{u - 1}, \quad g(x) = x^2" />
+  <BlockMath math="(f \circ g)(x) = \sqrt{x^2 - 1}" />
+  <BlockMath math="x^2 \ge 1 \implies D_{f \circ g} = (-\infty, -1] \cup [1, \infty)" />
 </MathContainer>
 
-Diese Prüfung erklärt, warum Werte zwischen <InlineMath math="-1" /> und <InlineMath math="1" /> **ausgeschlossen** sind: Sie machen den Ausdruck unter der Quadratwurzel negativ.
+Alle Eingaben strikt zwischen <InlineMath math="-1" /> und <InlineMath math="1" /> ergeben ein Quadrat unter <InlineMath math="1" />, machen den Radikanden negativ und fallen daher aus der Definitionsmenge heraus.
 
-**Behalte die Definitionsbedingungen beim Vereinfachen bei**. Sei <InlineMath math="a(u)=1/u" /> und <InlineMath math="b(x)=1/x" />, jeweils für reelle Eingaben ungleich null:
+### Innere Grenzen behalten
 
-<BlockMath math="(a\circ b)(x)=\frac1{1/x}=x,\qquad D_{a\circ b}=\mathbb{R}\setminus\{0\}" />
+**Bewahre innere Einschränkungen**, selbst wenn algebraisches Umformen sie unsichtbar macht. Verkette zwei Kehrwertfunktionen, die jeweils auf allen reellen Zahlen außer null definiert sind.
 
-Der abschließende Term sieht wie die Identität aus. Dennoch bleibt <InlineMath math="x=0" /> ausgeschlossen, weil schon die erste Operation <InlineMath math="b(0)" /> nicht definiert ist.
+<MathContainer>
+  <BlockMath math="a(u) = \frac{1}{u}, \quad b(x) = \frac{1}{x}" />
+  <BlockMath math="(a \circ b)(x) = \frac{1}{1/x} = x, \quad D_{a \circ b} = \mathbb{R} \setminus \{0\}" />
+</MathContainer>
+
+Obwohl der vereinfachte Term wie die Identität <InlineMath math="x" /> aussieht, bleibt <InlineMath math="x = 0" /> ausgeschlossen, weil der erste Schritt <InlineMath math="b(0)" /> von vornherein undefiniert ist. Wer jede Bedingung vor dem Kürzen festhält, bewahrt stets die richtige Definitionsmenge.

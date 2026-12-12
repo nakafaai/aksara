@@ -1,17 +1,16 @@
 export const metadata = {
   title: "Umkehrfunktion",
-    description: "Bestimme eine Umkehrfunktion, prüfe, ob die ursprüngliche Funktion bijektiv ist, und verbinde beide Graphen mit der Spiegelung an der ersten Winkelhalbierenden.",
+  description:
+    "Bestimme eine Umkehrfunktion, prüfe, ob die ursprüngliche Funktion bijektiv ist, und verbinde beide Graphen mit der Spiegelung an der ersten Winkelhalbierenden.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2026-08-22",
   dateModified: "2026-11-08",
   subject: "Funktionszusammensetzung und Umkehrfunktion",
 };
 
-## Eine eindeutige Wortzuordnung umkehren
+## Eingabe und Ausgabe tauschen
 
-Beim Übersetzen wird einem englischen Wort ein indonesisches Wort zugeordnet. Dieser Vorgang lässt sich als Funktion betrachten: Das englische Wort ist die Eingabe, das indonesische Wort die Ausgabe.
-
-Reale Übersetzungen können mehrdeutig sein. Hier verwenden wir bewusst ein kleines Wörterbuch, in dem jedes ausgewählte Wort genau einer Übersetzung zugeordnet ist.
+Stell dir ein kleines Wörterbuch vor, in dem jedes ausgewählte englische Wort genau ein indonesisches Gegenstück hat. Sieht man das englische Wort als Eingabe und die indonesische Übersetzung als Ausgabe, beschreibt diese Zuordnung eine klare Funktion ohne Mehrdeutigkeit.
 
 <InverseFunctionIllustration
   title={<>Übersetzungsmaschine</>}
@@ -20,89 +19,65 @@ Reale Übersetzungen können mehrdeutig sein. Hier verwenden wir bewusst ein kle
   content={{ input: "Mathematics", output: "Matematika" }}
 />
 
-Die „Übersetzungsmaschine“ ordnet hier dem englischen Wort „Mathematics“ die indonesische Übersetzung „Matematika“ zu.
+Vorwärts verwandelt die Maschine „Mathematics“ in „Matematika“. Rückwärts führt genau dieselbe Paarung von „Matematika“ wieder zu „Mathematics“, und diese Rückrichtung heißt **Umkehrfunktion**.
 
-Die umgekehrte Zuordnung führt von „Matematika“ zurück zu „Mathematics“. Diese Zuordnung heißt **Umkehrfunktion**.
+## Umkehrung und Kehrwert
 
-## Definition der Umkehrfunktion
-
-Eine Umkehrfunktion **vertauscht Eingabe und Ausgabe**. Ordnet <InlineMath math="f" /> einem Element <InlineMath math="x" /> aus der Definitionsmenge <InlineMath math="A" /> das Element <InlineMath math="y" /> in der Zielmenge <InlineMath math="B" /> zu, dann ordnet <InlineMath math="f^{-1}" /> (gesprochen „f invers“) dem Wert <InlineMath math="y" /> aus <InlineMath math="B" /> wieder den Wert <InlineMath math="x" /> in <InlineMath math="A" /> zu.
-
-Mathematisch:
+Eine Umkehrfunktion **vertauscht Eingabe und Ausgabe**. Ordnet <InlineMath math="f" /> jedem <InlineMath math="x \in A" /> den Wert <InlineMath math="y \in B" /> zu, führt <InlineMath math="f^{-1}" /> jedes <InlineMath math="y \in B" /> genau zu <InlineMath math="x \in A" /> zurück und hebt <InlineMath math="f" /> auf.
 
 <BlockMath math="y = f(x) \iff x = f^{-1}(y)" />
 
-Kurz gesagt: Wenn <InlineMath math="f" /> aus <InlineMath math="x" /> den Wert <InlineMath math="y" /> erzeugt, führt <InlineMath math="f^{-1}" /> von <InlineMath math="y" /> wieder zu <InlineMath math="x" /> zurück.
+> Die hochgestellte Minus Eins bei <InlineMath math="f^{-1}" /> markiert die Rückabbildung und keinen Exponenten, verwechsle sie daher nie mit dem Kehrwert.
 
-Die Schreibweise <InlineMath math="f^{-1}(x)" /> bezeichnet die Umkehrfunktion. Der Kehrwert wird als <InlineMath math="\frac{1}{f(x)}" /> geschrieben.
+Vergleiche beide Begriffe für <InlineMath math="f(x) = 2x + 3" />: Die Umkehrfunktion sucht die ursprüngliche Eingabe, während der **Kehrwert** die Zahl <InlineMath math="1" /> durch den Funktionswert <InlineMath math="f(x)" /> teilt.
 
-Um die beiden Schreibweisen zu unterscheiden, betrachten wir <InlineMath math="f(x)=2x+3" />. Die Umkehrfunktion sucht die ursprüngliche Eingabe. Beim Kehrwert wird eins durch den Funktionswert geteilt.
-
-| Eingabe | Umkehrfunktion | Kehrwert |
+| Eingabe <InlineMath math="x" /> | Umkehrung <InlineMath math="f^{-1}(x)" /> | Kehrwert <InlineMath math="\frac{1}{f(x)}" /> |
 | --- | --- | --- |
-| <InlineMath math="3" /> | <InlineMath math="f^{-1}(3)=0" /> | <InlineMath math="1/f(3)=1/9" /> |
-| <InlineMath math="5" /> | <InlineMath math="f^{-1}(5)=1" /> | <InlineMath math="1/f(5)=1/13" /> |
+| <InlineMath math="3" /> | <InlineMath math="0" /> | <InlineMath math="\frac{1}{9}" /> |
+| <InlineMath math="5" /> | <InlineMath math="1" /> | <InlineMath math="\frac{1}{13}" /> |
 
-## Voraussetzung für eine Umkehrfunktion
+Der Unterschied springt sofort ins Auge: Bei <InlineMath math="5" /> liefert die Umkehrfunktion <InlineMath math="1" /> wegen <InlineMath math="f(1) = 5" />, während der Kehrwert ein Dreizehntel ergibt.
 
-Damit eine Funktion <InlineMath math="f:A\to B" /> <Highlight>eine beidseitige Umkehrfunktion</Highlight> <InlineMath math="f^{-1}:B\to A" /> besitzt, muss <InlineMath math="f" /> **bijektiv** sein. Eine bijektive Funktion ist sowohl **injektiv** (eins zu eins) als auch **surjektiv**.
+## Wann eine Umkehrung gilt
 
-- **Injektiv (eins zu eins)**: Verschiedene Eingaben erzeugen verschiedene Ausgaben.
-- **Surjektiv**: Jedes Element der Zielmenge wird von mindestens einer Eingabe erreicht.
+Damit <InlineMath math="f: A \to B" /> <Highlight>eine beidseitige Umkehrfunktion</Highlight> <InlineMath math="f^{-1}: B \to A" /> besitzt, muss <InlineMath math="f" /> **bijektiv** sein, also zugleich injektiv und surjektiv. Verschiedene Eingaben liefern verschiedene Ausgaben, und jedes Element von <InlineMath math="B" /> wird getroffen.
 
-Die festgelegte Definitionsmenge und Zielmenge sind dabei entscheidend. Ist <InlineMath math="f" /> injektiv, erreicht aber nicht ganz <InlineMath math="B" />, kann man die Zielmenge durch die tatsächliche Bildmenge ersetzen. Schreiben wir diese als <InlineMath math="\operatorname{Im}(f)" />, dann ist <InlineMath math="f:A\to \operatorname{Im}(f)" /> bijektiv und besitzt eine Umkehrfunktion <InlineMath math="f^{-1}:\operatorname{Im}(f)\to A" />. Ist <InlineMath math="f" /> nicht injektiv, ordnet die umgekehrte Relation einer Ausgabe mehrere Eingaben zu. Sie ist dann keine Funktion, sofern man die ursprüngliche Definitionsmenge nicht einschränkt.
+Ist <InlineMath math="f" /> injektiv, erreicht aber nicht ganz <InlineMath math="B" />, genügt es, die Zielmenge auf die Bildmenge <InlineMath math="\operatorname{Im}(f)" /> zu verkleinern. Dann wird <InlineMath math="f: A \to \operatorname{Im}(f)" /> bijektiv und umkehrbar.
 
-Zum Beispiel ist <InlineMath math="q(x)=x^2" /> auf <InlineMath math="\mathbb{R}" /> nicht injektiv, denn <InlineMath math="q(2)=q(-2)=4" />. Durch die Einschränkung von Definitionsmenge und Zielmenge erhält man die bijektive Funktion
-
-<BlockMath math="q:[0,\infty)\to[0,\infty),\qquad q(x)=x^2" />
-
-Diese Funktion hat die Umkehrfunktion <InlineMath math="q^{-1}(x)=\sqrt{x}" />.
-
-## Bestimmen der Formel für eine Umkehrfunktion
-
-Mit den folgenden Schritten bestimmst du aus <InlineMath math="f(x)" /> die Formel der Umkehrfunktion <InlineMath math="f^{-1}(x)" />:
-
-1.  Ersetze <InlineMath math="f(x)" /> durch <InlineMath math="y" />.
-2.  Vertausche die Positionen der Variablen <InlineMath math="x" /> und <InlineMath math="y" /> in der Gleichung.
-3.  Löse die Gleichung für <InlineMath math="y" /> anhand von <InlineMath math="x" /> auf.
-4.  Ersetze <InlineMath math="y" /> durch <InlineMath math="f^{-1}(x)" />, um die Umkehrfunktionsformel zu erhalten.
-
-**Beispiel**:
-
-Sei <InlineMath math="f:\mathbb{R}\to\mathbb{R}" /> durch <InlineMath math="f(x) = 2x + 3" /> definiert. Bestimme die Umkehrfunktion.
-
-**Schritt 1**. Ersetze <InlineMath math="f(x)" /> durch <InlineMath math="y" />:
-
-<BlockMath math="y = 2x + 3" />
-
-**Schritt 2**. <InlineMath math="x" /> und <InlineMath math="y" /> vertauschen:
-
-<BlockMath math="x = 2y + 3" />
-
-**Schritt 3**. Nach <InlineMath math="y" /> auflösen:
+Fehlt dagegen die Injektivität, weist die umgekehrte Zuordnung einer Ausgabe mehrere Eingaben zu und ist ohne Einschränkung der Definitionsmenge keine Funktion. So scheitert <InlineMath math="q(x) = x^2" /> auf ganz <InlineMath math="\mathbb{R}" />, weil gegensätzliche Zahlen dasselbe Quadrat ergeben.
 
 <MathContainer>
-  <BlockMath math="x - 3 = 2y" />
-  <BlockMath math="\frac{x - 3}{2} = y" />
+  <BlockMath math="q(2) = q(-2) = 4" />
+  <BlockMath math="q: [0, \infty) \to [0, \infty), \quad q(x) = x^2 \implies q^{-1}(x) = \sqrt{x}" />
 </MathContainer>
 
-**Schritt 4**. Ersetze <InlineMath math="y" /> durch <InlineMath math="f^{-1}(x)" />:
+Erst die Einschränkung von Definitionsmenge und Zielmenge auf nicht negative reelle Zahlen beseitigt die Doppelbelegung und ergibt die eindeutige Wurzelumkehrung.
 
-<BlockMath math="f^{-1}(x) = \frac{x - 3}{2}" />
+## Formel und Spiegelbild
 
-Die Umkehrfunktion von <InlineMath math="f(x) = 2x + 3" /> ist also <InlineMath math="f^{-1}(x) = \frac{x - 3}{2}" />.
-## Graph einer Funktion und ihrer Umkehrung
+Das Bestimmen einer Umkehrfunktion verbindet zwei eng verwandte Sichtweisen. **Algebraisches Variablentauschen** liefert die explizite Rechenvorschrift für jede beliebige Zielzahl, während die **Spiegelung an der Winkelhalbierenden** genau denselben Koordinatentausch geometrisch im Achsenkreuz abbildet. Beide Wege stimmen an jedem einzelnen Punkt und jeder Grenze überein.
 
-Der Graph der Umkehrfunktion <InlineMath math="f^{-1}(x)" /> entsteht durch Spiegelung des Graphen von <InlineMath math="f(x)" /> an der Geraden <InlineMath math="y = x" />.
+### Umkehrformel lösen
 
-Betrachten wir zum Beispiel den Graphen von <InlineMath math="f(x) = 2x + 3" />, seine Umkehrung <InlineMath math="f^{-1}(x) = \frac{x - 3}{2}" /> und die Identitätslinie <InlineMath math="y=x" />.
+Um <InlineMath math="f^{-1}(x)" /> aus einer bijektiven Regel <InlineMath math="f(x)" /> zu gewinnen, schreibst du <InlineMath math="y = f(x)" />, **vertauschst die Variablen** <InlineMath math="x" /> und <InlineMath math="y" />, löst nach <InlineMath math="y" /> auf und ersetzt <InlineMath math="y" /> durch <InlineMath math="f^{-1}(x)" />. Wende dies auf <InlineMath math="f(x) = 2x + 3" /> an.
+
+<MathContainer>
+  <BlockMath math="y = 2x + 3 \implies x = 2y + 3" />
+  <BlockMath math="x - 3 = 2y \implies f^{-1}(x) = \frac{x - 3}{2}" />
+</MathContainer>
+
+Die Umkehrung kehrt jeden Rechenschritt in umgekehrter Reihenfolge um: Zuerst hebt das Subtrahieren von <InlineMath math="3" /> die Addition auf, danach macht das Teilen durch <InlineMath math="2" /> das Verdoppeln rückgängig.
+
+### Spiegelung an der Achse
+
+Das Vertauschen von <InlineMath math="x" /> und <InlineMath math="y" /> verwandelt jeden Punkt <InlineMath math="(a, b)" /> auf dem Graphen von <InlineMath math="f" /> in <InlineMath math="(b, a)" /> auf <InlineMath math="f^{-1}" />, also in eine **Spiegelung an der Geraden** <InlineMath math="y = x" />.
 
 <MathVisual
   title={<><InlineMath math="f(x) = 2x + 3" /> und ihre Umkehrfunktion</>}
-  description={<>Die Geraden <InlineMath math="f(x) = 2x + 3" /> und <InlineMath math="f^{-1}(x) = \frac{x - 3}{2}" /> sind Spiegelbilder an <InlineMath math="y = x" />. Der Punkt <InlineMath math="(1, 5)" /> auf <InlineMath math="f" /> gehört zu <InlineMath math="(5, 1)" /> auf <InlineMath math="f^{-1}" />, mit dem Mittelpunkt <InlineMath math="(3, 3)" />.</>}
+  description={<>Die Geraden von <InlineMath math="f" /> und <InlineMath math="f^{-1}" /> spiegeln sich an <InlineMath math="y = x" />. Der Punkt <InlineMath math="(1, 5)" /> auf <InlineMath math="f" /> spiegelt sich zu <InlineMath math="(5, 1)" /> auf <InlineMath math="f^{-1}" />, mit dem Mittelpunkt <InlineMath math="(3, 3)" />.</>}
   labels={{
     f: <InlineMath math="f(x) = 2x + 3" />,
-    inv: <InlineMath math="f^{-1}(x) = \frac{x - 3}{2}" />,
+    inv: <InlineMath math="f^{-1}(x)" />,
     mirror: <InlineMath math="y = x" />,
     p: <InlineMath math="(1, 5)" />,
     q: <InlineMath math="(5, 1)" />,
@@ -130,40 +105,25 @@ Betrachten wir zum Beispiel den Graphen von <InlineMath math="f(x) = 2x + 3" />,
   }}
 />
 
-Die Spiegelung **vertauscht die Koordinaten**. Der Punkt <InlineMath math="(1,5)" /> auf dem ursprünglichen Graphen wird zum Punkt <InlineMath math="(5,1)" /> auf dem Graphen der Umkehrfunktion. Beide liegen auf gegenüberliegenden Seiten der Spiegelachse und haben den Mittelpunkt <InlineMath math="(3,3)" />.
+Die Punkte <InlineMath math="(1, 5)" /> und <InlineMath math="(5, 1)" /> liegen im gleichen senkrechten Abstand auf gegenüberliegenden Seiten von <InlineMath math="y = x" />, während ihr Mittelpunkt <InlineMath math="(3, 3)" /> direkt auf der Spiegelachse ruht.
 
-## Verständnis prüfen
+## Lineare Umkehrung prüfen
 
-Sei <InlineMath math="r:\mathbb{R}\to\mathbb{R}" /> durch <InlineMath math="r(x)=3x-5" /> definiert. Arbeite die drei Schritte unten für diese Funktion ab. Prüfe am Ende **beide Verkettungen**, denn eine korrekte Umkehrfunktion hebt die Ausgangsfunktion in beiden Reihenfolgen auf.
-
-1. Bestimme <InlineMath math="r^{-1}(x)" />.
-2. Überprüfe beide Verkettungen <InlineMath math="r^{-1}(r(x))" /> und <InlineMath math="r(r^{-1}(x))" />.
-3. Gib Definitionsmenge und Bildmenge beider Funktionen an.
-
-### Lösung
-
-**Aufgabe 1**. Beginne mit <InlineMath math="y=3x-5" />, vertausche die **Variablen** und löse nach <InlineMath math="y" /> auf:
+Prüfe das gesamte Verfahren an <InlineMath math="r(x) = 3x - 5" /> auf <InlineMath math="\mathbb{R}" /> und zeige, dass **beide Verkettungen** wieder die Ausgangsvariable <InlineMath math="x" /> liefern. Erst diese zweiseitige Probe beweist zuverlässig, dass beide Regeln einander auf der gesamten Menge aufheben.
 
 <MathContainer>
-  <BlockMath math="x=3y-5" />
-  <BlockMath math="x+5=3y" />
-  <BlockMath math="r^{-1}(x)=\frac{x+5}{3}" />
+  <BlockMath math="x = 3y - 5 \implies r^{-1}(x) = \frac{x + 5}{3}" />
+  <BlockMath math="r^{-1}(r(x)) = \frac{(3x - 5) + 5}{3} = x" />
+  <BlockMath math="r(r^{-1}(x)) = 3\left(\frac{x + 5}{3}\right) - 5 = x" />
 </MathContainer>
 
-**Aufgabe 2**. Überprüfe nun beide Richtungen:
+Sowohl <InlineMath math="r" /> als auch <InlineMath math="r^{-1}" /> haben Definitionsmenge <InlineMath math="\mathbb{R}" /> und Bildmenge <InlineMath math="\mathbb{R}" />. Wo immer eine Gerade die Spiegelachse <InlineMath math="y = x" /> kreuzt, trifft ihre Umkehrfunktion genau denselben **Fixpunkt**.
 
-<MathContainer>
-  <BlockMath math="r^{-1}(r(x))=\frac{(3x-5)+5}{3}=x" />
-  <BlockMath math="r(r^{-1}(x))=3\left(\frac{x+5}{3}\right)-5=x" />
-</MathContainer>
-
-**Aufgabe 3**. Sowohl <InlineMath math="r" /> als auch <InlineMath math="r^{-1}" /> haben die Definitionsmenge <InlineMath math="\mathbb{R}" /> und die Bildmenge <InlineMath math="\mathbb{R}" />. Die beiden Identitäten bestätigen, dass sich die Funktionen auf ihren vollständigen Definitionsmengen gegenseitig aufheben.
-
-Für <InlineMath math="r(x) = 3x - 5" /> ist die Umkehrfunktion <InlineMath math="r^{-1}(x) = \frac{x + 5}{3}" />. Beide Geraden schneiden die Spiegelachse <InlineMath math="y = x" /> im selben Punkt <InlineMath math="\left(\tfrac52, \tfrac52\right)" />, der einen Eingabe, die <InlineMath math="r" /> nicht verändert, weil <InlineMath math="3 \cdot \tfrac52 - 5 = \tfrac52" /> ist.
+<BlockMath math="3x - 5 = x \implies x = \frac{5}{2}" />
 
 <MathVisual
   title={<><InlineMath math="r" /> und <InlineMath math="r^{-1}" /> treffen sich auf der Spiegelachse</>}
-  description={<>Die Geraden <InlineMath math="r(x) = 3x - 5" /> und <InlineMath math="r^{-1}(x) = \frac{x + 5}{3}" />, Spiegelbilder an <InlineMath math="y = x" />, die sie in <InlineMath math="\left(\tfrac52, \tfrac52\right)" /> schneiden.</>}
+  description={<>Die Geraden von <InlineMath math="r" /> und <InlineMath math="r^{-1}" /> spiegeln sich an <InlineMath math="y = x" /> und schneiden einander exakt in <InlineMath math="\left(\tfrac52, \tfrac52\right)" />.</>}
   labels={{
     r: <InlineMath math="r(x) = 3x - 5" />,
     inv: <InlineMath math="r^{-1}(x)" />,
@@ -188,3 +148,5 @@ Für <InlineMath math="r(x) = 3x - 5" /> ist die Umkehrfunktion <InlineMath math
     ],
   }}
 />
+
+Da <InlineMath math="r" /> den Wert <InlineMath math="\tfrac{5}{2}" /> unverändert lässt, bleibt der Schnittpunkt <InlineMath math="\left(\tfrac{5}{2}, \tfrac{5}{2}\right)" /> beim Koordinatentausch fest auf der Spiegelachse liegen. Jeder Wert, der mit seiner eigenen Ausgabe übereinstimmt, liegt genau dort, wo Funktion, Umkehrfunktion und Winkelhalbierende zusammenlaufen.

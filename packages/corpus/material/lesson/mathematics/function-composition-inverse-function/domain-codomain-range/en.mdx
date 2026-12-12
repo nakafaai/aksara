@@ -8,37 +8,29 @@ export const metadata = {
   subject: "Function Composition and Inverse Function",
 };
 
-## Domain
+## Domain of a Function
 
-The **domain** is the set of inputs specified for a function. Its rule must be defined for every member of that set. When no domain is stated, we usually find the largest real domain: denominators must be nonzero and even roots require nonnegative radicands.
+The **domain** is the set of inputs specified for a function, and its rule must be defined for every member of that set. When no domain is stated, we find the largest real domain: denominators must be nonzero and even roots require nonnegative radicands.
 
-A domain may also be **deliberately restricted**. For example, the rule <InlineMath math="x^2" /> is defined for all real numbers, but a function can be specified only for <InlineMath math="x\ge0" />.
+A domain may also be **deliberately restricted**. For example, the expression <InlineMath math="x^2" /> works for every real number, yet a function can still be limited to <InlineMath math="x \ge 0" />.
 
-This function divides by its input, and a division is defined only when its denominator is not zero:
+Consider a reciprocal rule that divides by its input. Division is defined only when the denominator is not zero.
 
 <BlockMath math="f(x) = \frac{1}{x}" />
 
-The rule divides <InlineMath math="1" /> by the input. At input <InlineMath math="0" />, the denominator becomes zero:
+Substituting <InlineMath math="0" /> forces division by zero, which is undefined in the real numbers.
 
-<BlockMath math="\frac10" />
+<BlockMath math="\frac{1}{0}" />
 
-Division by zero is undefined, so <InlineMath math="0" /> is excluded while every other real number is allowed.
+Because <InlineMath math="0" /> cannot produce a real value, the domain of <InlineMath math="f" /> consists of **all real numbers except zero**.
 
-So, the domain of the function <InlineMath math="f(x) = \frac{1}{x}" /> is **all real numbers** except <InlineMath math="0" />.
-
-Another example:
+Next, examine a square-root rule over the real numbers.
 
 <BlockMath math="g(x) = \sqrt{x}" />
 
-This rule takes the square root of its input. Testing <InlineMath math="-4" /> gives:
+Testing <InlineMath math="-4" /> produces <InlineMath math="\sqrt{-4}" />, which has no real value because a real square root requires a nonnegative radicand. Therefore, the domain of <InlineMath math="g" /> consists of all real numbers satisfying <InlineMath math="x \ge 0" />.
 
-<BlockMath math="\sqrt{-4}" />
-
-Over the real numbers, a square root requires a nonnegative radicand. Therefore, only <InlineMath math="0" /> and positive inputs are allowed.
-
-So, the domain of the function <InlineMath math="g(x) = \sqrt{x}" /> is all real numbers greater than or equal to <InlineMath math="0" /> (<InlineMath math="x \ge 0" />).
-
-The domain decides which points the graph has. With <InlineMath math="f(x) = x^2" /> and the domain <InlineMath math="\{0, 1, 2, 3\}" />, the graph is only the four dots <InlineMath math="(0, 0)" />, <InlineMath math="(1, 1)" />, <InlineMath math="(2, 4)" /> and <InlineMath math="(3, 9)" /> on the faint parabola. Change the domain and the set of dots changes with it.
+The domain decides which points belong to the graph. With <InlineMath math="f(x) = x^2" /> restricted to <InlineMath math="\{0, 1, 2, 3\}" />, the graph contains only the four dots <InlineMath math="(0, 0)" />, <InlineMath math="(1, 1)" />, <InlineMath math="(2, 4)" />, and <InlineMath math="(3, 9)" /> resting on the faint parabola.
 
 <MathVisual
   title={<>A graph made of four points</>}
@@ -69,61 +61,46 @@ The domain decides which points the graph has. With <InlineMath math="f(x) = x^2
   }}
 />
 
-## Codomain
+Change the domain and the plotted points change immediately, even when the algebraic formula stays identical.
 
-The **codomain** is the target set declared as part of a function's definition. Every output must belong to this set, but the function does not have to reach every member of it.
+## Codomain as Target Set
 
-For example, define a function <InlineMath math="f(x) = 2x" />.
+The **codomain** is the target set declared as part of a function's definition. Every output must land inside this set, yet the function does not have to hit every member of it.
 
-We specify the **Domain** (input) as the set of natural numbers:
+Suppose we define <InlineMath math="f(x) = 2x" /> using the natural numbers as the **domain** and the integers as the **codomain**.
 
-<BlockMath math="\{1, 2, 3, ...\}" />
+<MathContainer>
+  <BlockMath math="D = \{1, 2, 3, \ldots\}" />
+  <BlockMath math="K = \{\ldots, -2, -1, 0, 1, 2, \ldots\}" />
+</MathContainer>
 
-Then, we specify the **codomain** as the set of integers:
+Feeding natural numbers into <InlineMath math="f(x) = 2x" /> produces only positive even integers.
 
-<BlockMath math="\{..., -2, -1, 0, 1, 2, ...\}" />
+<BlockMath math="R = \{2, 4, 6, \ldots\}" />
 
-By choosing the integers as the codomain, we declare the set in which every value of <InlineMath math="f(x)=2x" /> must lie. For natural-number inputs, the function actually produces only positive even numbers. Those attained values form the range:
+Declaring all integers as the codomain is completely valid because every positive even output is an integer. The codomain names the permitted target space rather than guaranteeing which members get reached.
 
-<BlockMath math="\{2, 4, 6, ...\}" />
+## Range of Actual Outputs
 
-The chosen codomain is valid because every actual result in the range is an integer.
+The **range** is the set of outputs actually produced when every member of the domain passes through the rule. It always sits inside the codomain.
 
-The codomain therefore describes the permitted target space. It is not a list of values the function necessarily produces.
+> Every output a function produces must belong to its codomain, while unused members of the codomain never break the function.
 
-## Range
+Consider <InlineMath math="f(x) = x^2" /> with both its domain and codomain set to the integers. Testing sample inputs around zero reveals which values truly appear.
 
-The **range** is the set of outputs actually produced as every member of the domain is used. It is a subset of the codomain.
-
-**Example**:
-
-For this example, the domain and codomain of <InlineMath math="f(x) = x^2" /> are the integers.
-
-<BlockMath math="\{..., -2, -1, 0, 1, 2, ...\}" />
-
-When we input values from the domain:
-
-| Input | Squared output |
+| Input <InlineMath math="x" /> | Squared output <InlineMath math="x^2" /> |
 | --- | --- |
-| <InlineMath math="-2" /> | <InlineMath math="(-2)^2=4" /> |
-| <InlineMath math="-1" /> | <InlineMath math="(-1)^2=1" /> |
-| <InlineMath math="0" /> | <InlineMath math="0^2=0" /> |
-| <InlineMath math="1" /> | <InlineMath math="1^2=1" /> |
-| <InlineMath math="2" /> | <InlineMath math="2^2=4" /> |
+| <InlineMath math="-2" /> | <InlineMath math="4" /> |
+| <InlineMath math="-1" /> | <InlineMath math="1" /> |
+| <InlineMath math="0" /> | <InlineMath math="0" /> |
+| <InlineMath math="1" /> | <InlineMath math="1" /> |
+| <InlineMath math="2" /> | <InlineMath math="4" /> |
 
-The values that _actually_ come out as output are <InlineMath math="0, 1, 4, 9, 16" />, and so on (non-negative square numbers).
+Only nonnegative perfect squares emerge, so the **range** is a proper subset of the integer codomain.
 
-So, the **Range** of this function (with this domain) is the set:
+<BlockMath math="R = \{0, 1, 4, 9, 16, \ldots\}" />
 
-<BlockMath math="\{0, 1, 4, 9, 16, ...\}" />
-
-Notice that this range (<InlineMath math="\{0, 1, 4, 9, ...\}" />) is a part (subset) of the codomain we defined (integers):
-
-<BlockMath math="\{..., -1, 0, 1, 2, ...\}" />
-
-Not all members of the codomain are part of the range.
-
-Here <InlineMath math="f(x) = x^2" /> maps the domain <InlineMath math="\{-2, -1, 0, 1, 2\}" /> into the codomain <InlineMath math="\{0, 1, 2, 3, 4\}" />. Every input has exactly one arrow, but only <InlineMath math="0" />, <InlineMath math="1" /> and <InlineMath math="4" /> receive any. Those values form the range, and <InlineMath math="2" /> and <InlineMath math="3" /> stay in the codomain without being reached.
+Negative integers and non-square positive integers remain in the codomain without ever appearing as outputs. Restricting the same squaring rule to the domain <InlineMath math="\{-2, -1, 0, 1, 2\}" /> and codomain <InlineMath math="\{0, 1, 2, 3, 4\}" /> shows every single connection at once.
 
 <MathVisual
   title={<>Domain, codomain and range of x squared</>}
@@ -176,11 +153,15 @@ Here <InlineMath math="f(x) = x^2" /> maps the domain <InlineMath math="\{-2, -1
   }}
 />
 
-## Different Roles of Domain Codomain and Range
+Every input on the left sends out one line, yet only <InlineMath math="0" />, <InlineMath math="1" />, and <InlineMath math="4" /> receive hits. Those three values form the range while <InlineMath math="2" /> and <InlineMath math="3" /> stay unreached inside the codomain.
 
-The domain keeps invalid inputs, such as division by zero, out of the function. The codomain declares the target space, while the range identifies the values the function actually reaches.
+## Comparing the Three Sets
 
-To see the difference, restrict the square example to <InlineMath math="D=\{-2,-1,0,1,2\}" /> and choose <InlineMath math="K=\{0,1,2,3,4\}" />. **Each input has one arrow**, but some codomain members receive none.
+The domain keeps invalid inputs out of the rule, the codomain declares the target space, and the range records the values actually attained. Seeing all three roles in **diagrams, graphs, and symbols** prevents mix-ups when reading function notation.
+
+### Arrow Diagram View
+
+Grouping the same five inputs <InlineMath math="\{-2, -1, 0, 1, 2\}" /> against codomain <InlineMath math="\{0, 1, 2, 3, 4\}" /> shows the range nested inside the codomain. **Each input sends one arrow**, while some codomain members receive none.
 
 <Mermaid
   title={<>Domain Codomain and Attained Outputs</>}
@@ -209,9 +190,11 @@ To see the difference, restrict the square example to <InlineMath math="D=\{-2,-
   d5 --> r4`}
 />
 
-The arrows reach <InlineMath math="0,1,4" />, so <InlineMath math="R=\{0,1,4\}" />. The values <InlineMath math="2" /> and <InlineMath math="3" /> remain in the codomain but are outside the range of this restricted example.
+Only <InlineMath math="0" />, <InlineMath math="1" />, and <InlineMath math="4" /> lie inside the inner range box. Both <InlineMath math="2" /> and <InlineMath math="3" /> belong to the outer codomain box without receiving an arrow.
 
-On a graph the same ideas become intervals. With the domain <InlineMath math="-2 \le x \le 2" />, the parabola <InlineMath math="y = x^2" /> covers the heights from <InlineMath math="0" /> to <InlineMath math="4" />. That interval on the y-axis is the range, while a codomain such as all real numbers can be larger.
+### Graph Interval View
+
+On a coordinate plane, discrete sets turn into **continuous intervals**. Over the domain <InlineMath math="[-2, 2]" />, the parabola <InlineMath math="y = x^2" /> sweeps across heights from <InlineMath math="0" /> up to <InlineMath math="4" />.
 
 <MathVisual
   title={<>Domain and range on the graph</>}
@@ -236,38 +219,35 @@ On a graph the same ideas become intervals. With the domain <InlineMath math="-2
   }}
 />
 
-## Mathematical Relationship
+The horizontal segment marks the allowed inputs along the x-axis, while the vertical segment captures the exact range on the y-axis even if the declared codomain is all real numbers.
 
-Mathematically, a function <InlineMath math="f" /> maps every element from the set Domain (<InlineMath math="D" />) to one element in the set Codomain (<InlineMath math="K" />). This is often written as:
+### Subset Notation
 
-<BlockMath math="f: D \to K" />
+Formally, a function <InlineMath math="f" /> maps every element of its domain <InlineMath math="D" /> to one element in its codomain <InlineMath math="K" />, and the range <InlineMath math="R" /> collects every output <InlineMath math="f(x)" />.
 
-The Range (<InlineMath math="R" />) is the set of all actual results <InlineMath math="f(x)" /> for every <InlineMath math="x" /> in the Domain. In other words:
+<MathContainer>
+  <BlockMath math="f: D \to K" />
+  <BlockMath math="R = \{ f(x) \mid x \in D \}" />
+  <BlockMath math="R \subseteq K" />
+</MathContainer>
 
-<BlockMath math="R = \{ f(x) \mid x \in D \}" />
+Because every actual output must lie in the declared target set, the range is <Highlight>always a subset of the codomain</Highlight>, whereas a codomain element does not have to appear in the range.
 
-The range is <Highlight>always a subset of the codomain</Highlight>:
+## Analyzing a Fraction Rule
 
-<BlockMath math="R \subseteq K" />
+Putting domain and range together on a shifted reciprocal shows how algebraic restrictions shape both sets. Consider the function <InlineMath math="h" /> defined below with all real numbers as its codomain.
 
-Every value actually reached by the function must belong to the codomain. The reverse is not required: a codomain value may never occur as an output.
+<BlockMath math="h(x) = \frac{1}{x - 2}, \quad h: \mathbb{R}\setminus\{2\} \to \mathbb{R}" />
 
-## Check Your Understanding
+First, check the **forbidden input** in the denominator. Setting <InlineMath math="x = 2" /> makes the denominator <InlineMath math="2 - 2 = 0" />, leaving the fraction undefined, so <InlineMath math="2" /> must stay out of the domain.
 
-Let <InlineMath math="h:\mathbb{R}\setminus\{2\}\to\mathbb{R}" /> be defined by <InlineMath math="h(x)=\frac1{x-2}" />. Answer the three questions below for this function. Start from the input that the denominator forbids, then ask which **output** values the fraction can reach.
+Next, test which outputs <InlineMath math="h" /> can reach. A fraction with **numerator** <InlineMath math="1" /> can never equal <InlineMath math="0" />, so <InlineMath math="0" /> lies outside the range.
 
-1. Why is <InlineMath math="2" /> excluded from the domain?
-2. Can <InlineMath math="0" /> belong to the range?
-3. State the range of <InlineMath math="h" />.
+Every other real number <InlineMath math="y \neq 0" /> is reachable by solving for the matching input <InlineMath math="x" />.
 
-### Worked Solutions
+<MathContainer>
+  <BlockMath math="x = 2 + \frac{1}{y}" />
+  <BlockMath math="R_h = \mathbb{R} \setminus \{0\}" />
+</MathContainer>
 
-1. At <InlineMath math="x=2" />, the denominator is zero:
-
-   <BlockMath math="2-2=0" />
-
-   The expression is undefined, so <InlineMath math="2" /> cannot be in the domain.
-2. No. A fraction with **numerator** <InlineMath math="1" /> cannot equal <InlineMath math="0" />.
-3. Every nonzero real value is reached. Given <InlineMath math="y\neq0" />, choosing <InlineMath math="x=2+\frac1y" /> gives <InlineMath math="h(x)=y" />. Thus:
-
-   <BlockMath math="R_h=\mathbb{R}\setminus\{0\}" />
+Substituting that input back gives <InlineMath math="h(x) = y" />, confirming that the range contains every real number except zero while the codomain still holds all real numbers.

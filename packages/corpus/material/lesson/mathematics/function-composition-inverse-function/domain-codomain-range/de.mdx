@@ -1,43 +1,36 @@
 export const metadata = {
   title: "Definitionsmenge Zielmenge und Bildmenge",
-  description: "Unterscheide zulässige Eingaben, festgelegte Zielwerte und tatsächlich erreichte Funktionswerte anhand konkreter Beispiele.",
+  description:
+    "Unterscheide zulässige Eingaben, festgelegte Zielwerte und tatsächlich erreichte Funktionswerte anhand konkreter Beispiele.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2026-08-22",
   dateModified: "2026-11-08",
   subject: "Funktionszusammensetzung und Umkehrfunktion",
 };
 
-## Definitionsmenge
+## Definitionsmenge festlegen
 
-Die **Definitionsmenge** enthält die für eine Funktion festgelegten Eingaben. Die Zuordnung muss für jedes ihrer Elemente definiert sein. Ohne weitere Vorgabe suchen wir meist die größte reelle Definitionsmenge: Nenner dürfen nicht null sein, und Wurzeln gerader Ordnung benötigen nicht negative Radikanden.
+Die **Definitionsmenge** enthält die für eine Funktion festgelegten Eingaben, und die Vorschrift muss für jedes dieser Elemente definiert sein. Fehlt eine Vorgabe, suchen wir die größte reelle Definitionsmenge: Nenner dürfen nicht null sein und gerade Wurzeln verlangen nicht negative Radikanden.
 
-Die Definitionsmenge darf auch **bewusst eingeschränkt** werden. Zum Beispiel ist die Regel <InlineMath math="x^2" /> für alle reellen Zahlen definiert, eine Funktion kann aber nur für <InlineMath math="x\ge0" /> festgelegt werden.
+Eine Definitionsmenge darf auch **bewusst eingeschränkt** werden. Beispielsweise gilt der Term <InlineMath math="x^2" /> für alle reellen Zahlen, doch eine Funktion kann trotzdem nur auf <InlineMath math="x \ge 0" /> festgelegt werden.
 
-Diese Funktion teilt durch die eingesetzte Zahl, und eine Division ist nur definiert, wenn der **Nenner nicht null** ist:
+Betrachte eine Kehrwertregel, die durch die Eingabe teilt. Eine Division ist nur erlaubt, wenn der **Nenner nicht null** ist.
 
 <BlockMath math="f(x) = \frac{1}{x}" />
 
-Sie teilt <InlineMath math="1" /> durch die eingesetzte Zahl. Bei der Eingabe <InlineMath math="0" /> wird der Nenner null:
+Das Einsetzen von <InlineMath math="0" /> führt zu einer Division durch null, die im Reellen nicht definiert ist.
 
-<BlockMath math="\frac10" />
+<BlockMath math="\frac{1}{0}" />
 
-Durch Null darf nicht dividiert werden. Deshalb gehört die Zahl <InlineMath math="0" /> nicht zur Definitionsmenge dieser Funktion. Alle anderen reellen Zahlen sind zulässig.
+Weil <InlineMath math="0" /> keinen reellen Wert liefert, umfasst die Definitionsmenge von <InlineMath math="f" /> **alle reellen Zahlen außer null**.
 
-Die Definitionsmenge von <InlineMath math="f(x) = \frac{1}{x}" /> umfasst daher alle reellen Zahlen außer <InlineMath math="0" />.
-
-Ein zweites Beispiel ist
+Prüfe als Nächstes eine Quadratwurzel über den reellen Zahlen.
 
 <BlockMath math="g(x) = \sqrt{x}" />
 
-Hier wird die Quadratwurzel der Eingabe gebildet. Für <InlineMath math="-4" /> ergäbe sich
+Der Testwert <InlineMath math="-4" /> ergibt <InlineMath math="\sqrt{-4}" />, was keine reelle Zahl liefert, da der Radikand nicht negativ sein darf. Die Definitionsmenge von <InlineMath math="g" /> besteht daher aus allen reellen Zahlen mit <InlineMath math="x \ge 0" />.
 
-<BlockMath math="\sqrt{-4}" />
-
-Im Bereich der reellen Zahlen ist die Quadratwurzel einer negativen Zahl nicht definiert. Zulässig sind deshalb nur <InlineMath math="0" /> und positive Zahlen.
-
-Die Definitionsmenge von <InlineMath math="g(x) = \sqrt{x}" /> besteht also aus allen reellen Zahlen größer oder gleich <InlineMath math="0" />, das heißt mit <InlineMath math="x \ge 0" />.
-
-Die Definitionsmenge bestimmt, welche Punkte der Graph hat. Mit <InlineMath math="f(x) = x^2" /> und der Definitionsmenge <InlineMath math="\{0, 1, 2, 3\}" /> besteht der Graph nur aus den vier Punkten <InlineMath math="(0, 0)" />, <InlineMath math="(1, 1)" />, <InlineMath math="(2, 4)" /> und <InlineMath math="(3, 9)" /> auf der blass gezeichneten Parabel. Änderst du die Definitionsmenge, ändern sich die Punkte mit.
+Die Definitionsmenge legt fest, welche Punkte überhaupt zum Graphen gehören. Mit <InlineMath math="f(x) = x^2" /> auf <InlineMath math="\{0, 1, 2, 3\}" /> besteht der Graph nur aus den vier Punkten <InlineMath math="(0, 0)" />, <InlineMath math="(1, 1)" />, <InlineMath math="(2, 4)" /> und <InlineMath math="(3, 9)" /> auf der blassen Parabel.
 
 <MathVisual
   title={<>Ein Graph aus vier Punkten</>}
@@ -68,61 +61,46 @@ Die Definitionsmenge bestimmt, welche Punkte der Graph hat. Mit <InlineMath math
   }}
 />
 
-## Zielmenge
+Änderst du die Definitionsmenge, ändert sich die Punktmenge sofort, selbst wenn die Funktionsgleichung unverändert bleibt.
 
-Die **Zielmenge** wird bei der Definition einer Funktion festgelegt. Sie enthält die Werte, in denen die Ausgaben der Funktion liegen sollen.
+## Zielmenge als Ausgaberaum
 
-Als Beispiel definieren wir <InlineMath math="f(x) = 2x" />.
+Die **Zielmenge** wird zusammen mit einer Funktion festgelegt. Jede Ausgabe muss in dieser Menge liegen, doch die Funktion muss nicht jedes ihrer Elemente treffen.
 
-Als **Definitionsmenge** wählen wir die natürlichen Zahlen:
+Definieren wir <InlineMath math="f(x) = 2x" /> mit den natürlichen Zahlen als **Definitionsmenge** und den ganzen Zahlen als **Zielmenge**.
 
-<BlockMath math="\{1, 2, 3, ...\}" />
+<MathContainer>
+  <BlockMath math="D = \{1, 2, 3, \ldots\}" />
+  <BlockMath math="K = \{\ldots, -2, -1, 0, 1, 2, \ldots\}" />
+</MathContainer>
 
-Dann legen wir als **Zielmenge** die ganzen Zahlen fest:
+Für natürliche Eingaben liefert <InlineMath math="f(x) = 2x" /> ausschließlich positive gerade Zahlen.
 
-<BlockMath math="\{..., -2, -1, 0, 1, 2, ...\}" />
+<BlockMath math="R = \{2, 4, 6, \ldots\}" />
 
-Mit den ganzen Zahlen als Zielmenge legen wir fest, in welcher Menge die Werte von <InlineMath math="f(x)=2x" /> liegen. Für natürliche Eingaben entstehen tatsächlich nur positive gerade Zahlen. Genau diese Werte bilden die Bildmenge:
+Die ganzen Zahlen sind als Zielmenge völlig gültig, weil jede positive gerade Ausgabe eine ganze Zahl ist. Die Zielmenge beschreibt den zugelassenen Ausgaberaum und keine Liste garantiert getroffener Werte.
 
-<BlockMath math="\{2, 4, 6, ...\}" />
+## Bildmenge der Werte
 
-Die gewählte Zielmenge ist gültig, weil alle tatsächlich entstehenden Werte der Bildmenge in den ganzen Zahlen enthalten sind.
+Die **Bildmenge** sammelt alle Ausgaben, die aus sämtlichen Elementen der Definitionsmenge tatsächlich entstehen. Sie liegt immer innerhalb der Zielmenge.
 
-Die Zielmenge beschreibt also den vorgesehenen Ausgaberaum. Nicht jeder ihrer Werte muss von der Funktion tatsächlich erreicht werden.
+> Jeder tatsächlich erzeugte Funktionswert muss in der Zielmenge liegen, während ungenutzte Elemente der Zielmenge eine Funktion niemals ungültig machen.
 
-## Bildmenge
+Betrachte <InlineMath math="f(x) = x^2" /> mit den ganzen Zahlen sowohl als Definitionsmenge als auch als Zielmenge. Ein paar Testwerte rund um null zeigen, welche Zahlen wirklich entstehen.
 
-Die **Bildmenge** enthält alle Ausgaben, die aus den Elementen der Definitionsmenge tatsächlich entstehen. Sie ist eine Teilmenge der Zielmenge.
-
-**Beispiel**:
-
-Für dieses Beispiel sind Definitionsmenge und Zielmenge von <InlineMath math="f(x) = x^2" /> die ganzen Zahlen.
-
-<BlockMath math="\{..., -2, -1, 0, 1, 2, ...\}" />
-
-Setzen wir einige Werte aus der Definitionsmenge ein:
-
-| Eingabe | Quadrat als Ausgabe |
+| Eingabe <InlineMath math="x" /> | Quadrat <InlineMath math="x^2" /> |
 | --- | --- |
-| <InlineMath math="-2" /> | <InlineMath math="(-2)^2=4" /> |
-| <InlineMath math="-1" /> | <InlineMath math="(-1)^2=1" /> |
-| <InlineMath math="0" /> | <InlineMath math="0^2=0" /> |
-| <InlineMath math="1" /> | <InlineMath math="1^2=1" /> |
-| <InlineMath math="2" /> | <InlineMath math="2^2=4" /> |
+| <InlineMath math="-2" /> | <InlineMath math="4" /> |
+| <InlineMath math="-1" /> | <InlineMath math="1" /> |
+| <InlineMath math="0" /> | <InlineMath math="0" /> |
+| <InlineMath math="1" /> | <InlineMath math="1" /> |
+| <InlineMath math="2" /> | <InlineMath math="4" /> |
 
-Tatsächlich entstehen <InlineMath math="0, 1, 4, 9, 16" /> und weitere nicht negative Quadratzahlen.
+Es entstehen nur nicht negative Quadratzahlen, sodass die **Bildmenge** eine echte Teilmenge der ganzen Zahlen bildet.
 
-Die **Bildmenge** dieser Funktion ist daher
+<BlockMath math="R = \{0, 1, 4, 9, 16, \ldots\}" />
 
-<BlockMath math="\{0, 1, 4, 9, 16, ...\}" />
-
-Die Bildmenge <InlineMath math="\{0, 1, 4, 9, ...\}" /> ist eine echte Teilmenge der gewählten Zielmenge der ganzen Zahlen:
-
-<BlockMath math="\{..., -1, 0, 1, 2, ...\}" />
-
-Nicht jedes Element der Zielmenge gehört zur Bildmenge.
-
-Hier bildet <InlineMath math="f(x) = x^2" /> die Definitionsmenge <InlineMath math="\{-2, -1, 0, 1, 2\}" /> in die Zielmenge <InlineMath math="\{0, 1, 2, 3, 4\}" /> ab. Jede Eingabe hat genau einen Pfeil, aber nur <InlineMath math="0" />, <InlineMath math="1" /> und <InlineMath math="4" /> werden getroffen. Diese Werte bilden die Wertemenge, <InlineMath math="2" /> und <InlineMath math="3" /> bleiben in der Zielmenge, ohne getroffen zu werden.
+Negative Zahlen und positive Nichtquadrate bleiben in der Zielmenge, ohne jemals als Ausgabe aufzutreten. Beschränken wir dieselbe Quadratregel auf <InlineMath math="\{-2, -1, 0, 1, 2\}" /> und die Zielmenge <InlineMath math="\{0, 1, 2, 3, 4\}" />, werden alle Verbindungen auf einmal sichtbar.
 
 <MathVisual
   title={<>Definitions-, Ziel- und Wertemenge von x Quadrat</>}
@@ -175,11 +153,15 @@ Hier bildet <InlineMath math="f(x) = x^2" /> die Definitionsmenge <InlineMath ma
   }}
 />
 
-## Aufgaben von Definitionsmenge Zielmenge und Bildmenge
+Von jeder Eingabe links führt genau eine Linie aus, doch nur <InlineMath math="0" />, <InlineMath math="1" /> und <InlineMath math="4" /> werden getroffen. Diese drei Werte bilden die Bildmenge, während <InlineMath math="2" /> und <InlineMath math="3" /> ungetroffen in der Zielmenge bleiben.
 
-Die Definitionsmenge schließt ungültige Eingaben wie eine Division durch null aus. Die Zielmenge legt den Ausgaberaum fest, und die Bildmenge zeigt, welche Werte darin tatsächlich erreicht werden.
+## Vergleich der drei Mengen
 
-Beschränken wir das Quadratbeispiel auf <InlineMath math="D=\{-2,-1,0,1,2\}" /> und wählen <InlineMath math="K=\{0,1,2,3,4\}" />. **Von jeder Eingabe geht ein Pfeil aus**, aber manche Elemente der Zielmenge werden nicht erreicht.
+Die Definitionsmenge schließt ungültige Eingaben aus, die Zielmenge legt den Ausgaberaum fest und die Bildmenge zeigt die erreichten Werte. Der Blick über **Diagramme, Graphen und Symbole** verhindert Verwechslungen in der Funktionsnotation.
+
+### Pfeildiagramm ansehen
+
+Stellen wir die fünf Eingaben <InlineMath math="\{-2, -1, 0, 1, 2\}" /> der Zielmenge <InlineMath math="\{0, 1, 2, 3, 4\}" /> gegenüber, liegt die Bildmenge sichtbar in der Zielmenge. **Von jeder Eingabe geht ein Pfeil aus**, doch manche Zielwerte bleiben leer.
 
 <Mermaid
   title={<>Definitionsmenge Zielmenge und erreichte Ausgaben</>}
@@ -208,9 +190,11 @@ Beschränken wir das Quadratbeispiel auf <InlineMath math="D=\{-2,-1,0,1,2\}" />
   d5 --> r4`}
 />
 
-Die Pfeile erreichen <InlineMath math="0,1,4" />, also gilt <InlineMath math="R=\{0,1,4\}" />. Die Werte <InlineMath math="2" /> und <InlineMath math="3" /> bleiben in der Zielmenge, gehören jedoch nicht zur Bildmenge dieses eingeschränkten Beispiels.
+Nur <InlineMath math="0" />, <InlineMath math="1" /> und <InlineMath math="4" /> sitzen im inneren Kasten der Bildmenge. Sowohl <InlineMath math="2" /> als auch <InlineMath math="3" /> bleiben im äußeren Kasten der Zielmenge ohne ankommenden Pfeil.
 
-Im Graphen werden dieselben Ideen zu Intervallen. Mit der Definitionsmenge <InlineMath math="-2 \le x \le 2" /> überdeckt die Parabel <InlineMath math="y = x^2" /> die Höhen von <InlineMath math="0" /> bis <InlineMath math="4" />. Dieses Intervall auf der y-Achse ist die Wertemenge, eine Zielmenge wie alle reellen Zahlen kann größer sein.
+### Intervalle im Graphen
+
+In der Koordinatenebene werden diskrete Mengen zu **zusammenhängenden Intervallen**. Über der Definitionsmenge <InlineMath math="[-2, 2]" /> überstreicht die Parabel <InlineMath math="y = x^2" /> alle Höhen von <InlineMath math="0" /> bis <InlineMath math="4" />.
 
 <MathVisual
   title={<>Definitions- und Wertemenge im Graphen</>}
@@ -235,38 +219,35 @@ Im Graphen werden dieselben Ideen zu Intervallen. Mit der Definitionsmenge <Inli
   }}
 />
 
-## Mathematische Beziehung
+Die waagerechte Strecke markiert alle zulässigen Eingaben auf der x-Achse, während die senkrechte Strecke die genaue Bildmenge auf der y-Achse festhält, selbst wenn alle reellen Zahlen als Zielmenge gelten.
 
-Mathematisch ordnet eine Funktion <InlineMath math="f" /> jedem Element der Definitionsmenge <InlineMath math="D" /> genau ein Element der Zielmenge <InlineMath math="K" /> zu:
+### Teilmengennotation
 
-<BlockMath math="f: D \to K" />
+Formal ordnet eine Funktion <InlineMath math="f" /> jedem Element der Definitionsmenge <InlineMath math="D" /> genau ein Element der Zielmenge <InlineMath math="K" /> zu, und die Bildmenge <InlineMath math="R" /> sammelt jeden Funktionswert <InlineMath math="f(x)" />.
 
-Die Bildmenge <InlineMath math="R" /> enthält alle tatsächlich entstehenden Werte <InlineMath math="f(x)" /> für <InlineMath math="x" /> aus der Definitionsmenge:
+<MathContainer>
+  <BlockMath math="f: D \to K" />
+  <BlockMath math="R = \{ f(x) \mid x \in D \}" />
+  <BlockMath math="R \subseteq K" />
+</MathContainer>
 
-<BlockMath math="R = \{ f(x) \mid x \in D \}" />
+Da jeder tatsächlich entstehende Wert im Ausgaberaum liegen muss, ist die Bildmenge <Highlight>stets eine Teilmenge der Zielmenge</Highlight>, während nicht jedes Element der Zielmenge getroffen werden muss.
 
-Damit ist die Bildmenge <Highlight>stets eine Teilmenge der Zielmenge</Highlight>:
+## Bruchregel untersuchen
 
-<BlockMath math="R \subseteq K" />
+Eine verschobene Kehrwertfunktion zeigt direkt, wie algebraische Grenzen beide Mengen formen. Betrachte die Funktion <InlineMath math="h" /> mit allen reellen Zahlen als Zielmenge.
 
-Jeder tatsächlich erreichte Funktionswert muss also in der Zielmenge liegen. Umgekehrt muss jedoch nicht jeder Wert der Zielmenge von der Funktion erreicht werden.
+<BlockMath math="h(x) = \frac{1}{x - 2}, \quad h: \mathbb{R}\setminus\{2\} \to \mathbb{R}" />
 
-## Überprüfe dein Verständnis
+Prüfe zuerst die **verbotene Eingabe** im Nenner. Für <InlineMath math="x = 2" /> wird der Nenner <InlineMath math="2 - 2 = 0" />, weshalb der Bruch nicht definiert ist und <InlineMath math="2" /> außerhalb der Definitionsmenge bleibt.
 
-Es sei <InlineMath math="h:\mathbb{R}\setminus\{2\}\to\mathbb{R}" /> mit <InlineMath math="h(x)=\frac1{x-2}" />. Beantworte die drei Fragen unten zu dieser Funktion. Beginne bei dem Wert, den der Nenner verbietet, und prüfe dann, welche Ausgabewerte der Bruch erreichen kann.
+Untersuche danach, welche Ausgaben <InlineMath math="h" /> tatsächlich erreichen kann. Ein Bruch mit dem **Zähler** <InlineMath math="1" /> kann niemals <InlineMath math="0" /> ergeben, sodass <InlineMath math="0" /> nicht zur Bildmenge gehört.
 
-1. Warum ist <InlineMath math="2" /> aus der Definitionsmenge **ausgeschlossen**?
-2. Kann <InlineMath math="0" /> zur Bildmenge gehören?
-3. Gib die Bildmenge von <InlineMath math="h" /> an.
+Jede andere reelle Zahl <InlineMath math="y \neq 0" /> lässt sich erreichen, indem wir nach der passenden Eingabe <InlineMath math="x" /> auflösen.
 
-### Ausführliche Lösungen
+<MathContainer>
+  <BlockMath math="x = 2 + \frac{1}{y}" />
+  <BlockMath math="R_h = \mathbb{R} \setminus \{0\}" />
+</MathContainer>
 
-1. Für <InlineMath math="x=2" /> wird der **Nenner null**:
-
-   <BlockMath math="2-2=0" />
-
-   Der Ausdruck ist nicht definiert. Daher kann <InlineMath math="2" /> nicht zur Definitionsmenge gehören.
-2. Nein. Ein Bruch mit dem Zähler <InlineMath math="1" /> kann nicht den Wert <InlineMath math="0" /> annehmen.
-3. Jeder von null verschiedene reelle Wert wird erreicht. Für <InlineMath math="y\neq0" /> wählen wir <InlineMath math="x=2+\frac1y" /> und erhalten <InlineMath math="h(x)=y" />. Somit gilt:
-
-   <BlockMath math="R_h=\mathbb{R}\setminus\{0\}" />
+Das Einsetzen dieses Werts liefert <InlineMath math="h(x) = y" /> und bestätigt, dass die Bildmenge alle reellen Zahlen außer null umfasst, während die Zielmenge weiterhin alle reellen Zahlen enthält.

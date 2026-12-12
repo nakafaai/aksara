@@ -8,15 +8,17 @@ export const metadata = {
   subject: "Fungsi Gubahan dan Fungsi Songsang",
 };
 
-## Apa yang Menjadikan Hubungan sebagai Fungsi
+## Satu Output Setiap Input
 
-Fungsi memberikan **tepat satu output** kepada setiap input dalam domainnya. Jika <InlineMath math="f" /> memetakan set <InlineMath math="A" /> kepada set <InlineMath math="B" />, kita tulis:
+Fungsi memberikan **tepat satu output** kepada setiap input dalam domainnya. Jika <InlineMath math="f" /> memetakan set <InlineMath math="A" /> kepada set <InlineMath math="B" />, tulis pemetaan itu seperti berikut.
 
 <BlockMath math="f:A\to B" />
 
-Bagi setiap <InlineMath math="x\in A" />, mesti ada satu nilai <InlineMath math="y\in B" /> dengan <InlineMath math="y=f(x)" />. Dua input yang berbeza boleh berkongsi output yang sama. Yang tidak dibenarkan ialah <Highlight>satu input menerima dua output yang berbeza</Highlight>.
+Bagi setiap <InlineMath math="x\in A" />, mesti ada satu nilai <InlineMath math="y\in B" /> dengan <InlineMath math="y=f(x)" />. Dua input yang berbeza boleh berkongsi output yang sama, manakala <Highlight>satu input menerima dua output yang berbeza</Highlight> melanggar takrif fungsi.
 
-Contohnya, petua <InlineMath math="f(x)=x+2" /> memberikan satu nilai kepada setiap input nombor nyata:
+> Setiap input yang dibenarkan mesti menghala kepada satu dan hanya satu output. Output yang sama boleh dikongsi oleh input berbeza, tetapi satu input tidak boleh berpecah kepada dua output.
+
+Contohnya, petua <InlineMath math="f(x)=x+2" /> memberikan satu nilai kepada setiap input nombor nyata.
 
 | Input <InlineMath math="x" /> | Output <InlineMath math="f(x)" /> |
 | ----------------------------- | -------------------------------- |
@@ -60,26 +62,31 @@ Setiap input bagi <InlineMath math="f(x) = x + 2" /> mendapat tepat satu output,
   }}
 />
 
-## Membaca Tatatanda Fungsi
+Setiap titik duduk bersendirian di atas koordinat mengufuknya sepanjang garis menaik <InlineMath math="y = x + 2" />, menunjukkan secara visual bahawa tiada input menghasilkan dua ketinggian berbeza.
 
-Dalam persamaan <InlineMath math="f(x)=y" />:
+## Tatatanda dan Mesin Fungsi
+
+Tatatanda fungsi merangkum **nama fungsi, input, dan petua** dalam satu ungkapan padat. Apabila kamu membaca tatatanda itu dengan jelas, kamu boleh menjejak sebarang input melalui petua seperti mesin pengiraan langkah demi langkah.
+
+### Tatatanda Fungsi
+
+Dalam persamaan <InlineMath math="f(x)=y" />, setiap simbol memainkan satu peranan khusus.
 
 - <InlineMath math="f" /> ialah nama fungsi itu.
 - <InlineMath math="x" /> ialah input daripada domain.
 - <InlineMath math="f(x)" /> ialah output yang terhasil apabila petua dikenakan pada <InlineMath math="x" />.
 - <InlineMath math="y" /> ialah nama lain bagi output itu.
 
-Tatatanda <InlineMath math="f(3)" /> **tidak bermaksud pendaraban** dengan <InlineMath math="3" />. Maksudnya “cari nilai <InlineMath math="f" /> pada input <InlineMath math="3" />.” Untuk <InlineMath math="f(x)=x+2" />:
+Tatatanda <InlineMath math="f(3)" /> **tidak bermaksud pendaraban** dengan <InlineMath math="3" />. Maksudnya “cari nilai <InlineMath math="f" /> pada input <InlineMath math="3" />.” Menilai <InlineMath math="f(x) = x + 2" /> dan <InlineMath math="g(x) = 3x - 2" /> pada beberapa input menunjukkan penggantian terus dalam petua.
 
 <MathContainer>
-  <BlockMath math="f(3)=3+2=5" />
-  <BlockMath math="f(-1)=-1+2=1" />
-  <BlockMath math="f(0)=0+2=2" />
+  <BlockMath math="f(3) = 3 + 2 = 5, \quad f(-1) = 1, \quad f(0) = 2" />
+  <BlockMath math="g(0) = 3(0) - 2 = -2, \quad g(2) = 4, \quad g(-3) = -11" />
 </MathContainer>
 
-## Teroka Satu Petua
+### Meneroka Satu Petua
 
-Mesin fungsi interaktif ini menggunakan <InlineMath math="f(x)=2x+1" />. Tukar input, ramalkan outputnya, kemudian bandingkan ramalan kamu dengan hasil yang dipaparkan.
+**Mesin fungsi interaktif** ini menggunakan <InlineMath math="f(x)=2x+1" />. Tukar input, ramalkan outputnya, kemudian bandingkan ramalan kamu dengan hasil yang dipaparkan.
 
 <FunctionMachine
   title={<>Mesin Fungsi</>}
@@ -87,13 +94,13 @@ Mesin fungsi interaktif ini menggunakan <InlineMath math="f(x)=2x+1" />. Tukar i
   inputLabel="Input fungsi"
 />
 
-Petua ini sentiasa mengikut **dua operasi yang sama dalam tertib yang sama**: darab input dengan <InlineMath math="2" />, kemudian tambah <InlineMath math="1" />. Contohnya:
+Petua ini sentiasa mengikut **dua operasi yang sama dalam tertib yang sama**: darab input dengan <InlineMath math="2" />, kemudian tambah <InlineMath math="1" />. Input negatif turut mengikut susunan yang sama tepat.
 
 <BlockMath math="\begin{aligned} f(-4) &amp;=2(-4)+1 \\ &amp;=-8+1 \\ &amp;=-7 \end{aligned}" />
 
-## Fungsi atau Bukan Fungsi
+## Menguji Pasangan Bertertib
 
-Bandingkan dua hubungan ini:
+Bandingkan dua set pasangan bertertib ini untuk melihat syarat output tunggal dalam tindakan.
 
 <MathContainer>
   <BlockMath math="R=\{(1,4),(2,4),(3,7)\}" />
@@ -102,7 +109,7 @@ Bandingkan dua hubungan ini:
 
 Hubungan <InlineMath math="R" /> ialah fungsi. Input <InlineMath math="1" /> dan <InlineMath math="2" /> berkongsi **output yang sama**, iaitu <InlineMath math="4" />, dan ini dibenarkan. Hubungan <InlineMath math="S" /> bukan fungsi kerana input <InlineMath math="1" /> ada **dua output yang berbeza**, iaitu <InlineMath math="4" /> dan <InlineMath math="6" />.
 
-Plotkan <InlineMath math="S" />: input <InlineMath math="1" /> ada dua titik di atasnya, iaitu <InlineMath math="(1, 4)" /> dan <InlineMath math="(1, 6)" />, jadi garis mencancang <InlineMath math="x = 1" /> menyilang graf itu dua kali. Itulah sebabnya <InlineMath math="S" /> bukan fungsi, manakala dalam <InlineMath math="R" /> setiap input ada satu titik sahaja.
+Memplot <InlineMath math="S" /> meletakkan dua titik tepat di atas <InlineMath math="x = 1" />, iaitu <InlineMath math="(1, 4)" /> dan <InlineMath math="(1, 6)" />, jadi garis mencancang <InlineMath math="x = 1" /> menyilang graf dua kali. Persilangan berganda itu membuktikan <InlineMath math="S" /> gagal ujian fungsi, manakala dalam <InlineMath math="R" /> setiap input hanya ada satu titik.
 
 <MathVisual
   title={<>Ujian garis mencancang pada <InlineMath math="S" /></>}
@@ -132,23 +139,15 @@ Plotkan <InlineMath math="S" />: input <InlineMath math="1" /> ada dua titik di 
   }}
 />
 
-## Semak Kefahaman Kamu
+Setiap kali garis mencancang mengenai dua titik atau lebih serentak, satu input mengufuk cuba memulangkan lebih daripada satu nilai menegak lalu terus menolak hubungan itu sebagai fungsi.
 
-Soalan-soalan ini menyemak satu takrif pada satu masa, jadi jawab setiap satu dengan menyatakan input, petua, dan **output tunggal** yang dihasilkan oleh petua itu.
+## Mengesan Pemetaan Tidak Sah
 
-1. Diberi <InlineMath math="g(x)=3x-2" />. Cari <InlineMath math="g(0)" />, <InlineMath math="g(2)" />, dan <InlineMath math="g(-3)" />.
-2. Adakah <InlineMath math="T=\{(-2,5),(0,1),(4,5)\}" /> mentakrifkan fungsi pada input yang ditunjukkan? Terangkan.
-3. Adakah <InlineMath math="U=\{(-2,5),(0,1),(-2,7)\}" /> mentakrifkan fungsi pada input yang ditunjukkan? Terangkan.
+Gunakan semakan koordinat pertama yang sama pada dua set pasangan lain sebelum memutuskan sama ada setiap satunya ialah **fungsi yang sah**.
 
-### Jalan Kerja
+<MathContainer>
+  <BlockMath math="T = \{(-2, 5), (0, 1), (4, 5)\}" />
+  <BlockMath math="U = \{(-2, 5), (0, 1), (-2, 7)\}" />
+</MathContainer>
 
-1. Gantikan setiap input ke dalam petua yang sama:
-
-   <MathContainer>
-     <BlockMath math="g(0)=3(0)-2=-2" />
-     <BlockMath math="g(2)=3(2)-2=4" />
-     <BlockMath math="g(-3)=3(-3)-2=-11" />
-   </MathContainer>
-
-2. Ya. Setiap koordinat pertama dalam <InlineMath math="T" /> ada tepat satu koordinat kedua. Output <InlineMath math="5" /> yang digunakan semula tidak melanggar takrif.
-3. Tidak. Input <InlineMath math="-2" /> dipasangkan dengan **dua output yang berbeza**, iaitu <InlineMath math="5" /> dan <InlineMath math="7" />.
+Set <InlineMath math="T" /> mentakrifkan fungsi pada input yang ditunjukkan kerana setiap koordinat pertama muncul sekali, dan input <InlineMath math="-2" /> serta <InlineMath math="4" /> sekadar berkongsi output <InlineMath math="5" />. Set <InlineMath math="U" /> gagal kerana input <InlineMath math="-2" /> dipasangkan dengan **dua output yang berbeza**, iaitu <InlineMath math="5" /> dan <InlineMath math="7" />.
