@@ -1,0 +1,92 @@
+export const metadata = {
+  title: "Wärmeleitung Konvektion und Strahlung",
+  description:
+    "Wärmeleitung, Konvektion und Infrarotstrahlung, warum ein heißes Getränk anfangs am schnellsten abkühlt und wie Thermoskanne und Erde ihre Wärme bilanzieren.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Wärme",
+};
+
+## Drei Wege der Wärme
+
+Wärme fließt immer vom wärmeren zum kälteren Ort, kann dabei aber **drei verschiedene Wege** nehmen. Wärmeleitung gibt Energie durch ein Material weiter, Konvektion trägt sie mit einer strömenden Flüssigkeit oder einem Gas mit, und Strahlung schickt sie als Infrarotwellen durch den leeren Raum.
+
+Ein Lagerfeuer zeigt alle drei zugleich. Der Metallgriff des Grillspießes wird durch Wärmeleitung warm, heiße Luft und Funken steigen durch Konvektion auf, und dein Gesicht spürt die Glut durch Strahlung.
+
+## Wärmeleitung in Festkörpern
+
+Bei der **Wärmeleitung** wandert Energie von Teilchen zu Teilchen, während das Material selbst an seinem Platz bleibt. Metalle wie Kupfer und Aluminium leiten Wärme gut, während Holz, Kunststoff, Wolle und Luft schlechte Wärmeleiter sind, die man auch **Wärmedämmstoffe** nennt.
+
+### Schwingende Teilchen
+
+Wird ein Ende eines Festkörpers erhitzt, schwingen seine Teilchen stärker und stoßen ihre Nachbarn an, die wiederum ihre Nachbarn anstoßen. Diese **Gitterschwingung** gibt Energie in allen Festkörpern langsam weiter. Flüssigkeiten und Gase leiten Wärme schlecht, weil ihre Teilchen weiter auseinander liegen und seltener zusammenstoßen.
+
+Leiter lassen sich vergleichen, indem du kleine Wachskügelchen entlang von Stäben aus Kupfer, Aluminium, Eisen und Glas befestigst und jeden Stab an einem Ende gleich stark erhitzt. Am **besten Leiter** fallen die Kügelchen zuerst ab.
+
+### Freie Elektronen
+
+Metalle leiten Wärme viel besser, weil sie zusätzlich **freie Elektronen** enthalten. Diese Elektronen bewegen sich schnell durch das ganze Metall und tragen Energie vom heißen zum kalten Ende, viel schneller als Schwingungen allein. Deshalb wird ein Metalllöffel im heißen Tee viel früher warm als ein Holzlöffel.
+
+## Konvektionsströmungen
+
+Flüssigkeiten und Gase übertragen Wärme vor allem durch **Konvektion**. In der Nähe eines Heizkörpers erwärmt sich das Fluid, dehnt sich aus und wird weniger dicht, also steigt es auf. Kühleres, dichteres Fluid sinkt nach und wird ebenfalls erwärmt, und so entsteht eine kreisende Konvektionsströmung.
+
+Deshalb hängt ein Heizkörper unten an der Wand nahe dem Boden, eine Klimaanlage dagegen nahe der Decke. Auch der Seewind ist eine Konvektionsströmung, denn tagsüber steigt Luft über dem warmen Land auf und kühlere Luft strömt vom Meer nach.
+
+Um eine Konvektionsströmung zu sehen, lässt du einen Kristall Kaliumpermanganat am Rand eines Becherglases mit Wasser auf den Boden sinken und erwärmst vorsichtig direkt darunter. Ein violetter Strom steigt über der Flamme auf, zieht oben hinüber und sinkt auf der anderen Seite ab.
+
+## Infrarotstrahlung
+
+Jeder Körper sendet **Infrarotstrahlung** aus, und heißere Körper senden mehr davon aus. Strahlung braucht kein Medium, deshalb trägt sie die Energie der Sonne durch das Vakuum des Weltraums. Eine größere Oberfläche strahlt außerdem pro Sekunde mehr ab.
+
+Die Oberfläche spielt eine Rolle. Matte schwarze Flächen absorbieren und emittieren Infrarotstrahlung gut, glänzende weiße oder silberne Flächen dagegen schlecht, weil sie den größten Teil reflektieren.
+
+Stell zwei gleiche Dosen mit heißem Wasser nebeneinander, eine matt schwarz lackiert und eine glänzend silbern. Nach zehn Minuten ist die schwarze Dose kühler, weil ihre Oberfläche Infrarotstrahlung schneller abgibt.
+
+> Ein Körper behält seine Temperatur nur, wenn er Energie genauso schnell abgibt, wie er sie aufnimmt.
+
+## Eine Tasse Tee kühlt ab
+
+Eine Tasse Tee verliert Wärme auf allen drei Wegen zugleich, und sie verliert umso schneller Wärme, je **heißer sie als der Raum** ist. Verschiebe den Zeitregler unten und verfolge Tee mit <InlineMath math="80^\circ\text{C}" />, der in einem Raum mit <InlineMath math="20^\circ\text{C}" /> abkühlt.
+
+<MathVisual
+  title={<>Abkühlkurve einer Tasse Tee</>}
+  description={
+    <>
+      Teetemperatur über der Zeit in einem Raum mit{" "}
+      <InlineMath math="20^\circ\text{C}" />, ausgehend von{" "}
+      <InlineMath math="80^\circ\text{C}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 60 }, y: { min: 0, max: 90 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 0, max: 60, value: 20, step: 1, label: "a" },
+    ],
+    objects: [
+      { id: "tea", kind: "function", appearance: "warning", formula: "20 + 60exp(-x/20)", domain: { min: 0, max: 60 } },
+      { id: "room", kind: "function", appearance: "reference", formula: "20", domain: { min: 0, max: 60 } },
+      { id: "gap", kind: "path", appearance: "primary", points: [{ x: "a", y: "20" }, { x: "a", y: "20 + 60exp(-a/20)" }] },
+      { id: "now", kind: "marker", x: "a", y: "20 + 60exp(-a/20)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "tea-reading", formula: "20 + 60exp(-a/20)" },
+      { key: "gap-reading", formula: "60exp(-a/20)" },
+    ],
+  }}
+  labels={{
+    a: <>Zeit <InlineMath math="a" /> (min)</>,
+    "tea-reading": <>Tee (<InlineMath math="^\circ\text{C}" />)</>,
+    "gap-reading": <>Über Raumtemperatur (<InlineMath math="^\circ\text{C}" />)</>,
+  }}
+/>
+
+Nach <InlineMath math="20" /> Minuten hat der Tee etwa <InlineMath math="42^\circ\text{C}" /> und liegt noch <InlineMath math="22^\circ\text{C}" /> über der Raumtemperatur. Die Kurve fällt **anfangs steil** und flacht später ab, weil ein kleinerer Temperaturunterschied einen langsameren Wärmestrom antreibt.
+
+## Wärme festhalten
+
+Eine **Thermoskanne** blockiert alle drei Wege. Das Vakuum zwischen ihren doppelten Wänden stoppt Wärmeleitung und Konvektion, die verspiegelten Wände werfen Infrarotstrahlung zurück, und der Verschluss bremst Konvektion und Verdunstung an der Öffnung.
+
+Auch die Erde lebt von einem Gleichgewicht. Sie absorbiert Strahlung der Sonne und sendet Infrarotstrahlung zurück ins All. Treibhausgase absorbieren einen Teil dieser abgehenden Strahlung, also erwärmt sich die Erde, bis ihre Abstrahlung wieder der aufgenommenen Energie entspricht.

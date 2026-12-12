@@ -1,0 +1,118 @@
+export const metadata = {
+  title: "Specific Heat Capacity",
+  description:
+    "Specific heat capacity and internal energy, a comparison of common materials, measuring c with an electrical calorimeter, and the final temperature of mixed water.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Heat",
+};
+
+## Storing Thermal Energy
+
+Supplying heat to a substance raises its **internal energy** in one of two ways. It can speed up the particles and raise the temperature, or it can break the forces between particles and change the state. Specific heat capacity describes the first case, where the temperature climbs steadily.
+
+Put the same pot of water and the same mass of cooking oil on identical burners. The oil gets hot much faster, so different substances clearly need different amounts of energy for the same temperature rise.
+
+## Defining Specific Heat
+
+The **specific heat capacity** <InlineMath math="c" /> is the energy needed to raise <InlineMath math="1\text{ kg}" /> of a substance by <InlineMath math="1^\circ\text{C}" />.
+
+<BlockMath math="Q = mc\Delta\theta" />
+
+Here <InlineMath math="Q" /> is the heat in joules, <InlineMath math="m" /> is the mass in kilograms, and <InlineMath math="\Delta\theta" /> is the temperature change in degrees Celsius.
+
+Multiplying <InlineMath math="c" /> by the mass gives the **heat capacity** of a whole object, the energy it needs for each degree. A kettle holding <InlineMath math="1.5\text{ kg}" /> of water has a heat capacity of <InlineMath math="6{,}300\text{ J }^\circ\text{C}^{-1}" />, so every degree of warming costs <InlineMath math="6.3\text{ kJ}" />.
+
+### Comparing Six Materials
+
+Substances with a large <InlineMath math="c" /> soak up a lot of heat while warming slowly. Compare **six common materials** below.
+
+<Chart
+  title={<>Specific Heat Capacity of Six Common Substances</>}
+  bars="apart"
+  categories={["Water", "Ice", "Aluminium", "Iron", "Copper", "Lead"]}
+  series={[
+    { label: "Specific heat capacity (J/kg °C)", mark: "bar", values: [4200, 2100, 900, 450, 390, 130] },
+  ]}
+  valueLabel="Specific heat capacity (J/kg °C)"
+  description={
+    <>
+      Rounded specific heat capacities from water at{" "}
+      <InlineMath math="4{,}200" /> down to lead at{" "}
+      <InlineMath math="130\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" />.
+    </>
+  }
+/>
+
+Water needs more than thirty times as much energy per kilogram as lead for the same rise. Heating <InlineMath math="2.0\text{ kg}" /> of water from <InlineMath math="25^\circ\text{C}" /> to <InlineMath math="100^\circ\text{C}" /> therefore takes a lot of energy.
+
+<BlockMath math="Q = (2.0)(4{,}200)(75) = 6.3 \times 10^{5}\text{ J}" />
+
+### Water as a Coolant
+
+Because water's specific heat capacity is so high, it can carry away a lot of heat while warming only a little. That makes water an ideal **engine coolant** and keeps coastal towns milder than inland deserts, since the sea warms and cools far more slowly than the land.
+
+## Measuring with a Calorimeter
+
+In a laboratory, an insulated electrical **calorimeter** delivers known energy <InlineMath math="Pt" /> directly into a sample while a stirrer keeps the temperature uniform. Switch materials and tune mass, heater power, and heating time below.
+
+<SpecificHeatCalorimeterLab
+  title={<>Electrical Calorimeter for Specific Heat Capacity</>}
+  description={
+    <>
+      Compare water, aluminium, copper, iron, and oil inside an insulated
+      calorimeter as you vary sample mass, heater wattage, and heating duration.
+    </>
+  }
+  materials={["water", "aluminium", "copper", "iron", "oil"]}
+  mass={{ min: 0.2, max: 2, value: 0.5 }}
+  power={{ min: 50, max: 500, value: 200 }}
+  minutes={{ min: 1, max: 15, value: 5 }}
+  labels={{
+    material: "Sample material",
+    materials: {
+      water: "Water",
+      aluminium: "Aluminium",
+      copper: "Copper",
+      iron: "Iron",
+      oil: "Cooking oil",
+    },
+    mass: "Sample mass",
+    power: "Heater power",
+    time: "Heating time",
+    energy: <>Electrical energy supplied</>,
+    specificHeat: <>Specific heat capacity</>,
+    temperatureRise: <>Temperature rise</>,
+    parts: {
+      heater: "Immersion heater",
+      thermometer: "Thermometer",
+      stirrer: "Stirrer",
+      insulation: "Insulating jacket",
+      sample: "Sample block or liquid",
+    },
+    view: "3D insulated electrical calorimeter with immersion heater, thermometer, stirrer, and selectable sample",
+  }}
+/>
+
+Doubling the sample mass halves the temperature rise for the same heater energy, while switching from water to copper multiplies the temperature rise by more than ten.
+
+A <InlineMath math="50\text{ W}" /> heater runs for <InlineMath math="600\text{ s}" /> inside a <InlineMath math="1.0\text{ kg}" /> aluminium block, and the temperature rises by <InlineMath math="33^\circ\text{C}" />.
+
+<BlockMath math="c = \frac{Pt}{m\Delta\theta} = \frac{(50)(600)}{(1.0)(33)} = 909\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" />
+
+The result sits slightly above the table value of <InlineMath math="900" /> because some heat escapes, so the **measured rise is smaller** than it should be.
+
+Wrapping the block in thicker insulation and placing a lid on the calorimeter reduce this loss. Repeating the run and averaging the results also gives a more reliable final value.
+
+## Mixing Hot and Cold Water
+
+When hot and cold water mix in an insulated cup, the heat lost by the hot water equals the **heat gained by the cold water**. Mix <InlineMath math="0.4\text{ kg}" /> of water at <InlineMath math="90^\circ\text{C}" /> with <InlineMath math="0.1\text{ kg}" /> of water at <InlineMath math="15^\circ\text{C}" /> and find the final temperature <InlineMath math="\theta" />.
+
+<MathContainer>
+<BlockMath math="(0.4)(4{,}200)(90 - \theta) = (0.1)(4{,}200)(\theta - 15)" />
+<BlockMath math="36 - 0.4\theta = 0.1\theta - 1.5 \implies \theta = 75^\circ\text{C}" />
+</MathContainer>
+
+> In a mixing problem, write heat lost equal to heat gained and keep every temperature difference positive.
+
+The final temperature sits much closer to <InlineMath math="90^\circ\text{C}" /> because four times as much hot water was poured in. With equal masses, the final temperature would sit exactly halfway, at <InlineMath math="52.5^\circ\text{C}" />.

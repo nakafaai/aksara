@@ -258,7 +258,7 @@ export const merdekaClass11PhysicsTopicNodes = [
             code: "Fisika, Fase F, elemen Pemahaman Fisika",
             ...merdekaLearningOutcomes,
           },
-          { code: "Bab 6 Kalor, A Suhu dan B Kalor", ...physicsBookXI },
+          { code: "Bab 6 Kalor, A sampai C", ...physicsBookXI },
         ],
       }),
     ],
