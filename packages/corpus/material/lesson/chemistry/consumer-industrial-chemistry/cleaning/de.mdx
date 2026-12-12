@@ -1,0 +1,147 @@
+export const metadata = {
+  title: "Wie Seifen und Tenside reinigen",
+  description:
+    "Sieh, wie Seifenmizellen Fett lösen, warum hartes Wasser Seife als Kalkseife verschwendet, wie Tenside aus Erdöl entstehen und wann Seife oder Tensid besser ist.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Verbraucher- und Industriechemie",
+};
+
+## Wie Seife reinigt
+
+Jedes Seifenanion besitzt einen negativ geladenen, **hydrophilen Kopf** mit Anziehung zu Wasser und einen langen, **hydrophoben Kohlenwasserstoffschwanz** mit Anziehung zu Fett. Beim Waschen tauchen die Schwänze in fettigen Schmutz ein, während die Köpfe im Wasser bleiben und den Schmutz als schwebende Tröpfchen ablösen, sogenannte **Mizellen**. Weil alle Mizellen außen negativ geladen sind, stoßen sie sich ab und lassen sich ausspülen.
+
+Wechsle unten über alle vier Waschschritte zwischen weichem und hartem Wasser, um Mizellenbildung und unlösliche Kalkseife direkt zu vergleichen.
+
+<SoapMicelleEmulsionLab
+  title={<>Seifenmizellen in weichem und hartem Wasser</>}
+  description={
+    <>
+      Durchlaufe die vier Waschschritte und wechsle zwischen weichem Wasser und
+      hartem Wasser mit gelösten Calcium- und Magnesiumionen.
+    </>
+  }
+  stages={["greaseOnFabric", "tailInsertion", "micelleLift", "rinseAway"]}
+  waterTypes={["soft", "hard"]}
+  labels={{
+    stage: "Waschschritt wählen",
+    waterType: "Wasserart wählen",
+    mechanism: <>Waschmechanismus</>,
+    outcome: <>Einfluss der Wasserhärte</>,
+    view: "Seifenmizellen und Test in hartem Wasser",
+    stages: {
+      greaseOnFabric: {
+        name: "Fett auf Gewebe",
+        mechanism: <>Reines Wasser benetzt unpolares Fett auf Stofffasern nicht.</>,
+      },
+      tailInsertion: {
+        name: "Eindringen der Schwänze",
+        mechanism: <>Hydrophobe Kohlenwasserstoffschwänze lösen sich im Fetttröpfchen.</>,
+      },
+      micelleLift: {
+        name: "Ablösen als Mizelle",
+        mechanism: <>Mechanik hebt das Fett als negativ umhüllte Mizelle von der Faser.</>,
+      },
+      rinseAway: {
+        name: "Ausspülen",
+        mechanism: <>Gleichnamig geladene Mizellen stoßen sich ab und fließen ab.</>,
+      },
+    },
+    waterTypes: {
+      soft: {
+        name: "Weiches Wasser",
+        outcome: <>Seifenanionen bleiben frei gelöst und bilden sofort Schaum.</>,
+      },
+      hard: {
+        name: "Hartes Wasser",
+        outcome: <><InlineMath math="\mathrm{Ca^{2+}}" /> und <InlineMath math="\mathrm{Mg^{2+}}" /> fällen Seife als weiße unlösliche Kalkseife aus.</>,
+      },
+    },
+    parts: {
+      fabric: "Stofffaser",
+      greaseDrop: "Fetttröpfchen",
+      hydrophilicHead: "Hydrophiler Kopf",
+      hydrophobicTail: "Hydrophober Schwanz",
+      waterFlow: "Spülwasserstrom",
+    },
+  }}
+/>
+
+Achte darauf, dass die Schwänze in jeder Mizelle nach innen zeigen. **Das Fett landet gefangen in der Mitte**, umgeben von geladenen Köpfen, die jedes Tröpfchen im Spülwasser verteilt halten.
+
+## Hartes Wasser und Kalkseife
+
+Nimm nicht an, Seife und synthetische Tenside wüschen in hartem Wasser gleich gut. In **hartem Wasser** binden Calcium- und Magnesiumionen Seifenanionen zu unlöslicher **Kalkseife**, sodass Seife verloren geht. **Synthetische Tenside** bleiben wirksam, weil ihre Calcium- und Magnesiumsalze wasserlöslich sind. Beweg den Regler <InlineMath math="c" /> unten und lies den Seifenverlust ab.
+
+<MathVisual
+  title={<>Verlorene Seife gegen die Konzentration der Calciumionen</>}
+  description={
+    <>
+      Jedes <InlineMath math="\mathrm{Ca^{2+}}" />-Ion fällt zwei Stearat-Ionen
+      aus und vernichtet <InlineMath math="2 \cdot 306 \cdot c" /> Milligramm
+      Natriumstearat pro Liter bei <InlineMath math="c" /> in{" "}
+      <InlineMath math="\text{mmol/L}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 5 }, y: { min: 0, max: 3.2 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "c", min: 0, max: 5, value: 2, step: 0.1, label: "c" },
+    ],
+    objects: [
+      { id: "wasted", kind: "function", appearance: "primary", formula: "0.612x", domain: { min: 0, max: 5 } },
+      { id: "now", kind: "marker", x: "c", y: "0.612c", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "soap-lost", formula: "0.612c" },
+    ],
+  }}
+  labels={{
+    c: <><InlineMath math="\mathrm{Ca^{2+}}" /> (<InlineMath math="\text{mmol/L}" />)</>,
+    "soap-lost": <>Verlorene Seife (<InlineMath math="\text{g/L}" />)</>,
+  }}
+/>
+
+Bei <InlineMath math="2{,}0\ \text{mmol/L}" /> Calciumionen gehen pro Liter Wasser <InlineMath math="1{,}22\ \text{g}" /> Seife verloren, bevor überhaupt Schaum entsteht:
+
+<BlockMath math="m(\text{Seife verloren}) = 2 \cdot 2{,}0 \cdot 306 = 1224\ \text{mg} = 1{,}22\ \text{g}" />
+
+Enthärter entfernen diese Ionen schon vor dem Waschen, entweder mit Natriumcarbonat, das **das Calcium als Calciumcarbonat ausfällt**, oder mit einer Ionenaustauschersäule, durch die das Wasser fließt.
+
+## Synthetische Tenside
+
+Synthetische **Tenside** ahmen die Form eines Seifenanions nach, einen langen Kohlenwasserstoffschwanz mit geladenem Kopf, werden aber aus Erdöl statt aus Fetten hergestellt. Sie entstanden, als Fette für Seife knapp wurden, und reinigen heute den Großteil unserer Wäsche und unseres Geschirrs.
+
+### Herstellung
+
+Ein langkettiges Alkylbenzol aus Erdöl reagiert mit konzentrierter Schwefelsäure, und die entstandene Sulfonsäure wird anschließend mit Natronlauge neutralisiert:
+
+<BlockMath math="\mathrm{R{-}C_6H_4{-}SO_3H} + \mathrm{NaOH} \rightarrow \mathrm{R{-}C_6H_4{-}SO_3Na} + \mathrm{H_2O}" />
+
+Der **Sulfonatkopf** bildet mit Calcium- und Magnesiumionen keinen Niederschlag, deshalb schäumt ein Tensid auch in hartem Wasser.
+
+### Zusätze im Waschmittel
+
+Waschmittel enthalten **zusätzliche Bestandteile** für bestimmte Aufgaben:
+
+| Zusatz | Aufgabe |
+| :--- | :--- |
+| Enzyme | Bauen Eiweißflecken wie Blut und Ei ab |
+| Bleichmittel | Entfernt farbige Flecken durch Oxidation |
+| Optischer Aufheller | Lässt Stoff im Sonnenlicht weißer wirken |
+| Duftstoff | Gibt der Wäsche einen angenehmen Geruch |
+
+## Seife oder Tensid
+
+Entscheide nach **Wasser und Fleck**. Seife ist mild und wird in der Umwelt schnell abgebaut, ein Tensid wirkt dagegen auch in hartem oder saurem Wasser. Viele Shampoos und Spülmittel sind Tenside, während die meisten Seifenstücke zum Händewaschen noch echte Seife sind.
+
+| Eigenschaft | Seife | Synthetisches Tensid |
+| :--- | :--- | :--- |
+| Rohstoff | Fette und Öle | Erdöl |
+| In hartem Wasser | Bildet Kalkseife | Keine Kalkseife |
+| In saurem Wasser | Wird zu unlöslichen Fettsäuren | Reinigt weiter |
+| Abbau durch Bakterien | Schnell | Oft langsamer |
+
+> Seife und Tensid reinigen auf dieselbe Weise, mit wasserliebendem Kopf und fettliebendem Schwanz. Sie unterscheiden sich darin, was mit Calcium- oder Magnesiumionen geschieht.
