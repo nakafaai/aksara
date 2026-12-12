@@ -1,17 +1,38 @@
-# Dua jalur dari badan logam ke tanah
+# Diketahui
 
-Air hujan di atap sebagian besar mengalir turun lewat talang yang lebar, dan hanya sedikit yang merembes lewat spons di sebelahnya. Dari badan logam, kabel arde dan orang itu sama-sama menuju tanah, berdampingan. Bersama-sama keduanya membentuk <InlineMath math="0{,}49975\,\Omega" />, hampir persis <InlineMath math="0{,}50\,\Omega" /> milik kabel arde, dan <InlineMath math="0{,}30\,\Omega" /> kabel fase ada di depannya secara seri.
+Badan logam mesin cuci terhubung ke tanah lewat **jalur arde <InlineMath math="0{,}50\,\Omega" />**. Steker berisi sekering <InlineMath math="13\text{ A}" /> pada kabel fase, dan sumbernya <InlineMath math="240\text{ V}" />. Sebuah gangguan menghubungkan kabel fase ke badan logam, dan kabel fase sampai titik gangguan berhambatan <InlineMath math="0{,}30\,\Omega" />. Seseorang yang menyentuh badan logam memberi jalur kedua ke tanah sebesar <InlineMath math="1000\,\Omega" />. Tanah berada pada <InlineMath math="0\text{ V}" />, dan setiap hambatan tetap.
+
+# Ditanyakan
+
+Arus lewat sekering sesaat setelah gangguan, arus lewat orang itu sebelum sekering putus, dan arus lewat orang itu jika kabel arde lepas, beserta apakah sekering putus.
+
+# Penyelesaian
+
+Air hujan di atap sebagian besar mengalir turun lewat talang yang lebar, dan hanya sedikit yang merembes lewat spons di sebelahnya, karena **jalur yang lebar mengambil hampir seluruh aliran**. Dari badan logam, kabel arde adalah talangnya dan orang itu adalah sponsnya.
+
+> Hambatan yang berdampingan berbagi satu tegangan, dan masing-masing dialiri tegangan itu dibagi hambatannya sendiri. Sekering hanya bereaksi pada arus total di kabel fase.
+
+## Arus lewat sekering
+
+Kabel arde dan orang itu berdampingan, dan **pasangan itu tersusun seri dengan kabel fase**:
 
 <BlockMath math="\begin{aligned}
 R&=0{,}30+\frac{0{,}50\times1000}{0{,}50+1000}=0{,}30+0{,}49975=0{,}79975\,\Omega\\
 I&=\frac{240}{0{,}79975}=300\text{ A}
 \end{aligned}" />
 
-**Sekitar <InlineMath math="300\text{ A}" /> mengalir lewat sekering, lebih dari dua puluh kali batasnya, jadi sekering cepat putus**. Melupakan <InlineMath math="0{,}30\,\Omega" /> kabel fase memberi <InlineMath math="480\text{ A}" />, seakan-akan gangguan itu tepat di stopkontak.
+Arus itu lebih dari dua puluh kali batas sekering, jadi **sekering putus dalam sekejap**.
 
-# Sesaat badan logam itu bertegangan
+## Tegangan badan logam sebelum sekering putus
 
-Talang yang lebar pun hanya bisa mengalirkan hujan deras jika ada sedikit air yang menumpuk di bagian atasnya. Mendorong <InlineMath math="300\text{ A}" /> lewat <InlineMath math="0{,}50\,\Omega" /> kabel arde butuh <InlineMath math="300\times0{,}50=150\text{ V}" /> di ujung-ujungnya, jadi badan logam berada di sekitar <InlineMath math="150\text{ V}" /> sampai sekering putus. Orang itu juga menerima <InlineMath math="150\text{ V}" /> yang sama. **Sekitar <InlineMath math="150/1000=0{,}150\text{ A}" /> mengalir lewat orang itu sesaat sebelum sekering putus**. Jawaban <InlineMath math="0\text{ A}" /> menganggap kabel arde menahan badan logam pada <InlineMath math="0\text{ V}" />. Kabel arde tidak bisa begitu selama arus besar mengalir lewatnya. Tugasnya membuat arus gangguan begitu besar sehingga sekering putus dalam sekejap.
+Mendorong arus itu lewat kabel arde butuh tegangan di ujung-ujungnya, dan **orang itu menerima tegangan yang sama**:
+
+<BlockMath math="\begin{aligned}
+V&=300\times0{,}50=150\text{ V}\\
+I_p&=\frac{150}{1000}=0{,}150\text{ A}
+\end{aligned}" />
+
+Diagram di bawah mengikuti arus gangguan dari sumber lewat badan logam ke tanah. Telusuri kedua cabang yang keluar dari badan logam.
 
 <Mermaid
   title={<>Ke mana arus gangguan mengalir</>}
@@ -33,6 +54,22 @@ Talang yang lebar pun hanya bisa mengalirkan hujan deras jika ada sedikit air ya
   `}
 />
 
-# Tanpa kabel arde, sekering tidak menyadarinya
+**Kedua cabang bergantung pada <InlineMath math="150\text{ V}" /> yang sama di badan logam**, jadi arus kecil mengalir lewat orang itu bersama arus yang sangat besar di kabel arde sampai sekering putus.
 
-Alarm asap yang hanya bereaksi pada api unggun akan tetap diam di dekat lilin yang berasap. Saat kabel arde lepas, satu-satunya jalur dari badan logam ke tanah lewat orang itu, jadi arusnya <InlineMath math="240/(0{,}30+1000)=0{,}240\text{ A}" />. **Sekitar <InlineMath math="0{,}240\text{ A}" /> mengalir lewat orang itu, dan sekering tidak putus**, karena <InlineMath math="0{,}240\text{ A}" /> jauh di bawah <InlineMath math="13\text{ A}" />. Sengatan itu terus berlangsung. Mengira sekering akan putus mencampuradukkan tugasnya, yaitu menghentikan arus yang cukup besar untuk memanaskan instalasi, dengan melindungi manusia. Arus yang terlalu kecil untuk mengusik sekering tetap bisa sangat berbahaya bagi manusia.
+## Arus saat kabel arde lepas
+
+Saat kabel arde lepas, satu-satunya jalur dari badan logam ke tanah lewat orang itu, jadi **kabel fase dan orang itu membentuk satu rangkaian seri**:
+
+<BlockMath math="I=\frac{240}{0{,}30+1000}=0{,}240\text{ A}" />
+
+Arus itu jauh di bawah <InlineMath math="13\text{ A}" />, jadi **sekering tidak putus dan sengatan terus berlangsung**. Arus yang terlalu kecil untuk mengusik sekering tetap bisa sangat berbahaya bagi manusia.
+
+## Jawaban yang salah menilai kabel arde
+
+- <InlineMath math="0\text{ A}" /> menganggap kabel arde menahan badan logam pada <InlineMath math="0\text{ V}" />, padahal **arus besar yang lewat menyisakan <InlineMath math="150\text{ V}" /> di ujung-ujungnya**.
+- <InlineMath math="480\text{ A}" /> melupakan <InlineMath math="0{,}30\,\Omega" /> kabel fase, seakan-akan gangguan itu tepat di stopkontak.
+- Menyebut sekering putus saat kabel arde lepas mencampuradukkan tugasnya, yaitu menghentikan arus yang cukup besar untuk memanaskan instalasi.
+
+# Jawaban
+
+**Sekitar <InlineMath math="300\text{ A}" /> mengalir lewat sekering dan <InlineMath math="0{,}150\text{ A}" /> lewat orang itu sebelum sekering putus, sedangkan saat kabel arde lepas <InlineMath math="0{,}240\text{ A}" /> mengalir lewat orang itu dan sekering tidak putus**.

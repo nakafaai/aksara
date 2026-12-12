@@ -1,21 +1,45 @@
-# Two ways out of the body
+# Given
 
-A paddling pool with a small leak empties faster on a hot day, when the sun dries it out as well. In <InlineMath math="24" /> days, decay alone halves the iodine three times, a factor of <InlineMath math="\tfrac18" />, and the urine halves what is left once more. Together that is <InlineMath math="\tfrac18\times\tfrac12=\tfrac1{16}" />, which is four halvings in <InlineMath math="24" /> days. **The activity inside the body halves every <InlineMath math="6.0" /> days**. Keeping <InlineMath math="8.0" /> days counts only the decay, as if nothing left the body, and that slip goes on to <InlineMath math="32" /> days and an empty tank.
+A patient swallows iodine-131 with **an activity of <InlineMath math="1.6\text{ GBq}" />**, and iodine-131 has a half-life of <InlineMath math="8.0" /> days. Without decay, urine alone would halve the iodine in the body every <InlineMath math="24" /> days. All the iodine that leaves the body goes into a sealed holding tank. The patient may go home once the activity in the body falls to <InlineMath math="100\text{ MBq}" />.
 
-# Counting halvings down to the limit
+# Asked
 
-Fold a sheet of paper in half four times and it becomes sixteen times smaller. The body's activity has to fall from <InlineMath math="1600\text{ MBq}" /> to <InlineMath math="100\text{ MBq}" />, through <InlineMath math="800" />, <InlineMath math="400" /> and <InlineMath math="200\text{ MBq}" />.
+The time in which the activity inside the body halves, the number of days until the patient may go home, and the activity in the holding tank on that day.
+
+# Solution
+
+A paddling pool with a small leak empties faster on a hot day, because **the sun dries it out as well**. The iodine leaves the body by decay and through urine at the same time.
+
+> Two independent ways of losing iodine multiply their fractions together. Decay goes on wherever the iodine is, so the iodine in the tank keeps losing activity too.
+
+## The halving time inside the body
+
+Over <InlineMath math="24" /> days, decay alone halves the iodine three times, and **the urine halves what is left once more**:
+
+<BlockMath math="\begin{aligned}
+\left(\frac{1}{2}\right)^3\times\frac{1}{2}&=\frac{1}{16}=\left(\frac{1}{2}\right)^4\\
+T&=\frac{24}{4}=6.0\text{ days}
+\end{aligned}" />
+
+## The day the patient goes home
+
+Fold a sheet of paper in half four times and it becomes sixteen times smaller. The activity must fall from <InlineMath math="1600\text{ MBq}" /> to <InlineMath math="100\text{ MBq}" />, so **it needs a whole number of these halvings**:
 
 <BlockMath math="\begin{aligned}
 1600\times\left(\frac{1}{2}\right)^{n}&=100\ \Rightarrow\ 2^{n}=16,\quad n=4\\
 t&=4\times6.0=24
 \end{aligned}" />
 
-**The patient may go home <InlineMath math="24" /> days after the dose**, the moment four of the <InlineMath math="6.0" />-day halvings have passed.
+## The activity in the tank
 
-# The tank is still radioactive
+Leaving the body does not switch the iodine off, any more than moving a candle to another room puts it out. **All the iodine decays with the <InlineMath math="8.0" /> day half-life** wherever it is:
 
-Leaving the body does not switch the iodine off, any more than moving a candle to another room puts it out. Every iodine-131 nucleus decays with the same <InlineMath math="8.0" />-day half-life wherever it is, so all the iodine together is down to <InlineMath math="1600\times\tfrac18=200\text{ MBq}" /> on day <InlineMath math="24" />. The body holds <InlineMath math="100\text{ MBq}" /> of that. **The holding tank has an activity of <InlineMath math="100\text{ MBq}" />**, as much as the patient carries home. Answering <InlineMath math="1.50\text{ GBq}" /> subtracts the body's <InlineMath math="100\text{ MBq}" /> from the original dose, as if the iodine in the tank stopped decaying. Answering <InlineMath math="200\text{ MBq}" /> puts all the remaining iodine in the tank and forgets the half still inside the patient.
+<BlockMath math="\begin{aligned}
+A_{\text{all}}&=1600\times\left(\frac{1}{2}\right)^3=200\text{ MBq}\\
+A_{\text{tank}}&=200-100=100\text{ MBq}
+\end{aligned}" />
+
+The chart below follows the activity in the body, in the tank and in all the iodine after the dose. Compare the three lines on day <InlineMath math="24" />.
 
 <Chart
   title={<>Iodine-131 in the body, in the tank and in all</>}
@@ -28,3 +52,15 @@ Leaving the body does not switch the iodine off, any more than moving a candle t
   ]}
   valueLabel="Activity (MBq)"
 />
+
+On that day **the tank holds as much activity as the patient carries home**, because all the iodine together has halved only three times.
+
+## Answers that lose track of the iodine
+
+- <InlineMath math="8.0" /> days counts only the decay, as if nothing left the body, and leads on to <InlineMath math="32" /> days and an empty tank.
+- <InlineMath math="1.50\text{ GBq}" /> subtracts the body's <InlineMath math="100\text{ MBq}" /> from the dose, as if **the iodine in the tank stopped decaying**.
+- <InlineMath math="200\text{ MBq}" /> puts all the remaining iodine in the tank and forgets the half still inside the patient.
+
+# Answer
+
+The activity in the body halves every **<InlineMath math="6.0" /> days, the patient may go home after <InlineMath math="24" /> days, and the tank then has an activity of <InlineMath math="100\text{ MBq}" />**.

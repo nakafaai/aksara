@@ -1,10 +1,43 @@
-# Die Schwerkraft hat hier eine zweite Aufgabe
+# Gegeben
 
-Auf einem Karussell musst du dich festhalten, weil dich etwas ständig zur Mitte ziehen muss, damit dein Weg zum Kreis wird. Am Äquator fährt der Besuch auf einem riesigen Karussell, und die Schwerkraft übernimmt dieses Ziehen. Die Drehrate ist <InlineMath math="\omega=2\pi/10800=5{,}81\times10^{-4}\text{ rad s}^{-1}" />, und der Kreis braucht <InlineMath math="\omega^2R=1{,}69\text{ m s}^{-2}" /> der <InlineMath math="8{,}0\text{ m s}^{-2}" />. **Nur der Rest drückt auf die Waage, also zeigt sie <InlineMath math="60\times(8{,}0-1{,}69)=379\text{ N}" />, etwa <InlineMath math="380\text{ N}" />**. Wer die <InlineMath math="1{,}69" /> dazuzählt, bekommt <InlineMath math="580\text{ N}" />, als würde die Drehung nach unten drücken, und wer die Drehung weglässt, bekommt <InlineMath math="480\text{ N}" />.
+Ein kugelförmiger Planet mit dem Radius <InlineMath math="5{,}0\times10^{6}\text{ m}" /> **dreht sich einmal alle <InlineMath math="3{,}0\text{ h}" />**, und seine Fallbeschleunigung an der Oberfläche ohne die Drehung beträgt <InlineMath math="8{,}0\text{ m s}^{-2}" />. Ein <InlineMath math="60\text{ kg}" /> schwerer Besucher steht **am Äquator** auf einer Waage neben einem Fadenpendel von <InlineMath math="0{,}80\text{ m}" />, mit <InlineMath math="\pi=3{,}14" />.
 
-# Das Pendel spürt denselben schwächeren Zug
+# Gesucht
 
-Wenn ein Aufzug nach unten anfährt, fühlst du dich kurz leichter, und eine Schaukel in diesem Aufzug würde langsamer pendeln. Das Pendel hängt am selben sich drehenden Ort wie die Waage, also schwingt es unter demselben übrigen Zug, <InlineMath math="g'=8{,}0-1{,}69=6{,}31\text{ m s}^{-2}" />. **Seine Periode ist <InlineMath math="T=2\pi\sqrt{L/g'}=2\times3{,}14\times\sqrt{0{,}80/6{,}31}=2{,}2\text{ s}" />**. Mit den vollen <InlineMath math="8{,}0\text{ m s}^{-2}" /> wären es <InlineMath math="2{,}0\text{ s}" />, mit <InlineMath math="9{,}69\text{ m s}^{-2}" /> wären es <InlineMath math="1{,}8\text{ s}" />.
+Die Anzeige der Waage, die Periode des Pendels und die Tageslänge, bei der der Besucher am Äquator schweben würde.
+
+# Lösung
+
+Auf einem Karussell musst du dich festhalten, weil **dich etwas ständig zur Mitte ziehen muss**, damit dein Weg zum Kreis wird. Am Äquator fährt der Besucher auf einem riesigen Karussell, und ein Teil der Schwerkraft geht für diesen Zug drauf.
+
+> Auf einem rotierenden Planeten spüren Waage und Pendel nur den Teil der Schwerkraft, der übrig bleibt, nachdem die Kreisbewegung ihren Anteil genommen hat.
+
+## Die Schwerkraft hat eine zweite Aufgabe
+
+Eine Umdrehung in <InlineMath math="10800\text{ s}" /> legt die Winkelgeschwindigkeit fest, und der Kreis braucht <InlineMath math="\omega^2R" /> der Schwerkraft. **Nur der Rest drückt den Besucher auf die Waage**.
+
+<BlockMath math="\begin{aligned}
+\omega&=\frac{2\times3{,}14}{10800}=5{,}81\times10^{-4}\text{ rad s}^{-1}\\
+\omega^2R&=(5{,}81\times10^{-4})^2\times5{,}0\times10^{6}=1{,}69\text{ m s}^{-2}\\
+N&=60\times(8{,}0-1{,}69)=379\text{ N}\approx380\text{ N}
+\end{aligned}" />
+
+## Das Pendel spürt den schwächeren Zug
+
+Das Pendel hängt am selben rotierenden Ort wie die Waage, also **schwingt es unter demselben Restzug** von <InlineMath math="6{,}31\text{ m s}^{-2}" />.
+
+<BlockMath math="T=2\pi\sqrt{\frac{L}{g'}}=2\times3{,}14\times\sqrt{\frac{0{,}80}{6{,}31}}=2{,}2\text{ s}" />
+
+## Schnell genug drehen zum Schweben
+
+Der Besucher schwebt, wenn **die ganze Schwerkraft für den Kreis gebraucht wird**, und die Waage zeigt dann null.
+
+<BlockMath math="\begin{aligned}
+\omega^2R&=g\ \Rightarrow\ \omega=\sqrt{\frac{8{,}0}{5{,}0\times10^{6}}}=1{,}265\times10^{-3}\text{ rad s}^{-1}\\
+T_{\text{Tag}}&=\frac{2\pi}{\omega}=\frac{2\times3{,}14}{1{,}265\times10^{-3}}=4{,}96\times10^{3}\text{ s}=1{,}4\text{ h}
+\end{aligned}" />
+
+Das Diagramm unten zeigt die Anzeige der Waage für verschiedene Tageslängen. Folge der Linie von einer langsamen Drehung bis zu dem Tag, an dem sie null erreicht.
 
 <Chart
   title={<>Anzeige der Waage am Äquator gegen die Tageslänge</>}
@@ -16,12 +49,14 @@ Wenn ein Aufzug nach unten anfährt, fühlst du dich kurz leichter, und eine Sch
   valueLabel="Anzeige (N)"
 />
 
-# Schnell genug drehen, um zu schweben
+Eine sehr langsame Drehung lässt fast die vollen <InlineMath math="480\text{ N}" /> übrig, der echte Tag von <InlineMath math="3{,}0\text{ h}" /> ergibt <InlineMath math="379\text{ N}" />, und **die Anzeige erreicht null bei einem Tag von etwa <InlineMath math="1{,}4\text{ h}" />**.
 
-Schwing einen Eimer Wasser schnell genug im Kreis, und das Wasser bleibt sogar oben drin, weil die Schwerkraft ganz fürs Umlenken verbraucht wird. Der Besuch schwebt, wenn die ganze Schwerkraft für den Kreis gebraucht wird, <InlineMath math="\omega^2R=g" />. **Das gibt <InlineMath math="\omega=\sqrt{8{,}0/(5{,}0\times10^{6})}=1{,}26\times10^{-3}\text{ rad s}^{-1}" /> und einen Tag von <InlineMath math="2\pi/\omega=4{,}97\times10^{3}\text{ s}=1{,}4\text{ h}" />**. Wer bei <InlineMath math="1/\omega=791\text{ s}=0{,}22\text{ h}" /> aufhört, vergisst, dass eine Umdrehung <InlineMath math="2\pi" /> Radiant sind.
+## In welche Richtung die Drehung wirkt
 
-<BlockMath math="\begin{aligned}
-\omega^2R&=\left(\frac{2\times3{,}14}{10800}\right)^2\times5{,}0\times10^{6}=1{,}69\text{ m s}^{-2}\\
-N&=60\times(8{,}0-1{,}69)=3{,}8\times10^{2}\text{ N},\qquad T=2\pi\sqrt{\frac{0{,}80}{6{,}31}}=2{,}2\text{ s}\\
-\omega^2R&=g\ \Rightarrow\ \frac{2\pi}{\omega}=2\times3{,}14\times\sqrt{\frac{5{,}0\times10^{6}}{8{,}0}}=4{,}97\times10^{3}\text{ s}=1{,}4\text{ h}
-\end{aligned}" />
+- Das Paar <InlineMath math="580\text{ N}" /> und <InlineMath math="1{,}8\text{ s}" /> **addiert den Zentripetalanteil zur Schwerkraft**, als würde die Drehung den Besucher nach unten drücken.
+- Das Paar <InlineMath math="480\text{ N}" /> und <InlineMath math="2{,}0\text{ s}" /> lässt die Drehung weg und nimmt die vollen <InlineMath math="8{,}0\text{ m s}^{-2}" />.
+- Der Tag von <InlineMath math="0{,}22\text{ h}" /> hört bei <InlineMath math="1/\omega" /> auf und vergisst, dass eine Umdrehung <InlineMath math="2\pi" /> Radiant umfasst.
+
+# Antwort
+
+Die Waage zeigt **<InlineMath math="380\text{ N}" />, das Pendel hat die Periode <InlineMath math="2{,}2\text{ s}" />, und der Besucher würde bei einer Tageslänge von <InlineMath math="1{,}4\text{ h}" /> schweben**.

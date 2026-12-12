@@ -1,21 +1,42 @@
-# Ein Durchgang durch die Zange ist eine Windung
+# Gegeben
 
-Eine Wippe ist im Gleichgewicht, wenn ein leichtes Kind weit außen sitzt und ein schwerer Erwachsener nah am Drehpunkt. Ein Transformator gleicht Windungen und Strom genauso aus, also gilt <InlineMath math="N_pI_p=N_sI_s" />, und die Seite mit mehr Windungen führt weniger Strom. Der Außenleiter ist eine Primärspule mit einer Windung, also fließen im Wasserkocher <InlineMath math="2000\times4{,}6\text{ mA}=9{,}2\text{ A}" />. **Der Wasserkocher nimmt <InlineMath math="240\times9{,}2=2{,}21\text{ kW}" /> auf**.
+Eine Stromzange hat **eine Spule mit <InlineMath math="2000" /> Windungen auf ihren Eisenbacken** und zeigt den Effektivstrom in dieser Spule. Ein Leiter, der einmal durch die Zange läuft, ist die Primärspule mit einer Windung eines idealen Transformators. Ein Wasserkocher läuft am Wechselstromnetz mit <InlineMath math="240\text{ V}" /> über ein Kabel mit Außen-, Neutral- und Schutzleiter. Umschließt die Zange nur den Außenleiter, zeigt sie <InlineMath math="4{,}6\text{ mA}" />.
 
-# Die Zange spürt nur den Nettostrom
+# Gesucht
 
-Beim Tauziehen bewegt sich das Seil erst, wenn eine Mannschaft stärker zieht als die andere. Der Außenleiter bringt den Strom zum Wasserkocher, der Neutralleiter führt ihn zurück, also heben sich ihre magnetischen Wirkungen im Eisen auf. Der Fehler lässt aber Strom vom Außenleiter über das Gehäuse in den Schutzleiter fließen, der außerhalb der Zange heimkehrt.
+Die Leistung des Wasserkochers, die Anzeige um Außen- und Neutralleiter, während ein Fehler von <InlineMath math="8{,}0\text{ k}\Omega" /> den Außenleiter mit dem geerdeten Gehäuse verbindet, und die Anzeige um eine Leitung eines Ladegeräts mit konstant <InlineMath math="6{,}0\text{ A}" />.
+
+# Lösung
+
+Eine Wippe ist im Gleichgewicht, wenn ein leichtes Kind weit außen sitzt und ein schwerer Erwachsener nah am Drehpunkt, und **ein Transformator gleicht Windungen und Strom genauso aus**. Die Seite mit mehr Windungen führt den kleineren Strom.
+
+> Die Spule auf der Zange reagiert nur auf den Nettostrom durch die Zange und nur, solange er sich ändert. Ein Strom, der durch die Zange zurückfließt oder sich nie ändert, gibt der Spule nichts zu melden.
+
+## Die Leistung des Wasserkochers
+
+Der Außenleiter ist eine Primärspule mit einer Windung, also **ist der Strom im Wasserkocher <InlineMath math="2000" />-mal so groß wie der Spulenstrom**:
+
+<BlockMath math="\begin{aligned}
+I_p&=\frac{N_sI_s}{N_p}=2000\times4{,}6\times10^{-3}=9{,}2\text{ A}\\
+P&=VI_p=240\times9{,}2=2{,}21\times10^{3}\text{ W}
+\end{aligned}" />
+
+## Die Anzeige um Außen und Neutralleiter
+
+Beim Tauziehen bewegt sich das Seil erst, wenn eine Mannschaft stärker zieht. Hin- und Rückstrom heben sich im Eisen auf, bis auf **den Strom, der über den Fehler in den Schutzleiter abfließt** und außerhalb der Zange heimkehrt:
 
 <BlockMath math="\begin{aligned}
 I_{\text{Fehler}}&=\frac{240}{8000}=0{,}030\text{ A}\\
 I_s&=\frac{1\times0{,}030}{2000}=1{,}50\times10^{-5}\text{ A}
 \end{aligned}" />
 
-**Das Messgerät zeigt <InlineMath math="15{,}0\,\mu\text{A}" />**, wenig, aber nicht null. Wer <InlineMath math="0\text{ A}" /> erwartet, übersieht, dass der Fehlerstrom nie über den Neutralleiter zurückkommt. Wer die alten <InlineMath math="4{,}6\text{ mA}" /> erwartet, vergisst den Neutralleiter ganz, als läge noch der Außenleiter allein in der Zange. Ein Fehlerstromschutzschalter im Sicherungskasten überwacht genau diesen Unterschied.
+Die Zange zeigt nur dieses kleine Leck, also **lautet die Anzeige <InlineMath math="15{,}0\,\mu\text{A}" />**. Ein Fehlerstromschutzschalter im Sicherungskasten überwacht genau diesen Unterschied.
 
-# Ein konstanter Strom zeigt nichts an
+## Die Anzeige an der Ladeleitung
 
-Ein Fahrraddynamo lässt seine Lampe nur leuchten, solange sich das Rad dreht. Steht das Rad, geht die Lampe aus, wie stark der Magnet darin auch ist. Ein Transformator funktioniert genauso: Die Sekundärspule spürt nur einen sich ändernden Fluss. Die konstanten <InlineMath math="6{,}0\text{ A}" /> des Ladegeräts magnetisieren die Eisenzange zwar, doch diese Magnetisierung ändert sich nie, also wird in der Spule keine Spannung induziert. **Am Ladekabel zeigt das Messgerät <InlineMath math="0\text{ A}" />**. Wer <InlineMath math="6{,}0\text{ A}" /> durch <InlineMath math="2000" /> teilt und <InlineMath math="3{,}00\text{ mA}" /> erhält, tut so, als stiege und fiele der konstante Strom wie der Netzstrom. Darum messen Stromzangen für Gleichstrom das Feld mit einer anderen Art von Sensor.
+Ein Fahrraddynamo lässt seine Lampe nur leuchten, solange sich das Rad dreht. Der konstante Strom des Ladegeräts magnetisiert die Zange zwar, doch **diese Magnetisierung ändert sich nie, also wird in der Spule kein Strom induziert**. Die Zange zeigt null.
+
+Das Diagramm unten stellt die drei Anordnungen nebeneinander. Folge jeder Kette vom Strom durch die Zange bis zur Anzeige.
 
 <Mermaid
   title={<>Was die Zange in jedem Aufbau spürt</>}
@@ -37,3 +58,15 @@ Ein Fahrraddynamo lässt seine Lampe nur leuchten, solange sich das Rad dreht. S
       N6 --> N7
   `}
 />
+
+**Nur ein sich ändernder Nettostrom durch die Zange erzeugt eine Anzeige**, deshalb nutzen Stromzangen für Gleichstrom eine andere Art von Sensor.
+
+## Antworten mit falschem Bild von der Zange
+
+- <InlineMath math="0\text{ A}" /> beim Fehler übersieht, dass der Leckstrom nie über den Neutralleiter zurückkommt.
+- <InlineMath math="4{,}6\text{ mA}" /> vergisst den Neutralleiter ganz, als umschlösse die Zange noch den Außenleiter allein.
+- <InlineMath math="3{,}00\text{ mA}" /> teilt den Ladestrom durch <InlineMath math="2000" />, als **würde der konstante Strom wie der Netzstrom steigen und fallen**.
+
+# Antwort
+
+Der Wasserkocher nimmt **<InlineMath math="2{,}21\text{ kW}" /> auf, die Zange zeigt um Außen- und Neutralleiter während des Fehlers <InlineMath math="15{,}0\,\mu\text{A}" /> und an der Ladeleitung <InlineMath math="0\text{ A}" />**.

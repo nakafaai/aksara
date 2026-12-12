@@ -1,17 +1,38 @@
-# Zwei Wege vom Gehäuse zur Erde
+# Gegeben
 
-Regen auf einem Dach läuft fast ganz durch das breite Fallrohr ab, und nur ein Rinnsal sickert durch einen Schwamm daneben. Vom Gehäuse führen Schutzleiter und Mensch nebeneinander zur Erde. Zusammen ergeben sie <InlineMath math="0{,}49975\,\Omega" />, fast genau die <InlineMath math="0{,}50\,\Omega" /> des Schutzleiters, und davor liegen in Reihe die <InlineMath math="0{,}30\,\Omega" /> des Außenleiters.
+Das Metallgehäuse einer Waschmaschine ist über **einen Erdungsweg von <InlineMath math="0{,}50\,\Omega" />** mit der Erde verbunden. Im Stecker sitzt eine <InlineMath math="13\text{ A}" />-Sicherung im Außenleiter, und das Netz liefert <InlineMath math="240\text{ V}" />. Ein Fehler verbindet den Außenleiter mit dem Gehäuse, und der Außenleiter bis zur Fehlerstelle hat <InlineMath math="0{,}30\,\Omega" />. Ein Mensch, der das Gehäuse berührt, bildet einen zweiten Weg zur Erde von <InlineMath math="1000\,\Omega" />. Die Erde liegt bei <InlineMath math="0\text{ V}" />.
+
+# Gesucht
+
+Der Strom durch die Sicherung direkt nach dem Fehler, der Strom durch den Menschen vor dem Durchschmelzen und der Strom durch den Menschen bei losem Schutzleiter, samt der Frage, ob die Sicherung dann durchschmilzt.
+
+# Lösung
+
+Regen auf einem Dach läuft fast ganz durch das breite Fallrohr ab, und nur ein Rinnsal sickert durch einen Schwamm daneben, denn **der breite Weg nimmt fast den ganzen Fluss auf**. Vom Gehäuse aus ist der Schutzleiter das Fallrohr und der Mensch der Schwamm.
+
+> Nebeneinander liegende Widerstände teilen sich eine Spannung, und durch jeden fließt diese Spannung geteilt durch seinen eigenen Widerstand. Eine Sicherung reagiert nur auf den Gesamtstrom im Außenleiter.
+
+## Der Strom durch die Sicherung
+
+Schutzleiter und Mensch liegen nebeneinander, und **dieses Paar liegt in Reihe mit dem Außenleiter**:
 
 <BlockMath math="\begin{aligned}
 R&=0{,}30+\frac{0{,}50\times1000}{0{,}50+1000}=0{,}30+0{,}49975=0{,}79975\,\Omega\\
 I&=\frac{240}{0{,}79975}=300\text{ A}
 \end{aligned}" />
 
-**Etwa <InlineMath math="300\text{ A}" /> fließen durch die Sicherung, mehr als das Zwanzigfache ihres Nennwerts, also schmilzt sie schnell durch**. Ohne die <InlineMath math="0{,}30\,\Omega" /> des Außenleiters kommt man auf <InlineMath math="480\text{ A}" />, als säße der Fehler direkt an der Steckdose.
+Das ist mehr als das Zwanzigfache des Nennwerts, also **schmilzt die Sicherung im Nu durch**.
 
-# Für einen Moment steht das Gehäuse unter Spannung
+## Die Spannung am Gehäuse vor dem Durchschmelzen
 
-Auch ein breites Fallrohr schluckt einen Wolkenbruch nur, wenn sich oben etwas Wasser staut. Um <InlineMath math="300\text{ A}" /> durch die <InlineMath math="0{,}50\,\Omega" /> des Schutzleiters zu treiben, braucht es <InlineMath math="300\times0{,}50=150\text{ V}" /> an ihm, also liegt das Gehäuse bei etwa <InlineMath math="150\text{ V}" />, bis die Sicherung durchschmilzt. Am Menschen liegen dieselben <InlineMath math="150\text{ V}" />. **Durch den Menschen fließen etwa <InlineMath math="150/1000=0{,}150\text{ A}" />, bevor die Sicherung durchschmilzt**. Die Antwort <InlineMath math="0\text{ A}" /> nimmt an, der Schutzleiter halte das Gehäuse auf <InlineMath math="0\text{ V}" />. Das kann er nicht, solange ein großer Strom durch ihn fließt. Seine Aufgabe ist, den Fehlerstrom so groß zu machen, dass die Sicherung in Sekundenbruchteilen durchschmilzt.
+Um diesen Strom durch den Schutzleiter zu treiben, braucht es eine Spannung an ihm, und **am Menschen liegt dieselbe Spannung**:
+
+<BlockMath math="\begin{aligned}
+V&=300\times0{,}50=150\text{ V}\\
+I_p&=\frac{150}{1000}=0{,}150\text{ A}
+\end{aligned}" />
+
+Das Diagramm unten verfolgt den Fehlerstrom vom Netz über das Gehäuse zur Erde. Folge beiden Zweigen, die das Gehäuse verlassen.
 
 <Mermaid
   title={<>Wohin der Fehlerstrom fließt</>}
@@ -33,6 +54,22 @@ Auch ein breites Fallrohr schluckt einen Wolkenbruch nur, wenn sich oben etwas W
   `}
 />
 
-# Ohne Schutzleiter merkt die Sicherung nichts
+**Beide Zweige hängen an denselben <InlineMath math="150\text{ V}" /> des Gehäuses**, also fließt ein kleiner Strom durch den Menschen neben dem riesigen Strom im Schutzleiter, bis die Sicherung durchschmilzt.
 
-Ein Rauchmelder, der nur auf ein Lagerfeuer anspringt, würde neben einer qualmenden Kerze weiterschlafen. Ist der Schutzleiter lose, führt der einzige Weg vom Gehäuse zur Erde durch den Menschen, also fließen <InlineMath math="240/(0{,}30+1000)=0{,}240\text{ A}" />. **Durch den Menschen fließen etwa <InlineMath math="0{,}240\text{ A}" />, und die Sicherung schmilzt nicht**, denn <InlineMath math="0{,}240\text{ A}" /> liegen weit unter <InlineMath math="13\text{ A}" />. Der Stromschlag geht einfach weiter. Wer erwartet, dass die Sicherung durchschmilzt, verwechselt ihre Aufgabe, Ströme zu stoppen, die die Leitungen überhitzen würden, mit dem Schutz von Menschen. Ein Strom, der eine Sicherung nicht im Geringsten stört, kann für einen Menschen trotzdem sehr gefährlich sein.
+## Der Strom bei losem Schutzleiter
+
+Ist der Schutzleiter lose, führt der einzige Weg vom Gehäuse zur Erde durch den Menschen, also **bilden Außenleiter und Mensch einen einzigen Reihenkreis**:
+
+<BlockMath math="I=\frac{240}{0{,}30+1000}=0{,}240\text{ A}" />
+
+Dieser Strom liegt weit unter <InlineMath math="13\text{ A}" />, also **schmilzt die Sicherung nicht und der Stromschlag dauert an**. Ein Strom, der eine Sicherung nicht stört, kann für einen Menschen trotzdem sehr gefährlich sein.
+
+## Antworten mit falschem Bild vom Schutzleiter
+
+- <InlineMath math="0\text{ A}" /> nimmt an, der Schutzleiter halte das Gehäuse auf <InlineMath math="0\text{ V}" />, doch **ein großer Strom durch ihn lässt <InlineMath math="150\text{ V}" /> an ihm abfallen**.
+- <InlineMath math="480\text{ A}" /> lässt die <InlineMath math="0{,}30\,\Omega" /> des Außenleiters weg, als säße der Fehler direkt an der Steckdose.
+- Wer bei losem Schutzleiter ein Durchschmelzen erwartet, verwechselt die Aufgabe der Sicherung, nämlich Ströme zu stoppen, die die Leitungen überhitzen.
+
+# Antwort
+
+**Durch die Sicherung fließen etwa <InlineMath math="300\text{ A}" /> und durch den Menschen vor dem Durchschmelzen <InlineMath math="0{,}150\text{ A}" />, während bei losem Schutzleiter <InlineMath math="0{,}240\text{ A}" /> durch den Menschen fließen und die Sicherung nicht durchschmilzt**.

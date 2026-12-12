@@ -1,17 +1,46 @@
-# Die Bremsleistung schrumpft, während das Auto langsamer wird
+# Gegeben
 
-Zieh bei voller Fahrt an einer Fahrradbremse, und die Felge wird schnell heiß, während derselbe Griff im Schritttempo sie kaum erwärmt. Die Bremskraft des Autos bleibt die ganze Zeit bei <InlineMath math="F=ma=1500\times4{,}0=6000\text{ N}" />, doch die Leistung dafür ist <InlineMath math="Fv" />. Am Anfang sind das <InlineMath math="6000\times20=120\text{ kW}" />, dreimal so viel, wie die Batterie aufnehmen darf. Alles schlucken kann die Batterie erst, sobald <InlineMath math="6000\,v\le40\,000" /> gilt. **Die ganze Bremsleistung fließt nur unterhalb von <InlineMath math="6{,}67\text{ m s}^{-1}" /> in die Batterie**. Wer das schon ab <InlineMath math="20\text{ m s}^{-1}" /> annimmt, vergisst die Grenze von <InlineMath math="40\text{ kW}" />, und derselbe Fehler liefert danach <InlineMath math="300\text{ kJ}" /> und <InlineMath math="150\text{ A}" />.
+Ein Elektroauto mit <InlineMath math="1500\text{ kg}" /> bremst auf ebener Straße von <InlineMath math="20\text{ m s}^{-1}" /> bis zum Stillstand mit gleichmäßig <InlineMath math="4{,}0\text{ m s}^{-2}" />. **Sein Motor arbeitet dabei als Generator** ohne Verluste, doch die Steuereinheit lässt höchstens <InlineMath math="40\text{ kW}" /> in die Batterie mit <InlineMath math="400\text{ V}" />. Die Reibungsbremsen liefern den Rest der Bremsleistung als Wärme. Die Bremsleistung ist in jedem Moment Bremskraft mal Geschwindigkeit:
 
-# Ein schneller und ein langsamer Abschnitt
+<BlockMath math="P=Fv" />
 
-Ein Trichter schluckt nur eine bestimmte Menge Wasser pro Sekunde, und was du schneller hineingießt, läuft über den Rand. Von <InlineMath math="20" /> bis <InlineMath math="6{,}67\text{ m s}^{-1}" /> nimmt die Batterie gleichmäßig <InlineMath math="40\text{ kW}" /> auf, und bei <InlineMath math="4{,}0\text{ m s}^{-2}" /> dauert dieser Abschnitt <InlineMath math="(20-6{,}67)/4{,}0=3{,}33\text{ s}" />. Unter <InlineMath math="6{,}67\text{ m s}^{-1}" /> läuft nichts mehr über, also landet die ganze restliche Bewegungsenergie in der Batterie.
+Luft- und Rollwiderstand werden vernachlässigt.
+
+# Gesucht
+
+Die Geschwindigkeit, unterhalb derer die ganze Bremsleistung in die Batterie fließt, die Energie, die die Batterie beim Anhalten aufnimmt, und der mittlere Ladestrom über den ganzen Bremsvorgang.
+
+# Lösung
+
+Zieh bei voller Fahrt an einer Fahrradbremse, und die Felge wird schnell heiß, während derselbe Griff im Schritttempo sie kaum erwärmt, denn **dieselbe Kraft braucht bei höherer Geschwindigkeit mehr Leistung**.
+
+> Bei gleichbleibender Bremskraft sinkt die Bremsleistung im selben Maß wie die Geschwindigkeit. Die Batterie nimmt bei hoher Fahrt ihren begrenzten Anteil auf und bei langsamer Fahrt jedes verbliebene Joule.
+
+## Die Geschwindigkeit für volle Aufnahme
+
+Die Bremskraft bleibt die ganze Zeit gleich, also **nimmt die Batterie alles auf, sobald die Leistung auf die Grenze gefallen ist**:
+
+<BlockMath math="\begin{aligned}
+F&=ma=1500\times4{,}0=6000\text{ N}\\
+v&\le\frac{40\,000}{6000}=6{,}67\text{ m s}^{-1}
+\end{aligned}" />
+
+Am Anfang beträgt die Bremsleistung <InlineMath math="120\text{ kW}" />, also **übernehmen zunächst die Reibungsbremsen den größten Teil**.
+
+## Die Energie in der Batterie
+
+Oberhalb von <InlineMath math="6{,}67\text{ m s}^{-1}" /> nimmt die Batterie gleichmäßig <InlineMath math="40\text{ kW}" /> auf, und die Verzögerung bestimmt, wie lange:
+
+<BlockMath math="t_1=\frac{20-6{,}67}{4{,}0}=3{,}33\text{ s}" />
+
+Unterhalb dieser Geschwindigkeit **nimmt die Batterie die ganze restliche Bewegungsenergie auf**, also speichert sie über beide Abschnitte:
 
 <BlockMath math="\begin{aligned}
 E&=40\,000\times3{,}33+\frac{1}{2}\times1500\times6{,}67^2\\
 &=1{,}333\times10^{5}+0{,}333\times10^{5}=1{,}67\times10^{5}\text{ J}
 \end{aligned}" />
 
-**Die Batterie gewinnt beim Anhalten <InlineMath math="167\text{ kJ}" />**, etwas mehr als die Hälfte der <InlineMath math="300\text{ kJ}" />, die das Auto hatte. Endet die Rechnung bei <InlineMath math="133\text{ kJ}" />, fehlt der langsame Abschnitt, und am Ende stehen <InlineMath math="66{,}7\text{ A}" />. Rechnet man <InlineMath math="40\text{ kW}" /> mal die ganzen <InlineMath math="5{,}0\text{ s}" />, kommt man auf <InlineMath math="200\text{ kJ}" />, als nähme die Batterie auch kurz vor dem Stillstand noch volle <InlineMath math="40\text{ kW}" /> auf, obwohl das Auto dann viel weniger Bremsleistung braucht.
+Das Diagramm unten verfolgt die Bremsleistung und den Anteil der Batterie über den ganzen Bremsvorgang. Vergleiche die beiden Linien in den ersten Sekunden.
 
 <Chart
   title={<>Bremsleistung und der Anteil der Batterie</>}
@@ -24,6 +53,25 @@ E&=40\,000\times3{,}33+\frac{1}{2}\times1500\times6{,}67^2\\
   valueLabel="Leistung (kW)"
 />
 
-# Von Joule zu Coulomb
+**Die Lücke zwischen den Linien ist Wärme in den Reibungsbremsen**, also behält die Batterie nur etwas mehr als die Hälfte der <InlineMath math="300\text{ kJ}" /> des Autos.
 
-Jedes Coulomb, das in eine Batterie mit <InlineMath math="400\text{ V}" /> fließt, lässt dort <InlineMath math="400\text{ J}" /> zurück, so wie ein Aufzug für jeden Fahrgast, den er in dasselbe Stockwerk bringt, dieselbe Energie speichert. Die Ladung beträgt <InlineMath math="166\,700/400=417\text{ C}" />, verteilt auf die <InlineMath math="5{,}0\text{ s}" /> des Bremsens. **Der mittlere Ladestrom beträgt <InlineMath math="417/5{,}0=83{,}3\text{ A}" />**. Gleichmäßig ist der Strom allerdings nicht. Im schnellen Abschnitt bleibt er bei <InlineMath math="40\,000/400=100\text{ A}" />, danach klingt er bis zum Stillstand auf null ab.
+## Der mittlere Ladestrom
+
+Jedes Coulomb, das in eine Batterie mit <InlineMath math="400\text{ V}" /> fließt, lässt dort <InlineMath math="400\text{ J}" /> zurück, also **folgt die Ladung aus der Energie**. Der Bremsvorgang dauert <InlineMath math="20/4{,}0=5{,}0\text{ s}" />:
+
+<BlockMath math="\begin{aligned}
+Q&=\frac{166\,700}{400}=417\text{ C}\\
+I&=\frac{417}{5{,}0}=83{,}3\text{ A}
+\end{aligned}" />
+
+Gleichmäßig ist der Strom allerdings nicht. **Im schnellen Abschnitt bleibt er bei <InlineMath math="100\text{ A}" />**, danach klingt er bis zum Stillstand auf null ab.
+
+## Antworten mit falsch genutzter Ladegrenze
+
+- <InlineMath math="20\text{ m s}^{-1}" /> vergisst die Grenze von <InlineMath math="40\text{ kW}" />, und derselbe Fehler liefert danach <InlineMath math="300\text{ kJ}" /> und <InlineMath math="150\text{ A}" />.
+- <InlineMath math="133\text{ kJ}" /> lässt den langsamen Abschnitt weg und führt weiter zu <InlineMath math="66{,}7\text{ A}" />.
+- <InlineMath math="200\text{ kJ}" /> multipliziert <InlineMath math="40\text{ kW}" /> mit den ganzen <InlineMath math="5{,}0\text{ s}" />, als **nähme die Batterie auch am Ende noch die volle Grenze auf**.
+
+# Antwort
+
+Die ganze Bremsleistung fließt **unterhalb von <InlineMath math="6{,}67\text{ m s}^{-1}" /> in die Batterie, sie nimmt <InlineMath math="167\text{ kJ}" /> auf, und der mittlere Ladestrom beträgt <InlineMath math="83{,}3\text{ A}" />**.

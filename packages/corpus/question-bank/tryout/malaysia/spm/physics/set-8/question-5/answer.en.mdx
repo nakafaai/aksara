@@ -1,10 +1,40 @@
-# Push air down to stay up
+# Given
 
-A garden hose kicks back against your hand when water rushes out of it. The drone hovers on that same kick. Each second it throws a mass <InlineMath math="\rho Av" /> of air down at speed <InlineMath math="v" />, so it gives the air momentum <InlineMath math="\rho Av^2" /> every second, and the air pushes back with that force. **Hovering needs <InlineMath math="\rho Av^2=mg=12\text{ N}" />**, so at sea level <InlineMath math="v^2=12/(1.2\times0.20)=50" /> and <InlineMath math="v=7.1\text{ m s}^{-1}" />.
+A **<InlineMath math="1.2\text{ kg}" /> drone hovers** by driving air down through rotors that sweep <InlineMath math="0.20\text{ m}^2" />. The air starts at rest and leaves at one speed <InlineMath math="v" />, so the mass of air pushed down each second is given.
 
-# Thin air costs more power
+<BlockMath math="\frac{\Delta m}{\Delta t}=\rho Av" />
 
-To knock over a tin can with a ping-pong ball, you have to throw it much faster than a tennis ball, and that fast throw tires your arm more. Thin air is the ping-pong ball. On the plateau the drone must throw the air faster to get the same <InlineMath math="12\text{ N}" />: <InlineMath math="v^2=12/(0.90\times0.20)=66.7" />, so <InlineMath math="v=8.16\text{ m s}^{-1}" />. Kinetic energy grows with the square of the speed, so the faster air carries more of it. **The rate is <InlineMath math="P=\tfrac12(\rho Av)v^2=\tfrac12\times0.90\times0.20\times8.16^3=49\text{ W}" />**, up from <InlineMath math="42\text{ W}" /> at sea level. Keeping <InlineMath math="42\text{ W}" /> misses that cost, and dropping the <InlineMath math="\tfrac12" /> from the kinetic energy doubles the answer to <InlineMath math="98\text{ W}" />.
+The air density is <InlineMath math="1.2\text{ kg m}^{-3}" /> at sea level and <InlineMath math="0.90\text{ kg m}^{-3}" /> on the plateau. The battery stores <InlineMath math="36\text{ Wh}" />, and **only half of its energy ends up in the air**, with <InlineMath math="g=10\text{ m s}^{-2}" />.
+
+# Asked
+
+The speed of the air for hovering at sea level, the rate of giving kinetic energy to the air on the plateau, and the hovering time on the plateau with a full battery.
+
+# Solution
+
+A garden hose kicks back against your hand when water rushes out of it. The drone hovers on that **same kick from the air it throws down**, and thinner air has to be thrown faster to give the same kick.
+
+> The upward force on the drone equals the momentum given to the air each second, while the power is the kinetic energy given to the air each second.
+
+## The air speed at sea level
+
+Each second the drone gives momentum <InlineMath math="\rho Av\cdot v" /> to the air, and the air pushes back with that force. **Hovering needs this force to equal the weight** of <InlineMath math="12\text{ N}" />.
+
+<BlockMath math="\begin{aligned}
+\rho Av^2&=mg\\
+v&=\sqrt{\frac{12}{1.2\times0.20}}=\sqrt{50}=7.1\text{ m s}^{-1}
+\end{aligned}" />
+
+## The power on the plateau
+
+The thinner air must leave faster to give the same <InlineMath math="12\text{ N}" />. Kinetic energy grows with the square of the speed, so **the faster air carries more energy each second**.
+
+<BlockMath math="\begin{aligned}
+v^2&=\frac{12}{0.90\times0.20}=66.7\ \Rightarrow\ v=8.16\text{ m s}^{-1}\\
+P&=\tfrac12(\rho Av)v^2=\tfrac12\times0.90\times0.20\times8.16^3=49\text{ W}
+\end{aligned}" />
+
+The chart below shows this power for air of different densities. Compare the point at sea level with the point on the plateau.
 
 <Chart
   title={<>Power the drone gives the air against air density</>}
@@ -16,12 +46,20 @@ To knock over a tin can with a ping-pong ball, you have to throw it much faster 
   valueLabel="Power (W)"
 />
 
-# How long the battery lasts
+The power climbs from <InlineMath math="42\text{ W}" /> at sea level to <InlineMath math="49\text{ W}" /> on the plateau, so **thinner air always costs more power** for the same weight.
 
-If only half of your pocket money reaches the shop and the rest drops out of a hole in your pocket, you can buy only half as much. A full battery holds <InlineMath math="36\text{ Wh}=36\times3600=1.30\times10^{5}\text{ J}" />. **Only half of it, <InlineMath math="6.48\times10^{4}\text{ J}" />, reaches the air**, and the air takes it at <InlineMath math="49\text{ W}" />, so the drone hovers for <InlineMath math="6.48\times10^{4}/49=1.32\times10^{3}\text{ s}" />, about <InlineMath math="22\text{ min}" />. Spending the whole battery on the air gives <InlineMath math="44\text{ min}" />, twice too long.
+## How long the battery lasts
 
-<BlockMath math="\begin{aligned}
-\rho Av^2&=mg\ \Rightarrow\ v=\sqrt{\frac{12}{1.2\times0.20}}=7.1\text{ m s}^{-1}\\
-P&=\tfrac12(\rho Av)v^2=\tfrac12\times0.90\times0.20\times8.16^3=49\text{ W}\\
-t&=\frac{\tfrac12\times36\times3600}{49}=1.32\times10^{3}\text{ s}=22\text{ min}
-\end{aligned}" />
+Only half of the stored energy **reaches the air**, and the air takes it at <InlineMath math="49\text{ W}" />.
+
+<BlockMath math="t=\frac{\tfrac12\times36\times3600}{49}=1.32\times10^{3}\text{ s}\approx22\text{ min}" />
+
+## Slips with thin air and the battery
+
+- The pair <InlineMath math="42\text{ W}" /> and <InlineMath math="25\text{ min}" /> **keeps the power at its sea level value**, as if thinner air cost nothing extra.
+- The pair <InlineMath math="98\text{ W}" /> and <InlineMath math="11\text{ min}" /> drops the half from the kinetic energy, which doubles the power.
+- The time <InlineMath math="44\text{ min}" /> spends the whole battery on the air, although only half of its energy reaches it.
+
+# Answer
+
+The air must leave at **<InlineMath math="7.1\text{ m s}^{-1}" /> at sea level, the drone must give the air <InlineMath math="49\text{ W}" /> on the plateau, and it hovers there for about <InlineMath math="22\text{ min}" />**.
