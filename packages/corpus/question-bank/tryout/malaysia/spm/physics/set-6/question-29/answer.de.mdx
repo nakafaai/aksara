@@ -1,6 +1,20 @@
-# Strom aus Leistung durch Spannung, dann die aufgenommene Energie teilen, nicht die gespeicherte
+# Gegeben
 
-Das Ladegerät zieht <InlineMath math="7200 \div 240 = 30" /> A. Von <InlineMath math="20\%" /> auf <InlineMath math="80\%" /> kommen <InlineMath math="0{,}60 \times 60 = 36" /> kWh in die Batterie.
+Die Batterie eines Elektroautos speichert voll <InlineMath math="60\text{ kWh}" />. Ein Ladegerät zu Hause nimmt <InlineMath math="7{,}2\text{ kW}" /> aus dem Netz mit <InlineMath math="240\text{ V}" /> auf und **lädt mit einem Wirkungsgrad von <InlineMath math="90\,\%" />**. Das Auto braucht <InlineMath math="15\text{ kWh}" /> aus der Batterie je <InlineMath math="100\text{ km}" />, und Netzstrom kostet RM <InlineMath math="0{,}50" /> je Kilowattstunde.
+
+# Gesucht
+
+Die Ladezeit von <InlineMath math="20\,\%" /> auf <InlineMath math="80\,\%" />, und die Kosten des Netzstroms je <InlineMath math="100\text{ km}" />.
+
+# Lösung
+
+Gieß Wasser durch einen undichten Trichter in eine Flasche. **Damit neun Becher in der Flasche ankommen, gießt du zehn**. Das Ladegerät ist dieser Trichter: Ein Zehntel der aufgenommenen Energie geht als Wärme verloren.
+
+> Jede Kilowattstunde in der Batterie kostet mehr als eine Kilowattstunde aus der Steckdose, weil das Ladegerät einen Teil als Wärme verliert.
+
+## Die Ladezeit
+
+Die Batterie gewinnt <InlineMath math="60\,\%" /> ihrer Kapazität, und **das Ladegerät muss mehr aufnehmen**. Das Flussdiagramm unten führt von der gewonnenen Energie bis zur Zeit. Lies es von links nach rechts.
 
 <Mermaid
   title={<>Von der Steckdose zur Batterie</>}
@@ -12,12 +26,29 @@ Das Ladegerät zieht <InlineMath math="7200 \div 240 = 30" /> A. Von <InlineMath
   `}
 />
 
-Nur neun Zehntel erreichen die Batterie, das Gerät muss also <InlineMath math="36 \div 0{,}90 = 40" /> kWh aufnehmen, was <InlineMath math="40 \div 7{,}2 = 5{,}6" /> h dauert. Die Verluste machen das Laden **langsamer**, nicht schneller.
+**Die Verluste machen das Laden langsamer**:
 
-**Die Kosten des Fahrens**: <InlineMath math="15" /> kWh im Akku heißen <InlineMath math="15 \div 0{,}90 = 16{,}7" /> kWh aus dem Netz, weil das Ladegerät **ein Zehntel verliert**. Bei RM <InlineMath math="0{,}50" /> pro Kilowattstunde sind das RM <InlineMath math="8{,}33" /> pro <InlineMath math="100" /> km.
+<BlockMath math="\begin{aligned}
+E_{\text{Batterie}}&=0{,}60\times60=36\text{ kWh}\\
+E_{\text{Netz}}&=\tfrac{36}{0{,}90}=40\text{ kWh}\\
+t&=\tfrac{40}{7{,}2}=5{,}6\text{ h}
+\end{aligned}" />
 
-# Warum die anderen Antworten falsch sind
+## Die Kosten je hundert Kilometer
 
-- Etwa <InlineMath math="5{,}0\text{ h}" /> und RM <InlineMath math="7{,}50" /> übersehen die beim Laden **verlorene Wärme**.
-- RM <InlineMath math="7{,}50" /> mit <InlineMath math="5{,}6\text{ h}" /> denkt beim Zeitbedarf an den Verlust, vergisst aber, dass das Netz ihn auch für die **Kosten** liefern muss.
-- Etwa <InlineMath math="4{,}5\text{ h}" /> und RM <InlineMath math="6{,}75" /> multiplizieren mit dem Wirkungsgrad, als würden Verluste Energie **sparen**.
+Derselbe Verlust trifft **jede Kilowattstunde, die das Auto später verbraucht**:
+
+<BlockMath math="\begin{aligned}
+E_{\text{Netz}}&=\tfrac{15}{0{,}90}=16{,}67\text{ kWh}\\
+\text{Kosten}&=16{,}67\times0{,}50=\text{RM }8{,}33
+\end{aligned}" />
+
+## Antworten mit Fehlern
+
+- Etwa <InlineMath math="5{,}0\text{ h}" /> und RM <InlineMath math="7{,}50" /> übersehen die Wärme beim Laden, doch **das Netz muss auch diese Wärme liefern**.
+- Etwa <InlineMath math="5{,}6\text{ h}" /> mit RM <InlineMath math="7{,}50" /> berücksichtigen den Verlust bei der Zeit, obwohl die Kosten ihn ebenso brauchen.
+- Etwa <InlineMath math="4{,}5\text{ h}" /> und RM <InlineMath math="6{,}75" /> multiplizieren mit dem Wirkungsgrad, obwohl Verluste die aufgenommene Energie nur erhöhen können.
+
+# Antwort
+
+**Das Laden dauert etwa <InlineMath math="5{,}6\text{ h}" />, und der Netzstrom kostet etwa RM <InlineMath math="8{,}33" /> je <InlineMath math="100\text{ km}" />**.
