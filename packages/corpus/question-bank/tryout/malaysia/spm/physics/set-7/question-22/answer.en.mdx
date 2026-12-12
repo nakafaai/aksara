@@ -1,6 +1,29 @@
-# A small push, a big pull
+# Given
 
-Hang a wet towel on a washing line pulled tight, and the line still sags a little. The tighter the line, the less it sags and the harder it strains. The rope here behaves the same. **Each half pulls along its own length, and only their small sideways parts can hold back the <InlineMath math="400\text{ N}" /> push**. With the midpoint <InlineMath math="0.50\text{ m}" /> out over a half-span of <InlineMath math="5.0\text{ m}" />, <InlineMath math="\tan\theta=0.10" /> and <InlineMath math="\sin\theta=0.0995" />. Both halves share the push, so <InlineMath math="2T\sin\theta=400" /> and <InlineMath math="T=2.0\text{ kN}" />. That is five times the push, but still short of the car's <InlineMath math="2500\text{ N}" />. Leaving out the second half doubles the tension to <InlineMath math="4.0\text{ kN}" />, and then the car would already be out.
+The car and the tree are **<InlineMath math="10.0\text{ m}" /> apart**, so each half of the rope spans <InlineMath math="5.0\text{ m}" /> along that line. A push of <InlineMath math="400\text{ N}" /> **at right angles at the midpoint** moves it <InlineMath math="0.50\text{ m}" /> to the side, with **each half staying straight**. The car moves only when the **pull on it reaches <InlineMath math="2500\text{ N}" />**.
+
+# Asked
+
+The tension in the rope, the smallest sideways push that frees the car with the midpoint <InlineMath math="0.50\text{ m}" /> out, and the greatest sideways distance at which a <InlineMath math="400\text{ N}" /> push still frees the car.
+
+# Solution
+
+Hang a wet towel on a tight washing line and the line still sags a little. A tighter line sags less but **strains much harder**, and that is the trick the driver uses here: a small sideways push turns into a large pull along the rope.
+
+> Both halves of the rope hold the push together, so the push equals twice the sideways part of the tension, never once.
+
+## The angle of each rope half
+
+Each half runs from the midpoint to one end, **<InlineMath math="0.50\text{ m}" /> sideways over <InlineMath math="5.0\text{ m}" /> along the line**:
+
+<BlockMath math="\begin{aligned}
+\tan\theta&=\frac{0.50}{5.0}=0.10\\
+\theta&=5.71^\circ,\quad \sin\theta=0.0995
+\end{aligned}" />
+
+## The tension in the rope
+
+The force table lab below models the midpoint, with each gram standing for <InlineMath math="10\text{ N}" />. Look at how two nearly opposite pulls of <InlineMath math="201\text{ g}" /> balance a sideways string of only <InlineMath math="40\text{ g}" />.
 
 <ForceTableResultantLab
   title={<>The rope's midpoint on a force table</>}
@@ -21,13 +44,24 @@ Hang a wet towel on a washing line pulled tight, and the line still sags a littl
   }}
 />
 
-# The push that would free the car
+The two big pulls are almost opposite, so **only their small sideways parts** cancel the push. Writing that balance for both halves gives the tension:
 
-Push the middle of a skipping rope held by two friends and you push against both of them at once. With the same sag, a bigger pull needs a push bigger in the same ratio. **For <InlineMath math="2500\text{ N}" /> the push must be <InlineMath math="2\times2500\times0.0995=500\text{ N}" />**, a quarter more than the driver gave. Using one half's sideways part alone gives <InlineMath math="250\text{ N}" />, but the push bends both halves together.
+<BlockMath math="\begin{aligned}
+2T\sin\theta&=400\\
+T&=\frac{400}{2\times0.0995}=2.01\times10^{3}\text{ N}\approx2.0\text{ kN}
+\end{aligned}" />
 
-# Tighter wins, not farther
+The rope pulls on the car with **five times the push**, but that is still short of the <InlineMath math="2500\text{ N}" /> the car needs.
 
-Sit in a hammock strung almost flat and its ropes pull on the trees far harder than in a saggy one. Pushing the midpoint farther out feels as if it should help. It does the opposite. **For <InlineMath math="400\text{ N}" /> to make <InlineMath math="2500\text{ N}" />, <InlineMath math="\sin\theta\le400/5000=0.080" />**, so the midpoint may sit at most <InlineMath math="5.0\tan4.6^\circ=0.40\text{ m}" /> to the side. Scaling <InlineMath math="0.50\text{ m}" /> up by <InlineMath math="2500/2010" /> to <InlineMath math="0.62\text{ m}" /> makes the rope slacker and the pull weaker.
+## The push that frees the car
+
+With the same sag the angle does not change, so the push must grow **in the same ratio as the pull** on the car:
+
+<BlockMath math="F_{\min}=2\times2500\times0.0995=497.5\text{ N}\approx500\text{ N}" />
+
+## Less sag frees the car
+
+The chart below shows the tension that a steady <InlineMath math="400\text{ N}" /> push makes as the midpoint moves farther out. Compare the tension line with the <InlineMath math="2.5\text{ kN}" /> line.
 
 <Chart
   title={<>Rope tension for a steady push as the sag grows</>}
@@ -40,8 +74,20 @@ Sit in a hammock strung almost flat and its ropes pull on the trees far harder t
   valueLabel="Force (kN)"
 />
 
+The tension **falls as the sag grows**, and it stays at or above <InlineMath math="2.5\text{ kN}" /> only up to about <InlineMath math="0.40\text{ m}" />. The limit comes from the smallest sideways part that still turns <InlineMath math="400\text{ N}" /> into <InlineMath math="2500\text{ N}" />:
+
 <BlockMath math="\begin{aligned}
-\tan\theta&=\frac{0.50}{5.0}=0.10,\quad\sin\theta=0.0995,\quad T=\frac{400}{2\times0.0995}=2.0\times10^{3}\text{ N}\\
-F_{\min}&=2\times2500\times0.0995=500\text{ N}\\
-\sin\theta'&\le\frac{400}{2\times2500}=0.080\ \Rightarrow\ d=5.0\tan4.6^\circ=0.40\text{ m}
+\sin\theta'&\le\frac{400}{2\times2500}=0.080\\
+\theta'&\le4.59^\circ\\
+d&=5.0\tan4.59^\circ=0.40\text{ m}
 \end{aligned}" />
+
+## Answers that count the rope halves wrongly
+
+- A tension of <InlineMath math="4.0\text{ kN}" />, and with it a distance of <InlineMath math="0.81\text{ m}" />, lets **one rope half alone** hold the push.
+- A freeing push of <InlineMath math="250\text{ N}" /> makes the same slip, since the push bends both halves at once.
+- A distance of <InlineMath math="0.62\text{ m}" /> scales <InlineMath math="0.50\text{ m}" /> up by the ratio of the pulls, but a midpoint farther out makes the rope slacker and the pull weaker.
+
+# Answer
+
+The rope tension is **<InlineMath math="2.0\text{ kN}" />, a push of <InlineMath math="500\text{ N}" /> frees the car, and the midpoint may sit at most <InlineMath math="0.40\text{ m}" /> to the side**.
