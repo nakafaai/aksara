@@ -1,0 +1,108 @@
+export const metadata = {
+  title: "Hormon dan Kelenjar Endokrin",
+  description:
+    "Bandingkan kelenjar endokrin dan eksokrin, cocokkan kelenjar dengan hormonnya, bedakan sinyal saraf dan hormon, serta kenali akibat kadar hormon yang berubah.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Sistem Koordinasi dan Tanggapan pada Manusia",
+};
+
+## Kelenjar tanpa Saluran
+
+Tubuhmu memiliki dua jenis kelenjar. **Kelenjar eksokrin**, seperti kelenjar ludah dan kelenjar keringat, mengeluarkan hasil sekresinya melalui saluran. **Kelenjar endokrin** tidak memiliki saluran. Kelenjar ini melepaskan pembawa pesan kimia bernama **hormon** langsung ke dalam darah, yang membawanya ke seluruh tubuh.
+
+> Hormon beredar dalam darah ke seluruh tubuh, tetapi hanya bekerja pada organ sasaran, yaitu organ yang sel-selnya memiliki reseptor untuk hormon itu.
+
+Sel lain juga bertemu hormon yang sama, tetapi tidak menanggapinya. Bersama-sama, kelenjar ini membentuk **sistem endokrin**, yang bekerja berdampingan dengan impuls saraf dari [neuron dan sinapsis](/id/materi/biologi/sistem-koordinasi/neuron-dan-sinapsis).
+
+## Kelenjar dan Hormonnya
+
+Setiap kelenjar menghasilkan satu hormon atau lebih, masing-masing dengan **tugasnya sendiri**:
+
+| Kelenjar | Hormon | Pengaruh utama |
+| :--- | :--- | :--- |
+| Hipofisis | Hormon pertumbuhan, ADH, FSH, LH | Mengatur pertumbuhan dan kelenjar lain |
+| Tiroid | Tiroksin | Meningkatkan laju metabolisme |
+| Adrenal | Adrenalin | Menyiapkan tubuh untuk melawan atau lari |
+| Pankreas | Insulin, glukagon | Mengatur kadar glukosa darah |
+| Ovarium dan testis | Estrogen, progesteron, testosteron | Mengatur ciri kelamin sekunder |
+
+**Hipofisis** di dasar otak sering disebut kelenjar induk, karena beberapa hormonnya, seperti FSH dan LH, mengendalikan kelenjar lain. Tepat di atasnya, hipotalamus mengendalikan hipofisis dan menghubungkan sistem saraf dengan sistem endokrin.
+
+## Saraf Dibanding Hormon
+
+Kedua sistem mengoordinasikan tubuh, tetapi **bekerja dalam rentang waktu berbeda**. Sinyal saraf cepat dan singkat, sedangkan sinyal hormon lebih lambat dan bertahan lebih lama. Gabungan keduanya memungkinkan tubuh menanggapi dengan cepat sekaligus stabil.
+
+### Kecepatan dan Durasi
+
+Grafik berikut menunjukkan **kekuatan kedua tanggapan** setelah satu rangsangan. Geser penanda di sepanjang sumbu waktu dan bandingkan tinggi setiap kurva pada saat itu.
+
+<MathVisual
+  title={<>Tanggapan Saraf dan Tanggapan Hormon</>}
+  description={
+    <>
+      Kekuatan tanggapan relatif terhadap waktu sesudah rangsangan: impuls saraf
+      tajam dan singkat, sedangkan hormon lambat dan panjang.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 12 }, y: { min: 0, max: 8.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "s", min: 0, max: 12, value: 1, step: 0.1, label: "s" },
+    ],
+    objects: [
+      { id: "nerve", kind: "function", appearance: "primary", formula: "8exp(-((x - 1)/0.3)^2)", domain: { min: 0, max: 12 } },
+      { id: "hormone", kind: "function", appearance: "secondary", formula: "4(x/3)exp(1 - x/3)", domain: { min: 0, max: 12 } },
+      { id: "now", kind: "marker", x: "s", y: "4(s/3)exp(1 - s/3)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "nerve", formula: "8exp(-((s - 1)/0.3)^2)" },
+      { key: "hormone", formula: "4(s/3)exp(1 - s/3)" },
+    ],
+  }}
+  labels={{
+    s: <>Waktu setelah rangsangan <InlineMath math="s" /></>,
+    nerve: <>Tanggapan saraf</>,
+    hormone: <>Tanggapan hormon</>,
+  }}
+/>
+
+Tanggapan saraf naik dan turun dalam sekejap. Tanggapan hormon naik perlahan, mencapai puncak lebih lambat, dan **memudar dalam waktu yang jauh lebih lama**, karena hormon tetap berada di dalam darah sampai diurai, terutama di hati.
+
+### Empat Perbedaan
+
+Tabel berikut merangkum **perbedaan kedua sistem**:
+
+| Ciri | Sistem saraf | Sistem endokrin |
+| :--- | :--- | :--- |
+| Sinyal | Impuls listrik, zat kimia di sinapsis | Hormon, berupa zat kimia |
+| Jalur | Melalui neuron | Melalui darah |
+| Kecepatan | Sangat cepat | Lebih lambat |
+| Efek | Singkat, pada satu otot atau kelenjar | Lama, sering pada banyak organ |
+
+Sebagian besar tanggapan nyata memakai kedua sistem, seperti pada contoh berikut.
+
+## Adrenalin saat Darurat
+
+Bayangkan seekor anjing tiba-tiba menggonggong tepat di belakangmu. Saraf dari otak membuat **kelenjar adrenal** di atas ginjal melepaskan adrenalin dalam hitungan detik. Darah membawanya ke banyak organ sekaligus dan menyiapkan tubuh untuk **melawan atau lari**:
+
+- Jantung berdetak lebih cepat dan kuat, sehingga lebih banyak darah sampai ke otot.
+- Napas menjadi lebih cepat dan dalam, sehingga lebih banyak oksigen masuk ke darah.
+- Hati mengubah glikogen menjadi glukosa, memberi otot lebih banyak bahan bakar untuk respirasi.
+- Pupil melebar dan memasukkan lebih banyak cahaya ke mata.
+
+Di sini kedua sistem bekerja sebagai satu tim. Saraf memulai tanggapan dalam sekejap, lalu **adrenalin menjaga tubuh tetap siaga** selama beberapa menit setelah bahaya berlalu.
+
+## Saat Kadar Hormon Berubah
+
+Hormon yang terlalu banyak atau terlalu sedikit menimbulkan penyakit. Tabel berikut memuat **gangguan hormon yang umum**:
+
+| Hormon | Terlalu sedikit | Terlalu banyak |
+| :--- | :--- | :--- |
+| Insulin | Diabetes melitus, kadar glukosa darah tetap tinggi | Kadar glukosa darah turun terlalu rendah, menyebabkan gemetar dan pingsan |
+| Hormon pertumbuhan saat anak-anak | Kekerdilan, tubuh tetap sangat kecil | Gigantisme, tubuh tumbuh sangat tinggi |
+| Tiroksin | Metabolisme lambat, mudah lelah, dan berat badan naik | Metabolisme cepat, berat badan turun, dan jantung berdebar |
+
+Tiroksin mengandung yodium. Tanpa cukup yodium dalam makanan, kelenjar tiroid membengkak menjadi **gondok** di bagian depan leher. Banyak negara, termasuk Indonesia dan Malaysia, menambahkan yodium ke garam dapur untuk mencegahnya.

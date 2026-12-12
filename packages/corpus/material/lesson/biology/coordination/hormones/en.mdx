@@ -1,0 +1,108 @@
+export const metadata = {
+  title: "Hormones and Endocrine Glands",
+  description:
+    "Compare endocrine and exocrine glands, match each gland to its hormone, contrast nerve and hormone signals, and see what happens when hormone levels change.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Coordination and Response in Humans",
+};
+
+## Glands without Ducts
+
+Your body has two kinds of gland. **Exocrine glands**, such as salivary and sweat glands, release their secretions through ducts. **Endocrine glands** have no ducts. They release chemical messengers called **hormones** straight into the blood, which carries them all around the body.
+
+> A hormone travels in the blood to every part of the body, yet it acts only on its target organs, whose cells carry receptors for it.
+
+Other cells meet the same hormone but do not respond. Together, the glands form the **endocrine system**, which works alongside the impulses described in [neurones and synapses](/en/subjects/biology/coordination/neurones-and-synapses).
+
+## Main Glands and Hormones
+
+Each gland makes one or more hormones, each with its **own job**:
+
+| Gland | Hormone | Main effect |
+| :--- | :--- | :--- |
+| Pituitary | Growth hormone, ADH, FSH, LH | Controls growth and other glands |
+| Thyroid | Thyroxine | Raises metabolic rate |
+| Adrenal | Adrenaline | Prepares body for fight or flight |
+| Pancreas | Insulin, glucagon | Controls blood glucose level |
+| Ovaries and testes | Oestrogen, progesterone, testosterone | Control secondary sexual traits |
+
+The **pituitary gland** at the base of the brain is often called the master gland, because several of its hormones, such as FSH and LH, control other glands. Just above it, the hypothalamus controls the pituitary, linking the nervous system to the endocrine system.
+
+## Nerves versus Hormones
+
+Both systems coordinate the body, but they **work on different timescales**. A nerve signal is fast and brief, while a hormone signal is slower and lasts longer. Together they let the body respond both quickly and steadily.
+
+### Speed and Duration
+
+The graph below shows the **strength of both responses** after one stimulus. Move the marker along the time axis and compare the height of each curve at that moment.
+
+<MathVisual
+  title={<>A Nervous Response and a Hormonal Response</>}
+  description={
+    <>
+      Relative response strength against time after one stimulus: sharp brief
+      nerve impulse versus slower lasting hormone wave.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 12 }, y: { min: 0, max: 8.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "s", min: 0, max: 12, value: 1, step: 0.1, label: "s" },
+    ],
+    objects: [
+      { id: "nerve", kind: "function", appearance: "primary", formula: "8exp(-((x - 1)/0.3)^2)", domain: { min: 0, max: 12 } },
+      { id: "hormone", kind: "function", appearance: "secondary", formula: "4(x/3)exp(1 - x/3)", domain: { min: 0, max: 12 } },
+      { id: "now", kind: "marker", x: "s", y: "4(s/3)exp(1 - s/3)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "nerve", formula: "8exp(-((s - 1)/0.3)^2)" },
+      { key: "hormone", formula: "4(s/3)exp(1 - s/3)" },
+    ],
+  }}
+  labels={{
+    s: <>Time after the stimulus <InlineMath math="s" /></>,
+    nerve: <>Nervous response</>,
+    hormone: <>Hormonal response</>,
+  }}
+/>
+
+The nervous response rises and falls within a moment. The hormonal response rises slowly, peaks later and **fades over a much longer time**, because the hormone stays in the blood until it is broken down, mostly in the liver.
+
+### Four Differences
+
+The table sums up **how the two systems differ**:
+
+| Feature | Nervous system | Endocrine system |
+| :--- | :--- | :--- |
+| Signal | Electrical impulse, chemical at synapses | Hormone, a chemical |
+| Route | Along neurones | In the blood |
+| Speed | Very fast | Slower |
+| Effect | Brief, on one muscle or gland | Lasting, often on many organs |
+
+Most real responses use both systems, as the next example shows.
+
+## Adrenaline in an Emergency
+
+Imagine a dog suddenly barking right behind you. Nerves from the brain make the **adrenal glands** above the kidneys release adrenaline within seconds. The blood carries it to many organs at once and prepares the body for **fight or flight**:
+
+- The heart beats faster and harder, so more blood reaches the muscles.
+- Breathing becomes faster and deeper, so more oxygen enters the blood.
+- The liver turns glycogen into glucose, giving muscles more fuel for respiration.
+- The pupils widen and let more light into the eyes.
+
+Here the two systems work as a team. The nerves start the response in a moment, and **adrenaline keeps the body ready** for minutes after the danger has passed.
+
+## When Hormone Levels Change
+
+Too much or too little of a hormone causes disease. The table lists **common hormone disorders**:
+
+| Hormone | Too little | Too much |
+| :--- | :--- | :--- |
+| Insulin | Diabetes mellitus, blood glucose stays high | Blood glucose falls too low, causing shaking and fainting |
+| Growth hormone in childhood | Dwarfism, the body stays very small | Gigantism, the body grows unusually tall |
+| Thyroxine | Slow metabolism, tiredness and weight gain | Fast metabolism, weight loss and a racing heart |
+
+Thyroxine contains iodine. Without enough iodine in the diet, the thyroid gland swells into a **goitre** at the front of the neck. Many countries, including Indonesia and Malaysia, add iodine to table salt to prevent it.
