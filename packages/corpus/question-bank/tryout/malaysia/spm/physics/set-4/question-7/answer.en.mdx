@@ -1,6 +1,29 @@
-# Split the run into three stages, then solve for the speed that fits the new time
+# Given
 
-Speeding up takes <InlineMath math="40" /> s over <InlineMath math="400" /> m, and slowing down <InlineMath math="20" /> s over <InlineMath math="200" /> m. The remaining <InlineMath math="1400" /> m at <InlineMath math="20" /> m/s take <InlineMath math="70" /> s, so the run takes <InlineMath math="130" /> s.
+A train starts from rest, accelerates uniformly at <InlineMath math="0.50\text{ m s}^{-2}" /> to <InlineMath math="20\text{ m s}^{-1}" />, runs at that speed, then decelerates uniformly at <InlineMath math="1.0\text{ m s}^{-2}" /> to stop at the next station <InlineMath math="2.0\text{ km}" /> away. **A new timetable allows only <InlineMath math="120\text{ s}" />**, with the same acceleration and deceleration.
+
+# Asked
+
+How long the journey takes now, and the top speed the new timetable needs.
+
+# Solution
+
+Think of a cyclist who must arrive sooner on the same road. Riding faster at the top is not the whole story, because **reaching and losing a higher speed also takes longer**. The new top speed has to balance both effects.
+
+> In a three stage journey, the speeding up and slowing down stages grow with the top speed, so the new top speed comes from a quadratic.
+
+## The journey now
+
+Speeding up and slowing down **use up part of the distance**, and the rest is run at steady speed:
+
+<BlockMath math="\begin{aligned}
+t_1&=\tfrac{20}{0.50}=40\text{ s},\quad s_1=\tfrac{20^2}{2\times0.50}=400\text{ m}\\
+t_3&=\tfrac{20}{1.0}=20\text{ s},\quad s_3=\tfrac{20^2}{2\times1.0}=200\text{ m}\\
+t_2&=\tfrac{2000-400-200}{20}=70\text{ s}\\
+t&=40+70+20=130\text{ s}
+\end{aligned}" />
+
+The chart below plots speed against time for both timetables. Compare the heights of the flat parts and where each line ends.
 
 <Chart
   title={<>Speed Against Time Between the Stations</>}
@@ -13,10 +36,26 @@ Speeding up takes <InlineMath math="40" /> s over <InlineMath math="400" /> m, a
   description={<>Both runs cover <InlineMath math="2.0\text{ km}" />, the area under each line. The faster timetable climbs higher and stops at <InlineMath math="120\text{ s}" />. Time is in seconds.</>}
 />
 
-For a top speed <InlineMath math="v" />, the two slopes cover <InlineMath math="v^2 + \tfrac{1}{2}v^2" /> metres in <InlineMath math="3v" /> seconds, so <InlineMath math="1.5v^2 + v(120 - 3v) = 2000" />, which is **a quadratic**: <InlineMath math="1.5v^2 - 120v + 2000 = 0" />. Its smaller root is <InlineMath math="v = 23.7" /> m/s. The larger root would need more time on the slopes than the whole <InlineMath math="120" /> s.
+**The new line climbs higher and ends ten seconds sooner**, while the area under each line stays at <InlineMath math="2.0\text{ km}" />.
 
-# Why the other options are wrong
+## The top speed for the new timetable
 
-- <InlineMath math="21.7\text{ m s}^{-1}" /> scales the speed by <InlineMath math="130 \div 120" />, but **the slopes also lengthen** as the top speed rises.
-- <InlineMath math="100\text{ s}" /> and <InlineMath math="16.7\text{ m s}^{-1}" /> treat the whole run as steady speed, with no time spent speeding up or slowing down.
-- <InlineMath math="160\text{ s}" /> adds the full <InlineMath math="60" /> s of the slopes to <InlineMath math="2000 \div 20" />, as if the slopes covered no distance.
+For a top speed <InlineMath math="v" />, the slopes cover <InlineMath math="1.5v^2" /> metres in <InlineMath math="3v" /> seconds, and **the steady part fills the rest of the <InlineMath math="120\text{ s}" />**:
+
+<BlockMath math="\begin{aligned}
+1.5v^2+v(120-3v)&=2000\\
+1.5v^2-120v+2000&=0\\
+v&=\tfrac{120-\sqrt{120^2-4\times1.5\times2000}}{3}=23.7\text{ m s}^{-1}
+\end{aligned}" />
+
+The larger root would need more time on the slopes than the whole <InlineMath math="120\text{ s}" />, so it is rejected.
+
+## Answers that slip
+
+- <InlineMath math="21.7\text{ m s}^{-1}" /> scales the speed by <InlineMath math="130/120" />, though **the slopes also lengthen** as the top speed rises.
+- <InlineMath math="100\text{ s}" /> and <InlineMath math="16.7\text{ m s}^{-1}" /> treat the whole run as steady speed, though the train spends time speeding up and slowing down.
+- <InlineMath math="160\text{ s}" /> adds the full <InlineMath math="60\text{ s}" /> of the slopes to <InlineMath math="100\text{ s}" />, though the slopes also cover distance.
+
+# Answer
+
+**The journey takes <InlineMath math="130\text{ s}" /> now, and the new timetable needs a top speed of <InlineMath math="23.7\text{ m s}^{-1}" />**.
