@@ -1,24 +1,51 @@
-# Jari hanyalah satu lagi perintang
+# Diberi
 
-Kulit kamu membenarkan sedikit arus melaluinya, dan lebih banyak apabila basah. Jadi jari itu hanyalah **satu lagi perintang dalam laluan tapak**, bersiri dengan perintang <InlineMath math="22\text{ k}\Omega" />. Simpang tapak-pemancar menyimpan <InlineMath math="0.70\text{ V}" /> untuk dirinya, jadi tinggal <InlineMath math="8.3\text{ V}" /> untuk menolak arus melalui kedua-dua perintang.
+Jari disambung bersiri dengan **perintang <InlineMath math="22\text{ k}\Omega" />** antara bekalan <InlineMath math="9.0\text{ V}" /> dengan tapak, dan pemancar disambung ke terminal negatif. LED yang memerlukan <InlineMath math="2.0\text{ V}" /> bersiri dengan **<InlineMath math="350\,\Omega" />** antara bekalan dengan pengumpul. Voltan tapak-pemancar ialah <InlineMath math="0.70\text{ V}" />.
 
-<BlockMath math="\begin{aligned}
-I_B&=\frac{9.0-0.70}{(50+22)\times10^{3}}=1.15\times10^{-4}\text{ A},\qquad 200\,I_B=23\text{ mA}
-\end{aligned}" />
+Arus pengumpul ialah **<InlineMath math="200" /> kali arus tapak sehingga transistor dihidupkan sepenuhnya**, dan pada ketika itu voltan pengumpul-pemancar sifar. Jari basah berintangan <InlineMath math="50\text{ k}\Omega" /> dan jari kering <InlineMath math="2.0\text{ M}\Omega" />.
 
-Mengabaikan <InlineMath math="0.70\text{ V}" /> itu menjadikan setiap arus tapak sedikit terlalu besar.
+# Ditanya
 
-# Sebelah LED menetapkan had
+Arus pengumpul dengan jari basah, arus pengumpul dengan jari kering, dan rintangan jari terbesar yang masih menyalakan LED pada kecerahan penuh.
 
-Transistor menggandakan arus tapak, tetapi hanya setakat yang mampu dibawa oleh sebelah pengumpul. Ia macam membuka paip air sepenuhnya: apabila sudah terbuka luas, **saluran yang menentukan berapa banyak air mengalir**, bukan paipnya. Apabila hidup sepenuhnya, tiada voltan merentasi transistor, jadi perintang <InlineMath math="350\,\Omega" /> mendapat <InlineMath math="9.0-2.0=7.0\text{ V}" />.
+# Penyelesaian
+
+Buka pili sepenuhnya, dan apabila pili sudah terbuka luas, **paip yang menentukan berapa banyak air mengalir**, bukan pili lagi. Transistor menggandakan arus tapak dengan cara yang sama, tetapi hanya setakat yang mampu dibawa oleh bahagian pengumpul.
+
+> Simpang tapak-pemancar sentiasa menyimpan <InlineMath math="0.70\text{ V}" />, jadi hanya baki bekalan yang menolak arus melalui jari dan perintang tapak.
+
+## Had arus pengumpul
+
+Apabila dihidupkan sepenuhnya, transistor **tiada voltan merentasinya**, jadi perintang <InlineMath math="350\,\Omega" /> mendapat semua voltan yang ditinggalkan oleh LED:
 
 <BlockMath math="\begin{aligned}
 I_{C,\max}&=\frac{9.0-2.0}{350}=0.020\text{ A}=20\text{ mA}
 \end{aligned}" />
 
-Jadi jari basah memberi <InlineMath math="20\text{ mA}" />. Menulis <InlineMath math="23\text{ mA}" /> meminta arus yang lebih besar daripada yang mampu dibawa oleh litar pengumpul.
+## Jari basah
 
-Dengan jari kering, arus tapak sangat kecil, <InlineMath math="8.3\text{ V}\div2.022\text{ M}\Omega=4.1\ \mu\text{A}" />. Pengumpul mendapat <InlineMath math="200" /> kali ganda, iaitu <InlineMath math="0.82\text{ mA}" />, dan LED hanya menyala malap. Tanpa <InlineMath math="0.70\text{ V}" /> kamu akan dapat <InlineMath math="0.89\text{ mA}" />.
+Jari itu hanyalah **satu lagi perintang dalam laluan tapak**, bersiri dengan perintang <InlineMath math="22\text{ k}\Omega" />:
+
+<BlockMath math="\begin{aligned}
+I_B&=\frac{9.0-0.70}{(50+22)\times10^{3}}=1.15\times10^{-4}\text{ A},\qquad 200\,I_B=23\text{ mA}
+\end{aligned}" />
+
+Nilai <InlineMath math="23\text{ mA}" /> itu melebihi had <InlineMath math="20\text{ mA}" />, jadi transistor **hidup sepenuhnya** dan arus pengumpul ialah <InlineMath math="20\text{ mA}" />.
+
+## Jari kering
+
+Dengan jari kering, laluan tapak mengandungi <InlineMath math="2.022\text{ M}\Omega" />, jadi **arus tapak amat kecil**:
+
+<BlockMath math="\begin{aligned}
+I_B&=\frac{8.3}{2.022\times10^{6}}=4.10\times10^{-6}\text{ A}\\
+I_C&=200\times4.10\times10^{-6}=8.2\times10^{-4}\text{ A}=0.82\text{ mA}
+\end{aligned}" />
+
+Nilai itu jauh di bawah had, jadi LED hanya menyala malap.
+
+## Jari paling kering yang masih berfungsi
+
+Carta di bawah memplot arus pengumpul melawan rintangan jari, dengan dan tanpa had. Cari titik tempat kedua-dua garis berpisah.
 
 <Chart
   title={<>Arus pengumpul melawan rintangan jari</>}
@@ -31,13 +58,21 @@ Dengan jari kering, arus tapak sangat kecil, <InlineMath math="8.3\text{ V}\div2
   valueLabel="Arus pengumpul (mA)"
 />
 
-# Jari paling kering yang masih berfungsi
-
-Nyalaan paling terang memerlukan arus pengumpul <InlineMath math="20\text{ mA}" />, jadi tapak memerlukan <InlineMath math="200" /> kali kurang. Itu menetapkan rintangan **jumlah** dalam laluan tapak, dan jari hanya mendapat baki selepas perintang tetap.
+Hingga <InlineMath math="61\text{ k}\Omega" />, arus kekal **pada had <InlineMath math="20\text{ mA}" />**, dan jari yang lebih kering membuatkannya jatuh. Titik belok itu datang daripada arus tapak yang baru mencapai kecerahan penuh:
 
 <BlockMath math="\begin{aligned}
 I_B&=\frac{20\text{ mA}}{200}=100\ \mu\text{A},\qquad R=\frac{8.3}{100\times10^{-6}}=83\text{ k}\Omega\\
 R_f&=83-22=61\text{ k}\Omega
 \end{aligned}" />
 
-Berhenti pada <InlineMath math="83\text{ k}\Omega" /> memberi jari itu bahagian perintang tapak juga.
+Nilai <InlineMath math="83\text{ k}\Omega" /> ialah seluruh laluan tapak, jadi jari hanya mendapat baki selepas perintang tetap.
+
+## Jawapan yang terlepas had atau simpang
+
+- Arus jari basah <InlineMath math="23\text{ mA}" /> meminta lebih daripada **yang mampu dibawa oleh litar pengumpul**.
+- Arus jari kering <InlineMath math="0.89\text{ mA}" /> mengabaikan <InlineMath math="0.70\text{ V}" /> yang disimpan oleh simpang tapak-pemancar.
+- Rintangan terbesar <InlineMath math="83\text{ k}\Omega" /> turut memberikan bahagian perintang <InlineMath math="22\text{ k}\Omega" /> kepada jari.
+
+# Jawapan
+
+Arus pengumpul ialah **<InlineMath math="20\text{ mA}" /> dengan jari basah dan <InlineMath math="0.82\text{ mA}" /> dengan jari kering, dan kecerahan penuh kekal hingga rintangan jari <InlineMath math="61\text{ k}\Omega" />**.

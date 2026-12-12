@@ -1,24 +1,51 @@
-# A finger is just another resistor
+# Given
 
-Your skin lets a little current through, and more when it is wet. So the finger is simply **one more resistor in the base path**, in series with the <InlineMath math="22\text{ k}\Omega" /> one. The base-emitter junction keeps <InlineMath math="0.70\text{ V}" /> for itself, so <InlineMath math="8.3\text{ V}" /> is left to push current through the two resistors.
+The finger is in series with a **<InlineMath math="22\text{ k}\Omega" /> resistor** between the <InlineMath math="9.0\text{ V}" /> supply and the base, and the emitter goes to the negative terminal. The LED, needing <InlineMath math="2.0\text{ V}" />, sits in series with **<InlineMath math="350\,\Omega" />** between the supply and the collector. The base-emitter voltage is <InlineMath math="0.70\text{ V}" />.
 
-<BlockMath math="\begin{aligned}
-I_B&=\frac{9.0-0.70}{(50+22)\times10^{3}}=1.15\times10^{-4}\text{ A},\qquad 200\,I_B=23\text{ mA}
-\end{aligned}" />
+The collector current is **<InlineMath math="200" /> times the base current until the transistor is fully on**, and then the collector-emitter voltage is zero. A wet finger has <InlineMath math="50\text{ k}\Omega" /> and a dry finger <InlineMath math="2.0\text{ M}\Omega" />.
 
-Leaving out the <InlineMath math="0.70\text{ V}" /> makes every base current a little too big.
+# Asked
 
-# The LED side sets a ceiling
+The collector current with the wet finger, the collector current with the dry finger, and the largest finger resistance that still lights the LED at full brightness.
 
-A transistor multiplies the base current, but only up to what the collector side can carry. It is like opening a tap all the way: once it is wide open, **the pipe decides how much water flows**, not the tap. Fully on, the transistor has no voltage across it, so the <InlineMath math="350\,\Omega" /> resistor gets <InlineMath math="9.0-2.0=7.0\text{ V}" />.
+# Solution
+
+Open a tap all the way and, once it is wide open, **the pipe decides how much water flows**, not the tap. A transistor multiplies the base current in the same way, but only up to what the collector side can carry.
+
+> The base-emitter junction always keeps its <InlineMath math="0.70\text{ V}" />, so only the rest of the supply drives current through the finger and the base resistor.
+
+## The ceiling on the collector current
+
+Fully on, the transistor has **no voltage across it**, so the <InlineMath math="350\,\Omega" /> resistor gets everything the LED leaves over:
 
 <BlockMath math="\begin{aligned}
 I_{C,\max}&=\frac{9.0-2.0}{350}=0.020\text{ A}=20\text{ mA}
 \end{aligned}" />
 
-So the wet finger gives <InlineMath math="20\text{ mA}" />. Writing <InlineMath math="23\text{ mA}" /> asks for more current than the collector circuit can ever carry.
+## The wet finger
 
-With the dry finger the base current is tiny, <InlineMath math="8.3\text{ V}\div2.022\text{ M}\Omega=4.1\ \mu\text{A}" />. The collector gets <InlineMath math="200" /> times that, <InlineMath math="0.82\text{ mA}" />, and the LED only glows dimly. Without the <InlineMath math="0.70\text{ V}" /> you would get <InlineMath math="0.89\text{ mA}" />.
+The finger is simply **one more resistor in the base path**, in series with the <InlineMath math="22\text{ k}\Omega" /> one:
+
+<BlockMath math="\begin{aligned}
+I_B&=\frac{9.0-0.70}{(50+22)\times10^{3}}=1.15\times10^{-4}\text{ A},\qquad 200\,I_B=23\text{ mA}
+\end{aligned}" />
+
+The <InlineMath math="23\text{ mA}" /> asked for is more than the <InlineMath math="20\text{ mA}" /> ceiling, so the transistor is **fully on** and the collector current is <InlineMath math="20\text{ mA}" />.
+
+## The dry finger
+
+With the dry finger the base path holds <InlineMath math="2.022\text{ M}\Omega" />, so **the base current is tiny**:
+
+<BlockMath math="\begin{aligned}
+I_B&=\frac{8.3}{2.022\times10^{6}}=4.10\times10^{-6}\text{ A}\\
+I_C&=200\times4.10\times10^{-6}=8.2\times10^{-4}\text{ A}=0.82\text{ mA}
+\end{aligned}" />
+
+That is far below the ceiling, so the LED only glows dimly.
+
+## The driest finger that still works
+
+The chart below plots the collector current against the finger resistance, with and without the ceiling. Look for the point where the two lines part.
 
 <Chart
   title={<>Collector current against finger resistance</>}
@@ -31,13 +58,21 @@ With the dry finger the base current is tiny, <InlineMath math="8.3\text{ V}\div
   valueLabel="Collector current (mA)"
 />
 
-# The driest finger that still works
-
-Full brightness needs the collector at <InlineMath math="20\text{ mA}" />, so the base needs <InlineMath math="200" /> times less. That fixes the **total** resistance in the base path, and the finger only gets what is left after the fixed resistor.
+Up to <InlineMath math="61\text{ k}\Omega" /> the current sits **at the <InlineMath math="20\text{ mA}" /> ceiling**, and drier fingers let it fall. The corner comes from the base current that just reaches full brightness:
 
 <BlockMath math="\begin{aligned}
 I_B&=\frac{20\text{ mA}}{200}=100\ \mu\text{A},\qquad R=\frac{8.3}{100\times10^{-6}}=83\text{ k}\Omega\\
 R_f&=83-22=61\text{ k}\Omega
 \end{aligned}" />
 
-Stopping at <InlineMath math="83\text{ k}\Omega" /> gives the finger the base resistor's share as well.
+The <InlineMath math="83\text{ k}\Omega" /> is the whole base path, so the finger gets only what is left after the fixed resistor.
+
+## Answers that miss the ceiling or the junction
+
+- A wet-finger current of <InlineMath math="23\text{ mA}" /> asks for more than **the collector circuit can carry**.
+- A dry-finger current of <InlineMath math="0.89\text{ mA}" /> leaves out the <InlineMath math="0.70\text{ V}" /> that the base-emitter junction keeps.
+- A largest resistance of <InlineMath math="83\text{ k}\Omega" /> gives the finger the share of the <InlineMath math="22\text{ k}\Omega" /> resistor as well.
+
+# Answer
+
+The collector current is **<InlineMath math="20\text{ mA}" /> with the wet finger and <InlineMath math="0.82\text{ mA}" /> with the dry finger, and full brightness holds up to a finger resistance of <InlineMath math="61\text{ k}\Omega" />**.
