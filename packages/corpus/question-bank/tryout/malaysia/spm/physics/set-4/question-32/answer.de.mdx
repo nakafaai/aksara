@@ -1,6 +1,41 @@
-# Nutzleistung mit der Aufnahme vergleichen, dann aus dem Verlust die Spule bestimmen
+# Gegeben
 
-Der Motor gibt <InlineMath math="mgv = 2{,}0 \times 10 \times 0{,}50 = 10" /> W ab und nimmt <InlineMath math="12 \times 1{,}25 = 15" /> W auf, der Wirkungsgrad ist also <InlineMath math="67\%" />. Die übrigen <InlineMath math="5{,}0" /> W heizen die Spule: <InlineMath math="5{,}0 = 1{,}25^2 R" />, also <InlineMath math="R = 3{,}2\,\Omega" />.
+Ein kleiner Gleichstrommotor an <InlineMath math="12\text{ V}" /> hebt eine Last von <InlineMath math="2{,}0\text{ kg}" /> gleichmäßig mit <InlineMath math="0{,}50\text{ m s}^{-1}" /> und nimmt dabei <InlineMath math="1{,}25\text{ A}" /> auf. **Seine gesamte Verlustleistung wird zu Wärme im Spulenwiderstand**. Nimm <InlineMath math="g=10\text{ m s}^{-2}" />. Dann klemmt die Last, und der Motor **bleibt stehen, während er weiter angeschlossen ist**.
+
+# Gesucht
+
+Der Wirkungsgrad des Motors und der Strom, den er im blockierten Zustand aufnimmt.
+
+# Lösung
+
+Tritt kräftig in die Pedale an einem steilen Hang, und deine Beine spüren einen starken Gegendruck. Springt die Kette ab, verschwindet dieser Gegendruck, und deine Beine **treffen plötzlich kaum noch auf Widerstand**. Ein drehender Motor drückt ebenso gegen seine Versorgung zurück, ein blockierter nicht.
+
+> Ein drehender Motor erzeugt eine Gegenspannung, die der Versorgung entgegenwirkt und den Strom klein hält. Blockiert der Motor, begrenzt nur noch der Spulenwiderstand den Strom.
+
+## Der Wirkungsgrad
+
+Die Nutzleistung ist die Hubleistung an der Last, die Aufnahme ist **die elektrische Leistung**:
+
+<BlockMath math="\begin{aligned}
+P_{\text{ab}} &= mgv=2{,}0\times10\times0{,}50=10\text{ W}\\
+P_{\text{auf}} &= UI=12\times1{,}25=15\text{ W}\\
+\eta &= \frac{10}{15}\times100\%=67\%
+\end{aligned}" />
+
+## Der Spulenwiderstand aus dem Verlust
+
+Die übrigen <InlineMath math="5{,}0\text{ W}" /> heizen die Spule, also **verrät der Verlust den Widerstand**:
+
+<BlockMath math="\begin{aligned}
+I^2R &= 15-10=5{,}0\text{ W}\\
+R &= \frac{5{,}0}{1{,}25^2}=3{,}2\,\Omega
+\end{aligned}" />
+
+Die Spule hat nicht <InlineMath math="9{,}6\,\Omega" />, also Versorgungsspannung geteilt durch Betriebsstrom. Beim Drehen beansprucht die Gegenspannung des Motors <InlineMath math="8{,}0\text{ V}" /> der Versorgung, sodass an der Spule nur <InlineMath math="4{,}0\text{ V}" /> bleiben.
+
+## Der blockierte Motor
+
+Das Flussdiagramm unten führt von der Hubleistung bis zum Strom im Stillstand. Folge den zwei Pfeilen in das Verlustkästchen, denn der Spulenwiderstand braucht Abgabe und Aufnahme.
 
 <Mermaid
   title={<>Vom Heben zum Spulenwiderstand</>}
@@ -15,10 +50,20 @@ Der Motor gibt <InlineMath math="mgv = 2{,}0 \times 10 \times 0{,}50 = 10" /> W 
   `}
 />
 
-Die Spule hat nicht <InlineMath math="12 \div 1{,}25 = 9{,}6\,\Omega" />, denn ein drehender Motor erzeugt eine **Gegen-EMK**, die der Versorgung entgegenwirkt. Blockiert fehlt sie, der Strom ist also <InlineMath math="12 \div 3{,}2 = 3{,}75" /> A, dreimal der Betriebsstrom, darum überhitzt ein blockierter Motor.
+Im Stillstand ist die Gegenspannung null, also **treiben die vollen <InlineMath math="12\text{ V}" /> den Strom allein durch die Spule**:
 
-# Warum die anderen Antworten falsch sind
+<BlockMath math="\begin{aligned}
+I_{\text{blockiert}} &= \frac{12}{3{,}2}=3{,}75\text{ A}
+\end{aligned}" />
 
-- <InlineMath math="1{,}25\text{ A}" /> im Stillstand nimmt die Spule mit <InlineMath math="9{,}6\,\Omega" /> an und übersieht die **Gegen-EMK**, die den Strom beim Drehen klein hielt.
+Das ist der dreifache Betriebsstrom, und deshalb überhitzt ein blockierter Motor.
+
+## Antworten ohne die Gegenspannung
+
+- <InlineMath math="1{,}25\text{ A}" /> im Stillstand nimmt die Spule mit <InlineMath math="9{,}6\,\Omega" /> an und übersieht **die Gegenspannung**, die den Strom beim Drehen klein hielt.
 - <InlineMath math="33\%" /> ist der verlorene Anteil, nicht der genutzte.
-- Ein blockierter Motor liegt weiter an <InlineMath math="12" /> V, durch seine Spule fließt also weiter Strom.
+- Kein Strom im Stillstand übersieht, dass die Spule weiter an <InlineMath math="12\text{ V}" /> liegt.
+
+# Antwort
+
+Der Motor hat einen Wirkungsgrad von **<InlineMath math="67\%" /> und nimmt im blockierten Zustand <InlineMath math="3{,}75\text{ A}" /> auf**.

@@ -1,6 +1,41 @@
-# Compare the useful power with the input, then use the waste to find the coil
+# Given
 
-The motor gives <InlineMath math="mgv = 2.0 \times 10 \times 0.50 = 10" /> W and takes <InlineMath math="12 \times 1.25 = 15" /> W, so it is <InlineMath math="67\%" /> efficient. The other <InlineMath math="5.0" /> W heats the coil: <InlineMath math="5.0 = 1.25^2 R" />, so <InlineMath math="R = 3.2\,\Omega" />.
+A small d.c. motor on a <InlineMath math="12\text{ V}" /> supply lifts a <InlineMath math="2.0\text{ kg}" /> load at a steady <InlineMath math="0.50\text{ m s}^{-1}" /> while drawing <InlineMath math="1.25\text{ A}" />. **All of its wasted power is heat in the coil resistance**. Take <InlineMath math="g=10\text{ m s}^{-2}" />. The load then jams, so the motor **stops turning while still connected**.
+
+# Asked
+
+The efficiency of the motor and the current it draws once stalled.
+
+# Solution
+
+Pedal a bicycle hard against a steep hill and your legs meet a strong push back from the pedals. If the chain jams, that push back vanishes and your legs suddenly **meet almost no opposition**. A turning motor likewise pushes back against its supply, and a jammed one does not.
+
+> A turning motor produces a back e.m.f. that opposes the supply and keeps the current small. When the motor stalls, only the coil resistance limits the current.
+
+## The efficiency
+
+Useful output is the rate of lifting the load, and input is **the electrical power drawn**:
+
+<BlockMath math="\begin{aligned}
+P_{\text{out}} &= mgv=2.0\times10\times0.50=10\text{ W}\\
+P_{\text{in}} &= VI=12\times1.25=15\text{ W}\\
+\eta &= \frac{10}{15}\times100\%=67\%
+\end{aligned}" />
+
+## The coil resistance from the waste
+
+The other <InlineMath math="5.0\text{ W}" /> heats the coil, so **the waste reveals the resistance**:
+
+<BlockMath math="\begin{aligned}
+I^2R &= 15-10=5.0\text{ W}\\
+R &= \frac{5.0}{1.25^2}=3.2\,\Omega
+\end{aligned}" />
+
+The coil is not <InlineMath math="9.6\,\Omega" />, the supply voltage divided by the working current. While turning, the motor's back e.m.f. takes up <InlineMath math="8.0\text{ V}" /> of the supply, leaving only <InlineMath math="4.0\text{ V}" /> across the coil.
+
+## The stalled motor
+
+The flowchart below runs from the lift to the stalled current. Follow the two arrows into the waste box, since the coil resistance needs both the output and the input.
 
 <Mermaid
   title={<>From the Lift to the Coil Resistance</>}
@@ -15,10 +50,20 @@ The motor gives <InlineMath math="mgv = 2.0 \times 10 \times 0.50 = 10" /> W and
   `}
 />
 
-The coil is not <InlineMath math="12 \div 1.25 = 9.6\,\Omega" />, because a turning motor makes a **back electromotive force** that opposes the supply. Stalled, there is no back e.m.f., so the current is <InlineMath math="12 \div 3.2 = 3.75" /> A, three times the working current, which is why a jammed motor overheats.
+Once stalled, the back e.m.f. is zero, so **the full <InlineMath math="12\text{ V}" /> drives current through the coil alone**:
 
-# Why the other options are wrong
+<BlockMath math="\begin{aligned}
+I_{\text{stall}} &= \frac{12}{3.2}=3.75\text{ A}
+\end{aligned}" />
 
-- <InlineMath math="1.25\text{ A}" /> when stalled takes the coil as <InlineMath math="9.6\,\Omega" />, ignoring the **back electromotive force** that held the current down while the motor turned.
+That is three times the working current, which is why a jammed motor overheats.
+
+## Answers that forget the turning motor pushes back
+
+- <InlineMath math="1.25\text{ A}" /> when stalled takes the coil as <InlineMath math="9.6\,\Omega" />, ignoring **the back electromotive force** that held the current down while the motor turned.
 - <InlineMath math="33\%" /> is the fraction wasted, not the fraction put to use.
-- A stalled motor is still connected across <InlineMath math="12" /> V, so current still flows through its coil.
+- No current when stalled forgets that the coil is still connected across <InlineMath math="12\text{ V}" />.
+
+# Answer
+
+The motor is **<InlineMath math="67\%" /> efficient and draws <InlineMath math="3.75\text{ A}" /> once stalled**.

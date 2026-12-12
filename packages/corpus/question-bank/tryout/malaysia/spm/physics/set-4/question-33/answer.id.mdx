@@ -1,6 +1,28 @@
-# Biarkan sekring membatasi masukan, hitung efisiensinya, lalu hitung lampu utuh
+# Diketahui
 
-Sekring mengizinkan paling besar <InlineMath math="240 \times 1{,}0 = 240" /> W ke primer, dan hanya <InlineMath math="80\%" /> darinya, <InlineMath math="192" /> W, sampai ke lampu. Itu adalah <InlineMath math="192 \div 36 = 5{,}3" /> lampu, jadi **lima lampu utuh**: lampu keenam butuh <InlineMath math="216 \div 0{,}80 = 270" /> W masuk, melebihi batas sekring.
+Sebuah trafo menurunkan <InlineMath math="240\text{ V}" /> menjadi <InlineMath math="12\text{ V}" /> dan **berefisiensi <InlineMath math="80\%" />**. Rangkaian primernya memiliki **sekring <InlineMath math="1{,}0\text{ A}" />**. Lampu bertanda <InlineMath math="12\text{ V}" />, <InlineMath math="36\text{ W}" /> dirangkai paralel pada sekunder.
+
+# Ditanyakan
+
+Jumlah lampu terbanyak yang bisa menyala sesuai nilai nominalnya tanpa memutus sekring, dan energi yang dibuang trafo setiap jam saat itu.
+
+# Penyelesaian
+
+Mesin kasir yang hanya boleh menerima paling banyak RM <InlineMath math="240" /> per jam, sementara seperlima setiap ringgit habis untuk biaya, menyisakan paling banyak RM <InlineMath math="192" /> untuk dibelanjakan. Di sini **sekring membatasi yang masuk**, dan efisiensi menentukan berapa banyak yang sampai ke lampu.
+
+> Sekring membatasi daya masukan, dan efisiensi adalah bagian dari masukan. Daya terbuang adalah selisih antara daya yang benar-benar diambil trafo dan daya yang dikeluarkannya.
+
+## Daya terbesar untuk lampu
+
+Sekring mengizinkan paling besar <InlineMath math="240\text{ W}" /> masuk ke primer, dan **hanya <InlineMath math="80\%" /> darinya yang keluar**:
+
+<BlockMath math="\begin{aligned}
+P_{\text{masuk, maks}} &= VI=240\times1{,}0=240\text{ W}\\
+P_{\text{keluar, maks}} &= 0{,}80\times240=192\text{ W}\\
+n &= \frac{192}{36}=5{,}3\ \Rightarrow\ 5\text{ lampu}
+\end{aligned}" />
+
+Diagram alir di bawah bergerak dari sekring sampai jumlah lampu. Ikuti sampai kotak dengan <InlineMath math="5{,}3" />, tempat jumlah itu harus dibulatkan ke bawah.
 
 <Mermaid
   title={<>Dari Sekring ke Jumlah Lampu</>}
@@ -10,16 +32,29 @@ Sekring mengizinkan paling besar <InlineMath math="240 \times 1{,}0 = 240" /> W 
       N0["Sekring: masukan paling besar 240 × 1,0 = 240 W"] --> N1["Keluaran paling besar 0,80 × 240 = 192 W"]
       N1 --> N2["192 ÷ 36 = 5,3: lima lampu"]
       N2 --> N3["Lima lampu: 180 W pada 12 V"]
-      N3 --> N4["Arus sekunder 180 ÷ 12 = 15 A"]
   `}
 />
 
-Lima lampu mengambil <InlineMath math="180" /> W pada <InlineMath math="12" /> V, jadi sekunder memberi <InlineMath math="180 \div 12 = 15" /> A sementara primer hanya dialiri <InlineMath math="180 \div 0{,}80 \div 240 = 0{,}94" /> A.
+Hanya **lampu utuh** yang bisa menyala sesuai nilai nominalnya, jadi jumlahnya lima. Lampu keenam butuh keluaran <InlineMath math="216\text{ W}" /> dan masukan <InlineMath math="270\text{ W}" />, melebihi batas sekring.
 
-**Energi terbuang**: lima lampu mengambil <InlineMath math="180" /> W, jadi primer mengambil <InlineMath math="180 \div 0{,}80 = 225" /> W dan <InlineMath math="45" /> W hilang. Dalam sejam itu <InlineMath math="45 \times 3600 = 1{,}62 \times 10^5" /> J. Kerugian adalah bagian dari yang **benar-benar** diambil trafo, bukan batas maksimum sekring.
+## Energi terbuang dengan lima lampu
 
-# Kenapa pilihan lain salah
+Lima lampu mengambil <InlineMath math="180\text{ W}" />, jadi trafo mengambil kurang dari batas sekring, dan **kerugian dihitung dari masukan nyata ini**:
+
+<BlockMath math="\begin{aligned}
+P_{\text{masuk}} &= \frac{180}{0{,}80}=225\text{ W}\\
+P_{\text{hilang}} &= 225-180=45\text{ W}\\
+E &= 45\times3600=1{,}62\times10^5\text{ J}=162\text{ kJ}
+\end{aligned}" />
+
+Primer saat itu dialiri <InlineMath math="0{,}94\text{ A}" />, aman di bawah batas sekring.
+
+## Jawaban yang mengambil bagian yang keliru
 
 - Enam lampu menganggap trafo ideal, padahal hanya <InlineMath math="80\%" /> masukan yang sampai ke sekunder, jadi lampu keenam **memutus sekring**.
-- <InlineMath math="173\text{ kJ}" /> mengambil <InlineMath math="20\%" /> dari seluruh <InlineMath math="240" /> W yang diizinkan sekring, padahal lima lampu menarik lebih sedikit.
+- <InlineMath math="173\text{ kJ}" /> mengambil <InlineMath math="20\%" /> dari seluruh <InlineMath math="240\text{ W}" /> yang diizinkan sekring, padahal lima lampu menarik lebih sedikit.
 - <InlineMath math="130\text{ kJ}" /> mengambil <InlineMath math="20\%" /> dari keluaran, padahal efisiensi adalah bagian dari masukan.
+
+# Jawaban
+
+Paling banyak **<InlineMath math="5" /> lampu bisa menyala sesuai nilai nominalnya, dan trafo saat itu membuang sekitar <InlineMath math="162\text{ kJ}" /> setiap jam**.
