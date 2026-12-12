@@ -5,6 +5,18 @@ const lesson: LessonModule = {
   domain: "chemistry",
   key: "lesson.chemistry.chemical-bond",
   kind: "lesson",
+  retired: [
+    {
+      routeSlugs: {
+        en: "types-of-chemical-bonds",
+        id: "jenis-ikatan-kimia",
+        de: "bindungsarten",
+        ms: "jenis-ikatan-kimia",
+      },
+      slug: "bond-types",
+      successor: "ionic",
+    },
+  ],
   routeSlugs: {
     en: "chemical-bond",
     id: "ikatan-kimia",

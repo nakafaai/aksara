@@ -5,6 +5,18 @@ const lesson: LessonModule = {
   domain: "physics",
   key: "lesson.physics.electronics",
   kind: "lesson",
+  retired: [
+    {
+      routeSlugs: {
+        en: "electrons-diodes-and-transistors",
+        id: "elektron-dioda-dan-transistor",
+        de: "elektronen-dioden-und-transistoren",
+        ms: "elektron-diod-dan-transistor",
+      },
+      slug: "diode-transistor",
+      successor: "electron",
+    },
+  ],
   routeSlugs: {
     en: "electronics",
     id: "elektronika",

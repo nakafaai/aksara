@@ -5,6 +5,18 @@ const lesson: LessonModule = {
   domain: "physics",
   key: "lesson.physics.light-optics",
   kind: "lesson",
+  retired: [
+    {
+      routeSlugs: {
+        en: "refraction-total-internal-reflection-and-lenses",
+        id: "pembiasan-pemantulan-total-dan-lensa",
+        de: "brechung-totalreflexion-und-linsen",
+        ms: "pembiasan-pantulan-dalam-penuh-dan-kanta",
+      },
+      slug: "refraction-lens",
+      successor: "refraction",
+    },
+  ],
   routeSlugs: {
     en: "light-and-optics",
     id: "cahaya-dan-optika",
