@@ -1,0 +1,164 @@
+export const metadata = {
+  title: "Menstrual Cycle and Reproductive Health",
+  description:
+    "Follow four hormones through the menstrual cycle, calculate the ovulation day and the fertile window, and recognise common reproductive health problems.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-20",
+  subject: "Sexual Reproduction, Development and Growth in Humans and Animals",
+};
+
+## Menstrual Cycle Hormones
+
+About once a month, a woman's body prepares one oocyte and builds a thick, soft uterus lining for an embryo. If no embryo arrives, the lining breaks down as blood and the cycle starts again.
+
+This **menstrual cycle** averages <InlineMath math="28" /> days, usually ranging from <InlineMath math="21" /> to <InlineMath math="32" /> days, with the first day of the period counting as day one.
+
+> Progesterone from the corpus luteum holds the endometrium in place, so the lining lasts only as long as progesterone stays high.
+
+Four hormones run every step. Two come from the pituitary gland and two from the ovary itself:
+
+| Hormone | Released by | What it does |
+| :--- | :--- | :--- |
+| FSH | Pituitary gland | Makes follicles grow |
+| Oestrogen | The growing follicle | Repairs and thickens the endometrium, and at high levels sets off the LH surge |
+| LH | Pituitary gland | Its surge bursts the follicle and turns the empty follicle into a corpus luteum |
+| Progesterone | Corpus luteum | Keeps the endometrium thick, and with oestrogen holds back FSH and LH |
+
+## Five Events in One Cycle
+
+Move the day in this model and watch three things at once: the follicle in the ovary, the endometrium in the uterus, and the levels of the four hormones underneath.
+
+<MenstrualCycleLab
+  title={<>Hormones, Follicle and Lining Day by Day</>}
+  description={
+    <>
+      Move the day and follow the ovary, the endometrium and the four hormones
+      together. Change the cycle length, then pick pregnancy or miscarriage.
+    </>
+  }
+  length={{ min: 21, max: 32, value: 28 }}
+  luteal={14}
+  outcomes={["cycle", "pregnancy", "miscarriage"]}
+  labels={{
+    length: "Cycle length in days",
+    day: <>Day of the cycle</>,
+    phase: <>What happens today</>,
+    ovulation: <>Ovulation day</>,
+    outcome: "Outcome",
+    outcomes: {
+      cycle: "Not pregnant",
+      pregnancy: "Pregnant",
+      miscarriage: "Miscarriage",
+    },
+    phases: {
+      menstruation: "Period",
+      follicle: "Follicle growing",
+      ovulation: "Ovulation",
+      luteal: "Corpus luteum at work",
+      pregnancy: "Pregnancy continues",
+      miscarriage: "Lining breaks down",
+    },
+    hormones: {
+      fsh: "FSH",
+      lh: "LH",
+      oestrogen: "Oestrogen",
+      progesterone: "Progesterone",
+      hcg: "HCG",
+    },
+    parts: {
+      ovary: "Ovary",
+      follicle: "Follicle",
+      oocyte: "Secondary oocyte",
+      corpusLuteum: "Corpus luteum",
+      endometrium: "Endometrium",
+      artery: "Spiral artery",
+    },
+    view: "An ovary and the uterus wall above the curves of four hormones",
+  }}
+/>
+
+In a <InlineMath math="28" />-day cycle, five events happen in this order:
+
+1. **Menstruation**, about days <InlineMath math="1" /> to <InlineMath math="5" />: progesterone and oestrogen are low, so the endometrium comes away. FSH starts to rise.
+2. **Follicle development**: FSH makes a follicle grow, and that follicle releases more and more oestrogen.
+3. **Thickening of the endometrium**: oestrogen repairs the endometrium and builds it up again.
+4. **Ovulation**, around day <InlineMath math="14" />: high oestrogen sets off the LH surge, and the Graafian follicle bursts and releases the secondary oocyte.
+5. **Corpus luteum formation**: LH turns the empty follicle into a corpus luteum, which releases progesterone so the endometrium stays thick and full of blood vessels.
+
+If there's no fertilisation, the corpus luteum breaks down after <InlineMath math="10" /> to <InlineMath math="12" /> days. Progesterone drops, **the endometrium comes away**, and FSH is free to rise again for the next cycle.
+
+## Finding the Ovulation Day
+
+Cycles longer or shorter than <InlineMath math="28" /> days move ovulation too. Two calculations handle this: one finds **the ovulation day from the cycle length**, and the other finds every day on which fertilisation could happen.
+
+### The Ovulation Formula
+
+Plenty of cycles aren't <InlineMath math="28" /> days long. Change the cycle length in the model and watch which part stretches: the time from ovulation to the next period stays near two weeks because of the corpus luteum's lifespan.
+
+What stretches or shrinks is the time before ovulation, so **count ovulation back from the end of the cycle**:
+
+<BlockMath math="\text{ovulation day} = \text{cycle length} - 14" />
+
+For example, in a <InlineMath math="31" />-day cycle:
+
+<BlockMath math="\text{ovulation day} = 31 - 14 = 17" />
+
+Check: after day <InlineMath math="17" /> come days <InlineMath math="18" /> to <InlineMath math="31" />, which is <InlineMath math="31 - 17 = 14" /> days before the next period. So ovulation isn't always on day <InlineMath math="14" />. That's only true for a <InlineMath math="28" />-day cycle. Even the <InlineMath math="14" /> is an estimate: in one study of more than <InlineMath math="600{,}000" /> real cycles, the average time after ovulation was <InlineMath math="12.4" /> days.
+
+### The Fertile Window
+
+Try this one before you read the working. A woman's cycle length varies between <InlineMath math="25" /> and <InlineMath math="31" /> days. Sperm can live in the Fallopian tube for up to <InlineMath math="5" /> days, and the oocyte for about <InlineMath math="1" /> day after ovulation. On which days could fertilisation happen?
+
+Start with the earliest and the latest ovulation. Then take the sperm's lifespan away from the earliest day, and add the oocyte's lifespan to the latest day:
+
+<MathContainer>
+<BlockMath math="\text{earliest ovulation} = 25 - 14 = 11, \quad \text{latest} = 31 - 14 = 17" />
+<BlockMath math="\text{first day} = 11 - 5 = 6, \quad \text{last day} = 17 + 1 = 18" />
+</MathContainer>
+
+So fertilisation could happen **from day <InlineMath math="6" /> to day <InlineMath math="18" />**:
+
+<BlockMath math="18 - 6 + 1 = 13\text{ days}" />
+
+Check: sperm arriving on day <InlineMath math="6" /> are still alive on day <InlineMath math="11" />, and an oocyte released on day <InlineMath math="17" /> is still alive on day <InlineMath math="18" />. For an irregular cycle, a calendar count covers almost half the cycle, so it's only a rough guess.
+
+## When an Embryo Arrives
+
+Now pick **Pregnant** in the model. About a week after fertilisation, the embryo settles into the endometrium, and its outer layer starts releasing **HCG** (human chorionic gonadotrophin). HCG tells the corpus luteum to stay alive, grow and keep releasing progesterone and oestrogen, so the endometrium stays, no period comes, and no new follicle matures.
+
+A home pregnancy test detects HCG in urine a few days after implantation. Between weeks <InlineMath math="12" /> and <InlineMath math="17" /> of pregnancy, the placenta takes over making those hormones.
+
+Now pick **Miscarriage**. The endometrium only lasts while progesterone stays high. So if progesterone drops early in pregnancy, for example because the corpus luteum breaks down before the placenta is ready, the endometrium breaks down and the embryo is lost with it. A pregnancy lost on its own before week <InlineMath math="20" /> is called a **miscarriage**.
+
+## Reproductive Health Problems
+
+Reproductive hormones and organs don't always work smoothly. Some problems come every month, some come with age, and **some stop a couple from having a baby**.
+
+### Hormonal Symptoms
+
+Many women feel unwell for a few days before their period. **Premenstrual syndrome** (PMS) is a group of physical and emotional symptoms that start one to two weeks before a period, such as bloating, sore breasts, irritability and mood swings. They go away within a few days after the period starts, as hormone levels begin rising again.
+
+Between the mid-forties and mid-fifties, the ovaries stop responding to FSH and LH, so periods become rare and stop. This is **menopause**, confirmed after a full year without a period.
+
+Oestrogen and progesterone drop sharply, and that lack of oestrogen causes **menopausal syndrome**, including sudden hot flushes and trouble sleeping.
+
+Men don't go through a sudden change like that. Their testosterone peaks at about age <InlineMath math="30" /> and then falls slowly, by about <InlineMath math="1\%" /> a year. This gradual change is called **andropause**.
+
+### Infertility
+
+Another problem is **infertility**: a couple can't have a baby even after trying for at least a year. The cause can be in the man, the woman or both. Each cause blocks one step on the way from making gametes to implantation:
+
+| Step that's blocked | Cause in the man | Cause in the woman |
+| :--- | :--- | :--- |
+| Making gametes | The testes make no sperm, or too few or abnormal sperm | The ovaries don't release a secondary oocyte |
+| Gametes meeting | A blocked sperm duct, or impotence | A blocked Fallopian tube |
+| Hormone control | Hormone imbalance | Hormone imbalance |
+| Implantation | None | An abnormal uterus, or a growth in the uterus |
+
+**Impotence**, also called erectile dysfunction, is when a man can't get or keep an erection firm enough for sex. Erection depends on blood filling spongy tissue, so anything damaging blood vessels or nerves can cause it.
+
+Causes include diabetes, cardiovascular disease, high blood pressure, nerve damage, low testosterone, some medicines, smoking, heavy alcohol use, drugs, anxiety, stress and depression.
+
+Some books use the word impotency for this whole topic. Strictly, impotence is only one cause of infertility. An impotent man may still make healthy sperm, but the sperm don't reach the oocyte.
+
+Treatment for infertility depends on its cause: hormone treatment, surgery to open a blocked tube or duct, or **in vitro fertilisation** (IVF). In IVF, the ovum and sperm are joined in a lab dish. The embryo that forms is then placed in the uterus to implant, just as a blastocyst does in [foetal development](/en/subjects/biology/reproduction-and-growth/foetal-development).
