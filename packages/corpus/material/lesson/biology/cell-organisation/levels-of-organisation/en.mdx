@@ -1,0 +1,137 @@
+export const metadata = {
+  title: "Specialised Cells and Levels of Organisation",
+  description:
+    "Follow life inside a single cell, build tissues, organs and systems from cells, match specialised cells to their jobs, and see why surface area keeps cells small.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Cell Biology and Cell Organisation",
+};
+
+## Life in a Single Cell
+
+Imagine a tiny one-room cabin that works as kitchen, workshop, and nursery all at once. A **unicellular organism** lives like that. Although it consists of just one cell, that single cell moves, feeds, respires, responds to stimuli, and reproduces on its own.
+
+From one cell you'll build up to whole bodies, match cells to their jobs and see why cells stay small. What sits inside each cell is covered in [cell structure and organelles](/en/subjects/biology/cell-and-organisation/cell-structure-and-organelles).
+
+### One Cell Does It All
+
+Watch *Amoeba* run its life processes with parts of one cell. Food is digested in a **food vacuole**, oxygen diffuses in and carbon dioxide diffuses out across the cell membrane, and a **contractile vacuole** pumps out the extra water that keeps flooding in. What a human does with whole organs, the amoeba does inside one cell.
+
+### Doubling by Division
+
+*Amoeba* crawls and traps food using flowing false feet, while many simple single-celled microbes reproduce by splitting cleanly down the middle into **two identical daughter cells**. Because every new cell can split again, the population doubles each generation:
+
+<BlockMath math="N = 2^n" />
+
+Here <InlineMath math="n" /> counts the generations of division starting from one parent cell. Drag the generation slider below and watch how slowly the count starts before shooting upward.
+
+<MathVisual
+  title={<>Cell Count Doubling Across Generations</>}
+  description={
+    <>
+      One cell splitting into two each generation follows{" "}
+      <InlineMath math="N = 2^n" /> across <InlineMath math="10" /> generations.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10.5 }, y: { min: 0, max: 1100 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "n", min: 0, max: 10, value: 6, step: 1, label: "n" },
+    ],
+    objects: [
+      { id: "cells-curve", kind: "function", appearance: "primary", formula: "2^x", domain: { min: 0, max: 10 } },
+      { id: "current-gen", kind: "marker", x: "n", y: "2^n", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "total-cells", formula: "2^n" },
+      { key: "next-gen", formula: "2^(n + 1)" },
+    ],
+  }}
+  labels={{
+    n: <>Generations <InlineMath math="n" /></>,
+    "total-cells": <>Cells <InlineMath math="2^n" /></>,
+    "next-gen": <>Next split <InlineMath math="2^{n+1}" /></>,
+  }}
+/>
+
+Look at how steep the curve turns near the right edge. After six generations there are <InlineMath math="2^6 = 64" /> cells, yet only four more splits carry the count to <InlineMath math="2^{10} = 1{,}024" />. That explosive doubling explains why a tiny microbe speck spoils warm food so rapidly.
+
+## Levels of Organisation
+
+In a **multicellular organism**, cells do not work as identical loners. Just as bricks build a wall, walls form a room, and rooms make a house, living bodies stack into clear levels: **cell, tissue, organ, system, and organism**. Keep that order tight: organs are built from tissues, never the reverse.
+
+Follow each column of the table from top to bottom to watch one body build up level by level.
+
+| Level | Human example | Plant example |
+| :--- | :--- | :--- |
+| Cell | Cardiac muscle cell | Root hair cell |
+| Tissue | Cardiac muscle tissue | Root epidermis |
+| Organ | Heart | Root |
+| Organ system | Circulatory system | Root system |
+| Organism | Human | Hibiscus plant |
+
+Each level is made of many units of the level above it. The heart, for example, joins muscle tissue, nerve tissue and connective tissue, which is why an organ is defined as **several tissues** working together on one job.
+
+> Cells specialise, similar cells form tissues, tissues join into organs and organs work as systems, so a body runs on layers of teamwork.
+
+## Specialised Cells
+
+Every specialised cell also shapes itself to match its task. A **red blood cell** flattens into a biconcave disc with no nucleus so it packs more oxygen. A **root hair cell** stretches long and thin in dark soil, carrying no chloroplasts, so more membrane touches soil water and mineral ions.
+
+The table lines up more of these cells, each with the **feature** that fits its job.
+
+| Cell | Special feature | How it helps |
+| :--- | :--- | :--- |
+| Ciliated cell | Hair-like cilia on its surface | Sweeps mucus out of the airways |
+| Palisade mesophyll cell | Many chloroplasts | Absorbs light for photosynthesis |
+| Neurone | Long thin fibre | Carries impulses over long distances |
+| Sperm cell | Tail and many mitochondria | Swims to the egg |
+| Egg cell | Large food store in its cytoplasm | Feeds the early embryo |
+
+Read each row as a pair: the feature explains the job. A palisade cell crowded with chloroplasts sits just under the upper surface of the leaf where light is strongest, while a neurone can stretch up to a metre to carry a signal without a break.
+
+## Surface Area and Volume
+
+Why does being small or thin help a cell absorb materials faster? Compare a small sugar cube with a giant block: the small cube has far more outer skin for each bit of inside volume. For a cube-shaped cell of side <InlineMath math="L" />, that **surface area to volume ratio** simplifies cleanly:
+
+<BlockMath math="\frac{\text{SA}}{\text{V}} = \frac{6L^2}{L^3} = \frac{6}{L}" />
+
+Slide the cell side length <InlineMath math="L" /> below and watch how rapidly the ratio falls as the cube grows.
+
+<MathVisual
+  title={<>The Surface Area to Volume Ratio</>}
+  description={
+    <>
+      The curve <InlineMath math="6/L" /> for a cube-shaped cell of side{" "}
+      <InlineMath math="L" /> in micrometres. A small cell has more surface for
+      each unit of volume.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10.5 }, y: { min: 0, max: 6.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "l", min: 1, max: 10, value: 2, step: 0.5, label: "l" },
+    ],
+    objects: [
+      { id: "ratio", kind: "function", appearance: "primary", formula: "6/x", domain: { min: 0.95, max: 10 } },
+      { id: "now", kind: "marker", x: "l", y: "6/l", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "area", formula: "6l^2" },
+      { key: "volume", formula: "l^3" },
+      { key: "value", formula: "6/l" },
+    ],
+  }}
+  labels={{
+    l: <>Cell side <InlineMath math="L" /> (<InlineMath math="\mu\text{m}" />)</>,
+    area: <>Surface area (<InlineMath math="\mu\text{m}^2" />)</>,
+    volume: <>Volume (<InlineMath math="\mu\text{m}^3" />)</>,
+    value: <>Area to volume ratio</>,
+  }}
+/>
+
+At <InlineMath math="L = 2\ \mu\text{m}" />, the ratio is <InlineMath math="3" />, whereas at <InlineMath math="L = 10\ \mu\text{m}" /> it drops fivefold to <InlineMath math="0.6" />. Because diffusion slows down when the ratio shrinks, cells stay tiny or grow long, thin extensions like root hairs to keep exchange fast.

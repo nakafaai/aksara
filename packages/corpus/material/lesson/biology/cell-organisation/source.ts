@@ -11,23 +11,23 @@ const lesson: LessonModule = {
     de: "zelle-und-organisation",
     ms: "sel-dan-organisasi",
   },
-  sections: ["cell-structure"],
+  sections: ["cell-structure", "microscopy", "levels-of-organisation"],
   slug: "cell-organisation",
   translations: {
     en: {
-      description: "Identify organelles and specialised cells.",
+      description: "Cell structure, microscopy and levels of organisation.",
       title: "Cells and Organisation",
     },
     id: {
-      description: "Kenali organel dan sel khusus.",
+      description: "Struktur sel, mikroskop, dan tingkat organisasi.",
       title: "Sel dan Organisasi Kehidupan",
     },
     de: {
-      description: "Erkenne Organellen und spezialisierte Zellen.",
+      description: "Zellaufbau, Mikroskopie und Organisationsebenen.",
       title: "Zelle und Organisation",
     },
     ms: {
-      description: "Kenal pasti organel dan sel khusus.",
+      description: "Struktur sel, mikroskop dan aras organisasi.",
       title: "Sel dan Organisasi Sel",
     },
   },
