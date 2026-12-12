@@ -1,0 +1,169 @@
+export const metadata = {
+  title: "Magnetic Fields and Force on Currents",
+  description:
+    "Map the magnetic field around a wire and a solenoid, then use F equals BIL and Fleming's left-hand rule to float a wire and spin a motor.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Electromagnetism",
+};
+
+## Magnets and Field Lines
+
+A **magnetic field** is the region around a magnet or a current where a magnetic force acts. Every electric current makes one, and a current placed in another field feels a force. For a straight wire at right angles to a field, that force is:
+
+<BlockMath math="F = BIL" />
+
+Here <InlineMath math="B" /> is the field strength in teslas, <InlineMath math="I" /> the current in amperes and <InlineMath math="L" /> the length of wire inside the field in metres. The graph and the floating-wire lab further down show this force growing with current until it lifts a wire.
+
+Field lines leave a north pole and enter a south pole, and they never cross. **Like poles repel and unlike poles attract**, and where the lines crowd together the field is strongest. Iron filings sprinkled round a bar magnet trace exactly this pattern.
+
+## Field Around a Straight Wire
+
+Hans Christian Ørsted noticed in 1820 that a compass needle swings when current flows in a nearby wire. The field lines form **circles around the wire**. Grip the wire with your right hand, thumb along the current, and your curled fingers show the field direction.
+
+The field weakens as you move away from the wire and grows with the current:
+
+<BlockMath math="B = \frac{\mu_0 I}{2\pi r}" />
+
+Here <InlineMath math="r" /> is the distance from the wire, and <InlineMath math="\mu_0" /> is the permeability of free space, <InlineMath math="4\pi \times 10^{-7}\text{ T m/A}" />. How quickly does the field fade as you step back from the wire? Change the current and the distance, and read the field in microteslas.
+
+<MathVisual
+  title={<>Magnetic Field around a Long Straight Wire</>}
+  description={
+    <>
+      <InlineMath math="B = \mu_0 I / (2\pi r)" /> in microteslas for a distance{" "}
+      <InlineMath math="r" /> in centimetres. A current of{" "}
+      <InlineMath math="5\text{ A}" /> gives <InlineMath math="50\ \mu\text{T}" />{" "}
+      at <InlineMath math="2\text{ cm}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10 }, y: { min: 0, max: 200 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "i", min: 1, max: 10, value: 5, step: 0.5, label: "i" },
+      { name: "d", min: 1, max: 10, value: 2, step: 0.5, label: "d" },
+    ],
+    objects: [
+      { id: "field", kind: "function", appearance: "primary", formula: "20*i/x", domain: { min: 1, max: 10 } },
+      { id: "now", kind: "marker", x: "d", y: "20*i/d", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "tesla", formula: "20*i/d" },
+    ],
+  }}
+  labels={{
+    i: <>Current <InlineMath math="I" /> in <InlineMath math="\text{A}" /></>,
+    d: <>Distance <InlineMath math="r" /> in <InlineMath math="\text{cm}" /></>,
+    tesla: <>Field <InlineMath math="B" /> in <InlineMath math="\mu\text{T}" /></>,
+  }}
+/>
+
+Doubling the distance **halves the field**, because <InlineMath math="B" /> falls as <InlineMath math="1/r" />. Check the default point by hand, with <InlineMath math="I = 5.0\text{ A}" /> and <InlineMath math="r = 0.020\text{ m}" />:
+
+<BlockMath math="B = \frac{(4\pi \times 10^{-7})(5.0)}{2\pi (0.020)} = 5.0 \times 10^{-5}\text{ T}" />
+
+That's <InlineMath math="50\ \mu\text{T}" />, about the same as Earth's own magnetic field, which is why a compass near a live cable can point the wrong way.
+
+## Coils and Electromagnets
+
+Bend the wire into a circle and every part of the loop adds its field at the centre, so a loop concentrates the field. Wind many loops into a long coil, a **solenoid**, and the field inside becomes strong and uniform, with a north pole at one end like a bar magnet.
+
+Inside a long solenoid with <InlineMath math="N" /> turns over a length <InlineMath math="L" />, the field depends only on the **turns per metre and the current**:
+
+<BlockMath math="B = \frac{\mu_0 N I}{L}" />
+
+Take <InlineMath math="500" /> turns on a <InlineMath math="0.25\text{ m}" /> tube carrying <InlineMath math="2.0\text{ A}" />:
+
+<BlockMath math="B = \frac{(4\pi \times 10^{-7})(500)(2.0)}{0.25} = 5.0 \times 10^{-3}\text{ T}" />
+
+That's a hundred times the field of the single wire. Slide a soft iron core inside and the field grows far stronger again. Switch the current off and the soft iron loses its magnetism, which is what lets an **electromagnet** in a scrapyard crane drop its load.
+
+## Force on a Wire in a Field
+
+A current is a stream of moving charges, and a charge <InlineMath math="q" /> moving at speed <InlineMath math="v" /> across a field feels a force <InlineMath math="F = qvB" />. Add up that force on every charge in a length of wire and you get <InlineMath math="F = BIL" />.
+
+Picture the wire's own circular field meeting the magnet's straight field. On one side they add and on the other they cancel, making a **catapult field** that pushes the wire toward the weaker side. Find the direction with **Fleming's left-hand rule**: first finger along the field, second finger along the current, thumb along the force.
+
+Raise the field strength or the current and watch the force on a <InlineMath math="0.050\text{ m}" /> wire.
+
+<MathVisual
+  title={<>Force on a Current-Carrying Wire against Current</>}
+  description={
+    <>
+      <InlineMath math="F = BIL" /> for wire length{" "}
+      <InlineMath math="L = 0.050\text{ m}" />. At{" "}
+      <InlineMath math="B = 0.20\text{ T}" /> and{" "}
+      <InlineMath math="I = 3.0\text{ A}" />, the force is{" "}
+      <InlineMath math="0.030\text{ N}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 6 }, y: { min: 0, max: 0.15 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "b", min: 0.05, max: 0.5, value: 0.2, step: 0.01, label: "b" },
+      { name: "c", min: 0, max: 6, value: 3, step: 0.1, label: "c" },
+    ],
+    objects: [
+      { id: "force", kind: "function", appearance: "primary", formula: "b*x*0.05", domain: { min: 0, max: 6 } },
+      { id: "now", kind: "marker", x: "c", y: "b*c*0.05", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "newton", formula: "b*c*0.05" },
+    ],
+  }}
+  labels={{
+    b: <>Field strength <InlineMath math="B" /> in <InlineMath math="\text{T}" /></>,
+    c: <>Current <InlineMath math="I" /> in <InlineMath math="\text{A}" /></>,
+    newton: <>Force <InlineMath math="F" /> in <InlineMath math="\text{N}" /></>,
+  }}
+/>
+
+The force is a straight line through the origin, so doubling either <InlineMath math="B" /> or <InlineMath math="I" /> **doubles the push** on the wire.
+
+### Floating a Wire
+
+Can that push hold a wire up against gravity? The wire floats when the **upward magnetic force equals its weight**:
+
+<BlockMath math="BIL = mg \quad \Longrightarrow \quad I = \frac{mg}{BL}" />
+
+Take a <InlineMath math="6.0\text{ g}" /> wire with <InlineMath math="20\text{ cm}" /> inside a <InlineMath math="0.15\text{ T}" /> field pointing north, with <InlineMath math="g = 10\text{ N/kg}" />. Raise the eastward current in the lab and find where it floats.
+
+<CurrentBalanceLab
+  title={<>Floating a Wire in a Magnetic Field</>}
+  description={
+    <>
+      A <InlineMath math="6.0\text{ g}" /> wire runs east-west with{" "}
+      <InlineMath math="20\text{ cm}" /> inside a{" "}
+      <InlineMath math="0.15\text{ T}" /> field pointing north.
+    </>
+  }
+  labels={{
+    current: <>Current toward the east</>,
+    currentName: "Current toward the east",
+    force: <>Magnetic force</>,
+    needed: <>Current to float the wire</>,
+    viewLabel: "A wire floating in a magnetic field",
+    weight: <>Weight of the wire</>,
+  }}
+  field={0.15}
+  length={20}
+  mass={6}
+/>
+
+Convert to kilograms and metres first: <InlineMath math="0.0060\text{ kg}" /> and <InlineMath math="0.20\text{ m}" />. The current needed is
+
+<BlockMath math="I = \frac{0.0060 \times 10}{0.15 \times 0.20} = 2.0\text{ A}" />
+
+At <InlineMath math="2.0\text{ A}" /> the magnetic force is <InlineMath math="0.060\text{ N}" />, exactly the wire's weight. Forgetting to convert grams is the usual slip, and it gives a current a thousand times too big.
+
+> With the field pointing north, current flowing east lifts the wire straight up until the magnetic force balances its weight.
+
+### Turning a Motor Coil
+
+In a **direct current motor**, the two long sides of a coil carry current in opposite directions, so the field pushes one side up and the other down and the coil turns. A **commutator** reverses the current every half turn, so the push keeps the coil spinning the same way.
+
+The motor turns faster with a larger current, a stronger magnet or more turns on the coil, because each of these increases the force on every side of the coil.

@@ -68,7 +68,7 @@ export const merdekaClass12PhysicsTopicNodes = [
             ...merdekaLearningOutcomes,
           },
           {
-            code: "Bab 3 Kemagnetan, B, C, E, F dan G",
+            code: "Bab 3 Kemagnetan, A sampai G",
             ...physicsBookXII,
           },
         ],

@@ -1,0 +1,169 @@
+export const metadata = {
+  title: "Medan Magnet dan Daya pada Arus",
+  description:
+    "Petakan medan magnet di sekeliling dawai dan solenoid, kemudian guna F sama dengan BIL dan petua tangan kiri Fleming untuk mengapungkan dawai dan memutar motor.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Keelektromagnetan",
+};
+
+## Magnet dan Garis Medan
+
+**Medan magnet** ialah kawasan di sekeliling magnet atau arus elektrik tempat daya magnet bertindak. Setiap arus elektrik menghasilkan medan magnet, dan arus yang berada dalam medan lain akan mengalami daya. Bagi dawai lurus yang berserenjang dengan medan, magnitud daya itu ialah:
+
+<BlockMath math="F = BIL" />
+
+Di sini <InlineMath math="B" /> ialah kekuatan medan dalam tesla, <InlineMath math="I" /> arus dalam ampere, dan <InlineMath math="L" /> panjang dawai di dalam medan dalam meter. Graf dan makmal dawai terapung nanti menunjukkan daya ini bertambah dengan arus sehingga mampu mengangkat dawai.
+
+Garis medan keluar dari kutub utara dan masuk ke kutub selatan, dan tidak pernah bersilang. **Kutub sama menolak manakala kutub berlainan menarik**, dan di tempat garis medan rapat, medan paling kuat. Serbuk besi yang ditabur di sekeliling magnet bar melukis corak yang tepat sama.
+
+## Medan Sekeliling Dawai Lurus
+
+Hans Christian Ørsted mendapati pada tahun 1820 bahawa jarum kompas terpesong apabila arus mengalir dalam dawai berdekatan. Garis medan membentuk **bulatan di sekeliling dawai**. Genggam dawai dengan tangan kanan, ibu jari mengikut arah arus, dan jari yang melengkung menunjukkan arah medan.
+
+Medan semakin lemah apabila kamu menjauhi dawai dan semakin kuat apabila arus bertambah:
+
+<BlockMath math="B = \frac{\mu_0 I}{2\pi r}" />
+
+Di sini <InlineMath math="r" /> ialah jarak dari dawai, dan <InlineMath math="\mu_0" /> ialah ketelapan ruang bebas, <InlineMath math="4\pi \times 10^{-7}\text{ T m/A}" />. Secepat mana medan melemah apabila kamu menjauhi dawai? Ubah arus dan jarak, kemudian baca medan dalam mikrotesla.
+
+<MathVisual
+  title={<>Medan Magnet di Sekeliling Dawai Lurus yang Panjang</>}
+  description={
+    <>
+      <InlineMath math="B = \mu_0 I / (2\pi r)" /> dalam mikrotesla bagi jarak{" "}
+      <InlineMath math="r" /> dalam sentimeter. Arus{" "}
+      <InlineMath math="5\text{ A}" /> menghasilkan{" "}
+      <InlineMath math="50\ \mu\text{T}" /> pada <InlineMath math="2\text{ cm}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10 }, y: { min: 0, max: 200 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "i", min: 1, max: 10, value: 5, step: 0.5, label: "i" },
+      { name: "d", min: 1, max: 10, value: 2, step: 0.5, label: "d" },
+    ],
+    objects: [
+      { id: "field", kind: "function", appearance: "primary", formula: "20*i/x", domain: { min: 1, max: 10 } },
+      { id: "now", kind: "marker", x: "d", y: "20*i/d", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "tesla", formula: "20*i/d" },
+    ],
+  }}
+  labels={{
+    i: <>Arus <InlineMath math="I" /> dalam <InlineMath math="\text{A}" /></>,
+    d: <>Jarak <InlineMath math="r" /> dalam <InlineMath math="\text{cm}" /></>,
+    tesla: <>Medan <InlineMath math="B" /> dalam <InlineMath math="\mu\text{T}" /></>,
+  }}
+/>
+
+Jarak dua kali ganda **menjadikan medan separuh**, kerana <InlineMath math="B" /> berkurang mengikut <InlineMath math="1/r" />. Semak titik awal dengan tangan, menggunakan <InlineMath math="I = 5.0\text{ A}" /> dan <InlineMath math="r = 0.020\text{ m}" />:
+
+<BlockMath math="B = \frac{(4\pi \times 10^{-7})(5.0)}{2\pi (0.020)} = 5.0 \times 10^{-5}\text{ T}" />
+
+Nilai itu ialah <InlineMath math="50\ \mu\text{T}" />, lebih kurang sama dengan medan magnet Bumi sendiri, sebab itulah kompas berhampiran kabel yang membawa arus boleh menunjuk ke arah yang salah.
+
+## Gegelung dan Elektromagnet
+
+Bengkokkan dawai menjadi bulatan, dan setiap bahagian gelung menambah medannya di pusat, jadi satu gelung menumpukan medan. Lilit banyak gelung menjadi gegelung panjang, iaitu **solenoid**, dan medan di dalamnya menjadi kuat dan seragam, dengan kutub utara pada satu hujung seperti magnet bar.
+
+Di dalam solenoid panjang dengan <InlineMath math="N" /> lilitan sepanjang <InlineMath math="L" />, medan hanya bergantung pada **bilangan lilitan per meter dan arus**:
+
+<BlockMath math="B = \frac{\mu_0 N I}{L}" />
+
+Ambil <InlineMath math="500" /> lilitan pada tiub <InlineMath math="0.25\text{ m}" /> yang membawa <InlineMath math="2.0\text{ A}" />:
+
+<BlockMath math="B = \frac{(4\pi \times 10^{-7})(500)(2.0)}{0.25} = 5.0 \times 10^{-3}\text{ T}" />
+
+Nilai itu seratus kali medan dawai tunggal tadi. Masukkan teras besi lembut ke dalamnya, dan medan menjadi jauh lebih kuat lagi. Matikan arus, dan besi lembut hilang kemagnetannya. Dengan cara itulah **elektromagnet** pada kren di tempat besi buruk melepaskan muatannya.
+
+## Daya pada Dawai dalam Medan
+
+Arus ialah aliran cas yang bergerak, dan cas <InlineMath math="q" /> yang bergerak dengan laju <InlineMath math="v" /> merentasi medan mengalami daya <InlineMath math="F = qvB" />. Jumlahkan daya itu pada setiap cas dalam sepanjang dawai, dan kamu mendapat <InlineMath math="F = BIL" />.
+
+Bayangkan medan membulat milik dawai bertemu medan lurus milik magnet. Pada satu sisi kedua-duanya saling menguatkan dan pada sisi lain saling melemahkan, membentuk **medan lastik** yang menolak dawai ke arah sisi yang lebih lemah. Tentukan arahnya dengan **petua tangan kiri Fleming**: jari telunjuk mengikut medan, jari tengah mengikut arus, ibu jari mengikut daya.
+
+Naikkan kekuatan medan atau arus, kemudian perhatikan daya pada dawai sepanjang <InlineMath math="0.050\text{ m}" />.
+
+<MathVisual
+  title={<>Daya pada Dawai Berarus melawan Arus</>}
+  description={
+    <>
+      <InlineMath math="F = BIL" /> bagi panjang dawai{" "}
+      <InlineMath math="L = 0.050\text{ m}" />. Pada{" "}
+      <InlineMath math="B = 0.20\text{ T}" /> dan{" "}
+      <InlineMath math="I = 3.0\text{ A}" />, dayanya{" "}
+      <InlineMath math="0.030\text{ N}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 6 }, y: { min: 0, max: 0.15 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "b", min: 0.05, max: 0.5, value: 0.2, step: 0.01, label: "b" },
+      { name: "c", min: 0, max: 6, value: 3, step: 0.1, label: "c" },
+    ],
+    objects: [
+      { id: "force", kind: "function", appearance: "primary", formula: "b*x*0.05", domain: { min: 0, max: 6 } },
+      { id: "now", kind: "marker", x: "c", y: "b*c*0.05", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "newton", formula: "b*c*0.05" },
+    ],
+  }}
+  labels={{
+    b: <>Kekuatan medan <InlineMath math="B" /> dalam <InlineMath math="\text{T}" /></>,
+    c: <>Arus <InlineMath math="I" /> dalam <InlineMath math="\text{A}" /></>,
+    newton: <>Daya <InlineMath math="F" /> dalam <InlineMath math="\text{N}" /></>,
+  }}
+/>
+
+Daya itu berbentuk garis lurus melalui asalan, jadi menggandakan <InlineMath math="B" /> atau <InlineMath math="I" /> **menggandakan tolakan** pada dawai.
+
+### Mengapungkan Dawai
+
+Bolehkah tolakan itu menahan dawai melawan graviti? Dawai terapung apabila **daya magnet ke atas sama dengan beratnya**:
+
+<BlockMath math="BIL = mg \quad \Longrightarrow \quad I = \frac{mg}{BL}" />
+
+Ambil dawai <InlineMath math="6.0\text{ g}" /> dengan <InlineMath math="20\text{ cm}" /> berada dalam medan <InlineMath math="0.15\text{ T}" /> yang menghala ke utara, dengan <InlineMath math="g = 10\text{ N/kg}" />. Naikkan arus ke arah timur dalam makmal dan cari ketika dawai terapung.
+
+<CurrentBalanceLab
+  title={<>Mengapungkan Dawai dalam Medan Magnet</>}
+  description={
+    <>
+      Dawai <InlineMath math="6.0\text{ g}" /> membentang timur-barat dengan{" "}
+      <InlineMath math="20\text{ cm}" /> dalam medan{" "}
+      <InlineMath math="0.15\text{ T}" /> ke utara.
+    </>
+  }
+  labels={{
+    current: <>Arus ke arah timur</>,
+    currentName: "Arus ke arah timur",
+    force: <>Daya magnet</>,
+    needed: <>Arus untuk mengapung dawai</>,
+    viewLabel: "Dawai berarus terapung dalam medan magnet",
+    weight: <>Berat dawai</>,
+  }}
+  field={0.15}
+  length={20}
+  mass={6}
+/>
+
+Tukar kepada kilogram dan meter dahulu: <InlineMath math="0.0060\text{ kg}" /> dan <InlineMath math="0.20\text{ m}" />. Arus yang diperlukan ialah
+
+<BlockMath math="I = \frac{0.0060 \times 10}{0.15 \times 0.20} = 2.0\text{ A}" />
+
+Pada <InlineMath math="2.0\text{ A}" />, daya magnet ialah <InlineMath math="0.060\text{ N}" />, tepat sama dengan berat dawai. Terlupa menukar gram ialah ralat yang paling kerap, dan hasilnya arus seribu kali terlalu besar.
+
+> Dengan medan menghala ke utara, arus yang mengalir ke timur mengangkat dawai lurus ke atas sehingga daya magnet mengimbangi beratnya.
+
+### Memutar Gegelung Motor
+
+Dalam **motor arus terus**, dua sisi panjang gegelung membawa arus dalam arah bertentangan, jadi medan menolak satu sisi ke atas dan sisi lain ke bawah lalu gegelung berputar. **Komutator** menyongsangkan arus setiap separuh putaran, jadi tolakan itu mengekalkan putaran gegelung dalam arah yang sama.
+
+Motor berputar lebih laju dengan arus yang lebih besar, magnet yang lebih kuat atau lebih banyak lilitan gegelung, kerana setiap satu menambah daya pada setiap sisi gegelung.

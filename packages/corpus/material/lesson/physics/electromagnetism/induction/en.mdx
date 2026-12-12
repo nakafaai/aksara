@@ -1,0 +1,106 @@
+export const metadata = {
+  title: "Electromagnetic Induction and Generators",
+  description:
+    "Use Faraday's law to find an induced e.m.f., apply Lenz's law to falling magnets and copper pipes, and see how an a.c. generator makes alternating voltage.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Electromagnetism",
+};
+
+## Changing Flux Makes Voltage
+
+**Electromagnetic induction** is the appearance of a voltage in a conductor whenever the magnetic field through it changes. Move a magnet into a coil, move a wire across a field, or switch a nearby current on, and an **induced e.m.f. across the conductor** appears. Faraday's law gives its size:
+
+<BlockMath math="\varepsilon = -N\frac{\Delta \Phi}{\Delta t}, \qquad \Phi = BA" />
+
+Here <InlineMath math="N" /> is the number of turns, <InlineMath math="\Phi" /> is the **magnetic flux** in webers, <InlineMath math="B" /> the field and <InlineMath math="A" /> the area it passes through. The minus sign is Lenz's law, which the copper pipe lab further down turns into something you can watch.
+
+Flux measures how much field threads through a loop. A strong field through a large loop means a lot of flux. Nothing is induced while the flux stays steady, even in a very strong field. Only **a change in flux** induces a voltage, and the faster the change, the larger the voltage.
+
+## Faraday Law in Numbers
+
+A coil of <InlineMath math="200" /> turns has an area of <InlineMath math="0.010\text{ m}^2" /> and sits in a field of <InlineMath math="0.50\text{ T}" />. The magnet is pulled away so the field drops to zero in <InlineMath math="0.10\text{ s}" />. First find the change in flux through one turn, then the e.m.f.:
+
+<MathContainer>
+<BlockMath math="\Delta \Phi = \Delta B \cdot A = (0 - 0.50)(0.010) = -5.0 \times 10^{-3}\text{ Wb}" />
+<BlockMath math="\varepsilon = -N\frac{\Delta \Phi}{\Delta t} = -200 \times \frac{-5.0 \times 10^{-3}}{0.10} = 10\text{ V}" />
+</MathContainer>
+
+Pull the magnet out twice as fast, in <InlineMath math="0.050\text{ s}" />, and the e.m.f. doubles to <InlineMath math="20\text{ V}" />. **Faster change, more turns or a stronger magnet** all raise the induced voltage, which is how bike dynamos and power station generators are tuned.
+
+## Lenz Law Opposes Change
+
+Faraday's law gives the size. **Lenz's law** gives the direction: the induced current always flows so that its own magnetic field **opposes the change that produced it**. Energy has to come from somewhere, so you always do work against that opposing force.
+
+### Magnet into a Coil
+
+Push the north pole of a magnet toward a coil. The induced current makes the near end of the coil a **north pole too**, so the coil pushes back on the magnet. Pull the magnet away and the near end becomes a south pole, which tugs on the magnet and resists it leaving.
+
+If the induced current ever helped the motion instead, the magnet would speed up on its own and create energy from nothing. That's why the rule can't work the other way round.
+
+### Copper Pipe Braking
+
+Drop a strong magnet down three tubes of the same size: plastic, solid copper, and copper with a slit along its length. Copper isn't magnetic, so predict first: does the copper slow the magnet at all? Release all three and compare.
+
+<MagnetPipeLab
+  title={<>One Magnet Dropped Through Three Pipes</>}
+  description={
+    <>
+      The same strong magnet falls simultaneously through solid copper, slit
+      copper, and plastic pipes.
+    </>
+  }
+  labels={{
+    copper: <>Copper</>,
+    plastic: <>Plastic</>,
+    slit: <>Slit copper</>,
+    viewLabel: "Magnets falling through three pipes",
+  }}
+/>
+
+The magnet creeps down the solid copper pipe, because the changing flux drives **circular eddy currents in the copper wall**, and their field opposes the fall. In plastic no current can flow, so the magnet falls freely. The slit breaks each circular path, so the eddy currents and the braking become much weaker.
+
+> Eddy currents induced around a solid copper pipe create an opposing magnetic field that brakes the falling magnet and turns its energy into heat in the copper.
+
+## Spinning Coil Generators
+
+An **a.c. generator** spins a coil inside a magnetic field. As the coil turns, the flux through it rises and falls, so the induced e.m.f. swings positive and negative like a sine wave. Slip rings and brushes carry that alternating voltage out to the circuit.
+
+How does spinning faster change the output? Set the spin speed and compare the peak and the number of cycles each second.
+
+<MathVisual
+  title={<>Output of an AC Generator at Different Spin Speeds</>}
+  description={
+    <>
+      Induced e.m.f. <InlineMath math="e = 2s \sin(2\pi s t)" /> for{" "}
+      <InlineMath math="s" /> turns per second. Faster spinning raises both peak
+      and frequency together.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 1 }, y: { min: -10, max: 10 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "s", min: 1, max: 5, value: 2, step: 1, label: "s" },
+    ],
+    objects: [
+      { id: "output", kind: "function", appearance: "primary", formula: "2s*sin(2*pi*s*x)", domain: { min: 0, max: 1 } },
+    ],
+    readouts: [
+      { key: "peak", formula: "2s" },
+      { key: "frequency", formula: "s" },
+    ],
+  }}
+  labels={{
+    s: <>Spin speed in turns per second</>,
+    peak: <>Peak e.m.f. in <InlineMath math="\text{V}" /></>,
+    frequency: <>Frequency in <InlineMath math="\text{Hz}" /></>,
+  }}
+/>
+
+Spinning faster changes the flux more quickly, so the **peak e.m.f. and the frequency both rise** together. At <InlineMath math="2" /> turns per second the peak is <InlineMath math="4\text{ V}" /> at <InlineMath math="2\text{ Hz}" />, and at <InlineMath math="4" /> turns per second it's <InlineMath math="8\text{ V}" /> at <InlineMath math="4\text{ Hz}" />.
+
+Swap the slip rings for a split-ring commutator and the generator gives **direct current** instead, because the commutator flips the connections every half turn, just as it does in a motor.
+
+To find the current's direction in a moving wire, use **Fleming's right-hand rule**: first finger along the field, thumb along the motion, second finger along the induced current.

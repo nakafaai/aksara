@@ -1,0 +1,104 @@
+export const metadata = {
+  title: "Aruhan Elektromagnet dan Penjana",
+  description:
+    "Guna hukum Faraday untuk mencari d.g.e. aruhan, guna hukum Lenz pada magnet yang jatuh dalam paip kuprum, dan lihat cara penjana a.u. menghasilkan voltan ulang-alik.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Keelektromagnetan",
+};
+
+## Perubahan Fluks dan Voltan
+
+**Aruhan elektromagnet** ialah kemunculan voltan dalam konduktor setiap kali medan magnet yang menembusinya berubah. Gerakkan magnet ke dalam gegelung, gerakkan dawai merentasi medan, atau hidupkan arus berdekatan, dan muncul **d.g.e. aruhan merentasi konduktor itu**. Hukum Faraday memberi magnitudnya:
+
+<BlockMath math="\varepsilon = -N\frac{\Delta \Phi}{\Delta t}, \qquad \Phi = BA" />
+
+Di sini <InlineMath math="N" /> ialah bilangan lilitan, <InlineMath math="\Phi" /> ialah **fluks magnet** dalam weber, <InlineMath math="B" /> kekuatan medan, dan <InlineMath math="A" /> luas yang ditembusinya. Tanda negatif ialah hukum Lenz, yang nanti boleh kamu perhatikan sendiri dalam makmal paip kuprum.
+
+Fluks menyukat berapa banyak medan yang menembusi sesuatu gelung. Medan kuat yang menembusi gelung besar bermaksud fluks yang besar. Selagi fluks tetap, tiada apa-apa yang diaruhkan, walaupun dalam medan yang sangat kuat. Hanya **perubahan fluks** yang mengaruhkan voltan, dan semakin cepat perubahan itu, semakin besar voltannya.
+
+## Hukum Faraday dalam Angka
+
+Sebuah gegelung <InlineMath math="200" /> lilitan mempunyai luas <InlineMath math="0.010\text{ m}^2" /> dan berada dalam medan <InlineMath math="0.50\text{ T}" />. Magnet ditarik menjauh sehingga medan jatuh kepada sifar dalam <InlineMath math="0.10\text{ s}" />. Cari perubahan fluks bagi satu lilitan dahulu, kemudian d.g.e.:
+
+<MathContainer>
+<BlockMath math="\Delta \Phi = \Delta B \cdot A = (0 - 0.50)(0.010) = -5.0 \times 10^{-3}\text{ Wb}" />
+<BlockMath math="\varepsilon = -N\frac{\Delta \Phi}{\Delta t} = -200 \times \frac{-5.0 \times 10^{-3}}{0.10} = 10\text{ V}" />
+</MathContainer>
+
+Tarik magnet dua kali lebih cepat, dalam <InlineMath math="0.050\text{ s}" />, dan d.g.e. menjadi dua kali ganda, <InlineMath math="20\text{ V}" />. **Perubahan lebih cepat, lilitan lebih banyak atau magnet lebih kuat** sama-sama menaikkan voltan aruhan, dan begitulah dinamo basikal serta penjana stesen janakuasa dilaraskan.
+
+## Hukum Lenz Menentang Perubahan
+
+Hukum Faraday memberi magnitud. **Hukum Lenz** memberi arah: arus aruhan sentiasa mengalir supaya medan magnetnya sendiri **menentang perubahan yang menghasilkannya**. Tenaga mesti datang dari suatu tempat, jadi kamu sentiasa melakukan kerja melawan daya penentang itu.
+
+### Magnet Masuk ke Gegelung
+
+Tolak kutub utara magnet ke arah gegelung. Arus aruhan menjadikan hujung gegelung yang terdekat **kutub utara juga**, jadi gegelung menolak magnet itu kembali. Tarik magnet menjauh, dan hujung terdekat menjadi kutub selatan, yang menarik magnet dan menahannya daripada pergi.
+
+Jika arus aruhan membantu gerakan itu, magnet akan menjadi semakin laju dengan sendirinya dan mencipta tenaga daripada tiada. Sebab itulah peraturan ini tidak mungkin berlaku sebaliknya.
+
+### Paip Kuprum Membrek
+
+Jatuhkan magnet kuat ke dalam tiga tiub yang sama saiz: plastik, kuprum penuh, dan kuprum dengan celah memanjang. Kuprum bukan bahan magnet, jadi ramal dahulu: adakah kuprum memperlahankan magnet itu? Lepaskan ketiga-tiganya dan bandingkan.
+
+<MagnetPipeLab
+  title={<>Satu Magnet Dijatuhkan dalam Tiga Paip</>}
+  description={
+    <>
+      Magnet kuat yang sama dijatuhkan serentak melalui paip kuprum penuh, paip
+      kuprum bercelah, dan paip plastik.
+    </>
+  }
+  labels={{
+    copper: <>Kuprum penuh</>,
+    plastic: <>Plastik</>,
+    slit: <>Kuprum bercelah</>,
+    viewLabel: "Magnet jatuh serentak melalui tiga paip",
+  }}
+/>
+
+Magnet turun perlahan dalam paip kuprum penuh, kerana perubahan fluks menghasilkan **arus pusar membulat dalam dinding kuprum**, dan medannya menentang jatuhan magnet. Dalam plastik, tiada arus boleh mengalir, jadi magnet jatuh bebas. Celah itu memutuskan setiap laluan membulat, jadi arus pusar dan kesan brek menjadi jauh lebih lemah.
+
+> Arus pusar yang diaruhkan di sekeliling paip kuprum penuh menghasilkan medan magnet penentang yang membrek magnet yang jatuh dan menukar tenaganya kepada haba dalam kuprum.
+
+## Penjana Gegelung Berputar
+
+**Penjana arus ulang-alik** memutarkan gegelung di dalam medan magnet. Semasa gegelung berputar, fluks yang menembusinya naik dan turun, jadi d.g.e. aruhan berayun positif dan negatif seperti gelombang sinus. Gelang gelincir dan berus membawa voltan ulang-alik itu keluar ke litar.
+
+Bagaimanakah putaran yang lebih laju mengubah output? Tetapkan laju putaran dan bandingkan nilai puncak serta bilangan kitaran setiap saat.
+
+<MathVisual
+  title={<>Output Penjana Arus Ulang-alik pada Laju Putaran Berbeza</>}
+  description={
+    <>
+      D.g.e. aruhan <InlineMath math="e = 2s \sin(2\pi s t)" /> bagi{" "}
+      <InlineMath math="s" /> putaran sesaat. Putaran lebih pantas menaikkan
+      puncak dan frekuensi bersama-sama.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 1 }, y: { min: -10, max: 10 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "s", min: 1, max: 5, value: 2, step: 1, label: "s" },
+    ],
+    objects: [
+      { id: "output", kind: "function", appearance: "primary", formula: "2s*sin(2*pi*s*x)", domain: { min: 0, max: 1 } },
+    ],
+    readouts: [
+      { key: "peak", formula: "2s" },
+      { key: "frequency", formula: "s" },
+    ],
+  }}
+  labels={{
+    s: <>Laju putaran dalam putaran sesaat</>,
+    peak: <>Puncak d.g.e. dalam <InlineMath math="\text{V}" /></>,
+    frequency: <>Frekuensi dalam <InlineMath math="\text{Hz}" /></>,
+  }}
+/>
+
+Putaran lebih laju mengubah fluks dengan lebih cepat, jadi **d.g.e. puncak dan frekuensi naik bersama**. Pada <InlineMath math="2" /> putaran sesaat, puncaknya <InlineMath math="4\text{ V}" /> dengan <InlineMath math="2\text{ Hz}" />, dan pada <InlineMath math="4" /> putaran sesaat, puncaknya <InlineMath math="8\text{ V}" /> dengan <InlineMath math="4\text{ Hz}" />.
+
+Gantikan gelang gelincir dengan komutator gelang belah, dan penjana memberi **arus terus**, kerana komutator menyongsangkan sambungan setiap separuh putaran, sama seperti dalam motor. Untuk mencari arah arus dalam dawai yang bergerak, guna **petua tangan kanan Fleming**: jari telunjuk mengikut medan, ibu jari mengikut gerakan, jari tengah mengikut arus aruhan.
