@@ -1,6 +1,30 @@
-# Find the heat per mole the lamp actually delivers, compare it with the data book, then use the delivered value to size the fuel
+# Given
 
-The water gains <InlineMath math="200\times4.2\times25.0=21.0\text{ kJ}" /> from <InlineMath math="0.920\div46=0.0200\text{ mol}" />, **so the lamp delivers <InlineMath math="1050\text{ kJ}" /> per mole**, a measured heat of combustion of <InlineMath math="-1050\text{ kJ mol}^{-1}" />. The full value is <InlineMath math="1370\text{ kJ}" />, so <InlineMath math="320\div1370=23.4\%" /> is lost. Heating <InlineMath math="1.00\text{ kg}" /> by <InlineMath math="75^\circ\text{C}" /> needs <InlineMath math="1000\times4.2\times75=315\text{ kJ}" />, **and the lamp delivers only <InlineMath math="1050\text{ kJ}" /> per mole**, so <InlineMath math="0.300\text{ mol}" />, <InlineMath math="13.8\text{ g}" />.
+A spirit lamp burns **<InlineMath math="0.920\text{ g}" /> of ethanol** under <InlineMath math="200\text{ g}" /> of water, which **warms by <InlineMath math="25.0^\circ\text{C}" />**. The data book value is <InlineMath math="-1370\text{ kJ mol}^{-1}" />. The same lamp, **losing heat in the same way**, then heats <InlineMath math="1.00\text{ kg}" /> of water from <InlineMath math="25^\circ\text{C}" /> to <InlineMath math="100^\circ\text{C}" />. <InlineMath math="\text{H}=1" />, <InlineMath math="\text{C}=12" />, <InlineMath math="\text{O}=16" />, <InlineMath math="c=4.2\text{ J g}^{-1}\,^\circ\text{C}^{-1}" />.
+
+# Asked
+
+The heat of combustion from the experiment, the percentage of heat released that does not reach the water, and the mass of ethanol needed to heat the <InlineMath math="1.00\text{ kg}" /> of water.
+
+# Solution
+
+Think of a leaky bucket carrying water from a well. If a quarter spills on every trip, **you plan the trips with what arrives**, not with what you drew from the well. The lamp is that leaky bucket for heat.
+
+> A lamp that loses heat the same way keeps delivering the measured value per mole, so the fuel for a new job is sized with the measured value, not the data book value.
+
+## Heat of combustion from the experiment
+
+The experiment only knows the **heat taken in by the water**, shared over the moles of ethanol burned:
+
+<BlockMath math="\begin{aligned}
+Q&=200\times4.2\times25.0=21\,000\text{ J}=21.0\text{ kJ}\\
+n(\text{C}_2\text{H}_5\text{OH})&=\frac{0.920}{46}=0.0200\text{ mol}\\
+\Delta H&=-\frac{21.0}{0.0200}=-1050\text{ kJ mol}^{-1}
+\end{aligned}" />
+
+## Heat that does not reach the water
+
+The chart below compares the heat the lamp delivers per mole with the data book value. Look at the gap between the bars.
 
 <Chart
   title={<>Heat per mole of ethanol</>}
@@ -13,13 +37,26 @@ The water gains <InlineMath math="200\times4.2\times25.0=21.0\text{ kJ}" /> from
   valueLabel="Heat (kJ)"
 />
 
+The gap of <InlineMath math="320\text{ kJ}" /> per mole escapes to the air and the can, and **the loss is a share of the full value** that the burning releases.
+
+<BlockMath math="\text{lost}=\frac{1370-1050}{1370}\times100\%=23.4\%" />
+
+## Ethanol to heat one kilogram of water
+
+The same lamp loses heat in the same way, so **it still delivers only <InlineMath math="1050\text{ kJ}" /> per mole**:
+
 <BlockMath math="\begin{aligned}
-\Delta H&=-\tfrac{21.0}{0.0200}=-1050\text{ kJ mol}^{-1},\quad \text{lost}=\tfrac{1370-1050}{1370}=23.4\%\\
-m&=\tfrac{1000\times4.2\times75\div1000}{1050}\times46=13.8\text{ g}
+Q&=1000\times4.2\times(100-25)=315\,000\text{ J}=315\text{ kJ}\\
+n&=\frac{315}{1050}=0.300\text{ mol}\\
+m&=0.300\times46=13.8\text{ g}
 \end{aligned}" />
 
-# Why the other options are wrong
+## Slips in the value to divide by
 
-- <InlineMath math="30.5\%" /> divides the loss by the measured value, and <InlineMath math="10.6\text{ g}" /> uses the data book value. **The lamp delivers only <InlineMath math="1050\text{ kJ}" /> per mole**.
+- <InlineMath math="30.5\%" /> with <InlineMath math="10.6\text{ g}" /> divides the loss by the measured value and then sizes the fuel with the data book value, while **the lamp delivers only <InlineMath math="1050\text{ kJ}" /> per mole**.
 - <InlineMath math="76.6\%" /> is the share that reaches the water, not the share lost.
-- <InlineMath math="-21.0\text{ kJ mol}^{-1}" /> forgets to divide by the moles of ethanol burned, and so needs far too much ethanol.
+- <InlineMath math="-21.0\text{ kJ mol}^{-1}" /> with <InlineMath math="98.5\%" /> and <InlineMath math="690\text{ g}" /> forgets to divide the heat by the moles of ethanol burned.
+
+# Answer
+
+The experiment gives **<InlineMath math="-1050\text{ kJ mol}^{-1}" />**, **<InlineMath math="23.4\%" /> of the heat released** does not reach the water, and heating <InlineMath math="1.00\text{ kg}" /> of water needs **<InlineMath math="13.8\text{ g}" /> of ethanol**.
