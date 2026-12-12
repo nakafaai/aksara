@@ -1,0 +1,110 @@
+export const metadata = {
+  title: "Asas Bernoulli dan Fluida Bergerak",
+  description:
+    "Pakai persamaan kontinuitas pada pipa, kaitkan aliran cepat dengan tekanan rendah, dan jelaskan venturimeter, sayap pesawat, serta efek Bernoulli sehari-hari.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Tekanan",
+};
+
+## Aliran Tunak dalam Pipa
+
+Tutup ujung selang dengan ibu jari, maka air menyembur lebih cepat. Pada aliran tunak, volume zat cair yang sama harus melewati setiap titik pipa setiap sekon. Inilah **persamaan kontinuitas**:
+
+<BlockMath math="A_1 v_1 = A_2 v_2" />
+
+Di bagian pipa yang menyempit, luas <InlineMath math="A" /> mengecil dan kelajuan <InlineMath math="v" /> naik sebanding. Diameter yang menjadi setengah membuat luasnya tinggal seperempat, sehingga zat cair mengalir **empat kali lebih cepat**. Darah juga mengalir lebih cepat di bagian pembuluh yang menyempit karena endapan. Sungai pun mengalir deras di bagian yang sempit dan tenang di bagian yang lebar.
+
+## Cepat Berarti Tekanan Rendah
+
+Pada fluida yang bergerak, tekanan dan energi kinetik saling bertukar. **Asas Bernoulli** menyatakan bahwa di tempat fluida mengalir lebih cepat, tekanannya lebih rendah. Asas ini dinamai dari Daniel Bernoulli, ilmuwan Swiss yang menerbitkannya pada tahun <InlineMath math="1738" />. Sepanjang garis arus mendatar, jumlah berikut tetap:
+
+<BlockMath math="p + \frac{1}{2}\rho v^2 = \text{konstan}" />
+
+> Fluida hanya bertambah cepat jika ada yang mendorongnya maju, jadi fluida harus bergerak dari tekanan tinggi ke tekanan rendah.
+
+Meniup bagian atas secarik kertas yang dipegang di bawah bibir menunjukkan efek ini. Udara cepat di atas kertas bertekanan **lebih rendah**, sehingga kertas terangkat ke arah aliran alih-alih terdorong ke bawah.
+
+## Pipa Venturi
+
+**Pipa venturi** memiliki leher sempit di antara dua bagian yang lebar. Pipa tegak di sepanjang pipa menunjukkan tekanan sebagai tinggi kolom air. Coba lab di bawah dan bandingkan kolom di atas bagian lebar dan sempit.
+
+<VenturiTubeLab
+  title={<>Aliran Air pada Pipa Venturi Menyempit</>}
+  description={
+    <>
+      Air mengalir <InlineMath math="0{,}50\ \text{m/s}" /> di pipa berdiameter{" "}
+      <InlineMath math="4{,}0\ \text{cm}" /> yang menyempit menjadi{" "}
+      <InlineMath math="2{,}0\ \text{cm}" />.
+    </>
+  }
+  labels={{
+    drop: <>Penurunan tinggi kolom</>,
+    faster: <>Kelajuan di bagian sempit</>,
+    speed: <>Kelajuan di bagian lebar</>,
+    speedName: "Kelajuan di bagian lebar",
+    viewLabel: "Air mengalir melewati tabung Venturi dengan dua pipa tegak",
+  }}
+  narrow={2}
+  speed={0.5}
+  wide={4}
+/>
+
+Luas lehernya seperempat, jadi alirannya bertambah cepat dari <InlineMath math="0{,}50" /> menjadi <InlineMath math="2{,}0\ \text{m/s}" />. Kolom di atas leher **lebih rendah**, menunjukkan penurunan tekanan. Perusahaan air minum memakai venturimeter dengan cara yang sama, membaca selisih tinggi untuk mengukur debit air di pipa utama.
+
+## Gaya Angkat Sayap
+
+**Sayap pesawat** dibentuk melengkung sehingga udara mengalir lebih cepat di permukaan atas daripada di permukaan bawah. Tekanan di bawah sayap karena itu lebih tinggi, dan selisihnya mendorong sayap ke atas:
+
+<BlockMath math="\Delta p = \frac{1}{2}\rho\left(v_{\text{atas}}^2 - v_{\text{bawah}}^2\right)" />
+
+Ubah kelajuan udara di atas sayap di bawah ini dan ikuti selisih tekanannya.
+
+<MathVisual
+  title={<>Beda Tekanan pada Sayap terhadap Kelajuan Udara di Atas</>}
+  description={
+    <>
+      <InlineMath math="\Delta P = 0{,}6(v^2 - 60^2)" /> Pa untuk udara bermassa
+      jenis <InlineMath math="1{,}2\ \text{kg/m}^3" />. Pada{" "}
+      <InlineMath math="70\ \text{m/s}" />, beda tekanannya{" "}
+      <InlineMath math="780\ \text{Pa}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 60, max: 90 }, y: { min: 0, max: 2800 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "s", min: 60, max: 90, value: 70, step: 1, label: "s" },
+    ],
+    objects: [
+      { id: "lift", kind: "function", appearance: "primary", formula: "0.6*(x^2 - 3600)", domain: { min: 60, max: 90 } },
+      { id: "now", kind: "marker", x: "s", y: "0.6*(s^2 - 3600)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "difference", formula: "0.6*(s^2 - 3600)" },
+      { key: "wing", formula: "0.6*(s^2 - 3600)*20" },
+    ],
+  }}
+  labels={{
+    s: <>Kelajuan udara di atas sayap dalam <InlineMath math="\text{m/s}" /></>,
+    difference: <>Beda tekanan dalam <InlineMath math="\text{Pa}" /></>,
+    wing: <>Gaya angkat pada sayap <InlineMath math="20\ \text{m}^2" /> dalam <InlineMath math="\text{N}" /></>,
+  }}
+/>
+
+Dengan udara <InlineMath math="70\ \text{m/s}" /> di atas dan <InlineMath math="60\ \text{m/s}" /> di bawah, selisihnya <InlineMath math="780\ \text{Pa}" />. Sayap seluas <InlineMath math="20\ \text{m}^2" /> lalu mendapat **gaya angkat** <InlineMath math="15{.}600\ \text{N}" />. Sayap sungguhan juga sedikit dimiringkan ke atas, sehingga membelokkan udara ke bawah dan menambah gaya angkat saat lepas landas.
+
+## Bernoulli dalam Keseharian
+
+Asas yang sama menjelaskan banyak alat dan beberapa bahaya. Setiap kasus memiliki daerah **aliran cepat** dengan tekanan rendah, dan di dekatnya ada daerah aliran lambat yang tekanannya tetap lebih tinggi. Selisih tekanan itu lalu mendorong sesuatu, entah zat cair, gas, atau bahkan sebuah kapal, ke arah aliran cepat.
+
+### Pembakar dan Penyemprot
+
+Pada **pembakar Bunsen**, gas melesat melalui lubang sempit. Tekanan rendah di sana menarik udara masuk lewat lubang samping, sehingga gas terbakar dengan nyala biru yang panas. Penyemprot parfum dan karburator menarik zat cair ke aliran udara cepat dengan cara yang sama.
+
+### Kapal dan Kereta Cepat
+
+Dua kapal yang berlayar berdampingan mendorong air dengan cepat melalui celah sempit di antara keduanya. Tekanan di celah turun, dan tekanan lebih tinggi di sisi luar dapat **mendorong kedua kapal saling mendekat**.
+
+Dengan alasan yang sama, orang harus berdiri di belakang garis aman saat kereta cepat lewat. Angin badai juga bisa mengangkat atap rumah, karena udara cepat di atas atap menurunkan tekanan di atasnya.

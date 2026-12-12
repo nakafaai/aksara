@@ -1,0 +1,110 @@
+export const metadata = {
+  title: "Bernoulli Principle and Fluid Flow",
+  description:
+    "Use the continuity equation for pipes, link faster flow to lower pressure, and explain Venturi tubes, aircraft wings and everyday Bernoulli effects.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Pressure",
+};
+
+## Steady Flow in Pipes
+
+Put your thumb over the end of a garden hose and the water shoots out faster. In steady flow, the same volume of liquid must pass every point of a pipe each second. This is the **continuity equation**:
+
+<BlockMath math="A_1 v_1 = A_2 v_2" />
+
+Where the pipe narrows, the area <InlineMath math="A" /> falls and the speed <InlineMath math="v" /> rises in proportion. Halving the diameter cuts the area to one quarter, so the liquid flows **four times faster**. Blood speeds up in the same way where an artery is narrowed by a deposit.
+
+## Faster Flow and Lower Pressure
+
+In moving fluids, pressure and kinetic energy trade places. **Bernoulli's principle** states that where a fluid flows faster, its pressure is lower. Along a horizontal stream line, the sum stays constant:
+
+<BlockMath math="p + \frac{1}{2}\rho v^2 = \text{constant}" />
+
+> A fluid speeds up only when something pushes it forward, so it must move from higher pressure into lower pressure.
+
+Blowing over a strip of paper held below your lips shows the effect. The fast moving air above the strip has **lower pressure**, so the strip rises towards the stream instead of being pushed down.
+
+## The Venturi Tube
+
+A **Venturi tube** has a narrow throat between two wider parts. Vertical tubes along the pipe show the pressure as water columns. Try the lab below and compare the columns above the wide and narrow parts.
+
+<VenturiTubeLab
+  title={<>Water Speeding Through a Venturi Constriction</>}
+  description={
+    <>
+      Water flows at <InlineMath math="0.50\text{ m s}^{-1}" /> inside a{" "}
+      <InlineMath math="4.0\text{ cm}" /> pipe that narrows to{" "}
+      <InlineMath math="2.0\text{ cm}" />.
+    </>
+  }
+  labels={{
+    drop: <>Column lower by</>,
+    faster: <>Speed in the narrow part</>,
+    speed: <>Speed in the wide part</>,
+    speedName: "Speed in the wide part",
+    viewLabel: "Water flowing through a Venturi tube with vertical gauges",
+  }}
+  narrow={2}
+  speed={0.5}
+  wide={4}
+/>
+
+The throat has one quarter of the area, so the flow speeds up from <InlineMath math="0.50" /> to <InlineMath math="2.0\text{ m s}^{-1}" />. The column above the throat **stands lower**, showing the drop in pressure. Water companies use Venturi meters in the same way, reading the height difference to measure how much water flows through a main.
+
+## Lift on Wings
+
+An **aerofoil** is curved so that air flows faster over its upper surface than under its lower surface. The pressure underneath is therefore higher, and the difference pushes the wing up:
+
+<BlockMath math="\Delta p = \frac{1}{2}\rho\left(v_{\text{top}}^2 - v_{\text{bottom}}^2\right)" />
+
+Change the speed of the air over the top below and follow the pressure difference.
+
+<MathVisual
+  title={<>Pressure Difference on a Wing against Air Speed over the Top</>}
+  description={
+    <>
+      <InlineMath math="\Delta P = 0.6(v^2 - 60^2)" /> Pa for air of density{" "}
+      <InlineMath math="1.2\text{ kg m}^{-3}" />. At{" "}
+      <InlineMath math="70\text{ m s}^{-1}" />, the pressure gap is{" "}
+      <InlineMath math="780\text{ Pa}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 60, max: 90 }, y: { min: 0, max: 2800 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "s", min: 60, max: 90, value: 70, step: 1, label: "s" },
+    ],
+    objects: [
+      { id: "lift", kind: "function", appearance: "primary", formula: "0.6*(x^2 - 3600)", domain: { min: 60, max: 90 } },
+      { id: "now", kind: "marker", x: "s", y: "0.6*(s^2 - 3600)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "difference", formula: "0.6*(s^2 - 3600)" },
+      { key: "wing", formula: "0.6*(s^2 - 3600)*20" },
+    ],
+  }}
+  labels={{
+    s: <>Air speed over the wing in <InlineMath math="\text{m s}^{-1}" /></>,
+    difference: <>Pressure difference in <InlineMath math="\text{Pa}" /></>,
+    wing: <>Lift on a <InlineMath math="20\text{ m}^2" /> wing in <InlineMath math="\text{N}" /></>,
+  }}
+/>
+
+With air at <InlineMath math="70\text{ m s}^{-1}" /> over the top and <InlineMath math="60\text{ m s}^{-1}" /> underneath, the difference is <InlineMath math="780\text{ Pa}" />. A <InlineMath math="20\text{ m}^2" /> wing then gets <InlineMath math="15{,}600\text{ N}" /> of **lift**. Real wings are also tilted slightly upwards, which turns the air downwards and adds to this lift during take off.
+
+## Bernoulli in Daily Life
+
+The same principle explains many devices and some dangers. Each case has a region of **fast flow** where the pressure falls, and a region of slower flow nearby where the pressure stays higher. The pressure difference then pushes something, a liquid, a gas or even a whole ship, towards the fast stream.
+
+### Burners and Sprayers
+
+In a **Bunsen burner**, gas rushes through a narrow jet. The low pressure there draws air in through the side holes, so the gas burns with a hot blue flame. Perfume sprayers and carburettors pull liquid into a fast air stream in the same way.
+
+### Passing Ships and Trains
+
+Two ships moving side by side push water fast through the narrow gap between them. The pressure in the gap falls, and the higher pressure outside can **push the ships together**.
+
+For the same reason, people must stand behind the safety line when a fast train passes. Storm winds can lift a roof off a house in the same way, because fast air over the roof lowers the pressure above it.
