@@ -1,6 +1,20 @@
+# Diketahui
+
+Sebuah segitiga dibatasi oleh garis <InlineMath math="y=0" />, garis <InlineMath math="y=2x" />, dan garis <InlineMath math="3x+2y=30" />.
+
+Yang dihitung hanya titik <InlineMath math="(x,y)" /> dengan koordinat bilangan bulat yang **berada di dalam segitiga dan tidak terletak pada sisinya**.
+
+# Ditanyakan
+
+Banyak titik berkoordinat bulat di bagian dalam segitiga itu, tanpa titik yang terletak pada sisi-sisinya.
+
+# Penyelesaian
+
+> Teorema Pick hanya berlaku jika semua titik sudut bulat. Di sini titik puncaknya pecahan, jadi cara yang aman adalah menghitung kolom demi kolom dengan batas atas yang ketat.
+
 Titik di dalam segitiga yang tidak menyentuh sisi memenuhi tiga pertidaksamaan ketat sekaligus: <InlineMath math="y>0" />, <InlineMath math="y<2x" />, dan <InlineMath math="3x+2y<30" />. Rencananya: cari titik sudut, lalu hitung titik bulat **kolom demi kolom** untuk setiap nilai <InlineMath math="x" />.
 
-# Titik sudut segitiga
+## Titik sudut segitiga
 
 Garis <InlineMath math="y=0" /> memotong <InlineMath math="y=2x" /> di <InlineMath math="(0,0)" /> dan memotong <InlineMath math="3x+2y=30" /> di <InlineMath math="(10,0)" />. Titik sudut ketiga ada pada <InlineMath math="y=2x" /> dan <InlineMath math="3x+2y=30" />.
 
@@ -11,7 +25,7 @@ x&=\frac{30}{7},\quad y=\frac{60}{7}
 
 Titik puncak ini **bukan titik bulat**, jadi jalan pintas yang butuh titik sudut bulat tidak bisa dipakai. Karena <InlineMath math="4<\tfrac{30}{7}<5" />, batas atas <InlineMath math="y" /> berasal dari garis <InlineMath math="y=2x" /> sampai kolom <InlineMath math="x=4" />, lalu dari garis <InlineMath math="3x+2y=30" /> mulai kolom <InlineMath math="x=5" />.
 
-# Menghitung setiap kolom
+## Menghitung setiap kolom
 
 Kolom <InlineMath math="x=0" /> dan <InlineMath math="x=10" /> tidak berisi titik dalam, jadi cukup periksa <InlineMath math="x=1" /> sampai <InlineMath math="x=9" />. Di setiap kolom, <InlineMath math="y" /> harus bulat, minimal <InlineMath math="1" />, dan **kurang dari kedua batas**. Jika batas itu tepat bilangan bulat, nilai batasnya tidak ikut.
 
@@ -29,7 +43,7 @@ Kolom <InlineMath math="x=0" /> dan <InlineMath math="x=10" /> tidak berisi titi
 
 <BlockMath math="1+3+5+7+7+5+4+2+1=35" />
 
-# Memeriksa titik pada sisi
+## Memeriksa titik pada sisi
 
 Titik bulat yang tepat berada pada sisi miring sudah dibuang oleh tanda ketat. Pada garis <InlineMath math="y=2x" /> ada <InlineMath math="(1,2)" />, <InlineMath math="(2,4)" />, <InlineMath math="(3,6)" />, dan <InlineMath math="(4,8)" />. Pada garis <InlineMath math="3x+2y=30" /> ada <InlineMath math="(6,6)" /> dan <InlineMath math="(8,3)" />. **Tidak satu pun dari enam titik itu ikut terhitung**, sesuai dengan tabel.
 
@@ -65,11 +79,15 @@ Gambar berikut memperlihatkan daerah dalam segitiga dengan sisi putus-putus, tan
   }}
 />
 
-# Jebakan pada pilihan lain
+Gambar ini menegaskan arti tanda ketat pada tabel. Enam titik yang menempel di garis putus-putus tidak dihitung, sedangkan titik bulat yang benar-benar berada di dalam daerah berwarna berjumlah <InlineMath math="35" />, sama dengan jumlah kolom pada tabel.
+
+## Jebakan pada pilihan lain
 
 - <InlineMath math="52" /> menghitung semua titik pada ketiga sisi, termasuk titik pada sumbu-<InlineMath math="x" />.
 - <InlineMath math="41" /> menghitung keenam titik pada dua sisi miring, seolah tandanya <InlineMath math="\le" />.
 - <InlineMath math="37" /> ikut menghitung <InlineMath math="(6,6)" /> dan <InlineMath math="(8,3)" />, dua titik yang tepat berada pada garis <InlineMath math="3x+2y=30" />.
 - <InlineMath math="33" /> membulatkan titik puncak menjadi <InlineMath math="(4,8)" /> lalu memakai teorema Pick, yang hanya berlaku untuk segitiga dengan **semua titik sudut bulat**.
 
-Jadi, banyak titik bulat di dalam segitiga itu adalah <InlineMath math="35" />.
+# Jawaban
+
+**Ada <InlineMath math="35" /> titik berkoordinat bulat di dalam segitiga itu yang tidak menyentuh sisinya**.

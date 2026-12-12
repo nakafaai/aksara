@@ -1,6 +1,22 @@
-Kedua kuantitas ditentukan oleh <InlineMath math="u_1=4" /> dan rasio <InlineMath math="r" />. Rasionya tersembunyi di aturan <InlineMath math="u_{n+2}=u_{n+1}+u_n" />, dan **syarat konvergen** memilih salah satu dari dua calon rasio. Setelah itu, hitung <InlineMath math="P" /> dan <InlineMath math="Q" /> secara eksak lalu bandingkan.
+# Diketahui
 
-# Mencari rasio
+Barisan geometri tak hingga bersuku real dimulai dari **<InlineMath math="u_1=4" />**, dan **deretnya konvergen**. Setiap suku mulai suku ketiga sama dengan jumlah dua suku sebelumnya.
+
+<BlockMath math="u_{n+2}=u_{n+1}+u_n,\quad n\ge1" />
+
+Kuantitas <InlineMath math="P" /> adalah jumlah tak hingga deret itu, sedangkan <InlineMath math="Q" /> adalah jumlah tiga suku pertamanya.
+
+# Ditanyakan
+
+Hubungan yang benar antara <InlineMath math="P" /> dan <InlineMath math="Q" />, yaitu mana yang lebih besar atau apakah keduanya sama.
+
+# Penyelesaian
+
+> Rasio negatif membuat jumlah parsial berayun di atas dan di bawah jumlah tak hingganya. Akibatnya, jumlah beberapa suku pertama bisa melampaui jumlah seluruh deret.
+
+Kedua kuantitas ditentukan oleh <InlineMath math="u_1=4" /> dan rasio <InlineMath math="r" />. Rasionya tersembunyi di aturan penjumlahan dua suku sebelumnya, dan **syarat konvergen** memilih salah satu dari dua calon rasio. Setelah itu, hitung <InlineMath math="P" /> dan <InlineMath math="Q" /> secara eksak lalu bandingkan.
+
+## Mencari rasio
 
 Tulis <InlineMath math="u_n=4r^{n-1}" />. Rasio <InlineMath math="r" /> tidak mungkin <InlineMath math="0" />, karena <InlineMath math="r=0" /> memberi <InlineMath math="u_3=0" />, padahal <InlineMath math="u_2+u_1=4" />. Bagi aturan itu dengan <InlineMath math="u_n=4r^{n-1}" /> yang tidak nol.
 
@@ -10,9 +26,13 @@ r^2&=r+1\\
 r&=\frac{1+\sqrt5}{2}\ \text{atau}\ r=\frac{1-\sqrt5}{2}
 \end{aligned}" />
 
-Deret geometri tak hingga **hanya konvergen jika <InlineMath math="|r|<1" />**. Karena <InlineMath math="\sqrt5>2" />, calon pertama lebih dari <InlineMath math="\tfrac32" /> dan gugur. Calon kedua memenuhi <InlineMath math="-1<\tfrac{1-\sqrt5}{2}<0" /> karena <InlineMath math="2<\sqrt5<3" />. Jadi <InlineMath math="r=\tfrac{1-\sqrt5}{2}" />, dan rasionya negatif.
+Deret geometri tak hingga **hanya konvergen jika <InlineMath math="|r|<1" />**. Karena <InlineMath math="\sqrt5>2" />, calon pertama lebih dari <InlineMath math="\tfrac32" /> dan gugur. Calon kedua lolos, karena <InlineMath math="\sqrt5" /> terletak di antara <InlineMath math="2" /> dan <InlineMath math="3" />.
 
-# Menghitung kedua kuantitas
+<BlockMath math="2<\sqrt5<3\ \Rightarrow\ -1<\frac{1-\sqrt5}{2}<0" />
+
+Jadi <InlineMath math="r=\tfrac{1-\sqrt5}{2}" />, dan rasionya negatif.
+
+## Menghitung kedua kuantitas
 
 Untuk <InlineMath math="P" />, pakai rumus jumlah tak hingga <InlineMath math="\tfrac{u_1}{1-r}" />. Untuk <InlineMath math="Q" />, **ganti <InlineMath math="r^2" /> dengan <InlineMath math="r+1" />** supaya kamu tidak perlu menguadratkan bentuk akar.
 
@@ -21,7 +41,7 @@ P&=\frac{4}{1-r}=\frac{4}{\frac{1+\sqrt5}{2}}=\frac{8}{1+\sqrt5}=\frac{8(\sqrt5-
 Q&=4\left(1+r+r^2\right)=4\left(2+2r\right)=8(1+r)=8\cdot\frac{3-\sqrt5}{2}=12-4\sqrt5
 \end{aligned}" />
 
-# Membandingkan dengan bentuk akar
+## Membandingkan dengan bentuk akar
 
 Hitung selisihnya, lalu bandingkan dua bilangan positif lewat kuadratnya.
 
@@ -30,7 +50,7 @@ Q-P&=12-4\sqrt5-2\sqrt5+2=14-6\sqrt5\\
 14^2=196&>180=\left(6\sqrt5\right)^2
 \end{aligned}" />
 
-Jadi <InlineMath math="14>6\sqrt5" />, sehingga <InlineMath math="Q-P>0" />. Cek dengan jalur kedua. Karena <InlineMath math="r<0" />, **suku-suku barisan berganti tanda**, dan <InlineMath math="u_4=4r^3" /> negatif. Sisa deret setelah suku ketiga adalah <InlineMath math="\tfrac{u_4}{1-r}" />, yang juga negatif, jadi <InlineMath math="P=Q+\tfrac{u_4}{1-r}" /> lebih kecil daripada <InlineMath math="Q" />.
+Jadi <InlineMath math="14>6\sqrt5" />, sehingga <InlineMath math="Q-P>0" />. Cek dengan jalur kedua. Karena <InlineMath math="r<0" />, **suku-suku barisan berganti tanda**, dan <InlineMath math="u_4=4r^3" /> negatif. Sisa deret setelah suku ketiga adalah <InlineMath math="\tfrac{u_4}{1-r}" />, yang juga negatif, jadi <InlineMath math="P" />, yaitu <InlineMath math="Q" /> ditambah sisa negatif itu, lebih kecil daripada <InlineMath math="Q" />.
 
 Grafik jumlah parsial memperlihatkan alasan kedua itu. Karena rasionya negatif, jumlahnya **melompat naik dan turun bergantian** sambil mendekati <InlineMath math="P" />. Jumlah tiga suku pertama, <InlineMath math="Q" />, ada di salah satu lompatan ke atas, jadi berada di atas garis <InlineMath math="P" />.
 
@@ -45,10 +65,14 @@ Grafik jumlah parsial memperlihatkan alasan kedua itu. Karena rasionya negatif, 
   valueLabel="Nilai jumlah"
 />
 
-# Jebakan pada pilihan lain
+Titik <InlineMath math="n=3" /> pada kurva berada di atas garis datar <InlineMath math="P" />, dan titik-titik sesudahnya berayun makin dekat ke garis itu. Jarak titik itu ke garis sekitar <InlineMath math="0{,}58" />, yaitu nilai <InlineMath math="14-6\sqrt5" />, positif seperti hasil hitungan eksak.
+
+## Jebakan pada pilihan lain
 
 - <InlineMath math="P>Q" /> muncul jika kamu menganggap jumlah tak hingga **selalu lebih besar daripada jumlah beberapa suku pertama**. Itu hanya benar jika semua sukunya positif.
 - <InlineMath math="P=Q" /> berarti sisa deret <InlineMath math="u_4+u_5+\cdots" /> bernilai nol, padahal sisa itu sama dengan <InlineMath math="\tfrac{u_4}{1-r}\ne0" />.
 - Pilihan informasi tidak cukup muncul jika kamu mengira kedua calon <InlineMath math="r" /> mungkin, padahal <InlineMath math="r=\tfrac{1+\sqrt5}{2}" /> membuat deretnya tidak konvergen.
 
-Jadi, kuantitas <InlineMath math="Q" /> lebih besar daripada kuantitas <InlineMath math="P" />.
+# Jawaban
+
+**Kuantitas <InlineMath math="Q=12-4\sqrt5" /> lebih besar daripada <InlineMath math="P=2\sqrt5-2" />, jadi <InlineMath math="Q>P" />**.

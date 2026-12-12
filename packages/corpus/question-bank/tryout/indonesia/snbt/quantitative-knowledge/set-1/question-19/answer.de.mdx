@@ -1,8 +1,28 @@
+# Gegeben
+
+Dieses lineare Gleichungssystem aus drei Gleichungen enthält einen reellen Parameter <InlineMath math="k" /> in zwei Koeffizienten.
+
+<BlockMath math="\begin{aligned}
+x+y+z&=2\\
+2x+3y+kz&=5\\
+3x+ky+3z&=6
+\end{aligned}" />
+
+Die vier Aussagen beurteilen **die Anzahl der Lösungen** für <InlineMath math="k=2" />, für <InlineMath math="k=3" />, für eine Lösung mit <InlineMath math="z=0" /> und für jedes <InlineMath math="k" /> außer <InlineMath math="2" /> und <InlineMath math="3" />.
+
+# Gesucht
+
+Ob jede der vier Aussagen über die Anzahl der Lösungen des Systems wahr oder falsch ist.
+
+# Lösung
+
+> Ein Koeffizient, der null werden kann, braucht einen eigenen Fall, denn wer durch <InlineMath math="k-3" /> oder <InlineMath math="k-2" /> teilt, ohne auf null zu prüfen, verliert die Sonderfälle.
+
 Wie viele Lösungen das System hat, hängt von <InlineMath math="k" /> ab. Der Plan: Eliminiere <InlineMath math="x" /> mit der ersten Gleichung, schau, wann das System **an einem Faktor hängen bleibt**, und prüfe dann die vier Aussagen einzeln.
 
-# Das System vereinfachen
+## Das System vereinfachen
 
-Aus der ersten Gleichung folgt <InlineMath math="x=2-y-z" />. Setze das in die zweite und dritte Gleichung ein.
+Aus der ersten Gleichung folgt, dass <InlineMath math="x" /> gleich <InlineMath math="2-y-z" /> ist. Setze das in die zweite und dritte Gleichung ein.
 
 <BlockMath math="\begin{aligned}
 2(2-y-z)+3y+kz&=5 &&\Longrightarrow\quad y+(k-2)z=1\\
@@ -11,11 +31,11 @@ Aus der ersten Gleichung folgt <InlineMath math="x=2-y-z" />. Setze das in die z
 
 Die neue zweite Gleichung, <InlineMath math="(k-3)y=0" />, ist der Schlüssel. **Für <InlineMath math="k\ne3" /> gilt <InlineMath math="y=0" />**, für <InlineMath math="k=3" /> dagegen gilt die Gleichung für jedes <InlineMath math="y" />.
 
-# Drei Fälle für k
+## Drei Fälle für k
 
-Für <InlineMath math="k\ne2" /> und <InlineMath math="k\ne3" /> bekommst du <InlineMath math="y=0" />, dann <InlineMath math="(k-2)z=1" />, also <InlineMath math="z=\tfrac{1}{k-2}" /> und <InlineMath math="x=2-\tfrac{1}{k-2}" />. Es gibt **genau eine Lösung**.
+Für <InlineMath math="k\ne2" /> und <InlineMath math="k\ne3" /> bekommst du <InlineMath math="y=0" />, dann <InlineMath math="(k-2)z=1" />, also <InlineMath math="z=\tfrac{1}{k-2}" /> und <InlineMath math="x" /> ist <InlineMath math="2" /> minus diesen Wert von <InlineMath math="z" />. Es gibt **genau eine Lösung**.
 
-Für <InlineMath math="k=2" /> bekommst du ebenfalls <InlineMath math="y=0" />, aber die Gleichung <InlineMath math="y+0\cdot z=1" /> verlangt <InlineMath math="y=1" />. Diese beiden Forderungen widersprechen sich, also **hat das System keine Lösung**.
+Für <InlineMath math="k=2" /> bekommst du ebenfalls <InlineMath math="y=0" />, aber der <InlineMath math="z" />-Term in der ersten neuen Gleichung fällt weg, sodass diese Gleichung <InlineMath math="y=1" /> verlangt. Diese beiden Forderungen widersprechen sich, also **hat das System keine Lösung**.
 
 Für <InlineMath math="k=3" /> bleibt nur die Bedingung <InlineMath math="y+z=1" />, und <InlineMath math="y" /> ist frei wählbar. Jede Wahl von <InlineMath math="y" /> liefert eine Lösung, also gibt es **unendlich viele Lösungen**.
 
@@ -31,20 +51,30 @@ Das Diagramm ordnet die drei Fälle als Zweige an. Jeder Weg **beginnt bei der G
     C -->|"k nicht 2"| E["z = 1/(k - 2): genau eine, y = 0"]`}
 />
 
-Prüfe mit der Determinante der Koeffizienten:
+Nur zwei Äste verlassen den Weg mit genau einer Lösung, nämlich <InlineMath math="k=3" /> an der ersten und <InlineMath math="k=2" /> an der zweiten Verzweigung. Also **sind nur <InlineMath math="2" /> und <InlineMath math="3" /> besondere Werte von <InlineMath math="k" />**, und die Determinante der Koeffizienten bestätigt das.
 
 <BlockMath math="\begin{vmatrix}1&1&1\\2&3&k\\3&k&3\end{vmatrix}=(9-k^2)-(6-3k)+(2k-9)=-(k-2)(k-3)" />
 
 Die Determinante ist genau für <InlineMath math="k=2" /> und <InlineMath math="k=3" /> null, **also genau in den beiden Sonderfällen**.
 
-# Jede Aussage prüfen
+## Jede Aussage prüfen
 
 Die erste Aussage ist falsch. Für <InlineMath math="k=2" /> hat das System **gar keine Lösung**, nicht unendlich viele.
 
 Die zweite Aussage ist falsch. Für <InlineMath math="k=3" /> hat das System unendlich viele Lösungen, also **gibt es sicher eine Lösung**.
 
-Die dritte Aussage ist falsch. Wähle für <InlineMath math="k=3" /> den Wert <InlineMath math="y=1" />, dann ist <InlineMath math="z=0" /> und <InlineMath math="x=1" />. Probe: <InlineMath math="1+1+0=2" />, <InlineMath math="2+3+0=5" /> und <InlineMath math="3+3+0=6" />. Es gibt also **einen Wert von <InlineMath math="k" /> mit einer Lösung, in der <InlineMath math="z=0" /> ist**.
+Die dritte Aussage ist falsch. Wähle für <InlineMath math="k=3" /> den Wert <InlineMath math="y=1" />, dann ist <InlineMath math="z=0" /> und <InlineMath math="x=1" />. Alle drei ursprünglichen Gleichungen sind erfüllt.
+
+<BlockMath math="\begin{aligned}
+x+y+z&=1+1+0=2\\
+2x+3y+3z&=2+3+0=5\\
+3x+3y+3z&=3+3+0=6
+\end{aligned}" />
+
+Es gibt also **einen Wert von <InlineMath math="k" /> mit einer Lösung, in der <InlineMath math="z=0" /> ist**.
 
 Die vierte Aussage ist wahr. Für jedes <InlineMath math="k" /> außer <InlineMath math="2" /> und <InlineMath math="3" /> ist die Lösung eindeutig und **erfüllt immer <InlineMath math="y=0" />**, wie der erste Fall gezeigt hat.
 
-Also sind die erste, zweite und dritte Aussage falsch, und die vierte Aussage ist wahr.
+# Antwort
+
+**Die Aussage zu unendlich vielen Lösungen bei <InlineMath math="k=2" /> ist falsch, die zu keiner Lösung bei <InlineMath math="k=3" /> ist falsch, die, dass kein <InlineMath math="k" /> eine Lösung mit <InlineMath math="z=0" /> liefert, ist falsch, und die zur eindeutigen Lösung mit <InlineMath math="y=0" /> für jedes <InlineMath math="k" /> außer <InlineMath math="2" /> und <InlineMath math="3" /> ist wahr**.

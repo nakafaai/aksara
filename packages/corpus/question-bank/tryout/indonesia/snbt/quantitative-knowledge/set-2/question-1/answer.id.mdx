@@ -1,8 +1,22 @@
+# Diketahui
+
+Bilangan yang diselidiki adalah **<InlineMath math="N=2^{4^{2026}}" />**, menara pangkat yang terlalu besar untuk dihitung langsung. Bilangan dasarnya <InlineMath math="2" />, sedangkan pangkatnya <InlineMath math="4^{2026}" /> memakai **eksponen genap <InlineMath math="2026" />**.
+
+Hanya ujung penulisan desimalnya yang penting, jadi cukup bekerja dengan **sisa pembagian oleh <InlineMath math="100" />**.
+
+# Ditanyakan
+
+Dua digit terakhir dari penulisan desimal bilangan <InlineMath math="N" />.
+
+# Penyelesaian
+
+> Pangkat raksasa dikecilkan dengan panjang siklus sisanya, bukan dengan modulus itu sendiri. Untuk modulus <InlineMath math="25" /> siklusnya <InlineMath math="20" />, jadi yang perlu kamu cari adalah sisa <InlineMath math="4^{2026}" /> jika dibagi <InlineMath math="20" />.
+
 Dua digit terakhir sebuah bilangan adalah **sisanya jika dibagi <InlineMath math="100" />**. Karena <InlineMath math="100=4\times25" /> dan <InlineMath math="4" /> serta <InlineMath math="25" /> tidak punya faktor persekutuan selain <InlineMath math="1" />, kamu bisa mencari sisa pembagian oleh <InlineMath math="4" /> dan oleh <InlineMath math="25" /> secara terpisah, lalu menggabungkannya. Tulisan <InlineMath math="a\equiv b\pmod{25}" /> artinya <InlineMath math="a" /> dan <InlineMath math="b" /> punya sisa yang sama jika dibagi <InlineMath math="25" />.
 
-# Mengecilkan pangkat
+## Mengecilkan pangkat
 
-Mulai dari pangkat dua yang sisanya mudah dihitung. Karena <InlineMath math="2^{10}=1{.}024=41\times25-1" />, berlaku <InlineMath math="2^{10}\equiv-1\pmod{25}" />, sehingga <InlineMath math="2^{20}\equiv1\pmod{25}" />. Jadi sisa pangkat dua jika dibagi <InlineMath math="25" /> **berulang setiap <InlineMath math="20" /> langkah pangkat**, dan kamu cukup tahu sisa pangkatnya jika dibagi <InlineMath math="20" />.
+Mulai dari pangkat dua yang sisanya mudah dihitung. Nilai <InlineMath math="2^{10}=1{.}024" /> hanya satu kurangnya dari <InlineMath math="1{.}025=41\times25" />, jadi berlaku <InlineMath math="2^{10}\equiv-1\pmod{25}" />, sehingga <InlineMath math="2^{20}\equiv1\pmod{25}" />. Jadi sisa pangkat dua jika dibagi <InlineMath math="25" /> **berulang setiap <InlineMath math="20" /> langkah pangkat**, dan kamu cukup tahu sisa pangkatnya jika dibagi <InlineMath math="20" />.
 
 Cari sisa <InlineMath math="4^{2026}" /> jika dibagi <InlineMath math="20" /> lewat pembagi <InlineMath math="4" /> dan <InlineMath math="5" />. Bilangan <InlineMath math="4^{2026}" /> jelas kelipatan <InlineMath math="4" />. Untuk pembagi <InlineMath math="5" />, pakai <InlineMath math="4\equiv-1\pmod 5" />, dan pangkat genap membuat tanda minusnya hilang.
 
@@ -13,7 +27,7 @@ Cari sisa <InlineMath math="4^{2026}" /> jika dibagi <InlineMath math="20" /> le
 
 Dari <InlineMath math="0" /> sampai <InlineMath math="19" />, bilangan yang kelipatan <InlineMath math="4" /> dan bersisa <InlineMath math="1" /> jika dibagi <InlineMath math="5" /> hanya <InlineMath math="16" />. Jadi <InlineMath math="4^{2026}=20k+16" /> untuk suatu bilangan bulat <InlineMath math="k\ge0" />. **Pangkat genap memberi sisa <InlineMath math="16" />**, bukan <InlineMath math="4" /> seperti pada pangkat ganjil.
 
-# Sisa terhadap dua puluh lima dan empat
+## Sisa terhadap dua puluh lima dan empat
 
 Sekarang pakai bentuk pangkat tadi. Faktor <InlineMath math="2^{20}" /> bersisa <InlineMath math="1" />, jadi faktor itu **tidak mengubah sisa**.
 
@@ -25,7 +39,7 @@ N=2^{20k+16}&=\left(2^{20}\right)^{k}\times2^{16}\\
 
 Baris terakhir benar karena <InlineMath math="65{.}536=2{.}621\times25+11" />. Untuk pembagi <InlineMath math="4" />, pangkat <InlineMath math="N" /> jauh lebih besar dari <InlineMath math="2" />, jadi <InlineMath math="N" /> memuat faktor <InlineMath math="2^2=4" /> dan sisanya <InlineMath math="0" />.
 
-# Menggabungkan kedua sisa
+## Menggabungkan kedua sisa
 
 Dari <InlineMath math="0" /> sampai <InlineMath math="99" />, bilangan yang bersisa <InlineMath math="11" /> jika dibagi <InlineMath math="25" /> hanya <InlineMath math="11" />, <InlineMath math="36" />, <InlineMath math="61" />, dan <InlineMath math="86" />. Dari keempatnya, yang habis dibagi <InlineMath math="4" /> hanya <InlineMath math="36" />. Syaratnya **harus kelipatan empat, bukan sekadar genap**, karena <InlineMath math="86" /> genap tetapi <InlineMath math="86=4\times21+2" />.
 
@@ -45,11 +59,15 @@ Grafik dua digit terakhir <InlineMath math="2^n" /> memperlihatkan siklusnya. Mu
   valueLabel="Dua digit terakhir"
 />
 
-# Jebakan pada pilihan lain
+Batang yang disorot pada <InlineMath math="n=16" /> setinggi <InlineMath math="36" />. Karena setiap pangkat berbentuk <InlineMath math="20k+16" /> mendarat di kolom itu, dua digit terakhir <InlineMath math="N" /> bisa dibaca langsung dari batang itu.
+
+## Jebakan pada pilihan lain
 
 - <InlineMath math="16" /> muncul jika kamu memakai pola pangkat ganjil, <InlineMath math="4^{2026}\equiv4\pmod{20}" />, lalu menghitung <InlineMath math="2^4=16" />.
 - <InlineMath math="64" /> muncul jika pangkat dikecilkan dengan digit satuan <InlineMath math="4^{2026}" />, yaitu <InlineMath math="6" />, seolah siklusnya <InlineMath math="10" />, lalu menghitung <InlineMath math="2^6=64" />.
 - <InlineMath math="76" /> muncul jika kamu menganggap <InlineMath math="4^{2026}" /> kelipatan <InlineMath math="20" /> hanya karena kelipatan <InlineMath math="4" />. Padahal <InlineMath math="4^{2026}" /> bersisa <InlineMath math="1" /> jika dibagi <InlineMath math="5" />, jadi **pangkatnya bukan kelipatan dua puluh**, dan bentuk <InlineMath math="2^{20k}" /> yang berakhiran <InlineMath math="76" /> tidak berlaku.
 - <InlineMath math="96" /> muncul jika kamu menulis <InlineMath math="4^{2026}=2^{4052}" /> lalu mengecilkan <InlineMath math="4052" /> dengan sisa pembagian oleh <InlineMath math="20" />, yaitu <InlineMath math="12" />, sehingga mendapat <InlineMath math="2^{12}=4{.}096" />. Yang dibutuhkan adalah sisa <InlineMath math="2^{4052}" /> jika dibagi <InlineMath math="20" />, bukan sisa <InlineMath math="4052" />.
 
-Jadi, dua digit terakhir bilangan <InlineMath math="N=2^{4^{2026}}" /> adalah <InlineMath math="36" />.
+# Jawaban
+
+**Dua digit terakhir bilangan <InlineMath math="N=2^{4^{2026}}" /> adalah <InlineMath math="36" />**.

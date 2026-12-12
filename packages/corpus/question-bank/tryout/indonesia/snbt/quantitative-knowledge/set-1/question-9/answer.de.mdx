@@ -1,6 +1,22 @@
+# Gegeben
+
+Die folgende Logarithmusgleichung verwendet <InlineMath math="x" /> und <InlineMath math="6-x" /> **jeweils als Basis und als Argument**.
+
+<BlockMath math="{}^{x}\log(6-x)+{}^{6-x}\log x=\frac52" />
+
+Deshalb müssen beide Zahlen **positiv und ungleich <InlineMath math="1" />** sein.
+
+# Gesucht
+
+Die Summe aller reellen Zahlen <InlineMath math="x" />, die diese Logarithmusgleichung erfüllen.
+
+# Lösung
+
+> Tauschst du <InlineMath math="x" /> gegen <InlineMath math="6-x" />, ändert sich die Gleichung nicht, also treten gültige Lösungen immer als Paare mit der Summe <InlineMath math="6" /> auf, wie <InlineMath math="2" /> und <InlineMath math="4" />.
+
 Die beiden Logarithmen in der Gleichung sind Kehrwerte voneinander, also wird daraus eine quadratische Gleichung in einer Variablen. Danach muss jeder Kandidat **die Bedingungen für Basis und Argument** erfüllen. Der Plan: Schreibe zuerst die Bedingungen auf, ersetze den Logarithmus durch eine Variable, löse jeden Fall und siebe dann die Kandidaten.
 
-# Die Bedingungen aufschreiben
+## Die Bedingungen aufschreiben
 
 Die Basis eines Logarithmus muss positiv und ungleich <InlineMath math="1" /> sein, und sein Argument (die Zahl, deren Logarithmus du nimmst) muss positiv sein. Hier sind <InlineMath math="x" /> und <InlineMath math="6-x" /> jeweils Basis und Argument zugleich.
 
@@ -8,9 +24,13 @@ Die Basis eines Logarithmus muss positiv und ungleich <InlineMath math="1" /> se
 
 Jeder Kandidat außerhalb dieser Bedingungen **muss gestrichen werden**, auch wenn die Rechnung schön aufgeht.
 
-# Durch eine Variable ersetzen
+## Durch eine Variable ersetzen
 
-Vertauschst du Basis und Argument, wird der Logarithmus zu seinem Kehrwert: <InlineMath math="{}^{b}\log a=\frac{1}{{}^{a}\log b}" />. Setze <InlineMath math="u={}^{x}\log(6-x)" />. Dann ist der zweite Summand gleich <InlineMath math="\frac1u" />.
+Vertauschst du Basis und Argument, wird der Logarithmus zu seinem Kehrwert.
+
+<BlockMath math="{}^{b}\log a=\frac{1}{{}^{a}\log b}" />
+
+Setze <InlineMath math="u={}^{x}\log(6-x)" />. Dann ist der zweite Summand gleich <InlineMath math="\frac1u" />.
 
 <BlockMath math="\begin{aligned}
 u+\frac1u&=\frac52\\
@@ -20,19 +40,19 @@ u+\frac1u&=\frac52\\
 
 Es gibt also **zwei Fälle**, <InlineMath math="u=2" /> oder <InlineMath math="u=\frac12" />.
 
-# Jeden Fall lösen
+## Jeden Fall lösen
 
 Für <InlineMath math="u=2" /> liefert die Definition des Logarithmus <InlineMath math="6-x=x^2" />.
 
 <BlockMath math="x^2+x-6=0\quad\Rightarrow\quad(x+3)(x-2)=0\quad\Rightarrow\quad x=-3\ \text{oder}\ x=2" />
 
-Für <InlineMath math="u=\frac12" /> liefert die Definition <InlineMath math="6-x=\sqrt x" />. Quadriere beide Seiten. **Quadrieren kann falsche Kandidaten erzeugen**, deshalb musst du die Ergebnisse noch einmal prüfen.
+Für <InlineMath math="u=\frac12" /> macht die Definition <InlineMath math="6-x" /> gleich <InlineMath math="\sqrt x" />. Quadriere beide Seiten. **Quadrieren kann falsche Kandidaten erzeugen**, deshalb musst du die Ergebnisse noch einmal prüfen.
 
 <BlockMath math="(6-x)^2=x\quad\Rightarrow\quad x^2-13x+36=0\quad\Rightarrow\quad(x-4)(x-9)=0" />
 
 Die Kandidaten aus diesem Fall sind <InlineMath math="x=4" /> und <InlineMath math="x=9" />.
 
-# Die Kandidaten sieben
+## Die Kandidaten sieben
 
 Der Kandidat <InlineMath math="x=-3" /> fällt weg, weil die Basis <InlineMath math="x" /> negativ ist. Der Kandidat <InlineMath math="x=9" /> fällt weg, weil <InlineMath math="6-9=-3" /> negativ ist. Er **erfüllt auch die Gleichung vor dem Quadrieren nicht**, denn <InlineMath math="6-9=-3" /> ist nicht gleich <InlineMath math="\sqrt9=3" />. Die Kandidaten <InlineMath math="x=2" /> und <InlineMath math="x=4" /> erfüllen alle Bedingungen.
 
@@ -42,12 +62,6 @@ x=4:&\quad {}^{4}\log2+{}^{2}\log4=\frac12+2=\frac52
 \end{aligned}" />
 
 Die Summe der Lösungen ist <InlineMath math="2+4=6" />.
-
-# Die falschen Antworten
-
-Die Antwort <InlineMath math="2" /> entsteht, wenn du nur den Fall <InlineMath math="u=2" /> löst. Die Antwort <InlineMath math="3" /> entsteht, wenn du <InlineMath math="-3" /> behältst, also <InlineMath math="-3+2+4" />. Die Antwort <InlineMath math="12" /> entsteht, wenn du gar keine Bedingung prüfst und alle vier Kandidaten addierst: <InlineMath math="-3+2+4+9" />. Die Antwort <InlineMath math="15" /> entsteht, wenn du **den falschen Kandidaten <InlineMath math="9" /> mitzählst**, also <InlineMath math="2+4+9" />.
-
-Die Summe aller reellen Zahlen, die die Gleichung erfüllen, ist also <InlineMath math="6" />.
 
 Der Graph der linken Seite bestätigt, dass es keine weiteren Lösungen gibt. Im Bereich <InlineMath math="0<x<6" /> schneidet die Gerade <InlineMath math="y=\frac52" /> die Kurve **genau bei <InlineMath math="x=2" /> und <InlineMath math="x=4" />**, während <InlineMath math="x=1" /> und <InlineMath math="x=5" /> Wände sind, die die Kurve nicht berührt.
 
@@ -80,3 +94,16 @@ Der Graph der linken Seite bestätigt, dass es keine weiteren Lösungen gibt. Im
     ],
   }}
 />
+
+Die Kurve erreicht die Höhe <InlineMath math="\frac52" /> nur an diesen beiden Stellen, also **ist keine dritte Lösung durchgerutscht**, und die Summe <InlineMath math="6" /> ist vollständig.
+
+## Die falschen Antworten
+
+- Die Antwort <InlineMath math="2" /> entsteht, wenn du nur den Fall <InlineMath math="u=2" /> löst.
+- Die Antwort <InlineMath math="3" /> entsteht, wenn du <InlineMath math="-3" /> behältst, also <InlineMath math="-3+2+4" />.
+- Die Antwort <InlineMath math="12" /> entsteht, wenn du gar keine Bedingung prüfst und alle vier Kandidaten <InlineMath math="-3" />, <InlineMath math="2" />, <InlineMath math="4" /> und <InlineMath math="9" /> addierst.
+- Die Antwort <InlineMath math="15" /> entsteht, wenn du **den falschen Kandidaten <InlineMath math="9" /> mitzählst**, also <InlineMath math="2+4+9" />.
+
+# Antwort
+
+**Die Summe aller reellen Zahlen <InlineMath math="x" />, die die Gleichung erfüllen, ist <InlineMath math="2+4=6" />**.

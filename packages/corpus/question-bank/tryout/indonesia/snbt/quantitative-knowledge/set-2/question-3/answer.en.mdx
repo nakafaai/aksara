@@ -1,6 +1,20 @@
+# Given
+
+The exponential function <InlineMath math="f(x)=a\cdot b^{x}" /> has real constants <InlineMath math="a" /> and <InlineMath math="b" />, and it is **defined for every real number <InlineMath math="x" />**. Its graph passes through **the points <InlineMath math="(1,12)" /> and <InlineMath math="(3,3)" />**.
+
+The four statements concern how many values of <InlineMath math="b" /> fit, the intersections with the line <InlineMath math="y=10-x" />, the relation <InlineMath math="f(p)=3f(q)" />, and whether <InlineMath math="g(x)=f(x)+x" /> is decreasing.
+
+# Asked
+
+The truth value, true or false, of each of the four statements about the function <InlineMath math="f" />.
+
+# Solution
+
+> Being defined for every real number rules out a negative base, because a fractional power of a negative number isn't real. Once <InlineMath math="b" /> is unique, every statement can be tested on one and the same rule.
+
 First find <InlineMath math="a" /> and <InlineMath math="b" /> from the two points, because all four statements **depend on the complete rule** for <InlineMath math="f" />. Then judge each statement with a proof or a counterexample.
 
-# Finding the constants
+## Finding the constants
 
 The point <InlineMath math="(1,12)" /> gives <InlineMath math="ab=12" />, and the point <InlineMath math="(3,3)" /> gives <InlineMath math="ab^3=3" />. Divide the second equation by the first.
 
@@ -9,17 +23,18 @@ The point <InlineMath math="(1,12)" /> gives <InlineMath math="ab=12" />, and th
 b&=\frac12\ \text{or}\ b=-\frac12
 \end{aligned}" />
 
-The candidate <InlineMath math="b=-\tfrac12" /> drops out. The function <InlineMath math="f" /> **has to be defined for every real number**, including <InlineMath math="x=\tfrac12" />, but <InlineMath math="\left(-\tfrac12\right)^{1/2}=\sqrt{-\tfrac12}" /> isn't a real number. So only <InlineMath math="b=\tfrac12" /> works, then <InlineMath math="a=\tfrac{12}{b}=24" />, and
+The candidate <InlineMath math="b=-\tfrac12" /> drops out. The function <InlineMath math="f" /> **has to be defined for every real number**, including <InlineMath math="x=\tfrac12" />, but <InlineMath math="\left(-\tfrac12\right)^{1/2}" /> is the square root of a negative number, so it isn't real. So only <InlineMath math="b=\tfrac12" /> works, then <InlineMath math="ab=12" /> gives <InlineMath math="a=24" />, and
 
 <BlockMath math="f(x)=24\cdot\left(\tfrac12\right)^{x}=24\cdot2^{-x}" />
 
 The first statement is **false**.
 
-# Intersections with the line
+## Intersections with the line
 
-The intersections of the graph of <InlineMath math="f" /> with the line <InlineMath math="y=10-x" /> are the zeros of <InlineMath math="h(x)=24\cdot2^{-x}+x-10" />. Find the sign of <InlineMath math="h" /> at a few points.
+The intersections of the graph of <InlineMath math="f" /> with the line <InlineMath math="y=10-x" /> are the zeros of the difference function <InlineMath math="h" /> in the first line below. Find the sign of <InlineMath math="h" /> at a few points.
 
 <BlockMath math="\begin{aligned}
+h(x)&=24\cdot2^{-x}+x-10\\
 h(0)&=24+0-10=14>0\\
 h(2)&=6+2-10=-2<0\\
 h(10)&=\tfrac{24}{1{,}024}+10-10=\tfrac{3}{128}>0
@@ -54,9 +69,11 @@ The graph below shows both crossings. The first one is easy to see, between <Inl
   }}
 />
 
+In the picture, the curve <InlineMath math="f" /> bends upward while the line stays straight. So after the second crossing near <InlineMath math="x=10" />, the curve stays above the line.
+
 More than two is impossible too. The slope of <InlineMath math="24\cdot2^{-x}" /> keeps rising, from very steep to almost flat, and the term <InlineMath math="x-10" /> adds a fixed slope. So the slope of <InlineMath math="h" /> always rises, which means <InlineMath math="h" /> can only go down and then up once, and it crosses zero at most twice. The second statement is **true**.
 
-# Comparing two function values
+## Comparing two function values
 
 From <InlineMath math="f(p)=3f(q)" />, divide both sides by <InlineMath math="f(q)" />.
 
@@ -66,9 +83,9 @@ q-p&=\log_2 3\\
 p-q&=-\log_2 3
 \end{aligned}" />
 
-That makes sense because <InlineMath math="f" /> is decreasing: **the bigger value comes from the smaller input**, so <InlineMath math="p<q" /> and <InlineMath math="p-q" /> is negative. But <InlineMath math="{}^{2}\log3=\log_2 3>0" />. The third statement is **false**.
+That makes sense because <InlineMath math="f" /> is decreasing: **the bigger value comes from the smaller input**, so <InlineMath math="p<q" /> and <InlineMath math="p-q" /> is negative. But <InlineMath math="{}^{2}\log3>0" />. The third statement is **false**.
 
-# Whether g always decreases
+## Whether g always decreases
 
 To refute the word "always", **one pair of inputs where <InlineMath math="g" /> goes up** is enough. Take <InlineMath math="x=5" /> and <InlineMath math="x=10" />.
 
@@ -79,4 +96,6 @@ g(10)&=\tfrac{24}{1{,}024}+10=10+\tfrac{3}{128}
 
 The input goes up from <InlineMath math="5" /> to <InlineMath math="10" />, and the value of <InlineMath math="g" /> goes up too, from <InlineMath math="\tfrac{23}{4}" /> to more than <InlineMath math="10" />. For large <InlineMath math="x" />, the term <InlineMath math="f(x)" /> is almost zero, so <InlineMath math="g(x)" /> is almost <InlineMath math="x" />, which keeps rising. The fourth statement is **false**.
 
-So the first statement is false, the second is true, the third is false, and the fourth is false.
+# Answer
+
+**There is only one value of <InlineMath math="b" /> (false), the graph of <InlineMath math="f" /> meets the line <InlineMath math="y=10-x" /> exactly twice (true), <InlineMath math="p-q" /> actually equals <InlineMath math="-{}^{2}\log3" /> (false), and <InlineMath math="g" /> isn't always decreasing (false)**.

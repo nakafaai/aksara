@@ -1,6 +1,18 @@
+# Given
+
+The list holds every positive integer that is **divisible by none of <InlineMath math="4" />, <InlineMath math="6" />, and <InlineMath math="10" />**, in increasing order. Its first ten terms are <InlineMath math="1, 2, 3, 5, 7, 9, 11, 13, 14, 15" />, so numbers such as <InlineMath math="4" />, <InlineMath math="6" />, <InlineMath math="8" />, <InlineMath math="10" />, and <InlineMath math="12" /> are skipped.
+
+# Asked
+
+The number that sits in position <InlineMath math="500" /> of that list.
+
+# Solution
+
+> Two divisibility conditions overlap on the multiples of the pair's lcm, not of the pair's product, because <InlineMath math="4" />, <InlineMath math="6" />, and <InlineMath math="10" /> all share the factor <InlineMath math="2" />.
+
 You're looking for the <InlineMath math="500" />th number among the numbers that aren't divisible by <InlineMath math="4" />, <InlineMath math="6" />, or <InlineMath math="10" />. Listing <InlineMath math="500" /> numbers one by one takes too long. So find **the pattern that repeats** first, count what one round of the pattern holds, and then jump straight to the round that contains the number.
 
-# Finding the length of the pattern
+## Finding the length of the pattern
 
 Call a number that belongs to the list a chosen number. Whether a number is divisible by <InlineMath math="4" />, <InlineMath math="6" />, or <InlineMath math="10" /> depends only on its remainder when you divide it by the lcm of the three. The lcm (least common multiple) is the smallest positive number that all three divide.
 
@@ -8,7 +20,7 @@ Call a number that belongs to the list a chosen number. Whether a number is divi
 
 So the numbers <InlineMath math="n" /> and <InlineMath math="n+60" /> are always both chosen or both not chosen. That means **the pattern of chosen numbers repeats every <InlineMath math="60" /> numbers**. Call each run of <InlineMath math="60" /> consecutive numbers a block.
 
-# Counting one block
+## Counting one block
 
 Let <InlineMath math="B" /> be how many numbers from <InlineMath math="1" /> to <InlineMath math="60" /> are divisible by at least one of <InlineMath math="4" />, <InlineMath math="6" />, and <InlineMath math="10" />. Count <InlineMath math="B" /> with inclusion-exclusion, the way to count a union of groups without counting a shared member twice. Add the multiples of each number, subtract the multiples of each pair, then add back the multiples of all three.
 
@@ -23,7 +35,7 @@ B&=\frac{60}{4}+\frac{60}{6}+\frac{60}{10}-\frac{60}{12}-\frac{60}{20}-\frac{60}
 
 Each block holds <InlineMath math="60-22=38" /> chosen numbers. In the first block, the first six chosen numbers are <InlineMath math="1, 2, 3, 5, 7, 9" />.
 
-# Jumping to the right block
+## Jumping to the right block
 
 Divide <InlineMath math="500" /> by what one block holds.
 
@@ -46,12 +58,19 @@ The chart below shows how many chosen numbers have piled up by the end of each b
   valueRange={{ min: 380, max: 560 }}
 />
 
-# Checking the result
+The gap between the target line and the top of the block <InlineMath math="13" /> bar is <InlineMath math="500-494=6" />, exactly the remainder from the division. So you need **the sixth chosen number** of the block from <InlineMath math="781" /> to <InlineMath math="840" />.
+
+## Checking the result
 
 Check the numbers from <InlineMath math="781" /> to <InlineMath math="789" /> directly. The numbers <InlineMath math="784" /> and <InlineMath math="788" /> are divisible by <InlineMath math="4" />, and <InlineMath math="786" /> is divisible by <InlineMath math="6" />. The rest, <InlineMath math="781, 782, 783, 785, 787, 789" />, are **exactly six chosen numbers**, and the sixth one is <InlineMath math="789" />.
 
-# The wrong options
+## The wrong options
 
-The option <InlineMath math="769" /> comes from **forgetting to add back the multiples of <InlineMath math="60" />**, so a block seems to hold <InlineMath math="39" /> numbers and <InlineMath math="500=12\times39+32" /> points to <InlineMath math="720+49" />. The option <InlineMath math="729=12\times60+9" /> comes from looking in the <InlineMath math="13" />th block, when the <InlineMath math="13" /> full blocks already end at <InlineMath math="780" /> and the remainder falls in the <InlineMath math="14" />th block. The option <InlineMath math="907" /> comes from using the products <InlineMath math="24" />, <InlineMath math="40" />, <InlineMath math="60" />, and <InlineMath math="240" /> for the overlaps, so a block seems to hold <InlineMath math="33" /> numbers. The option <InlineMath math="1{,}031" /> comes from not subtracting the overlaps at all, so a block seems to hold <InlineMath math="60-31=29" /> numbers.
+- The option <InlineMath math="769" /> comes from **forgetting to add back the multiples of <InlineMath math="60" />**, so a block seems to hold <InlineMath math="39" /> numbers and <InlineMath math="500=12\times39+32" /> points to <InlineMath math="720+49" />.
+- The option <InlineMath math="729=12\times60+9" /> comes from looking in the <InlineMath math="13" />th block, when the <InlineMath math="13" /> full blocks already end at <InlineMath math="780" /> and the remainder falls in the <InlineMath math="14" />th block.
+- The option <InlineMath math="907" /> comes from using the products <InlineMath math="24" />, <InlineMath math="40" />, <InlineMath math="60" />, and <InlineMath math="240" /> for the overlaps, so a block seems to hold <InlineMath math="33" /> numbers.
+- The option <InlineMath math="1{,}031" /> comes from not subtracting the overlaps at all, so a block seems to hold <InlineMath math="60-31=29" /> numbers.
 
-So the <InlineMath math="500" />th number in the list is <InlineMath math="789" />.
+# Answer
+
+**The <InlineMath math="500" />th number in the list is <InlineMath math="789" />**.

@@ -1,6 +1,18 @@
+# Diketahui
+
+Kata MAMALIA terdiri atas **tiga huruf A dan dua huruf M**, serta satu L dan satu I. Menukar dua huruf yang sama tidak menghasilkan susunan baru, dan MAMALIA sendiri ikut dihitung. Susunan yang dihitung **tidak boleh memuat dua huruf sama yang bersebelahan**.
+
+# Ditanyakan
+
+Banyak susunan ketujuh huruf itu tanpa dua huruf sama yang bersebelahan, ditulis sebagai bilangan bulat.
+
+# Penyelesaian
+
+> Huruf yang sama tidak bisa dibedakan, jadi susunan M, M, L, I dibagi <InlineMath math="2!" />, dan ketiga A cukup dipilih celahnya tanpa diurutkan.
+
 Kata MAMALIA punya huruf A sebanyak <InlineMath math="3" />, huruf M sebanyak <InlineMath math="2" />, serta L dan I masing-masing <InlineMath math="1" />. Ada dua syarat sekaligus: **tidak ada dua A yang bersebelahan dan tidak ada dua M yang bersebelahan**. Rencananya: penuhi syarat A dulu dengan metode sekat, lalu buang susunan yang masih membuat kedua M menempel.
 
-# Memenuhi syarat huruf A
+## Memenuhi syarat huruf A
 
 Susun dulu empat huruf selain A, yaitu M, M, L, dan I. Karena kedua M sama, banyak susunannya
 
@@ -10,7 +22,7 @@ Empat huruf itu membuat <InlineMath math="5" /> celah, termasuk kedua ujung. Tar
 
 <BlockMath math="12\cdot\binom{5}{3}=12\cdot10=120" />
 
-# Membuang susunan dengan dua M menempel
+## Membuang susunan dengan dua M menempel
 
 Dari <InlineMath math="120" /> susunan tadi, hitung yang kedua M-nya bersebelahan. Itu terjadi jika kedua M bersebelahan di antara empat huruf **dan** tidak ada A yang masuk di antara keduanya.
 
@@ -33,12 +45,18 @@ Diagram berikut merangkum hitungan tadi. Cabang atas memenuhi syarat huruf A, la
     C["Blok MM, L, I: 3! = 6, A di 4 celah: 6 x 4 = 24"] -->|"dibuang"| D`}
 />
 
-# Memeriksa hasil
+Cabang bawah mengurangi <InlineMath math="120" /> sebesar <InlineMath math="24" />, yaitu susunan yang lolos syarat A tetapi masih memuat blok MM. Jadi **angka <InlineMath math="96" /> di ujung kanan adalah susunan yang lolos kedua syarat**.
+
+## Memeriksa hasil
 
 Kata MAMALIA sendiri memenuhi syarat, karena urutan M, A, M, A, L, I, A tidak punya dua huruf sama yang bersebelahan. Penghitungan semua <InlineMath math="420" /> susunan satu per satu juga memberi **tepat <InlineMath math="96" /> susunan** yang lolos.
 
-# Kesalahan yang sering terjadi
+## Kesalahan yang sering terjadi
 
-Jawaban <InlineMath math="120" /> muncul jika **syarat huruf M dilupakan**. Jawaban <InlineMath math="192" /> muncul jika kedua M dianggap huruf berbeda, sehingga setiap susunan terhitung dua kali. Jawaban <InlineMath math="420" /> adalah banyak semua susunan tanpa syarat apa pun.
+- Jawaban <InlineMath math="120" /> muncul jika **syarat huruf M dilupakan**.
+- Jawaban <InlineMath math="192" /> muncul jika kedua M dianggap huruf berbeda, sehingga setiap susunan terhitung dua kali.
+- Jawaban <InlineMath math="420" /> adalah banyak semua susunan tanpa syarat apa pun.
 
-Jadi, banyak susunan yang tidak memuat dua huruf sama bersebelahan adalah <InlineMath math="96" />.
+# Jawaban
+
+**Banyak susunan huruf MAMALIA tanpa dua huruf sama yang bersebelahan adalah <InlineMath math="96" />**.

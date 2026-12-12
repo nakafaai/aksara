@@ -1,6 +1,20 @@
+# Gegeben
+
+Ein Dreieck wird von der Geraden <InlineMath math="y=0" />, der Geraden <InlineMath math="y=2x" /> und der Geraden <InlineMath math="3x+2y=30" /> begrenzt.
+
+Gezählt werden nur Punkte <InlineMath math="(x,y)" /> mit ganzzahligen Koordinaten, die **im Inneren des Dreiecks und nicht auf seinen Seiten liegen**.
+
+# Gesucht
+
+Die Anzahl der Punkte mit ganzzahligen Koordinaten im Inneren des Dreiecks, ohne die Punkte auf seinen Seiten.
+
+# Lösung
+
+> Der Satz von Pick gilt nur, wenn alle Ecken ganzzahlig sind. Hier ist die obere Ecke ein Bruch, also zählst du sicherer Spalte für Spalte mit echten oberen Schranken.
+
 Ein Punkt im Inneren des Dreiecks, der keine Seite berührt, erfüllt drei strenge Ungleichungen zugleich: <InlineMath math="y>0" />, <InlineMath math="y<2x" /> und <InlineMath math="3x+2y<30" />. Der Plan: Bestimme die Ecken und zähle dann die Gitterpunkte **Spalte für Spalte** für jeden Wert von <InlineMath math="x" />.
 
-# Die Ecken des Dreiecks
+## Die Ecken des Dreiecks
 
 Die Gerade <InlineMath math="y=0" /> schneidet <InlineMath math="y=2x" /> in <InlineMath math="(0,0)" /> und <InlineMath math="3x+2y=30" /> in <InlineMath math="(10,0)" />. Die dritte Ecke liegt auf <InlineMath math="y=2x" /> und auf <InlineMath math="3x+2y=30" />.
 
@@ -11,7 +25,7 @@ x&=\frac{30}{7},\quad y=\frac{60}{7}
 
 Diese Spitze ist **kein Gitterpunkt**, also funktionieren Abkürzungen, die ganzzahlige Ecken brauchen, hier nicht. Wegen <InlineMath math="4<\tfrac{30}{7}<5" /> kommt die obere Schranke für <InlineMath math="y" /> bis zur Spalte <InlineMath math="x=4" /> von der Geraden <InlineMath math="y=2x" /> und ab der Spalte <InlineMath math="x=5" /> von der Geraden <InlineMath math="3x+2y=30" />.
 
-# Jede Spalte zählen
+## Jede Spalte zählen
 
 Die Spalten <InlineMath math="x=0" /> und <InlineMath math="x=10" /> enthalten keine inneren Punkte, du brauchst also nur <InlineMath math="x=1" /> bis <InlineMath math="x=9" />. In jeder Spalte muss <InlineMath math="y" /> ganzzahlig sein, mindestens <InlineMath math="1" /> und **kleiner als beide Schranken**. Ist eine Schranke selbst ganzzahlig, zählt dieser Wert nicht mit.
 
@@ -29,7 +43,7 @@ Die Spalten <InlineMath math="x=0" /> und <InlineMath math="x=10" /> enthalten k
 
 <BlockMath math="1+3+5+7+7+5+4+2+1=35" />
 
-# Die Punkte auf den Seiten prüfen
+## Die Punkte auf den Seiten prüfen
 
 Gitterpunkte genau auf einer schrägen Seite sind durch die strengen Zeichen schon ausgeschlossen. Auf der Geraden <InlineMath math="y=2x" /> liegen <InlineMath math="(1,2)" />, <InlineMath math="(2,4)" />, <InlineMath math="(3,6)" /> und <InlineMath math="(4,8)" />. Auf der Geraden <InlineMath math="3x+2y=30" /> liegen <InlineMath math="(6,6)" /> und <InlineMath math="(8,3)" />. **Keiner dieser sechs Punkte wird gezählt**, genau wie in der Tabelle.
 
@@ -65,11 +79,15 @@ Die Abbildung zeigt das Innere des Dreiecks mit gestrichelten Seiten, ein Zeiche
   }}
 />
 
-# Fallen in den anderen Antworten
+Das Bild bestätigt, was die echten Ungleichungen in der Tabelle bedeuten. Die sechs Punkte auf den gestrichelten Linien zählen nicht, während die Gitterpunkte wirklich im eingefärbten Bereich zusammen <InlineMath math="35" /> ergeben, dieselbe Summe wie die Spalten der Tabelle.
+
+## Fallen in den anderen Antworten
 
 - <InlineMath math="52" /> zählt alle Punkte auf allen drei Seiten mit, auch die auf der <InlineMath math="x" />-Achse.
 - <InlineMath math="41" /> zählt die sechs Punkte auf den beiden schrägen Seiten mit, als wären die Zeichen <InlineMath math="\le" />.
 - <InlineMath math="37" /> zählt zusätzlich <InlineMath math="(6,6)" /> und <InlineMath math="(8,3)" /> mit, die beiden Punkte, die genau auf der Geraden <InlineMath math="3x+2y=30" /> liegen.
 - <InlineMath math="33" /> rundet die Spitze auf <InlineMath math="(4,8)" /> und benutzt dann den Satz von Pick, der nur für Dreiecke gilt, deren **Ecken alle Gitterpunkte sind**.
 
-Im Inneren des Dreiecks liegen also <InlineMath math="35" /> Gitterpunkte.
+# Antwort
+
+**Im Inneren des Dreiecks liegen <InlineMath math="35" /> Punkte mit ganzzahligen Koordinaten, die seine Seiten nicht berühren**.

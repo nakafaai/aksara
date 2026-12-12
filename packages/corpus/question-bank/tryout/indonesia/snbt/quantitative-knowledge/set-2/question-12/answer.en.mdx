@@ -1,10 +1,24 @@
+# Given
+
+Three fair six-sided dice are rolled together, and **it is known that the three faces are all different**.
+
+The event of interest is that **the product of the three faces is divisible by <InlineMath math="6" />**.
+
+# Asked
+
+The probability that the product of the three faces is a multiple of <InlineMath math="6" />, given that the faces are all different.
+
+# Solution
+
+> A multiple of <InlineMath math="6" /> needs a factor <InlineMath math="2" /> and a factor <InlineMath math="3" /> at once, and the factor <InlineMath math="2" /> can come from a <InlineMath math="2" />, a <InlineMath math="4" />, or a <InlineMath math="6" />. Counting the failures is safer than listing every success.
+
 The sentence "the three faces are known to be different" makes this a **conditional probability**: you only look at throws whose three faces are different. The plan: set up the new sample space, count the failing outcomes with the complement, then subtract.
 
-# The shrunken sample space
+## The shrunken sample space
 
 There are <InlineMath math="6\times5\times4=120" /> ordered throws with three different faces. Each set of three different numbers shows up in <InlineMath math="3!=6" /> orders, so **looking at the sets is enough**. There are <InlineMath math="\binom63=20" /> sets of three numbers from <InlineMath math="\{1,2,3,4,5,6\}" />, all equally likely.
 
-# Complement and overlap
+## Complement and overlap
 
 A product that's a multiple of <InlineMath math="6" /> needs an even number and a multiple of <InlineMath math="3" />. Count the sets that fail.
 
@@ -17,7 +31,7 @@ A product that's a multiple of <InlineMath math="6" /> needs an even number and 
 P&=\frac{20-5}{20}=\frac{15}{20}=\frac34
 \end{aligned}" />
 
-# Checking by direct counting
+## Checking by direct counting
 
 Any set that contains <InlineMath math="6" /> **works for sure**: <InlineMath math="\binom52=10" /> sets. Without <InlineMath math="6" />, the set needs <InlineMath math="3" /> and at least one of <InlineMath math="2" /> or <InlineMath math="4" />, which gives <InlineMath math="\{1,2,3\}" />, <InlineMath math="\{2,3,5\}" />, <InlineMath math="\{1,3,4\}" />, <InlineMath math="\{3,4,5\}" />, and <InlineMath math="\{2,3,4\}" />. The total is <InlineMath math="10+5=15" />, the same as the complement count.
 
@@ -32,11 +46,15 @@ The chart below splits the <InlineMath math="20" /> equally likely sets into thr
   valueLabel="Number of sets"
 />
 
-# Traps in the other options
+The middle bar, only <InlineMath math="5" /> high, is the one most often missed. Even without a <InlineMath math="6" />, the product is still a multiple of <InlineMath math="6" /> as long as there is a <InlineMath math="3" /> and an even face, so the successful sets add up to <InlineMath math="15" />.
+
+## Traps in the other options
 
 - <InlineMath math="\tfrac{5}{12}" /> divides the <InlineMath math="15\times6=90" /> successful ordered throws by <InlineMath math="216" />, but **the denominator has to be <InlineMath math="120" />**.
 - <InlineMath math="\tfrac12" /> assumes a <InlineMath math="6" /> must appear, so it only counts <InlineMath math="10" /> of the <InlineMath math="20" /> sets.
 - <InlineMath math="\tfrac{13}{20}" /> assumes **the factor two can only come from a face of two**, forgetting the face <InlineMath math="4" />. Then it only counts the sets that contain <InlineMath math="6" /> or contain both <InlineMath math="2" /> and <InlineMath math="3" />, which is <InlineMath math="10+3=13" /> sets.
 - <InlineMath math="\tfrac{7}{10}" /> misses the set <InlineMath math="\{2,3,4\}" /> in the direct count.
 
-So the probability that the product of the three faces is a multiple of <InlineMath math="6" /> is <InlineMath math="\tfrac34" />.
+# Answer
+
+**The probability that the product of three different dice faces is divisible by <InlineMath math="6" /> is <InlineMath math="\tfrac34" />**.

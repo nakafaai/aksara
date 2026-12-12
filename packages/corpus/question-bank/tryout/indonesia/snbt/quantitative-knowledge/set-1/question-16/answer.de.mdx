@@ -1,18 +1,34 @@
+# Gegeben
+
+Die Funktionen <InlineMath math="f" /> und <InlineMath math="g" /> sind durch diese Vorschriften gegeben, mit **der Bedingung <InlineMath math="x\neq4" />** für <InlineMath math="f" />.
+
+<BlockMath math="f(x)=\frac{2x+3}{x-4},\ x\neq4,\qquad g(x)=3x-1" />
+
+Das Zeichen <InlineMath math="(g\circ f)^{-1}" /> bedeutet **die Umkehrfunktion der Verkettung <InlineMath math="g\circ f" />**, nicht den Kehrwert einer Zahl.
+
+# Gesucht
+
+Der Wert von <InlineMath math="(g\circ f)^{-1}(8)" />.
+
+# Lösung
+
+> <InlineMath math="(g\circ f)^{-1}(8)" /> zu finden heißt, das <InlineMath math="x" /> zu finden, für das <InlineMath math="g(f(x))" /> den Wert <InlineMath math="8" /> hat, die vollständige Umkehrformel brauchst du also nicht.
+
 Der Wert <InlineMath math="(g\circ f)^{-1}(8)" /> ist **die Zahl <InlineMath math="x" />, die <InlineMath math="g\circ f" /> auf <InlineMath math="8" /> abbildet**. Der Exponent <InlineMath math="-1" /> steht hier für eine Umkehrfunktion, du suchst also eine Eingabe und nicht den Kehrwert einer Zahl. Der Plan: Mach zuerst den Schritt <InlineMath math="g" /> rückgängig und dann den Schritt <InlineMath math="f" />.
 
-# Die Reihenfolge des Rückgängigmachens festlegen
+## Die Reihenfolge des Rückgängigmachens festlegen
 
 Die Funktion <InlineMath math="g\circ f" /> führt zuerst <InlineMath math="f" /> und dann <InlineMath math="g" /> aus. Um zur Eingabe zurückzukommen, machst du den letzten Schritt zuerst rückgängig. Also **kehrt die Umkehrung einer Verkettung die Reihenfolge um**.
 
 <BlockMath math="(g\circ f)^{-1}(8)=f^{-1}\left(g^{-1}(8)\right)" />
 
-# Die äußere Funktion rückgängig machen
+## Die äußere Funktion rückgängig machen
 
 Suche die Zahl <InlineMath math="y" /> mit <InlineMath math="g(y)=8" />. Diese Zahl **muss der Wert von <InlineMath math="f(x)" /> sein**.
 
 <BlockMath math="3y-1=8\quad\Rightarrow\quad y=3" />
 
-# Die innere Funktion rückgängig machen
+## Die innere Funktion rückgängig machen
 
 Suche jetzt <InlineMath math="x" /> mit <InlineMath math="f(x)=3" />. Multipliziere beide Seiten mit <InlineMath math="x-4" />, das **wegen <InlineMath math="x\neq4" /> nicht null ist**.
 
@@ -36,12 +52,25 @@ Das Diagramm fasst beide Schritte zusammen. Die durchgezogenen Pfeile folgen <In
     Y -.->|"Schritt 2: f rückgängig, (2x + 3)/(x - 4) = 3"| X`}
 />
 
-# Das Ergebnis prüfen
+Beide gestrichelten Pfeile laufen durch den mittleren Kasten <InlineMath math="f(x)=3" />, also **verbindet der Zwischenwert <InlineMath math="3" /> die beiden Schritte**. Der Rückweg endet genau bei <InlineMath math="15" />, der gesuchten Eingabe.
 
-Setze <InlineMath math="15" /> in <InlineMath math="g\circ f" /> ein: <InlineMath math="f(15)=\frac{33}{11}=3" />, dann <InlineMath math="g(3)=9-1=8" />. **Du landest wieder bei <InlineMath math="8" />**, also ist <InlineMath math="15" /> wirklich die gesuchte Eingabe.
+## Das Ergebnis prüfen
 
-# Die falschen Antworten
+Setze <InlineMath math="15" /> in <InlineMath math="g\circ f" /> ein und folge dem Weg vorwärts.
 
-Die Antwort <InlineMath math="\frac{53}{4}" /> ist <InlineMath math="(g\circ f)(8)" />, hier fehlt die Umkehrung: <InlineMath math="f(8)=\frac{19}{4}" /> und <InlineMath math="g\left(\frac{19}{4}\right)=\frac{53}{4}" />. Die Antwort <InlineMath math="\frac{4}{53}" /> liest <InlineMath math="(g\circ f)^{-1}(8)" /> als **den Kehrwert <InlineMath math="\frac{1}{(g\circ f)(8)}" />**. Die Antwort <InlineMath math="\frac{41}{18}" /> verwendet die falsche Reihenfolge, <InlineMath math="g^{-1}\left(f^{-1}(8)\right)" />, mit <InlineMath math="f^{-1}(8)=\frac{35}{6}" />. Die Antwort <InlineMath math="-\frac19" /> macht <InlineMath math="g" /> richtig rückgängig, liest aber <InlineMath math="f^{-1}(3)" /> als <InlineMath math="\frac{1}{f(3)}=\frac{3-4}{9}" />.
+<BlockMath math="f(15)=\frac{33}{11}=3,\qquad g(3)=9-1=8" />
 
-Der Wert von <InlineMath math="(g\circ f)^{-1}(8)" /> ist also <InlineMath math="15" />.
+**Du landest wieder bei <InlineMath math="8" />**, also ist <InlineMath math="15" /> wirklich die gesuchte Eingabe.
+
+## Die falschen Antworten
+
+| Antwort | Woher sie kommt |
+| :--- | :--- |
+| <InlineMath math="\frac{53}{4}" /> | Du berechnest <InlineMath math="(g\circ f)(8)" /> und vergisst die Umkehrung, also <InlineMath math="f(8)=\frac{19}{4}" /> und dann <InlineMath math="g\left(\frac{19}{4}\right)=\frac{53}{4}" />. |
+| <InlineMath math="\frac{4}{53}" /> | Du liest <InlineMath math="(g\circ f)^{-1}(8)" /> als **den Kehrwert <InlineMath math="\frac{1}{(g\circ f)(8)}" />**. |
+| <InlineMath math="\frac{41}{18}" /> | Du verwendest die falsche Reihenfolge, <InlineMath math="g^{-1}\left(f^{-1}(8)\right)" />, mit <InlineMath math="f^{-1}(8)=\frac{35}{6}" />. |
+| <InlineMath math="-\frac19" /> | Du machst <InlineMath math="g" /> richtig rückgängig, liest aber <InlineMath math="f^{-1}(3)" /> als <InlineMath math="\frac{1}{f(3)}=\frac{3-4}{9}" />. |
+
+# Antwort
+
+**Der Wert von <InlineMath math="(g\circ f)^{-1}(8)" /> ist <InlineMath math="15" />**.

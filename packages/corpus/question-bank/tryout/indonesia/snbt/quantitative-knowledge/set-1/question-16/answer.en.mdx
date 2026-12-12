@@ -1,18 +1,34 @@
+# Given
+
+The functions <InlineMath math="f" /> and <InlineMath math="g" /> are given by these rules, with **the condition <InlineMath math="x\neq4" />** for <InlineMath math="f" />.
+
+<BlockMath math="f(x)=\frac{2x+3}{x-4},\ x\neq4,\qquad g(x)=3x-1" />
+
+The symbol <InlineMath math="(g\circ f)^{-1}" /> means **the inverse of the composition <InlineMath math="g\circ f" />**, not the reciprocal of a number.
+
+# Asked
+
+The value of <InlineMath math="(g\circ f)^{-1}(8)" />.
+
+# Solution
+
+> Finding <InlineMath math="(g\circ f)^{-1}(8)" /> is the same as finding the <InlineMath math="x" /> that makes <InlineMath math="g(f(x))" /> equal <InlineMath math="8" />, so you never need the full inverse formula.
+
 The value <InlineMath math="(g\circ f)^{-1}(8)" /> is **the number <InlineMath math="x" /> that <InlineMath math="g\circ f" /> sends to <InlineMath math="8" />**. The exponent <InlineMath math="-1" /> here means an inverse function, so you're looking for an input, not the reciprocal of a number. The plan: undo the step <InlineMath math="g" /> first, then undo the step <InlineMath math="f" />.
 
-# Choosing the order to undo the functions
+## Choosing the order to undo the functions
 
 The function <InlineMath math="g\circ f" /> does <InlineMath math="f" /> first and then <InlineMath math="g" />. To get back to the input, you undo the last step first. So **the inverse of a composition reverses the order**.
 
 <BlockMath math="(g\circ f)^{-1}(8)=f^{-1}\left(g^{-1}(8)\right)" />
 
-# Undoing the outer function
+## Undoing the outer function
 
 Find the number <InlineMath math="y" /> with <InlineMath math="g(y)=8" />. This is the number that **must be the value of <InlineMath math="f(x)" />**.
 
 <BlockMath math="3y-1=8\quad\Rightarrow\quad y=3" />
 
-# Undoing the inner function
+## Undoing the inner function
 
 Now find <InlineMath math="x" /> with <InlineMath math="f(x)=3" />. Multiply both sides by <InlineMath math="x-4" />, which **isn't zero because <InlineMath math="x\neq4" />**.
 
@@ -36,12 +52,25 @@ The diagram below sums up both steps. The top arrows follow <InlineMath math="g\
     Y -.->|"step 2: undo f, (2x + 3)/(x - 4) = 3"| X`}
 />
 
-# Checking the result
+Both dashed arrows pass through the middle box <InlineMath math="f(x)=3" />, so **the in-between value <InlineMath math="3" /> links the two steps**. The backward path ends exactly at <InlineMath math="15" />, the input you want.
 
-Put <InlineMath math="15" /> into <InlineMath math="g\circ f" />: <InlineMath math="f(15)=\frac{33}{11}=3" />, then <InlineMath math="g(3)=9-1=8" />. **You land back on <InlineMath math="8" />**, so <InlineMath math="15" /> really is the input you want.
+## Checking the result
 
-# The wrong options
+Put <InlineMath math="15" /> into <InlineMath math="g\circ f" /> and follow the forward path.
 
-The option <InlineMath math="\frac{53}{4}" /> is <InlineMath math="(g\circ f)(8)" />, which forgets the inverse: <InlineMath math="f(8)=\frac{19}{4}" /> and <InlineMath math="g\left(\frac{19}{4}\right)=\frac{53}{4}" />. The option <InlineMath math="\frac{4}{53}" /> reads <InlineMath math="(g\circ f)^{-1}(8)" /> as **the reciprocal <InlineMath math="\frac{1}{(g\circ f)(8)}" />**. The option <InlineMath math="\frac{41}{18}" /> uses the wrong order, <InlineMath math="g^{-1}\left(f^{-1}(8)\right)" />, with <InlineMath math="f^{-1}(8)=\frac{35}{6}" />. The option <InlineMath math="-\frac19" /> undoes <InlineMath math="g" /> correctly but reads <InlineMath math="f^{-1}(3)" /> as <InlineMath math="\frac{1}{f(3)}=\frac{3-4}{9}" />.
+<BlockMath math="f(15)=\frac{33}{11}=3,\qquad g(3)=9-1=8" />
 
-So the value of <InlineMath math="(g\circ f)^{-1}(8)" /> is <InlineMath math="15" />.
+**You land back on <InlineMath math="8" />**, so <InlineMath math="15" /> really is the input you want.
+
+## The wrong options
+
+| Option | Where it comes from |
+| :--- | :--- |
+| <InlineMath math="\frac{53}{4}" /> | Computing <InlineMath math="(g\circ f)(8)" /> and forgetting the inverse, so <InlineMath math="f(8)=\frac{19}{4}" /> and then <InlineMath math="g\left(\frac{19}{4}\right)=\frac{53}{4}" />. |
+| <InlineMath math="\frac{4}{53}" /> | Reading <InlineMath math="(g\circ f)^{-1}(8)" /> as **the reciprocal <InlineMath math="\frac{1}{(g\circ f)(8)}" />**. |
+| <InlineMath math="\frac{41}{18}" /> | Using the wrong order, <InlineMath math="g^{-1}\left(f^{-1}(8)\right)" />, with <InlineMath math="f^{-1}(8)=\frac{35}{6}" />. |
+| <InlineMath math="-\frac19" /> | Undoing <InlineMath math="g" /> correctly but reading <InlineMath math="f^{-1}(3)" /> as <InlineMath math="\frac{1}{f(3)}=\frac{3-4}{9}" />. |
+
+# Answer
+
+**The value of <InlineMath math="(g\circ f)^{-1}(8)" /> is <InlineMath math="15" />**.

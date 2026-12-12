@@ -1,21 +1,45 @@
+# Given
+
+The function <InlineMath math="f" /> is a ratio of two linear expressions.
+
+<BlockMath math="f(x)=\frac{3x-1}{x+1}" />
+
+The function is defined for **every real number except <InlineMath math="-1" />**, and <InlineMath math="f^{-1}" /> is its inverse.
+
+The four statements test the formula for <InlineMath math="f\circ f" />, the range of <InlineMath math="f\circ f" />, how many points the graphs of <InlineMath math="f" /> and <InlineMath math="f^{-1}" /> share, and the domain of <InlineMath math="f^{-1}" />.
+
+# Asked
+
+Whether each of the four statements about <InlineMath math="f\circ f" /> and <InlineMath math="f^{-1}" /> is true or false.
+
+# Solution
+
+> Simplifying a nested fraction can wipe out a condition from the inner step, such as <InlineMath math="x\neq-1" />, yet that condition still applies to <InlineMath math="f\circ f" />.
+
 Each statement needs its own check, and two of them depend on **the numbers left out of a domain**. The plan: build <InlineMath math="f\circ f" /> with its domain, find its range, find <InlineMath math="f^{-1}" /> with its domain, and then find where the graphs of <InlineMath math="f" /> and <InlineMath math="f^{-1}" /> meet.
 
-# Building the composition
+## Building the composition
 
-The value <InlineMath math="f(f(x))" /> exists only when <InlineMath math="f(x)" /> exists and <InlineMath math="f(x)" /> can go into <InlineMath math="f" /> again. So you need **<InlineMath math="x\neq-1" /> and <InlineMath math="f(x)\neq-1" />**. The second condition fails only at <InlineMath math="x=0" />, because <InlineMath math="3x-1=-(x+1)" /> gives <InlineMath math="x=0" />.
+The value <InlineMath math="f(f(x))" /> exists only when <InlineMath math="f(x)" /> exists and <InlineMath math="f(x)" /> can go into <InlineMath math="f" /> again. So you need **<InlineMath math="x\neq-1" /> and <InlineMath math="f(x)\neq-1" />**. The second condition fails only at <InlineMath math="x=0" />, because that is where the numerator <InlineMath math="3x-1" /> equals the negative of the denominator.
 
 <BlockMath math="\begin{aligned}
 f(f(x))&=\frac{3\cdot\frac{3x-1}{x+1}-1}{\frac{3x-1}{x+1}+1}=\frac{3(3x-1)-(x+1)}{(3x-1)+(x+1)}\\
 &=\frac{8x-4}{4x}=\frac{2x-1}{x}
 \end{aligned}" />
 
-This formula is right, but only for <InlineMath math="x\neq-1" /> and <InlineMath math="x\neq0" />. The first statement includes <InlineMath math="x=-1" />, where <InlineMath math="f(-1)" /> isn't defined. The formula gives <InlineMath math="\frac{-3}{-1}=3" /> there, but <InlineMath math="f(f(-1))" /> doesn't exist. So **the first statement is false**.
+This formula is right, but only for <InlineMath math="x\neq-1" /> and <InlineMath math="x\neq0" />. The first statement includes <InlineMath math="x=-1" />, where <InlineMath math="f(-1)" /> isn't defined. The formula gives the value <InlineMath math="3" /> there, but <InlineMath math="f(f(-1))" /> doesn't exist. So **the first statement is false**.
 
-# Finding the range of the composition
+## Finding the range of the composition
 
-Write <InlineMath math="f(f(x))=2-\frac1x" />. Since <InlineMath math="x\neq0" />, the value <InlineMath math="\frac1x" /> is never zero, so the output is never <InlineMath math="2" />. Since <InlineMath math="x\neq-1" />, the output <InlineMath math="2-\frac{1}{-1}=3" /> never shows up either, because only <InlineMath math="x=-1" /> gives <InlineMath math="3" />. Every other value <InlineMath math="y" /> is reached by <InlineMath math="x=\frac{1}{2-y}" />, which is neither <InlineMath math="0" /> nor <InlineMath math="-1" /> when <InlineMath math="y\neq2" /> and <InlineMath math="y\neq3" />. So **the range of <InlineMath math="f\circ f" /> is every real number except <InlineMath math="2" /> and <InlineMath math="3" />**, and the second statement is true.
+Write <InlineMath math="f(f(x))=2-\frac1x" />. Since <InlineMath math="x\neq0" />, the value <InlineMath math="\frac1x" /> is never zero, so the output is never <InlineMath math="2" />. Since <InlineMath math="x\neq-1" />, the output <InlineMath math="3" /> never shows up either, because only <InlineMath math="x=-1" /> gives <InlineMath math="3" />.
 
-# Finding the inverse and its domain
+Every other value <InlineMath math="y" /> is reached by this <InlineMath math="x" />.
+
+<BlockMath math="2-\frac1x=y\quad\Rightarrow\quad x=\frac{1}{2-y}" />
+
+That <InlineMath math="x" /> is neither <InlineMath math="0" /> nor <InlineMath math="-1" /> when <InlineMath math="y\neq2" /> and <InlineMath math="y\neq3" />. So **the range of <InlineMath math="f\circ f" /> is every real number except <InlineMath math="2" /> and <InlineMath math="3" />**, and the second statement is true.
+
+## Finding the inverse and its domain
 
 Write <InlineMath math="y=f(x)" /> and solve for <InlineMath math="x" /> in terms of <InlineMath math="y" />.
 
@@ -25,9 +49,15 @@ x(y-3)&=-1-y\\
 x&=\frac{y+1}{3-y}
 \end{aligned}" />
 
-So <InlineMath math="f^{-1}(x)=\frac{x+1}{3-x}" />. The domain of an inverse **is the range of the original function**. The value <InlineMath math="3" /> is never reached by <InlineMath math="f" />, because <InlineMath math="3x-1=3x+3" /> is impossible. On the other hand, <InlineMath math="-1" /> is reached, since <InlineMath math="f(0)=-1" />, so <InlineMath math="f^{-1}(-1)=0" /> exists. The domain of <InlineMath math="f^{-1}" /> is every real number except <InlineMath math="3" />, so the fourth statement is false.
+Renaming the variable gives the formula for the inverse.
 
-# Finding where the graphs meet
+<BlockMath math="f^{-1}(x)=\frac{x+1}{3-x}" />
+
+The domain of an inverse **is the range of the original function**.
+
+The value <InlineMath math="3" /> is never reached by <InlineMath math="f" />, because <InlineMath math="y=3" /> would force <InlineMath math="3x-1" /> to equal <InlineMath math="3x+3" />, which is impossible. On the other hand, <InlineMath math="-1" /> is reached, since <InlineMath math="f(0)=-1" />, so <InlineMath math="f^{-1}(-1)=0" /> exists. The domain of <InlineMath math="f^{-1}" /> is every real number except <InlineMath math="3" />, so the fourth statement is false.
+
+## Finding where the graphs meet
 
 A meeting point satisfies <InlineMath math="f(x)=f^{-1}(x)" /> with <InlineMath math="x\neq-1" /> and <InlineMath math="x\neq3" />. Cross-multiply the two fractions.
 
@@ -39,7 +69,7 @@ A meeting point satisfies <InlineMath math="f(x)=f^{-1}(x)" /> with <InlineMath 
 4(x-1)^2&=0
 \end{aligned}" />
 
-The only solution is <InlineMath math="x=1" />, and <InlineMath math="f(1)=\frac22=1" />. The two graphs **meet at exactly the point <InlineMath math="(1,1)" />**, so the third statement is true.
+The only solution is <InlineMath math="x=1" />, and <InlineMath math="f(1)=1" /> because its numerator and denominator are both <InlineMath math="2" />. The two graphs **meet at exactly the point <InlineMath math="(1,1)" />**, so the third statement is true.
 
 The graphs of both functions show the same result. The graph of <InlineMath math="f^{-1}" /> mirrors the graph of <InlineMath math="f" /> in the line <InlineMath math="y=x" />. The double root of <InlineMath math="4(x-1)^2=0" /> shows up as **both curves only touching the line <InlineMath math="y=x" /> at one point**, without crossing to the other side.
 
@@ -75,8 +105,19 @@ The graphs of both functions show the same result. The graph of <InlineMath math
   }}
 />
 
-# Checking the results
+In the picture the two curves meet only at <InlineMath math="(1,1)" /> on the mirror line. The left branch of <InlineMath math="f" /> always stays above the line <InlineMath math="y=3" />, while the right branch of <InlineMath math="f^{-1}" /> always stays below <InlineMath math="y=-1" />, so there is no other meeting point and **the third statement is true**.
 
-Test the composition formula at <InlineMath math="x=2" />. Working it out directly gives <InlineMath math="f(2)=\frac53" /> and <InlineMath math="f\left(\frac53\right)=\frac{4}{\frac83}=\frac32" />. The formula <InlineMath math="\frac{2x-1}{x}" /> also gives <InlineMath math="\frac32" />, so **the formula matches at an allowed point**. Test the inverse too: <InlineMath math="f^{-1}(2)=\frac{2+1}{3-2}=3" />, and indeed <InlineMath math="f(3)=\frac{8}{4}=2" />.
+## Checking the results
 
-So the first statement is false, the second is true, the third is true, and the fourth is false.
+Test the composition formula at <InlineMath math="x=2" />, then test the inverse at <InlineMath math="2" />.
+
+<BlockMath math="\begin{aligned}
+f(2)&=\frac53,\qquad f\left(\frac53\right)=\frac{4}{\frac83}=\frac32=\frac{2\cdot2-1}{2}\\
+f^{-1}(2)&=\frac{2+1}{3-2}=3,\qquad f(3)=\frac{8}{4}=2
+\end{aligned}" />
+
+Direct work and the formula for <InlineMath math="f\circ f" /> both give <InlineMath math="\frac32" />, so **the formula matches at an allowed point**, and <InlineMath math="f^{-1}" /> really undoes <InlineMath math="f" />.
+
+# Answer
+
+**The composition formula for every <InlineMath math="x\neq0" /> is False, the range of <InlineMath math="f\circ f" /> without <InlineMath math="2" /> and <InlineMath math="3" /> is True, exactly one meeting point at <InlineMath math="(1,1)" /> is True, and the domain of <InlineMath math="f^{-1}" /> without <InlineMath math="-1" /> is False**.

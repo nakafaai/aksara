@@ -1,6 +1,22 @@
+# Given
+
+The quadratic equation below contains a parameter <InlineMath math="m" /> that is an **integer**.
+
+<BlockMath math="mx^2+(8-3m)x+3m-1=0" />
+
+The equation must have **two different real roots**, and **both must be greater than <InlineMath math="1" />**. The coefficient of <InlineMath math="x^2" /> is <InlineMath math="m" /> itself, so the sign of <InlineMath math="m" /> decides which way the parabola opens.
+
+# Asked
+
+The number of integers <InlineMath math="m" /> that make both roots of the equation real, different, and greater than <InlineMath math="1" />.
+
+# Solution
+
+> The sign test on <InlineMath math="f(1)" />, the value of the left side at <InlineMath math="x=1" />, reverses when the parabola opens downward. Shifting the roots to <InlineMath math="y=x-1" /> and demanding that the sum and product of the <InlineMath math="y" /> values are both positive works whatever the sign of <InlineMath math="m" />.
+
 You're looking for the number of integers <InlineMath math="m" /> for which the equation has two different real roots, <InlineMath math="x_1" /> and <InlineMath math="x_2" />, both greater than <InlineMath math="1" />. The equation **has to be a real quadratic**, so <InlineMath math="m\ne0" />. The plan: check the discriminant, then shift both roots by <InlineMath math="1" /> so that "greater than <InlineMath math="1" />" becomes "positive".
 
-# The condition for two different roots
+## The condition for two different roots
 
 Two different real roots appear exactly when **the discriminant is positive**, not just non-negative.
 
@@ -11,20 +27,25 @@ D&=(8-3m)^2-4m(3m-1)\\
 &=-(3m-4)(m+16)
 \end{aligned}" />
 
-So <InlineMath math="D>0" /> means <InlineMath math="(3m-4)(m+16)<0" />, that is, <InlineMath math="-16<m<\tfrac43" />. At <InlineMath math="m=-16" />, the equation becomes <InlineMath math="-(4x-7)^2=0" />, with two equal roots, <InlineMath math="\tfrac74" />.
+So <InlineMath math="D>0" /> means the product <InlineMath math="(3m-4)(m+16)" /> must be negative, which puts <InlineMath math="m" /> between its two zeros.
 
-# Shifting the roots
+<BlockMath math="-16<m<\tfrac43" />
+
+At <InlineMath math="m=-16" />, the equation becomes <InlineMath math="-(4x-7)^2=0" />, with two equal roots, <InlineMath math="\tfrac74" />.
+
+## Shifting the roots
 
 Let <InlineMath math="y_1=x_1-1" /> and <InlineMath math="y_2=x_2-1" />. Both roots are greater than <InlineMath math="1" /> exactly when <InlineMath math="y_1" /> and <InlineMath math="y_2" /> are positive. Two real numbers are **both positive exactly when their product is positive and their sum is positive**: a positive product gives them the same sign, and a positive sum makes that sign positive.
 
-From the sum and product of roots, <InlineMath math="x_1+x_2=\tfrac{3m-8}{m}" /> and <InlineMath math="x_1x_2=\tfrac{3m-1}{m}" />.
+The sum and product of roots express <InlineMath math="x_1+x_2" /> and <InlineMath math="x_1x_2" /> in terms of <InlineMath math="m" />, and both feed straight into <InlineMath math="y_1" /> and <InlineMath math="y_2" />.
 
 <BlockMath math="\begin{aligned}
+x_1+x_2&=\frac{3m-8}{m},\quad x_1x_2=\frac{3m-1}{m}\\
 y_1+y_2&=(x_1+x_2)-2=\frac{3m-8-2m}{m}=\frac{m-8}{m}\\
 y_1y_2&=x_1x_2-(x_1+x_2)+1=\frac{3m-1-3m+8+m}{m}=\frac{m+7}{m}
 \end{aligned}" />
 
-# The sign of the leading coefficient
+## The sign of the leading coefficient
 
 A fraction is positive exactly when its numerator and denominator have the same sign. So **don't multiply by <InlineMath math="m" /> before you know its sign**.
 
@@ -33,11 +54,18 @@ A fraction is positive exactly when its numerator and denominator have the same 
 \frac{m+7}{m}>0&\iff m<-7\ \text{or}\ m>0
 \end{aligned}" />
 
-The discriminant forces <InlineMath math="m<\tfrac43" />, so <InlineMath math="m>8" /> is impossible. What's left is <InlineMath math="m<0" /> and <InlineMath math="m<-7" />, together with <InlineMath math="m>-16" />, so <InlineMath math="-16<m<-7" />. The integers are <InlineMath math="-15" />, <InlineMath math="-14" />, up to <InlineMath math="-8" />, which is <InlineMath math="8" /> values.
+The discriminant forces <InlineMath math="m<\tfrac43" />, so <InlineMath math="m>8" /> is impossible. What's left is <InlineMath math="m<0" /> and <InlineMath math="m<-7" />, together with <InlineMath math="m>-16" />, so <InlineMath math="m" /> must lie strictly between <InlineMath math="-16" /> and <InlineMath math="-7" />. The integers are <InlineMath math="-15" />, <InlineMath math="-14" />, up to <InlineMath math="-8" />, which is <InlineMath math="8" /> values.
 
-# Checking the edges
+## Checking the edges
 
-Check both ends. For <InlineMath math="m=-7" />, the equation is <InlineMath math="-7x^2+29x-22=-(x-1)(7x-22)=0" />, so one root is exactly <InlineMath math="1" /> and **this end really has to go**. For <InlineMath math="m=-8" />, the equation is <InlineMath math="-8x^2+32x-25=0" /> with roots <InlineMath math="x=2\pm\tfrac{\sqrt{14}}{4}" />. Since <InlineMath math="\sqrt{14}<4" />, both roots lie between <InlineMath math="1" /> and <InlineMath math="3" />, so <InlineMath math="m=-8" /> works.
+Check both ends. For <InlineMath math="m=-7" /> and <InlineMath math="m=-8" />, the equation becomes the following.
+
+<BlockMath math="\begin{aligned}
+m=-7&:\quad -7x^2+29x-22=-(x-1)(7x-22)=0\\
+m=-8&:\quad -8x^2+32x-25=0,\quad x=2\pm\frac{\sqrt{14}}{4}
+\end{aligned}" />
+
+At <InlineMath math="m=-7" />, one root is exactly <InlineMath math="1" />, so **this end really has to go**. At <InlineMath math="m=-8" />, the value <InlineMath math="\sqrt{14}" /> is less than <InlineMath math="4" /> because <InlineMath math="4^2=16" />, so both roots lie between <InlineMath math="1" /> and <InlineMath math="3" />, and <InlineMath math="m=-8" /> works.
 
 Graphing three values of <InlineMath math="m" /> shows the boundary. For <InlineMath math="m=-8" />, both crossings with the <InlineMath math="x" />-axis sit right of the line <InlineMath math="x=1" />. For <InlineMath math="m=-7" />, one crossing **sits exactly on that line**, and for <InlineMath math="m=-3" />, one crossing is already to its left.
 
@@ -71,11 +99,15 @@ Graphing three values of <InlineMath math="m" /> shows the boundary. For <Inline
   }}
 />
 
-# Traps in the other options
+Compare the <InlineMath math="m=-8" /> curve with the <InlineMath math="m=-7" /> curve. As soon as <InlineMath math="m" /> rises to <InlineMath math="-7" />, the left root slides exactly onto the line <InlineMath math="x=1" />, so the bound <InlineMath math="m<-7" /> must be strict, and the <InlineMath math="m=-3" /> curve shows that values above it really fail.
 
-- <InlineMath math="6" /> comes from using the condition <InlineMath math="f(1)=m+7>0" />, which only holds for a parabola that opens upward. Here <InlineMath math="m" /> is negative, so **that condition flips**, and the result wrongly becomes <InlineMath math="-7<m<0" />.
+## Traps in the other options
+
+- <InlineMath math="6" /> comes from demanding that <InlineMath math="f(1)=m+7" /> be positive, a condition that only holds for a parabola that opens upward. Here <InlineMath math="m" /> is negative, so **that condition flips**, and the result wrongly becomes <InlineMath math="m" /> between <InlineMath math="-7" /> and <InlineMath math="0" />.
 - <InlineMath math="9" /> uses <InlineMath math="D\ge0" />, so it also counts <InlineMath math="m=-16" />, where the two roots are equal.
-- <InlineMath math="15" /> uses <InlineMath math="x_1+x_2>2" /> and <InlineMath math="x_1x_2>1" />, which don't guarantee that both roots exceed <InlineMath math="1" />. For example, <InlineMath math="m=-3" /> gives <InlineMath math="-3x^2+17x-10=0" /> with roots <InlineMath math="5" /> and <InlineMath math="\tfrac23" />.
+- <InlineMath math="15" /> uses <InlineMath math="x_1+x_2>2" /> and <InlineMath math="x_1x_2>1" />, which don't guarantee that both roots exceed <InlineMath math="1" />. For example, <InlineMath math="m=-3" /> gives the roots <InlineMath math="5" /> and <InlineMath math="\tfrac23" />, like the third curve in the picture.
 - <InlineMath math="16" /> only uses <InlineMath math="D>0" /> and <InlineMath math="m\ne0" />, with no condition on where the roots lie.
 
-So <InlineMath math="8" /> integers <InlineMath math="m" /> satisfy the condition.
+# Answer
+
+**Exactly <InlineMath math="8" /> integers <InlineMath math="m" />, namely <InlineMath math="-15" /> through <InlineMath math="-8" />, give two different real roots that are both greater than <InlineMath math="1" />**.

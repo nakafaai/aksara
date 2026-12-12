@@ -1,3 +1,17 @@
+# Given
+
+Five real numbers <InlineMath math="x_1" /> through <InlineMath math="x_5" /> are **sorted from smallest to largest**, so their median is <InlineMath math="x_3" />.
+
+Statement (1) says that <InlineMath math="x_2" />, <InlineMath math="x_3" />, and <InlineMath math="x_4" /> form an **arithmetic sequence**. Statement (2) says that **the largest value lies farther from the median** than the smallest value does.
+
+# Asked
+
+The statements that are enough to decide whether the mean of the five values is greater than their median.
+
+# Solution
+
+> Each statement controls only one pair of deviations, statement (1) the pair next to the median and statement (2) the pair at the two ends. As long as one pair is still free, a counterexample can always be built.
+
 You can turn the question into a question about a sign. Write the distance from each data value to the median: <InlineMath math="a=x_3-x_1" />, <InlineMath math="b=x_3-x_2" />, <InlineMath math="c=x_4-x_3" />, and <InlineMath math="d=x_5-x_3" />. All four are non-negative because the data are sorted. **The mean minus the median equals the mean deviation from the median**, so
 
 <BlockMath math="\begin{aligned}
@@ -5,15 +19,17 @@ You can turn the question into a question about a sign. Write the distance from 
 &=\frac{(c-b)+(d-a)}{5}
 \end{aligned}" />
 
-So the mean is bigger than the median exactly when <InlineMath math="(c-b)+(d-a)>0" />. Statement (1) means <InlineMath math="c=b" />, and statement (2) means <InlineMath math="d>a" />.
+So the mean is bigger than the median exactly when the numerator of that fraction is positive. Statement (1) means <InlineMath math="c=b" />, and statement (2) means <InlineMath math="d>a" />.
 
-# Statement one alone
+## Statement one alone
 
 From <InlineMath math="c=b" />, the difference becomes <InlineMath math="\tfrac{d-a}{5}" />, and **the sign of <InlineMath math="d-a" /> is still unknown**. The data <InlineMath math="2,\ 9,\ 10,\ 11,\ 19" /> satisfy statement (1) with mean <InlineMath math="\tfrac{51}{5}>10" />, so the answer is yes. The data <InlineMath math="1,\ 9,\ 10,\ 11,\ 12" /> also satisfy statement (1), but their mean is <InlineMath math="\tfrac{43}{5}<10" />, so the answer is no. Statement (1) alone isn't enough.
 
-# Statement two alone
+## Statement two alone
 
-From <InlineMath math="d>a" />, the term <InlineMath math="d-a" /> is positive, but <InlineMath math="c-b" /> can be negative and pull the mean down. So **a top end that reaches farther doesn't guarantee a mean above the median**. The data <InlineMath math="2,\ 10,\ 10,\ 10,\ 19" /> satisfy statement (2), since <InlineMath math="19-10=9>8=10-2" />, and their mean is <InlineMath math="\tfrac{51}{5}>10" />. The data <InlineMath math="2,\ 8,\ 10,\ 10,\ 19" /> also satisfy statement (2), but their mean is <InlineMath math="\tfrac{49}{5}<10" />. Statement (2) alone isn't enough.
+From <InlineMath math="d>a" />, the term <InlineMath math="d-a" /> is positive, but <InlineMath math="c-b" /> can be negative and pull the mean down. So **a top end that reaches farther doesn't guarantee a mean above the median**.
+
+The data <InlineMath math="2,\ 10,\ 10,\ 10,\ 19" /> satisfy statement (2), since the largest value is <InlineMath math="9" /> away from the median, farther than the <InlineMath math="8" /> of the smallest value, and their mean is <InlineMath math="\tfrac{51}{5}>10" />. The data <InlineMath math="2,\ 8,\ 10,\ 10,\ 19" /> also satisfy statement (2), but their mean is <InlineMath math="\tfrac{49}{5}<10" />. Statement (2) alone isn't enough.
 
 The chart below puts both examples for statement (2) side by side. The top and bottom ends are the same, but in the second example **<InlineMath math="x_2" /> drops from <InlineMath math="10" /> to <InlineMath math="8" />**. That drop is enough to pull the mean from <InlineMath math="\tfrac{51}{5}" /> down to <InlineMath math="\tfrac{49}{5}" />, below the median <InlineMath math="10" />.
 
@@ -30,7 +46,9 @@ The chart below puts both examples for statement (2) side by side. The top and b
   valueLabel="Value"
 />
 
-# Both statements together
+Only the <InlineMath math="x_2" /> bar differs between the two data sets. Lowering that bar by <InlineMath math="2" /> makes <InlineMath math="c-b" /> equal to <InlineMath math="-2" />, which outweighs <InlineMath math="d-a=1" />. So statement (2) still holds, yet the mean drops below the median.
+
+## Both statements together
 
 Combine <InlineMath math="c=b" /> and <InlineMath math="d>a" />. The term <InlineMath math="c-b" /> **drops out because it's zero**, and the remaining term is positive.
 
@@ -38,4 +56,6 @@ Combine <InlineMath math="c=b" /> and <InlineMath math="d>a" />. The term <Inlin
 
 For every data set that satisfies both statements, the mean is definitely bigger than the median. The answer is always yes.
 
-So **both statements together are enough**, but neither statement alone is enough to answer the question.
+# Answer
+
+**Both statements together are enough to guarantee that the mean exceeds the median, but statement (1) alone and statement (2) alone are not**.

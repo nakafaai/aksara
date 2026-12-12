@@ -1,16 +1,33 @@
+# Gegeben
+
+Das Polynom <InlineMath math="P(x)" /> **lässt bei Division durch <InlineMath math="x-1" /> den Rest <InlineMath math="3" />** und **bei Division durch <InlineMath math="x-2" /> den Rest <InlineMath math="5" />**. Außer diesen beiden Angaben ist über <InlineMath math="P" /> nichts bekannt.
+
+Die vier Aussagen betreffen den Rest von <InlineMath math="\left(P(x)\right)^2" /> bei Division durch <InlineMath math="(x-1)(x-2)" />, den Wert <InlineMath math="P(3)" />, den Rest von <InlineMath math="P(x+1)" /> bei Division durch <InlineMath math="x^2-x" /> und die Existenz eines Polynoms dritten Grades mit <InlineMath math="P(3)=0" />.
+
+# Gesucht
+
+Der Wahrheitswert, wahr oder falsch, jeder der vier Aussagen über <InlineMath math="P(x)" />.
+
+# Lösung
+
+> Die beiden Restangaben legen nur die Werte von <InlineMath math="P" /> bei <InlineMath math="x=1" /> und <InlineMath math="x=2" /> fest. Jede Aussage über einen Wert an einer anderen Stelle musst du mit dem noch freien Quotienten <InlineMath math="H(x)" /> prüfen.
+
 Das wichtigste Werkzeug ist **der Restsatz**: Der Rest bei Division eines Polynoms durch <InlineMath math="x-a" /> ist sein Wert an der Stelle <InlineMath math="x=a" />. Also gilt <InlineMath math="P(1)=3" /> und <InlineMath math="P(2)=5" />. Ein Rest bei Division durch ein Polynom vom Grad zwei hat höchstens Grad eins und ist durch die Werte an den beiden Nullstellen des Teilers festgelegt.
 
-Bestimme zuerst den Rest von <InlineMath math="P(x)" /> bei Division durch <InlineMath math="(x-1)(x-2)" />. Schreibe <InlineMath math="P(x)=(x-1)(x-2)H(x)+px+q" /> mit dem Quotienten <InlineMath math="H(x)" /> und setze <InlineMath math="x=1" /> und <InlineMath math="x=2" /> ein.
+Bestimme zuerst den Rest von <InlineMath math="P(x)" /> bei Division durch <InlineMath math="(x-1)(x-2)" />. Schreibe <InlineMath math="P(x)" /> als Quotient <InlineMath math="H(x)" /> mal Teiler plus einen Rest vom Grad eins und setze <InlineMath math="x=1" /> und <InlineMath math="x=2" /> ein.
 
 <BlockMath math="\begin{aligned}
+P(x)&=(x-1)(x-2)H(x)+px+q\\
 p+q&=3\\
 2p+q&=5\\
 p=2,\quad q&=1
 \end{aligned}" />
 
-Also ist <InlineMath math="P(x)=(x-1)(x-2)H(x)+2x+1" />, wobei <InlineMath math="H(x)" /> ein beliebiges Polynom ist.
+Jedes Polynom, das beide Angaben erfüllt, hat also die folgende Form, wobei <InlineMath math="H(x)" /> ein beliebiges Polynom ist.
 
-# Der Rest des Quadrats
+<BlockMath math="P(x)=(x-1)(x-2)H(x)+2x+1" />
+
+## Der Rest des Quadrats
 
 Der Wert von <InlineMath math="\left(P(x)\right)^2" /> ist <InlineMath math="9" /> bei <InlineMath math="x=1" /> und <InlineMath math="25" /> bei <InlineMath math="x=2" />. Der Rest hat die Form <InlineMath math="sx+t" />, also gilt <InlineMath math="s+t=9" /> und <InlineMath math="2s+t=25" />, und damit <InlineMath math="s=16" /> und <InlineMath math="t=-7" />. Der Rest ist **nicht <InlineMath math="(2x+1)^2" />**, denn dieser Term hat Grad zwei und lässt sich noch weiter teilen.
 
@@ -18,11 +35,15 @@ Der Wert von <InlineMath math="\left(P(x)\right)^2" /> ist <InlineMath math="9" 
 
 Die erste Aussage ist **wahr**.
 
-# Der Wert an der Stelle drei
+## Der Wert an der Stelle drei
 
-Setze <InlineMath math="x=3" /> in die allgemeine Form ein: <InlineMath math="P(3)=2\cdot1\cdot H(3)+7=2H(3)+7" />. Dieser Wert hängt von <InlineMath math="H" /> ab, **Werte außerhalb von eins und zwei sind also nicht festgelegt**. Für <InlineMath math="H(x)=0" /> ist <InlineMath math="P(3)=7" />. Für <InlineMath math="H(x)=1" /> ist <InlineMath math="P(x)=x^2-x+3" /> und <InlineMath math="P(3)=9" />. Beide Polynome erfüllen die Angaben, haben bei <InlineMath math="3" /> aber verschiedene Werte. Die zweite Aussage ist **falsch**.
+Setze <InlineMath math="x=3" /> in diese allgemeine Form ein.
 
-Die Graphen beider Beispiele zeigen den Grund. Die Gerade <InlineMath math="y=2x+1" /> und die Parabel <InlineMath math="y=x^2-x+3" /> **gehen beide durch <InlineMath math="(1,3)" /> und <InlineMath math="(2,5)" />**, laufen bei <InlineMath math="x=3" /> aber zu verschiedenen Werten auseinander.
+<BlockMath math="P(3)=2\cdot1\cdot H(3)+7=2H(3)+7" />
+
+Dieser Wert hängt von <InlineMath math="H" /> ab, **Werte außerhalb von eins und zwei sind also nicht festgelegt**. Für <InlineMath math="H(x)=0" /> ist <InlineMath math="P(3)=7" />. Für <InlineMath math="H(x)=1" /> wird das Polynom zu <InlineMath math="x^2-x+3" />, und es gilt <InlineMath math="P(3)=9" />. Beide Polynome erfüllen die Angaben, haben bei <InlineMath math="3" /> aber verschiedene Werte. Die zweite Aussage ist **falsch**.
+
+Die Graphen beider Beispiele zeigen den Grund. Die Gerade <InlineMath math="y=2x+1" /> und die Parabel für <InlineMath math="H(x)=1" /> **gehen beide durch <InlineMath math="(1,3)" /> und <InlineMath math="(2,5)" />**, laufen bei <InlineMath math="x=3" /> aber zu verschiedenen Werten auseinander.
 
 <MathVisual
   title={<>Zwei Polynome, die beide Angaben erfüllen</>}
@@ -55,13 +76,19 @@ Die Graphen beider Beispiele zeigen den Grund. Die Gerade <InlineMath math="y=2x
   }}
 />
 
-# Der Rest nach einer Verschiebung
+Die beiden Kurven stimmen in den zwei bekannten Punkten überein und liegen auf der Geraden <InlineMath math="x=3" /> um <InlineMath math="2" /> auseinander. Ein anderes <InlineMath math="H" /> verschiebt nur die Werte außerhalb dieser Punkte, die Angaben legen <InlineMath math="P(3)" /> also nicht fest.
 
-Setze <InlineMath math="G(x)=P(x+1)" />. Der Teiler <InlineMath math="x^2-x=x(x-1)" /> hat die Nullstellen <InlineMath math="0" /> und <InlineMath math="1" />, du brauchst also **die Werte an den Nullstellen des neuen Teilers**: <InlineMath math="G(0)=P(1)=3" /> und <InlineMath math="G(1)=P(2)=5" />. Der Rest ist <InlineMath math="ux+v" /> mit <InlineMath math="v=3" /> und <InlineMath math="u+v=5" />, also <InlineMath math="u=2" />, und der Rest lautet <InlineMath math="2x+3" />. Die dritte Aussage ist **wahr**.
+## Der Rest nach einer Verschiebung
 
-# Ein Polynom vom Grad drei
+Setze <InlineMath math="G(x)=P(x+1)" />. Der Teiler <InlineMath math="x^2-x" />, also <InlineMath math="x(x-1)" />, hat die Nullstellen <InlineMath math="0" /> und <InlineMath math="1" />, du brauchst also **die Werte an den Nullstellen des neuen Teilers**.
 
-Für das Wort „es gibt“ **reicht ein einziges Beispiel**. Aus <InlineMath math="P(3)=2H(3)+7=0" /> folgt, dass du <InlineMath math="H(3)=-\tfrac72" /> brauchst. Wähle <InlineMath math="H(x)=x-\tfrac{13}{2}" />, das Grad eins hat, sodass <InlineMath math="P" /> Grad drei hat.
+<BlockMath math="G(0)=P(1)=3,\qquad G(1)=P(2)=5" />
+
+Der Rest ist <InlineMath math="ux+v" /> mit <InlineMath math="v=3" /> und <InlineMath math="u+v=5" />, also <InlineMath math="u=2" />, und der Rest lautet <InlineMath math="2x+3" />. Die dritte Aussage ist **wahr**.
+
+## Ein Polynom vom Grad drei
+
+Für das Wort „es gibt“ **reicht ein einziges Beispiel**. Damit <InlineMath math="P(3)" />, also <InlineMath math="2H(3)+7" />, null wird, brauchst du <InlineMath math="H(3)=-\tfrac72" />. Wähle <InlineMath math="H(x)=x-\tfrac{13}{2}" />, das Grad eins hat, sodass <InlineMath math="P" /> Grad drei hat.
 
 <BlockMath math="\begin{aligned}
 P(x)&=(x-1)(x-2)\left(x-\tfrac{13}{2}\right)+2x+1\\
@@ -70,4 +97,6 @@ P(3)&=2\cdot1\cdot\left(-\tfrac72\right)+7=0
 
 Dieses Polynom erfüllt auch <InlineMath math="P(1)=3" /> und <InlineMath math="P(2)=5" />, weil das Produkt davor an beiden Stellen null ist. Die vierte Aussage ist **wahr**.
 
-Die erste Aussage ist also wahr, die zweite falsch, die dritte wahr und die vierte wahr.
+# Antwort
+
+**Der Rest von <InlineMath math="\left(P(x)\right)^2" /> ist tatsächlich <InlineMath math="16x-7" /> (wahr), <InlineMath math="P(3)" /> ist nicht zwingend <InlineMath math="7" /> (falsch), der Rest von <InlineMath math="P(x+1)" /> ist tatsächlich <InlineMath math="2x+3" /> (wahr), und ein Polynom dritten Grades mit <InlineMath math="P(3)=0" /> gibt es wirklich (wahr)**.

@@ -1,6 +1,20 @@
+# Given
+
+The vertices of quadrilateral <InlineMath math="ABCD" /> lie **in order on a circle**, with **<InlineMath math="AB=AD" />**. The angle <InlineMath math="\angle BAD" /> measures <InlineMath math="(2x+12)^\circ" />, and the angle <InlineMath math="\angle BCD" /> measures <InlineMath math="(3x+18)^\circ" />.
+
+The quantity <InlineMath math="P" /> is the size of <InlineMath math="\angle ACB" />, and the quantity <InlineMath math="Q" /> is <InlineMath math="(2x-7)^\circ" />.
+
+# Asked
+
+The correct relationship between the size of <InlineMath math="\angle ACB" /> and <InlineMath math="(2x-7)^\circ" />.
+
+# Solution
+
+> A cyclic quadrilateral gives you two tools at once, opposite angles that add up to <InlineMath math="180^\circ" /> to find <InlineMath math="x" />, and inscribed angles on the same arc to move an angle from <InlineMath math="D" /> to <InlineMath math="C" />.
+
 There are two steps. First, find <InlineMath math="x" /> from the opposite angles, so you know <InlineMath math="Q" />. Second, find <InlineMath math="\angle ACB" /> through the isosceles triangle and inscribed angles. The exact position of <InlineMath math="C" /> isn't given, but it **doesn't change the size of <InlineMath math="\angle ACB" />**, as you'll see.
 
-# Opposite angles
+## Opposite angles
 
 In a cyclic quadrilateral, **two opposite angles add up to <InlineMath math="180^\circ" />**. The angles at <InlineMath math="A" /> and <InlineMath math="C" /> are opposite.
 
@@ -10,9 +24,9 @@ In a cyclic quadrilateral, **two opposite angles add up to <InlineMath math="180
 x&=30
 \end{aligned}" />
 
-So <InlineMath math="\angle BAD=72^\circ" />, <InlineMath math="\angle BCD=108^\circ" />, and <InlineMath math="Q=(2\times30-7)^\circ=53^\circ" />.
+So <InlineMath math="\angle BAD=72^\circ" />, <InlineMath math="\angle BCD=108^\circ" />, and <InlineMath math="Q" /> equals <InlineMath math="(2\times30-7)^\circ" />, which is <InlineMath math="53^\circ" />.
 
-# Inscribed angles on the same arc
+## Inscribed angles on the same arc
 
 Triangle <InlineMath math="ABD" /> is isosceles because <InlineMath math="AB=AD" />, so its two base angles are equal.
 
@@ -32,6 +46,7 @@ The figure below shows both inscribed angles. Angle <InlineMath math="ACB" /> at
     d: <InlineMath math="D" />,
     atc: <InlineMath math="54^\circ" />,
     atd: <InlineMath math="54^\circ" />,
+    anglea: <InlineMath math="72^\circ" />,
   }}
   scene={{
     space: "plane",
@@ -39,31 +54,40 @@ The figure below shows both inscribed angles. Angle <InlineMath math="ACB" /> at
     view: { kind: "fit", padding: 0.06 },
     objects: [
       { id: "circle", kind: "circle", appearance: "reference", center: { x: 0, y: 0 }, radius: 5 },
-      { id: "quad", kind: "polygon", appearance: "primary", vertices: [{ x: 0, y: 5 }, { x: -5 * Math.cos(Math.PI / 10), y: -5 * Math.sin(Math.PI / 10) }, { x: 0, y: -5 }, { x: 5 * Math.cos(Math.PI / 10), y: -5 * Math.sin(Math.PI / 10) }] },
-      { id: "chord-ac", kind: "segment", appearance: "highlight", from: { x: 0, y: 5 }, to: { x: 0, y: -5 } },
+      { id: "quad", kind: "polygon", appearance: "primary", vertices: [{ x: 0, y: 5 }, { x: -5 * Math.cos(Math.PI / 10), y: -5 * Math.sin(Math.PI / 10) }, { x: 3, y: -4 }, { x: 5 * Math.cos(Math.PI / 10), y: -5 * Math.sin(Math.PI / 10) }] },
+      { id: "chord-ac", kind: "segment", appearance: "highlight", from: { x: 0, y: 5 }, to: { x: 3, y: -4 } },
       { id: "chord-db", kind: "segment", appearance: "secondary", from: { x: 5 * Math.cos(Math.PI / 10), y: -5 * Math.sin(Math.PI / 10) }, to: { x: -5 * Math.cos(Math.PI / 10), y: -5 * Math.sin(Math.PI / 10) } },
     ],
     labels: [
       { key: "a", objectId: "quad", at: { x: 0, y: 5 }, placement: "above" },
       { key: "b", objectId: "quad", at: { x: -5 * Math.cos(Math.PI / 10), y: -5 * Math.sin(Math.PI / 10) }, placement: "left" },
-      { key: "c", objectId: "quad", at: { x: 0, y: -5 }, placement: "below" },
+      { key: "c", objectId: "quad", at: { x: 3, y: -4 }, placement: "below" },
       { key: "d", objectId: "quad", at: { x: 5 * Math.cos(Math.PI / 10), y: -5 * Math.sin(Math.PI / 10) }, placement: "right" },
-      { key: "atc", objectId: "chord-ac", at: { x: 0, y: -4 }, placement: "left" },
+      { key: "atc", objectId: "chord-ac", at: { x: 2.7, y: -3.1 }, placement: "left" },
       { key: "atd", objectId: "chord-db", at: { x: 5 * Math.cos(Math.PI / 10) - 1, y: -5 * Math.sin(Math.PI / 10) }, placement: "below-left" },
+      { key: "anglea", objectId: "quad", at: { x: 0, y: 5 }, placement: "below" },
     ],
   }}
 />
 
-Check it with the angle at <InlineMath math="C" />. For the same reason, <InlineMath math="\angle ACD=\angle ABD=54^\circ" />, and <InlineMath math="54^\circ+54^\circ=108^\circ=\angle BCD" />. It matches.
+The highlighted segment <InlineMath math="AC" /> and the chord <InlineMath math="BD" /> carry the two angles labeled <InlineMath math="54^\circ" />. If <InlineMath math="C" /> slides along the arc <InlineMath math="BD" />, the chord <InlineMath math="AB" /> doesn't change, so the angle at <InlineMath math="C" /> stays <InlineMath math="54^\circ" />.
 
-# Comparing the two quantities
+Check it with the angle at <InlineMath math="C" />. For the same reason, the angle <InlineMath math="ACD" /> equals the angle <InlineMath math="ABD" />, and the two parts of the angle at <InlineMath math="C" /> must add up to <InlineMath math="108^\circ" />.
+
+<BlockMath math="\angle ACB+\angle ACD=54^\circ+54^\circ=108^\circ=\angle BCD" />
+
+It matches.
+
+## Comparing the two quantities
 
 You get <InlineMath math="P=54^\circ" /> and <InlineMath math="Q=53^\circ" />, so <InlineMath math="P>Q" />. The gap is small, but **both values are fixed exactly**, so the comparison is certain.
 
-# Traps in the other options
+## Traps in the other options
 
 - <InlineMath math="Q>P" /> comes from taking <InlineMath math="\angle ACB" /> as half of <InlineMath math="\angle BAD" />, which is <InlineMath math="36^\circ" />. That half rule **is for a central angle**, not for two inscribed angles.
 - <InlineMath math="P=Q" /> would need <InlineMath math="\angle ACB=53^\circ" />, but the isosceles triangle forces <InlineMath math="54^\circ" />.
 - The not-enough-information option comes from thinking <InlineMath math="\angle ACB" /> changes when <InlineMath math="C" /> moves. Inscribed angles on the chord <InlineMath math="AB" /> always have the same size.
 
-So the quantity <InlineMath math="P" /> is greater than the quantity <InlineMath math="Q" />.
+# Answer
+
+**The angle <InlineMath math="\angle ACB" /> measures <InlineMath math="54^\circ" />, more than <InlineMath math="Q=53^\circ" />, so <InlineMath math="P>Q" />**.

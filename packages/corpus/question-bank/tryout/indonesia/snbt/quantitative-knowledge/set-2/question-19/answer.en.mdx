@@ -1,14 +1,30 @@
+# Given
+
+The following root inequality is about a real number <InlineMath math="x" />.
+
+<BlockMath math="\sqrt{x+3}>x-3" />
+
+The root is defined only when **<InlineMath math="x+3" /> is non-negative**, while the right side <InlineMath math="x-3" /> **can be negative**. The four statements concern the bound <InlineMath math="x>1" />, the number of integer solutions, the inequality with right side <InlineMath math="3-x" />, and a solution with <InlineMath math="x-3>2" />.
+
+# Asked
+
+The truth value, true or false, of each of the four statements about the solution set of the inequality.
+
+# Solution
+
+> The part of the solution most often lost is the easiest one, where the right side is negative and the root is automatically bigger. Test every statement with one value from that part, such as <InlineMath math="x=0" />.
+
 First find the complete solution set, then judge each statement. You may square both sides **only when both are non-negative**, so you need to split into cases by the sign of <InlineMath math="x-3" />.
 
-# The condition for the square root
+## The condition for the square root
 
 The expression <InlineMath math="\sqrt{x+3}" /> is only defined when <InlineMath math="x+3\ge0" />, that is, <InlineMath math="x\ge-3" />. Its value is **always non-negative**.
 
-# The case with a negative right side
+## The case with a negative right side
 
-If <InlineMath math="-3\le x<3" />, the right side <InlineMath math="x-3" /> is negative. A non-negative number is always bigger than a negative number, so **every <InlineMath math="x" /> in this interval works** without any more computing.
+If <InlineMath math="x<3" />, on top of the condition <InlineMath math="x\ge-3" />, the right side <InlineMath math="x-3" /> is negative. A non-negative number is always bigger than a negative number, so **every <InlineMath math="x" /> in this interval works** without any more computing.
 
-# The case with a non-negative right side
+## The case where the right side is not negative
 
 If <InlineMath math="x\ge3" />, both sides are non-negative, so **squaring doesn't change the direction of the sign**.
 
@@ -18,7 +34,11 @@ x+3&>(x-3)^2=x^2-6x+9\\
 1&<x<6
 \end{aligned}" />
 
-Together with <InlineMath math="x\ge3" />, this case gives <InlineMath math="3\le x<6" />. The complete solution set is <InlineMath math="-3\le x<6" />. The end <InlineMath math="6" /> isn't included, because <InlineMath math="\sqrt9=3" /> isn't bigger than <InlineMath math="3" />.
+Together with <InlineMath math="x\ge3" />, this case gives <InlineMath math="3\le x<6" />. Joining the two cases gives the complete solution set.
+
+<BlockMath math="-3\le x<6" />
+
+The end <InlineMath math="6" /> isn't included, because <InlineMath math="\sqrt9=3" /> isn't bigger than <InlineMath math="3" />.
 
 Graphing both sides sums up the two cases. The square-root curve sits above the line **from <InlineMath math="x=-3" /> up to the crossing <InlineMath math="(6,3)" />**, including the left part where the line is negative. The thick piece on the <InlineMath math="x" />-axis is the solution set.
 
@@ -51,14 +71,22 @@ Graphing both sides sums up the two cases. The square-root curve sits above the 
   }}
 />
 
-# Judging the four statements
+That thick segment becomes the test for all four statements. Its left part, from <InlineMath math="-3" /> to <InlineMath math="1" />, is exactly what disappears if you square both sides straight away, and its right end stops just before <InlineMath math="6" />.
+
+## Judging the four statements
 
 **Statement 1**. The number <InlineMath math="x=0" /> works, since <InlineMath math="\sqrt3>-3" />, but <InlineMath math="0" /> isn't more than <InlineMath math="1" />. The condition <InlineMath math="x>1" /> comes from **squaring without splitting into cases**, which loses the whole interval <InlineMath math="-3\le x\le1" />. This statement is **false**.
 
-**Statement 2**. The integers in <InlineMath math="-3\le x<6" /> are <InlineMath math="-3" />, <InlineMath math="-2" />, up to <InlineMath math="5" />. There are <InlineMath math="5-(-3)+1=9" /> of them, with <InlineMath math="-3" /> in and <InlineMath math="6" /> out. This statement is **true**.
+**Statement 2**. The integers in the solution set are <InlineMath math="-3" />, <InlineMath math="-2" />, up to <InlineMath math="5" />. There are <InlineMath math="5-(-3)+1" />, that is <InlineMath math="9" />, of them, with <InlineMath math="-3" /> in and <InlineMath math="6" /> out. This statement is **true**.
 
 **Statement 3**. Take <InlineMath math="x=0" /> again. The new inequality needs <InlineMath math="\sqrt3>3" />, but <InlineMath math="3<9" /> means <InlineMath math="\sqrt3<3" />. So there's a solution of the original inequality that fails the new one, and this statement is **false**.
 
-**Statement 4**. One example is enough to prove "there is". Take <InlineMath math="x=\tfrac{11}{2}" />, so <InlineMath math="x-3=\tfrac52>2" />. This number lies in <InlineMath math="-3\le x<6" />, and a direct check gives <InlineMath math="x+3=\tfrac{17}{2}=\tfrac{34}{4}>\tfrac{25}{4}=\left(\tfrac52\right)^2" />, so <InlineMath math="\sqrt{x+3}>x-3" />. This statement is **true**.
+**Statement 4**. One example is enough to prove "there is". Take <InlineMath math="x=\tfrac{11}{2}" />, so <InlineMath math="x-3=\tfrac52" />, which is more than <InlineMath math="2" />. This number lies in the solution set, and a direct check works too.
 
-So the first statement is false, the second is true, the third is false, and the fourth is true.
+<BlockMath math="x+3=\frac{17}{2}=\frac{34}{4}>\frac{25}{4}=\left(\frac52\right)^2" />
+
+Both sides are positive, so this inequality of squares means <InlineMath math="\sqrt{x+3}" /> is bigger than <InlineMath math="x-3" />. This statement is **true**.
+
+# Answer
+
+**Some solutions don't satisfy <InlineMath math="x>1" /> (false), there are indeed <InlineMath math="9" /> integer solutions (true), <InlineMath math="x=0" /> fails the inequality with right side <InlineMath math="3-x" /> (false), and a solution with <InlineMath math="x-3>2" /> exists (true)**.
