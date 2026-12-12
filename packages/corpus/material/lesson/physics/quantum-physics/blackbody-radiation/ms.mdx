@@ -1,0 +1,79 @@
+export const metadata = {
+  title: "Sinaran Jasad Hitam dan Kuantum Planck",
+  description:
+    "Lihat cara objek panas berpijar, guna hukum sesaran Wien untuk panjang gelombang puncak, dan ikuti cara kuantum Planck menyelesaikan bencana ultraungu.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Fizik Kuantum",
+};
+
+## Objek Panas Berpijar
+
+Panaskan batang besi di dalam relau, dan cahayanya berubah daripada merah malap kepada jingga terang lalu putih. Setiap objek memancarkan gelombang elektromagnet, dan semakin panas objek itu, semakin banyak sinarannya serta semakin **pendek** panjang gelombang yang diutamakannya. Badan manusia yang hangat juga berpijar, tetapi hanya dalam inframerah.
+
+Tukang besi menilai suhu besi daripada warna pijarannya, lama sebelum termometer suhu tinggi dicipta. Ahli astronomi menggunakan warna ini untuk mengukur suhu bintang. Bintang merah lebih sejuk, manakala bintang putih kebiruan lebih panas.
+
+## Jasad Hitam Unggul
+
+Ahli fizik mengkaji pijaran ini dengan **jasad hitam** unggul, iaitu objek yang menyerap semua panjang gelombang yang jatuh padanya. Lubang kecil pada ketuhar berongga sangat hampir dengan jasad hitam. Cahaya yang masuk ke lubang memantul di dalam sehingga diserap, maka sinaran yang keluar dari lubang hanya bergantung pada **suhu ketuhar**, bukan pada bahannya.
+
+Jelaga dan baldu hitam menyerap hampir semua cahaya, jadi kedua-duanya hampir menyerupai jasad hitam unggul. Permukaan Matahari dan bintang juga berkelakuan hampir seperti jasad hitam, maka spektrumnya mengikut lengkung yang sama.
+
+> Jasad hitam ialah penyerap sempurna, dan atas sebab itu ia juga pemancar paling berkesan pada setiap suhu.
+
+## Hukum Sesaran Wien
+
+Spektrum jasad hitam mempunyai puncak, dan puncak itu beralih ke panjang gelombang lebih pendek apabila suhu meningkat. **Hukum sesaran Wien** memberikan panjang gelombang puncaknya:
+
+<BlockMath math="\lambda_{\text{maks}}T = 2.90 \times 10^{-3}\text{ m K}" />
+
+Permukaan Matahari, kira-kira <InlineMath math="5800\text{ K}" />, memuncak berhampiran <InlineMath math="500\text{ nm}" /> dalam julat cahaya nampak. Badan manusia, kira-kira <InlineMath math="310\text{ K}" />, memuncak berhampiran <InlineMath math="9.4\,\mu\text{m}" /> dalam inframerah, sebab itu kamera terma dapat melihat orang dalam gelap. Bintang yang spektrumnya memuncak pada <InlineMath math="290\text{ nm}" /> mempunyai suhu permukaan kira-kira <InlineMath math="10{,}000\text{ K}" />.
+
+## Krisis Fizik Klasik
+
+Fizik gelombang klasik menganggap sinaran di dalam ketuhar sebagai gelombang dengan **semua frekuensi yang mungkin**, setiap satunya berkongsi tenaga terma secara sama rata. Semakin banyak frekuensi yang dikira model itu, semakin besar tenaga yang diramalkannya. Ahli fizik pada akhir abad kesembilan belas yakin teori ini lengkap, jadi kegagalannya amat mengejutkan.
+
+### Bencana Ultraungu
+
+Ramalan klasik yang dipanggil hukum Rayleigh-Jeans bermakna objek hangat apa pun sepatutnya memancarkan **tenaga tak terhingga** dalam ultraungu. Ketuhar sebenar langsung tidak begitu, dan spektrumnya kembali turun ke sifar pada panjang gelombang pendek. Ahli fizik menamakan kegagalan ini **bencana ultraungu**, kerana masalahnya paling teruk pada frekuensi tinggi.
+
+### Kuantum Tenaga Planck
+
+Pada tahun <InlineMath math="1900" />, Max Planck mencadangkan bahawa dinding ketuhar bertukar tenaga hanya dalam **paket diskret** atau kuantum. Getaran berfrekuensi <InlineMath math="f" /> hanya dapat menyimpan gandaan bulat bagi satu kuantum:
+
+<BlockMath math="E = nhf, \qquad n = 1, 2, 3, \ldots" />
+
+Di sini <InlineMath math="h" /> ialah **pemalar Planck**, <InlineMath math="6.63 \times 10^{-34}\text{ J s}" />. Bandingkan lengkung terkuantum dengan lengkung klasik yang melonjak dalam makmal di bawah.
+
+<PlanckBlackbodyLab
+  title={<>Spektrum Jasad Hitam Planck melawan Teori Klasik</>}
+  description={
+    <>
+      Tukar antara lengkung kuantum Planck dengan ramalan klasik Rayleigh-Jeans
+      sambil menaikkan suhu rongga daripada merah malap ke putih pijar.
+    </>
+  }
+  models={["planck", "classical"]}
+  temperature={{ min: 2000, max: 8000, value: 5800 }}
+  labels={{
+    model: "Model sinaran",
+    models: {
+      planck: "Kuantum Planck",
+      classical: "Gelombang klasik",
+    },
+    temperature: "Suhu rongga",
+    spectrum: <>Jalur dominan</>,
+    peakWavelength: <>Panjang gelombang puncak</>,
+    photonEnergy: <>Tenaga foton puncak</>,
+    parts: {
+      cavity: "Rongga panas",
+      planckCurve: "Lengkung Planck",
+      classicalCurve: "Lengkung klasik",
+      visibleBand: "Jalur tampak",
+      peakMarker: "Puncak Wien",
+    },
+    view: "Rongga jasad hitam 3D bersama lengkung sinaran kuantum Planck dan klasik Rayleigh-Jeans",
+  }}
+/>
+
+Lengkung terkuantum kembali turun pada panjang gelombang pendek, kerana satu kuantum berfrekuensi tinggi memerlukan **tenaga terlalu besar** untuk teruja secara terma. Lengkung ini sepadan dengan spektrum bintang dan relau pada setiap suhu, dan dari sinilah fizik kuantum bermula. Planck pada mulanya menganggap kuantumnya hanya helah matematik, dan hanya kemudian Einstein menunjukkan bahawa kuantum itu benar-benar wujud.

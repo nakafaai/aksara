@@ -1,0 +1,85 @@
+export const metadata = {
+  title: "Photonen und Linienspektren",
+  description:
+    "Bestimme die Photonenenergie aus Frequenz und Wellenlänge, rechne in Elektronenvolt, zähle die Photonen eines Lasers und erkläre Linienspektren mit Energieniveaus.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Quantenphysik",
+};
+
+## Licht in Paketen
+
+Planck quantelte nur die Ofenwände. Im Jahr <InlineMath math="1905" /> ging Einstein weiter und schlug vor, dass Licht selbst in einzelnen Paketen unterwegs ist, den **Photonen**. Jedes Photon trägt eine Energie, die seine Frequenz <InlineMath math="f" /> festlegt, oder umgekehrt seine Wellenlänge <InlineMath math="\lambda" />:
+
+<BlockMath math="E = hf = \frac{hc}{\lambda}" />
+
+Dabei ist <InlineMath math="h" /> das Plancksche Wirkungsquantum und <InlineMath math="c" /> die Lichtgeschwindigkeit, <InlineMath math="3{,}00 \cdot 10^8\text{ m s}^{-1}" />. Ein Photon hat **keine Masse und keine Ladung** und bewegt sich immer mit Lichtgeschwindigkeit. Viele Physiker lehnten die Idee zunächst ab, denn Interferenz hatte Licht längst als Welle bewiesen. Trotzdem erklärte sie Ergebnisse, an denen Wellen scheiterten, wie der Photoeffekt zeigen wird.
+
+## Energie im Spektrum
+
+Kürzere Wellenlängen tragen mehr Energie pro Photon. Violettes Licht bringt pro Photon fast doppelt so viel Energie wie rotes Licht, und Röntgenphotonen tragen tausendmal mehr. Photonenenergien sind winzig, deshalb rechnen Physiker oft in **Elektronenvolt**, wobei ein Elektronenvolt <InlineMath math="1{,}60 \cdot 10^{-19}\text{ J}" /> entspricht.
+
+Die Energie pro Photon entscheidet, was Licht mit Materie anrichten kann. Radiophotonen sind zu schwach, um chemische Bindungen zu spalten, während ultraviolette Photonen Hautzellen schädigen können. Deshalb ist Sonnencreme an hellen Tagen wichtig.
+
+Verschiebe unten die Wellenlänge und lies die Photonenenergie in Elektronenvolt ab.
+
+<MathVisual
+  title={<>Photonenenergie über der Wellenlänge</>}
+  description={
+    <>
+      Photonenenergie in <InlineMath math="\text{eV}" /> im sichtbaren und
+      nahen UV-Bereich, mit <InlineMath math="2{,}49\text{ eV}" /> für grünes
+      Licht bei <InlineMath math="500\text{ nm}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 300, max: 800 }, y: { min: 0, max: 5 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "w", min: 300, max: 800, value: 500, step: 10, label: "w" },
+    ],
+    objects: [
+      { id: "photon", kind: "function", appearance: "primary", formula: "6.63*3*100/(1.6*x)", domain: { min: 300, max: 800 } },
+      { id: "now", kind: "marker", x: "w", y: "6.63*3*100/(1.6*w)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "energy", formula: "6.63*3*100/(1.6*w)" },
+    ],
+  }}
+  labels={{
+    w: <>Wellenlänge <InlineMath math="\lambda" /> (<InlineMath math="\text{nm}" />)</>,
+    energy: <>Photonenenergie (<InlineMath math="\text{eV}" />)</>,
+  }}
+/>
+
+Grünes Licht mit <InlineMath math="500\text{ nm}" /> trägt etwa <InlineMath math="2{,}5\text{ eV}" /> pro Photon. Die Kurve **fällt stetig** mit der Wellenlänge, weil die Energie umgekehrt proportional zur Wellenlänge ist.
+
+## Photonen zählen
+
+Ein Lichtstrahl trägt eine riesige Zahl von Photonen. Seine Leistung ist die Energie eines Photons mal die Zahl der Photonen pro Sekunde. Ein Laserpointer mit <InlineMath math="1{,}0\text{ mW}" />, der rotes Licht mit <InlineMath math="650\text{ nm}" /> aussendet, liefert:
+
+<MathContainer>
+<BlockMath math="E = \frac{(6{,}63 \cdot 10^{-34})(3{,}00 \cdot 10^8)}{6{,}50 \cdot 10^{-7}} = 3{,}06 \cdot 10^{-19}\text{ J}" />
+<BlockMath math="N = \frac{1{,}0 \cdot 10^{-3}}{3{,}06 \cdot 10^{-19}} = 3{,}27 \cdot 10^{15}\text{ Photonen pro Sekunde}" />
+</MathContainer>
+
+Es kommen so viele Photonen pro Sekunde an, dass Licht für unsere Augen **kontinuierlich wirkt**, obwohl es aus einzelnen Paketen besteht. Ein an die Dunkelheit gewöhntes Auge reagiert sogar schon auf wenige Photonen.
+
+## Atome und Linienspektren
+
+Licht von einem heißen Festkörper ergibt ein **kontinuierliches Spektrum**, Licht von einem leuchtenden Gas dagegen nur wenige helle Linien. Dunkle Absorptionslinien entstehen, wenn ein kühleres Gas dieselben Wellenlängen aus durchgehendem Licht verschluckt. Jedes Element hat sein eigenes Linienmuster, einen Fingerabdruck, mit dem Astronomen herausfinden, woraus ferne Sterne bestehen.
+
+### Energieniveaus
+
+Elektronen in einem Atom können nur **bestimmte Energien** haben, die Energieniveaus. Beim Wasserstoff liegen sie bei <InlineMath math="E_n = -13{,}6/n^2" /> Elektronenvolt. Ein Elektron springt ein Niveau höher, wenn es genau die passende Energie absorbiert, und fällt zurück, indem es sie wieder abgibt. Das unterste Niveau heißt Grundzustand, und ein Elektron dort braucht <InlineMath math="13{,}6\text{ eV}" />, um das Atom ganz zu verlassen.
+
+### Emissionslinien
+
+Fällt ein Elektron von einem Niveau auf ein tieferes, sendet es **ein Photon** aus, dessen Energie genau dem Abstand der Niveaus entspricht:
+
+<BlockMath math="hf = E_{\text{oben}} - E_{\text{unten}}" />
+
+Beim Wasserstoff setzt der Sprung von Niveau <InlineMath math="3" /> auf Niveau <InlineMath math="2" /> genau <InlineMath math="1{,}89\text{ eV}" /> frei, das ergibt die rote Linie bei <InlineMath math="656\text{ nm}" />. Weil die Abstände festliegen, erscheinen die Linien bei **exakten Wellenlängen** und nicht als verschwommenes Band.
+
+> Linienspektren belegen direkt, dass sowohl Licht als auch die Energie von Atomen in festen Portionen auftreten.

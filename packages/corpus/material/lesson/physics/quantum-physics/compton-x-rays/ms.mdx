@@ -1,0 +1,84 @@
+export const metadata = {
+  title: "Kesan Compton dan Sinar X",
+  description:
+    "Berikan momentum kepada foton, kira anjakan Compton bagi sinar X yang terserak, dan terangkan cara tiub sinar X menghasilkan spektrum dan panjang gelombang minimum.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Fizik Kuantum",
+};
+
+## Foton Membawa Momentum
+
+Foton tidak berjisim, tetapi ia membawa **momentum**. Momentumnya bergantung pada panjang gelombang:
+
+<BlockMath math="p = \frac{h}{\lambda}" />
+
+Satu foton cahaya nampak membawa momentum yang sangat kecil, kira-kira <InlineMath math="10^{-27}\text{ kg m s}^{-1}" />. Foton dalam jumlah besar tetap menolak secara terukur, dan **layar suria** pada kapal angkasa menggunakan tekanan cahaya matahari untuk memecut perlahan tanpa bahan api. Cahaya yang memantul dari cermin memberi tolakan dua kali lebih besar daripada cahaya yang diserap. Tekanan sinaran yang sama turut menolak ekor komet menjauhi Matahari.
+
+## Kesan Compton
+
+Pada tahun <InlineMath math="1923" />, Arthur Compton menembakkan sinar X ke arah blok grafit dan mengukur sinar yang terserak. Sinar terserak mempunyai **panjang gelombang lebih panjang** daripada sinar tuju, dan perubahannya bertambah dengan sudut serakan.
+
+Model gelombang tidak dapat menerangkan anjakan itu, dan Compton menerima Hadiah Nobel pada tahun <InlineMath math="1927" /> untuk penjelasan zarahnya. Keputusan ini menjadi bukti kukuh bahawa foton benar-benar berkelakuan seperti zarah.
+
+### Foton Melanggar Elektron
+
+Compton menganggap setiap foton sinar X sebagai zarah yang berlanggar dengan elektron bebas, seperti dua bola biliard. Elektron tersentak dan mengambil sebahagian tenaga serta momentum, jadi foton terserak mempunyai **tenaga lebih kecil** dan panjang gelombang lebih panjang:
+
+<BlockMath math="\Delta\lambda = \frac{h}{m_e c}\left(1 - \cos\theta\right)" />
+
+Pemalar <InlineMath math="h/m_e c" /> bernilai <InlineMath math="2.43\text{ pm}" />, iaitu panjang gelombang Compton bagi elektron.
+
+### Anjakan dan Sudut
+
+Graf di bawah menunjukkan anjakan bagi setiap sudut serakan. Gerakkan penanda untuk membandingkan sudut kecil dan besar.
+
+<MathVisual
+  title={<>Anjakan Compton melawan Sudut Serakan</>}
+  description={
+    <>
+      Anjakan panjang gelombang dalam pikometer bagi foton sinar X yang
+      diserakkan oleh elektron bebas dengan sudut{" "}
+      <InlineMath math="\theta" /> dalam darjah.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 185 }, y: { min: 0, max: 5.3 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 0, max: 180, value: 90, step: 5, label: "a" },
+    ],
+    objects: [
+      { id: "shift", kind: "function", appearance: "primary", formula: "2.43*(1 - cos(x*pi/180))", domain: { min: 0, max: 180 } },
+      { id: "now", kind: "marker", x: "a", y: "2.43*(1 - cos(a*pi/180))", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "compton", formula: "2.43*(1 - cos(a*pi/180))" },
+    ],
+  }}
+  labels={{
+    a: <>Sudut serakan <InlineMath math="\theta" /> dalam darjah</>,
+    compton: <>Anjakan panjang gelombang dalam pm</>,
+  }}
+/>
+
+Pada <InlineMath math="90^\circ" />, anjakannya <InlineMath math="2.43\text{ pm}" />, dan pada <InlineMath math="180^\circ" /> ia mencapai **nilai maksimum** <InlineMath math="4.86\text{ pm}" />. Anjakan ini hanya ketara bagi sinar X dan sinar gama, yang panjang gelombangnya hanya beberapa pikometer.
+
+> Kesan Compton menunjukkan bahawa foton berkelakuan seperti zarah yang membawa tenaga dan momentum.
+
+## Menghasilkan Sinar X
+
+**Tiub sinar X** memecutkan elektron melalui voltan tinggi dan menembakkannya ke sasaran logam seperti tungsten. Apabila elektron diperlahankan secara mendadak di dalam sasaran, ia memancarkan sinar X dengan **spektrum selanjar**. Elektron yang menendang keluar elektron bahagian dalam atom sasaran juga menghasilkan garis cirian yang tajam.
+
+Kira-kira sembilan puluh sembilan peratus tenaga elektron menjadi haba, jadi sasaran mesti disejukkan dan sering dibuat berputar. Panjang gelombang terpendek datang daripada elektron yang memberikan semua tenaga kinetiknya kepada satu foton:
+
+<BlockMath math="\lambda_{\text{min}} = \frac{hc}{eV}" />
+
+Tiub pada <InlineMath math="25\text{ kV}" /> menghasilkan panjang gelombang minimum kira-kira <InlineMath math="50\text{ pm}" />. Menaikkan voltan memendekkannya lagi dan menjadikan sinar X lebih menembusi. Tiub di hospital biasanya bekerja pada puluhan hingga lebih seratus kilovolt.
+
+## Keselamatan Sinar X
+
+Wilhelm Röntgen menemui sinar X pada tahun <InlineMath math="1895" />, dan dalam beberapa bulan doktor sudah menggunakannya untuk mencari peluru dan tulang patah. Kini lapangan terbang juga menggunakan pengimbas sinar X untuk memeriksa isi beg tanpa membukanya.
+
+Sinar X mudah menembusi tisu lembut tetapi diserap oleh tulang, jadi ia menghasilkan imej bayang rangka. **Pengimbas CT** menggabungkan banyak imej menjadi hirisan, dan ahli kristalografi menggunakan belauan sinar X untuk memetakan atom dalam hablur dan protein. Sinar X mengionkan sel, jadi juru radiografi memastikan dos kekal rendah dan berdiri di belakang pelindung plumbum.
