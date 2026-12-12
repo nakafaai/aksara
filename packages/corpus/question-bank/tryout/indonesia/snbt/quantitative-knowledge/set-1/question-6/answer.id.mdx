@@ -1,12 +1,24 @@
+# Diketahui
+
+Tripel terurut <InlineMath math="(a,b,c)" /> berisi tiga bilangan bulat positif dengan **jumlah <InlineMath math="30" />**, **setiap bilangan paling besar <InlineMath math="15" />**, dan **ketiganya berbeda**. Urutan diperhitungkan, jadi <InlineMath math="(1,14,15)" /> dan <InlineMath math="(15,14,1)" /> adalah dua tripel yang berbeda.
+
+# Ditanyakan
+
+Banyak tripel terurut <InlineMath math="(a,b,c)" /> yang memenuhi ketiga syarat itu, ditulis sebagai bilangan bulat.
+
+# Penyelesaian
+
+> Tripel <InlineMath math="(10,10,10)" /> masuk ke ketiga kelompok bilangan kembar, jadi mengurangkan <InlineMath math="3\cdot7" /> tanpa koreksi membuang satu tripel itu tiga kali.
+
 Kamu menghitung tripel terurut, jadi urutan bilangan diperhitungkan. Hitung dalam tiga lapis: **semua tripel positif dengan jumlah <InlineMath math="30" />**, lalu buang yang melewati batas <InlineMath math="15" />, lalu buang yang memuat bilangan kembar.
 
-# Menghitung semua tripel positif
+## Menghitung semua tripel positif
 
 Bayangkan <InlineMath math="30" /> satuan berjajar. Di antara satuan-satuan itu ada <InlineMath math="29" /> celah. Memilih <InlineMath math="2" /> celah sebagai tempat memotong membagi jajaran itu menjadi tiga bagian positif, yaitu <InlineMath math="a" />, <InlineMath math="b" />, dan <InlineMath math="c" />. Setiap pilihan celah memberi **tepat satu tripel terurut**, dan sebaliknya.
 
 <BlockMath math="\binom{29}{2}=\frac{29\cdot28}{2}=406" />
 
-# Membuang tripel yang melewati batas
+## Membuang tripel yang melewati batas
 
 Hitung tripel dengan <InlineMath math="a\ge16" />. Tulis <InlineMath math="a=a'+15" /> dengan <InlineMath math="a'\ge1" />, sehingga syaratnya menjadi <InlineMath math="a'+b+c=15" /> dengan ketiganya positif.
 
@@ -16,7 +28,7 @@ Hal yang sama berlaku untuk <InlineMath math="b\ge16" /> dan <InlineMath math="c
 
 <BlockMath math="406-3\cdot91=406-273=133" />
 
-# Membuang tripel dengan bilangan kembar
+## Membuang tripel dengan bilangan kembar
 
 Hitung tripel dengan <InlineMath math="a=b" />. Syaratnya menjadi <InlineMath math="2a+c=30" />, dengan <InlineMath math="1\le c\le15" />.
 
@@ -43,12 +55,18 @@ Diagram berikut merangkum ketiga lapis hitungan. Setiap panah membuang satu jeni
     B -->|"buang 19 yang punya bilangan kembar"| C["114 tripel"]`}
 />
 
-# Memeriksa hasil
+Panah kedua pada diagram hanya membuang <InlineMath math="19" /> tripel, bukan <InlineMath math="21" />, karena <InlineMath math="(10,10,10)" /> sudah dibuang di lapis kedua dan **tidak boleh dibuang lagi**. Angka <InlineMath math="114" /> di ujung kanan menjadi jawabannya.
+
+## Memeriksa hasil
 
 Tiga bilangan yang berbeda bisa diurutkan dengan <InlineMath math="3!=6" /> cara. Jadi banyak tripel terurut yang dicari harus kelipatan <InlineMath math="6" />. Hasilnya <InlineMath math="114=6\cdot19" />, jadi **ada <InlineMath math="19" /> himpunan tiga bilangan berbeda** yang memenuhi syarat, misalnya <InlineMath math="\{1,14,15\}" /> dan <InlineMath math="\{9,10,11\}" />.
 
-# Kesalahan yang sering terjadi
+## Kesalahan yang sering terjadi
 
-Jawaban <InlineMath math="406" /> muncul jika batas <InlineMath math="15" /> dilupakan. Jawaban <InlineMath math="133" /> muncul jika syarat berbeda dilupakan. Jawaban <InlineMath math="112" /> muncul jika <InlineMath math="3\cdot7=21" /> tripel kembar langsung dikurangkan, sehingga **<InlineMath math="(10,10,10)" /> terbuang tiga kali**. Jawaban ini juga gagal karena <InlineMath math="112" /> bukan kelipatan <InlineMath math="6" />.
+- Jawaban <InlineMath math="406" /> muncul jika batas <InlineMath math="15" /> dilupakan.
+- Jawaban <InlineMath math="133" /> muncul jika syarat berbeda dilupakan.
+- Jawaban <InlineMath math="112" /> muncul jika <InlineMath math="3\cdot7=21" /> tripel kembar langsung dikurangkan, sehingga **<InlineMath math="(10,10,10)" /> terbuang tiga kali**. Jawaban ini juga gagal karena <InlineMath math="112" /> bukan kelipatan <InlineMath math="6" />.
 
-Jadi, banyak tripel terurut yang memenuhi ketiga syarat adalah <InlineMath math="114" />.
+# Jawaban
+
+**Banyak tripel terurut yang memenuhi ketiga syarat adalah <InlineMath math="114" />**.

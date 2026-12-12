@@ -1,6 +1,20 @@
-Die Schnittfläche einer Ebene mit einem Würfel ist die ebene Figur, die von allen Punkten begrenzt wird, an denen die Ebene eine Kante schneidet. Diese Figur ist **nicht unbedingt das Dreieck <InlineMath math="PQR" />**, denn die Ebene kann noch weitere Kanten schneiden. Der Plan: Koordinaten festlegen, die Ebenengleichung bestimmen, alle Schnittpunkte mit Kanten finden und dann die Fläche berechnen.
+# Gegeben
 
-# Koordinaten festlegen
+Der Würfel <InlineMath math="ABCD.EFGH" /> hat die Kantenlänge **<InlineMath math="6\text{ cm}" />**. Die Punkte <InlineMath math="P" />, <InlineMath math="Q" /> und <InlineMath math="R" /> sind **die Mitten der Kanten <InlineMath math="AB" />, <InlineMath math="BC" /> und <InlineMath math="GH" />**, wie in der Abbildung der Aufgabe. Die Ebene durch diese drei Punkte schneidet den Würfel.
+
+# Gesucht
+
+Der Flächeninhalt der Schnittfläche der Ebene <InlineMath math="PQR" /> mit dem Würfel in <InlineMath math="\text{cm}^2" />.
+
+# Lösung
+
+> Eine Ebene, die senkrecht auf einer Raumdiagonale steht und durch den Würfelmittelpunkt geht, schneidet den Würfel immer in einem regelmäßigen Sechseck mit einer halben Flächendiagonale als Seite.
+
+Die Schnittfläche einer Ebene mit einem Würfel ist die ebene Figur, die von allen Punkten begrenzt wird, an denen die Ebene eine Kante schneidet. Diese Figur ist **nicht unbedingt das Dreieck <InlineMath math="PQR" />**, denn die Ebene kann noch weitere Kanten schneiden.
+
+Der Plan ist, Koordinaten festzulegen, die Ebenengleichung zu bestimmen, alle Schnittpunkte mit Kanten zu finden und dann die Fläche zu berechnen.
+
+## Koordinaten festlegen
 
 Lege <InlineMath math="A" /> in den Ursprung, mit **den Kanten <InlineMath math="AB" />, <InlineMath math="AD" /> und <InlineMath math="AE" /> auf den Koordinatenachsen**.
 
@@ -11,13 +25,24 @@ E&=(0,0,6),\quad F=(6,0,6),\quad G=(6,6,6),\quad H=(0,6,6)
 
 Die Mittelpunkte sind <InlineMath math="P=(3,0,0)" />, <InlineMath math="Q=(6,3,0)" /> und <InlineMath math="R=(3,6,6)" />.
 
-# Die Ebenengleichung bestimmen
+## Die Ebenengleichung bestimmen
 
-Schreibe die Ebene als <InlineMath math="ax+by+cz=d" /> und setze die drei Punkte ein. Der Punkt <InlineMath math="P" /> liefert <InlineMath math="3a=d" />. Der Punkt <InlineMath math="Q" /> liefert <InlineMath math="6a+3b=3a" />, also <InlineMath math="b=-a" />. Der Punkt <InlineMath math="R" /> liefert <InlineMath math="3a-6a+6c=3a" />, also <InlineMath math="c=a" />. Mit <InlineMath math="a=1" /> lautet **die Ebene <InlineMath math="x-y+z=3" />**.
+Schreibe die Ebene in allgemeiner Form und setze die drei Punkte nacheinander ein.
 
-# Alle Schnittpunkte finden
+<BlockMath math="\begin{aligned}
+ax+by+cz&=d\\
+P:\quad 3a&=d\\
+Q:\quad 6a+3b&=3a\quad\Rightarrow\quad b=-a\\
+R:\quad 3a-6a+6c&=3a\quad\Rightarrow\quad c=a
+\end{aligned}" />
 
-Prüfe die übrigen Kantenmitten in <InlineMath math="x-y+z=3" />.
+Mit <InlineMath math="a=1" /> **wird die Ebenengleichung einfach**.
+
+<BlockMath math="x-y+z=3" />
+
+## Alle Schnittpunkte finden
+
+Prüfe die übrigen Kantenmitten in der Gleichung dieser Ebene.
 
 <BlockMath math="\begin{aligned}
 \text{Mitte von } CG&=(6,6,3):\quad 6-6+3=3\\
@@ -62,18 +87,34 @@ Der Würfel unten zeigt die Schnittfläche. Die Ebene hört nicht beim Dreieck <
   }}
 />
 
-# Die Fläche des Sechsecks berechnen
+Im Bild liegt das Sechseck quer durch die Mitte des Würfels und trennt die Ecke <InlineMath math="A" /> von der Ecke <InlineMath math="G" />. Alle sechs Ecken sind Kantenmitten, also **sind alle Seiten gleich lang**, und die Fläche lässt sich aus gleichseitigen Dreiecken aufbauen.
 
-Zwei benachbarte Mittelpunkte, etwa <InlineMath math="P" /> und <InlineMath math="Q" />, haben den Abstand <InlineMath math="\sqrt{3^2+3^2+0^2}=3\sqrt2" />. Genauso zeigst du, dass alle sechs Seiten gleich lang sind. Auch der Würfelmittelpunkt <InlineMath math="(3,3,3)" /> erfüllt <InlineMath math="3-3+3=3" />, und sein Abstand zu jeder Ecke ist ebenfalls <InlineMath math="3\sqrt2" />, zum Beispiel zu <InlineMath math="P" /> über die Differenz <InlineMath math="(0,-3,-3)" />. Das Sechseck **zerfällt also in sechs gleichseitige Dreiecke** mit der Seite <InlineMath math="3\sqrt2" />. Der Flächeninhalt <InlineMath math="L" /> des Sechsecks ist sechsmal die Fläche eines solchen Dreiecks.
+## Die Fläche des Sechsecks berechnen
+
+Zwei benachbarte Mittelpunkte, etwa <InlineMath math="P" /> und <InlineMath math="Q" />, unterscheiden sich um <InlineMath math="(3,3,0)" />, haben also den Abstand <InlineMath math="3\sqrt2" />. Genauso zeigst du, dass alle sechs Seiten gleich lang sind.
+
+Auch der Würfelmittelpunkt <InlineMath math="(3,3,3)" /> liegt in der Ebene, und sein Abstand zu jeder Ecke ist ebenfalls <InlineMath math="3\sqrt2" />, zum Beispiel zu <InlineMath math="P" /> über die Differenz <InlineMath math="(0,-3,-3)" />. Das Sechseck **zerfällt also in sechs gleichseitige Dreiecke** mit der Seite <InlineMath math="3\sqrt2" />. Der Flächeninhalt <InlineMath math="L" /> des Sechsecks ist sechsmal die Fläche eines solchen Dreiecks.
 
 <BlockMath math="L=6\cdot\frac{\sqrt3}{4}\left(3\sqrt2\right)^2=6\cdot\frac{\sqrt3}{4}\cdot18=27\sqrt3" />
 
-# Das Ergebnis prüfen
+## Das Ergebnis prüfen
 
-In diesem Sechseck liegen <InlineMath math="P" /> und <InlineMath math="R" /> einander gegenüber, denn der Mittelpunkt von <InlineMath math="PR" /> ist der Würfelmittelpunkt <InlineMath math="(3,3,3)" />. Also ist <InlineMath math="PR=6\sqrt2" /> ein Durchmesser, und der Winkel <InlineMath math="PQR" /> ist ein rechter Winkel. Das Dreieck <InlineMath math="PQR" /> hat die Fläche <InlineMath math="\frac12\cdot3\sqrt2\cdot3\sqrt6=9\sqrt3" />, also **genau ein Drittel des Sechsecks**. Das passt zur Fläche von zwei der sechs gleichseitigen Dreiecke, <InlineMath math="2\cdot\frac{\sqrt3}{4}\cdot18=9\sqrt3" />.
+In diesem Sechseck liegen <InlineMath math="P" /> und <InlineMath math="R" /> einander gegenüber, denn der Mittelpunkt von <InlineMath math="PR" /> ist der Würfelmittelpunkt <InlineMath math="(3,3,3)" />. Also ist <InlineMath math="PR=6\sqrt2" /> ein Durchmesser, und der Winkel <InlineMath math="PQR" /> ist ein rechter Winkel. Berechne <InlineMath math="QR" /> und vergleiche dann die Fläche des Dreiecks <InlineMath math="PQR" /> mit zwei der gleichseitigen Dreiecke.
 
-# Die falschen Antworten
+<BlockMath math="\begin{aligned}
+QR&=\sqrt{PR^2-PQ^2}=\sqrt{72-18}=3\sqrt6\\
+[PQR]&=\frac12\cdot3\sqrt2\cdot3\sqrt6=9\sqrt3=2\cdot\frac{\sqrt3}{4}\cdot18
+\end{aligned}" />
 
-Die Antwort <InlineMath math="\frac{9\sqrt3}{2}\text{ cm}^2" /> ist die Fläche des Dreiecks, das nur die Ecke <InlineMath math="B" /> abschneidet, also des gleichseitigen Dreiecks durch die Mitten von <InlineMath math="AB" />, <InlineMath math="BC" /> und <InlineMath math="BF" /> mit der Seite <InlineMath math="3\sqrt2" />. Die Antwort <InlineMath math="9\sqrt3\text{ cm}^2" /> hält **das Dreieck <InlineMath math="PQR" /> für die Schnittfläche**. Die Antwort <InlineMath math="\frac{27\sqrt3}{2}\text{ cm}^2" /> nimmt als Sechseckseite <InlineMath math="3\text{ cm}" />, also eine halbe Kante. Die Antwort <InlineMath math="18\sqrt3\text{ cm}^2" /> hält die Schnittfläche für ein Rechteck mit den Seiten <InlineMath math="PQ" /> und <InlineMath math="QR" />, weil der Winkel <InlineMath math="PQR" /> ein rechter ist.
+Das Dreieck <InlineMath math="PQR" /> ist **genau ein Drittel des Sechsecks**, passend zu den sechs gleichseitigen Dreiecken von vorhin.
 
-Die Schnittfläche der Ebene <InlineMath math="PQR" /> mit dem Würfel hat also den Flächeninhalt <InlineMath math="27\sqrt3\text{ cm}^2" />.
+## Die falschen Antworten
+
+- Die Antwort <InlineMath math="\frac{9}{2}\sqrt3\text{ cm}^2" /> ist die Fläche des Dreiecks, das nur die Ecke <InlineMath math="B" /> abschneidet, also des gleichseitigen Dreiecks durch die Mitten von <InlineMath math="AB" />, <InlineMath math="BC" /> und <InlineMath math="BF" /> mit der Seite <InlineMath math="3\sqrt2" />.
+- Die Antwort <InlineMath math="9\sqrt3\text{ cm}^2" /> hält **das Dreieck <InlineMath math="PQR" /> für die Schnittfläche**.
+- Die Antwort <InlineMath math="\frac{27}{2}\sqrt3\text{ cm}^2" /> nimmt als Sechseckseite <InlineMath math="3\text{ cm}" />, also eine halbe Kante.
+- Die Antwort <InlineMath math="18\sqrt3\text{ cm}^2" /> hält die Schnittfläche für ein Rechteck mit den Seiten <InlineMath math="PQ" /> und <InlineMath math="QR" />, weil der Winkel <InlineMath math="PQR" /> ein rechter ist.
+
+# Antwort
+
+**Die Schnittfläche der Ebene <InlineMath math="PQR" /> mit dem Würfel hat den Flächeninhalt <InlineMath math="27\sqrt3\text{ cm}^2" />**.

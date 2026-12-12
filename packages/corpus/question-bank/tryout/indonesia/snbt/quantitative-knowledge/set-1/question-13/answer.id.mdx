@@ -1,6 +1,20 @@
+# Diketahui
+
+Kantong A berisi **<InlineMath math="5" /> bola merah atau putih**, dan peluang dua bola yang diambil sekaligus darinya sama-sama merah adalah **<InlineMath math="\frac{3}{10}" />**. Kantong B mula-mula berisi <InlineMath math="2" /> bola merah dan <InlineMath math="4" /> bola putih.
+
+**Satu bola dari A dipindahkan ke B tanpa dilihat warnanya**, lalu dua bola diambil sekaligus dari B.
+
+# Ditanyakan
+
+Peluang kedua bola yang diambil dari kantong B berwarna merah.
+
+# Penyelesaian
+
+> Mengambil dua bola sekaligus berarti tanpa pengembalian, jadi pasangan dari kantong B dihitung dengan <InlineMath math="\binom72" />, bukan dengan mengkuadratkan peluang satu bola.
+
 Isi kantong B pada pengambilan kedua **bergantung pada warna bola yang dipindahkan**. Jadi rencananya: cari dulu isi kantong A dari peluang yang diketahui, bagi menjadi dua kasus menurut warna bola yang dipindahkan, hitung peluang di setiap kasus, lalu gabungkan dengan bobotnya.
 
-# Menentukan isi kantong A
+## Menentukan isi kantong A
 
 Misalkan kantong A berisi <InlineMath math="r" /> bola merah. Banyak cara mengambil dua bola dari <InlineMath math="5" /> bola adalah <InlineMath math="\binom52=10" />, dan banyak cara mengambil dua bola merah adalah <InlineMath math="\binom r2" />.
 
@@ -13,7 +27,7 @@ r^2-r-6&=0\\
 
 Banyak bola tidak mungkin negatif, jadi <InlineMath math="r=3" />. Kantong A berisi **<InlineMath math="3" /> bola merah dan <InlineMath math="2" /> bola putih**.
 
-# Menghitung peluang di setiap kasus
+## Menghitung peluang di setiap kasus
 
 Bola yang dipindahkan berwarna merah dengan peluang <InlineMath math="\frac35" />. Kantong B lalu berisi **<InlineMath math="3" /> merah dan <InlineMath math="4" /> putih**, total <InlineMath math="7" /> bola. Bola yang dipindahkan berwarna putih dengan peluang <InlineMath math="\frac25" />. Kantong B lalu berisi <InlineMath math="2" /> merah dan <InlineMath math="5" /> putih. Pada kedua kasus, banyak cara mengambil dua bola dari <InlineMath math="7" /> bola adalah <InlineMath math="\binom72=21" />.
 
@@ -22,7 +36,7 @@ P(\text{dua merah}\mid\text{pindah merah})&=\frac{\binom32}{21}=\frac{3}{21}=\fr
 P(\text{dua merah}\mid\text{pindah putih})&=\frac{\binom22}{21}=\frac{1}{21}
 \end{aligned}" />
 
-# Menggabungkan kedua kasus
+## Menggabungkan kedua kasus
 
 Setiap kasus **dikalikan dengan peluang kasus itu terjadi**, lalu hasilnya dijumlahkan.
 
@@ -40,17 +54,24 @@ Diagram pohon berikut memperlihatkan kedua cabang itu. Peluang di setiap ujung a
     C2 --> T`}
 />
 
+Ujung cabang merah bernilai <InlineMath math="\frac{9}{105}" />, lebih dari empat kali ujung cabang putih, karena **bola merah lebih sering pindah dan sekaligus menambah bola merah di kantong B**. Jumlah kedua ujung itu ditulis seperti ini.
+
 <BlockMath math="\begin{aligned}
 P(\text{dua merah})&=\frac35\cdot\frac17+\frac25\cdot\frac1{21}\\
 &=\frac{9}{105}+\frac{2}{105}=\frac{11}{105}
 \end{aligned}" />
 
-# Memeriksa hasil
+## Memeriksa hasil
 
 Hitung juga dengan membilang langsung. Ada <InlineMath math="5" /> pilihan bola yang dipindahkan dan <InlineMath math="21" /> pilihan pasangan dari kantong B, jadi ada <InlineMath math="5\cdot21=105" /> kejadian yang sama mungkin. Kejadian yang cocok adalah <InlineMath math="3\cdot3=9" /> saat bola merah dipindahkan dan <InlineMath math="2\cdot1=2" /> saat bola putih dipindahkan. **Hasilnya sama, yaitu <InlineMath math="\frac{11}{105}" />**, dan nilainya terletak di antara <InlineMath math="\frac1{21}" /> dan <InlineMath math="\frac17" />.
 
-# Pilihan yang keliru
+## Pilihan yang keliru
 
-Pilihan <InlineMath math="\frac1{15}" /> mengabaikan bola yang dipindahkan, sehingga kantong B dianggap tetap berisi <InlineMath math="6" /> bola. Pilihan <InlineMath math="\frac3{35}" /> hanya menghitung kasus bola merah yang dipindahkan dan lupa menambahkan kasus bola putih. Pilihan <InlineMath math="\frac2{21}" /> adalah rata-rata biasa <InlineMath math="\frac12\left(\frac17+\frac1{21}\right)" />, yang **mengabaikan bobot <InlineMath math="\frac35" /> dan <InlineMath math="\frac25" />**. Pilihan <InlineMath math="\frac17" /> muncul jika bola diambil satu per satu dengan pengembalian, yaitu <InlineMath math="\frac35\left(\frac37\right)^2+\frac25\left(\frac27\right)^2=\frac{35}{245}" />.
+- Pilihan <InlineMath math="\frac1{15}" /> mengabaikan bola yang dipindahkan, sehingga kantong B dianggap tetap berisi <InlineMath math="6" /> bola.
+- Pilihan <InlineMath math="\frac3{35}" /> hanya menghitung kasus bola merah yang dipindahkan dan lupa menambahkan kasus bola putih.
+- Pilihan <InlineMath math="\frac2{21}" /> adalah rata-rata biasa <InlineMath math="\frac12\left(\frac17+\frac1{21}\right)" />, yang **mengabaikan bobot <InlineMath math="\frac35" /> dan <InlineMath math="\frac25" />**.
+- Pilihan <InlineMath math="\frac17" /> muncul jika bola diambil satu per satu dengan pengembalian. Cabang merah lalu memberi <InlineMath math="\frac35\cdot\frac{9}{49}" /> dan cabang putih memberi <InlineMath math="\frac25\cdot\frac{4}{49}" />, yang jumlahnya <InlineMath math="\frac{35}{245}" />, sama dengan <InlineMath math="\frac17" />.
 
-Jadi, peluang kedua bola yang terambil dari kantong B berwarna merah adalah <InlineMath math="\frac{11}{105}" />.
+# Jawaban
+
+**Peluang kedua bola yang terambil dari kantong B berwarna merah adalah <InlineMath math="\frac{11}{105}" />**.

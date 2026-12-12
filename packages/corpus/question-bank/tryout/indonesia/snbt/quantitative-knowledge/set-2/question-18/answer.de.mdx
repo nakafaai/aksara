@@ -1,6 +1,20 @@
+# Gegeben
+
+Ein Komitee aus **<InlineMath math="4" /> Personen** wird aus <InlineMath math="5" /> Jungen und <InlineMath math="4" /> Mädchen gewählt.
+
+Andi und Budi, zwei der Jungen, **dürfen nicht zusammen im Komitee sitzen**. Außerdem muss das Komitee **mindestens einen Jungen und mindestens ein Mädchen** enthalten.
+
+# Gesucht
+
+Die Anzahl der Möglichkeiten, ein Komitee aus vier Personen zu bilden, das beide Bedingungen erfüllt.
+
+# Lösung
+
+> Wenn du zwei Verbote nacheinander herausrechnest, suche die Komitees, die beide zugleich verletzen. Diese Komitees sind schon im ersten Schritt weggefallen und dürfen nicht noch einmal abgezogen werden.
+
 Es gibt zwei Verbote: Das Komitee darf nicht nur aus einem Geschlecht bestehen, und Andi darf nicht mit Budi zusammen sein. **Die Reihenfolge der Mitglieder spielt keine Rolle**, also rechnest du mit Kombinationen. Der Plan: Zähle die gemischten Komitees und entferne dann die gemischten Komitees, in denen Andi und Budi beide sitzen.
 
-# Gemischte Komitees
+## Gemischte Komitees
 
 Aus <InlineMath math="9" /> Schülern gibt es <InlineMath math="\binom94=126" /> Komitees mit vier Personen. Entferne **die Komitees mit nur einem Geschlecht**, also die reinen Jungen- und Mädchenkomitees.
 
@@ -8,7 +22,7 @@ Aus <InlineMath math="9" /> Schülern gibt es <InlineMath math="\binom94=126" />
 \binom94-\binom54-\binom44&=126-5-1=120
 \end{aligned}" />
 
-# Komitees mit Andi und Budi
+## Komitees mit Andi und Budi
 
 Sind Andi und Budi beide dabei, kommen die anderen zwei Mitglieder aus den übrigen <InlineMath math="7" /> Schülern: <InlineMath math="\binom72=21" /> Komitees. Davon bestehen aber <InlineMath math="\binom32=3" /> nur aus Jungen, nämlich Andi, Budi und zwei der drei anderen Jungen. Diese drei Komitees **wurden schon im ersten Schritt entfernt**, also entfernst du sie nicht ein zweites Mal. Gemischte Komitees mit Andi und Budi gibt es <InlineMath math="21-3=18" />.
 
@@ -26,17 +40,23 @@ Das Diagramm teilt die <InlineMath math="21" /> Ausschüsse mit Andi und Budi na
   valueLabel="Anzahl der Ausschüsse"
 />
 
-# Das Endergebnis
+Der linke Balken ist mit den reinen Jungenkomitees schon weggefallen, von <InlineMath math="120" /> werden also nur noch die beiden rechten Balken abgezogen, <InlineMath math="12" /> und <InlineMath math="6" />. Der Balken mit zwei Mädchen wird am häufigsten vergessen.
+
+## Das Endergebnis
+
+Ziehe diese <InlineMath math="18" /> Komitees von allen gemischten Komitees ab.
 
 <BlockMath math="120-18=102" />
 
-Prüfe das in der anderen Reihenfolge: **Entferne zuerst das Paar Andi und Budi**. Komitees ohne das Paar Andi und Budi gibt es <InlineMath math="126-21=105" />. Darunter sind <InlineMath math="5-3=2" /> reine Jungenkomitees ohne die beiden und <InlineMath math="1" /> reines Mädchenkomitee. Also <InlineMath math="105-2-1=102" />, dasselbe Ergebnis.
+Prüfe das in der anderen Reihenfolge: **Entferne zuerst das Paar Andi und Budi**. Komitees ohne das Paar Andi und Budi gibt es <InlineMath math="126-21=105" />. Darunter sind <InlineMath math="5-3=2" /> reine Jungenkomitees ohne die beiden und <InlineMath math="1" /> reines Mädchenkomitee. Die Komitees, die alle Bedingungen erfüllen, sind also <InlineMath math="105-2-1" />, das heißt <InlineMath math="102" />, dasselbe Ergebnis.
 
-# Fallen in den anderen Antworten
+## Fallen in den anderen Antworten
 
 - <InlineMath math="120" /> vergisst das Verbot für Andi und Budi.
 - <InlineMath math="108" /> entfernt nur die Komitees mit Andi und Budi, deren andere zwei Mitglieder ein Junge und ein Mädchen sind, also <InlineMath math="3\times4=12" /> Komitees, und **vergisst die Komitees aus Andi, Budi und zwei Mädchen**, das sind <InlineMath math="\binom42=6" />.
 - <InlineMath math="105" /> beachtet das Verbot für Andi und Budi, vergisst aber, dass mindestens ein Junge und ein Mädchen dabei sein müssen.
 - <InlineMath math="99" /> zieht alle <InlineMath math="21" /> Komitees mit Andi und Budi ab, auch die drei reinen Jungenkomitees, die schon entfernt waren.
 
-Es gibt also <InlineMath math="102" /> Möglichkeiten, das Komitee zu bilden.
+# Antwort
+
+**Es gibt <InlineMath math="102" /> Möglichkeiten, ein Komitee aus vier Personen mit Jungen und Mädchen zu bilden, in dem Andi und Budi nicht zusammen sitzen**.

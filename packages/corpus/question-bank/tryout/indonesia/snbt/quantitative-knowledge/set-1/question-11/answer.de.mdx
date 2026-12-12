@@ -1,27 +1,50 @@
+# Gegeben
+
+Diese arithmetische Folge hat **<InlineMath math="50" /> Glieder**. **Die Summe ihrer ersten <InlineMath math="10" /> Glieder ist <InlineMath math="250" />**, und **das <InlineMath math="8" />. Glied ist <InlineMath math="5" />-mal so groß wie das erste**.
+
+# Gesucht
+
+Die Summe aller Glieder der Folge, die durch <InlineMath math="3" /> teilbar sind.
+
+# Lösung
+
+> Die durch <InlineMath math="3" /> teilbaren Glieder liegen drei Schritte auseinander, ihre Differenz ist also <InlineMath math="3\cdot4=12" /> und nicht die ursprüngliche Differenz <InlineMath math="4" />.
+
 Du sollst nur die Glieder addieren, die durch <InlineMath math="3" /> teilbar sind. Der Plan: Bestimme aus den beiden Bedingungen das erste Glied und die Differenz, finde **das Muster, an welchen Stellen die Vielfachen von <InlineMath math="3" /> stehen**, zähle, wie viele davon unter den <InlineMath math="50" /> Gliedern liegen, und addiere sie dann.
 
-# Erstes Glied und Differenz bestimmen
+## Erstes Glied und Differenz bestimmen
 
-Sei das erste Glied <InlineMath math="a" /> und die Differenz <InlineMath math="b" />, also ist das <InlineMath math="n" />-te Glied <InlineMath math="u_n=a+(n-1)b" />. Schreibe <InlineMath math="S_{10}" /> für die Summe der ersten <InlineMath math="10" /> Glieder. Die beiden Bedingungen liefern **zwei Gleichungen**.
+Sei das erste Glied <InlineMath math="a" /> und die Differenz <InlineMath math="b" />, dann beschreibt diese Formel das <InlineMath math="n" />-te Glied.
+
+<BlockMath math="u_n=a+(n-1)b" />
+
+Schreibe <InlineMath math="S_{10}" /> für die Summe der ersten <InlineMath math="10" /> Glieder. Die beiden Bedingungen liefern **zwei Gleichungen**.
 
 <BlockMath math="\begin{aligned}
 S_{10}=\frac{10}{2}(2a+9b)=250\quad&\Rightarrow\quad 2a+9b=50\\
 a+7b=5a\quad&\Rightarrow\quad 7b=4a
 \end{aligned}" />
 
-Aus der zweiten Gleichung folgt <InlineMath math="a=\frac{7b}{4}" />. Setze das in die erste ein.
+Drücke <InlineMath math="a" /> mit der zweiten Gleichung durch <InlineMath math="b" /> aus und setze das in die erste ein.
 
 <BlockMath math="\begin{aligned}
+a&=\frac{7b}{4}\\
 \frac{7b}{2}+9b&=50\\
 \frac{25b}{2}&=50\\
 b&=4,\qquad a=7
 \end{aligned}" />
 
-Also gilt <InlineMath math="u_n=7+4(n-1)=4n+3" />.
+Mit <InlineMath math="a=7" /> und <InlineMath math="b=4" /> wird die Formel für das <InlineMath math="n" />-te Glied einfach.
 
-# Die durch drei teilbaren Glieder finden
+<BlockMath math="u_n=7+4(n-1)=4n+3" />
 
-Schreibe <InlineMath math="4n+3=3(n+1)+n" />. Der Teil <InlineMath math="3(n+1)" /> ist immer durch <InlineMath math="3" /> teilbar, also ist **<InlineMath math="4n+3" /> genau dann durch <InlineMath math="3" /> teilbar, wenn <InlineMath math="n" /> es ist**. Gesucht sind also das <InlineMath math="3" />., das <InlineMath math="6" />. und so weiter bis zum <InlineMath math="48" />. Glied, denn <InlineMath math="51" /> liegt schon über <InlineMath math="50" />.
+## Die durch drei teilbaren Glieder finden
+
+Zerlege <InlineMath math="4n+3" /> in ein Vielfaches von <InlineMath math="3" /> und einen Rest.
+
+<BlockMath math="4n+3=3(n+1)+n" />
+
+Der Teil <InlineMath math="3(n+1)" /> ist immer durch <InlineMath math="3" /> teilbar, also ist **<InlineMath math="4n+3" /> genau dann durch <InlineMath math="3" /> teilbar, wenn <InlineMath math="n" /> es ist**. Gesucht sind also das <InlineMath math="3" />., das <InlineMath math="6" />. und so weiter bis zum <InlineMath math="48" />. Glied, denn <InlineMath math="51" /> liegt schon über <InlineMath math="50" />.
 
 Ein Diagramm der ersten zwölf Glieder zeigt das Muster. Die durch <InlineMath math="3" /> teilbaren Balken kommen **bei jedem dritten Glied**, an den Stellen <InlineMath math="3" />, <InlineMath math="6" />, <InlineMath math="9" /> und <InlineMath math="12" />, und ihr Wert steigt jedes Mal um <InlineMath math="12" />.
 
@@ -37,22 +60,33 @@ Ein Diagramm der ersten zwölf Glieder zeigt das Muster. Die durch <InlineMath m
   valueLabel="Wert des Glieds"
 />
 
+Die Balken mit der Beschriftung durch <InlineMath math="3" /> teilbar stehen immer an Positionen, die Vielfache von <InlineMath math="3" /> sind, also **zählst du die Positionen <InlineMath math="3, 6, \ldots, 48" />**, nicht die Werte der Glieder. Ihre Anzahl ergibt sich so.
+
 <BlockMath math="\text{Anzahl der Glieder}=\frac{48-3}{3}+1=16" />
 
 Diese Glieder beginnen bei <InlineMath math="u_3=15" />, enden bei <InlineMath math="u_{48}=195" /> und bilden eine neue arithmetische Folge mit der Differenz <InlineMath math="3\cdot4=12" />.
 
-# Die ausgewählten Glieder addieren
+## Die ausgewählten Glieder addieren
 
 Die Summe einer arithmetischen Folge ist **die Anzahl der Glieder mal dem Mittelwert aus erstem und letztem Glied**.
 
 <BlockMath math="\frac{16}{2}(15+195)=8\cdot210=1{.}680" />
 
-# Das Ergebnis prüfen
+## Das Ergebnis prüfen
 
-Die ersten Glieder der Folge sind <InlineMath math="7, 11, 15, 19, 23, 27, \ldots" />. Ein Vielfaches von <InlineMath math="3" /> taucht bei jedem dritten Glied auf, nämlich <InlineMath math="15" /> und <InlineMath math="27" />, mit dem Abstand <InlineMath math="12" />. Auch die Bedingungen stimmen: <InlineMath math="u_8=35=5\cdot7" /> und <InlineMath math="S_{10}=5(7+43)=250" />. Das letzte Glied <InlineMath math="u_{50}=203" /> **ist nicht durch <InlineMath math="3" /> teilbar**, also ist das letzte ausgewählte Glied wirklich <InlineMath math="195" />.
+Die ersten Glieder der Folge sind <InlineMath math="7, 11, 15, 19, 23, 27, \ldots" />. Ein Vielfaches von <InlineMath math="3" /> taucht bei jedem dritten Glied auf, nämlich <InlineMath math="15" /> und <InlineMath math="27" />, mit dem Abstand <InlineMath math="12" />. Auch beide Bedingungen der Aufgabe stimmen.
 
-# Die falschen Antworten
+<BlockMath math="u_8=35=5\cdot7,\qquad S_{10}=5(7+43)=250" />
 
-Die Antwort <InlineMath math="720" /> entsteht, wenn du den ausgewählten Gliedern die Differenz <InlineMath math="4" /> gibst, obwohl ihre Differenz <InlineMath math="12" /> ist. Die Antwort <InlineMath math="1{.}485" /> entsteht, wenn du <InlineMath math="15" /> Glieder zählst, also **vergisst, <InlineMath math="1" /> dazuzuzählen**, wenn du vom <InlineMath math="3" />. bis zum <InlineMath math="48" />. Glied zählst. Die Antwort <InlineMath math="1{.}632" /> entsteht, wenn du die Summe mit der Formel <InlineMath math="4n+3" /> als <InlineMath math="4(3+6+\cdots+48)" /> berechnest und den Zusatz <InlineMath math="3" /> in jedem Glied vergisst, also <InlineMath math="16\cdot3=48" />. Die Antwort <InlineMath math="1{.}887" /> entsteht, wenn du <InlineMath math="17" /> Glieder addierst, darunter <InlineMath math="u_{51}=207" />, das gar nicht zur Folge gehört.
+Das letzte Glied <InlineMath math="u_{50}=203" /> **ist nicht durch <InlineMath math="3" /> teilbar**, also ist das letzte ausgewählte Glied wirklich <InlineMath math="195" />.
 
-Die Summe aller durch <InlineMath math="3" /> teilbaren Glieder ist also <InlineMath math="1{.}680" />.
+## Die falschen Antworten
+
+- Die Antwort <InlineMath math="720" /> entsteht, wenn du den ausgewählten Gliedern die Differenz <InlineMath math="4" /> gibst, obwohl ihre Differenz <InlineMath math="12" /> ist.
+- Die Antwort <InlineMath math="1{.}485" /> entsteht, wenn du <InlineMath math="15" /> Glieder zählst, also **vergisst, <InlineMath math="1" /> dazuzuzählen**, wenn du vom <InlineMath math="3" />. bis zum <InlineMath math="48" />. Glied zählst.
+- Die Antwort <InlineMath math="1{.}632" /> entsteht, wenn du die Summe mit der Formel <InlineMath math="4n+3" /> nur als <InlineMath math="4" />-mal die Summe von <InlineMath math="3, 6, \ldots, 48" /> berechnest und den Zusatz <InlineMath math="3" /> in jedem Glied vergisst, also <InlineMath math="16\cdot3=48" />.
+- Die Antwort <InlineMath math="1{.}887" /> entsteht, wenn du <InlineMath math="17" /> Glieder addierst, darunter <InlineMath math="u_{51}=207" />, das gar nicht zur Folge gehört.
+
+# Antwort
+
+**Die Summe aller durch <InlineMath math="3" /> teilbaren Glieder ist <InlineMath math="1{.}680" />**.

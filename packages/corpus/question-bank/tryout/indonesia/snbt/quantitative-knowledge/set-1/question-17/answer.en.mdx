@@ -1,8 +1,20 @@
+# Given
+
+In triangle <InlineMath math="ABC" />, <InlineMath math="M" /> is the midpoint of <InlineMath math="BC" />, so **<InlineMath math="AM" /> is a median**. Statement (1) gives **<InlineMath math="AB=6" />, <InlineMath math="AC=8" />, and <InlineMath math="AM=5" />**, while statement (2) gives **<InlineMath math="BC=10" /> and <InlineMath math="AM=5" />**, all in cm.
+
+# Asked
+
+Which statements are enough to determine the area of triangle <InlineMath math="ABC" />.
+
+# Solution
+
+> A median equal to half the opposite side always gives a right angle at <InlineMath math="A" />, yet a right angle alone does not fix the lengths of the two legs.
+
 A statement is enough when **every triangle that satisfies it has the same area**. The main tool is the median length formula, which links the three sides to <InlineMath math="AM" />. Check statement (1) on its own, then statement (2) on its own.
 
-# Deriving the median formula
+## Deriving the median formula
 
-In triangles <InlineMath math="ABM" /> and <InlineMath math="ACM" />, the angles at <InlineMath math="M" /> add up to a straight angle, so **their cosines have opposite signs**. Write the law of cosines for both triangles, with <InlineMath math="BM=CM=\frac{BC}{2}" /> and <InlineMath math="\theta=\angle AMB" />.
+In triangles <InlineMath math="ABM" /> and <InlineMath math="ACM" />, the angles at <InlineMath math="M" /> add up to a straight angle, so **their cosines have opposite signs**. Write the law of cosines for both triangles, with <InlineMath math="\theta=\angle AMB" />, while <InlineMath math="BM" /> and <InlineMath math="CM" /> are both half of <InlineMath math="BC" />.
 
 <BlockMath math="\begin{aligned}
 AB^2&=AM^2+BM^2-2\cdot AM\cdot BM\cos\theta\\
@@ -12,7 +24,7 @@ AB^2+AC^2&=2AM^2+\frac{BC^2}{2}
 
 The third line is the sum of the first two. The cosine terms cancel because <InlineMath math="BM=CM" />.
 
-# Statement one alone
+## Statement one alone
 
 Put <InlineMath math="AB=6" />, <InlineMath math="AC=8" />, and <InlineMath math="AM=5" /> into the median formula.
 
@@ -22,13 +34,17 @@ BC^2&=100\\
 BC&=10
 \end{aligned}" />
 
-All three sides are now fixed at <InlineMath math="6" />, <InlineMath math="8" />, and <InlineMath math="10" />, so **the triangle is unique** and so is its area. Since <InlineMath math="6^2+8^2=10^2" />, angle <InlineMath math="A" /> is a right angle and the area is <InlineMath math="\frac12\cdot6\cdot8=24\text{ cm}^2" />. Statement (1) alone is enough.
+All three sides are now fixed at <InlineMath math="6" />, <InlineMath math="8" />, and <InlineMath math="10" />, so **the triangle is unique** and so is its area. Since <InlineMath math="6^2+8^2=10^2" />, angle <InlineMath math="A" /> is a right angle, so the area is half of <InlineMath math="6\cdot8" />, which is <InlineMath math="24\text{ cm}^2" />. Statement (1) alone is enough.
 
-# Statement two alone
+## Statement two alone
 
-From <InlineMath math="BC=10" /> you get <InlineMath math="BM=MC=5=AM" />. Point <InlineMath math="A" /> is <InlineMath math="5" /> away from the midpoint of <InlineMath math="BC" />, so <InlineMath math="A" /> lies on the circle with diameter <InlineMath math="BC" />, and angle <InlineMath math="A" /> is a right angle. But **the two legs aren't fixed**, only <InlineMath math="AB^2+AC^2=100" />.
+From <InlineMath math="BC=10" />, the lengths <InlineMath math="BM" /> and <InlineMath math="MC" /> are both <InlineMath math="5" />, the same as <InlineMath math="AM" />. Point <InlineMath math="A" /> is <InlineMath math="5" /> away from the midpoint of <InlineMath math="BC" />, so <InlineMath math="A" /> lies on the circle with diameter <InlineMath math="BC" />, and angle <InlineMath math="A" /> is a right angle. But **the two legs aren't fixed**, only <InlineMath math="AB^2+AC^2=100" />.
 
-The first example, <InlineMath math="AB=6" /> and <InlineMath math="AC=8" />, gives an area of <InlineMath math="24\text{ cm}^2" />. The second example, <InlineMath math="AB=AC=5\sqrt2" />, also satisfies (2), since <InlineMath math="50+50=2\cdot25+\frac{100}{2}" />, but its area is <InlineMath math="\frac12\cdot5\sqrt2\cdot5\sqrt2=25\text{ cm}^2" />. Two different areas mean statement (2) alone isn't enough.
+The first example, <InlineMath math="AB=6" /> and <InlineMath math="AC=8" />, gives an area of <InlineMath math="24\text{ cm}^2" />. The second example uses two equal legs of <InlineMath math="5\sqrt2" />. That triangle also fits the median formula, but its area is different.
+
+<BlockMath math="50+50=2\cdot25+\frac{100}{2},\qquad \frac12\cdot5\sqrt2\cdot5\sqrt2=25\text{ cm}^2" />
+
+Two different areas mean statement (2) alone isn't enough.
 
 The figure below puts both examples on the same base <InlineMath math="BC" />. Points <InlineMath math="A_1" /> and <InlineMath math="A_2" /> are both <InlineMath math="5" /> away from <InlineMath math="M" />, so both sit on the semicircle with diameter <InlineMath math="BC" />. Their heights differ, so **their areas differ too**.
 
@@ -66,8 +82,14 @@ The figure below puts both examples on the same base <InlineMath math="BC" />. P
   }}
 />
 
-# Why the other options are tempting
+Both apexes in the figure sit on the same semicircle, so both pass the condition in statement (2). Apex <InlineMath math="A_2" /> is a little higher than <InlineMath math="A_1" />, and **that difference in height is what keeps the area from being unique**.
 
-The options that need both statements, or that say neither is enough, come from thinking statement (1) **still needs the angle between <InlineMath math="AB" /> and <InlineMath math="AC" />**, when the median already fixes the third side. The option that each statement alone is enough comes from thinking the right angle in statement (2) already fixes the area.
+## Why the other options are tempting
 
-So statement (1) alone is enough to answer the question, but statement (2) alone isn't.
+- The options that need both statements, or that say neither is enough, come from thinking statement (1) **still needs the angle between <InlineMath math="AB" /> and <InlineMath math="AC" />**, when the median already fixes the third side.
+- The option that each statement alone is enough comes from thinking the right angle in statement (2) already fixes the area.
+- The option that only (2) is enough combines both slips, thinking (1) still needs an angle and that the right angle in (2) is enough.
+
+# Answer
+
+**Statement (1) alone is enough because it gives an area of <InlineMath math="24\text{ cm}^2" />, but statement (2) alone is not, because the area can be <InlineMath math="24\text{ cm}^2" /> or <InlineMath math="25\text{ cm}^2" />**.

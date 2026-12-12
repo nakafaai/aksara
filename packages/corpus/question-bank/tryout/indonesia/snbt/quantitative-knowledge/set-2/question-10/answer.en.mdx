@@ -1,18 +1,32 @@
+# Given
+
+The integer <InlineMath math="n" /> ranges from <InlineMath math="10" /> to <InlineMath math="10{,}000" />, both ends included. A perfect square has the form <InlineMath math="k^2" />, and a perfect cube has the form <InlineMath math="k^3" />, with <InlineMath math="k" /> an integer.
+
+The numbers to count must be **a perfect square or a perfect cube, but not both**.
+
+# Asked
+
+The number of integers in that range that have exactly one of the two properties.
+
+# Solution
+
+> The phrase "but not both" changes the union formula. Subtracting the overlap once isn't enough, because the sixth powers have to vanish from both groups, so the overlap is subtracted twice.
+
 The phrase "but not both" means you're looking for numbers that **meet exactly one condition**. Let <InlineMath math="A" /> be the set of squares and <InlineMath math="B" /> the set of cubes in that range. The plan: count <InlineMath math="|A|" />, <InlineMath math="|B|" />, and <InlineMath math="|A\cap B|" />, then combine them correctly.
 
-# Squares in the range
+## Squares in the range
 
-Find the positive integers <InlineMath math="k" /> with <InlineMath math="10\le k^2\le10{,}000" />. Since <InlineMath math="3^2=9<10" /> and <InlineMath math="4^2=16" />, the values of <InlineMath math="k" /> **start at <InlineMath math="4" />**, not at <InlineMath math="1" />. The upper end is <InlineMath math="100^2=10{,}000" />. So <InlineMath math="k=4,\ 5,\ \ldots,\ 100" />, and <InlineMath math="|A|=97" />.
+Find the positive integers <InlineMath math="k" /> with <InlineMath math="10\le k^2\le10{,}000" />. Since <InlineMath math="3^2=9" /> is still below <InlineMath math="10" /> and <InlineMath math="4^2=16" /> is already inside the range, the values of <InlineMath math="k" /> **start at <InlineMath math="4" />**, not at <InlineMath math="1" />. The upper end is <InlineMath math="100^2=10{,}000" />. So <InlineMath math="k=4,\ 5,\ \ldots,\ 100" />, and <InlineMath math="|A|=97" />.
 
-# Cubes in the range
+## Cubes in the range
 
-Find <InlineMath math="k" /> with <InlineMath math="10\le k^3\le10{,}000" />. Since <InlineMath math="2^3=8<10" />, the values of <InlineMath math="k" /> start at <InlineMath math="3" />. At the top, <InlineMath math="21^3=9{,}261\le10{,}000" />, but <InlineMath math="22^3=10{,}648" /> is **already too big**. So <InlineMath math="k=3,\ 4,\ \ldots,\ 21" />, and <InlineMath math="|B|=19" />.
+Find <InlineMath math="k" /> with <InlineMath math="10\le k^3\le10{,}000" />. Since <InlineMath math="2^3=8" /> is still below <InlineMath math="10" />, the values of <InlineMath math="k" /> start at <InlineMath math="3" />. At the top, <InlineMath math="21^3=9{,}261\le10{,}000" />, but <InlineMath math="22^3=10{,}648" /> is **already too big**. So <InlineMath math="k=3,\ 4,\ \ldots,\ 21" />, and <InlineMath math="|B|=19" />.
 
-# Numbers that are both
+## Numbers that are both
 
 A number that's both a square and a cube is **a sixth power**. That's because every prime factor needs an exponent that's a multiple of <InlineMath math="2" /> and a multiple of <InlineMath math="3" />, so a multiple of <InlineMath math="6" />. The range holds <InlineMath math="2^6=64" />, <InlineMath math="3^6=729" />, and <InlineMath math="4^6=4{,}096" />, while <InlineMath math="5^6=15{,}625" /> is too big and <InlineMath math="1^6=1" /> is below <InlineMath math="10" />. So <InlineMath math="|A\cap B|=3" />.
 
-# Counting exactly one
+## Counting exactly one
 
 The three sixth powers appear in <InlineMath math="|A|" /> and again in <InlineMath math="|B|" />, but they shouldn't be counted at all. So they're **subtracted twice**.
 
@@ -37,9 +51,13 @@ The chart below splits each group into two parts. What you want is only **the ba
   valueLabel="How many numbers"
 />
 
-# Common mistakes
+Only the first bar in each group is added, that is, <InlineMath math="94" /> and <InlineMath math="16" />. The two equal second bars hold the same three numbers, so counting them would even put those numbers in twice.
+
+## Common mistakes
 
 - The result <InlineMath math="113" /> subtracts the overlap **only once**. That's the number of squares or cubes, including the ones that are both.
 - The result <InlineMath math="116" /> doesn't subtract the overlap at all, so <InlineMath math="64" />, <InlineMath math="729" />, and <InlineMath math="4{,}096" /> are counted twice.
 
-So there are <InlineMath math="110" /> such numbers.
+# Answer
+
+**There are <InlineMath math="110" /> integers from <InlineMath math="10" /> to <InlineMath math="10{,}000" /> that are a perfect square or a perfect cube, but not both**.

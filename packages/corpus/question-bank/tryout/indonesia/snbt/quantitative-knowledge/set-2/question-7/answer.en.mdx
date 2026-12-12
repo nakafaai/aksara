@@ -1,12 +1,28 @@
+# Given
+
+Triangle <InlineMath math="ABC" /> has a **right angle at <InlineMath math="C" />**. Its incircle has radius **<InlineMath math="3\text{ cm}" />** and touches the hypotenuse <InlineMath math="AB" /> at the point <InlineMath math="D" />, with **<InlineMath math="AD=6\text{ cm}" />**.
+
+The point <InlineMath math="H" /> is the foot of the altitude from <InlineMath math="C" /> to <InlineMath math="AB" />, as in the question's figure.
+
+# Asked
+
+The length of the segment <InlineMath math="DH" /> between the incircle's point of tangency and the foot of the altitude.
+
+# Solution
+
+> The foot of the altitude on the hypotenuse comes from the square of a leg, <InlineMath math="AH=\tfrac{AC^2}{AB}" />, not from the height of the triangle. The incircle's point of tangency is fixed by tangent lengths instead, so the two points almost never coincide.
+
 The points <InlineMath math="D" /> and <InlineMath math="H" /> both lie on <InlineMath math="AB" />, so <InlineMath math="DH" /> is **the difference of their distances** from <InlineMath math="A" />. The plan: find all three sides from the incircle, then find <InlineMath math="AH" /> from similar triangles, then subtract.
 
-# Tangent lengths
+## Tangent lengths
 
-Let the incircle have center <InlineMath math="O" /> and touch <InlineMath math="BC" /> at <InlineMath math="E" /> and <InlineMath math="CA" /> at <InlineMath math="F" />. **The two tangent segments from one point to a circle are equal**, so <InlineMath math="AF=AD=6" /> and <InlineMath math="BE=BD" />. Let <InlineMath math="BD=y" />.
+Let the incircle have center <InlineMath math="O" /> and touch <InlineMath math="BC" /> at <InlineMath math="E" /> and <InlineMath math="CA" /> at <InlineMath math="F" />. **The two tangent segments from one point to a circle are equal**, so <InlineMath math="AF=AD" />, which is <InlineMath math="6" />, and <InlineMath math="BE=BD" />. Let <InlineMath math="BD=y" />.
 
-The angle at <InlineMath math="C" /> is a right angle, and the radii <InlineMath math="OE" /> and <InlineMath math="OF" /> are perpendicular to the sides they touch. So <InlineMath math="CEOF" /> is a square with side <InlineMath math="3" />, which gives <InlineMath math="CE=CF=3" />. That makes <InlineMath math="AC=6+3=9" />, <InlineMath math="BC=y+3" />, and <InlineMath math="AB=6+y" />.
+The angle at <InlineMath math="C" /> is a right angle, and the radii <InlineMath math="OE" /> and <InlineMath math="OF" /> are perpendicular to the sides they touch. So <InlineMath math="CEOF" /> is a square with side <InlineMath math="3" />, which makes both <InlineMath math="CE" /> and <InlineMath math="CF" /> equal to <InlineMath math="3" />. The three sides of the triangle are then as follows.
 
-# The sides from Pythagoras
+<BlockMath math="AC=6+3=9,\quad BC=y+3,\quad AB=6+y" />
+
+## The sides from Pythagoras
 
 The triangle has its right angle at <InlineMath math="C" />, so <InlineMath math="AB" /> is **the longest side, the hypotenuse**.
 
@@ -17,9 +33,13 @@ The triangle has its right angle at <InlineMath math="C" />, so <InlineMath math
 y&=9
 \end{aligned}" />
 
-So <InlineMath math="BC=12" /> and <InlineMath math="AB=15" />. Check the radius with the right-triangle formula <InlineMath math="r=\tfrac{AC+BC-AB}{2}=\tfrac{9+12-15}{2}=3" />, which matches the problem.
+So <InlineMath math="BC=12" /> and <InlineMath math="AB=15" />. Check the radius with the incircle formula for a right triangle.
 
-# Where the foot of the altitude lies
+<BlockMath math="r=\frac{AC+BC-AB}{2}=\frac{9+12-15}{2}=3" />
+
+That matches the radius in the problem.
+
+## Where the foot of the altitude lies
 
 Triangles <InlineMath math="ACH" /> and <InlineMath math="ABC" /> are similar, because both have a right angle and they share the angle at <InlineMath math="A" />. Matching sides give <InlineMath math="\tfrac{AH}{AC}=\tfrac{AC}{AB}" />, so **<InlineMath math="AH" /> comes from the square of the side <InlineMath math="AC" />**, not from the height <InlineMath math="CH" />.
 
@@ -28,7 +48,14 @@ AH&=\frac{AC^2}{AB}=\frac{81}{15}=\frac{27}{5}\\
 DH&=AD-AH=6-\frac{27}{5}=\frac35
 \end{aligned}" />
 
-This subtraction is right because <InlineMath math="\tfrac{27}{5}<6" />, so <InlineMath math="H" /> lies between <InlineMath math="A" /> and <InlineMath math="D" />. Check from the side of <InlineMath math="B" />: <InlineMath math="BH=\tfrac{BC^2}{AB}=\tfrac{144}{15}=\tfrac{48}{5}" /> and <InlineMath math="BD=9" />, so <InlineMath math="DH=\tfrac{48}{5}-9=\tfrac35" />. Same result.
+This subtraction is right because <InlineMath math="\tfrac{27}{5}<6" />, so <InlineMath math="H" /> lies between <InlineMath math="A" /> and <InlineMath math="D" />. Check it from the side of <InlineMath math="B" /> as well, using <InlineMath math="BD=9" />.
+
+<BlockMath math="\begin{aligned}
+BH&=\frac{BC^2}{AB}=\frac{144}{15}=\frac{48}{5}\\
+DH&=BH-BD=\frac{48}{5}-9=\frac35
+\end{aligned}" />
+
+Both directions give the same length.
 
 Drawing the triangle at its true size shows the order of the points. Going from <InlineMath math="A" /> to <InlineMath math="B" />, the foot of the altitude <InlineMath math="H" /> comes first and then the touch point <InlineMath math="D" />, so **<InlineMath math="DH" /> is the short piece between them**.
 
@@ -64,11 +91,15 @@ Drawing the triangle at its true size shows the order of the points. Going from 
   }}
 />
 
-# Traps in the other options
+The highlighted segment in the picture is very short next to the hypotenuse <InlineMath math="AB=15" />, matching the length <InlineMath math="\tfrac35" />. The picture also confirms that <InlineMath math="H" /> lies closer to <InlineMath math="A" /> than <InlineMath math="D" /> does, so the difference really is <InlineMath math="AD-AH" />.
 
-- <InlineMath math="\tfrac65\text{ cm}" /> uses **the height <InlineMath math="CH=\tfrac{9\cdot12}{15}=\tfrac{36}{5}" /> as <InlineMath math="AH" />**, then computes <InlineMath math="\tfrac{36}{5}-6" />.
+## Traps in the other options
+
+- <InlineMath math="\tfrac65\text{ cm}" /> uses **the height <InlineMath math="CH" /> as <InlineMath math="AH" />**. That height is <InlineMath math="\tfrac{9\cdot12}{15}" />, or <InlineMath math="\tfrac{36}{5}" />, and then <InlineMath math="\tfrac{36}{5}-6" /> is computed.
 - <InlineMath math="\tfrac32\text{ cm}" /> treats <InlineMath math="H" /> as the midpoint of <InlineMath math="AB" />, then computes <InlineMath math="\tfrac{15}{2}-6" />.
 - <InlineMath math="\tfrac{21}{10}\text{ cm}" /> treats <InlineMath math="D" /> as the midpoint of <InlineMath math="AB" />, then computes <InlineMath math="\tfrac{15}{2}-\tfrac{27}{5}" />.
-- <InlineMath math="\tfrac{18}{5}\text{ cm}" /> swaps the two legs, uses <InlineMath math="AH=\tfrac{BC^2}{AB}=\tfrac{48}{5}" />, then computes <InlineMath math="\tfrac{48}{5}-6" />.
+- <InlineMath math="\tfrac{18}{5}\text{ cm}" /> swaps the two legs, uses <InlineMath math="\tfrac{BC^2}{AB}" />, which is <InlineMath math="\tfrac{48}{5}" />, as <InlineMath math="AH" />, then computes <InlineMath math="\tfrac{48}{5}-6" />.
 
-So the length of <InlineMath math="DH" /> is <InlineMath math="\tfrac35\text{ cm}" />.
+# Answer
+
+**The distance between the point of tangency <InlineMath math="D" /> and the foot of the altitude <InlineMath math="H" /> is <InlineMath math="\tfrac35\text{ cm}" />**.

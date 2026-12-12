@@ -1,12 +1,28 @@
+# Given
+
+The function <InlineMath math="f" /> is defined for every real number <InlineMath math="x\ne0" /> and satisfies the following equation for all such <InlineMath math="x" />.
+
+<BlockMath math="f(x)+2f\left(\frac1x\right)=3x+3" />
+
+The number <InlineMath math="a" /> produces **the same function value as <InlineMath math="f(2)" />**, under the condition that **<InlineMath math="a" /> differs from <InlineMath math="2" />**.
+
+# Asked
+
+The value of <InlineMath math="a" />, other than <InlineMath math="2" />, whose function value equals <InlineMath math="f(2)" />.
+
+# Solution
+
+> Replacing <InlineMath math="x" /> by <InlineMath math="\tfrac1x" /> twice brings you back to <InlineMath math="x" />. So an equation that contains both <InlineMath math="f(x)" /> and <InlineMath math="f\left(\tfrac1x\right)" /> always has a partner, and the two equations together pin down the rule for <InlineMath math="f" />.
+
 You need a formula for <InlineMath math="f(x)" /> first, because <InlineMath math="f(a)=f(2)" /> can't be solved from a single value. The plan: build a second equation by swapping <InlineMath math="x" /> and <InlineMath math="\tfrac1x" />, eliminate <InlineMath math="f\left(\tfrac1x\right)" />, then solve for <InlineMath math="a" /> and **drop the forbidden candidate**.
 
-# A second equation from the swap
+## A second equation from the swap
 
 The equation holds for every <InlineMath math="x\ne0" />, so you **may replace <InlineMath math="x" /> with <InlineMath math="\tfrac1x" />**, which isn't zero either.
 
 <BlockMath math="f\left(\frac1x\right)+2f(x)=\frac3x+3" />
 
-# Removing the partner term
+## Removing the partner term
 
 Multiply the second equation by <InlineMath math="2" /> and subtract the original equation. The terms <InlineMath math="2f\left(\tfrac1x\right)" /> **cancel out**, and only <InlineMath math="f(x)" /> is left.
 
@@ -16,11 +32,15 @@ Multiply the second equation by <InlineMath math="2" /> and subtract the origina
 f(x)&=\frac2x-x+1
 \end{aligned}" />
 
-Check it in the original equation: <InlineMath math="f(x)+2f\left(\tfrac1x\right)=\tfrac2x-x+1+2\left(2x-\tfrac1x+1\right)=3x+3" />. The formula is right.
+Check the formula in the original equation.
 
-# Solving for a
+<BlockMath math="f(x)+2f\left(\frac1x\right)=\frac2x-x+1+2\left(2x-\frac1x+1\right)=3x+3" />
 
-Compute <InlineMath math="f(2)=1-2+1=0" />, so you're looking for <InlineMath math="a" /> with <InlineMath math="f(a)=0" />. Multiply by <InlineMath math="a" />, which is allowed because <InlineMath math="a\ne0" />.
+It matches the right side of the given equation, so the formula is right.
+
+## Solving for a
+
+Substituting <InlineMath math="x=2" /> gives <InlineMath math="\tfrac22-2+1" />, so <InlineMath math="f(2)=0" />, and you're looking for <InlineMath math="a" /> with <InlineMath math="f(a)=0" />. Multiply by <InlineMath math="a" />, which is allowed because <InlineMath math="a\ne0" />.
 
 <BlockMath math="\begin{aligned}
 \frac2a-a+1&=0\\
@@ -29,7 +49,7 @@ a^2-a-2&=0\\
 (a-2)(a+1)&=0
 \end{aligned}" />
 
-The candidate <InlineMath math="a=2" /> is **ruled out by the condition <InlineMath math="a\ne2" />**, so <InlineMath math="a=-1" />. Check: <InlineMath math="f(-1)=-2+1+1=0=f(2)" />.
+The candidate <InlineMath math="a=2" /> is **ruled out by the condition <InlineMath math="a\ne2" />**, so <InlineMath math="a=-1" />. Check: <InlineMath math="f(-1)" /> equals <InlineMath math="-2+1+1" />, which is <InlineMath math="0" />, exactly like <InlineMath math="f(2)" />.
 
 The graph of <InlineMath math="f" /> shows that the value <InlineMath math="f(2)=0" /> is reached in only two places, where the graph crosses the <InlineMath math="x" />-axis. One of them is <InlineMath math="x=2" /> itself, so **the other one is <InlineMath math="a" />**.
 
@@ -58,11 +78,15 @@ The graph of <InlineMath math="f" /> shows that the value <InlineMath math="f(2)
   }}
 />
 
-# Traps in the other options
+Both points in the picture sit on the <InlineMath math="x" />-axis, at height <InlineMath math="f(2)=0" />. The point at <InlineMath math="x=2" /> is ruled out by the condition <InlineMath math="a\ne2" />, so the remaining point on the left branch gives <InlineMath math="a=-1" />.
 
-- <InlineMath math="-2" /> is the product of the two roots of <InlineMath math="a^2-a-2=0" />, not the other root. From <InlineMath math="2\cdot a=-2" />, the other root is <InlineMath math="-1" />.
+## Traps in the other options
+
+- <InlineMath math="-2" /> is the product of the two roots of the quadratic above, not the other root. From <InlineMath math="2\cdot a=-2" />, the other root is <InlineMath math="-1" />.
 - <InlineMath math="-\tfrac14" /> comes from **reading the elimination result for <InlineMath math="f\left(\tfrac1x\right)" />**, which is <InlineMath math="2x-\tfrac1x+1" />, as the formula for <InlineMath math="f(x)" />.
-- <InlineMath math="\tfrac12" /> comes from assuming <InlineMath math="f(a)=f\left(\tfrac1a\right)" /> because the equation pairs <InlineMath math="x" /> with <InlineMath math="\tfrac1x" />, but <InlineMath math="f\left(\tfrac12\right)=4-\tfrac12+1=\tfrac92\ne0" />.
-- <InlineMath math="1" /> comes from adding the two equations instead of subtracting them during elimination, which gives the wrong formula <InlineMath math="f(x)=\tfrac2x+x+3" />.
+- <InlineMath math="\tfrac12" /> comes from assuming <InlineMath math="f(a)=f\left(\tfrac1a\right)" /> because the equation pairs <InlineMath math="x" /> with <InlineMath math="\tfrac1x" />, but <InlineMath math="f\left(\tfrac12\right)" /> equals <InlineMath math="4-\tfrac12+1" />, which is <InlineMath math="\tfrac92" />, not <InlineMath math="0" />.
+- <InlineMath math="1" /> comes from adding the two equations instead of subtracting them during elimination, which wrongly turns <InlineMath math="f(x)" /> into <InlineMath math="\tfrac2x+x+3" />.
 
-So the value of <InlineMath math="a" /> is <InlineMath math="-1" />.
+# Answer
+
+**The value of <InlineMath math="a" /> that differs from <InlineMath math="2" /> and satisfies <InlineMath math="f(a)=f(2)" /> is <InlineMath math="-1" />**.

@@ -1,18 +1,30 @@
+# Given
+
+The number <InlineMath math="n" /> is a positive integer, and the question is whether **<InlineMath math="n" /> is divisible by <InlineMath math="12" />**. Statement (1) says **<InlineMath math="n^2" /> is divisible by <InlineMath math="24" />**, and statement (2) says **<InlineMath math="n^3" /> is divisible by <InlineMath math="48" />**.
+
+# Asked
+
+Which statements are enough to settle whether <InlineMath math="n" /> is divisible by <InlineMath math="12" />.
+
+# Solution
+
+> Prime exponents in a square are always even and in a cube always multiples of <InlineMath math="3" />, so a bound such as <InlineMath math="2a\ge3" /> automatically climbs to <InlineMath math="2a\ge4" />.
+
 The question has a yes or no answer. A statement is enough when **every <InlineMath math="n" /> that satisfies it gives the same answer**. Since <InlineMath math="12=2^2\cdot3" />, you need to know whether <InlineMath math="n" /> contains at least two factors <InlineMath math="2" /> and one factor <InlineMath math="3" />. So track the prime factors in each statement.
 
-# Writing the prime factors
+## Writing the prime factors
 
 Write <InlineMath math="n=2^a\cdot3^b\cdot m" />, where <InlineMath math="m" /> isn't divisible by <InlineMath math="2" /> or <InlineMath math="3" />. Then <InlineMath math="n" /> is divisible by <InlineMath math="12" /> exactly when <InlineMath math="a\ge2" /> and <InlineMath math="b\ge1" />. When you raise <InlineMath math="n" /> to a power, **the exponent of each prime gets multiplied**.
 
 <BlockMath math="n^2=2^{2a}\cdot3^{2b}\cdot m^2,\qquad n^3=2^{3a}\cdot3^{3b}\cdot m^3" />
 
-# Statement one alone
+## Statement one alone
 
 Since <InlineMath math="24=2^3\cdot3" />, statement (1) means <InlineMath math="2a\ge3" /> and <InlineMath math="2b\ge1" />. The number <InlineMath math="2a" /> is always even, and **an even number that's at least <InlineMath math="3" /> must be at least <InlineMath math="4" />**. So <InlineMath math="a\ge2" />. From <InlineMath math="2b\ge1" /> with <InlineMath math="b" /> a whole number, you get <InlineMath math="b\ge1" />.
 
 Every <InlineMath math="n" /> that satisfies (1) is divisible by <InlineMath math="12" />, so the answer is always yes. For example, <InlineMath math="n=12" /> gives <InlineMath math="144=24\cdot6" />. The number <InlineMath math="n=6" /> doesn't satisfy (1), because <InlineMath math="36" /> isn't divisible by <InlineMath math="24" />. Statement (1) alone is enough.
 
-# Statement two alone
+## Statement two alone
 
 Since <InlineMath math="48=2^4\cdot3" />, statement (2) means <InlineMath math="3a\ge4" /> and <InlineMath math="3b\ge1" />. If <InlineMath math="a=1" />, the exponent is only <InlineMath math="3" />, which is less than <InlineMath math="4" />. So **<InlineMath math="a" /> has to be at least <InlineMath math="2" />**. From <InlineMath math="3b\ge1" /> with <InlineMath math="b" /> a whole number, you get <InlineMath math="b\ge1" />.
 
@@ -33,8 +45,15 @@ The diagram below puts both paths side by side. The key is in the middle boxes: 
     K --> Y["n divisible by 12"]`}
 />
 
-# Why the other options are tempting
+Both paths in the diagram meet in the same box before they reach the conclusion, so **each statement is enough without help from the other**. That is what separates this answer from the option that needs both statements together.
 
-The option that both statements are needed together comes from reading (1) only as "<InlineMath math="n" /> is even and a multiple of <InlineMath math="3" />", or reading (2) only as "<InlineMath math="n" /> is even". Those readings **ignore that a square always has even prime exponents** and a cube always has prime exponents that are multiples of <InlineMath math="3" />. The option that neither statement is enough comes from assuming <InlineMath math="n=6" /> fits, but <InlineMath math="6" /> fails both statements.
+## Why the other options are tempting
 
-So statement (1) alone is enough, and statement (2) alone is also enough to be sure that <InlineMath math="n" /> is divisible by <InlineMath math="12" />.
+- The option that only (1) is enough comes from reading <InlineMath math="3a\ge4" /> as <InlineMath math="a\ge1.33" /> and rounding down to <InlineMath math="a=1" />, when the smallest whole number that works is <InlineMath math="2" />.
+- The option that only (2) is enough comes from thinking <InlineMath math="n=6" /> satisfies (1) because <InlineMath math="36>24" />, when the condition is divisibility, not being larger.
+- The option that both statements are needed together comes from reading (1) only as "<InlineMath math="n" /> is even and a multiple of <InlineMath math="3" />", or reading (2) only as "<InlineMath math="n" /> is even". Those readings **ignore that a square always has even prime exponents** and a cube always has prime exponents that are multiples of <InlineMath math="3" />.
+- The option that neither statement is enough comes from assuming <InlineMath math="n=6" /> fits, but <InlineMath math="6" /> fails both statements.
+
+# Answer
+
+**Statement (1) alone is enough and statement (2) alone is also enough to be sure that <InlineMath math="n" /> is divisible by <InlineMath math="12" />**.

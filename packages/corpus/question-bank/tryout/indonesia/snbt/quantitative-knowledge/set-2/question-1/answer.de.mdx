@@ -1,8 +1,22 @@
+# Gegeben
+
+Untersucht wird die Zahl **<InlineMath math="N=2^{4^{2026}}" />**, ein Potenzturm, der viel zu groß ist, um ihn direkt auszurechnen. Die Basis ist <InlineMath math="2" />, und der Exponent <InlineMath math="4^{2026}" /> hat die **gerade Hochzahl <InlineMath math="2026" />**.
+
+Es kommt nur auf das Ende der Dezimaldarstellung an, also genügt es, mit **Resten bei Division durch <InlineMath math="100" />** zu arbeiten.
+
+# Gesucht
+
+Die letzten beiden Ziffern der Dezimaldarstellung von <InlineMath math="N" />.
+
+# Lösung
+
+> Einen riesigen Exponenten verkleinerst du mit der Länge des Restzyklus, nicht mit dem Modul selbst. Für den Modul <InlineMath math="25" /> ist dieser Zyklus <InlineMath math="20" /> lang, also brauchst du den Rest von <InlineMath math="4^{2026}" /> bei Division durch <InlineMath math="20" />.
+
 Die letzten beiden Ziffern einer Zahl sind **ihr Rest bei Division durch <InlineMath math="100" />**. Wegen <InlineMath math="100=4\times25" /> und weil <InlineMath math="4" /> und <InlineMath math="25" /> außer <InlineMath math="1" /> keinen gemeinsamen Teiler haben, kannst du die Reste bei Division durch <InlineMath math="4" /> und durch <InlineMath math="25" /> getrennt bestimmen und dann zusammensetzen. Die Schreibweise <InlineMath math="a\equiv b\pmod{25}" /> bedeutet, dass <InlineMath math="a" /> und <InlineMath math="b" /> bei Division durch <InlineMath math="25" /> denselben Rest lassen.
 
-# Den Exponenten verkleinern
+## Den Exponenten verkleinern
 
-Beginne mit einer Zweierpotenz, deren Rest leicht zu finden ist. Wegen <InlineMath math="2^{10}=1{.}024=41\times25-1" /> gilt <InlineMath math="2^{10}\equiv-1\pmod{25}" />, also <InlineMath math="2^{20}\equiv1\pmod{25}" />. Die Reste der Zweierpotenzen bei Division durch <InlineMath math="25" /> **wiederholen sich also alle <InlineMath math="20" /> Exponentenschritte**, und du brauchst nur den Rest des Exponenten bei Division durch <InlineMath math="20" />.
+Beginne mit einer Zweierpotenz, deren Rest leicht zu finden ist. Weil <InlineMath math="2^{10}=1{.}024" /> um eins kleiner ist als <InlineMath math="1{.}025=41\times25" />, gilt <InlineMath math="2^{10}\equiv-1\pmod{25}" />, also <InlineMath math="2^{20}\equiv1\pmod{25}" />. Die Reste der Zweierpotenzen bei Division durch <InlineMath math="25" /> **wiederholen sich also alle <InlineMath math="20" /> Exponentenschritte**, und du brauchst nur den Rest des Exponenten bei Division durch <InlineMath math="20" />.
 
 Bestimme den Rest von <InlineMath math="4^{2026}" /> bei Division durch <InlineMath math="20" /> über die Teiler <InlineMath math="4" /> und <InlineMath math="5" />. Die Zahl <InlineMath math="4^{2026}" /> ist offensichtlich ein Vielfaches von <InlineMath math="4" />. Für den Teiler <InlineMath math="5" /> nutzt du <InlineMath math="4\equiv-1\pmod 5" />, und der gerade Exponent lässt das Minuszeichen verschwinden.
 
@@ -13,7 +27,7 @@ Bestimme den Rest von <InlineMath math="4^{2026}" /> bei Division durch <InlineM
 
 Von <InlineMath math="0" /> bis <InlineMath math="19" /> ist nur <InlineMath math="16" /> ein Vielfaches von <InlineMath math="4" /> mit Rest <InlineMath math="1" /> bei Division durch <InlineMath math="5" />. Also gilt <InlineMath math="4^{2026}=20k+16" /> für eine ganze Zahl <InlineMath math="k\ge0" />. **Ein gerader Exponent liefert den Rest <InlineMath math="16" />**, nicht die <InlineMath math="4" /> der ungeraden Exponenten.
 
-# Reste bei Division durch fünfundzwanzig und vier
+## Reste bei Division durch fünfundzwanzig und vier
 
 Setze jetzt diese Form des Exponenten ein. Der Faktor <InlineMath math="2^{20}" /> lässt den Rest <InlineMath math="1" />, er **ändert den Rest also nicht**.
 
@@ -25,7 +39,7 @@ N=2^{20k+16}&=\left(2^{20}\right)^{k}\times2^{16}\\
 
 Die letzte Zeile stimmt, weil <InlineMath math="65{.}536=2{.}621\times25+11" /> ist. Für den Teiler <InlineMath math="4" /> ist der Exponent von <InlineMath math="N" /> viel größer als <InlineMath math="2" />, also enthält <InlineMath math="N" /> den Faktor <InlineMath math="2^2=4" />, und der Rest ist <InlineMath math="0" />.
 
-# Die beiden Reste zusammensetzen
+## Die beiden Reste zusammensetzen
 
 Von <InlineMath math="0" /> bis <InlineMath math="99" /> lassen nur <InlineMath math="11" />, <InlineMath math="36" />, <InlineMath math="61" /> und <InlineMath math="86" /> bei Division durch <InlineMath math="25" /> den Rest <InlineMath math="11" />. Davon ist nur <InlineMath math="36" /> durch <InlineMath math="4" /> teilbar. Die Bedingung lautet **ein Vielfaches von vier, nicht bloß gerade**, denn <InlineMath math="86" /> ist gerade, aber <InlineMath math="86=4\times21+2" />.
 
@@ -45,11 +59,15 @@ Ein Diagramm der letzten beiden Ziffern von <InlineMath math="2^n" /> zeigt den 
   valueLabel="Letzte zwei Ziffern"
 />
 
-# Fallen in den anderen Antworten
+Der hervorgehobene Balken bei <InlineMath math="n=16" /> reicht bis <InlineMath math="36" />. Weil jeder Exponent der Form <InlineMath math="20k+16" /> in dieser Spalte landet, liest du die letzten beiden Ziffern von <InlineMath math="N" /> direkt an diesem Balken ab.
+
+## Fallen in den anderen Antworten
 
 - <InlineMath math="16" /> entsteht, wenn du das Muster ungerader Exponenten nimmst, <InlineMath math="4^{2026}\equiv4\pmod{20}" />, und dann <InlineMath math="2^4=16" /> rechnest.
 - <InlineMath math="64" /> entsteht, wenn du den Exponenten mit der Endziffer von <InlineMath math="4^{2026}" /> verkleinerst, also mit <InlineMath math="6" />, als hätte der Zyklus die Länge <InlineMath math="10" />, und dann <InlineMath math="2^6=64" /> rechnest.
 - <InlineMath math="76" /> entsteht, wenn du <InlineMath math="4^{2026}" /> für ein Vielfaches von <InlineMath math="20" /> hältst, nur weil es ein Vielfaches von <InlineMath math="4" /> ist. Aber <InlineMath math="4^{2026}" /> lässt bei Division durch <InlineMath math="5" /> den Rest <InlineMath math="1" />, also ist **der Exponent kein Vielfaches von zwanzig**, und die Form <InlineMath math="2^{20k}" /> mit der Endung <InlineMath math="76" /> passt nicht.
 - <InlineMath math="96" /> entsteht, wenn du <InlineMath math="4^{2026}=2^{4052}" /> schreibst und dann <InlineMath math="4052" /> durch seinen Rest bei Division durch <InlineMath math="20" /> ersetzt, also durch <InlineMath math="12" />. So erhältst du <InlineMath math="2^{12}=4{.}096" />. Gebraucht wird aber der Rest von <InlineMath math="2^{4052}" /> bei Division durch <InlineMath math="20" />, nicht der Rest von <InlineMath math="4052" />.
 
-Die letzten beiden Ziffern von <InlineMath math="N=2^{4^{2026}}" /> sind also <InlineMath math="36" />.
+# Antwort
+
+**Die letzten beiden Ziffern von <InlineMath math="N=2^{4^{2026}}" /> sind <InlineMath math="36" />**.

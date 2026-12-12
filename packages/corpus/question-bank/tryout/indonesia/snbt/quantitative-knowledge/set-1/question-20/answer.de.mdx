@@ -1,6 +1,18 @@
+# Gegeben
+
+Das Wort MAMALIA hat **drei Buchstaben A und zwei Buchstaben M**, dazu je ein L und ein I. Vertauschte gleiche Buchstaben ergeben keine neue Anordnung, und MAMALIA selbst zählt mit. Gezählte Anordnungen **dürfen keine zwei gleichen Buchstaben nebeneinander haben**.
+
+# Gesucht
+
+Die Anzahl der Anordnungen dieser sieben Buchstaben ohne zwei gleiche Buchstaben nebeneinander, als ganze Zahl.
+
+# Lösung
+
+> Gleiche Buchstaben sind nicht unterscheidbar, deshalb teilst du die Anordnungen von M, M, L, I durch <InlineMath math="2!" />, und für die drei A wählst du nur die Lücken, ohne sie zu ordnen.
+
 Das Wort MAMALIA hat <InlineMath math="3" />-mal den Buchstaben A, <InlineMath math="2" />-mal M und je einmal L und I. Zwei Bedingungen gelten gleichzeitig: **keine zwei A nebeneinander und keine zwei M nebeneinander**. Der Plan: Erfülle zuerst die Bedingung für A mit der Lückenmethode, dann wirf die Anordnungen weg, in denen die beiden M noch zusammenhängen.
 
-# Die Bedingung für A erfüllen
+## Die Bedingung für A erfüllen
 
 Ordne zuerst die vier Buchstaben ohne A an, also M, M, L und I. Die beiden M sind gleich, daher gibt es
 
@@ -10,7 +22,7 @@ Anordnungen. Diese vier Buchstaben bilden <InlineMath math="5" /> Lücken, beide
 
 <BlockMath math="12\cdot\binom{5}{3}=12\cdot10=120" />
 
-# Anordnungen mit zusammenhängenden M streichen
+## Anordnungen mit zusammenhängenden M streichen
 
 Zähle unter diesen <InlineMath math="120" /> Anordnungen die, in denen die beiden M nebeneinander stehen. Das passiert, wenn die beiden M unter den vier Buchstaben benachbart sind **und** kein A zwischen sie kommt.
 
@@ -18,11 +30,9 @@ Klebe MM zu einem Block zusammen und ordne diesen Block mit L und I an: Das geht
 
 <BlockMath math="6\cdot\binom{4}{3}=6\cdot4=24" />
 
-Also erfüllen
+Die Anzahl der Anordnungen, die beide Bedingungen erfüllen, ist also
 
 <BlockMath math="120-24=96" />
-
-Anordnungen beide Bedingungen.
 
 Das Diagramm fasst die Zählung zusammen. Der obere Weg erfüllt die Bedingung für A, der untere **entfernt die Anordnungen, in denen die beiden M noch nebeneinanderstehen**.
 
@@ -35,12 +45,18 @@ Das Diagramm fasst die Zählung zusammen. Der obere Weg erfüllt die Bedingung f
     C["Block MM, L, I: 3! = 6, A in 4 Lücken: 6 x 4 = 24"] -->|"entfernt"| D`}
 />
 
-# Das Ergebnis prüfen
+Der untere Ast zieht von <InlineMath math="120" /> genau <InlineMath math="24" /> ab, nämlich die Anordnungen, die die Bedingung für A erfüllen, aber noch einen MM-Block enthalten. Also **sind die <InlineMath math="96" /> ganz rechts die Anordnungen, die beide Bedingungen erfüllen**.
+
+## Das Ergebnis prüfen
 
 Das Wort MAMALIA selbst erfüllt die Bedingung, denn die Folge M, A, M, A, L, I, A hat keine zwei gleichen Buchstaben nebeneinander. Wenn du alle <InlineMath math="420" /> Anordnungen einzeln durchgehst, bleiben ebenfalls **genau <InlineMath math="96" /> Anordnungen** übrig.
 
-# Typische Fehler
+## Typische Fehler
 
-Die Antwort <InlineMath math="120" /> entsteht, wenn du **die Bedingung für M vergisst**. Die Antwort <InlineMath math="192" /> entsteht, wenn du die beiden M als verschiedene Buchstaben behandelst und so jede Anordnung doppelt zählst. Die Antwort <InlineMath math="420" /> ist die Anzahl aller Anordnungen ganz ohne Bedingung.
+- Die Antwort <InlineMath math="120" /> entsteht, wenn du **die Bedingung für M vergisst**.
+- Die Antwort <InlineMath math="192" /> entsteht, wenn du die beiden M als verschiedene Buchstaben behandelst und so jede Anordnung doppelt zählst.
+- Die Antwort <InlineMath math="420" /> ist die Anzahl aller Anordnungen ganz ohne Bedingung.
 
-Also gibt es <InlineMath math="96" /> Anordnungen ohne zwei gleiche Buchstaben nebeneinander.
+# Antwort
+
+**Die Anzahl der Anordnungen von MAMALIA ohne zwei gleiche Buchstaben nebeneinander ist <InlineMath math="96" />**.

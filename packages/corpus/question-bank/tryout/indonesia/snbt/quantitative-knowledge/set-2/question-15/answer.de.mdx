@@ -1,6 +1,22 @@
-Die Varianz ist der Mittelwert der quadrierten Abweichungen, du brauchst also **die Summe der quadrierten Abweichungen** und die Anzahl der Werte. Der Plan: Bestimme <InlineMath math="x" /> aus der Bedingung an den Mittelwert, mache aus der Standardabweichung eine Varianz, bestimme dann die Summe der quadrierten Abweichungen der alten Daten, addiere die Abweichungen der beiden neuen Werte und teile durch die neue Anzahl.
+# Gegeben
 
-# Den Wert von x bestimmen
+Die ursprünglichen Daten bestehen aus <InlineMath math="10" /> Zahlen mit dem Mittelwert <InlineMath math="15" /> und der **Standardabweichung <InlineMath math="2" />**, also der Wurzel aus der Varianz.
+
+Zwei neue Zahlen, <InlineMath math="x" /> und <InlineMath math="2x" />, kommen hinzu, und **der Mittelwert der neuen Daten bleibt <InlineMath math="15" />**.
+
+# Gesucht
+
+Die Varianz der neuen Daten aus <InlineMath math="12" /> Zahlen.
+
+# Lösung
+
+> Solange sich der Mittelwert nicht ändert, bleibt auch die Abweichung jedes alten Werts gleich. Die alten Werte tragen ihre Varianz mal ihre Anzahl bei, und die beiden neuen Werte kommen mit ihrem eigenen Anteil dazu.
+
+Die Varianz ist der Mittelwert der quadrierten Abweichungen, du brauchst also **die Summe der quadrierten Abweichungen** und die Anzahl der Werte.
+
+Der Plan: Bestimme <InlineMath math="x" /> aus der Bedingung an den Mittelwert, mache aus der Standardabweichung eine Varianz, bestimme dann die Summe der quadrierten Abweichungen der alten Daten, addiere die Abweichungen der beiden neuen Werte und teile durch die neue Anzahl.
+
+## Den Wert von x bestimmen
 
 Die alten Daten haben die Summe <InlineMath math="10\times15=150" />. Die neuen Daten enthalten <InlineMath math="12" /> Zahlen mit Mittelwert <InlineMath math="15" />, also die Summe <InlineMath math="12\times15=180" />. **Die beiden neuen Werte müssen also zusammen <InlineMath math="2\times15=30" /> ergeben**.
 
@@ -11,11 +27,11 @@ x&=10
 
 Die beiden neuen Werte sind <InlineMath math="10" /> und <InlineMath math="20" />.
 
-# Abweichungen der alten Daten
+## Abweichungen der alten Daten
 
 Gegeben ist die Standardabweichung <InlineMath math="2" />, also ist **die alte Varianz <InlineMath math="2^2=4" />**, nicht <InlineMath math="2" />. Der Mittelwert bleibt <InlineMath math="15" />, also ändert sich die Abweichung keines alten Werts. Die Summe der quadrierten Abweichungen der alten Daten ist Varianz mal Anzahl: <InlineMath math="10\times4=40" />.
 
-# Die neue Varianz
+## Die neue Varianz
 
 Addiere die quadrierten Abweichungen der beiden neuen Werte und **teile durch die neue Anzahl**, also durch <InlineMath math="12" />.
 
@@ -35,13 +51,17 @@ Das Diagramm zeigt, woher die Summe <InlineMath math="90" /> kommt. Die alten Da
   valueLabel="Quadrierte Abweichung"
 />
 
-Probe mit echten Daten. Fünfmal <InlineMath math="13" /> und fünfmal <InlineMath math="17" /> haben den Mittelwert <InlineMath math="15" /> und die Varianz <InlineMath math="4" />, also die Standardabweichung <InlineMath math="2" />. Nach dem Hinzufügen von <InlineMath math="10" /> und <InlineMath math="20" /> ist die Summe der quadrierten Abweichungen <InlineMath math="10\times4+25+25=90" />, und die Varianz ist <InlineMath math="\tfrac{90}{12}=\tfrac{15}{2}" />.
+Die drei Balken ergeben zusammen <InlineMath math="90" />, und der Balken der alten Daten bleibt bei <InlineMath math="40" />, weil sich der Mittelwert nicht verschoben hat. Geteilt wird durch die Anzahl aller Daten, also <InlineMath math="12" />, nicht durch die Anzahl der alten Daten.
 
-# Fallen in den anderen Antworten
+Probe mit echten Daten. Fünfmal <InlineMath math="13" /> und fünfmal <InlineMath math="17" /> haben den Mittelwert <InlineMath math="15" /> und die Varianz <InlineMath math="4" />, also die Standardabweichung <InlineMath math="2" />. Nach dem Hinzufügen von <InlineMath math="10" /> und <InlineMath math="20" /> ist die Summe der quadrierten Abweichungen wieder <InlineMath math="40+25+25" />, also <InlineMath math="90" />, und die Varianz ist <InlineMath math="\tfrac{90}{12}=\tfrac{15}{2}" />.
+
+## Fallen in den anderen Antworten
 
 - <InlineMath math="\tfrac{55}{4}" /> setzt <InlineMath math="x+2x=15" />, also <InlineMath math="x=5" /> mit den neuen Werten <InlineMath math="5" /> und <InlineMath math="10" />. Das ergibt <InlineMath math="\tfrac{40+100+25}{12}" />, aber mit diesen Werten ist der Mittelwert gar nicht mehr <InlineMath math="15" />.
 - <InlineMath math="9" /> teilt <InlineMath math="90" /> durch <InlineMath math="10" />, **die alte Anzahl**, statt durch <InlineMath math="12" />.
 - <InlineMath math="\tfrac{49}{6}" /> addiert <InlineMath math="\tfrac{50}{12}" /> zur alten Varianz <InlineMath math="4" />, ohne <InlineMath math="40" /> neu durch <InlineMath math="12" /> zu teilen.
 - <InlineMath math="\tfrac{35}{6}" /> verwendet die Standardabweichung <InlineMath math="2" /> als Varianz, sodass die alte Summe der quadrierten Abweichungen fälschlich <InlineMath math="20" /> wird und das Ergebnis <InlineMath math="\tfrac{20+50}{12}" /> lautet.
 
-Die Varianz der neuen Daten ist also <InlineMath math="\tfrac{15}{2}" />.
+# Antwort
+
+**Die Varianz der neuen Daten aus <InlineMath math="12" /> Zahlen beträgt <InlineMath math="\tfrac{15}{2}" />**.
