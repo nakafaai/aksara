@@ -1,4 +1,18 @@
-# The new sample space
+# Given
+
+Two fair six-sided dice are rolled together without you seeing them. A friend looks and says that **at least one die shows a <InlineMath math="5" />**.
+
+# Asked
+
+The probability that one die shows a <InlineMath math="2" /> and the other a <InlineMath math="5" />, given what your friend said.
+
+# Solution
+
+> Extra information shrinks the sample space. Recount the outcomes that are still possible, and make sure a double such as <InlineMath math="(5,5)" /> is counted only once.
+
+Your friend's remark changes what can have happened. **Build the new sample space first**, then count the outcomes you want inside it.
+
+## The new sample space
 
 Your friend's remark throws out every result that has no <InlineMath math="5" />. So **you only count the results that are still possible**. Write each result as a pair (first die, second die):
 
@@ -7,7 +21,7 @@ Your friend's remark throws out every result that has no <InlineMath math="5" />
 \text{only second die }5&:\ (1,5),(2,5),(3,5),(4,5),(6,5)
 \end{aligned}" />
 
-Draw the <InlineMath math="36" /> outcomes as squares, first die across and second die up. **Your friend's remark leaves only the row and the column of <InlineMath math="5" />**, which cross at <InlineMath math="(5,5)" />, so they hold <InlineMath math="6+6-1=11" /> squares. Two of them contain a <InlineMath math="2" />.
+Draw the <InlineMath math="36" /> outcomes as squares, first die across and second die up. **Your friend's remark leaves only the row and the column of <InlineMath math="5" />**, which cross at <InlineMath math="(5,5)" />, so they hold <InlineMath math="11" /> squares, <InlineMath math="6" /> plus <InlineMath math="6" /> minus the shared one. Two of them contain a <InlineMath math="2" />.
 
 <MathVisual
   title={<>Outcomes of two dice that show a <InlineMath math="5" /></>}
@@ -42,15 +56,13 @@ Draw the <InlineMath math="36" /> outcomes as squares, first die across and seco
 
 The result <InlineMath math="(5,5)" /> is counted only once, so **there are <InlineMath math="11" /> equally likely results**, not <InlineMath math="12" />.
 
-# The results you want
+## The results you want
 
 One die showing <InlineMath math="2" /> and the other showing <InlineMath math="5" /> can happen in **two orders**: <InlineMath math="(2,5)" /> and <InlineMath math="(5,2)" />.
 
 <BlockMath math="P=\frac{2}{11}" />
 
-So the probability is <InlineMath math="\frac{2}{11}" />.
-
-# Why the other options are wrong
+## Traps with conditional probability
 
 Most traps come from **treating the other die as untouched by your friend's remark**.
 
@@ -58,3 +70,7 @@ Most traps come from **treating the other die as untouched by your friend's rema
 - <InlineMath math="\frac16" /> assumes one specific die is surely <InlineMath math="5" /> and the other is a normal roll. Your friend didn't say which die.
 - <InlineMath math="\frac{1}{11}" /> counts only the order <InlineMath math="(2,5)" /> and forgets <InlineMath math="(5,2)" />.
 - <InlineMath math="\frac{1}{18}" /> is <InlineMath math="\frac{2}{36}" />, the probability without your friend's remark.
+
+# Answer
+
+**The probability is <InlineMath math="\frac{2}{11}" />**, because out of the <InlineMath math="11" /> outcomes with a <InlineMath math="5" />, only <InlineMath math="(2,5)" /> and <InlineMath math="(5,2)" /> fit.

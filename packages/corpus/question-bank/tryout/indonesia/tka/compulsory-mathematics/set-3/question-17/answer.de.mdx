@@ -1,8 +1,24 @@
-Gefragt ist die kleinste Zahl an Zementsäcken für beide Bauabschnitte. Entscheidend ist die Regel, dass **jeder Abschnitt seinen Zement getrennt in ganzen Säcken kauft**: Du rundest in jedem Abschnitt auf, nicht erst bei der Gesamtmenge.
+# Gegeben
 
-# Das Betonvolumen jedes Abschnitts
+Die massive Betontreppe von Pak Darmo wird in zwei Abschnitten betoniert. Abschnitt I umfasst die Stufen <InlineMath math="1" /> bis <InlineMath math="5" /> und das Podest, Abschnitt II die Stufen <InlineMath math="6" /> bis <InlineMath math="9" />.
 
-Vom Garagenboden bis zur Terrasse gibt es <InlineMath math="11" /> Steigungen, die letzte auf die Terrasse mitgezählt. Eine Steigung ist also <InlineMath math="\frac{220}{11}=20\text{ cm}" /> hoch. Jeder Quader steht auf dem Garagenboden, seine Höhe ist also die Höhe seiner Oberfläche. **Die oberen Stufen misst du weiter vom Garagenboden aus**, nicht vom Podest.
+- In jedem Abschnitt wird <InlineMath math="10\%" /> mehr Mischung angesetzt als das Betonvolumen.
+- Jeder Kubikmeter Mischung braucht <InlineMath math="360\text{ kg}" /> Zement, und Zement gibt es nur in ganzen Säcken zu <InlineMath math="40\text{ kg}" />.
+- **Jeder Abschnitt kauft seinen Zement getrennt**, und Reste aus Abschnitt I sind für Abschnitt II nicht nutzbar.
+
+# Gesucht
+
+Die kleinste Zahl an Zementsäcken für Abschnitt I und Abschnitt II zusammen.
+
+# Lösung
+
+> Reste, die nicht weitergegeben werden dürfen, machen jeden Abschnitt eigenständig. Eine einmal gerundete Gesamtmenge kann ausreichend wirken, obwohl einem Abschnitt trotzdem etwas fehlt.
+
+Berechne zuerst das Betonvolumen jedes Abschnitts aus der Steigungshöhe und rechne es dann in Zement um. **Runde in jedem Abschnitt auf**, weil jeder Abschnitt seinen Zement getrennt in ganzen Säcken kauft.
+
+## Das Betonvolumen jedes Abschnitts
+
+Vom Garagenboden bis zur Terrasse gibt es <InlineMath math="11" /> Steigungen, die letzte auf die Terrasse mitgezählt. Eine Steigung ist damit <InlineMath math="220\text{ cm}" /> geteilt durch <InlineMath math="11" />, also <InlineMath math="20\text{ cm}" /> hoch. Jeder Quader steht auf dem Garagenboden, seine Höhe ist also die Höhe seiner Oberfläche. **Die oberen Stufen misst du weiter vom Garagenboden aus**, nicht vom Podest.
 
 <BlockMath math="\begin{aligned}
 \text{Abschnitt I, Stufen}&:\ 30\cdot100\cdot(20+40+60+80+100)=900{.}000\text{ cm}^3=0{,}9\text{ m}^3 \\
@@ -11,9 +27,9 @@ V_{\text{I}}&=0{,}9+1{,}2=2{,}1\text{ m}^3 \\
 V_{\text{II}}&=30\cdot100\cdot(140+160+180+200)=2{.}040{.}000\text{ cm}^3=2{,}04\text{ m}^3
 \end{aligned}" />
 
-# Der Zement für jeden Abschnitt
+## Der Zement für jeden Abschnitt
 
-Ein Kubikmeter Mischung braucht <InlineMath math="360\text{ kg}" /> Zement, das sind <InlineMath math="\frac{360}{40}=9" /> Säcke. Angemischt werden <InlineMath math="10\%" /> mehr als das Volumen des Abschnitts, also multiplizierst du mit <InlineMath math="1{,}1" />:
+Ein Kubikmeter Mischung braucht <InlineMath math="360\text{ kg}" /> Zement, das sind <InlineMath math="9" /> Säcke, weil ein Sack <InlineMath math="40\text{ kg}" /> enthält. Angemischt werden <InlineMath math="10\%" /> mehr als das Volumen des Abschnitts, also multiplizierst du mit <InlineMath math="1{,}1" />:
 
 <BlockMath math="\begin{aligned}
 \text{Abschnitt I}&:\ 1{,}1\cdot2{,}1\cdot9=20{,}79\text{ Säcke}\ \Rightarrow\ 21\text{ Säcke} \\
@@ -38,11 +54,13 @@ Vergleiche Bedarf und Kauf in jedem Abschnitt. **Beide Bedarfe liegen knapp übe
 
 Jeder Abschnitt wird aufgerundet, weil Säcke nur ganz verkauft werden. Zwanzig Säcke reichen für Abschnitt I nicht, und der Rest aus Abschnitt I darf in Abschnitt II nicht verwendet werden. **Würdest du alles auf einmal kaufen**, bräuchtest du <InlineMath math="20{,}79+20{,}196=40{,}986" /> Säcke, also kämen <InlineMath math="41" /> aus. Der getrennte Kauf macht aber einen Sack mehr unvermeidbar.
 
-Pak Darmo muss also mindestens <InlineMath math="42" /> Säcke Zement kaufen.
-
-# Warum die anderen Antworten falsch sind
+## Fallen beim Runden und bei den Abschnittsvolumen
 
 - <InlineMath math="41" /> Säcke rundet beide Abschnitte zusammen. Das verletzt die Regel, dass jeder Abschnitt getrennt kauft und **Reste nicht weiterverwendet werden**.
 - <InlineMath math="38" /> Säcke vergisst die <InlineMath math="10\%" /> Mehrmenge: <InlineMath math="2{,}1\cdot9=18{,}9" /> wird zu <InlineMath math="19" />, und <InlineMath math="2{,}04\cdot9=18{,}36" /> wird zu <InlineMath math="19" />.
 - <InlineMath math="30" /> Säcke vergisst den Podestquader in Abschnitt I. Dann hat Abschnitt I nur <InlineMath math="0{,}9\text{ m}^3" />, und <InlineMath math="0{,}9\cdot9{,}9=8{,}91" /> wird zu <InlineMath math="9" /> Säcken.
-- <InlineMath math="27" /> Säcke misst die oberen Stufen ab der Podestoberfläche, sodass Abschnitt II nur <InlineMath math="30\cdot100\cdot(20+40+60+80)=0{,}6\text{ m}^3" /> hat und <InlineMath math="6" /> Säcke braucht. Die Treppe ist massiv, der Beton unter den oberen Stufen reicht bis zum Garagenboden.
+- <InlineMath math="27" /> Säcke misst die oberen Stufen ab der Podestoberfläche, sodass Abschnitt II nur <InlineMath math="0{,}6\text{ m}^3" /> hat und <InlineMath math="6" /> Säcke braucht. Die Treppe ist massiv, der Beton unter den oberen Stufen reicht bis zum Garagenboden.
+
+# Antwort
+
+**Pak Darmo muss mindestens <InlineMath math="42" /> Säcke Zement kaufen**, nämlich <InlineMath math="21" /> Säcke für Abschnitt I und <InlineMath math="21" /> Säcke für Abschnitt II.
