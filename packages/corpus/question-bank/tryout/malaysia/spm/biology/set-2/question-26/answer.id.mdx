@@ -1,6 +1,20 @@
-# Satu buluh per bakal biji, lalu hitung inti triploidnya
+# Diketahui
 
-Setiap buluh serbuk sari masuk ke **satu** bakal biji, jadi <InlineMath math="30" /> bakal biji butuh paling sedikit <InlineMath math="30" /> serbuk sari. Di setiap bakal biji, satu gamet jantan melebur dengan sel telur dan yang lain dengan dua inti kutub.
+Sebuah tumbuhan berbunga memiliki <InlineMath math="2n=24" />, dan satu bakal buahnya berisi <InlineMath math="30" /> bakal biji yang semuanya menjadi biji. **Setiap serbuk sari menumbuhkan satu buluh**, dan buluh itu masuk ke satu bakal biji sambil membawa dua gamet jantan.
+
+# Ditanyakan
+
+Berapa serbuk sari paling sedikit yang dibutuhkan dan berapa total kromosom dalam <InlineMath math="30" /> inti endosperma.
+
+# Penyelesaian
+
+Bayangkan sebuah mobil kurir yang membawa dua paket tetapi hanya boleh berhenti di satu rumah. Tiga puluh rumah butuh tiga puluh mobil, walaupun tiap mobil muat dua paket. **Satu mobil, satu rumah, dua paket** adalah cara kerja buluh serbuk sari.
+
+> Pada pembuahan ganda, satu gamet jantan melebur dengan sel telur membentuk zigot diploid, dan yang lain melebur dengan dua inti kutub membentuk inti endosperma triploid.
+
+## Satu buluh untuk tiap bakal biji
+
+Diagram alir di bawah mengikuti satu serbuk sari ke satu bakal biji dan menghitung kromosom di tiap inti baru.
 
 <Mermaid
   title={<>Pembuahan Ganda dalam Satu Bakal Biji</>}
@@ -8,7 +22,11 @@ Setiap buluh serbuk sari masuk ke **satu** bakal biji, jadi <InlineMath math="30
   chart={"flowchart LR\n  P[1 serbuk sari] --> T[1 buluh ke 1 bakal biji]\n  T --> G1[gamet n = 12 + sel telur n = 12: zigot 2n = 24]\n  T --> G2[gamet n = 12 + 2 inti kutub n = 12: endosperma 3n = 36]\n  G2 --> S[30 bakal biji × 36 = 1080 kromosom]"}
 />
 
-Jalankan satu tabung serbuk sari ke bakal bijinya dan hitung set di tiap inti.
+Kedua gamet jantan dari satu buluh dipakai di bakal biji yang sama, jadi **tiap bakal biji butuh serbuk sarinya sendiri**. Karena itu, tiga puluh bakal biji butuh paling sedikit <InlineMath math="30" /> serbuk sari.
+
+## Menghitung kromosom endosperma
+
+Jalankan satu buluh serbuk sari ke bakal bijinya dan perhatikan ke mana tiap gamet pergi.
 
 <FertilisationLab
   title={<>Satu Tabung Serbuk Sari, Satu Bakal Biji</>}
@@ -28,14 +46,18 @@ Jalankan satu tabung serbuk sari ke bakal bijinya dan hitung set di tiap inti.
   ovules={30}
 />
 
-Gamet dan inti kutub bersifat haploid, <InlineMath math="n=12" />, jadi setiap inti endosperma triploid:
+Gamet kedua melebur dengan **dua inti kutub**, jadi inti endosperma membawa tiga set haploid. Perhitungan di bawah mencari <InlineMath math="n" />, lalu satu inti endosperma, lalu ketiga puluhnya.
 
-<BlockMath math="3n=12+12+12=36,\qquad 30\times36=1080\text{ kromosom}." />
+<BlockMath math="\begin{aligned} n &= \frac{24}{2} = 12 \\ 3n &= 3\times12 = 36 \\ 30\times36 &= 1080 \end{aligned}" />
 
-Jadi, dibutuhkan paling sedikit <InlineMath math="30" /> serbuk sari, dan <InlineMath math="30" /> inti endosperma memuat total <InlineMath math="1080" /> kromosom.
+Ketiga puluh inti triploid itu memuat total **<InlineMath math="1080" /> kromosom**.
 
-# Kenapa pilihan lain salah
+## Kekeliruan soal pembuahan ganda
 
-- <InlineMath math="15" /> serbuk sari mengirim dua gamet dari satu buluh ke **dua bakal biji yang berbeda**, yang juga membagi dua jumlah endosperma.
-- <InlineMath math="720" /> menganggap endosperma diploid, <InlineMath math="30\times24" />, dan melupakan inti kutub kedua.
-- <InlineMath math="60" /> serbuk sari menghitung satu butir per gamet, padahal setiap butir membawa dua.
+- <InlineMath math="15" /> serbuk sari dan <InlineMath math="540" /> kromosom mengirim dua gamet dari satu buluh ke **dua bakal biji yang berbeda**, padahal satu buluh tidak bisa begitu.
+- <InlineMath math="30" /> serbuk sari dan <InlineMath math="720" /> kromosom menganggap endosperma diploid dan **melupakan inti kutub kedua**.
+- <InlineMath math="60" /> serbuk sari dan <InlineMath math="1080" /> kromosom menghitung satu butir per gamet, padahal **tiap butir membawa dua gamet**.
+
+# Jawaban
+
+Dibutuhkan paling sedikit **<InlineMath math="30" /> serbuk sari**, dan <InlineMath math="30" /> inti endosperma memuat total **<InlineMath math="1080" /> kromosom**.
