@@ -1,10 +1,22 @@
-# Drei mögliche umgelegte Kugeln
+# Gegeben
 
-Was beim Ziehen in Kiste B liegt, hängt von der Farbe der Kugel ab, die aus Kiste A umgelegt wurde, und diese Farbe kennst du nicht. Also **teilst du nach der Farbe der umgelegten Kugel in Fälle auf**, bestimmst in jedem Fall die Wahrscheinlichkeit für zwei gleichfarbige Kugeln und fasst die Fälle dann zusammen.
+Kiste A enthält <InlineMath math="2" /> rote, <InlineMath math="1" /> blaue und <InlineMath math="1" /> grüne Kugel. Kiste B enthält <InlineMath math="2" /> rote, <InlineMath math="2" /> blaue und <InlineMath math="1" /> grüne Kugel. **Eine zufällige Kugel aus A wird ungesehen in B gelegt**, danach werden aus B zufällig zwei Kugeln nacheinander ohne Zurücklegen gezogen.
 
-Kiste A enthält <InlineMath math="4" /> Kugeln, also ist die umgelegte Kugel mit den Wahrscheinlichkeiten <InlineMath math="\tfrac24=\tfrac12" />, <InlineMath math="\tfrac14" /> und <InlineMath math="\tfrac14" /> rot, blau oder grün. Die Werte sind nicht gleich, weil es zwei rote Kugeln gibt.
+# Gesucht
 
-# Gleichfarbige Paare in jedem Fall
+Die Wahrscheinlichkeit, dass die beiden aus Kiste B gezogenen Kugeln dieselbe Farbe haben.
+
+# Lösung
+
+> Verändert ein zufälliger Schritt den Inhalt einer Kiste, teilst du nach dem Ergebnis dieses Schritts in Fälle auf. Jeder Fall wird mit seiner eigenen Wahrscheinlichkeit gewichtet, ein wahrscheinlicherer Fall zählt also mehr.
+
+Der Inhalt von Kiste B hängt von der Farbe der umgelegten Kugel ab, und diese Farbe ist unbekannt. **Teile nach der Farbe der umgelegten Kugel in Fälle auf**, bestimme in jedem Fall die Wahrscheinlichkeit für ein gleichfarbiges Paar und fasse dann gewichtet zusammen.
+
+## Drei mögliche umgelegte Kugeln
+
+Kiste A enthält <InlineMath math="4" /> Kugeln, also ist die umgelegte Kugel mit den Wahrscheinlichkeiten <InlineMath math="\tfrac24=\tfrac12" />, <InlineMath math="\tfrac14" /> und <InlineMath math="\tfrac14" /> rot, blau oder grün. **Die Werte sind nicht gleich, weil es zwei rote Kugeln gibt**.
+
+## Gleichfarbige Paare in jedem Fall
 
 Nach dem Umlegen liegen <InlineMath math="6" /> Kugeln in Kiste B. Zwei nacheinander ohne Zurücklegen gezogene Kugeln bilden ein Paar, und die Reihenfolge ändert nichts daran, ob die Farben gleich sind. Es gibt <InlineMath math="\binom62=15" /> mögliche Paare. **Ein gleichfarbiges Paar kann nur aus einer Farbe mit mindestens zwei Kugeln kommen**.
 
@@ -33,7 +45,7 @@ Der Baum unten verbindet die drei Fälle. **Jeder Zweig wird zuerst mit der Wahr
 
 Im roten Fall zum Beispiel ergeben drei rote Kugeln <InlineMath math="\binom32=3" /> Paare, zwei blaue Kugeln <InlineMath math="1" /> Paar, und eine einzelne grüne Kugel bildet kein Paar.
 
-# Die drei Fälle zusammenfassen
+## Die drei Fälle zusammenfassen
 
 Multipliziere die Wahrscheinlichkeit jedes Falls mit der Wahrscheinlichkeit für gleiche Farbe in diesem Fall und addiere:
 
@@ -42,13 +54,21 @@ P&=\tfrac12\cdot\tfrac{4}{15}+\tfrac14\cdot\tfrac{4}{15}+\tfrac14\cdot\tfrac{3}{
 &=\tfrac{8}{60}+\tfrac{4}{60}+\tfrac{3}{60}=\tfrac{15}{60}=\tfrac14
 \end{aligned}" />
 
-Prüf den roten Fall mit geordnetem Zählen: <InlineMath math="\frac{3\cdot2+2\cdot1}{6\cdot5}=\frac{8}{30}=\frac{4}{15}" />. **Das stimmt mit der Paarzählung überein**, die Tabelle ist also richtig.
+Prüf den roten Fall mit geordnetem Zählen:
 
-Die Wahrscheinlichkeit, dass die beiden aus Kiste B gezogenen Kugeln dieselbe Farbe haben, beträgt also <InlineMath math="\frac14" />.
+<BlockMath math="\frac{3\cdot2+2\cdot1}{6\cdot5}=\frac{8}{30}=\frac{4}{15}" />
 
-# Warum die anderen Optionen falsch sind
+**Das stimmt mit der Paarzählung überein**, die Tabelle ist also richtig.
 
-- <InlineMath math="\frac15" /> übersieht das Umlegen und rechnet mit der ursprünglichen Kiste B, <InlineMath math="\frac{1+1}{10}" />.
+## Fallen bei der Gewichtung der Fälle und der Ziehungsart
+
+Jede andere Antwort **gewichtet die Fälle falsch oder liest die Art der Ziehung falsch**.
+
+- <InlineMath math="\frac15" /> übersieht das Umlegen und rechnet mit der ursprünglichen Kiste B, also <InlineMath math="2" /> gleichfarbige Paare von <InlineMath math="10" />.
 - <InlineMath math="\frac{11}{45}" /> behandelt die drei Farben der umgelegten Kugel als **gleich wahrscheinlich**, je <InlineMath math="\tfrac13" />, obwohl Kiste A zwei rote Kugeln hat.
 - <InlineMath math="\frac{4}{15}" /> nimmt an, die umgelegte Kugel sei sicher rot, weil Rot am wahrscheinlichsten ist. Die Fälle Blau und Grün fehlen.
-- <InlineMath math="\frac38" /> zieht mit Zurücklegen, zum Beispiel <InlineMath math="\frac{9+4+1}{36}" /> im roten Fall, obwohl ohne Zurücklegen gezogen wird.
+- <InlineMath math="\frac38" /> zieht mit Zurücklegen, zum Beispiel <InlineMath math="14" /> von <InlineMath math="36" /> Möglichkeiten im roten Fall, obwohl ohne Zurücklegen gezogen wird.
+
+# Antwort
+
+**Die Wahrscheinlichkeit für zwei gleichfarbige Kugeln beträgt <InlineMath math="\frac14" />**, die Summe der Wahrscheinlichkeiten der drei Fälle, jede mit der Wahrscheinlichkeit ihres Falls multipliziert.

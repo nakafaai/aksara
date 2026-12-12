@@ -1,10 +1,24 @@
-# Guna peristiwa pelengkap
+# Diberi
+
+Dua puluh kad bernombor <InlineMath math="1" /> hingga <InlineMath math="20" />, setiap satu dengan nombor yang berbeza. **Dua kad dikeluarkan secara rawak serentak**.
+
+# Ditanya
+
+Kebarangkalian hasil darab kedua-dua nombor genap atau hasil tambahnya gandaan <InlineMath math="3" />.
+
+# Penyelesaian
+
+> Apabila peristiwa atau meliputi hampir semua kesudahan, kira lawannya, iaitu kes apabila semua syarat gagal. Bagi hasil tambah yang mesti gandaan tiga, kumpulkan nombor mengikut baki apabila dibahagi dengan tiga.
+
+Kebanyakan pasangan memenuhi peristiwa yang ditanya, jadi **lebih cepat mengira pasangan yang gagal dalam kedua-dua syarat**, kemudian menolaknya daripada semua pasangan.
+
+## Guna peristiwa pelengkap
 
 Ruang sampelnya ialah semua pasangan dua kad, iaitu <InlineMath math="\binom{20}{2}=190" /> pasangan, dan semuanya sama mungkin. Peristiwa "hasil darab genap atau hasil tambah gandaan <InlineMath math="3" />" meliputi banyak pasangan, jadi lebih mudah mengira lawannya: **kedua-dua syarat gagal**.
 
 Hasil darab dua nombor ialah ganjil hanya jika kedua-dua nombor itu ganjil. Jadi pelengkapnya ialah pasangan yang kedua-dua nombornya ganjil dan hasil tambahnya bukan gandaan <InlineMath math="3" />. Ada <InlineMath math="10" /> nombor ganjil, iaitu <InlineMath math="1,3,5,\dots,19" />, jadi terdapat <InlineMath math="\binom{10}{2}=45" /> pasangan ganjil.
 
-# Pasangan ganjil yang hasil tambahnya gandaan tiga
+## Pasangan ganjil yang hasil tambahnya gandaan tiga
 
 Sama ada hasil tambah itu gandaan <InlineMath math="3" /> bergantung pada baki apabila dibahagi dengan <InlineMath math="3" />. Kumpulkan sepuluh nombor ganjil itu mengikut bakinya:
 
@@ -34,17 +48,29 @@ Rajah di bawah menunjukkan bahagian yang dibuang. **Hanya pasangan dua nombor ga
   O2 --> P["Kebarangkalian: 1 − 30/190 = 16/19"]`}
 />
 
-# Kebarangkalian kesatuan
+Jadi hanya **<InlineMath math="30" /> daripada <InlineMath math="190" /> pasangan gagal dalam kedua-dua syarat**, dan semua pasangan lain memenuhi peristiwa yang ditanya.
+
+## Kebarangkalian kesatuan
+
+Tolak kebarangkalian pelengkap daripada <InlineMath math="1" />:
 
 <BlockMath math="P=1-\frac{30}{190}=\frac{160}{190}=\frac{16}{19}" />
 
-Semak dengan petua penambahan. Pasangan dengan hasil darab genap ada <InlineMath math="190-45=145" />. Daripada <InlineMath math="1" /> hingga <InlineMath math="20" />, nombor yang berbaki <InlineMath math="0" />, <InlineMath math="1" />, dan <InlineMath math="2" /> masing-masing ada <InlineMath math="6" />, <InlineMath math="7" />, dan <InlineMath math="7" />, jadi pasangan yang hasil tambahnya gandaan <InlineMath math="3" /> ada <InlineMath math="\binom62+7\cdot7=64" />. **Persilangannya mesti ditolak sekali**: <InlineMath math="64-15=49" /> pasangan memenuhi kedua-dua syarat. Hasilnya <InlineMath math="145+64-49=160" />, sama dengan cara pelengkap.
+Semak dengan petua penambahan. Pasangan dengan hasil darab genap ada <InlineMath math="190-45=145" />. Daripada <InlineMath math="1" /> hingga <InlineMath math="20" />, nombor yang berbaki <InlineMath math="0" />, <InlineMath math="1" />, dan <InlineMath math="2" /> masing-masing ada <InlineMath math="6" />, <InlineMath math="7" />, dan <InlineMath math="7" />, jadi pasangan yang hasil tambahnya gandaan <InlineMath math="3" /> ada <InlineMath math="64" />. **Persilangannya mesti ditolak sekali**: <InlineMath math="64-15=49" /> pasangan memenuhi kedua-dua syarat. Kiraan penuhnya:
 
-Jadi, kebarangkaliannya ialah <InlineMath math="\frac{16}{19}" />.
+<BlockMath math="\binom62+7\cdot7=64,\qquad 145+64-49=160" />
 
-# Mengapa pilihan lain salah
+Hasilnya <InlineMath math="160" />, sama dengan cara pelengkap.
+
+## Perangkap kesatuan peristiwa dan baki pembahagian
+
+Setiap pilihan lain **terlupa satu syarat, menganggap peristiwanya tidak bersandar, atau tersilap mengira pasangan mengikut baki**.
 
 - <InlineMath math="\frac{29}{38}" /> ialah <InlineMath math="\frac{145}{190}" />, iaitu kebarangkalian hasil darab genap sahaja. Syarat hasil tambah belum digunakan.
 - <InlineMath math="\frac56" /> menganggap kedua-dua peristiwa tak bersandar dengan kebarangkalian kasar <InlineMath math="\tfrac34" /> dan <InlineMath math="\tfrac13" />, iaitu <InlineMath math="\tfrac34+\tfrac13-\tfrac14" />. Sebenarnya kad diambil tanpa dikembalikan, dan bilangan nombor bagi setiap baki tidak sama.
 - <InlineMath math="\frac{169}{190}" /> **menganggap hasil tambah sama seperti hasil darab**, seolah-olah hasil tambah hanya gandaan <InlineMath math="3" /> jika salah satu nombornya gandaan <InlineMath math="3" />. Pelengkapnya lalu dikira sebagai pasangan daripada tujuh nombor ganjil yang bukan gandaan <InlineMath math="3" />, iaitu <InlineMath math="\binom72=21" />.
 - <InlineMath math="\frac{86}{95}" /> mengira pasangan berbaki <InlineMath math="1" /> dan berbaki <InlineMath math="2" /> dua kali, seolah-olah susunan penting, jadi pasangan ganjil dengan hasil tambah gandaan <InlineMath math="3" /> menjadi <InlineMath math="3+24=27" /> dan pelengkapnya <InlineMath math="18" />.
+
+# Jawapan
+
+**Kebarangkaliannya ialah <InlineMath math="\frac{16}{19}" />**, kerana hanya <InlineMath math="30" /> daripada <InlineMath math="190" /> pasangan mempunyai hasil darab ganjil dan hasil tambah yang bukan gandaan <InlineMath math="3" />.

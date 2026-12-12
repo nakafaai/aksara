@@ -1,6 +1,18 @@
-# Banyak lembar setiap modul
+# Diketahui
 
-Soal ini menanyakan total biaya cetak dan jilid untuk <InlineMath math="30" /> modul dalam satu pesanan. Yang menentukan harga per lembar adalah banyak **lembar**, bukan banyak halaman. Jadi langkah pertama adalah mengubah halaman menjadi lembar.
+Dalam **satu pesanan**, sekolah memesan <InlineMath math="18" /> modul berisi <InlineMath math="27" /> halaman dan <InlineMath math="12" /> modul berisi <InlineMath math="41" /> halaman, tanpa lembar tambahan. Setiap modul dicetak bolak-balik pada lembarnya sendiri, harga per lembar menurut tabel berlaku untuk **semua** lembar dalam pesanan, dan biaya jilid <InlineMath math="\text{Rp}4{.}000" /> per modul.
+
+# Ditanyakan
+
+Total biaya cetak dan jilid pesanan itu.
+
+# Penyelesaian
+
+> Saat harga bergantung pada banyaknya barang, hitung barang dengan satuan yang dipakai tabel harga, di sini lembar. Pembulatan per modul bisa mengubah tingkat harga seluruh pesanan.
+
+Harga cetak bergantung pada banyak **lembar**, bukan banyak halaman. Ubah dulu halaman setiap modul menjadi lembar, tentukan tingkat harganya, lalu tambahkan biaya jilid.
+
+## Banyak lembar setiap modul
 
 Satu lembar memuat <InlineMath math="2" /> halaman, dan setiap modul memakai lembarnya sendiri. Modul dengan halaman ganjil tetap butuh satu lembar penuh untuk halaman terakhirnya, jadi **pembagian dengan <InlineMath math="2" /> dibulatkan ke atas untuk setiap modul**:
 
@@ -13,7 +25,7 @@ Sekarang jumlahkan lembar untuk semua modul dalam pesanan:
 
 <BlockMath math="18\cdot14+12\cdot21=252+252=504\text{ lembar}" />
 
-# Harga per lembar dan total biaya
+## Harga per lembar dan total biaya
 
 Pesanan ini berisi <InlineMath math="504" /> lembar, yaitu <InlineMath math="500" /> atau lebih. Menurut tabel, **semua** lembar dalam pesanan dikenai <InlineMath math="\text{Rp}300" />, bukan hanya lembar setelah lembar ke-<InlineMath math="499" />. Biaya jilid dihitung per modul, dan ada <InlineMath math="18+12=30" /> modul:
 
@@ -27,7 +39,7 @@ Gambar biaya cetak sebagai fungsi banyak lembar. **Grafiknya turun tajam tepat d
 
 <MathVisual
   title={<>Biaya cetak menurut banyak lembar</>}
-  description={<>Sumbu mendatar adalah banyak lembar, sumbu tegak adalah biaya cetak dalam ribu rupiah. Grafik terdiri atas tiga ruas garis dari titik asal: <InlineMath math="0{,}5n" /> sampai <InlineMath math="199" /> lembar, <InlineMath math="0{,}4n" /> dari <InlineMath math="200" /> sampai <InlineMath math="499" /> lembar, dan <InlineMath math="0{,}3n" /> mulai <InlineMath math="500" /> lembar. Titik <InlineMath math="(489,\ 195{,}6)" /> adalah hasil kalau halaman dijumlah dulu, dan titik <InlineMath math="(504,\ 151{,}2)" /> adalah biaya yang benar.</>}
+  description={<>Sumbu mendatar adalah banyak lembar, sumbu tegak adalah biaya cetak dalam rupiah. Grafik terdiri atas tiga ruas garis dari titik asal: <InlineMath math="500n" /> sampai <InlineMath math="199" /> lembar, <InlineMath math="400n" /> dari <InlineMath math="200" /> sampai <InlineMath math="499" /> lembar, dan <InlineMath math="300n" /> mulai <InlineMath math="500" /> lembar. Titik <InlineMath math="(489,\ 195{.}600)" /> adalah hasil kalau halaman dijumlah dulu, dan titik <InlineMath math="(504,\ 151{.}200)" /> adalah biaya yang benar.</>}
   labels={{
     pages: <><InlineMath math="489" /> lembar, keliru</>,
     sheets: <><InlineMath math="504" /> lembar</>,
@@ -37,30 +49,38 @@ Gambar biaya cetak sebagai fungsi banyak lembar. **Grafiknya turun tajam tepat d
     frame: {
       kind: "cartesian",
       x: { min: -10, max: 570 },
-      y: { min: -5, max: 215 },
+      y: { min: -5000, max: 215000 },
     },
     view: { kind: "fit", padding: 0.1 },
     objects: [
-      { id: "low", kind: "function", appearance: "primary", formula: "0.5x", domain: { min: 0, max: 199 } },
-      { id: "mid", kind: "function", appearance: "primary", formula: "0.4x", domain: { min: 200, max: 499 } },
-      { id: "high", kind: "function", appearance: "primary", formula: "0.3x", domain: { min: 500, max: 560 } },
-      { id: "pages", kind: "point", appearance: "warning", at: { x: 489, y: 195.6 } },
-      { id: "sheets", kind: "point", appearance: "answer", at: { x: 504, y: 151.2 } },
+      { id: "low", kind: "function", appearance: "primary", formula: "500x", domain: { min: 0, max: 199 } },
+      { id: "mid", kind: "function", appearance: "primary", formula: "400x", domain: { min: 200, max: 499 } },
+      { id: "high", kind: "function", appearance: "primary", formula: "300x", domain: { min: 500, max: 560 } },
+      { id: "pages", kind: "point", appearance: "warning", at: { x: 489, y: 195600 } },
+      { id: "sheets", kind: "point", appearance: "answer", at: { x: 504, y: 151200 } },
     ],
     labels: [
-      { key: "pages", objectId: "pages", at: { x: 489, y: 195.6 }, placement: "above-left" },
-      { key: "sheets", objectId: "sheets", at: { x: 504, y: 151.2 }, placement: "below-right" },
+      { key: "pages", objectId: "pages", at: { x: 489, y: 195600 }, placement: "above-left" },
+      { key: "sheets", objectId: "sheets", at: { x: 504, y: 151200 }, placement: "below-right" },
     ],
   }}
 />
 
-Coba bandingkan dengan menghitung halaman semua modul sekaligus: <InlineMath math="\frac{18\cdot27+12\cdot41}{2}=\frac{978}{2}=489" /> lembar. Angka ini jatuh di tingkat <InlineMath math="\text{Rp}400" />. Selisih <InlineMath math="15" /> lembar itu berasal dari sisi kosong di lembar terakhir setiap modul, dan justru membuat pesanan naik ke tingkat harga yang lebih murah.
+Coba bandingkan dengan menghitung halaman semua modul sekaligus, lalu membaginya dengan <InlineMath math="2" />.
 
-Jadi, total biaya pesanan itu adalah <InlineMath math="\text{Rp}271{.}200" />.
+<BlockMath math="\frac{18\cdot27+12\cdot41}{2}=\frac{978}{2}=489\text{ lembar}" />
 
-# Kenapa pilihan lain salah
+Angka ini jatuh di tingkat <InlineMath math="\text{Rp}400" />. Selisih <InlineMath math="15" /> lembar itu berasal dari sisi kosong di lembar terakhir setiap modul, dan justru membuat pesanan naik ke tingkat harga yang lebih murah.
+
+## Jebakan lembar dan tingkat harga
+
+Setiap pilihan lain **salah menghitung lembar atau salah memakai tingkat harga**.
 
 - <InlineMath math="\text{Rp}315{.}600" /> memakai <InlineMath math="489" /> lembar dengan harga <InlineMath math="\text{Rp}400" />. Halaman dari modul yang berbeda tidak boleh berbagi lembar, jadi **pembulatan harus dilakukan per modul**.
 - <InlineMath math="\text{Rp}321{.}600" /> menghargai <InlineMath math="252" /> lembar modul pertama dan <InlineMath math="252" /> lembar modul kedua seperti dua pesanan terpisah, masing-masing dengan harga <InlineMath math="\text{Rp}400" />. Padahal tingkat harga ditentukan oleh jumlah lembar dalam satu pesanan.
 - <InlineMath math="\text{Rp}341{.}000" /> menghitung tingkat harga seperti tangga: <InlineMath math="199" /> lembar pertama <InlineMath math="\text{Rp}500" />, <InlineMath math="300" /> lembar berikutnya <InlineMath math="\text{Rp}400" />, sisanya <InlineMath math="\text{Rp}300" />. Aturannya berbeda: satu harga berlaku untuk semua lembar.
 - <InlineMath math="\text{Rp}413{.}400" /> menganggap satu halaman sama dengan satu lembar, sehingga mendapat <InlineMath math="978" /> lembar. Modul dicetak bolak-balik, jadi satu lembar memuat dua halaman.
+
+# Jawaban
+
+**Total biaya pesanan itu adalah <InlineMath math="\text{Rp}271{.}200" />**. Pesanan memakai <InlineMath math="504" /> lembar sehingga semua lembar dikenai <InlineMath math="\text{Rp}300" />, jadi biaya cetak <InlineMath math="\text{Rp}151{.}200" /> ditambah biaya jilid <InlineMath math="30" /> modul sebesar <InlineMath math="\text{Rp}120{.}000" />.

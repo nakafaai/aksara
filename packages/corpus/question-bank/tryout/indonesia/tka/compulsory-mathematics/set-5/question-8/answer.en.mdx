@@ -1,33 +1,45 @@
-# The first deposit and the monthly increase
+# Given
 
-Deposits that grow by the same amount every month form an **arithmetic sequence**. The question doesn't give the first deposit, so find it from the two deposits you know. To keep the numbers light, every value below is in thousands of rupiah.
+Rina saves once a month from the first month, and **her deposit grows by the same amount every month**. The deposit in month <InlineMath math="4" /> is <InlineMath math="\text{Rp}160{,}000" /> and in month <InlineMath math="9" /> it is <InlineMath math="\text{Rp}260{,}000" />. The savings start empty and are never withdrawn.
+
+# Asked
+
+The first month after whose deposit Rina's total is more than <InlineMath math="\text{Rp}5{,}800{,}000" />.
+
+# Solution
+
+> Savings with growing deposits are added with the arithmetic series formula, not by multiplying the last deposit. With the words more than, a month whose total exactly equals the target doesn't count yet.
+
+Deposits that grow by the same amount every month form an **arithmetic sequence**. Find the first deposit and the monthly increase, then use the sum formula to find the first month whose total passes the target.
+
+## The first deposit and the monthly increase
 
 Let the first deposit be <InlineMath math="a" /> and the monthly increase <InlineMath math="b" />. The deposit in month <InlineMath math="n" /> is <InlineMath math="a+(n-1)b" />:
 
 <BlockMath math="\begin{aligned}
-a+3b&=160 \\
-a+8b&=260 \\
-5b&=100\ \Rightarrow\ b=20,\quad a=160-60=100
+a+3b&=160{,}000 \\
+a+8b&=260{,}000 \\
+5b&=100{,}000\ \Rightarrow\ b=20{,}000,\quad a=160{,}000-60{,}000=100{,}000
 \end{aligned}" />
 
-So Rina starts with <InlineMath math="\text{Rp}100{,}000" /> and her deposit goes up by <InlineMath math="\text{Rp}20{,}000" /> each month.
+So **Rina starts with <InlineMath math="\text{Rp}100{,}000" /> and her deposit goes up by <InlineMath math="\text{Rp}20{,}000" /> each month**.
 
-# The total after some months
+## The total after some months
 
 The total after <InlineMath math="n" /> months is **the sum of the first <InlineMath math="n" /> terms** of that sequence:
 
 <BlockMath math="\begin{aligned}
 S_n&=\frac n2\left(2a+(n-1)b\right) \\
-&=\frac n2\left(200+20(n-1)\right) \\
-&=\frac n2\left(180+20n\right)=10n^2+90n
+&=\frac n2\left(200{,}000+20{,}000(n-1)\right) \\
+&=\frac n2\left(180{,}000+20{,}000n\right)=10{,}000n^2+90{,}000n
 \end{aligned}" />
 
-# When the total goes past the target
+## When the total goes past the target
 
-The target is <InlineMath math="5{,}800" /> thousand, and the total has to be **more than** the target, not equal to it:
+The target is <InlineMath math="\text{Rp}5{,}800{,}000" />, and the total has to be **more than** the target, not equal to it. After dividing both sides by <InlineMath math="10{,}000" />, the inequality factorises:
 
 <BlockMath math="\begin{aligned}
-10n^2+90n&>5{,}800 \\
+10{,}000n^2+90{,}000n&>5{,}800{,}000 \\
 n^2+9n-580&>0 \\
 (n-20)(n+29)&>0
 \end{aligned}" />
@@ -35,17 +47,17 @@ n^2+9n-580&>0 \\
 The number of months <InlineMath math="n" /> is positive, so <InlineMath math="n+29" /> is always positive and the condition becomes <InlineMath math="n>20" />. Check around the boundary:
 
 <BlockMath math="\begin{aligned}
-S_{20}&=10\cdot400+90\cdot20=5{,}800 \\
-S_{21}&=10\cdot441+90\cdot21=6{,}300
+S_{20}&=10{,}000\cdot400+90{,}000\cdot20=5{,}800{,}000 \\
+S_{21}&=10{,}000\cdot441+90{,}000\cdot21=6{,}300{,}000
 \end{aligned}" />
 
 Draw the total savings as a function of the number of months. **The curve touches the target line exactly at month <InlineMath math="20" />**, so that month is not yet above the target. The first point above the line is month <InlineMath math="21" />.
 
 <MathVisual
   title={<>Rina's total savings by month</>}
-  description={<>The horizontal axis is the number of months <InlineMath math="n" />, and the vertical axis is the total savings in thousands of rupiah. The curve <InlineMath math="S_n=10n^2+90n" /> rises faster and faster. The horizontal line at <InlineMath math="5{,}800" /> is the target. The curve is exactly on the line at <InlineMath math="(20,\ 5{,}800)" /> and already above it at <InlineMath math="(21,\ 6{,}300)" />.</>}
+  description={<>The horizontal axis is the number of months <InlineMath math="n" />, and the vertical axis is the total savings in rupiah. The curve <InlineMath math="S_n=10{,}000n^2+90{,}000n" /> rises faster and faster. The horizontal line at <InlineMath math="5{,}800{,}000" /> is the target. The curve is exactly on the line at <InlineMath math="(20,\ 5{,}800{,}000)" /> and already above it at <InlineMath math="(21,\ 6{,}300{,}000)" />.</>}
   labels={{
-    total: <InlineMath math="S_n=10n^2+90n" />,
+    total: <InlineMath math="S_n=10{,}000n^2+90{,}000n" />,
     target: <InlineMath math="5{.}800" />,
     tie: <InlineMath math="(20,\ 5{.}800)" />,
     pass: <InlineMath math="(21,\ 6{.}300)" />,
@@ -55,31 +67,35 @@ Draw the total savings as a function of the number of months. **The curve touche
     frame: {
       kind: "cartesian",
       x: { min: 10, max: 24 },
-      y: { min: 2500, max: 7300 },
+      y: { min: 2500000, max: 7300000 },
     },
-    view: { kind: "fit", padding: 0.1 },
+    view: { kind: "fit", padding: 1 },
     objects: [
-      { id: "total", kind: "function", appearance: "primary", formula: "10x^2 + 90x", domain: { min: 12, max: 23 } },
-      { id: "target", kind: "function", appearance: "reference", formula: "5800", domain: { min: 11, max: 23.5 } },
-      { id: "tie", kind: "point", appearance: "warning", at: { x: 20, y: 5800 } },
-      { id: "pass", kind: "point", appearance: "answer", at: { x: 21, y: 6300 } },
+      { id: "total", kind: "function", appearance: "primary", formula: "10000x^2 + 90000x", domain: { min: 12, max: 23 } },
+      { id: "target", kind: "function", appearance: "reference", formula: "5800000", domain: { min: 11, max: 23.5 } },
+      { id: "tie", kind: "point", appearance: "warning", at: { x: 20, y: 5800000 } },
+      { id: "pass", kind: "point", appearance: "answer", at: { x: 21, y: 6300000 } },
     ],
     labels: [
-      { key: "total", objectId: "total", at: { x: 14, y: 3220 }, placement: "above-left" },
-      { key: "target", objectId: "target", at: { x: 12, y: 5800 }, placement: "above" },
-      { key: "tie", objectId: "tie", at: { x: 20, y: 5800 }, placement: "below-right" },
-      { key: "pass", objectId: "pass", at: { x: 21, y: 6300 }, placement: "above-left" },
+      { key: "total", objectId: "total", at: { x: 14, y: 3220000 }, placement: "above-left" },
+      { key: "target", objectId: "target", at: { x: 12, y: 5800000 }, placement: "above" },
+      { key: "tie", objectId: "tie", at: { x: 20, y: 5800000 }, placement: "below-right" },
+      { key: "pass", objectId: "pass", at: { x: 21, y: 6300000 }, placement: "above-left" },
     ],
   }}
 />
 
 After month <InlineMath math="20" />, the total is **exactly** <InlineMath math="\text{Rp}5{,}800{,}000" />, not more. Only after month <InlineMath math="21" /> does it pass the target.
 
-So Rina's total is more than <InlineMath math="\text{Rp}5{,}800{,}000" /> for the first time after the deposit in month <InlineMath math="21" />.
+## Traps with the sum formula and the words more than
 
-# Why the other options are wrong
+Each other option **slips on the sum formula or the target boundary**.
 
 - Month <InlineMath math="20" /> is when the total **equals** the target. The question asks for more than, so that month isn't enough.
-- Month <InlineMath math="16" /> takes the total as <InlineMath math="n" /> times the deposit of month <InlineMath math="n" />, which is <InlineMath math="20n^2+80n" />. The early deposits are smaller, so this overshoots.
-- Month <InlineMath math="18" /> uses <InlineMath math="160" /> as the first deposit. But <InlineMath math="160" /> is the deposit of month <InlineMath math="4" />.
-- Month <InlineMath math="23" /> uses <InlineMath math="\frac n2\left(a+(n-1)b\right)" />. The sum formula has <InlineMath math="2a" />, which is the first term plus the last term.
+- Month <InlineMath math="16" /> takes the total as <InlineMath math="n" /> times the deposit of month <InlineMath math="n" />, which is <InlineMath math="20{,}000n^2+80{,}000n" />. The early deposits are smaller, so this overshoots.
+- Month <InlineMath math="18" /> uses <InlineMath math="\text{Rp}160{,}000" /> as the first deposit. But <InlineMath math="\text{Rp}160{,}000" /> is the deposit of month <InlineMath math="4" />.
+- Month <InlineMath math="23" /> puts only <InlineMath math="a" /> inside the brackets of the sum formula. The correct formula has <InlineMath math="2a+(n-1)b" />, which is the first term plus the last term.
+
+# Answer
+
+**Rina's total is more than <InlineMath math="\text{Rp}5{,}800{,}000" /> for the first time after the deposit in month <InlineMath math="21" />**. After month <InlineMath math="20" /> the total is exactly <InlineMath math="\text{Rp}5{,}800{,}000" />, and after month <InlineMath math="21" /> it is <InlineMath math="\text{Rp}6{,}300{,}000" />.

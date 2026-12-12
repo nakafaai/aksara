@@ -1,10 +1,22 @@
-# Kosten für ein Heft
+# Gegeben
 
-Gesucht ist die größte Zahl von Heften, deren Gesamtkosten <InlineMath math="\text{Rp}275{.}000" /> nicht übersteigen. Entscheidend ist die Regel, dass **leere Blätter dazubestellt werden dürfen**: Mehr Blätter können den Preis pro Blatt senken.
+Eine Lerngruppe bestellt in einer Bestellung mehrere gleiche Hefte mit je <InlineMath math="30" /> Seiten und **darf leere Blätter dazubestellen**. Die gesamten Druck- und Bindekosten dürfen <InlineMath math="\text{Rp}275{.}000" /> nicht übersteigen, Blattpreise und Bindekosten wie im Lesetext.
 
-Ein Heft mit <InlineMath math="30" /> Seiten wird beidseitig gedruckt, braucht also <InlineMath math="\frac{30}{2}=15" /> Blätter. Bei <InlineMath math="n" /> Heften brauchst du wirklich <InlineMath math="15n" /> Blätter, und das Binden kostet <InlineMath math="4{.}000n" />.
+# Gesucht
 
-# Ohne zusätzliche Blätter
+Die größte Zahl von Heften, die bestellt werden kann.
+
+# Lösung
+
+> Wenn du ungenutzte Stücke dazunehmen darfst, prüf, ob sie den Stückpreis senken. Bei einem Tarif, der für alle Stücke gilt, ist etwas mehr manchmal billiger.
+
+Entscheidend ist die Regel, dass **leere Blätter dazubestellt werden dürfen**, denn mehr Blätter können den Preis pro Blatt senken. Berechne die Kosten pro Heft ohne Zusatzblätter und vergleiche sie dann mit einer Bestellung von genau <InlineMath math="500" /> Blättern.
+
+## Kosten für ein Heft
+
+Ein Heft mit <InlineMath math="30" /> Seiten wird beidseitig gedruckt, braucht also **<InlineMath math="15" /> Blätter**, nämlich <InlineMath math="30" /> Seiten geteilt durch <InlineMath math="2" />. Bei <InlineMath math="n" /> Heften brauchst du wirklich <InlineMath math="15n" /> Blätter, und das Binden kostet <InlineMath math="4{.}000n" />.
+
+## Ohne zusätzliche Blätter
 
 Für <InlineMath math="14\le n\le33" /> hat die Bestellung <InlineMath math="210" /> bis <InlineMath math="495" /> Blätter, der Preis ist also <InlineMath math="\text{Rp}400" /> pro Blatt. Ein Heft kostet dann <InlineMath math="15\cdot400+4{.}000=10{.}000" /> Rupiah:
 
@@ -13,9 +25,9 @@ Für <InlineMath math="14\le n\le33" /> hat die Bestellung <InlineMath math="210
 n&\le27{,}5
 \end{aligned}" />
 
-Auf diesem Weg **bekommst du höchstens <InlineMath math="27" /> Hefte**. Ohne Zusatzblätter gilt der Preis <InlineMath math="\text{Rp}300" /> erst ab <InlineMath math="15n\ge500" />, also ab <InlineMath math="n\ge34" />, und <InlineMath math="34" /> Hefte kosten schon <InlineMath math="34\cdot(15\cdot300+4{.}000)=289{.}000" /> Rupiah. Das sprengt das Budget.
+Auf diesem Weg **bekommst du höchstens <InlineMath math="27" /> Hefte**. Ohne Zusatzblätter gilt der Preis <InlineMath math="\text{Rp}300" /> erst ab <InlineMath math="15n\ge500" />, also ab <InlineMath math="n\ge34" />, und <InlineMath math="34" /> Hefte kosten schon <InlineMath math="289{.}000" /> Rupiah, nämlich <InlineMath math="34" />-mal die Kosten eines Hefts, <InlineMath math="15\cdot300+4{.}000" />. Das sprengt das Budget.
 
-# Mit zusätzlichen Blättern
+## Mit zusätzlichen Blättern
 
 Bestelle jetzt genau <InlineMath math="500" /> Blätter: die Blätter der Hefte plus leere Blätter. Solange <InlineMath math="15n\le500" /> gilt, kostet der Druck immer <InlineMath math="500\cdot300=150{.}000" /> Rupiah, egal wie groß <InlineMath math="n" /> ist. **Nur das Binden wächst noch mit**:
 
@@ -25,50 +37,54 @@ Bestelle jetzt genau <InlineMath math="500" /> Blätter: die Blätter der Hefte 
 n&\le31{,}25
 \end{aligned}" />
 
-Vergleiche beide Bestellwege in einem Graphen. **Mit genau <InlineMath math="500" /> Blatt steigen die Kosten nur um <InlineMath math="4" /> tausend pro Modul, also ist die Gerade viel flacher**. Diese flache Gerade überschreitet das Budget erst nach <InlineMath math="31" /> Modulen, die Gerade ohne Zusatzblätter schon nach <InlineMath math="27" />.
+Vergleiche beide Bestellwege in einem Graphen. **Mit genau <InlineMath math="500" /> Blatt steigen die Kosten nur um <InlineMath math="\text{Rp}4{.}000" /> pro Heft, also ist die Gerade viel flacher**. Diese flache Gerade überschreitet das Budget erst nach <InlineMath math="31" /> Heften, die Gerade ohne Zusatzblätter schon nach <InlineMath math="27" />.
 
 <MathVisual
-  title={<>Gesamtkosten nach Anzahl der Module</>}
-  description={<>Die waagerechte Achse ist die Anzahl der Module <InlineMath math="n" />, die senkrechte Achse die Gesamtkosten in tausend Rupiah. Die steile Gerade <InlineMath math="10n" /> sind die Kosten ohne Zusatzblätter, die flache Gerade <InlineMath math="150+4n" /> die Kosten bei genau <InlineMath math="500" /> Blatt. Die waagerechte Linie bei <InlineMath math="275" /> ist das Budget. Die Punkte <InlineMath math="(27,\ 270)" /> und <InlineMath math="(31,\ 274)" /> sind die größten Modulzahlen für jeden Weg.</>}
+  title={<>Gesamtkosten nach Anzahl der Hefte</>}
+  description={<>Die waagerechte Achse ist die Anzahl der Hefte <InlineMath math="n" />, die senkrechte Achse die Gesamtkosten in Rupiah. Die steile Gerade <InlineMath math="10{.}000n" /> sind die Kosten ohne Zusatzblätter, die flache Gerade <InlineMath math="150{.}000+4{.}000n" /> die Kosten bei genau <InlineMath math="500" /> Blatt. Die waagerechte Linie bei <InlineMath math="275{.}000" /> ist das Budget. Die Punkte <InlineMath math="(27,\ 270{.}000)" /> und <InlineMath math="(31,\ 274{.}000)" /> sind die größten Heftzahlen für jeden Weg.</>}
   labels={{
-    plain: <>ohne Zusatz <InlineMath math="10n" /></>,
-    padded: <><InlineMath math="500" /> Blatt: <InlineMath math="150+4n" /></>,
-    budget: <InlineMath math="275" />,
-    "plain-best": <InlineMath math="(27,\ 270)" />,
-    "padded-best": <InlineMath math="(31,\ 274)" />,
+    plain: <>ohne Zusatz <InlineMath math="10{.}000n" /></>,
+    padded: <><InlineMath math="500" /> Blatt: <InlineMath math="150{.}000+4{.}000n" /></>,
+    budget: <InlineMath math="275{.}000" />,
+    "plain-best": <InlineMath math="(27,\ 270{.}000)" />,
+    "padded-best": <InlineMath math="(31,\ 274{.}000)" />,
   }}
   scene={{
     space: "plane",
     frame: {
       kind: "cartesian",
       x: { min: 13, max: 36 },
-      y: { min: 190, max: 345 },
+      y: { min: 190000, max: 345000 },
     },
     view: { kind: "fit", padding: 0.1 },
     objects: [
-      { id: "plain", kind: "function", appearance: "secondary", formula: "10x", domain: { min: 20, max: 33 } },
-      { id: "padded", kind: "function", appearance: "primary", formula: "150 + 4x", domain: { min: 15, max: 33 } },
-      { id: "budget", kind: "function", appearance: "reference", formula: "275", domain: { min: 14, max: 35 } },
-      { id: "plain-best", kind: "point", appearance: "secondary", at: { x: 27, y: 270 } },
-      { id: "padded-best", kind: "point", appearance: "answer", at: { x: 31, y: 274 } },
+      { id: "plain", kind: "function", appearance: "secondary", formula: "10000x", domain: { min: 20, max: 33 } },
+      { id: "padded", kind: "function", appearance: "primary", formula: "150000 + 4000x", domain: { min: 15, max: 33 } },
+      { id: "budget", kind: "function", appearance: "reference", formula: "275000", domain: { min: 14, max: 35 } },
+      { id: "plain-best", kind: "point", appearance: "secondary", at: { x: 27, y: 270000 } },
+      { id: "padded-best", kind: "point", appearance: "answer", at: { x: 31, y: 274000 } },
     ],
     labels: [
-      { key: "plain", objectId: "plain", at: { x: 32, y: 320 }, placement: "left" },
-      { key: "padded", objectId: "padded", at: { x: 18, y: 222 }, placement: "below-right" },
-      { key: "budget", objectId: "budget", at: { x: 15, y: 275 }, placement: "above" },
-      { key: "plain-best", objectId: "plain-best", at: { x: 27, y: 270 }, placement: "above-left" },
-      { key: "padded-best", objectId: "padded-best", at: { x: 31, y: 274 }, placement: "below-right" },
+      { key: "plain", objectId: "plain", at: { x: 32, y: 320000 }, placement: "left" },
+      { key: "padded", objectId: "padded", at: { x: 18, y: 222000 }, placement: "below-right" },
+      { key: "budget", objectId: "budget", at: { x: 15, y: 275000 }, placement: "above" },
+      { key: "plain-best", objectId: "plain-best", at: { x: 27, y: 270000 }, placement: "above-left" },
+      { key: "padded-best", objectId: "padded-best", at: { x: 31, y: 274000 }, placement: "below-right" },
     ],
   }}
 />
 
 Also <InlineMath math="n=31" />. Probe: <InlineMath math="31" /> Hefte brauchen <InlineMath math="465" /> Blätter, mit <InlineMath math="35" /> leeren Blättern sind es <InlineMath math="500" />, und die Summe ist <InlineMath math="150{.}000+124{.}000=274{.}000" /> Rupiah. Für <InlineMath math="32" /> Hefte ist der günstigste Weg ebenfalls <InlineMath math="500" /> Blätter, mit <InlineMath math="150{.}000+128{.}000=278{.}000" /> Rupiah, und das liegt über dem Budget.
 
-Es können also höchstens <InlineMath math="31" /> Hefte bestellt werden.
+## Fallen bei leeren Blättern und Preisstufen
 
-# Warum die anderen Antworten falsch sind
+Jede andere Antwort **übersieht die leeren Blätter oder nutzt die Preisstufen falsch**.
 
 - <InlineMath math="27" /> bleibt beim Preis <InlineMath math="\text{Rp}400" /> stehen und **vergisst, dass leere Blätter erlaubt sind**, um <InlineMath math="500" /> Blätter zu erreichen.
 - <InlineMath math="25" /> liest die Preise wie eine Treppe: die ersten <InlineMath math="199" /> Blätter zu <InlineMath math="\text{Rp}500" />, der Rest zu <InlineMath math="\text{Rp}400" />. So kosten <InlineMath math="25" /> Hefte <InlineMath math="269{.}900" /> und <InlineMath math="26" /> Hefte <InlineMath math="279{.}900" />. Es gilt aber ein Preis für alle Blätter.
 - <InlineMath math="23" /> nimmt die Stufe eines einzelnen Hefts. Ein Heft hat nur <InlineMath math="15" /> Blätter, also <InlineMath math="\text{Rp}500" /> pro Blatt und <InlineMath math="11{.}500" /> Rupiah pro Heft. Die Stufe hängt aber von den Blättern der ganzen Bestellung ab.
 - <InlineMath math="21" /> liest <InlineMath math="30" /> Seiten als <InlineMath math="30" /> Blätter, sodass ein Heft <InlineMath math="30\cdot300+4{.}000=13{.}000" /> Rupiah kostet. Die Hefte werden beidseitig gedruckt, es sind also nur <InlineMath math="15" /> Blätter.
+
+# Antwort
+
+**Höchstens <InlineMath math="31" /> Hefte können bestellt werden**. Bei genau <InlineMath math="500" /> Blättern bleibt der Druck bei <InlineMath math="\text{Rp}150{.}000" />, und das Binden von <InlineMath math="31" /> Heften kostet <InlineMath math="\text{Rp}124{.}000" />, zusammen <InlineMath math="\text{Rp}274{.}000" />, also im Budget.

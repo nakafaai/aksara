@@ -1,12 +1,26 @@
-# The length depends on the width
+# Given
 
-The question asks for the largest possible perimeter, but only the width was measured. The key is that **the length isn't free, because the area is locked at <InlineMath math="63\text{ m}^2" />**. If the width is <InlineMath math="w" />, the length is <InlineMath math="\frac{63}{w}" />, and the perimeter depends on one quantity only:
+A rectangular plot has an area of exactly <InlineMath math="63\text{ m}^2" />. **Its width is measured and rounded to the nearest metre as <InlineMath math="4\text{ m}" />**, so the true width <InlineMath math="w" /> is at least <InlineMath math="3.5\text{ m}" /> and less than <InlineMath math="4.5\text{ m}" />. The length of the plot is not measured.
+
+# Asked
+
+The largest possible perimeter of the plot.
+
+# Solution
+
+> When one measurement is rounded and another quantity is fixed, the unmeasured side moves too. Find which way the result changes first, then pick the right end of the interval.
+
+Write the perimeter as a function of the width alone, then **check whether the perimeter rises or falls as the width grows**. The end of the interval that gives the largest perimeter is the answer, as long as that end is allowed.
+
+## The length depends on the width
+
+The key is that **the length isn't free, because the area is locked at <InlineMath math="63\text{ m}^2" />**. If the width is <InlineMath math="w" />, the length is <InlineMath math="\frac{63}{w}" />, and the perimeter depends on one quantity only:
 
 <BlockMath math="K(w)=2\left(w+\frac{63}{w}\right),\qquad 3.5\le w<4.5" />
 
 A smaller width makes the length larger. So don't jump straight to the upper bound of the width. First you need to know which way the perimeter moves.
 
-# Which way the perimeter moves
+## Which way the perimeter moves
 
 Take two widths <InlineMath math="w_1<w_2" /> in that interval and compare their perimeters:
 
@@ -17,7 +31,7 @@ K(w_1)-K(w_2)&=2(w_1-w_2)+2\cdot63\left(\frac{1}{w_1}-\frac{1}{w_2}\right) \\
 
 The factor <InlineMath math="w_2-w_1" /> is positive. Both widths are less than <InlineMath math="4.5" />, so their product is <InlineMath math="w_1w_2<20.25" />, far below <InlineMath math="63" />. So the second factor is positive too, and <InlineMath math="K(w_1)>K(w_2)" />. In other words, **the smaller the width, the larger the perimeter** across this whole interval.
 
-# The value at the end of the interval
+## The value at the end of the interval
 
 The largest perimeter comes at the smallest width, <InlineMath math="w=3.5" />. This value **is allowed** because of the <InlineMath math="\le" /> in <InlineMath math="3.5\le w" />.
 
@@ -63,11 +77,15 @@ Draw the perimeter as a function of the width over the whole rounding interval. 
 
 Check the first row: <InlineMath math="3.5\cdot18=63" />, and <InlineMath math="2(3.5+18)=43" />.
 
-So the largest possible perimeter of the plot is <InlineMath math="43\text{ m}" />.
+## Traps with the rounding bounds
 
-# Why the other options are wrong
+Each other option **uses the wrong end of the interval or changes the length separately from the width**.
 
 - <InlineMath math="37\text{ m}" /> uses the upper bound of the width, <InlineMath math="4.5\text{ m}" />. That's where the length is shortest, so the perimeter is smallest. On top of that, **<InlineMath math="w=4.5" /> isn't included** because the sign is <InlineMath math="<" />.
 - <InlineMath math="39.5\text{ m}" /> takes the measured <InlineMath math="4\text{ m}" /> as it is and ignores the rounding.
 - <InlineMath math="41.5\text{ m}" /> adds <InlineMath math="0.5" /> to all four sides of the <InlineMath math="4\times15.75" /> rectangle, as if the length were measured too and could change on its own.
 - <InlineMath math="45\text{ m}" /> combines the length <InlineMath math="18\text{ m}" /> from <InlineMath math="w=3.5" /> with the width <InlineMath math="4.5\text{ m}" />. Those can't happen together, because the length and the width come from the same <InlineMath math="w" />.
+
+# Answer
+
+**The largest possible perimeter is <InlineMath math="43\text{ m}" />**, reached when the width is <InlineMath math="3.5\text{ m}" /> and the length is <InlineMath math="18\text{ m}" />.
