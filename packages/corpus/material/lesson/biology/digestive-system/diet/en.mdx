@@ -1,0 +1,169 @@
+export const metadata = {
+  title: "Balanced Diet and Food Energy",
+  description:
+    "Match seven classes of nutrient to their jobs, add up the energy in a meal, measure food energy with a calorimeter, and calculate body mass index.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Nutrition and the Human Digestive System",
+};
+
+## Seven Classes of Nutrient
+
+A plate of nasi lemak gives you rice, egg, peanuts, anchovies and cucumber in one meal. A **balanced diet** contains all seven classes of nutrient in the right amounts, and each class has its own job in the body:
+
+| Class | Main job | Example sources |
+| :--- | :--- | :--- |
+| Carbohydrates | Main source of energy | Rice, bread, potatoes |
+| Proteins | Growth and repair of cells, enzymes | Eggs, fish, beans |
+| Lipids | Stored energy, insulation, cell membranes | Cooking oil, butter, nuts |
+| Vitamins | Help body reactions, such as vitamin C for healthy gums | Fruit, vegetables |
+| Mineral salts | Iron for haemoglobin, calcium for bones and teeth | Spinach, milk, anchovies |
+| Fibre | Adds bulk so food moves along the gut | Vegetables, whole grains |
+| Water | Solvent, transport and cooling | Drinks, fruit, soup |
+
+Carbohydrates, proteins and lipids are large molecules that cannot pass through the gut wall. **Digestion** breaks them into small soluble molecules such as glucose, amino acids, fatty acids and glycerol, which the body can absorb.
+
+How food is broken down and taken in comes in [digestion and absorption](/en/subjects/biology/digestive-system/digestion-and-absorption), and the enzymes behind it come in [how enzymes work](/en/subjects/biology/digestive-system/how-enzymes-work).
+
+## Energy in Each Gram
+
+Carbohydrates, proteins and lipids all release energy in respiration, but **not the same amount per gram**. The chart below compares one gram of each.
+
+<BarChart
+  title={<>Energy Value of Each Gram of Nutrient</>}
+  description={
+    <>
+      Energy released by one gram of carbohydrate, protein, and lipid in
+      kilojoules.
+    </>
+  }
+  yAxisLabel="Energy value (kJ g⁻¹)"
+  data={[
+    { name: "Carbohydrate", value: 17 },
+    { name: "Protein", value: 17 },
+    { name: "Lipid", value: 37 },
+  ]}
+  chartConfig={{ value: { label: "Energy value", colors: { light: ["var(--chart-2)"], dark: ["var(--chart-2)"] } } }}
+/>
+
+Lipids give about <InlineMath math="37\text{ kJ}" /> per gram, more than double the <InlineMath math="17\text{ kJ}" /> from carbohydrate or protein. To find the energy in a meal, multiply each mass by its energy value and add. A meal with <InlineMath math="60\text{ g}" /> carbohydrate, <InlineMath math="20\text{ g}" /> protein and <InlineMath math="15\text{ g}" /> lipid gives:
+
+<BlockMath math="E = 60 \times 17 + 20 \times 17 + 15 \times 37 = 1915\text{ kJ}" />
+
+The lipid is only a sixth of the mass, yet it supplies **almost a third of the energy**.
+
+> Lipids store more than twice as much energy per gram as carbohydrates or proteins, so a small amount of fat adds a lot of energy to a meal.
+
+## Measuring Food Energy
+
+You can measure the energy in food by burning it under water. A simple **calorimeter** is a boiling tube of water held above a burning food sample, with a thermometer to record how much the water warms up.
+
+### Heating Water with Food
+
+The heat taken in by the water and the **energy value** of the food are:
+
+<BlockMath math="Q = mc\Delta\theta, \qquad \text{Energy value} = \frac{Q}{m_{\text{food}}}" />
+
+Here <InlineMath math="m" /> is the mass of water, <InlineMath math="c" /> is its specific heat capacity of <InlineMath math="4.2\text{ J g}^{-1}\,{}^\circ\text{C}^{-1}" />, and <InlineMath math="\Delta\theta" /> is the temperature rise. Burning <InlineMath math="1.0\text{ g}" /> of peanut warms <InlineMath math="20\text{ g}" /> of water by <InlineMath math="30^\circ\text{C}" />:
+
+<BlockMath math="Q = 20 \times 4.2 \times 30 = 2520\text{ J} = 2.52\text{ kJ}" />
+
+So the peanut gives about <InlineMath math="2.52\text{ kJ}" /> per gram. **Repeat the burn** with different masses to check that the method gives a steady result.
+
+### Why the Value Is Low
+
+The scatter diagram below plots the temperature rise against the mass of peanut for five burns under the same volume of water. Compare the trend with the true energy in peanuts.
+
+<ScatterDiagram
+  title={<>Temperature Rise of Water against Mass of Peanut Burnt</>}
+  description={
+    <>
+      Each point represents one burn under <InlineMath math="20\text{ cm}^3" />{" "}
+      of water. Heat escaping into air makes simple calorimeters underestimate
+      true energy value.
+    </>
+  }
+  xAxisLabel="Mass of peanut (g)"
+  yAxisLabel="Temperature rise (°C)"
+  calculateRegressionLine
+  datasets={[
+    {
+      name: "Peanut",
+      color: "var(--chart-1)",
+      points: [
+        { x: 0.2, y: 6.1 },
+        { x: 0.4, y: 11.8 },
+        { x: 0.6, y: 18.2 },
+        { x: 0.8, y: 23.9 },
+        { x: 1.0, y: 30.0 },
+      ],
+    },
+  ]}
+/>
+
+The points rise almost in proportion to the mass, so the method is consistent. Yet peanuts really contain about <InlineMath math="24\text{ kJ}" /> per gram, nearly ten times more. Most of the heat **escapes into the air and the glass**, and some of the peanut does not burn completely.
+
+## Body Mass Index
+
+**Body mass index**, or BMI, checks whether a person's mass suits their height. Divide the mass in kilograms by the square of the height in metres:
+
+<BlockMath math="\text{BMI} = \frac{\text{mass in kg}}{(\text{height in m})^2}" />
+
+For adults, a BMI from <InlineMath math="18.5" /> to <InlineMath math="25" /> is the healthy range. In the graph below, set a height and a BMI, then compare the matching mass with the two reference lines.
+
+<MathVisual
+  title={<>Body Mass for Each Height at a Given BMI</>}
+  description={
+    <>
+      Height above <InlineMath math="140\text{ cm}" /> against body mass at BMI{" "}
+      <InlineMath math="b" /> between reference limits{" "}
+      <InlineMath math="18.5" /> and <InlineMath math="25" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 6.8 }, y: { min: 0, max: 7.2 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "b", min: 15, max: 35, value: 22, step: 0.5, label: "b" },
+      { name: "h", min: 14, max: 20, value: 16, step: 0.1, label: "h" },
+    ],
+    objects: [
+      { id: "chosen", kind: "function", appearance: "primary", formula: "b (x + 14)^2/2000", domain: { min: 0, max: 6 } },
+      { id: "under", kind: "function", appearance: "reference", formula: "18.5(x + 14)^2/2000", domain: { min: 0, max: 6 } },
+      { id: "over", kind: "function", appearance: "reference", formula: "25(x + 14)^2/2000", domain: { min: 0, max: 6 } },
+      { id: "now", kind: "marker", x: "h - 14", y: "b h^2/2000", appearance: "warning" },
+    ],
+    labels: [
+      { key: "tag-under", objectId: "under", at: { x: 6, y: 3.7 }, placement: "right" },
+      { key: "tag-over", objectId: "over", at: { x: 6, y: 5 }, placement: "right" },
+    ],
+    readouts: [
+      { key: "mass", formula: "b h^2/100" },
+    ],
+  }}
+  labels={{
+    "tag-under": <InlineMath math="18.5" />,
+    "tag-over": <InlineMath math="25" />,
+    b: <>Body mass index <InlineMath math="b" /></>,
+    h: <>Height <InlineMath math="h" /> in decimetres</>,
+    mass: <>Body mass in kilograms</>,
+  }}
+/>
+
+A student <InlineMath math="1.60\text{ m}" /> tall with a mass of <InlineMath math="72\text{ kg}" /> has a BMI of:
+
+<BlockMath math="\text{BMI} = \frac{72}{1.60^2} = \frac{72}{2.56} \approx 28.1" />
+
+That is above the healthy range, so the student is **overweight**. For teenagers, doctors compare BMI with growth charts for the same age and sex, so treat the adult range as a rough guide.
+
+## Malnutrition and Health
+
+**Malnutrition** means eating too much or too little of one or more nutrients, not only going hungry. Each imbalance has its own effect:
+
+- Too much energy over many months is stored as fat and leads to **obesity**, which raises the risk of heart disease and diabetes.
+- Too little protein in young children causes **kwashiorkor**, with a swollen belly and slow growth.
+- Too little fibre slows food in the gut and causes **constipation**.
+- Too little vitamin C causes scurvy, and too little vitamin D or calcium causes rickets.
+
+Irregular meals can also contribute to **gastritis**, an inflamed stomach lining, because the stomach keeps releasing acid even when it holds no food.

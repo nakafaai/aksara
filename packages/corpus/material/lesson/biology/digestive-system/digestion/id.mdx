@@ -1,0 +1,105 @@
+export const metadata = {
+  title: "Pencernaan dan Penyerapan",
+  description:
+    "Ikuti makanan di sepanjang saluran pencernaan, bandingkan pencernaan mekanis dan kimiawi, cocokkan enzim dengan organnya, dan lihat cara vili menyerap zat makanan.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Nutrisi dan Sistem Pencernaan Manusia",
+};
+
+## Sepanjang Saluran Pencernaan
+
+Makanan melewati tabung berotot sepanjang sekitar sembilan meter, yaitu **saluran pencernaan**. Secara berurutan, makanan melewati mulut, kerongkongan, lambung, usus dua belas jari, usus penyerapan, usus besar, dan rektum, lalu keluar melalui anus.
+
+Tiga organ di luar saluran mengalirkan getahnya ke dalam saluran. **Kelenjar ludah** mengeluarkan air liur ke mulut, **pankreas** mengeluarkan getah pankreas ke usus dua belas jari, dan **hati** membuat empedu yang disimpan kantong empedu lalu dialirkan ke usus dua belas jari.
+
+Alasan tubuh membutuhkan makanan ini dibahas di [gizi seimbang dan energi makanan](/id/materi/biologi/sistem-pencernaan/gizi-seimbang-dan-energi-makanan).
+
+## Dua Jenis Pencernaan
+
+**Pencernaan mekanis** memecah makanan menjadi potongan kecil tanpa mengubah molekulnya. Gigi memotong dan menggiling, dinding lambung mengaduk makanan dengan getah lambung, dan **gerak peristaltik**, yaitu gelombang kontraksi otot, mendorongnya di sepanjang saluran. Potongan yang lebih kecil memberi enzim permukaan kerja yang lebih luas.
+
+**Pencernaan kimiawi** memakai enzim untuk memecah molekul besar menjadi molekul kecil melalui hidrolisis, yaitu penambahan air pada setiap ikatan yang putus. Empedu membantu tanpa enzim apa pun. Empedu memecah lemak menjadi butiran kecil, yang disebut **emulsifikasi**, dan menetralkan asam yang keluar dari lambung.
+
+> Empedu tidak mengandung enzim. Empedu mempercepat pencernaan lemak hanya dengan mengemulsikannya, sehingga lipase mendapat permukaan kerja yang jauh lebih luas.
+
+## Enzim di Saluran Cerna
+
+Setiap bagian saluran mengeluarkan getahnya sendiri dengan **enzim pencernaan** masing-masing:
+
+| Tempat | Sekresi | Enzim | Kerja |
+| :--- | :--- | :--- | :--- |
+| Mulut | Air liur | Amilase ludah | Amilum menjadi maltosa |
+| Lambung | Getah lambung dan asam klorida | Pepsin, renin | Protein menjadi polipeptida, kaseinogen menjadi kasein |
+| Usus dua belas jari | Getah pankreas dan empedu | Amilase, tripsin, lipase | Amilum, polipeptida, dan lemak diurai |
+| Usus penyerapan | Getah usus | Maltase, sukrase, laktase, erepsin, lipase | Disakarida ke monosakarida, peptida ke asam amino |
+
+Amilum menunjukkan cara pekerjaan ini dibagi. Amilase ludah mulai mencernanya di mulut, amilase pankreas melanjutkannya di usus dua belas jari, dan maltase di usus penyerapan menuntaskannya hingga tersisa glukosa yang siap diserap.
+
+Setiap enzim juga membutuhkan **pH yang tepat**. Grafik berikut menunjukkan aktivitas pepsin, amilase, dan tripsin di sepanjang skala pH. Geser pH dan bandingkan ketiga enzim itu.
+
+<MathVisual
+  title={<>Aktivitas Enzim Pencernaan pada pH Berbeda</>}
+  description={
+    <>
+      Aktivitas relatif pepsin (optimum <InlineMath math="2" />), amilase
+      (optimum <InlineMath math="7" />), dan tripsin (optimum{" "}
+      <InlineMath math="8" />).
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 14 }, y: { min: 0, max: 10.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "p", min: 0, max: 14, value: 2, step: 0.5, label: "p" },
+    ],
+    objects: [
+      { id: "pepsin", kind: "function", appearance: "primary", formula: "10exp(-(x - 2)^2/2)", domain: { min: 0, max: 14 } },
+      { id: "amylase", kind: "function", appearance: "secondary", formula: "10exp(-(x - 7)^2/2)", domain: { min: 0, max: 14 } },
+      { id: "trypsin", kind: "function", appearance: "reference", formula: "10exp(-(x - 8)^2/2)", domain: { min: 0, max: 14 } },
+      { id: "now", kind: "marker", x: "p", y: "10exp(-(p - 2)^2/2)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "pepsin", formula: "10exp(-(p - 2)^2/2)" },
+      { key: "amylase", formula: "10exp(-(p - 7)^2/2)" },
+      { key: "trypsin", formula: "10exp(-(p - 8)^2/2)" },
+    ],
+  }}
+  labels={{
+    p: <>pH medium <InlineMath math="p" /></>,
+    pepsin: <>Aktivitas pepsin</>,
+    amylase: <>Aktivitas amilase</>,
+    trypsin: <>Aktivitas tripsin</>,
+  }}
+/>
+
+Pepsin mencapai puncak di sekitar <InlineMath math="\text{pH}\ 2" />, dalam asam lambung, sedangkan amilase memuncak di sekitar <InlineMath math="\text{pH}\ 7" /> dan tripsin di sekitar <InlineMath math="\text{pH}\ 8" />. Karena itu amilase ludah berhenti bekerja setelah tertelan ke lambung, dan getah pankreas yang basa memungkinkan enzim di usus dua belas jari bekerja.
+
+## Penyerapan di Usus Halus
+
+Makanan yang sudah dicerna sebagian besar diserap di **usus penyerapan**, bagian terpanjang usus halus. Dinding dalamnya berlipat membentuk jutaan **vili** berbentuk jari, dan setiap vilus dirancang untuk menyerap zat makanan dengan cepat.
+
+### Vili dan Mikrovili
+
+Vilus memiliki **empat ciri** yang mempercepat penyerapan:
+
+- Mikrovili pada sel permukaannya memberi luas permukaan yang sangat besar.
+- Dindingnya setebal satu sel, sehingga zat makanan hanya berdifusi sejauh jarak pendek.
+- Jaringan kapiler darah yang rapat membawa zat makanan pergi dan menjaga gradien konsentrasi tetap curam.
+- Pembuluh kil di bagian tengah mengumpulkan asam lemak dan gliserol.
+
+### Darah atau Pembuluh Kil
+
+Zat makanan yang diserap meninggalkan vilus melalui **dua jalur**:
+
+- Glukosa dan asam amino masuk ke kapiler darah dan dibawa vena porta hati menuju hati.
+- Asam lemak dan gliserol masuk ke pembuluh kil, mengalir melalui pembuluh limfa, lalu bergabung dengan darah di dekat jantung.
+
+Jadi, hati menerima setiap gula dan asam amino yang diserap lebih dulu, sehingga hati dapat **mengatur apa yang sampai ke bagian tubuh lainnya**.
+
+## Asimilasi dan Defekasi
+
+**Asimilasi** adalah pemanfaatan zat makanan yang diserap oleh sel. Hati menyimpan kelebihan glukosa sebagai glikogen dan mengurai kelebihan asam amino menjadi urea. Sel lain memakai asam amino untuk membangun protein dan memakai lemak untuk membangun membran atau menyimpan energi.
+
+Bagian yang tidak dapat dicerna, terutama serat, masuk ke **usus besar**, tempat sebagian besar sisa air dan mineral diserap. Sisanya membentuk feses yang disimpan di rektum dan dikeluarkan melalui anus saat **defekasi**. Serat menjaga feses tetap lunak dan membantu mencegah sembelit.

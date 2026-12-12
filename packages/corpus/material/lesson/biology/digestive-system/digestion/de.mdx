@@ -1,0 +1,105 @@
+export const metadata = {
+  title: "Verdauung und Aufnahme",
+  description:
+    "Verfolge die Nahrung durch den Verdauungskanal, vergleiche mechanische und chemische Verdauung, ordne Enzyme Organen zu und sieh, wie Darmzotten Nährstoffe aufnehmen.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Ernährung und menschliches Verdauungssystem",
+};
+
+## Durch den Verdauungskanal
+
+Die Nahrung wandert durch einen muskulösen Schlauch von etwa neun Metern Länge, den **Verdauungskanal**. Der Reihe nach passiert sie Mund, Speiseröhre, Magen, Zwölffingerdarm, Dünndarm, Dickdarm und Mastdarm und verlässt den Körper durch den After.
+
+Drei Organe außerhalb des Kanals geben Säfte hinein. Die **Speicheldrüsen** geben Speichel in den Mund, die **Bauchspeicheldrüse** gibt Bauchspeichel in den Zwölffingerdarm, und die **Leber** bildet Galle, die die Gallenblase speichert und in den Zwölffingerdarm abgibt.
+
+Warum der Körper diese Nahrung überhaupt braucht, steht bei [ausgewogene Ernährung und Energie](/de/faecher/biologie/verdauungssystem/ausgewogene-ernaehrung-und-energie).
+
+## Zwei Arten der Verdauung
+
+Die **mechanische Verdauung** zerkleinert Nahrung, ohne ihre Moleküle zu verändern. Zähne schneiden und mahlen, die Magenwand durchmischt den Brei mit Magensaft, und die **Peristaltik**, Wellen von Muskelkontraktionen, schiebt ihn weiter. Kleinere Stücke bieten Enzymen mehr Angriffsfläche.
+
+Die **chemische Verdauung** spaltet große Moleküle mit Enzymen durch Hydrolyse in kleine, wobei an jeder gespaltenen Bindung Wasser angelagert wird. Galle hilft ganz ohne Enzym. Sie zerteilt Fett in winzige Tröpfchen, das heißt **Emulgieren**, und neutralisiert die Säure aus dem Magen.
+
+> Galle enthält keine Enzyme. Sie beschleunigt die Fettverdauung nur durch Emulgieren, wodurch die Lipase eine viel größere Angriffsfläche bekommt.
+
+## Enzyme im Verdauungstrakt
+
+Jeder Abschnitt des Kanals gibt seinen eigenen Saft mit eigenen **Verdauungsenzymen** ab:
+
+| Ort | Sekret | Enzyme | Wirkung |
+| :--- | :--- | :--- | :--- |
+| Mund | Speichel | Speichelamylase | Stärke zu Maltose |
+| Magen | Magensaft und Salzsäure | Pepsin, Labferment | Protein zu Polypeptiden, Kaseinogen zu Kasein |
+| Zwölffingerdarm | Bauchspeichel und Galle | Amylase, Trypsin, Lipase | Spaltet Stärke, Polypeptide und Fette |
+| Dünndarm | Darmsaft | Maltase, Saccharase, Lactase, Erepsin, Lipase | Zweifach- zu Einfachzuckern, Peptide zu Aminosäuren |
+
+Stärke zeigt, wie sich die Arbeit verteilt. Speichelamylase beginnt im Mund, Pankreasamylase macht im Zwölffingerdarm weiter, und Maltase im Dünndarm beendet die Arbeit, sodass Glucose übrig bleibt, die aufgenommen werden kann.
+
+Jedes Enzym braucht außerdem **den passenden pH-Wert**. Das Diagramm unten zeigt die Aktivität von Pepsin, Amylase und Trypsin über die pH-Skala. Verschiebe den pH-Wert und vergleiche die drei Enzyme.
+
+<MathVisual
+  title={<>Aktivität von Verdauungsenzymen bei verschiedenen pH-Werten</>}
+  description={
+    <>
+      Relative Aktivität von Pepsin (Optimum <InlineMath math="2" />), Amylase
+      (Optimum <InlineMath math="7" />) und Trypsin (Optimum{" "}
+      <InlineMath math="8" />).
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 14 }, y: { min: 0, max: 10.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "p", min: 0, max: 14, value: 2, step: 0.5, label: "p" },
+    ],
+    objects: [
+      { id: "pepsin", kind: "function", appearance: "primary", formula: "10exp(-(x - 2)^2/2)", domain: { min: 0, max: 14 } },
+      { id: "amylase", kind: "function", appearance: "secondary", formula: "10exp(-(x - 7)^2/2)", domain: { min: 0, max: 14 } },
+      { id: "trypsin", kind: "function", appearance: "reference", formula: "10exp(-(x - 8)^2/2)", domain: { min: 0, max: 14 } },
+      { id: "now", kind: "marker", x: "p", y: "10exp(-(p - 2)^2/2)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "pepsin", formula: "10exp(-(p - 2)^2/2)" },
+      { key: "amylase", formula: "10exp(-(p - 7)^2/2)" },
+      { key: "trypsin", formula: "10exp(-(p - 8)^2/2)" },
+    ],
+  }}
+  labels={{
+    p: <>pH-Wert des Mediums <InlineMath math="p" /></>,
+    pepsin: <>Aktivität von Pepsin</>,
+    amylase: <>Aktivität von Amylase</>,
+    trypsin: <>Aktivität von Trypsin</>,
+  }}
+/>
+
+Pepsin arbeitet am besten bei etwa <InlineMath math="\text{pH}\ 2" /> in der Magensäure, Amylase bei etwa <InlineMath math="\text{pH}\ 7" /> und Trypsin bei etwa <InlineMath math="\text{pH}\ 8" />. Darum hört Speichelamylase im Magen auf zu wirken, und der basische Bauchspeichel lässt die Enzyme im Zwölffingerdarm arbeiten.
+
+## Aufnahme im Dünndarm
+
+Verdaute Nahrung wird größtenteils im **Dünndarm** aufgenommen, vor allem in seinem längsten Abschnitt, dem Krummdarm. Seine Innenwand bildet Millionen fingerförmiger **Darmzotten**, und jede Zotte ist darauf gebaut, Nährstoffe schnell aufzunehmen.
+
+### Zotten und Mikrovilli
+
+Eine Darmzotte hat **vier Merkmale**, die die Aufnahme beschleunigen:
+
+- Mikrovilli auf den Oberflächenzellen schaffen eine riesige Oberfläche.
+- Die Wand ist nur eine Zelle dick, sodass Nährstoffe nur einen kurzen Weg diffundieren.
+- Ein dichtes Netz aus Blutkapillaren transportiert Nährstoffe ab und hält das Konzentrationsgefälle steil.
+- Ein zentrales Lymphgefäß nimmt Fettsäuren und Glycerin auf.
+
+### Blut oder Lymphe
+
+Aufgenommene Nährstoffe verlassen die Zotte auf **zwei Wegen**:
+
+- Glucose und Aminosäuren gelangen in die Blutkapillaren und über die Pfortader zur Leber.
+- Fettsäuren und Glycerin gelangen ins Lymphgefäß, fließen durch die Lymphbahnen und erreichen das Blut nahe dem Herzen.
+
+So erhält die Leber jeden aufgenommenen Zucker und jede Aminosäure zuerst und kann **steuern, was den übrigen Körper erreicht**.
+
+## Assimilation und Ausscheidung
+
+**Assimilation** ist die Verwertung der aufgenommenen Nährstoffe durch die Zellen. Die Leber speichert überschüssige Glucose als Glykogen und baut überschüssige Aminosäuren zu Harnstoff ab. Andere Zellen bauen aus Aminosäuren Proteine und aus Fetten Membranen oder Energiespeicher.
+
+Was nicht verdaut werden kann, vor allem Ballaststoffe, gelangt in den **Dickdarm**, der den Großteil des restlichen Wassers und der Mineralstoffe aufnimmt. Der Rest bildet Kot, der im Mastdarm gesammelt und bei der **Darmentleerung** durch den After ausgeschieden wird. Ballaststoffe halten den Kot weich und beugen Verstopfung vor.
