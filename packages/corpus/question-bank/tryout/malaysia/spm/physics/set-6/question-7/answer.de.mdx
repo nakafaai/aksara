@@ -1,26 +1,72 @@
-# Jeden Widerstand als Vielfaches des Gewichts schreiben, mit der Endgeschwindigkeit
+# Gegeben
 
-Bei der Endgeschwindigkeit ist der Widerstand gleich dem Gewicht, <InlineMath math="k \times 50^2 = mg" />. Bei halber Geschwindigkeit ist er **ein Viertel** des Gewichts, die Nettokraft drei Viertel des Gewichts und <InlineMath math="a = 7{,}5\text{ m s}^{-2}" />.
+Ein Fallschirmspringer fällt durch Luft, deren Widerstandskraft von der Geschwindigkeit <InlineMath math="v" /> und einer Konstanten <InlineMath math="k" /> abhängt.
+
+<BlockMath math="F = kv^2" />
+
+Vor dem Öffnen des Schirms erreicht er eine Endgeschwindigkeit von <InlineMath math="50\text{ m s}^{-1}" />. **Der Fallschirm macht <InlineMath math="k" /> fünfundzwanzigmal so groß**. Nimm <InlineMath math="g = 10\text{ m s}^{-2}" />.
+
+# Gesucht
+
+Die Verzögerung direkt nach dem Öffnen des Schirms bei <InlineMath math="50\text{ m s}^{-1}" /> und die neue Endgeschwindigkeit mit offenem Schirm.
+
+# Lösung
+
+Halte deine Hand bei Autobahntempo aus dem Autofenster und drehe dann die Handfläche gegen den Wind. Der Druck springt sofort hoch, obwohl das Auto nicht langsamer geworden ist. **Der Widerstand hängt von der Geschwindigkeit ab, die du schon hast**, darum bringt ein Schirm, der bei voller Geschwindigkeit aufgeht, eine riesige plötzliche Kraft.
+
+> Bei der Endgeschwindigkeit ist der Widerstand gleich der Gewichtskraft. Schreibt man jeden anderen Widerstand als Vielfaches der Gewichtskraft, braucht man weder die Masse noch den Wert von <InlineMath math="k" />.
+
+## Widerstand als Vielfaches der Gewichtskraft
+
+Bei <InlineMath math="50\text{ m s}^{-1}" /> ohne Schirm gleicht der Widerstand die Gewichtskraft aus. Der Schirm vervielfacht <InlineMath math="k" /> mit fünfundzwanzig, während **die Geschwindigkeit noch <InlineMath math="50\text{ m s}^{-1}" /> beträgt**.
+
+<BlockMath math="\begin{aligned}
+k(50)^2 &= mg\\
+F' &= 25k(50)^2 = 25\,mg
+\end{aligned}" />
+
+## Verzögerung direkt nach dem Öffnen
+
+Der Widerstand drückt jetzt mit <InlineMath math="25mg" /> nach oben, die Gewichtskraft zieht weiter mit <InlineMath math="mg" /> nach unten, also **zeigt die resultierende Kraft nach oben**.
+
+<BlockMath math="\begin{aligned}
+F_\text{res} &= 25mg - mg = 24mg\\
+a &= \frac{24mg}{m} = 24g = 240\text{ m s}^{-2}
+\end{aligned}" />
+
+Das Flussdiagramm verfolgt den Widerstand von der Endgeschwindigkeit bis zur Verzögerung. Achte auf den Schritt, in dem die Gewichtskraft abgezogen wird, bevor durch die Masse geteilt wird.
 
 <Mermaid
   title={<>Luftwiderstand gemessen am Gewicht</>}
   description={<>Bei der Endgeschwindigkeit ist der Widerstand gleich dem Gewicht, jeder andere Widerstand lässt sich also als Bruchteil oder Vielfaches des Gewichts schreiben.</>}
   chart={`
     flowchart LR
-      N0["Endgeschwindigkeit: k × 50² = mg"] --> N1["Bei 25 m s⁻¹: Widerstand = mg × (25 ÷ 50)² = mg ÷ 4"]
-      N1 --> N2["a = g − g ÷ 4 = 7,5 m s⁻²"]
-      N2 --> N3["Fallschirm: Widerstand = 25 × mg bei 50 m s⁻¹"]
+      N0["Endgeschwindigkeit: k × 50² = mg"] --> N3["Fallschirm: Widerstand = 25 × mg bei 50 m s⁻¹"]
       N3 --> N4["Netto aufwärts: 25mg − mg = 24mg"]
       N4 --> N5["Verzögerung = 24g = 240 m s⁻²"]
   `}
 />
 
-Öffnet sich der Fallschirm bei <InlineMath math="50" /> m/s, springt der Widerstand auf <InlineMath math="25mg" />. Die Nettokraft ist <InlineMath math="25mg - mg = 24mg" /> aufwärts, eine Verzögerung von <InlineMath math="240\text{ m s}^{-2}" />, darum öffnen Fallschirme **allmählich**.
+**Die Masse kürzt sich im letzten Schritt heraus**, also braucht die Verzögerung nur <InlineMath math="g" />. Eine so große Verzögerung ist der Grund, warum echte Fallschirme sich allmählich öffnen.
 
-**Die neue Endgeschwindigkeit**: Mit fünfundzwanzigfachem <InlineMath math="k" /> ist der Widerstand gleich dem Gewicht, wenn <InlineMath math="v^2" /> fünfundzwanzigmal kleiner ist, also <InlineMath math="v = 50 \div \sqrt{25} = 10" /> m/s, **ein Fünftel** der Geschwindigkeit ohne Fallschirm.
+## Die neue Endgeschwindigkeit
 
-# Warum die anderen Antworten falsch sind
+Mit offenem Schirm wird der Springer langsamer, bis der Widerstand wieder **gleich der Gewichtskraft** ist.
 
-- <InlineMath math="2{,}0\text{ m s}^{-1}" /> teilt die Geschwindigkeit durch fünfundzwanzig, doch der Widerstand geht mit dem **Quadrat der Geschwindigkeit**.
-- <InlineMath math="250\text{ m s}^{-2}" /> lässt das **Gewicht** weg, das auch nach dem Öffnen nach unten zieht.
-- Weiter <InlineMath math="50\text{ m s}^{-1}" /> übersieht, dass ein größeres <InlineMath math="k" /> das Gewicht schon bei **kleinerer Geschwindigkeit** ausgleicht.
+<BlockMath math="\begin{aligned}
+25k\,v_\text{T}^2 &= mg = k(50)^2\\
+v_\text{T}^2 &= \frac{50^2}{25} = 100\\
+v_\text{T} &= 10\text{ m s}^{-1}
+\end{aligned}" />
+
+Ein fünfundzwanzigfaches <InlineMath math="k" /> ergibt nur ein Fünftel der Geschwindigkeit, weil **der Widerstand mit dem Quadrat der Geschwindigkeit wächst**.
+
+## Antworten ohne Gewichtskraft oder ohne Quadrat
+
+- <InlineMath math="240\text{ m s}^{-2}" /> mit <InlineMath math="2{,}0\text{ m s}^{-1}" /> teilt die Geschwindigkeit durch fünfundzwanzig, doch der Widerstand geht mit dem **Quadrat der Geschwindigkeit**, also sinkt die Geschwindigkeit um die Wurzel aus fünfundzwanzig.
+- <InlineMath math="250\text{ m s}^{-2}" /> mit <InlineMath math="10\text{ m s}^{-1}" /> lässt die **Gewichtskraft** weg, die auch nach dem Öffnen nach unten zieht.
+- <InlineMath math="240\text{ m s}^{-2}" /> mit einer Endgeschwindigkeit von weiter <InlineMath math="50\text{ m s}^{-1}" /> übersieht, dass ein größeres <InlineMath math="k" /> die Gewichtskraft schon bei **kleinerer Geschwindigkeit** ausgleicht.
+
+# Antwort
+
+Direkt nach dem Öffnen des Schirms beträgt die Verzögerung **<InlineMath math="240\text{ m s}^{-2}" />**, und die neue Endgeschwindigkeit ist **<InlineMath math="10\text{ m s}^{-1}" />**.

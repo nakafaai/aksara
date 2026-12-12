@@ -1,10 +1,41 @@
-# Die Geschwindigkeit aus dem Fall auf der Erde bestimmen, dann die schwächere Mondschwerkraft wirken lassen
+# Gegeben
 
-Ein Fall von <InlineMath math="1{,}5" /> m auf der Erde gibt <InlineMath math="v = \sqrt{2 \times 10 \times 1{,}5} = 5{,}48" /> m/s. Auf dem Mond ist <InlineMath math="g = 1{,}67\text{ m s}^{-2}" />, der Ball steigt also <InlineMath math="5{,}48^2 \div (2 \times 1{,}67) = 9{,}0" /> m hoch, **sechsmal** so hoch wie der Fall auf der Erde.
+Auf der Erde, wo <InlineMath math="g = 10\text{ m s}^{-2}" /> gilt, fällt ein aus der Ruhe losgelassener Ball <InlineMath math="1{,}5\text{ m}" /> tief bis zum Boden. **Auf dem Mond beträgt die Gravitationsfeldstärke ein Sechstel der Erdfeldstärke**, und eine Astronautin wirft denselben Ball senkrecht nach oben, mit der Geschwindigkeit, die er beim Aufprall auf der Erde hatte. Der Mondboden liegt **<InlineMath math="1{,}8\text{ m}" /> unter ihrer Hand**. Der Luftwiderstand wird vernachlässigt.
+
+# Gesucht
+
+Wie lange nach dem Wurf der Ball wieder in der Hand der Astronautin ist und wie schnell er ist, wenn er den Boden unter der Hand erreicht.
+
+# Lösung
+
+Ein hochgeworfener Ball kommt mit derselben Geschwindigkeit zur Hand zurück, mit der er sie verlassen hat, nur nach unten gerichtet, wie ein rückwärts laufender Film. Auf dem Mond läuft dieser Film einfach **in Zeitlupe**, weil die schwächere Anziehung die Geschwindigkeit sechsmal langsamer abbaut.
+
+> Ohne Luft kehrt ein hochgeworfener Ball mit seiner Abwurfgeschwindigkeit auf die Abwurfhöhe zurück, und Steigzeit und Fallzeit sind gleich. Unterhalb der Abwurfhöhe wird er von dieser Geschwindigkeit aus weiter schneller, nicht aus der Ruhe.
+
+## Geschwindigkeit aus dem Fall auf der Erde
+
+Der Fall auf der Erde legt nur die **Abwurfgeschwindigkeit** für den Mond fest.
+
+<BlockMath math="\begin{aligned}
+v^2 &= 2gs = 2(10)(1{,}5) = 30\\
+v &= \sqrt{30} = 5{,}477\text{ m s}^{-1}
+\end{aligned}" />
+
+## Hin und zurück auf dem Mond
+
+Das Feld des Mondes ist ein Sechstel des Erdfeldes. Der Ball verliert seine Geschwindigkeit beim Steigen und gewinnt sie beim Fallen zurück, also dauert **der ganze Flug doppelt so lange wie der Aufstieg**.
+
+<BlockMath math="\begin{aligned}
+g_\text{M} &= \frac{10}{6} = 1{,}667\text{ m s}^{-2}\\
+t_\text{auf} &= \frac{u}{g_\text{M}} = \frac{5{,}477}{1{,}667} = 3{,}286\text{ s}\\
+t &= 2\,t_\text{auf} = 6{,}57\text{ s}
+\end{aligned}" />
+
+Das Flussdiagramm verfolgt den Wurf von der Erdgeschwindigkeit bis zur Flugzeit. Vergleiche die Steighöhe auf dem Mond mit dem Fall von <InlineMath math="1{,}5\text{ m}" /> auf der Erde.
 
 <Mermaid
   title={<>Gleiche Geschwindigkeit, schwächere Schwerkraft</>}
-  description={<>Die Geschwindigkeit legt der Fall auf der Erde fest. Auf dem Mond geht dieselbe Geschwindigkeit sechsmal langsamer verloren, der Ball steigt also sechsmal höher und bleibt sechsmal länger oben, als der Fall auf der Erde dauerte.</>}
+  description={<>Die Geschwindigkeit legt der Fall auf der Erde fest. Auf dem Mond geht dieselbe Geschwindigkeit sechsmal langsamer verloren, der Ball steigt also sechsmal höher und braucht bis zum höchsten Punkt sechsmal so lange, wie der Fall auf der Erde dauerte.</>}
   chart={`
     flowchart LR
       N0["Erde: v = √(2 × 10 × 1,5) = 5,48 m s⁻¹"] --> N1["Mond: g = 10 ÷ 6 = 1,67 m s⁻²"]
@@ -14,12 +45,27 @@ Ein Fall von <InlineMath math="1{,}5" /> m auf der Erde gibt <InlineMath math="v
   `}
 />
 
-Er braucht <InlineMath math="5{,}48 \div 1{,}67 = 3{,}3" /> s bis zum Stillstand oben und ebenso lange zurück, er kommt also nach <InlineMath math="6{,}6" /> s wieder, **hin und zurück**.
+Der Ball steigt <InlineMath math="9{,}0\text{ m}" />, sechsmal so hoch wie der Fall auf der Erde, und braucht dafür etwa <InlineMath math="3{,}3\text{ s}" />. **Der Rückweg dauert genauso lange**, also ist der Ball nach etwa <InlineMath math="6{,}6\text{ s}" /> wieder an der Hand.
 
-**Bis zum Boden**: Der Ball passiert die Hand mit <InlineMath math="5{,}48" /> m/s abwärts und fällt dann <InlineMath math="1{,}8" /> m weiter: <InlineMath math="v^2 = 30 + 2 \times 1{,}67 \times 1{,}8 = 36" />, also <InlineMath math="v = 6{,}0" /> m/s, **nur wenig schneller** in der schwachen Schwerkraft.
+## Fall an der Hand vorbei
 
-# Warum die anderen Antworten falsch sind
+Der Ball passiert die Hand nach unten mit <InlineMath math="5{,}477\text{ m s}^{-1}" />, seiner Abwurfgeschwindigkeit. Danach **wird er weiter schneller**, noch <InlineMath math="1{,}8\text{ m}" /> lang im Feld des Mondes.
 
-- <InlineMath math="1{,}1\text{ s}" /> und <InlineMath math="8{,}1\text{ m s}^{-1}" /> nehmen die Schwerkraft der **Erde**, nicht des Mondes.
-- <InlineMath math="3{,}3\text{ s}" /> ist nur die Zeit bis **nach oben**, nicht zurück in die Hand.
-- <InlineMath math="5{,}5\text{ m s}^{-1}" /> hört an der Hand auf und vergisst die weiteren <InlineMath math="1{,}8" /> m **Fall** bis zum Boden.
+<BlockMath math="\begin{aligned}
+v^2 &= u^2 + 2g_\text{M}s\\
+&= 30 + 2(1{,}667)(1{,}8)\\
+&= 30 + 6{,}0 = 36\\
+v &= 6{,}0\text{ m s}^{-1}
+\end{aligned}" />
+
+Die zusätzlichen <InlineMath math="1{,}8\text{ m}" /> bringen nur wenig Geschwindigkeit, weil **die Anziehung des Mondes schwach ist**.
+
+## Antworten mit falscher Schwerkraft oder zu frühem Halt
+
+- <InlineMath math="1{,}1\text{ s}" /> mit <InlineMath math="8{,}1\text{ m s}^{-1}" /> nimmt die **Schwerkraft der Erde** für eine Bewegung auf dem Mond.
+- <InlineMath math="3{,}3\text{ s}" /> mit <InlineMath math="6{,}0\text{ m s}^{-1}" /> ist nur die Zeit **bis zum höchsten Punkt**, nicht zurück zur Hand.
+- <InlineMath math="6{,}6\text{ s}" /> mit <InlineMath math="5{,}5\text{ m s}^{-1}" /> hört an der Hand auf und vergisst den **zusätzlichen Fall von <InlineMath math="1{,}8\text{ m}" />** bis zum Boden.
+
+# Antwort
+
+Der Ball ist **etwa <InlineMath math="6{,}6\text{ s}" /> nach dem Wurf** wieder an der Hand, und er erreicht den Boden mit **<InlineMath math="6{,}0\text{ m s}^{-1}" />**.
