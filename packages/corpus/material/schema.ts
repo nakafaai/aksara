@@ -74,7 +74,7 @@ export const LessonMaterialSourceSchema = Schema.Struct({
   domain: MaterialDomainSchema,
   key: MaterialKeySchema,
   kind: Schema.Literal("lesson"),
-  retired: Schema.optionalKey(Schema.Array(RetiredSectionSchema)),
+  retired: RetiredSectionSchema.pipe(Schema.Array, Schema.optionalKey),
   routeSlugs: localizedSourceMapSchema(PublicRouteSegmentSchema),
   sections: Schema.Array(LessonMaterialSectionSchema),
   slug: MaterialSlugSchema,

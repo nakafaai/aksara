@@ -1,6 +1,6 @@
 import { NodeServices } from "@effect/platform-node";
 import { describe, expect, it } from "@effect/vitest";
-import { Effect, FileSystem, Path } from "effect";
+import { Array as Arr, Effect, FileSystem, Path } from "effect";
 import {
   inDirectory,
   makeRepository,
@@ -37,7 +37,10 @@ function lessonText(input: {
   readonly route?: string;
   readonly sections: readonly string[];
 }) {
-  const sections = input.sections.map((slug) => `"${slug}"`).join(", ");
+  const sections = Arr.join(
+    Arr.map(input.sections, (slug) => `"${slug}"`),
+    ", "
+  );
   return `import type { LessonModule } from "#corpus/material/schema";
 
 const lesson: LessonModule = {
@@ -117,14 +120,17 @@ describe("changedModules", () => {
   it("keeps the deleted and edited lesson and section modules of a listing", () => {
     expect(
       changedModules(
-        [
-          `D\t${LESSON}/mirror/section.ts`,
-          `M\t${LESSON}/source.ts`,
-          `A\t${LESSON}/reflection/section.ts`,
-          `D\t${LESSON}/mirror/en.mdx`,
-          "M\tpackages/corpus/material/registry.ts",
-          "",
-        ].join("\n")
+        Arr.join(
+          [
+            `D\t${LESSON}/mirror/section.ts`,
+            `M\t${LESSON}/source.ts`,
+            `A\t${LESSON}/reflection/section.ts`,
+            `D\t${LESSON}/mirror/en.mdx`,
+            "M\tpackages/corpus/material/registry.ts",
+            "",
+          ],
+          "\n"
+        )
       )
     ).toEqual([
       {

@@ -138,6 +138,7 @@ layer(NodeServices.layer)("lesson folder discovery", (it) => {
         const section = CorpusSourcePathSchema.make(
           `${REAL_LESSON}/${REAL_SECTION}`
         );
+        /** Reads one module of the real checkout as its text. */
         const read = (folder: string, file: string) =>
           fileSystem.readFileString(path.join(CHECKOUT_ROOT, folder, file));
 

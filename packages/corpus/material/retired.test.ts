@@ -41,28 +41,24 @@ layer(NodeServices.layer)("retired material sections", (it) => {
           source.key
         );
         const [section] = source.sections;
-        const paths = (locale: "de" | "en" | "id") =>
-          retiredPaths(
-            source,
-            descriptor,
-            section,
-            AppLocaleSchema.make(locale)
-          );
+        expect(section).toBeDefined();
+        if (!section) {
+          return;
+        }
+        const [en, id] = [
+          AppLocaleSchema.make("en"),
+          AppLocaleSchema.make("id"),
+        ];
 
-        expect(yield* paths("en")).toEqual([
+        expect(yield* retiredPaths(source, descriptor, section, en)).toEqual([
           "subjects/mathematics/function-composition-inverse-function/early-concept",
           "subjects/mathematics/function-composition-inverse-function/old-concept",
         ]);
-        expect(yield* paths("id")).toEqual([
+        expect(yield* retiredPaths(source, descriptor, section, id)).toEqual([
           "materi/matematika/fungsi-komposisi-dan-fungsi-invers/konsep-lama",
         ]);
         expect(
-          yield* retiredPaths(
-            lessonMaterialSource(),
-            descriptor,
-            section,
-            AppLocaleSchema.make("en")
-          )
+          yield* retiredPaths(lessonMaterialSource(), descriptor, section, en)
         ).toEqual([]);
       })
   );

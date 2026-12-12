@@ -199,7 +199,9 @@ describe("local preview manifest", () => {
           previewArtifact(
             {
               ...testMaterialProjection,
-              formerPaths: ["subjects/test/material/old"],
+              formerPaths: [
+                PublicPathSchema.make("subjects/test/material/old"),
+              ],
             },
             "e"
           ),

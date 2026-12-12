@@ -105,7 +105,9 @@ function answers(
 function lostRoutes(input: {
   readonly file: string;
   readonly lesson: Option.Option<LessonMaterialSource>;
-  readonly routeSlugs: Readonly<Partial<Record<AppLocaleCode, string>>>;
+  readonly routeSlugs: Readonly<
+    Partial<Record<AppLocaleCode, string | undefined>>
+  >;
   readonly slug: string;
 }) {
   return Arr.flatMap(APP_LOCALE_CODES, (locale) => {
@@ -125,7 +127,7 @@ function lostRoutes(input: {
 /** The routes of the lesson's own path that changed, each as a finding: they move every section. */
 function movedTopic(
   file: string,
-  before: Readonly<Partial<Record<AppLocaleCode, string>>>,
+  before: Readonly<Partial<Record<AppLocaleCode, string | undefined>>>,
   lesson: Option.Option<LessonMaterialSource>
 ) {
   if (Option.isNone(lesson)) {
