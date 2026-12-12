@@ -9,7 +9,9 @@ export const metadata = {
 
 ## Insurans Memindahkan Risiko Kerugian kepada Syarikat Insurans
 
-**Risiko** ialah kemungkinan berlakunya kerugian, seperti kemalangan, kebakaran atau kematian. **Insurans** memindahkan risiko itu kepada syarikat insurans. Pemegang polisi membayar **premium** secara berkala, dan syarikat insurans membayar **pampasan** apabila kerugian yang dilindungi berlaku. Jumlah perlindungan dalam polisi dipanggil **nilai muka** atau jumlah diinsuranskan. Dalam model di sini, kamu mengira premium daripada jadual kadar, melihat kesan deduktibel dan mengira pampasan dengan peruntukan koinsurans.
+**Risiko** ialah kemungkinan berlakunya kerugian, seperti kemalangan, kebakaran atau kematian. **Insurans** memindahkan risiko itu kepada syarikat insurans.
+
+Pemegang polisi membayar **premium** secara berkala, dan syarikat insurans membayar **pampasan** apabila kerugian yang dilindungi berlaku. Jumlah perlindungan dalam polisi dipanggil **nilai muka** atau jumlah diinsuranskan. Dalam model di sini, kamu mengira premium daripada jadual kadar, melihat kesan deduktibel dan mengira pampasan dengan peruntukan koinsurans.
 
 ## Jenis Insurans
 
@@ -48,6 +50,8 @@ Premium insurans hayat bergantung pada umur, jantina, kesihatan dan nilai muka. 
   chartConfig={{ value: { label: "Premium", colors: { light: ["var(--chart-2)"], dark: ["var(--chart-2)"] } } }}
 />
 
+Perhatikan bahawa kadar meningkat perlahan dalam usia dua puluhan dan tiga puluhan, lalu melonjak jauh lebih curam selepas umur <InlineMath math="40" /> tahun apabila risiko kesihatan bertambah.
+
 ### Rumus Premium Tahunan
 
 Premium tahunan dikira dengan **rumus**:
@@ -60,33 +64,35 @@ Model ini melukis premium tahunan bagi nilai muka hingga <InlineMath math="\text
   title={<>Premium Tahunan Mengikut Nilai Muka</>}
   description={
     <>
-      Premium dalam ratus ringgit terhadap nilai muka dalam puluh ribu ringgit,
-      bagi kadar premium <InlineMath math="r" /> per{" "}
+      Premium tahunan dalam ringgit terhadap nilai muka dalam ringgit, bagi
+      kadar premium <InlineMath math="r" /> per{" "}
       <InlineMath math="\text{RM}\,1{,}000" />.
     </>
   }
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 30 }, y: { min: 0, max: 26 } },
+    frame: { kind: "cartesian", x: { min: 0, max: 300000 }, y: { min: 0, max: 2600 } },
     view: { kind: "fit", padding: 0.06 },
     parameters: [
       { name: "r", min: 1.8, max: 8.4, value: 2.6, step: 0.1, label: "r" },
-      { name: "f", min: 1, max: 30, value: 15, step: 1, label: "f" },
+      { name: "f", min: 10000, max: 300000, value: 150000, step: 10000, label: "f" },
     ],
     objects: [
-      { id: "premium", kind: "function", appearance: "primary", formula: "r x/10", domain: { min: 0, max: 30 } },
-      { id: "now", kind: "marker", x: "f", y: "r f/10", appearance: "warning" },
+      { id: "premium", kind: "function", appearance: "primary", formula: "r x/1000", domain: { min: 0, max: 300000 } },
+      { id: "now", kind: "marker", x: "f", y: "r f/1000", appearance: "warning" },
     ],
     readouts: [
-      { key: "premium", formula: "10r f" },
+      { key: "premium", formula: "r f/1000" },
     ],
   }}
   labels={{
     r: <>Kadar premium <InlineMath math="r" /></>,
-    f: <>Nilai muka <InlineMath math="f" /> dalam puluh ribu ringgit</>,
+    f: <>Nilai muka <InlineMath math="f" /> dalam ringgit</>,
     premium: <>Premium tahunan dalam ringgit</>,
   }}
 />
+
+Oleh sebab garis itu melalui asalan, menggandakan nilai muka sentiasa menggandakan premium tahunan, manakala menaikkan kadar umur <InlineMath math="r" /> menjadikan seluruh garis lebih curam.
 
 ### Contoh Mengira Premium Insurans Hayat
 
@@ -94,7 +100,7 @@ Encik Hafiz berumur <InlineMath math="30" /> tahun dan mahu membeli polisi hayat
 
 <BlockMath math="\frac{150{,}000}{1{,}000} \times 2.60 = 150 \times 2.60 = 390" />
 
-Premium tahunannya <InlineMath math="\text{RM}\,390" />. Semak dengan model: pada <InlineMath math="r = 2.6" /> dan <InlineMath math="f = 15" />, bacaan ialah <InlineMath math="390" />. Jika dia membeli polisi yang sama pada umur <InlineMath math="45" /> tahun, premiumnya menjadi <InlineMath math="150 \times 6.00 = \text{RM}\,900" />.
+Premium tahunannya <InlineMath math="\text{RM}\,390" />. Semak dengan model: pada <InlineMath math="r = 2.6" /> dan <InlineMath math="f = 150{,}000" />, bacaan ialah <InlineMath math="390" />. Jika dia membeli polisi yang sama pada umur <InlineMath math="45" /> tahun, premiumnya menjadi <InlineMath math="150 \times 6.00 = \text{RM}\,900" />.
 
 ## Deduktibel
 
@@ -104,41 +110,43 @@ Dalam insurans am, **deduktibel** ialah jumlah kerugian yang ditanggung sendiri 
   title={<>Pampasan selepas Deduktibel</>}
   description={
     <>
-      Pampasan dalam ribu ringgit, <InlineMath math="\max(0, k - d)" />,
-      terhadap kerugian <InlineMath math="k" /> dalam ribu ringgit, bagi
-      deduktibel <InlineMath math="d" />.
+      Pampasan dalam ringgit, <InlineMath math="\max(0, k - d)" />, terhadap
+      kerugian <InlineMath math="k" /> dalam ringgit, bagi deduktibel{" "}
+      <InlineMath math="d" />.
     </>
   }
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 20 }, y: { min: 0, max: 20 } },
+    frame: { kind: "cartesian", x: { min: 0, max: 20000 }, y: { min: 0, max: 20000 } },
     view: { kind: "fit", padding: 0.06 },
     parameters: [
-      { name: "d", min: 0, max: 5, value: 1, step: 0.5, label: "d" },
-      { name: "k", min: 0, max: 20, value: 8, step: 0.5, label: "k" },
+      { name: "d", min: 0, max: 5000, value: 1000, step: 500, label: "d" },
+      { name: "k", min: 0, max: 20000, value: 8000, step: 500, label: "k" },
     ],
     objects: [
-      { id: "payout", kind: "function", appearance: "primary", formula: "max(0, x - d)", domain: { min: 0, max: 20 } },
+      { id: "payout", kind: "function", appearance: "primary", formula: "max(0, x - d)", domain: { min: 0, max: 20000 } },
       { id: "now", kind: "marker", x: "k", y: "max(0, k - d)", appearance: "warning" },
     ],
     readouts: [
-      { key: "payout", formula: "1000max(0, k - d)" },
+      { key: "payout", formula: "max(0, k - d)" },
     ],
   }}
   labels={{
-    d: <>Deduktibel <InlineMath math="d" /> dalam ribu ringgit</>,
-    k: <>Kerugian <InlineMath math="k" /> dalam ribu ringgit</>,
+    d: <>Deduktibel <InlineMath math="d" /> dalam ringgit</>,
+    k: <>Kerugian <InlineMath math="k" /> dalam ringgit</>,
     payout: <>Pampasan dalam ringgit</>,
   }}
 />
 
-Dengan deduktibel <InlineMath math="\text{RM}\,1{,}000" /> dan kerugian <InlineMath math="\text{RM}\,8{,}000" />, pampasan ialah <InlineMath math="8{,}000 - 1{,}000 = \text{RM}\,7{,}000" />. Semak dengan model: pada <InlineMath math="d = 1" /> dan <InlineMath math="k = 8" />, bacaan ialah <InlineMath math="7{,}000" />.
+Dengan deduktibel <InlineMath math="\text{RM}\,1{,}000" /> dan kerugian <InlineMath math="\text{RM}\,8{,}000" />, pampasan ialah <InlineMath math="8{,}000 - 1{,}000 = \text{RM}\,7{,}000" />. Semak dengan model: pada <InlineMath math="d = 1{,}000" /> dan <InlineMath math="k = 8{,}000" />, bacaan ialah <InlineMath math="7{,}000" />.
 
 ## Peruntukan Koinsurans dalam Insurans Harta
 
 Polisi harta biasanya mempunyai **peruntukan koinsurans**: pemilik mesti menginsuranskan sekurang-kurangnya peratus tertentu daripada nilai harta, contohnya <InlineMath math="80\%" />. Jika jumlah diinsuranskan kurang daripada jumlah yang dikehendaki, pampasan dikurangkan secara berkadar:
 
 <BlockMath math="\text{Pampasan} = \frac{\text{jumlah diinsuranskan}}{\text{jumlah insurans yang dikehendaki}} \times \text{kerugian} - \text{deduktibel}" />
+
+> Menginsuranskan di bawah sasaran koinsurans menjadikan kamu berkongsi setiap kerugian separa mengikut nisbah kekurangan itu, walaupun kerosakan jauh lebih kecil daripada jumlah diinsuranskan.
 
 ### Kesan Jumlah Diinsuranskan
 
@@ -148,32 +156,34 @@ Polisi harta biasanya mempunyai **peruntukan koinsurans**: pemilik mesti mengins
   title={<>Pampasan Mengikut Jumlah Diinsuranskan</>}
   description={
     <>
-      Pampasan dalam ribu ringgit terhadap jumlah diinsuranskan dalam puluh ribu
-      ringgit. Jumlah yang dikehendaki ialah <InlineMath math="80\%" /> daripada{" "}
+      Pampasan dalam ringgit terhadap jumlah diinsuranskan dalam ringgit. Jumlah
+      yang dikehendaki ialah <InlineMath math="80\%" /> daripada{" "}
       <InlineMath math="\text{RM}\,400{,}000" />, iaitu{" "}
       <InlineMath math="\text{RM}\,320{,}000" />.
     </>
   }
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 40 }, y: { min: 0, max: 62 } },
+    frame: { kind: "cartesian", x: { min: 0, max: 400000 }, y: { min: 0, max: 62000 } },
     view: { kind: "fit", padding: 0.06 },
     parameters: [
-      { name: "i", min: 4, max: 40, value: 24, step: 1, label: "i" },
+      { name: "i", min: 40000, max: 400000, value: 240000, step: 10000, label: "i" },
     ],
     objects: [
-      { id: "payout", kind: "function", appearance: "primary", formula: "60min(x/32, 1) - 1", domain: { min: 1, max: 40 } },
-      { id: "now", kind: "marker", x: "i", y: "60min(i/32, 1) - 1", appearance: "warning" },
+      { id: "payout", kind: "function", appearance: "primary", formula: "60000min(x/320000, 1) - 1000", domain: { min: 10000, max: 400000 } },
+      { id: "now", kind: "marker", x: "i", y: "60000min(i/320000, 1) - 1000", appearance: "warning" },
     ],
     readouts: [
-      { key: "payout", formula: "1000(60min(i/32, 1) - 1)" },
+      { key: "payout", formula: "60000min(i/320000, 1) - 1000" },
     ],
   }}
   labels={{
-    i: <>Jumlah diinsuranskan <InlineMath math="i" /> dalam puluh ribu ringgit</>,
+    i: <>Jumlah diinsuranskan <InlineMath math="i" /> dalam ringgit</>,
     payout: <>Pampasan dalam ringgit</>,
   }}
 />
+
+Lihat sudut tajam pada <InlineMath math="i = 320{,}000" />: di bawah jumlah itu pampasan jatuh secara linear, manakala di atasnya lengkung mendatar pada <InlineMath math="\text{RM}\,59{,}000" /> kerana hanya deduktibel ditolak.
 
 ### Contoh Pampasan dengan Koinsurans
 
@@ -185,7 +195,7 @@ Rumah Puan Lim bernilai <InlineMath math="\text{RM}\,400{,}000" /> dan diinsuran
 <BlockMath math="\text{Ditanggung sendiri} = 60{,}000 - 44{,}000 = 16{,}000" />
 </MathContainer>
 
-Semak dengan model: pada <InlineMath math="i = 24" />, bacaan ialah <InlineMath math="44{,}000" />. Jika Puan Lim menginsuranskan sekurang-kurangnya <InlineMath math="\text{RM}\,320{,}000" />, pampasan naik kepada <InlineMath math="60{,}000 - 1{,}000 = \text{RM}\,59{,}000" />. Carta ini membandingkan dua keadaan itu.
+Semak dengan model: pada <InlineMath math="i = 240{,}000" />, bacaan ialah <InlineMath math="44{,}000" />. Jika Puan Lim menginsuranskan sekurang-kurangnya <InlineMath math="\text{RM}\,320{,}000" />, pampasan naik kepada <InlineMath math="60{,}000 - 1{,}000 = \text{RM}\,59{,}000" />. Carta ini membandingkan dua keadaan itu.
 
 <BarChart
   title={<>Pembahagian Kerugian antara Syarikat dan Pemilik</>}
@@ -206,6 +216,8 @@ Semak dengan model: pada <InlineMath math="i = 24" />, bacaan ialah <InlineMath 
   ]}
   chartConfig={{ value: { label: "Jumlah", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
+
+Memenuhi syarat <InlineMath math="\text{RM}\,320{,}000" /> mengecilkan tanggungan pemilik daripada <InlineMath math="\text{RM}\,16{,}000" /> kepada deduktibel <InlineMath math="\text{RM}\,1{,}000" /> sahaja.
 
 ## Kesilapan Lazim tentang Insurans
 
@@ -236,7 +248,7 @@ Soalan ini bergerak dari premium ke pampasan. **Nyatakan jumlah yang ditanggung 
 
 <BlockMath math="\frac{200{,}000}{1{,}000} \times 4.40 = 200 \times 4.40 = 880" />
 
-Premium tahunan <InlineMath math="\text{RM}\,880" />. Semak dengan model: pada <InlineMath math="r = 4.4" /> dan <InlineMath math="f = 20" />, bacaan ialah <InlineMath math="880" />.
+Premium tahunan <InlineMath math="\text{RM}\,880" />. Semak dengan model: pada <InlineMath math="r = 4.4" /> dan <InlineMath math="f = 200{,}000" />, bacaan ialah <InlineMath math="880" />.
 
 **Penyelesaian 2**: Tolak deduktibel daripada kerugian:
 
@@ -253,4 +265,8 @@ Pampasan <InlineMath math="\text{RM}\,3{,}000" />, dan pemilik **menanggung send
 
 Pampasan <InlineMath math="\text{RM}\,28{,}000" />, dan pemilik menanggung <InlineMath math="40{,}000 - 28{,}000 = \text{RM}\,12{,}000" />.
 
-**Penyelesaian 4**: Jumlah minimum ialah **jumlah dikehendaki**, iaitu <InlineMath math="80\% \times 250{,}000 = \text{RM}\,200{,}000" />. Pada jumlah itu, pecahan koinsurans menjadi <InlineMath math="1" /> dan hanya deduktibel ditolak.
+**Penyelesaian 4**: Jumlah minimum ialah **jumlah dikehendaki**:
+
+<BlockMath math="80\% \times 250{,}000 = 200{,}000" />
+
+Pada jumlah <InlineMath math="\text{RM}\,200{,}000" />, pecahan koinsurans menjadi <InlineMath math="1" /> dan hanya deduktibel ditolak.

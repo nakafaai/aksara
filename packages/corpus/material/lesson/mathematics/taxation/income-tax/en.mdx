@@ -9,7 +9,9 @@ export const metadata = {
 
 ## Taxes Pay for Public Services
 
-A **tax** is a compulsory payment to the government that funds public services such as schools, hospitals and roads. **Income tax** is charged on **chargeable income**, the annual income left after exemptions and reliefs are subtracted. Income tax is **progressive**: each slice of income is charged at a higher rate than the slice before it. In the models here, you work out the tax for any income, see how the tax splits across bands and compare average tax rates.
+A **tax** is a compulsory payment to the government that funds public services such as schools, hospitals and roads. **Income tax** is charged on **chargeable income**, the annual income left after exemptions and reliefs are subtracted.
+
+Income tax is **progressive**: each slice of income is charged at a higher rate than the slice before it. In the models here, you work out the tax for any income, see how the tax splits across bands and compare average tax rates.
 
 ## Types of Tax
 
@@ -50,7 +52,11 @@ Reliefs include individual relief, contributions to a savings fund and certain s
   chartConfig={{ value: { label: "Amount", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-Mrs Aini's chargeable income is <InlineMath math="72{,}000 - 9{,}000 - 4{,}000 - 3{,}000 = \text{RM}\,56{,}000" />.
+Mrs Aini's chargeable income is found by subtracting all three reliefs from her annual income:
+
+<BlockMath math="72{,}000 - 9{,}000 - 4{,}000 - 3{,}000 = 56{,}000" />
+
+That leaves <InlineMath math="\text{RM}\,56{,}000" /> subject to income tax.
 
 ## Progressive Income Tax
 
@@ -67,36 +73,40 @@ These notes use **the example progressive rate table** below for practice. The a
 
 A higher rate applies only to the part of income inside that band, not to the whole income. Move the chargeable income in this model to see the tax and the average tax rate.
 
+> Moving into a higher tax bracket never cuts your take-home pay, because the higher percentage applies solely to the extra ringgit above that bracket's floor.
+
 <MathVisual
   title={<>Income Tax by Chargeable Income</>}
   description={
     <>
-      Tax in hundreds of ringgit against chargeable income in thousands of
-      ringgit, from the example table. The curve gets steeper at each band.
+      Income tax in ringgit against chargeable income in ringgit, from the
+      example table. The curve gets steeper at each band.
     </>
   }
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 100 }, y: { min: 0, max: 95 } },
+    frame: { kind: "cartesian", x: { min: 0, max: 100000 }, y: { min: 0, max: 9500 } },
     view: { kind: "fit", padding: 0.04 },
     parameters: [
-      { name: "p", min: 1, max: 100, value: 56, step: 1, label: "p" },
+      { name: "p", min: 1000, max: 100000, value: 56000, step: 1000, label: "p" },
     ],
     objects: [
-      { id: "tax", kind: "function", appearance: "primary", formula: "10(0.01min(max(x - 5, 0), 15) + 0.03min(max(x - 20, 0), 15) + 0.06min(max(x - 35, 0), 15) + 0.11min(max(x - 50, 0), 20) + 0.19max(x - 70, 0))", domain: { min: 0, max: 100 } },
-      { id: "now", kind: "marker", x: "p", y: "10(0.01min(max(p - 5, 0), 15) + 0.03min(max(p - 20, 0), 15) + 0.06min(max(p - 35, 0), 15) + 0.11min(max(p - 50, 0), 20) + 0.19max(p - 70, 0))", appearance: "warning" },
+      { id: "tax", kind: "function", appearance: "primary", formula: "0.01min(max(x - 5000, 0), 15000) + 0.03min(max(x - 20000, 0), 15000) + 0.06min(max(x - 35000, 0), 15000) + 0.11min(max(x - 50000, 0), 20000) + 0.19max(x - 70000, 0)", domain: { min: 0, max: 100000 } },
+      { id: "now", kind: "marker", x: "p", y: "0.01min(max(p - 5000, 0), 15000) + 0.03min(max(p - 20000, 0), 15000) + 0.06min(max(p - 35000, 0), 15000) + 0.11min(max(p - 50000, 0), 20000) + 0.19max(p - 70000, 0)", appearance: "warning" },
     ],
     readouts: [
-      { key: "tax", formula: "1000(0.01min(max(p - 5, 0), 15) + 0.03min(max(p - 20, 0), 15) + 0.06min(max(p - 35, 0), 15) + 0.11min(max(p - 50, 0), 20) + 0.19max(p - 70, 0))" },
-      { key: "average", formula: "100(0.01min(max(p - 5, 0), 15) + 0.03min(max(p - 20, 0), 15) + 0.06min(max(p - 35, 0), 15) + 0.11min(max(p - 50, 0), 20) + 0.19max(p - 70, 0))/p" },
+      { key: "tax", formula: "0.01min(max(p - 5000, 0), 15000) + 0.03min(max(p - 20000, 0), 15000) + 0.06min(max(p - 35000, 0), 15000) + 0.11min(max(p - 50000, 0), 20000) + 0.19max(p - 70000, 0)" },
+      { key: "average", formula: "100(0.01min(max(p - 5000, 0), 15000) + 0.03min(max(p - 20000, 0), 15000) + 0.06min(max(p - 35000, 0), 15000) + 0.11min(max(p - 50000, 0), 20000) + 0.19max(p - 70000, 0))/p" },
     ],
   }}
   labels={{
-    p: <>Chargeable income <InlineMath math="p" /> in thousands of ringgit</>,
+    p: <>Chargeable income <InlineMath math="p" /> in ringgit</>,
     tax: <>Tax in ringgit</>,
     average: <>Average tax rate in percent</>,
   }}
 />
+
+Look closely at the bends at <InlineMath math="\text{RM}\,20{,}000" />, <InlineMath math="\text{RM}\,35{,}000" />, <InlineMath math="\text{RM}\,50{,}000" /> and <InlineMath math="\text{RM}\,70{,}000" />: the curve stays continuous without any sudden jump, and only its slope steepens at each threshold.
 
 ### Example Working Out Income Tax
 
@@ -111,7 +121,11 @@ Work out **the income tax** on Mrs Aini's chargeable income of <InlineMath math=
 <BlockMath math="\text{Total tax} = 0 + 150 + 450 + 900 + 660 = 2{,}160" />
 </MathContainer>
 
-Check that the slices add up to <InlineMath math="5{,}000 + 15{,}000 \times 3 + 6{,}000 = 56{,}000" />. Check with the model: at <InlineMath math="p = 56" />, the tax reads <InlineMath math="2{,}160" />. This chart shows the tax from each band.
+Check that the slices cover the entire chargeable income:
+
+<BlockMath math="5{,}000 + 15{,}000 \times 3 + 6{,}000 = 56{,}000" />
+
+Check with the model: at <InlineMath math="p = 56{,}000" />, the tax reads <InlineMath math="2{,}160" />. This chart shows the tax from each band.
 
 <BarChart
   title={<>Tax from Each Band for <InlineMath math="\text{RM}\,56{,}000" /></>}
@@ -132,6 +146,8 @@ Check that the slices add up to <InlineMath math="5{,}000 + 15{,}000 \times 3 + 
   chartConfig={{ value: { label: "Tax", colors: { light: ["var(--chart-2)"], dark: ["var(--chart-2)"] } } }}
 />
 
+Even though her top rate is <InlineMath math="11\%" />, the <InlineMath math="6\%" /> band contributes the tallest bar (<InlineMath math="\text{RM}\,900" />) because it taxes a full <InlineMath math="\text{RM}\,15{,}000" /> slice instead of just <InlineMath math="\text{RM}\,6{,}000" />.
+
 ### The Average Tax Rate
 
 **The average tax rate** is total tax divided by chargeable income. For Mrs Aini:
@@ -144,30 +160,32 @@ This average rate is far lower than her highest band rate, <InlineMath math="11\
   title={<>Average Tax Rate by Income</>}
   description={
     <>
-      Average tax rate in percent against chargeable income in tens of
-      thousands of ringgit, from the example table.
+      Average tax rate in percent against chargeable income in ringgit, from the
+      example table.
     </>
   }
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 10 }, y: { min: 0, max: 10 } },
+    frame: { kind: "cartesian", x: { min: 0, max: 100000 }, y: { min: 0, max: 10 } },
     view: { kind: "fit", padding: 0.06 },
     parameters: [
-      { name: "q", min: 0.5, max: 10, value: 5.6, step: 0.1, label: "q" },
+      { name: "q", min: 5000, max: 100000, value: 56000, step: 1000, label: "q" },
     ],
     objects: [
-      { id: "average", kind: "function", appearance: "primary", formula: "100(0.01min(max(10x - 5, 0), 15) + 0.03min(max(10x - 20, 0), 15) + 0.06min(max(10x - 35, 0), 15) + 0.11min(max(10x - 50, 0), 20) + 0.19max(10x - 70, 0))/(10x)", domain: { min: 0.5, max: 10 } },
-      { id: "now", kind: "marker", x: "q", y: "100(0.01min(max(10q - 5, 0), 15) + 0.03min(max(10q - 20, 0), 15) + 0.06min(max(10q - 35, 0), 15) + 0.11min(max(10q - 50, 0), 20) + 0.19max(10q - 70, 0))/(10q)", appearance: "warning" },
+      { id: "average", kind: "function", appearance: "primary", formula: "100(0.01min(max(x - 5000, 0), 15000) + 0.03min(max(x - 20000, 0), 15000) + 0.06min(max(x - 35000, 0), 15000) + 0.11min(max(x - 50000, 0), 20000) + 0.19max(x - 70000, 0))/x", domain: { min: 5000, max: 100000 } },
+      { id: "now", kind: "marker", x: "q", y: "100(0.01min(max(q - 5000, 0), 15000) + 0.03min(max(q - 20000, 0), 15000) + 0.06min(max(q - 35000, 0), 15000) + 0.11min(max(q - 50000, 0), 20000) + 0.19max(q - 70000, 0))/q", appearance: "warning" },
     ],
     readouts: [
-      { key: "average", formula: "100(0.01min(max(10q - 5, 0), 15) + 0.03min(max(10q - 20, 0), 15) + 0.06min(max(10q - 35, 0), 15) + 0.11min(max(10q - 50, 0), 20) + 0.19max(10q - 70, 0))/(10q)" },
+      { key: "average", formula: "100(0.01min(max(q - 5000, 0), 15000) + 0.03min(max(q - 20000, 0), 15000) + 0.06min(max(q - 35000, 0), 15000) + 0.11min(max(q - 50000, 0), 20000) + 0.19max(q - 70000, 0))/q" },
     ],
   }}
   labels={{
-    q: <>Chargeable income <InlineMath math="q" /> in tens of thousands of ringgit</>,
+    q: <>Chargeable income <InlineMath math="q" /> in ringgit</>,
     average: <>Average tax rate in percent</>,
   }}
 />
+
+Notice that even at <InlineMath math="q = 100{,}000" />, the average tax rate reaches only <InlineMath math="9.4\%" />, less than half of the <InlineMath math="19\%" /> top bracket rate, because every earlier band stays taxed at its lower rate.
 
 ## Sales and Service Tax
 
@@ -179,34 +197,37 @@ This model compares the price with the amount paid after tax. Change the tax rat
   title={<>Amount Paid after Service Tax</>}
   description={
     <>
-      Amount paid in tens of ringgit, <InlineMath math="h\left(1 + \dfrac{r}{100}\right)" />, against the price in tens of ringgit. The reference line is the price without tax.
+      Amount paid in ringgit, <InlineMath math="h\left(1 + \dfrac{r}{100}\right)" />,
+      against the price in ringgit. The reference line is the price without tax.
     </>
   }
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 10 }, y: { min: 0, max: 11 } },
+    frame: { kind: "cartesian", x: { min: 0, max: 100 }, y: { min: 0, max: 110 } },
     view: { kind: "fit", padding: 0.06 },
     parameters: [
       { name: "r", min: 0, max: 10, value: 8, step: 1, label: "r" },
-      { name: "h", min: 1, max: 10, value: 8, step: 0.5, label: "h" },
+      { name: "h", min: 10, max: 100, value: 80, step: 5, label: "h" },
     ],
     objects: [
-      { id: "total", kind: "function", appearance: "primary", formula: "x(1 + r/100)", domain: { min: 0, max: 10 } },
-      { id: "price", kind: "function", appearance: "reference", formula: "x", domain: { min: 0, max: 10 } },
+      { id: "total", kind: "function", appearance: "primary", formula: "x(1 + r/100)", domain: { min: 0, max: 100 } },
+      { id: "price", kind: "function", appearance: "reference", formula: "x", domain: { min: 0, max: 100 } },
       { id: "now", kind: "marker", x: "h", y: "h(1 + r/100)", appearance: "warning" },
     ],
     readouts: [
-      { key: "total", formula: "10h(1 + r/100)" },
-      { key: "tax", formula: "10h r/100" },
+      { key: "total", formula: "h(1 + r/100)" },
+      { key: "tax", formula: "h r/100" },
     ],
   }}
   labels={{
     r: <>Tax rate <InlineMath math="r" /> in percent</>,
-    h: <>Price <InlineMath math="h" /> in tens of ringgit</>,
+    h: <>Price <InlineMath math="h" /> in ringgit</>,
     total: <>Amount paid in ringgit</>,
     tax: <>Tax in ringgit</>,
   }}
 />
+
+The vertical gap between the two lines equals the service tax itself, growing in exact proportion to the pre-tax price <InlineMath math="h" />.
 
 ## Common Mistakes about Taxation
 
@@ -243,16 +264,17 @@ The chargeable income is <InlineMath math="\text{RM}\,34{,}000" />.
 
 <BlockMath math="0 + 15{,}000 \times 1\% + 14{,}000 \times 3\% = 150 + 420 = 570" />
 
-Check with the model: at <InlineMath math="p = 34" />, it reads <InlineMath math="570" />.
+Check with the model: at <InlineMath math="p = 34{,}000" />, it reads <InlineMath math="570" />.
 
-**Solution 3**: The bands up to <InlineMath math="\text{RM}\,70{,}000" /> give <InlineMath math="150 + 450 + 900 + 2{,}200 = 3{,}700" />, plus the slice in the <InlineMath math="19\%" /> band:
+**Solution 3**: Sum the bands up to <InlineMath math="\text{RM}\,70{,}000" />, then add the slice in the <InlineMath math="19\%" /> band:
 
 <MathContainer>
+<BlockMath math="150 + 450 + 900 + 2{,}200 = 3{,}700" />
 <BlockMath math="3{,}700 + 10{,}000 \times 19\% = 3{,}700 + 1{,}900 = 5{,}600" />
 <BlockMath math="\frac{5{,}600}{80{,}000} \times 100\% = 7\%" />
 </MathContainer>
 
-Check with the model: at <InlineMath math="p = 80" />, the tax reads <InlineMath math="5{,}600" /> and the average rate <InlineMath math="7" />.
+Check with the model: at <InlineMath math="p = 80{,}000" />, the tax reads <InlineMath math="5{,}600" /> and the average rate <InlineMath math="7" />.
 
 **Solution 4**: Divide by <InlineMath math="1.08" />:
 

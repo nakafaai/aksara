@@ -9,7 +9,9 @@ export const metadata = {
 
 ## Mathematisches Modellieren macht aus einem Problem eine Gleichung
 
-**Mathematisches Modellieren** heißt, Mathematik zu nutzen, um Probleme wie Taxitarife, Gartenplanung oder Bakterienwachstum darzustellen und zu lösen. Ein Modell ist eine Gleichung oder Funktion, die die Variablen des Problems verbindet. Der Vorgang wiederholt sich: Nachdem ein Modell an Daten geprüft wurde, wird es **verbessert**, wenn seine Vorhersagen nicht genau genug sind. Übliche Formen sind **linear** bei konstanter Änderungsrate, **quadratisch** bei Optimierungsaufgaben und **exponentiell** bei Wachstum mit konstantem Prozentsatz. In den Modellen hier passt du eine Gerade an Taxitarife an, findest die größte Fläche eines Gartens und stimmst ein exponentielles Modell auf Bakteriendaten ab.
+**Mathematisches Modellieren** heißt, Mathematik zu nutzen, um Probleme wie Taxitarife, Gartenplanung oder Bakterienwachstum darzustellen und zu lösen. Ein Modell ist eine Gleichung oder Funktion, die die Variablen des Problems verbindet, und es wird **verbessert**, sobald ein Test an Daten zeigt, dass die Vorhersagen nicht genau genug sind.
+
+Übliche Formen sind **linear** bei konstanter Änderungsrate, **quadratisch** bei Optimierungsaufgaben und **exponentiell** bei Wachstum mit konstantem Prozentsatz. In den Modellen hier passt du eine Gerade an Taxitarife an, findest die größte Fläche eines Gartens und stimmst ein exponentielles Modell auf Bakteriendaten ab.
 
 ## Der Modellierungskreislauf
 
@@ -31,6 +33,8 @@ Das Modellieren besteht aus sechs Schritten, die einen Kreislauf bilden.
 />
 
 Annahmen vereinfachen ein Problem. Wir können zum Beispiel annehmen, dass der Kraftstoffpreis gleich bleibt oder dass es keinen Stau gibt. Zu einfache Annahmen ergeben ein ungenaueres Modell, deshalb **muss jede Annahme genannt werden**.
+
+> Ein mathematisches Modell ist nicht fertig, sobald die Gleichung steht, sondern beweist seinen Wert erst, wenn Vorhersagen an Daten geprüft werden und klar ist, wo vereinfachende Annahmen nicht mehr tragen.
 
 ## Lineare Modelle
 
@@ -62,6 +66,8 @@ Ein lineares Modell <InlineMath math="y = mx + c" /> passt, wenn sich eine Varia
   ]}
 />
 
+Jede weiteren <InlineMath math="2\text{ km}" /> erhöhen den Fahrpreis um genau <InlineMath math="\text{RM}\,2{,}40" />, sodass alle fünf Fahrten exakt auf der Ausgleichsgeraden mit positivem Grundbetrag bei <InlineMath math="x = 0" /> liegen.
+
 ### Beispiel Ein lineares Modell aufstellen und nutzen
 
 Laut den Daten steigt der Fahrpreis um <InlineMath math="\text{RM}\,2{,}40" /> je <InlineMath math="2\text{ km}" />. Stelle **das Preismodell** auf und sage den Preis für eine Fahrt von <InlineMath math="15\text{ km}" /> voraus.
@@ -86,21 +92,20 @@ Eine Gärtnerin hat <InlineMath math="40\text{ m}" /> Zaun, um drei Seiten eines
   title={<>Gartenfläche nach Breite</>}
   description={
     <>
-      Fläche in Einheiten von <InlineMath math="10\text{ m}^2" />,{" "}
-      <InlineMath math="\dfrac{x(40 - 2x)}{10}" />, gegen die Breite{" "}
-      <InlineMath math="x" /> in Metern.
+      Fläche in Quadratmetern, <InlineMath math="x(40 - 2x)" />, gegen die
+      Breite <InlineMath math="x" /> in Metern.
     </>
   }
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 20 }, y: { min: 0, max: 21 } },
+    frame: { kind: "cartesian", x: { min: 0, max: 20 }, y: { min: 0, max: 210 } },
     view: { kind: "fit", padding: 0.06 },
     parameters: [
       { name: "w", min: 0, max: 20, value: 6, step: 0.5, label: "w" },
     ],
     objects: [
-      { id: "area", kind: "function", appearance: "primary", formula: "x(40 - 2x)/10", domain: { min: 0, max: 20 } },
-      { id: "now", kind: "marker", x: "w", y: "w(40 - 2w)/10", appearance: "warning" },
+      { id: "area", kind: "function", appearance: "primary", formula: "x(40 - 2x)", domain: { min: 0, max: 20 } },
+      { id: "now", kind: "marker", x: "w", y: "w(40 - 2w)", appearance: "warning" },
     ],
     readouts: [
       { key: "length", formula: "40 - 2w" },
@@ -113,6 +118,8 @@ Eine Gärtnerin hat <InlineMath math="40\text{ m}" /> Zaun, um drei Seiten eines
     area: <>Fläche in Quadratmetern</>,
   }}
 />
+
+Die symmetrische Parabel steigt sauber bis zu einem einzigen Scheitelpunkt bei <InlineMath math="w = 10\text{ m}" />, wo die beiden Seiten genau die Hälfte des Zauns nutzen und <InlineMath math="20\text{ m}" /> entlang der Mauer lassen.
 
 ### Beispiel Die größte Fläche
 
@@ -137,25 +144,25 @@ Ein exponentielles Modell <InlineMath math="y = ab^t" /> passt, wenn eine Größ
   title={<>Ein exponentielles Modell für Bakterienzahlen</>}
   description={
     <>
-      Anzahl der Bakterien in Hundert gegen die Zeit in Stunden. Die Punkte
-      sind Daten, die Kurve ist das Modell <InlineMath math="2b^t" />.
+      Anzahl der Bakterien gegen die Zeit in Stunden. Die Punkte sind Daten, die
+      Kurve ist das Modell <InlineMath math="200b^t" />.
     </>
   }
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 6.5 }, y: { min: 0, max: 10.5 } },
+    frame: { kind: "cartesian", x: { min: 0, max: 6.5 }, y: { min: 0, max: 1050 } },
     view: { kind: "fit", padding: 0.06 },
     parameters: [
       { name: "b", min: 1.1, max: 1.5, value: 1.2, step: 0.01, label: "b" },
     ],
     objects: [
-      { id: "model", kind: "function", appearance: "primary", formula: "2b^x", domain: { min: 0, max: 6.5 } },
-      { id: "d0", kind: "point", appearance: "answer", at: { x: 0, y: 2 } },
-      { id: "d1", kind: "point", appearance: "answer", at: { x: 1, y: 2.6 } },
-      { id: "d2", kind: "point", appearance: "answer", at: { x: 2, y: 3.38 } },
-      { id: "d3", kind: "point", appearance: "answer", at: { x: 3, y: 4.39 } },
-      { id: "d4", kind: "point", appearance: "answer", at: { x: 4, y: 5.71 } },
-      { id: "d5", kind: "point", appearance: "answer", at: { x: 5, y: 7.43 } },
+      { id: "model", kind: "function", appearance: "primary", formula: "200b^x", domain: { min: 0, max: 6.5 } },
+      { id: "d0", kind: "point", appearance: "answer", at: { x: 0, y: 200 } },
+      { id: "d1", kind: "point", appearance: "answer", at: { x: 1, y: 260 } },
+      { id: "d2", kind: "point", appearance: "answer", at: { x: 2, y: 338 } },
+      { id: "d3", kind: "point", appearance: "answer", at: { x: 3, y: 439 } },
+      { id: "d4", kind: "point", appearance: "answer", at: { x: 4, y: 571 } },
+      { id: "d5", kind: "point", appearance: "answer", at: { x: 5, y: 743 } },
     ],
     readouts: [
       { key: "prediction", formula: "200b^6" },
@@ -167,11 +174,16 @@ Ein exponentielles Modell <InlineMath math="y = ab^t" /> passt, wenn eine Größ
   }}
 />
 
+Beobachte, wie empfindlich die Kurve nach der dritten Stunde auf <InlineMath math="b" /> reagiert: Schon der Schritt von <InlineMath math="1{,}2" /> auf <InlineMath math="1{,}3" /> legt sie exakt durch jeden Messpunkt.
+
 ### Beispiel Ein exponentielles Modell prüfen
 
-Die Anfangszahl ist <InlineMath math="200" />, und das Verhältnis zweier aufeinanderfolgender Zählungen beträgt <InlineMath math="\dfrac{260}{200} = 1{,}3" />. Stelle **das Modell** auf und vergleiche seine Vorhersagen mit den Daten.
+Die Anfangszahl ist <InlineMath math="200" />, und das Verhältnis der ersten beiden Zählungen liefert den Wachstumsfaktor. Stelle **das Modell** auf und vergleiche seine Vorhersagen mit den Daten.
 
+<MathContainer>
+<BlockMath math="b = \frac{260}{200} = 1{,}3" />
 <BlockMath math="N = 200(1{,}3)^t, \qquad N(5) = 200(1{,}3)^5 = 742{,}6" />
+</MathContainer>
 
 Die tatsächliche Zählung nach fünf Stunden beträgt <InlineMath math="743" />, also reicht das Modell aus. Prüfe mit dem Modell: Bei <InlineMath math="b = 1{,}3" /> läuft die Kurve durch alle Punkte, und die Vorhersage für die sechste Stunde ist <InlineMath math="965" />. Dieses Diagramm vergleicht die Vorhersagen des Modells mit den tatsächlichen Zählungen.
 
@@ -194,6 +206,8 @@ Die tatsächliche Zählung nach fünf Stunden beträgt <InlineMath math="743" />
   ]}
   chartConfig={{ value: { label: "Anzahl", colors: { light: ["var(--chart-2)"], dark: ["var(--chart-2)"] } } }}
 />
+
+Jedes Balkenpaar ist kaum unterscheidbar und weicht über fünf Stunden um weniger als ein halbes Bakterium ab, was die enge Passung im beobachteten Zeitraum bestätigt.
 
 ### Annahmen des Bakterienmodells
 
@@ -236,9 +250,12 @@ Diese Aufgaben führen von linearen zu exponentiellen Modellen. **Nenne für jed
 
 Die größte Fläche ist <InlineMath math="225\text{ cm}^2" /> bei <InlineMath math="x = 15\text{ cm}" />, also ein Quadrat. **Annahme**: Der Draht überlappt an den Ecken nicht.
 
-**Lösung 3**: Die Differenzen sind <InlineMath math="500" /> und <InlineMath math="525" />, nicht konstant, die Verhältnisse aber <InlineMath math="\dfrac{10{.}500}{10{.}000} = 1{,}05" /> und <InlineMath math="\dfrac{11{.}025}{10{.}500} = 1{,}05" />, konstant. Also passt ein exponentielles Modell besser:
+**Lösung 3**: Die Differenzen sind <InlineMath math="500" /> und <InlineMath math="525" />, nicht konstant, doch die aufeinanderfolgenden Verhältnisse stimmen überein, also passt ein exponentielles Modell besser:
 
+<MathContainer>
+<BlockMath math="\frac{10{.}500}{10{.}000} = 1{,}05, \qquad \frac{11{.}025}{10{.}500} = 1{,}05" />
 <BlockMath math="P = 10{.}000(1{,}05)^t" />
+</MathContainer>
 
 **Annahme**: Die Wachstumsrate bleibt bei <InlineMath math="5\%" /> pro Jahr.
 

@@ -9,7 +9,9 @@ export const metadata = {
 
 ## Mathematical Modelling Turns a Problem into an Equation
 
-**Mathematical modelling** is the process of using mathematics to represent and solve problems such as taxi fares, garden design and bacterial growth. A model is an equation or function that links the variables in the problem. The process repeats: after a model is tested against data, it's **refined** if its predictions aren't accurate enough. Common forms are **linear** for a constant rate of change, **quadratic** for optimisation problems and **exponential** for growth at a constant percentage. In the models here, you fit a line to taxi fare data, find the largest area for a garden and tune an exponential model to bacteria data.
+**Mathematical modelling** is the process of using mathematics to represent and solve problems such as taxi fares, garden design and bacterial growth. A model is an equation or function that links the variables in the problem, and it's **refined** whenever testing against data shows its predictions aren't accurate enough.
+
+Common forms are **linear** for a constant rate of change, **quadratic** for optimisation problems and **exponential** for growth at a constant percentage. In the models here, you fit a line to taxi fare data, find the largest area for a garden and tune an exponential model to bacteria data.
 
 ## The Modelling Process
 
@@ -31,6 +33,8 @@ The modelling process has six steps that form a cycle.
 />
 
 Assumptions simplify a problem. For example, we might assume the fuel price stays fixed or that there's no traffic congestion. Assumptions that are too simple give a less accurate model, so **every assumption must be stated**.
+
+> A mathematical model is never finished when the equation is written, because its real value comes from checking predictions against data and noticing where simplifying assumptions break down.
 
 ## Linear Models
 
@@ -62,6 +66,8 @@ A linear model <InlineMath math="y = mx + c" /> fits when a variable changes at 
   ]}
 />
 
+Every extra <InlineMath math="2\text{ km}" /> adds exactly <InlineMath math="\text{RM}\,2.40" />, so all five observed trips sit straight along the regression line with a positive starting intercept at <InlineMath math="x = 0" />.
+
 ### Example Building and Using a Linear Model
 
 From the data, the fare rises by <InlineMath math="\text{RM}\,2.40" /> for every <InlineMath math="2\text{ km}" />. Build **the fare model** and predict the fare for a <InlineMath math="15\text{ km}" /> trip.
@@ -86,21 +92,20 @@ A gardener has <InlineMath math="40\text{ m}" /> of fencing to fence three sides
   title={<>Garden Area by Width</>}
   description={
     <>
-      Area in units of <InlineMath math="10\text{ m}^2" />,{" "}
-      <InlineMath math="\dfrac{x(40 - 2x)}{10}" />, against width{" "}
+      Area in square metres, <InlineMath math="x(40 - 2x)" />, against width{" "}
       <InlineMath math="x" /> in metres.
     </>
   }
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 20 }, y: { min: 0, max: 21 } },
+    frame: { kind: "cartesian", x: { min: 0, max: 20 }, y: { min: 0, max: 210 } },
     view: { kind: "fit", padding: 0.06 },
     parameters: [
       { name: "w", min: 0, max: 20, value: 6, step: 0.5, label: "w" },
     ],
     objects: [
-      { id: "area", kind: "function", appearance: "primary", formula: "x(40 - 2x)/10", domain: { min: 0, max: 20 } },
-      { id: "now", kind: "marker", x: "w", y: "w(40 - 2w)/10", appearance: "warning" },
+      { id: "area", kind: "function", appearance: "primary", formula: "x(40 - 2x)", domain: { min: 0, max: 20 } },
+      { id: "now", kind: "marker", x: "w", y: "w(40 - 2w)", appearance: "warning" },
     ],
     readouts: [
       { key: "length", formula: "40 - 2w" },
@@ -113,6 +118,8 @@ A gardener has <InlineMath math="40\text{ m}" /> of fencing to fence three sides
     area: <>Area in square metres</>,
   }}
 />
+
+The symmetric parabola rises cleanly to a single peak at <InlineMath math="w = 10\text{ m}" />, where the two side widths split half the fence and leave <InlineMath math="20\text{ m}" /> along the wall.
 
 ### Example The Largest Area
 
@@ -137,25 +144,25 @@ An exponential model <InlineMath math="y = ab^t" /> fits when a quantity grows b
   title={<>An Exponential Model for Bacteria Counts</>}
   description={
     <>
-      Number of bacteria in hundreds against time in hours. The points are
-      data, and the curve is the model <InlineMath math="2b^t" />.
+      Number of bacteria against time in hours. The points are data, and the
+      curve is the model <InlineMath math="200b^t" />.
     </>
   }
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 6.5 }, y: { min: 0, max: 10.5 } },
+    frame: { kind: "cartesian", x: { min: 0, max: 6.5 }, y: { min: 0, max: 1050 } },
     view: { kind: "fit", padding: 0.06 },
     parameters: [
       { name: "b", min: 1.1, max: 1.5, value: 1.2, step: 0.01, label: "b" },
     ],
     objects: [
-      { id: "model", kind: "function", appearance: "primary", formula: "2b^x", domain: { min: 0, max: 6.5 } },
-      { id: "d0", kind: "point", appearance: "answer", at: { x: 0, y: 2 } },
-      { id: "d1", kind: "point", appearance: "answer", at: { x: 1, y: 2.6 } },
-      { id: "d2", kind: "point", appearance: "answer", at: { x: 2, y: 3.38 } },
-      { id: "d3", kind: "point", appearance: "answer", at: { x: 3, y: 4.39 } },
-      { id: "d4", kind: "point", appearance: "answer", at: { x: 4, y: 5.71 } },
-      { id: "d5", kind: "point", appearance: "answer", at: { x: 5, y: 7.43 } },
+      { id: "model", kind: "function", appearance: "primary", formula: "200b^x", domain: { min: 0, max: 6.5 } },
+      { id: "d0", kind: "point", appearance: "answer", at: { x: 0, y: 200 } },
+      { id: "d1", kind: "point", appearance: "answer", at: { x: 1, y: 260 } },
+      { id: "d2", kind: "point", appearance: "answer", at: { x: 2, y: 338 } },
+      { id: "d3", kind: "point", appearance: "answer", at: { x: 3, y: 439 } },
+      { id: "d4", kind: "point", appearance: "answer", at: { x: 4, y: 571 } },
+      { id: "d5", kind: "point", appearance: "answer", at: { x: 5, y: 743 } },
     ],
     readouts: [
       { key: "prediction", formula: "200b^6" },
@@ -167,11 +174,16 @@ An exponential model <InlineMath math="y = ab^t" /> fits when a quantity grows b
   }}
 />
 
+Watch how sensitive the curve is to <InlineMath math="b" /> after hour three: nudging <InlineMath math="b" /> from <InlineMath math="1.2" /> to <InlineMath math="1.3" /> lifts the curve directly onto every recorded point.
+
 ### Example Verifying an Exponential Model
 
-The starting count is <InlineMath math="200" />, and the ratio between two consecutive counts is <InlineMath math="\dfrac{260}{200} = 1.3" />. Build **the model** and compare its predictions with the data.
+The starting count is <InlineMath math="200" />, and the ratio between the first two consecutive counts gives the growth factor. Build **the model** and compare its predictions with the data.
 
+<MathContainer>
+<BlockMath math="b = \frac{260}{200} = 1.3" />
 <BlockMath math="N = 200(1.3)^t, \qquad N(5) = 200(1.3)^5 = 742.6" />
+</MathContainer>
 
 The actual count at hour five is <InlineMath math="743" />, so the model is good enough. Check with the model: at <InlineMath math="b = 1.3" />, the curve passes through every point and the prediction for hour six is <InlineMath math="965" />. This chart compares the model's predictions with the actual counts.
 
@@ -194,6 +206,8 @@ The actual count at hour five is <InlineMath math="743" />, so the model is good
   ]}
   chartConfig={{ value: { label: "Number", colors: { light: ["var(--chart-2)"], dark: ["var(--chart-2)"] } } }}
 />
+
+Each paired bar is nearly indistinguishable, differing by less than half a bacterium through hour five and confirming that the constant-ratio model fits the observed window tightly.
 
 ### Assumptions of the Bacteria Model
 
@@ -236,9 +250,12 @@ These questions move from linear to exponential models. **State one assumption**
 
 The largest area is <InlineMath math="225\text{ cm}^2" /> when <InlineMath math="x = 15\text{ cm}" />, a square. **Assumption**: the wire doesn't overlap at the corners.
 
-**Solution 3**: The differences are <InlineMath math="500" /> and <InlineMath math="525" />, not constant, but the ratios are <InlineMath math="\dfrac{10{,}500}{10{,}000} = 1.05" /> and <InlineMath math="\dfrac{11{,}025}{10{,}500} = 1.05" />, constant. So an exponential model fits better:
+**Solution 3**: The differences are <InlineMath math="500" /> and <InlineMath math="525" />, not constant, while the consecutive ratios match, so an exponential model fits better:
 
+<MathContainer>
+<BlockMath math="\frac{10{,}500}{10{,}000} = 1.05, \qquad \frac{11{,}025}{10{,}500} = 1.05" />
 <BlockMath math="P = 10{,}000(1.05)^t" />
+</MathContainer>
 
 **Assumption**: the growth rate stays at <InlineMath math="5\%" /> a year.
 

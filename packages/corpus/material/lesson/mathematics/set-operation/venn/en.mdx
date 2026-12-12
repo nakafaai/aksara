@@ -9,7 +9,9 @@ export const metadata = {
 
 ## Set Operations Combine or Pick Out Elements
 
-The **intersection** <InlineMath math="A \cap B" /> is the set of elements in both <InlineMath math="A" /> and <InlineMath math="B" />. The **union** <InlineMath math="A \cup B" /> is the set of elements in <InlineMath math="A" />, in <InlineMath math="B" />, or in both. The **complement** <InlineMath math="A'" /> is the set of elements of the universal set <InlineMath math="\xi" /> that are not in <InlineMath math="A" />. A Venn diagram shows these operations as regions. In the models here, you move a set to see the intersection, count elements with the inclusion-exclusion principle and solve survey problems.
+The **intersection** <InlineMath math="A \cap B" /> is the set of elements in both <InlineMath math="A" /> and <InlineMath math="B" />, while the **union** <InlineMath math="A \cup B" /> holds elements in <InlineMath math="A" />, in <InlineMath math="B" />, or in both. The **complement** <InlineMath math="A'" /> is the set of elements of the universal set <InlineMath math="\xi" /> outside <InlineMath math="A" />.
+
+A Venn diagram shows these operations as regions. In the models here, you move a set to see the intersection, count elements with the inclusion-exclusion principle and solve survey problems.
 
 ## Intersection and Union
 
@@ -121,6 +123,8 @@ This model draws <InlineMath math="n(A \cup B)" /> for every value of <InlineMat
   }}
 />
 
+Because the line has slope <InlineMath math="-1" />, every extra element shared by both sets reduces the union size by exactly one, preventing double counting.
+
 ### Example A Survey Problem
 
 In a class of <InlineMath math="35" /> students, <InlineMath math="18" /> like football, <InlineMath math="15" /> like badminton and <InlineMath math="6" /> like both. Find **the number of students who like neither sport**.
@@ -150,13 +154,19 @@ Check with the model: at <InlineMath math="a = 18" />, <InlineMath math="b = 15"
   chartConfig={{ value: { label: "Number of students", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-Check: <InlineMath math="12 + 6 + 9 + 8 = 35" />. Fill in the intersection first, then the only regions, so no student is counted twice.
+Verify that all four disjoint regions sum to the class total:
+
+<BlockMath math="12 + 6 + 9 + 8 = 35" />
+
+Fill in the intersection first, then the only regions, so no student is counted twice.
 
 ## Three Sets
 
 The same principle extends to **three sets**, but now there are more overlapping regions to account for. Each intersection of two sets is subtracted once, and the middle region is added back because it has been subtracted too many times:
 
 <BlockMath math="n(A \cup B \cup C) = n(A) + n(B) + n(C) - n(A \cap B) - n(A \cap C) - n(B \cap C) + n(A \cap B \cap C)" />
+
+> Notice the alternating signs: single sets add each element, pairwise overlaps remove double counts, and the triple core restores the elements that got added three times and removed three times.
 
 ### The Eight Regions of Three Sets
 
@@ -201,6 +211,8 @@ Three overlapping sets make eight regions. **Start with the middle region** <Inl
   }}
 />
 
+Drag <InlineMath math="k" /> upward to watch all three circles intersect at a shared centre, then slide it downward until that central triple region vanishes completely.
+
 ### Example A Problem with Three Sets
 
 <InlineMath math="50" /> students are asked about clubs. <InlineMath math="20" /> join the science club, <InlineMath math="18" /> the mathematics club and <InlineMath math="15" /> the art club. <InlineMath math="7" /> join science and mathematics, <InlineMath math="5" /> science and art, <InlineMath math="4" /> mathematics and art, and <InlineMath math="2" /> join all three. Find **the number of students who join no club**.
@@ -230,7 +242,9 @@ So <InlineMath math="50 - 39 = 11" /> students join no club. This chart breaks t
   chartConfig={{ value: { label: "Number of students", colors: { light: ["var(--chart-2)"], dark: ["var(--chart-2)"] } } }}
 />
 
-Check: <InlineMath math="2 + 5 + 3 + 2 + 10 + 9 + 8 + 11 = 50" />.
+Verify by adding all eight non-overlapping regions back to the total:
+
+<BlockMath math="2 + 5 + 3 + 2 + 10 + 9 + 8 + 11 = 50" />
 
 ## Common Mistakes about Operations on Sets
 
@@ -247,7 +261,7 @@ The first mistake is the most common one in survey questions. **Subtract the int
 
 These questions move from lists of elements to three-set problems. **Check every answer with the total of all regions**.
 
-1. Given <InlineMath math="\xi = \{x : 1 \le x \le 12\}" />, <InlineMath math="P" /> is the set of multiples of <InlineMath math="3" /> and <InlineMath math="Q" /> is the set of even numbers. List <InlineMath math="P \cap Q" /> and <InlineMath math="(P \cup Q)'" />.
+1. Given the universal set of integers <InlineMath math="\xi = \{1, 2, \ldots, 12\}" />, <InlineMath math="P" /> is the set of multiples of <InlineMath math="3" /> and <InlineMath math="Q" /> is the set of even numbers. List <InlineMath math="P \cap Q" /> and <InlineMath math="(P \cup Q)'" />.
 
 2. Given <InlineMath math="n(A) = 25" />, <InlineMath math="n(B) = 30" /> and <InlineMath math="n(A \cup B) = 45" />. Find <InlineMath math="n(A \cap B)" />.
 
@@ -259,16 +273,22 @@ These questions move from lists of elements to three-set problems. **Check every
 
 **Solution 1**: <InlineMath math="P = \{3, 6, 9, 12\}" /> and <InlineMath math="Q = \{2, 4, 6, 8, 10, 12\}" />, so <InlineMath math="P \cap Q = \{6, 12\}" />. **The union** is <InlineMath math="\{2, 3, 4, 6, 8, 9, 10, 12\}" />, so <InlineMath math="(P \cup Q)' = \{1, 5, 7, 11\}" />.
 
-**Solution 2**: Rearrange the inclusion-exclusion principle:
+**Solution 2**: Rearrange the inclusion-exclusion principle and check:
 
+<MathContainer>
 <BlockMath math="n(A \cap B) = 25 + 30 - 45 = 10" />
-
-Check: <InlineMath math="25 + 30 - 10 = 45" />.
+<BlockMath math="25 + 30 - 10 = 45" />
+</MathContainer>
 
 **Solution 3**: <InlineMath math="40 - 5 = 35" /> people drink at least one of the drinks:
 
+<MathContainer>
 <BlockMath math="n(K \cap T) = 22 + 19 - 35 = 6" />
+<BlockMath math="16 + 6 + 13 + 5 = 40" />
+</MathContainer>
 
-Check: <InlineMath math="16 + 6 + 13 + 5 = 40" />.
+**Solution 4**: <InlineMath math="A \cap B = \{6\}" />, so <InlineMath math="(A \cap B)'" /> holds every element except <InlineMath math="6" />. **The union of the complements** matches exactly:
 
-**Solution 4**: <InlineMath math="A \cap B = \{6\}" />, so <InlineMath math="(A \cap B)'" /> holds every element except <InlineMath math="6" />. **The union of the complements** <InlineMath math="A' \cup B' = \{1, 2, 3, 4, 5, 7, 8, 9, 10\}" /> also holds every element except <InlineMath math="6" />, so the two sets are equal.
+<BlockMath math="A' \cup B' = \{1, 2, 3, 4, 5, 7, 8, 9, 10\}" />
+
+Both sets hold every element except <InlineMath math="6" />, so the two sets are equal.

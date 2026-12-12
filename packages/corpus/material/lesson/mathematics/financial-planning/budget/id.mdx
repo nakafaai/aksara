@@ -9,7 +9,9 @@ export const metadata = {
 
 ## Pengelolaan Keuangan Dimulai dari Tujuan dan Anggaran
 
-**Pengelolaan keuangan** adalah proses merencanakan dan mengendalikan penggunaan uang untuk mencapai tujuan. Prosesnya punya lima langkah: **tetapkan tujuan, nilai kondisi keuangan, susun rencana, jalankan rencana, dan tinjau ulang**. Alat utamanya adalah **anggaran**, yaitu daftar pemasukan dan pengeluaran untuk satu periode. Selisih antara pemasukan dan pengeluaran disebut **arus kas**. Dalam model di sini, kamu menganalisis anggaran bulanan, memantau arus kas, dan menghitung berapa lama sampai target tabungan tercapai.
+**Pengelolaan keuangan** adalah proses merencanakan dan mengendalikan penggunaan uang untuk mencapai tujuan. Prosesnya punya lima langkah: **tetapkan tujuan, nilai kondisi keuangan, susun rencana, jalankan rencana, dan tinjau ulang**.
+
+Alat utamanya adalah **anggaran**, yaitu daftar pemasukan dan pengeluaran untuk satu periode, sedangkan selisih antara pemasukan dan pengeluaran disebut **arus kas**. Dalam model di sini, kamu menganalisis anggaran bulanan, memantau arus kas, dan menghitung berapa lama sampai target tabungan tercapai.
 
 ## Tujuan Keuangan SMART
 
@@ -43,6 +45,8 @@ Pak Amir menerima gaji bersih <InlineMath math="\text{RM}\,4{.}500" /> per bulan
   chartConfig={{ value: { label: "Jumlah", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
+Perhatikan bahwa pengeluaran tetap dan tidak tetap bersama-sama menyerap <InlineMath math="\text{RM}\,3{.}800" /> dari pemasukan bersih <InlineMath math="\text{RM}\,4{.}500" />, menyisakan <InlineMath math="\text{RM}\,700" /> untuk tabungan terencana dan surplus arus kas.
+
 ### Contoh Menghitung Arus Kas
 
 Pengeluaran tetap Pak Amir adalah sewa <InlineMath math="\text{RM}\,1{.}200" />, cicilan mobil <InlineMath math="\text{RM}\,650" />, dan asuransi <InlineMath math="\text{RM}\,150" />. Pengeluaran tidak tetapnya berjumlah <InlineMath math="\text{RM}\,1{.}800" />, dan ia menabung <InlineMath math="\text{RM}\,450" />. Hitung **arus kas bulanannya**.
@@ -52,7 +56,9 @@ Pengeluaran tetap Pak Amir adalah sewa <InlineMath math="\text{RM}\,1{.}200" />,
 <BlockMath math="\text{Arus kas} = 4{.}500 - 2{.}000 - 1{.}800 - 450 = 250" />
 </MathContainer>
 
-Arus kas <InlineMath math="\text{RM}\,250" /> adalah **surplus**, jadi Pak Amir hidup sesuai kemampuannya. Cek: <InlineMath math="2{.}000 + 1{.}800 + 450 + 250 = 4{.}500" />.
+Arus kas <InlineMath math="\text{RM}\,250" /> adalah **surplus**, jadi Pak Amir hidup sesuai kemampuannya. Kita bisa memastikannya dengan menjumlahkan kembali seluruh bagian ke gaji bersih:
+
+<BlockMath math="2{.}000 + 1{.}800 + 450 + 250 = 4{.}500" />
 
 ### Arus Kas dari Bulan ke Bulan
 
@@ -84,7 +90,13 @@ Arus kas berubah setiap bulan karena pengeluaran tidak tetap berubah. Grafik ini
   ]}
 />
 
-Jumlah arus kas selama enam bulan adalah <InlineMath math="250 + 180 - 120 + 300 + 260 + 240 = 1{.}110" /> ringgit. Defisit pada satu bulan masih bisa ditutup oleh surplus bulan lain jika anggarannya direncanakan.
+Total enam bulan menjumlahkan seluruh surplus bulanan lalu dikurangi defisit bulan hari raya:
+
+<BlockMath math="250 + 180 - 120 + 300 + 260 + 240 = 1{.}110" />
+
+Hasilnya adalah surplus bersih <InlineMath math="\text{RM}\,1{.}110" /> selama setengah tahun. Defisit pada satu bulan masih bisa ditutup oleh surplus bulan lain jika anggarannya direncanakan.
+
+> Perlakukan tabungan terencana sebagai pos wajib di bagian atas anggaran, bukan berharap ada uang tersisa di akhir bulan.
 
 ## Panduan Anggaran Lima Puluh Tiga Puluh Dua Puluh
 
@@ -120,22 +132,21 @@ Untuk mencapai target tabungan <InlineMath math="T" /> dengan tabungan bulanan <
   title={<>Tabungan Terkumpul Menuju Target</>}
   description={
     <>
-      Tabungan terkumpul dalam ribuan ringgit,{" "}
-      <InlineMath math="\dfrac{mx}{1000}" />, terhadap bulan{" "}
+      Tabungan terkumpul dalam ringgit, <InlineMath math="mx" />, terhadap bulan{" "}
       <InlineMath math="x" />. Garis mendatar adalah target{" "}
-      <InlineMath math="6" /> ribu ringgit.
+      <InlineMath math="\text{RM}\,6{.}000" />.
     </>
   }
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 24 }, y: { min: 0, max: 12 } },
+    frame: { kind: "cartesian", x: { min: 0, max: 24 }, y: { min: 0, max: 12000 } },
     view: { kind: "fit", padding: 0.06 },
     parameters: [
       { name: "m", min: 200, max: 1000, value: 700, step: 50, label: "m" },
     ],
     objects: [
-      { id: "saved", kind: "function", appearance: "primary", formula: "m x/1000", domain: { min: 0, max: 24 } },
-      { id: "target", kind: "function", appearance: "construction", formula: "6 + 0x", domain: { min: 0, max: 24 } },
+      { id: "saved", kind: "function", appearance: "primary", formula: "m x", domain: { min: 0, max: 24 } },
+      { id: "target", kind: "function", appearance: "construction", formula: "6000 + 0x", domain: { min: 0, max: 24 } },
     ],
     readouts: [
       { key: "months", formula: "ceil(6000/m)" },
@@ -146,6 +157,8 @@ Untuk mencapai target tabungan <InlineMath math="T" /> dengan tabungan bulanan <
     months: <>Bulan untuk mencapai target</>,
   }}
 />
+
+Geser <InlineMath math="m" /> lebih tinggi dan lihat titik potongnya bergeser cepat ke kiri. Setiap kali titik potong jatuh di antara dua bilangan bulat, pembulatan ke atas memastikan bulan penutup yang melengkapi target tetap dihitung.
 
 ### Contoh Waktu Mencapai Target
 
@@ -163,22 +176,22 @@ Untuk tujuan jangka panjang, **bunga majemuk** membantu uang bertambah. Tabungan
   title={<>Pertumbuhan Tabungan dengan Bunga Majemuk</>}
   description={
     <>
-      Nilai tabungan dalam ribuan ringgit,{" "}
-      <InlineMath math="10\left(1 + \dfrac{r}{100}\right)^x" />, terhadap tahun{" "}
-      <InlineMath math="x" />.
+      Nilai tabungan dalam ringgit,{" "}
+      <InlineMath math="10{.}000\left(1 + \dfrac{r}{100}\right)^x" />, terhadap
+      tahun <InlineMath math="x" />.
     </>
   }
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 20 }, y: { min: 0, max: 35 } },
+    frame: { kind: "cartesian", x: { min: 0, max: 20 }, y: { min: 0, max: 35000 } },
     view: { kind: "fit", padding: 0.06 },
     parameters: [
       { name: "r", min: 1, max: 6, value: 4, step: 0.5, label: "r" },
       { name: "n", min: 0, max: 20, value: 10, step: 1, label: "n" },
     ],
     objects: [
-      { id: "growth", kind: "function", appearance: "primary", formula: "10(1 + r/100)^x", domain: { min: 0, max: 20 } },
-      { id: "now", kind: "marker", x: "n", y: "10(1 + r/100)^n", appearance: "warning" },
+      { id: "growth", kind: "function", appearance: "primary", formula: "10000(1 + r/100)^x", domain: { min: 0, max: 20 } },
+      { id: "now", kind: "marker", x: "n", y: "10000(1 + r/100)^n", appearance: "warning" },
     ],
     readouts: [
       { key: "value", formula: "10000(1 + r/100)^n" },
@@ -191,7 +204,11 @@ Untuk tujuan jangka panjang, **bunga majemuk** membantu uang bertambah. Tabungan
   }}
 />
 
-Dengan bunga <InlineMath math="4\%" /> selama <InlineMath math="10" /> tahun, <InlineMath math="10{.}000 \times 1{,}04^{10} = 14{.}802" /> ringgit, yaitu bunga <InlineMath math="\text{RM}\,4{.}802" /> tanpa menambah tabungan baru.
+Dengan bunga <InlineMath math="4\%" /> selama <InlineMath math="10" /> tahun, saldonya berkembang menjadi:
+
+<BlockMath math="10{.}000 \times 1{,}04^{10} \approx 14{.}802" />
+
+Artinya kamu memperoleh bunga <InlineMath math="\text{RM}\,4{.}802" /> tanpa menambah setoran baru.
 
 ## Kesalahan Umum tentang Pengelolaan Keuangan
 
@@ -222,7 +239,9 @@ Soal-soal ini bergerak dari anggaran sampai rencana tabungan. **Cek setiap jawab
 
 <BlockMath math="3{.}800 - 1{.}650 - 1{.}400 - 380 = 370" />
 
-Arus kasnya **surplus** <InlineMath math="\text{RM}\,370" />. Cek: <InlineMath math="1{.}650 + 1{.}400 + 380 + 370 = 3{.}800" />.
+Arus kasnya **surplus** <InlineMath math="\text{RM}\,370" />. Menjumlahkan kembali mengonfirmasi pemasukan bersihnya:
+
+<BlockMath math="1{.}650 + 1{.}400 + 380 + 370 = 3{.}800" />
 
 **Pembahasan 2**: Misalnya, aku ingin menabung <InlineMath math="\text{RM}\,2{.}400" /> dalam <InlineMath math="12" /> bulan dengan menyisihkan <InlineMath math="\text{RM}\,200" /> setiap bulan. Tujuan ini **spesifik, terukur, dan punya batas waktu**.
 

@@ -10,7 +10,9 @@ export const metadata = {
 
 ## Ein Graph zeigt Verbindungen zwischen Objekten
 
-Ein **Graph** besteht aus **Knoten**, die für Objekte stehen, und **Kanten**, die für Verbindungen zwischen ihnen stehen. Knoten können Orte und Kanten Straßen sein, oder Knoten sind Schüler und Kanten Freundschaften. Der **Grad** eines Knotens ist die Zahl der Kanten, die an ihm zusammentreffen. Die Summe der Grade aller Knoten ist immer doppelt so groß wie die Zahl der Kanten, weil jede Kante zwei Enden hat. In den Modellen hier liest du einen gewichteten Graphen, vergleichst einen Baum mit einem vollständigen Graphen und findest den kürzesten Weg.
+Ein **Graph** besteht aus **Knoten**, die für Objekte stehen, und **Kanten**, die für Verbindungen zwischen ihnen stehen. Knoten können Orte und Kanten Straßen sein, oder Knoten sind Schüler und Kanten Freundschaften.
+
+Der **Grad** eines Knotens ist die Zahl der Kanten an ihm, und die Summe aller Grade ist immer doppelt so groß wie die Zahl der Kanten, weil jede Kante zwei Enden hat. In den Modellen hier liest du einen gewichteten Graphen, vergleichst einen Baum mit einem vollständigen Graphen und findest den kürzesten Weg.
 
 ## Grade der Knoten in einem Graphen
 
@@ -94,6 +96,10 @@ Dieses Diagramm zeigt den Grad jedes Knotens. Knoten <InlineMath math="B" /> ist
   chartConfig={{ value: { label: "Grad", colors: { light: ["var(--chart-2)"], dark: ["var(--chart-2)"] } } }}
 />
 
+Knoten <InlineMath math="B" /> sticht mit vier Verbindungen als zentraler Knotenpunkt hervor, während die äußeren Orte <InlineMath math="A" /> und <InlineMath math="C" /> nur je zwei Kanten haben und alle fünf Balken die gerade Summe <InlineMath math="14" /> ergeben.
+
+> Weil jede Kante zu beiden Endpunkten eins beiträgt, ist eine ungerade Gradsumme unmöglich, und Knoten mit ungeradem Grad treten stets paarweise auf.
+
 ### Beispiel Die Summe der Grade
 
 Prüfe **den Zusammenhang zwischen Graden und Kanten** für den Graphen mit fünf Orten.
@@ -157,29 +163,32 @@ Knoten <InlineMath math="P" /> hat den Ausgangsgrad <InlineMath math="2" />, nac
 
 ## Teilgraphen und Bäume
 
-Ein **Teilgraph** ist ein Graph, dessen Knoten und Kanten alle aus dem ursprünglichen Graphen stammen. Ein **Baum** ist ein zusammenhängender Graph ohne Kreise. Ein Baum mit <InlineMath math="n" /> Knoten hat immer genau <InlineMath math="n - 1" /> Kanten. Ein **vollständiger Graph**, in dem jedes Knotenpaar verbunden ist, hat dagegen <InlineMath math="\dfrac{n(n - 1)}{2}" /> Kanten. Ändere die Zahl der Knoten und vergleiche beide.
+Ein **Teilgraph** ist ein Graph, dessen Knoten und Kanten alle aus dem ursprünglichen Graphen stammen. Ein **Baum** ist ein zusammenhängender Graph ohne Kreise, während ein **vollständiger Graph** jedes Knotenpaar direkt verbindet:
+
+<BlockMath math="E_{\text{Baum}} = n - 1, \qquad E_{\text{vollständig}} = \frac{n(n - 1)}{2}" />
+
+Ändere die Zahl der Knoten <InlineMath math="n" /> und vergleiche, wie schnell beide Kantenzahlen wachsen.
 
 <MathVisual
   title={<>Kanten eines Baums und eines vollständigen Graphen</>}
   description={
     <>
-      Zahl der Kanten in Einheiten von <InlineMath math="5" /> gegen die Zahl
-      der Knoten <InlineMath math="n" />: <InlineMath math="n - 1" /> für einen
-      Baum und <InlineMath math="\dfrac{n(n - 1)}{2}" /> für einen
-      vollständigen Graphen.
+      Zahl der Kanten gegen die Zahl der Knoten <InlineMath math="n" />:{" "}
+      <InlineMath math="n - 1" /> für einen Baum und{" "}
+      <InlineMath math="n(n - 1)/2" /> für einen vollständigen Graphen.
     </>
   }
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 10.5 }, y: { min: 0, max: 9.5 } },
+    frame: { kind: "cartesian", x: { min: 0, max: 10.5 }, y: { min: 0, max: 48 } },
     view: { kind: "fit", padding: 0.06 },
     parameters: [
       { name: "n", min: 2, max: 10, value: 5, step: 1, label: "n" },
     ],
     objects: [
-      { id: "tree", kind: "function", appearance: "primary", formula: "(x - 1)/5", domain: { min: 1, max: 10 } },
-      { id: "complete", kind: "function", appearance: "secondary", formula: "x(x - 1)/10", domain: { min: 1, max: 10 } },
-      { id: "now", kind: "marker", x: "n", y: "n(n - 1)/10", appearance: "warning" },
+      { id: "tree", kind: "function", appearance: "primary", formula: "x - 1", domain: { min: 1, max: 10 } },
+      { id: "complete", kind: "function", appearance: "secondary", formula: "x(x - 1)/2", domain: { min: 1, max: 10 } },
+      { id: "now", kind: "marker", x: "n", y: "n(n - 1)/2", appearance: "warning" },
     ],
     readouts: [
       { key: "tree", formula: "n - 1" },
@@ -222,6 +231,8 @@ Bei einem kleinen Graphen **listest du jeden Weg auf**, der keinen Knoten wieder
   chartConfig={{ value: { label: "Entfernung", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
+Der kürzeste Balken gehört zu **A-D-E** mit <InlineMath math="9\text{ km}" />, knapp vor dem alternativen Zweikantenweg **A-B-E** (<InlineMath math="10\text{ km}" />) und allen längeren Umwegen.
+
 ### Beispiel Den kürzesten Weg finden
 
 Finde **den kürzesten Weg** von Ort <InlineMath math="A" /> nach Ort <InlineMath math="E" />.
@@ -232,7 +243,7 @@ Finde **den kürzesten Weg** von Ort <InlineMath math="A" /> nach Ort <InlineMat
 <BlockMath math="A \to B \to C \to E: \; 4 + 5 + 2 = 11" />
 </MathContainer>
 
-Der kürzeste Weg ist <InlineMath math="A \to D \to E" /> mit einer Entfernung von <InlineMath math="9\text{ km}" />. Dieses Modell hebt den Weg im Graphen hervor.
+Der kürzeste Weg führt über **A, D und E** mit einer Gesamtentfernung von <InlineMath math="9\text{ km}" />. Dieses Modell hebt den Weg im Graphen hervor.
 
 <MathVisual
   title={<>Der kürzeste Weg von A nach E</>}
@@ -277,7 +288,7 @@ Der kürzeste Weg ist <InlineMath math="A \to D \to E" /> mit einer Entfernung v
   }}
 />
 
-Prüfe: Der nächstkürzere Weg, <InlineMath math="A \to B \to E" />, ist <InlineMath math="10\text{ km}" /> lang, also sind <InlineMath math="9\text{ km}" /> tatsächlich der kleinste Wert im Diagramm.
+Prüfe: Der nächstkürzere Weg über **A, B und E** ist <InlineMath math="10\text{ km}" /> lang, also sind <InlineMath math="9\text{ km}" /> tatsächlich der kleinste Wert im Diagramm.
 
 ## Häufige Fehler bei Netzwerken
 
@@ -318,4 +329,13 @@ Prüfe: Es gibt zwei Knoten mit ungeradem Grad, also eine gerade Zahl, wie erwar
 
 Prüfe mit dem Modell: Bei <InlineMath math="n = 7" /> zeigt der vollständige Graph <InlineMath math="21" />.
 
-**Lösung 4**: Ohne die Kante <InlineMath math="DE" /> bleiben die Wege <InlineMath math="A \to B \to E = 10" />, <InlineMath math="A \to B \to C \to E = 11" />, <InlineMath math="A \to D \to B \to E = 11" /> und <InlineMath math="A \to D \to B \to C \to E = 12" />. **Der neue kürzeste Weg** ist <InlineMath math="A \to B \to E" /> mit <InlineMath math="10\text{ km}" />.
+**Lösung 4**: Ohne die Kante <InlineMath math="DE" /> vergleichen wir die verbleibenden einfachen Wege:
+
+<MathContainer>
+<BlockMath math="A \to B \to E: \; 4 + 6 = 10" />
+<BlockMath math="A \to B \to C \to E: \; 4 + 5 + 2 = 11" />
+<BlockMath math="A \to D \to B \to E: \; 2 + 3 + 6 = 11" />
+<BlockMath math="A \to D \to B \to C \to E: \; 2 + 3 + 5 + 2 = 12" />
+</MathContainer>
+
+**Der neue kürzeste Weg** führt über **A, B und E** mit <InlineMath math="10\text{ km}" />.

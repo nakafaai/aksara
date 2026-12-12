@@ -29,7 +29,7 @@ In these notes you change the angles of a triangle while watching the sine rule 
 
 ## The Sine Rule
 
-The **sine rule** says that the ratio of each side to the sine of its opposite angle is the same. The triangle below has side <InlineMath math="c = AB = 10\text{ cm}" />. Change the angles <InlineMath math="A" /> and <InlineMath math="B" />: the sides <InlineMath math="a" /> and <InlineMath math="b" /> change, but the three ratios stay equal.
+The **sine rule** says that the ratio of each side to the sine of its opposite angle is the same. The triangle below has base <InlineMath math="AB" /> of length <InlineMath math="c = 10\text{ cm}" />. Change the angles <InlineMath math="A" /> and <InlineMath math="B" />: the sides <InlineMath math="a" /> and <InlineMath math="b" /> change, but the three ratios stay equal.
 
 <MathVisual
   title={<>A Triangle with Fixed Side <InlineMath math="AB" /></>}
@@ -72,9 +72,10 @@ The **sine rule** says that the ratio of each side to the sine of its opposite a
   }}
 />
 
-Check the starting reading with algebra. The third angle is <InlineMath math="C = 180^\circ - 40^\circ - 65^\circ = 75^\circ" />:
+Check the starting reading with algebra, starting with the third angle <InlineMath math="C" />:
 
 <MathContainer>
+<BlockMath math="C = 180^\circ - 40^\circ - 65^\circ = 75^\circ" />
 <BlockMath math="a = \frac{c\sin A}{\sin C} = \frac{10\sin 40^\circ}{\sin 75^\circ} = 6.65\text{ cm}" />
 <BlockMath math="b = \frac{c\sin B}{\sin C} = \frac{10\sin 65^\circ}{\sin 75^\circ} = 9.38\text{ cm}" />
 </MathContainer>
@@ -83,7 +84,9 @@ The longest side is always opposite the largest angle. Here <InlineMath math="c"
 
 ## The Ambiguous Case
 
-When you are given two sides and an angle that is **not** between them, that information sometimes forms two different triangles. Take <InlineMath math="A = 30^\circ" />, <InlineMath math="c = AB = 8" /> and a side <InlineMath math="a = BC" /> that you can change. The point <InlineMath math="C" /> must lie on the ray from <InlineMath math="A" /> and also on the circle centred at <InlineMath math="B" /> with radius <InlineMath math="a" />.
+When you are given two sides and an angle that is **not** between them, that information sometimes forms two different triangles. Take <InlineMath math="A = 30^\circ" />, base <InlineMath math="AB" /> of length <InlineMath math="c = 8" />, and a side <InlineMath math="a = BC" /> that you can change. The point <InlineMath math="C" /> must lie on the ray from <InlineMath math="A" /> and also on the circle centred at <InlineMath math="B" /> with radius <InlineMath math="a" />.
+
+> Two triangles exist whenever the opposite side <InlineMath math="a" /> is longer than the perpendicular drop <InlineMath math="c\sin A" /> yet shorter than the adjacent side <InlineMath math="c" />, because a circle of radius <InlineMath math="a" /> then crosses the opposite ray twice.
 
 <MathVisual
   title={<>One Set of Information, Two Triangles</>}
@@ -130,9 +133,10 @@ Solve it for <InlineMath math="a = 5" />. The sine rule gives <InlineMath math="
 <MathContainer>
 <BlockMath math="\sin C = \frac{c\sin A}{a} = \frac{8\sin 30^\circ}{5} = 0.8" />
 <BlockMath math="C = 53.13^\circ \quad \text{or} \quad C = 180^\circ - 53.13^\circ = 126.87^\circ" />
+<BlockMath math="30^\circ + 126.87^\circ = 156.87^\circ < 180^\circ" />
 </MathContainer>
 
-Both values are valid because <InlineMath math="30^\circ + 126.87^\circ < 180^\circ" />. So <InlineMath math="B = 96.87^\circ" /> with <InlineMath math="b = 9.93" />, or <InlineMath math="B = 23.13^\circ" /> with <InlineMath math="b = 3.93" />, the same as the two readings in the diagram. If <InlineMath math="a < 4" />, the circle does not reach the ray and no triangle forms.
+Both values are valid, giving <InlineMath math="B = 96.87^\circ" /> with <InlineMath math="b = 9.93" />, or <InlineMath math="B = 23.13^\circ" /> with <InlineMath math="b = 3.93" />, matching the two readings in the diagram. If <InlineMath math="a < 4" />, the circle does not reach the ray and no triangle forms.
 
 ## The Cosine Rule
 
@@ -177,7 +181,14 @@ When <InlineMath math="A = 90^\circ" />, <InlineMath math="\cos A = 0" /> and th
   }}
 />
 
-Check the starting reading: <InlineMath math="a^2 = 25 + 49 - 2(5)(7)\cos 60^\circ = 74 - 35 = 39" />, so <InlineMath math="a = \sqrt{39} = 6.24\text{ cm}" />. At <InlineMath math="A = 90^\circ" />, the reading of <InlineMath math="a^2" /> becomes <InlineMath math="74 = 5^2 + 7^2" />.
+Check the starting reading for <InlineMath math="A = 60^\circ" />:
+
+<MathContainer>
+<BlockMath math="a^2 = 25 + 49 - 2(5)(7)\cos 60^\circ = 74 - 35 = 39" />
+<BlockMath math="a = \sqrt{39} = 6.24\text{ cm}" />
+</MathContainer>
+
+At <InlineMath math="A = 90^\circ" />, the reading of <InlineMath math="a^2" /> becomes <InlineMath math="74 = 5^2 + 7^2" />.
 
 The cosine rule also finds an angle from three sides. For the triangle with sides <InlineMath math="a = 7" />, <InlineMath math="b = 8" /> and <InlineMath math="c = 9" />, the largest angle is opposite the longest side:
 
@@ -185,7 +196,11 @@ The cosine rule also finds an angle from three sides. For the triangle with side
 
 ## The Area of a Triangle
 
-The area of a triangle is half the product of two sides and the sine of the angle between them, <InlineMath math="\text{Area} = \dfrac{1}{2}bc\sin A" />. For <InlineMath math="b = 5" /> and <InlineMath math="c = 7" />, the area is <InlineMath math="17.5\sin A" />. Move the angle <InlineMath math="A" /> and find the largest area.
+The area of a triangle is half the product of two sides and the sine of the angle between them:
+
+<BlockMath math="\text{Area} = \frac{1}{2}bc\sin A" />
+
+For <InlineMath math="b = 5" /> and <InlineMath math="c = 7" />, the area is <InlineMath math="17.5\sin A" />. Move the angle <InlineMath math="A" /> and find the largest area.
 
 <MathVisual
   title={<>Area against the Angle between Two Sides</>}
@@ -219,11 +234,16 @@ The area of a triangle is half the product of two sides and the sine of the angl
   }}
 />
 
-If only the three sides are known, use **Heron's formula**. With the semi-perimeter <InlineMath math="s = \dfrac{a + b + c}{2}" />:
+If only the three sides are known, use **Heron's formula** with the semi-perimeter <InlineMath math="s" />:
 
+<MathContainer>
+<BlockMath math="s = \frac{a + b + c}{2}" />
 <BlockMath math="\text{Area} = \sqrt{s(s - a)(s - b)(s - c)}" />
+</MathContainer>
 
-For the triangle with sides <InlineMath math="7" />, <InlineMath math="8" /> and <InlineMath math="9" />, <InlineMath math="s = 12" /> and the area is <InlineMath math="\sqrt{12(5)(4)(3)} = \sqrt{720} = 26.83" /> square units.
+For the triangle with sides <InlineMath math="7" />, <InlineMath math="8" /> and <InlineMath math="9" />, the semi-perimeter is <InlineMath math="s = 12" /> and the area evaluates to:
+
+<BlockMath math="\text{Area} = \sqrt{12(5)(4)(3)} = \sqrt{720} = 26.83 \text{ units}^2" />
 
 ## A Triangle with a Changing Third Side
 
@@ -263,7 +283,11 @@ Picture two wooden rods, <InlineMath math="5\text{ m}" /> and <InlineMath math="
   }}
 />
 
-The largest area is <InlineMath math="\dfrac{1}{2}(5)(6)\sin 90^\circ = 15\text{ m}^2" />, the same as the peak of the graph. A rope that is too short or too long flattens the triangle, and its area approaches zero.
+The largest area occurs at <InlineMath math="90^\circ" />, matching the peak of the graph:
+
+<BlockMath math="\text{Area}_{\max} = \frac{1}{2}(5)(6)\sin 90^\circ = 15\text{ m}^2" />
+
+A rope that is too short or too long flattens the triangle, and its area approaches zero.
 
 ## Common Mistakes in Solving Triangles
 
@@ -291,9 +315,12 @@ Sketch the triangle and mark the information given so that **the right rule is c
 
 ### Solutions
 
-**Solution 1**: The side <InlineMath math="QR" /> is opposite <InlineMath math="\angle P" />, and the side <InlineMath math="PQ" /> is opposite <InlineMath math="\angle R = 180^\circ - 50^\circ - 70^\circ = 60^\circ" />:
+**Solution 1**: The side <InlineMath math="QR" /> is opposite <InlineMath math="\angle P" />, and the side <InlineMath math="PQ" /> is opposite <InlineMath math="\angle R" />:
 
+<MathContainer>
+<BlockMath math="\angle R = 180^\circ - 50^\circ - 70^\circ = 60^\circ" />
 <BlockMath math="QR = \frac{12\sin 50^\circ}{\sin 60^\circ} = 10.61\text{ cm}" />
+</MathContainer>
 
 **Solution 2**: Use the cosine rule, then the area formula:
 
@@ -305,17 +332,23 @@ Sketch the triangle and mark the information given so that **the right rule is c
 
 Check: the side of <InlineMath math="13.08\text{ cm}" /> is opposite the obtuse angle, so it is indeed the longest side.
 
-**Solution 3**: Use the sine rule for <InlineMath math="\sin C" />:
+**Solution 3**: Use the sine rule for <InlineMath math="\sin C" /> and verify the obtuse angle sum:
 
 <MathContainer>
 <BlockMath math="\sin C = \frac{10\sin 40^\circ}{7} = 0.9183" />
 <BlockMath math="C = 66.67^\circ \quad \text{or} \quad C = 113.33^\circ" />
+<BlockMath math="40^\circ + 113.33^\circ = 153.33^\circ < 180^\circ" />
 </MathContainer>
 
-Both are valid because <InlineMath math="40^\circ + 113.33^\circ = 153.33^\circ < 180^\circ" />. So two triangles are possible.
+Both angle sums stay below <InlineMath math="180^\circ" />, so two triangles are possible.
 
-**Solution 4**: The semi-perimeter is <InlineMath math="s = \dfrac{5 + 12 + 13}{2} = 15" />:
+**Solution 4**: Find the semi-perimeter <InlineMath math="s" /> and substitute into Heron's formula:
 
+<MathContainer>
+<BlockMath math="s = \frac{5 + 12 + 13}{2} = 15" />
 <BlockMath math="\text{Area} = \sqrt{15(10)(3)(2)} = \sqrt{900} = 30\text{ cm}^2" />
+</MathContainer>
 
-Check: <InlineMath math="5^2 + 12^2 = 13^2" />, so this triangle has **a right angle** and its area is <InlineMath math="\dfrac{1}{2}(5)(12) = 30\text{ cm}^2" />.
+Check: <InlineMath math="5^2 + 12^2 = 13^2" />, so this triangle has **a right angle** and the right-triangle area formula confirms the result:
+
+<BlockMath math="\text{Area} = \frac{1}{2}(5)(12) = 30\text{ cm}^2" />

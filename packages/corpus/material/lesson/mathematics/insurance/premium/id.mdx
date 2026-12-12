@@ -10,7 +10,9 @@ export const metadata = {
 
 ## Asuransi Memindahkan Risiko Kerugian ke Perusahaan Asuransi
 
-**Risiko** adalah kemungkinan terjadinya kerugian, seperti kecelakaan, kebakaran, atau kematian. **Asuransi** memindahkan risiko itu ke perusahaan asuransi. Pemegang polis membayar **premi** secara berkala, dan perusahaan asuransi membayar **ganti rugi** saat kerugian yang ditanggung terjadi. Besar pertanggungan dalam polis disebut **uang pertanggungan**. Dalam model di sini, kamu menghitung premi dari tabel tarif, melihat pengaruh risiko sendiri, dan menghitung ganti rugi dengan klausul koasuransi.
+**Risiko** adalah kemungkinan terjadinya kerugian, seperti kecelakaan, kebakaran, atau kematian. **Asuransi** memindahkan risiko itu ke perusahaan asuransi.
+
+Pemegang polis membayar **premi** secara berkala, dan perusahaan asuransi membayar **ganti rugi** saat kerugian yang ditanggung terjadi. Besar pertanggungan dalam polis disebut **uang pertanggungan**. Dalam model di sini, kamu menghitung premi dari tabel tarif, melihat pengaruh risiko sendiri, dan menghitung ganti rugi dengan klausul koasuransi.
 
 ## Jenis Asuransi
 
@@ -49,6 +51,8 @@ Premi asuransi jiwa bergantung pada usia, jenis kelamin, kesehatan, dan uang per
   chartConfig={{ value: { label: "Premi", colors: { light: ["var(--chart-2)"], dark: ["var(--chart-2)"] } } }}
 />
 
+Perhatikan bahwa tarif naik perlahan pada usia dua puluhan dan tiga puluhan, lalu melonjak jauh lebih curam melewati usia <InlineMath math="40" /> tahun seiring meningkatnya risiko kesehatan.
+
 ### Rumus Premi Tahunan
 
 Premi tahunan dihitung dengan **rumus**:
@@ -61,33 +65,35 @@ Model ini menggambar premi tahunan untuk uang pertanggungan sampai <InlineMath m
   title={<>Premi Tahunan Menurut Uang Pertanggungan</>}
   description={
     <>
-      Premi dalam ratusan ringgit terhadap uang pertanggungan dalam puluhan
-      ribu ringgit, untuk tarif premi <InlineMath math="r" /> per{" "}
+      Premi tahunan dalam ringgit terhadap uang pertanggungan dalam ringgit,
+      untuk tarif premi <InlineMath math="r" /> per{" "}
       <InlineMath math="\text{RM}\,1{.}000" />.
     </>
   }
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 30 }, y: { min: 0, max: 26 } },
+    frame: { kind: "cartesian", x: { min: 0, max: 300000 }, y: { min: 0, max: 2600 } },
     view: { kind: "fit", padding: 0.06 },
     parameters: [
       { name: "r", min: 1.8, max: 8.4, value: 2.6, step: 0.1, label: "r" },
-      { name: "f", min: 1, max: 30, value: 15, step: 1, label: "f" },
+      { name: "f", min: 10000, max: 300000, value: 150000, step: 10000, label: "f" },
     ],
     objects: [
-      { id: "premium", kind: "function", appearance: "primary", formula: "r x/10", domain: { min: 0, max: 30 } },
-      { id: "now", kind: "marker", x: "f", y: "r f/10", appearance: "warning" },
+      { id: "premium", kind: "function", appearance: "primary", formula: "r x/1000", domain: { min: 0, max: 300000 } },
+      { id: "now", kind: "marker", x: "f", y: "r f/1000", appearance: "warning" },
     ],
     readouts: [
-      { key: "premium", formula: "10r f" },
+      { key: "premium", formula: "r f/1000" },
     ],
   }}
   labels={{
     r: <>Tarif premi <InlineMath math="r" /></>,
-    f: <>Uang pertanggungan <InlineMath math="f" /> dalam puluhan ribu ringgit</>,
+    f: <>Uang pertanggungan <InlineMath math="f" /> dalam ringgit</>,
     premium: <>Premi tahunan dalam ringgit</>,
   }}
 />
+
+Karena garisnya melewati titik asal, menggandakan uang pertanggungan selalu menggandakan premi tahunan, sementara menaikkan tarif usia <InlineMath math="r" /> membuat seluruh garis lebih curam.
 
 ### Contoh Menghitung Premi Asuransi Jiwa
 
@@ -95,7 +101,7 @@ Pak Hafiz berusia <InlineMath math="30" /> tahun dan ingin membeli polis jiwa be
 
 <BlockMath math="\frac{150{.}000}{1{.}000} \times 2{,}60 = 150 \times 2{,}60 = 390" />
 
-Premi tahunannya <InlineMath math="\text{RM}\,390" />. Cek dengan model: pada <InlineMath math="r = 2{,}6" /> dan <InlineMath math="f = 15" />, terbaca <InlineMath math="390" />. Jika ia membeli polis yang sama pada usia <InlineMath math="45" /> tahun, preminya menjadi <InlineMath math="150 \times 6{,}00 = \text{RM}\,900" />.
+Premi tahunannya <InlineMath math="\text{RM}\,390" />. Cek dengan model: pada <InlineMath math="r = 2{,}6" /> dan <InlineMath math="f = 150{.}000" />, terbaca <InlineMath math="390" />. Jika ia membeli polis yang sama pada usia <InlineMath math="45" /> tahun, preminya menjadi <InlineMath math="150 \times 6{,}00 = \text{RM}\,900" />.
 
 ## Risiko Sendiri
 
@@ -105,41 +111,43 @@ Dalam asuransi umum, **risiko sendiri** adalah bagian kerugian yang ditanggung p
   title={<>Ganti Rugi setelah Risiko Sendiri</>}
   description={
     <>
-      Ganti rugi dalam ribuan ringgit, <InlineMath math="\max(0, k - d)" />,
-      terhadap kerugian <InlineMath math="k" /> dalam ribuan ringgit, untuk
-      risiko sendiri <InlineMath math="d" />.
+      Ganti rugi dalam ringgit, <InlineMath math="\max(0, k - d)" />, terhadap
+      kerugian <InlineMath math="k" /> dalam ringgit, untuk risiko sendiri{" "}
+      <InlineMath math="d" />.
     </>
   }
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 20 }, y: { min: 0, max: 20 } },
+    frame: { kind: "cartesian", x: { min: 0, max: 20000 }, y: { min: 0, max: 20000 } },
     view: { kind: "fit", padding: 0.06 },
     parameters: [
-      { name: "d", min: 0, max: 5, value: 1, step: 0.5, label: "d" },
-      { name: "k", min: 0, max: 20, value: 8, step: 0.5, label: "k" },
+      { name: "d", min: 0, max: 5000, value: 1000, step: 500, label: "d" },
+      { name: "k", min: 0, max: 20000, value: 8000, step: 500, label: "k" },
     ],
     objects: [
-      { id: "payout", kind: "function", appearance: "primary", formula: "max(0, x - d)", domain: { min: 0, max: 20 } },
+      { id: "payout", kind: "function", appearance: "primary", formula: "max(0, x - d)", domain: { min: 0, max: 20000 } },
       { id: "now", kind: "marker", x: "k", y: "max(0, k - d)", appearance: "warning" },
     ],
     readouts: [
-      { key: "payout", formula: "1000max(0, k - d)" },
+      { key: "payout", formula: "max(0, k - d)" },
     ],
   }}
   labels={{
-    d: <>Risiko sendiri <InlineMath math="d" /> dalam ribuan ringgit</>,
-    k: <>Kerugian <InlineMath math="k" /> dalam ribuan ringgit</>,
+    d: <>Risiko sendiri <InlineMath math="d" /> dalam ringgit</>,
+    k: <>Kerugian <InlineMath math="k" /> dalam ringgit</>,
     payout: <>Ganti rugi dalam ringgit</>,
   }}
 />
 
-Dengan risiko sendiri <InlineMath math="\text{RM}\,1{.}000" /> dan kerugian <InlineMath math="\text{RM}\,8{.}000" />, ganti ruginya <InlineMath math="8{.}000 - 1{.}000 = \text{RM}\,7{.}000" />. Cek dengan model: pada <InlineMath math="d = 1" /> dan <InlineMath math="k = 8" />, terbaca <InlineMath math="7{.}000" />.
+Dengan risiko sendiri <InlineMath math="\text{RM}\,1{.}000" /> dan kerugian <InlineMath math="\text{RM}\,8{.}000" />, ganti ruginya <InlineMath math="8{.}000 - 1{.}000 = \text{RM}\,7{.}000" />. Cek dengan model: pada <InlineMath math="d = 1{.}000" /> dan <InlineMath math="k = 8{.}000" />, terbaca <InlineMath math="7{.}000" />.
 
 ## Klausul Koasuransi pada Asuransi Harta Benda
 
 Polis harta benda biasanya punya **klausul koasuransi**: pemilik harus mengasuransikan paling sedikit persentase tertentu dari nilai harta, misalnya <InlineMath math="80\%" />. Jika jumlah yang diasuransikan kurang dari jumlah yang disyaratkan, ganti rugi dikurangi secara sebanding:
 
 <BlockMath math="\text{Ganti rugi} = \frac{\text{jumlah diasuransikan}}{\text{jumlah yang disyaratkan}} \times \text{kerugian} - \text{risiko sendiri}" />
+
+> Mengasuransikan di bawah batas koasuransi membuatmu ikut menanggung setiap kerugian sebagian sesuai rasio kekurangannya, meskipun kerusakannya jauh lebih kecil daripada uang pertanggungan.
 
 ### Pengaruh Jumlah yang Diasuransikan
 
@@ -149,32 +157,34 @@ Polis harta benda biasanya punya **klausul koasuransi**: pemilik harus mengasura
   title={<>Ganti Rugi Menurut Jumlah yang Diasuransikan</>}
   description={
     <>
-      Ganti rugi dalam ribuan ringgit terhadap jumlah yang diasuransikan dalam
-      puluhan ribu ringgit. Jumlah yang disyaratkan adalah{" "}
-      <InlineMath math="80\%" /> dari <InlineMath math="\text{RM}\,400{.}000" />,
-      yaitu <InlineMath math="\text{RM}\,320{.}000" />.
+      Ganti rugi dalam ringgit terhadap jumlah yang diasuransikan dalam ringgit.
+      Jumlah yang disyaratkan adalah <InlineMath math="80\%" /> dari{" "}
+      <InlineMath math="\text{RM}\,400{.}000" />, yaitu{" "}
+      <InlineMath math="\text{RM}\,320{.}000" />.
     </>
   }
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 40 }, y: { min: 0, max: 62 } },
+    frame: { kind: "cartesian", x: { min: 0, max: 400000 }, y: { min: 0, max: 62000 } },
     view: { kind: "fit", padding: 0.06 },
     parameters: [
-      { name: "i", min: 4, max: 40, value: 24, step: 1, label: "i" },
+      { name: "i", min: 40000, max: 400000, value: 240000, step: 10000, label: "i" },
     ],
     objects: [
-      { id: "payout", kind: "function", appearance: "primary", formula: "60min(x/32, 1) - 1", domain: { min: 1, max: 40 } },
-      { id: "now", kind: "marker", x: "i", y: "60min(i/32, 1) - 1", appearance: "warning" },
+      { id: "payout", kind: "function", appearance: "primary", formula: "60000min(x/320000, 1) - 1000", domain: { min: 10000, max: 400000 } },
+      { id: "now", kind: "marker", x: "i", y: "60000min(i/320000, 1) - 1000", appearance: "warning" },
     ],
     readouts: [
-      { key: "payout", formula: "1000(60min(i/32, 1) - 1)" },
+      { key: "payout", formula: "60000min(i/320000, 1) - 1000" },
     ],
   }}
   labels={{
-    i: <>Jumlah diasuransikan <InlineMath math="i" /> dalam puluhan ribu ringgit</>,
+    i: <>Jumlah diasuransikan <InlineMath math="i" /> dalam ringgit</>,
     payout: <>Ganti rugi dalam ringgit</>,
   }}
 />
+
+Amati sudut patah di <InlineMath math="i = 320{.}000" />: di bawah batas itu ganti rugi merosot linear, sedangkan di atasnya kurva mendatar di <InlineMath math="\text{RM}\,59{.}000" /> karena hanya risiko sendiri yang dipotong.
 
 ### Contoh Ganti Rugi dengan Koasuransi
 
@@ -186,7 +196,7 @@ Rumah Bu Lim bernilai <InlineMath math="\text{RM}\,400{.}000" /> dan diasuransik
 <BlockMath math="\text{Ditanggung sendiri} = 60{.}000 - 44{.}000 = 16{.}000" />
 </MathContainer>
 
-Cek dengan model: pada <InlineMath math="i = 24" />, terbaca <InlineMath math="44{.}000" />. Jika Bu Lim mengasuransikan paling sedikit <InlineMath math="\text{RM}\,320{.}000" />, ganti ruginya naik menjadi <InlineMath math="60{.}000 - 1{.}000 = \text{RM}\,59{.}000" />. Grafik ini membandingkan kedua keadaan itu.
+Cek dengan model: pada <InlineMath math="i = 240{.}000" />, terbaca <InlineMath math="44{.}000" />. Jika Bu Lim mengasuransikan paling sedikit <InlineMath math="\text{RM}\,320{.}000" />, ganti ruginya naik menjadi <InlineMath math="60{.}000 - 1{.}000 = \text{RM}\,59{.}000" />. Grafik ini membandingkan kedua keadaan itu.
 
 <BarChart
   title={<>Pembagian Kerugian antara Perusahaan dan Pemilik</>}
@@ -207,6 +217,8 @@ Cek dengan model: pada <InlineMath math="i = 24" />, terbaca <InlineMath math="4
   ]}
   chartConfig={{ value: { label: "Jumlah", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
+
+Memenuhi syarat <InlineMath math="\text{RM}\,320{.}000" /> memangkas beban pemilik dari <InlineMath math="\text{RM}\,16{.}000" /> menjadi tinggal risiko sendiri sebesar <InlineMath math="\text{RM}\,1{.}000" />.
 
 ## Kesalahan Umum tentang Asuransi
 
@@ -237,7 +249,7 @@ Soal-soal ini bergerak dari premi ke ganti rugi. **Sebutkan jumlah yang ditanggu
 
 <BlockMath math="\frac{200{.}000}{1{.}000} \times 4{,}40 = 200 \times 4{,}40 = 880" />
 
-Premi tahunannya <InlineMath math="\text{RM}\,880" />. Cek dengan model: pada <InlineMath math="r = 4{,}4" /> dan <InlineMath math="f = 20" />, terbaca <InlineMath math="880" />.
+Premi tahunannya <InlineMath math="\text{RM}\,880" />. Cek dengan model: pada <InlineMath math="r = 4{,}4" /> dan <InlineMath math="f = 200{.}000" />, terbaca <InlineMath math="880" />.
 
 **Pembahasan 2**: Kurangkan risiko sendiri dari kerugian:
 
@@ -254,4 +266,8 @@ Ganti ruginya <InlineMath math="\text{RM}\,3{.}000" />, dan pemilik **menanggung
 
 Ganti ruginya <InlineMath math="\text{RM}\,28{.}000" />, dan pemilik menanggung <InlineMath math="40{.}000 - 28{.}000 = \text{RM}\,12{.}000" />.
 
-**Pembahasan 4**: Jumlah minimumnya adalah **jumlah yang disyaratkan**, yaitu <InlineMath math="80\% \times 250{.}000 = \text{RM}\,200{.}000" />. Pada jumlah itu, pecahan koasuransi menjadi <InlineMath math="1" /> dan hanya risiko sendiri yang dikurangkan.
+**Pembahasan 4**: Jumlah minimumnya adalah **jumlah yang disyaratkan**:
+
+<BlockMath math="80\% \times 250{.}000 = 200{.}000" />
+
+Pada jumlah <InlineMath math="\text{RM}\,200{.}000" />, pecahan koasuransi menjadi <InlineMath math="1" /> dan hanya risiko sendiri yang dikurangkan.

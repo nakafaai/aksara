@@ -9,7 +9,9 @@ export const metadata = {
 
 ## Financial Management Starts with Goals and a Budget
 
-**Financial management** is the process of planning and controlling how money is used to reach goals. It has five steps: **set goals, evaluate your financial position, build a plan, carry out the plan, and review it**. Its main tool is a **budget**, a list of income and spending for a period. The difference between income and spending is called **cash flow**. In the models here, you analyse a monthly budget, track cash flow and work out how long it takes to reach a savings target.
+**Financial management** is the process of planning and controlling how money is used to reach goals. It has five steps: **set goals, evaluate your financial position, build a plan, carry out the plan, and review it**.
+
+Its main tool is a **budget**, a list of income and spending for a period, and the difference between income and spending is called **cash flow**. In the models here, you analyse a monthly budget, track cash flow and work out how long it takes to reach a savings target.
 
 ## SMART Financial Goals
 
@@ -42,6 +44,8 @@ Mr Amir earns a net salary of <InlineMath math="\text{RM}\,4{,}500" /> a month. 
   chartConfig={{ value: { label: "Amount", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
+Notice that fixed and variable expenses together absorb <InlineMath math="\text{RM}\,3{,}800" /> of his <InlineMath math="\text{RM}\,4{,}500" /> net income, leaving <InlineMath math="\text{RM}\,700" /> for planned savings and surplus cash flow.
+
 ### Example Working Out Cash Flow
 
 Mr Amir's fixed expenses are rent of <InlineMath math="\text{RM}\,1{,}200" />, a car instalment of <InlineMath math="\text{RM}\,650" /> and insurance of <InlineMath math="\text{RM}\,150" />. His variable expenses total <InlineMath math="\text{RM}\,1{,}800" />, and he saves <InlineMath math="\text{RM}\,450" />. Work out **his monthly cash flow**.
@@ -51,7 +55,9 @@ Mr Amir's fixed expenses are rent of <InlineMath math="\text{RM}\,1{,}200" />, a
 <BlockMath math="\text{Cash flow} = 4{,}500 - 2{,}000 - 1{,}800 - 450 = 250" />
 </MathContainer>
 
-A cash flow of <InlineMath math="\text{RM}\,250" /> is a **surplus**, so Mr Amir lives within his means. Check: <InlineMath math="2{,}000 + 1{,}800 + 450 + 250 = 4{,}500" />.
+A cash flow of <InlineMath math="\text{RM}\,250" /> is a **surplus**, so Mr Amir lives within his means. Verify by adding every part back to his net salary:
+
+<BlockMath math="2{,}000 + 1{,}800 + 450 + 250 = 4{,}500" />
 
 ### Cash Flow from Month to Month
 
@@ -83,7 +89,13 @@ Cash flow changes every month because variable expenses change. This graph shows
   ]}
 />
 
-The total cash flow over six months is <InlineMath math="250 + 180 - 120 + 300 + 260 + 240 = 1{,}110" /> ringgit. A deficit in one month can still be covered by surpluses in other months when the budget is planned.
+The six-month total adds every monthly surplus and subtracts the festive deficit:
+
+<BlockMath math="250 + 180 - 120 + 300 + 260 + 240 = 1{,}110" />
+
+That leaves a net surplus of <InlineMath math="\text{RM}\,1{,}110" /> across the half year. A deficit in one month can still be covered by surpluses in other months when the budget is planned.
+
+> Treat planned savings as a non-negotiable line item at the top of your budget rather than hoping leftover cash remains at the end of the month.
 
 ## The Fifty Thirty Twenty Budget Guide
 
@@ -119,22 +131,21 @@ To reach a savings target <InlineMath math="T" /> with monthly savings <InlineMa
   title={<>Accumulated Savings Heading for a Target</>}
   description={
     <>
-      Accumulated savings in thousands of ringgit,{" "}
-      <InlineMath math="\dfrac{mx}{1000}" />, against month{" "}
+      Accumulated savings in ringgit, <InlineMath math="mx" />, against month{" "}
       <InlineMath math="x" />. The horizontal line is the target of{" "}
-      <InlineMath math="6" /> thousand ringgit.
+      <InlineMath math="\text{RM}\,6{,}000" />.
     </>
   }
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 24 }, y: { min: 0, max: 12 } },
+    frame: { kind: "cartesian", x: { min: 0, max: 24 }, y: { min: 0, max: 12000 } },
     view: { kind: "fit", padding: 0.06 },
     parameters: [
       { name: "m", min: 200, max: 1000, value: 700, step: 50, label: "m" },
     ],
     objects: [
-      { id: "saved", kind: "function", appearance: "primary", formula: "m x/1000", domain: { min: 0, max: 24 } },
-      { id: "target", kind: "function", appearance: "construction", formula: "6 + 0x", domain: { min: 0, max: 24 } },
+      { id: "saved", kind: "function", appearance: "primary", formula: "m x", domain: { min: 0, max: 24 } },
+      { id: "target", kind: "function", appearance: "construction", formula: "6000 + 0x", domain: { min: 0, max: 24 } },
     ],
     readouts: [
       { key: "months", formula: "ceil(6000/m)" },
@@ -145,6 +156,8 @@ To reach a savings target <InlineMath math="T" /> with monthly savings <InlineMa
     months: <>Months to reach the target</>,
   }}
 />
+
+Drag <InlineMath math="m" /> higher and watch the crossing shift sharply to the left. Whenever that intersection lands between two whole months, the ceiling rule rounds up so you include the final month that completes the target.
 
 ### Example Time to Reach a Target
 
@@ -162,22 +175,22 @@ For long-term goals, **compound interest** helps money grow. Savings <InlineMath
   title={<>Savings Growing with Compound Interest</>}
   description={
     <>
-      Value of the savings in thousands of ringgit,{" "}
-      <InlineMath math="10\left(1 + \dfrac{r}{100}\right)^x" />, against year{" "}
-      <InlineMath math="x" />.
+      Value of the savings in ringgit,{" "}
+      <InlineMath math="10{,}000\left(1 + \dfrac{r}{100}\right)^x" />, against
+      year <InlineMath math="x" />.
     </>
   }
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 20 }, y: { min: 0, max: 35 } },
+    frame: { kind: "cartesian", x: { min: 0, max: 20 }, y: { min: 0, max: 35000 } },
     view: { kind: "fit", padding: 0.06 },
     parameters: [
       { name: "r", min: 1, max: 6, value: 4, step: 0.5, label: "r" },
       { name: "n", min: 0, max: 20, value: 10, step: 1, label: "n" },
     ],
     objects: [
-      { id: "growth", kind: "function", appearance: "primary", formula: "10(1 + r/100)^x", domain: { min: 0, max: 20 } },
-      { id: "now", kind: "marker", x: "n", y: "10(1 + r/100)^n", appearance: "warning" },
+      { id: "growth", kind: "function", appearance: "primary", formula: "10000(1 + r/100)^x", domain: { min: 0, max: 20 } },
+      { id: "now", kind: "marker", x: "n", y: "10000(1 + r/100)^n", appearance: "warning" },
     ],
     readouts: [
       { key: "value", formula: "10000(1 + r/100)^n" },
@@ -190,7 +203,11 @@ For long-term goals, **compound interest** helps money grow. Savings <InlineMath
   }}
 />
 
-At <InlineMath math="4\%" /> for <InlineMath math="10" /> years, <InlineMath math="10{,}000 \times 1.04^{10} = 14{,}802" /> ringgit, which is <InlineMath math="\text{RM}\,4{,}802" /> of interest without adding any new savings.
+At <InlineMath math="4\%" /> for <InlineMath math="10" /> years, the balance grows as:
+
+<BlockMath math="10{,}000 \times 1.04^{10} \approx 14{,}802" />
+
+That generates <InlineMath math="\text{RM}\,4{,}802" /> of interest without adding any new deposits.
 
 ## Common Mistakes about Financial Management
 
@@ -221,7 +238,9 @@ These questions move from budgets to savings plans. **Check every answer by addi
 
 <BlockMath math="3{,}800 - 1{,}650 - 1{,}400 - 380 = 370" />
 
-The cash flow is a **surplus** of <InlineMath math="\text{RM}\,370" />. Check: <InlineMath math="1{,}650 + 1{,}400 + 380 + 370 = 3{,}800" />.
+The cash flow is a **surplus** of <InlineMath math="\text{RM}\,370" />. Adding back confirms the total:
+
+<BlockMath math="1{,}650 + 1{,}400 + 380 + 370 = 3{,}800" />
 
 **Solution 2**: For example, I want to save <InlineMath math="\text{RM}\,2{,}400" /> in <InlineMath math="12" /> months by saving <InlineMath math="\text{RM}\,200" /> every month. This goal is **specific, measurable and time-bound**.
 

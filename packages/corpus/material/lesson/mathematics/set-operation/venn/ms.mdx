@@ -9,7 +9,9 @@ export const metadata = {
 
 ## Operasi Set Menggabungkan atau Memilih Unsur
 
-**Persilangan** <InlineMath math="A \cap B" /> ialah set unsur yang berada dalam kedua-dua <InlineMath math="A" /> dan <InlineMath math="B" />. **Kesatuan** <InlineMath math="A \cup B" /> ialah set unsur yang berada dalam <InlineMath math="A" />, dalam <InlineMath math="B" />, atau dalam kedua-duanya. **Pelengkap** <InlineMath math="A'" /> ialah set unsur dalam set semesta <InlineMath math="\xi" /> yang tidak berada dalam <InlineMath math="A" />. Gambar rajah Venn menunjukkan operasi ini sebagai kawasan. Dalam model di sini, kamu menggerakkan set untuk melihat persilangan, mengira unsur dengan prinsip inklusi dan eksklusi, dan menyelesaikan masalah tinjauan.
+**Persilangan** <InlineMath math="A \cap B" /> ialah set unsur dalam kedua-dua <InlineMath math="A" /> dan <InlineMath math="B" />, manakala **kesatuan** <InlineMath math="A \cup B" /> mengandungi unsur dalam <InlineMath math="A" />, dalam <InlineMath math="B" />, atau kedua-duanya. **Pelengkap** <InlineMath math="A'" /> ialah set unsur dalam set semesta <InlineMath math="\xi" /> di luar <InlineMath math="A" />.
+
+Gambar rajah Venn menunjukkan operasi ini sebagai kawasan. Dalam model di sini, kamu menggerakkan set untuk melihat persilangan, mengira unsur dengan prinsip inklusi dan eksklusi, dan menyelesaikan masalah tinjauan.
 
 ## Persilangan dan Kesatuan
 
@@ -121,6 +123,8 @@ Model ini melukis <InlineMath math="n(A \cup B)" /> bagi setiap nilai <InlineMat
   }}
 />
 
+Oleh sebab kecerunan garis ialah <InlineMath math="-1" />, setiap tambahan satu unsur sepunya mengurangkan saiz kesatuan sebanyak satu agar tiada kiraan berganda.
+
 ### Contoh Masalah Tinjauan
 
 Dalam sebuah kelas <InlineMath math="35" /> orang murid, <InlineMath math="18" /> orang suka bola sepak, <InlineMath math="15" /> orang suka badminton dan <InlineMath math="6" /> orang suka kedua-duanya. Cari **bilangan murid yang tidak suka kedua-dua sukan**.
@@ -150,13 +154,19 @@ Semak dengan model: pada <InlineMath math="a = 18" />, <InlineMath math="b = 15"
   chartConfig={{ value: { label: "Bilangan murid", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-Semak: <InlineMath math="12 + 6 + 9 + 8 = 35" />. Isi kawasan persilangan dahulu, kemudian kawasan sahaja, supaya tiada murid dikira dua kali.
+Sahkan bahawa keempat-empat kawasan yang tidak bertindih berjumlah tepat kepada bilangan murid kelas:
+
+<BlockMath math="12 + 6 + 9 + 8 = 35" />
+
+Isi kawasan persilangan dahulu, kemudian kawasan sahaja, supaya tiada murid dikira dua kali.
 
 ## Tiga Set
 
 Prinsip yang sama diperluas kepada **tiga set**, tetapi kini terdapat lebih banyak kawasan bertindih yang perlu diambil kira. Persilangan dua set ditolak sekali setiap satu, dan kawasan tengah ditambah semula kerana ia telah ditolak terlalu banyak kali:
 
 <BlockMath math="n(A \cup B \cup C) = n(A) + n(B) + n(C) - n(A \cap B) - n(A \cap C) - n(B \cap C) + n(A \cap B \cap C)" />
+
+> Perhatikan tanda yang berselang-seli: set tunggal menambah semua unsur, persilangan pasangan membuang kiraan berganda, dan bahagian tengah mengembalikan unsur yang ditambah tiga kali lalu ditolak tiga kali.
 
 ### Lapan Kawasan Tiga Set
 
@@ -201,6 +211,8 @@ Tiga set yang bertindih menghasilkan lapan kawasan. **Mulakan dengan kawasan ten
   }}
 />
 
+Seret <InlineMath math="k" /> ke atas untuk melihat ketiga-tiga bulatan bertindih pada satu teras tengah, kemudian turunkannya sehingga kawasan persilangan tiga itu lenyap sama sekali.
+
 ### Contoh Masalah Tiga Set
 
 Seramai <InlineMath math="50" /> orang murid ditanya tentang kelab. <InlineMath math="20" /> orang menyertai kelab sains, <InlineMath math="18" /> kelab matematik dan <InlineMath math="15" /> kelab seni. <InlineMath math="7" /> orang menyertai sains dan matematik, <InlineMath math="5" /> sains dan seni, <InlineMath math="4" /> matematik dan seni, dan <InlineMath math="2" /> orang menyertai ketiga-tiganya. Cari **bilangan murid yang tidak menyertai mana-mana kelab**.
@@ -230,7 +242,9 @@ Jadi <InlineMath math="50 - 39 = 11" /> orang murid tidak menyertai mana-mana ke
   chartConfig={{ value: { label: "Bilangan murid", colors: { light: ["var(--chart-2)"], dark: ["var(--chart-2)"] } } }}
 />
 
-Semak: <InlineMath math="2 + 5 + 3 + 2 + 10 + 9 + 8 + 11 = 50" />.
+Jumlah kelapan-lapan kawasan yang tidak bertindih kembali tepat kepada jumlah murid:
+
+<BlockMath math="2 + 5 + 3 + 2 + 10 + 9 + 8 + 11 = 50" />
 
 ## Kesilapan Lazim tentang Operasi Set
 
@@ -247,7 +261,7 @@ Kesilapan pertama paling kerap muncul dalam soalan tinjauan. **Tolak persilangan
 
 Soalan ini bergerak dari senarai unsur ke masalah tiga set. **Semak setiap jawapan dengan jumlah semua kawasan**.
 
-1. Diberi <InlineMath math="\xi = \{x : 1 \le x \le 12\}" />, <InlineMath math="P" /> ialah set gandaan <InlineMath math="3" /> dan <InlineMath math="Q" /> ialah set nombor genap. Senaraikan <InlineMath math="P \cap Q" /> dan <InlineMath math="(P \cup Q)'" />.
+1. Diberi set semesta integer <InlineMath math="\xi = \{1, 2, \ldots, 12\}" />, <InlineMath math="P" /> ialah set gandaan <InlineMath math="3" /> dan <InlineMath math="Q" /> ialah set nombor genap. Senaraikan <InlineMath math="P \cap Q" /> dan <InlineMath math="(P \cup Q)'" />.
 
 2. Diberi <InlineMath math="n(A) = 25" />, <InlineMath math="n(B) = 30" /> dan <InlineMath math="n(A \cup B) = 45" />. Cari <InlineMath math="n(A \cap B)" />.
 
@@ -259,16 +273,22 @@ Soalan ini bergerak dari senarai unsur ke masalah tiga set. **Semak setiap jawap
 
 **Penyelesaian 1**: <InlineMath math="P = \{3, 6, 9, 12\}" /> dan <InlineMath math="Q = \{2, 4, 6, 8, 10, 12\}" />, jadi <InlineMath math="P \cap Q = \{6, 12\}" />. **Kesatuan** ialah <InlineMath math="\{2, 3, 4, 6, 8, 9, 10, 12\}" />, jadi <InlineMath math="(P \cup Q)' = \{1, 5, 7, 11\}" />.
 
-**Penyelesaian 2**: Susun semula prinsip inklusi dan eksklusi:
+**Penyelesaian 2**: Susun semula prinsip inklusi dan eksklusi lalu semak:
 
+<MathContainer>
 <BlockMath math="n(A \cap B) = 25 + 30 - 45 = 10" />
-
-Semak: <InlineMath math="25 + 30 - 10 = 45" />.
+<BlockMath math="25 + 30 - 10 = 45" />
+</MathContainer>
 
 **Penyelesaian 3**: Seramai <InlineMath math="40 - 5 = 35" /> orang minum sekurang-kurangnya satu minuman:
 
+<MathContainer>
 <BlockMath math="n(K \cap T) = 22 + 19 - 35 = 6" />
+<BlockMath math="16 + 6 + 13 + 5 = 40" />
+</MathContainer>
 
-Semak: <InlineMath math="16 + 6 + 13 + 5 = 40" />.
+**Penyelesaian 4**: <InlineMath math="A \cap B = \{6\}" />, jadi <InlineMath math="(A \cap B)'" /> mengandungi semua unsur kecuali <InlineMath math="6" />. **Kesatuan pelengkap** memberi hasil yang sama:
 
-**Penyelesaian 4**: <InlineMath math="A \cap B = \{6\}" />, jadi <InlineMath math="(A \cap B)'" /> mengandungi semua unsur kecuali <InlineMath math="6" />. **Kesatuan pelengkap** <InlineMath math="A' \cup B' = \{1, 2, 3, 4, 5, 7, 8, 9, 10\}" /> juga mengandungi semua unsur kecuali <InlineMath math="6" />, jadi kedua-dua set sama.
+<BlockMath math="A' \cup B' = \{1, 2, 3, 4, 5, 7, 8, 9, 10\}" />
+
+Kedua-dua set mengandungi semua unsur kecuali <InlineMath math="6" />, jadi kedua-duanya sama.

@@ -9,7 +9,9 @@ export const metadata = {
 
 ## Pengurusan Kewangan Bermula dengan Matlamat dan Belanjawan
 
-**Pengurusan kewangan** ialah proses merancang dan mengawal penggunaan wang untuk mencapai matlamat. Proses ini ada lima langkah: **tetapkan matlamat, nilai kedudukan kewangan, bina pelan, laksanakan pelan, dan semak semula**. Alat utamanya ialah **belanjawan**, iaitu senarai pendapatan dan perbelanjaan bagi satu tempoh. Beza antara pendapatan dan perbelanjaan dipanggil **aliran tunai**. Dalam model di sini, kamu menganalisis belanjawan bulanan, menjejak aliran tunai dan mengira berapa lama untuk mencapai sasaran simpanan.
+**Pengurusan kewangan** ialah proses merancang dan mengawal penggunaan wang untuk mencapai matlamat. Proses ini ada lima langkah: **tetapkan matlamat, nilai kedudukan kewangan, bina pelan, laksanakan pelan, dan semak semula**.
+
+Alat utamanya ialah **belanjawan**, iaitu senarai pendapatan dan perbelanjaan bagi satu tempoh, manakala beza antara pendapatan dan perbelanjaan dipanggil **aliran tunai**. Dalam model di sini, kamu menganalisis belanjawan bulanan, menjejak aliran tunai dan mengira berapa lama untuk mencapai sasaran simpanan.
 
 ## Matlamat Kewangan SMART
 
@@ -43,6 +45,8 @@ Encik Amir menerima gaji bersih <InlineMath math="\text{RM}\,4{,}500" /> sebulan
   chartConfig={{ value: { label: "Jumlah", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
+Perhatikan bahawa perbelanjaan tetap dan tidak tetap bersama-sama mengambil <InlineMath math="\text{RM}\,3{,}800" /> daripada pendapatan bersih <InlineMath math="\text{RM}\,4{,}500" />, meninggalkan <InlineMath math="\text{RM}\,700" /> bagi simpanan terancang dan lebihan aliran tunai.
+
 ### Contoh Mengira Aliran Tunai
 
 Perbelanjaan tetap Encik Amir ialah sewa <InlineMath math="\text{RM}\,1{,}200" />, ansuran kereta <InlineMath math="\text{RM}\,650" /> dan insurans <InlineMath math="\text{RM}\,150" />. Perbelanjaan tidak tetapnya berjumlah <InlineMath math="\text{RM}\,1{,}800" />, dan dia menyimpan <InlineMath math="\text{RM}\,450" />. Kira **aliran tunai bulanannya**.
@@ -52,7 +56,9 @@ Perbelanjaan tetap Encik Amir ialah sewa <InlineMath math="\text{RM}\,1{,}200" /
 <BlockMath math="\text{Aliran tunai} = 4{,}500 - 2{,}000 - 1{,}800 - 450 = 250" />
 </MathContainer>
 
-Aliran tunai <InlineMath math="\text{RM}\,250" /> ialah **lebihan**, jadi Encik Amir hidup dalam kemampuannya. Semak: <InlineMath math="2{,}000 + 1{,}800 + 450 + 250 = 4{,}500" />.
+Aliran tunai <InlineMath math="\text{RM}\,250" /> ialah **lebihan**, jadi Encik Amir hidup dalam kemampuannya. Semak semula dengan menjumlahkan semua bahagian kembali kepada gaji bersih:
+
+<BlockMath math="2{,}000 + 1{,}800 + 450 + 250 = 4{,}500" />
 
 ### Aliran Tunai dari Bulan ke Bulan
 
@@ -84,7 +90,13 @@ Aliran tunai berubah setiap bulan kerana perbelanjaan tidak tetap berubah. Graf 
   ]}
 />
 
-Jumlah aliran tunai enam bulan ialah <InlineMath math="250 + 180 - 120 + 300 + 260 + 240 = 1{,}110" /> ringgit. Defisit satu bulan masih boleh ditampung oleh lebihan bulan lain jika belanjawan dirancang.
+Jumlah enam bulan menambah semua lebihan bulanan dan menolak defisit bulan perayaan:
+
+<BlockMath math="250 + 180 - 120 + 300 + 260 + 240 = 1{,}110" />
+
+Hasilnya ialah lebihan bersih <InlineMath math="\text{RM}\,1{,}110" /> sepanjang setengah tahun. Defisit satu bulan masih boleh ditampung oleh lebihan bulan lain jika belanjawan dirancang.
+
+> Anggap simpanan terancang sebagai item tetap di bahagian atas belanjawan, bukan mengharapkan baki wang pada hujung bulan.
 
 ## Panduan Belanjawan Lima Puluh Tiga Puluh Dua Puluh
 
@@ -120,21 +132,21 @@ Untuk mencapai sasaran simpanan <InlineMath math="T" /> dengan simpanan bulanan 
   title={<>Simpanan Terkumpul Menuju Sasaran</>}
   description={
     <>
-      Simpanan terkumpul dalam ribu ringgit, <InlineMath math="\dfrac{mx}{1000}" />,
-      terhadap bulan <InlineMath math="x" />. Garis mendatar ialah sasaran{" "}
-      <InlineMath math="6" /> ribu ringgit.
+      Simpanan terkumpul dalam ringgit, <InlineMath math="mx" />, terhadap bulan{" "}
+      <InlineMath math="x" />. Garis mendatar ialah sasaran{" "}
+      <InlineMath math="\text{RM}\,6{,}000" />.
     </>
   }
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 24 }, y: { min: 0, max: 12 } },
+    frame: { kind: "cartesian", x: { min: 0, max: 24 }, y: { min: 0, max: 12000 } },
     view: { kind: "fit", padding: 0.06 },
     parameters: [
       { name: "m", min: 200, max: 1000, value: 700, step: 50, label: "m" },
     ],
     objects: [
-      { id: "saved", kind: "function", appearance: "primary", formula: "m x/1000", domain: { min: 0, max: 24 } },
-      { id: "target", kind: "function", appearance: "construction", formula: "6 + 0x", domain: { min: 0, max: 24 } },
+      { id: "saved", kind: "function", appearance: "primary", formula: "m x", domain: { min: 0, max: 24 } },
+      { id: "target", kind: "function", appearance: "construction", formula: "6000 + 0x", domain: { min: 0, max: 24 } },
     ],
     readouts: [
       { key: "months", formula: "ceil(6000/m)" },
@@ -145,6 +157,8 @@ Untuk mencapai sasaran simpanan <InlineMath math="T" /> dengan simpanan bulanan 
     months: <>Bulan untuk mencapai sasaran</>,
   }}
 />
+
+Seret <InlineMath math="m" /> lebih tinggi dan lihat titik persilangan beralih cepat ke kiri. Setiap kali persilangan jatuh di antara dua nombor bulat, pembundaran ke atas memastikan bulan penutup yang melengkapkan sasaran tetap dikira.
 
 ### Contoh Tempoh Mencapai Sasaran
 
@@ -162,22 +176,22 @@ Bagi matlamat jangka panjang, **faedah kompaun** membantu wang bertambah. Simpan
   title={<>Pertumbuhan Simpanan dengan Faedah Kompaun</>}
   description={
     <>
-      Nilai simpanan dalam ribu ringgit,{" "}
-      <InlineMath math="10\left(1 + \dfrac{r}{100}\right)^x" />, terhadap tahun{" "}
-      <InlineMath math="x" />.
+      Nilai simpanan dalam ringgit,{" "}
+      <InlineMath math="10{,}000\left(1 + \dfrac{r}{100}\right)^x" />, terhadap
+      tahun <InlineMath math="x" />.
     </>
   }
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 20 }, y: { min: 0, max: 35 } },
+    frame: { kind: "cartesian", x: { min: 0, max: 20 }, y: { min: 0, max: 35000 } },
     view: { kind: "fit", padding: 0.06 },
     parameters: [
       { name: "r", min: 1, max: 6, value: 4, step: 0.5, label: "r" },
       { name: "n", min: 0, max: 20, value: 10, step: 1, label: "n" },
     ],
     objects: [
-      { id: "growth", kind: "function", appearance: "primary", formula: "10(1 + r/100)^x", domain: { min: 0, max: 20 } },
-      { id: "now", kind: "marker", x: "n", y: "10(1 + r/100)^n", appearance: "warning" },
+      { id: "growth", kind: "function", appearance: "primary", formula: "10000(1 + r/100)^x", domain: { min: 0, max: 20 } },
+      { id: "now", kind: "marker", x: "n", y: "10000(1 + r/100)^n", appearance: "warning" },
     ],
     readouts: [
       { key: "value", formula: "10000(1 + r/100)^n" },
@@ -190,7 +204,11 @@ Bagi matlamat jangka panjang, **faedah kompaun** membantu wang bertambah. Simpan
   }}
 />
 
-Pada kadar <InlineMath math="4\%" /> selama <InlineMath math="10" /> tahun, <InlineMath math="10{,}000 \times 1.04^{10} = 14{,}802" /> ringgit, iaitu faedah <InlineMath math="\text{RM}\,4{,}802" /> tanpa menambah simpanan baharu.
+Pada kadar <InlineMath math="4\%" /> selama <InlineMath math="10" /> tahun, bakinya membesar kepada:
+
+<BlockMath math="10{,}000 \times 1.04^{10} \approx 14{,}802" />
+
+Ini menghasilkan faedah <InlineMath math="\text{RM}\,4{,}802" /> tanpa menambah simpanan baharu.
 
 ## Kesilapan Lazim tentang Pengurusan Kewangan
 
@@ -221,7 +239,9 @@ Soalan ini bergerak dari belanjawan ke perancangan simpanan. **Semak setiap jawa
 
 <BlockMath math="3{,}800 - 1{,}650 - 1{,}400 - 380 = 370" />
 
-Aliran tunai **lebihan** <InlineMath math="\text{RM}\,370" />. Semak: <InlineMath math="1{,}650 + 1{,}400 + 380 + 370 = 3{,}800" />.
+Aliran tunai **lebihan** <InlineMath math="\text{RM}\,370" />. Menjumlahkan semula mengesahkan pendapatan bersihnya:
+
+<BlockMath math="1{,}650 + 1{,}400 + 380 + 370 = 3{,}800" />
 
 **Penyelesaian 2**: Contohnya, saya mahu menyimpan <InlineMath math="\text{RM}\,2{,}400" /> dalam <InlineMath math="12" /> bulan dengan menyimpan <InlineMath math="\text{RM}\,200" /> setiap bulan. Matlamat ini **spesifik, boleh diukur dan bertempoh**.
 
