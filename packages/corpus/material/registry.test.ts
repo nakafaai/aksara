@@ -313,7 +313,11 @@ layer(NodeServices.layer)("material registry", (it) => {
           ],
         ]);
 
-        const [collision, orphan] = yield* Effect.all([
+        const values = {
+          routeSlugs: { de: "werte", en: "values", id: "nilai" },
+          slug: "values",
+        };
+        const [self, collision, orphan] = yield* Effect.all([
           rejectRegistry([
             {
               ...source,
@@ -321,14 +325,22 @@ layer(NodeServices.layer)("material registry", (it) => {
             },
           ]),
           rejectRegistry([
+            {
+              ...source,
+              retired: [{ ...retired, routeSlugs: { en: "values" } }],
+              sections: [...source.sections, values],
+            },
+          ]),
+          rejectRegistry([
             { ...source, retired: [{ ...retired, successor: "missing" }] },
           ]),
         ]);
+        expect(self).toMatchObject({ _tag: "MaterialRegistryError" });
         expect(collision).toMatchObject({
           _tag: "MaterialRouteError",
           appLocale: "en",
           publicPath:
-            "subjects/mathematics/function-composition-inverse-function/function-concept",
+            "subjects/mathematics/function-composition-inverse-function/values",
         });
         expect(orphan).toMatchObject({
           _tag: "MaterialSuccessorError",

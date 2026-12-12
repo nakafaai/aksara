@@ -98,6 +98,7 @@ const splitMirror = (root: string, retired?: string) =>
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     yield* fileSystem.remove(path.join(root, LESSON, "mirror"), {
+      force: true,
       recursive: true,
     });
     yield* writeFiles(root, {

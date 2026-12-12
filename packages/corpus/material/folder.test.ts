@@ -1,8 +1,12 @@
 import { NodeServices } from "@effect/platform-node";
 import { expect, layer } from "@effect/vitest";
+import { CorpusSourcePathSchema } from "@nakafa/aksara-contracts/ids";
 import { Array as Arr, Effect, FileSystem, Path } from "effect";
-
-import { discoverMaterialSources } from "#corpus/material/folder";
+import {
+  decodeLessonText,
+  decodeSectionText,
+  discoverMaterialSources,
+} from "#corpus/material/folder";
 import { CHECKOUT_ROOT } from "#corpus/test/root";
 
 /** One real lesson with one section, which the fixtures copy and change. */
@@ -120,6 +124,42 @@ layer(NodeServices.layer)("lesson folder discovery", (it) => {
           _tag: "MaterialFolderError",
           folder: `packages/corpus/material/lesson/${lesson}${folder}`,
           reason,
+        });
+      })
+  );
+
+  it.effect(
+    "decodes a lesson's and a section's module text as any revision held it, and refuses text that is not one",
+    () =>
+      Effect.gen(function* () {
+        const fileSystem = yield* FileSystem.FileSystem;
+        const path = yield* Path.Path;
+        const lesson = CorpusSourcePathSchema.make(REAL_LESSON);
+        const section = CorpusSourcePathSchema.make(
+          `${REAL_LESSON}/${REAL_SECTION}`
+        );
+        const read = (folder: string, file: string) =>
+          fileSystem.readFileString(path.join(CHECKOUT_ROOT, folder, file));
+
+        const authored = yield* decodeLessonText(
+          lesson,
+          yield* read(lesson, "source.ts")
+        );
+        const routes = yield* decodeSectionText(
+          section,
+          yield* read(section, "section.ts")
+        );
+        const refused = yield* Effect.flip(
+          decodeSectionText(section, "const section = {")
+        );
+
+        expect(authored.key).toBe("lesson.biology.cell-organisation");
+        expect(authored.sections).toContain(REAL_SECTION);
+        expect(routes.routeSlugs.en).toBeDefined();
+        expect(refused).toMatchObject({
+          _tag: "MaterialFolderError",
+          folder: section,
+          reason: "invalid",
         });
       })
   );
