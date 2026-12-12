@@ -7,10 +7,10 @@ const section: LessonSection = {
     "https://openstax.org/books/chemistry-2e/pages/10-5-the-solid-state-of-matter",
   ],
   routeSlugs: {
-    en: "types-of-chemical-bonds",
-    id: "jenis-ikatan-kimia",
-    de: "bindungsarten",
-    ms: "jenis-ikatan-kimia",
+    en: "hydrogen-bonds-and-metallic-bonds",
+    id: "ikatan-hidrogen-dan-ikatan-logam",
+    de: "wasserstoffbruecken-und-metallbindung",
+    ms: "ikatan-hidrogen-dan-ikatan-logam",
   },
 };
 

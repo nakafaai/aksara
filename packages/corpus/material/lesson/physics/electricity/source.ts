@@ -5,6 +5,18 @@ const lesson: LessonModule = {
   domain: "physics",
   key: "lesson.physics.electricity",
   kind: "lesson",
+  retired: [
+    {
+      routeSlugs: {
+        en: "current-resistance-and-power",
+        id: "arus-hambatan-dan-daya",
+        de: "stromstaerke-widerstand-und-leistung",
+        ms: "arus-rintangan-dan-kuasa",
+      },
+      slug: "current-resistance",
+      successor: "current-potential",
+    },
+  ],
   routeSlugs: {
     en: "electricity",
     id: "listrik",
