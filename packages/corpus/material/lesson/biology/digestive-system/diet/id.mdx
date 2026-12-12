@@ -1,0 +1,169 @@
+export const metadata = {
+  title: "Gizi Seimbang dan Energi Makanan",
+  description:
+    "Cocokkan tujuh kelompok zat makanan dengan fungsinya, jumlahkan energi dalam satu porsi, ukur energi makanan dengan kalorimeter, dan hitung indeks massa tubuh.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Nutrisi dan Sistem Pencernaan Manusia",
+};
+
+## Tujuh Kelompok Zat Makanan
+
+Sepiring nasi campur berisi nasi, telur, kacang, ikan teri, dan sayur dalam satu porsi. **Gizi seimbang** memuat ketujuh kelompok zat makanan dalam jumlah yang tepat, dan setiap kelompok punya fungsi sendiri di dalam tubuh:
+
+| Kelompok | Fungsi utama | Contoh sumber |
+| :--- | :--- | :--- |
+| Karbohidrat | Sumber energi utama | Nasi, roti, kentang |
+| Protein | Pertumbuhan dan perbaikan sel, enzim | Telur, ikan, kacang-kacangan |
+| Lemak | Cadangan energi, penahan panas, membran sel | Minyak goreng, mentega, kacang |
+| Vitamin | Membantu reaksi tubuh, misalnya vitamin C untuk gusi sehat | Buah, sayur |
+| Mineral | Zat besi untuk hemoglobin, kalsium untuk tulang dan gigi | Bayam, susu, ikan teri |
+| Serat | Menambah massa agar makanan bergerak di usus | Sayur, biji-bijian utuh |
+| Air | Pelarut, pengangkut, dan pendingin tubuh | Minuman, buah, sup |
+
+Karbohidrat, protein, dan lemak berupa molekul besar yang tidak dapat menembus dinding usus. **Pencernaan** memecahnya menjadi molekul kecil yang larut, seperti glukosa, asam amino, asam lemak, dan gliserol, yang dapat diserap tubuh.
+
+Cara makanan diurai dan diserap ada di [pencernaan dan penyerapan](/id/materi/biologi/sistem-pencernaan/pencernaan-dan-penyerapan), sedangkan enzim yang bekerja di baliknya ada di [cara kerja enzim](/id/materi/biologi/sistem-pencernaan/cara-kerja-enzim).
+
+## Energi dalam Setiap Gram
+
+Karbohidrat, protein, dan lemak sama-sama melepaskan energi saat respirasi, tetapi **jumlahnya per gram tidak sama**. Diagram berikut membandingkan satu gram dari masing-masing zat.
+
+<BarChart
+  title={<>Nilai Energi Setiap Gram Zat Makanan</>}
+  description={
+    <>
+      Energi yang dilepaskan satu gram karbohidrat, protein, dan lemak dalam
+      kilojoule.
+    </>
+  }
+  yAxisLabel="Nilai energi (kJ g⁻¹)"
+  data={[
+    { name: "Karbohidrat", value: 17 },
+    { name: "Protein", value: 17 },
+    { name: "Lemak", value: 37 },
+  ]}
+  chartConfig={{ value: { label: "Nilai energi", colors: { light: ["var(--chart-2)"], dark: ["var(--chart-2)"] } } }}
+/>
+
+Lemak memberi sekitar <InlineMath math="37\ \text{kJ}" /> per gram, lebih dari dua kali <InlineMath math="17\ \text{kJ}" /> dari karbohidrat atau protein. Untuk menghitung energi satu porsi, kalikan setiap massa dengan nilai energinya lalu jumlahkan. Porsi berisi <InlineMath math="60\ \text{g}" /> karbohidrat, <InlineMath math="20\ \text{g}" /> protein, dan <InlineMath math="15\ \text{g}" /> lemak memberi:
+
+<BlockMath math="E = 60 \times 17 + 20 \times 17 + 15 \times 37 = 1915\ \text{kJ}" />
+
+Lemak hanya seperenam dari massanya, tetapi menyumbang **hampir sepertiga energinya**.
+
+> Lemak menyimpan energi lebih dari dua kali lipat per gram dibanding karbohidrat atau protein, sehingga sedikit lemak sudah menambah banyak energi pada makanan.
+
+## Mengukur Energi Makanan
+
+Energi dalam makanan dapat diukur dengan membakarnya di bawah air. **Kalorimeter** sederhana berupa tabung berisi air yang dipegang di atas sampel makanan yang terbakar, dengan termometer untuk mencatat kenaikan suhu air.
+
+### Makanan Memanaskan Air
+
+Kalor yang diterima air dan **nilai energi** makanan adalah:
+
+<BlockMath math="Q = mc\Delta\theta, \qquad \text{Nilai energi} = \frac{Q}{m_{\text{makanan}}}" />
+
+Di sini <InlineMath math="m" /> adalah massa air, <InlineMath math="c" /> adalah kalor jenis air sebesar <InlineMath math="4{,}2\ \text{J g}^{-1}\,{}^\circ\text{C}^{-1}" />, dan <InlineMath math="\Delta\theta" /> adalah kenaikan suhu. Membakar <InlineMath math="1{,}0\ \text{g}" /> kacang menaikkan suhu <InlineMath math="20\ \text{g}" /> air sebesar <InlineMath math="30^\circ\text{C}" />:
+
+<BlockMath math="Q = 20 \times 4{,}2 \times 30 = 2520\ \text{J} = 2{,}52\ \text{kJ}" />
+
+Jadi, kacang itu memberi sekitar <InlineMath math="2{,}52\ \text{kJ}" /> per gram. **Ulangi pembakaran** dengan massa berbeda untuk memeriksa apakah hasilnya tetap.
+
+### Mengapa Hasilnya Rendah
+
+Diagram pencar berikut menunjukkan kenaikan suhu terhadap massa kacang untuk lima kali pembakaran di bawah volume air yang sama. Bandingkan polanya dengan energi kacang yang sebenarnya.
+
+<ScatterDiagram
+  title={<>Kenaikan Suhu Air terhadap Massa Kacang yang Dibakar</>}
+  description={
+    <>
+      Setiap titik ialah satu pembakaran di bawah{" "}
+      <InlineMath math="20\ \text{cm}^3" /> air. Kalor yang lolos ke udara
+      membuat hasil kalorimeter sederhana lebih rendah daripada nilai aslinya.
+    </>
+  }
+  xAxisLabel="Massa kacang (g)"
+  yAxisLabel="Kenaikan suhu (°C)"
+  calculateRegressionLine
+  datasets={[
+    {
+      name: "Kacang tanah",
+      color: "var(--chart-1)",
+      points: [
+        { x: 0.2, y: 6.1 },
+        { x: 0.4, y: 11.8 },
+        { x: 0.6, y: 18.2 },
+        { x: 0.8, y: 23.9 },
+        { x: 1.0, y: 30.0 },
+      ],
+    },
+  ]}
+/>
+
+Titik-titiknya naik hampir sebanding dengan massa, jadi metodenya konsisten. Namun, kacang sebenarnya mengandung sekitar <InlineMath math="24\ \text{kJ}" /> per gram, hampir sepuluh kali lebih banyak. Sebagian besar kalor **lepas ke udara dan kaca**, dan sebagian kacang tidak terbakar habis.
+
+## Indeks Massa Tubuh
+
+**Indeks massa tubuh**, atau IMT, memeriksa apakah massa seseorang sesuai dengan tinggi badannya. Bagi massa dalam kilogram dengan kuadrat tinggi dalam meter:
+
+<BlockMath math="\text{IMT} = \frac{\text{massa dalam kg}}{(\text{tinggi dalam m})^2}" />
+
+Bagi orang dewasa, IMT dari <InlineMath math="18{,}5" /> hingga <InlineMath math="25" /> adalah rentang sehat. Pada grafik berikut, atur tinggi dan IMT, lalu bandingkan massa yang sesuai dengan kedua garis acuan.
+
+<MathVisual
+  title={<>Massa Tubuh untuk Setiap Tinggi pada IMT Tertentu</>}
+  description={
+    <>
+      Tinggi di atas <InlineMath math="140\ \text{cm}" /> terhadap massa tubuh
+      pada IMT <InlineMath math="b" /> di antara kurva acuan{" "}
+      <InlineMath math="18{,}5" /> dan <InlineMath math="25" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 6.8 }, y: { min: 0, max: 7.2 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "b", min: 15, max: 35, value: 22, step: 0.5, label: "b" },
+      { name: "h", min: 14, max: 20, value: 16, step: 0.1, label: "h" },
+    ],
+    objects: [
+      { id: "chosen", kind: "function", appearance: "primary", formula: "b (x + 14)^2/2000", domain: { min: 0, max: 6 } },
+      { id: "under", kind: "function", appearance: "reference", formula: "18.5(x + 14)^2/2000", domain: { min: 0, max: 6 } },
+      { id: "over", kind: "function", appearance: "reference", formula: "25(x + 14)^2/2000", domain: { min: 0, max: 6 } },
+      { id: "now", kind: "marker", x: "h - 14", y: "b h^2/2000", appearance: "warning" },
+    ],
+    labels: [
+      { key: "tag-under", objectId: "under", at: { x: 6, y: 3.7 }, placement: "right" },
+      { key: "tag-over", objectId: "over", at: { x: 6, y: 5 }, placement: "right" },
+    ],
+    readouts: [
+      { key: "mass", formula: "b h^2/100" },
+    ],
+  }}
+  labels={{
+    "tag-under": <InlineMath math="18{,}5" />,
+    "tag-over": <InlineMath math="25" />,
+    b: <>Indeks massa tubuh <InlineMath math="b" /></>,
+    h: <>Tinggi <InlineMath math="h" /> dalam desimeter</>,
+    mass: <>Massa tubuh dalam kilogram</>,
+  }}
+/>
+
+Siswa setinggi <InlineMath math="1{,}60\ \text{m}" /> dengan massa <InlineMath math="72\ \text{kg}" /> memiliki IMT:
+
+<BlockMath math="\text{IMT} = \frac{72}{1{,}60^2} = \frac{72}{2{,}56} \approx 28{,}1" />
+
+Nilai itu di atas rentang sehat, jadi siswa itu **kelebihan berat badan**. Untuk remaja, dokter membandingkan IMT dengan grafik pertumbuhan untuk usia dan jenis kelamin yang sama, jadi anggap rentang dewasa sebagai panduan kasar.
+
+## Malnutrisi dan Kesehatan
+
+**Malnutrisi** berarti makan terlalu banyak atau terlalu sedikit satu atau beberapa zat makanan, bukan hanya kelaparan. Setiap ketidakseimbangan punya akibat sendiri:
+
+- Kelebihan energi selama berbulan-bulan disimpan sebagai lemak dan menyebabkan **obesitas**, yang meningkatkan risiko penyakit jantung dan diabetes.
+- Kekurangan protein pada anak kecil menyebabkan **kwashiorkor**, dengan perut membuncit dan pertumbuhan lambat.
+- Kekurangan serat memperlambat makanan di usus dan menyebabkan **sembelit**.
+- Kekurangan vitamin C menyebabkan skorbut, dan kekurangan vitamin D atau kalsium menyebabkan rakitis.
+
+Makan tidak teratur juga dapat memicu **gastritis** atau maag, yaitu radang pada dinding lambung, karena lambung tetap mengeluarkan asam meskipun sedang kosong.

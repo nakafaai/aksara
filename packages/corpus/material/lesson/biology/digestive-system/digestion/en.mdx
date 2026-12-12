@@ -1,0 +1,105 @@
+export const metadata = {
+  title: "Digestion and Absorption",
+  description:
+    "Follow food along the alimentary canal, compare physical and chemical digestion, match each enzyme to its organ, and see how villi absorb nutrients.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Nutrition and the Human Digestive System",
+};
+
+## Along the Alimentary Canal
+
+Food travels through a muscular tube about nine metres long, the **alimentary canal**. In order, it passes the mouth, oesophagus, stomach, duodenum, ileum, colon and rectum, and leaves through the anus.
+
+Three organs outside the canal pour juices into it. The **salivary glands** release saliva into the mouth, the **pancreas** releases pancreatic juice into the duodenum, and the **liver** makes bile, which the gall bladder stores and releases into the duodenum.
+
+Why the body needs this food at all comes in [balanced diet and food energy](/en/subjects/biology/digestive-system/balanced-diet-and-food-energy).
+
+## Two Kinds of Digestion
+
+**Physical digestion** breaks food into smaller pieces without changing its molecules. Teeth cut and grind, the stomach wall churns food with gastric juice, and **peristalsis**, waves of muscle contraction, pushes it along the canal. Smaller pieces give enzymes a larger surface to work on.
+
+**Chemical digestion** uses enzymes to split large molecules into small ones by hydrolysis, adding water across each bond that breaks. Bile helps without any enzyme. It breaks fat into tiny droplets, called **emulsification**, and neutralises the acid that leaves the stomach.
+
+> Bile contains no enzymes. It speeds up fat digestion only by emulsifying fat, which gives lipase a far larger surface to act on.
+
+## Enzymes along the Gut
+
+Each part of the canal releases its own juice with its own **digestive enzymes**:
+
+| Place | Secretion | Enzymes | Action |
+| :--- | :--- | :--- | :--- |
+| Mouth | Saliva | Salivary amylase | Starch to maltose |
+| Stomach | Gastric juice and hydrochloric acid | Pepsin, rennin | Protein to polypeptides, caseinogen to casein |
+| Duodenum | Pancreatic juice and bile | Amylase, trypsin, lipase | Breaks down starch, polypeptides, and lipids |
+| Ileum | Intestinal juice | Maltase, sucrase, lactase, erepsin, lipase | Disaccharides to monosaccharides, peptides to amino acids |
+
+Starch shows how the work is shared. Salivary amylase starts on it in the mouth, pancreatic amylase continues in the duodenum, and maltase in the ileum finishes the job, leaving glucose that can be absorbed.
+
+Each enzyme also needs **the right pH**. The graph below shows the activity of pepsin, amylase and trypsin across the pH scale. Slide the pH and compare the three enzymes.
+
+<MathVisual
+  title={<>Activity of Digestive Enzymes at Different pH</>}
+  description={
+    <>
+      Relative activity of pepsin (optimum <InlineMath math="2" />), amylase
+      (optimum <InlineMath math="7" />), and trypsin (optimum{" "}
+      <InlineMath math="8" />).
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 14 }, y: { min: 0, max: 10.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "p", min: 0, max: 14, value: 2, step: 0.5, label: "p" },
+    ],
+    objects: [
+      { id: "pepsin", kind: "function", appearance: "primary", formula: "10exp(-(x - 2)^2/2)", domain: { min: 0, max: 14 } },
+      { id: "amylase", kind: "function", appearance: "secondary", formula: "10exp(-(x - 7)^2/2)", domain: { min: 0, max: 14 } },
+      { id: "trypsin", kind: "function", appearance: "reference", formula: "10exp(-(x - 8)^2/2)", domain: { min: 0, max: 14 } },
+      { id: "now", kind: "marker", x: "p", y: "10exp(-(p - 2)^2/2)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "pepsin", formula: "10exp(-(p - 2)^2/2)" },
+      { key: "amylase", formula: "10exp(-(p - 7)^2/2)" },
+      { key: "trypsin", formula: "10exp(-(p - 8)^2/2)" },
+    ],
+  }}
+  labels={{
+    p: <>pH of the medium <InlineMath math="p" /></>,
+    pepsin: <>Pepsin activity</>,
+    amylase: <>Amylase activity</>,
+    trypsin: <>Trypsin activity</>,
+  }}
+/>
+
+Pepsin peaks near <InlineMath math="\text{pH}\ 2" />, in the acid of the stomach, while amylase peaks near <InlineMath math="\text{pH}\ 7" /> and trypsin near <InlineMath math="\text{pH}\ 8" />. So salivary amylase stops working once it is swallowed into the stomach, and alkaline pancreatic juice lets the enzymes of the duodenum work.
+
+## Absorption in the Ileum
+
+Digested food is absorbed mostly in the **ileum**, the longest part of the small intestine. Its inner wall is folded into millions of finger-shaped **villi**, and each villus is built to take in nutrients quickly.
+
+### Villi and Microvilli
+
+A villus has **four features** that speed up absorption:
+
+- Microvilli on its surface cells give a huge surface area.
+- Its wall is one cell thick, so nutrients diffuse only a short distance.
+- A dense network of blood capillaries carries nutrients away and keeps the concentration gradient steep.
+- A central lacteal collects fatty acids and glycerol.
+
+### Blood or Lacteal
+
+Absorbed nutrients leave the villus by **two routes**:
+
+- Glucose and amino acids enter the blood capillaries and travel in the hepatic portal vein to the liver.
+- Fatty acids and glycerol enter the lacteal, travel through the lymph vessels and join the blood near the heart.
+
+So the liver receives every absorbed sugar and amino acid first, which lets it **control what reaches the rest of the body**.
+
+## Assimilation and Defaecation
+
+**Assimilation** is the use of absorbed nutrients by the cells. The liver stores extra glucose as glycogen and breaks down extra amino acids into urea. Other cells use amino acids to build proteins and use lipids to build membranes or store energy.
+
+What cannot be digested, mainly fibre, moves on into the **colon**, where most of the remaining water and mineral salts are absorbed. The rest forms faeces, which are stored in the rectum and leave through the anus in **defaecation**. Fibre keeps faeces soft and helps prevent constipation.

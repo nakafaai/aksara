@@ -1,0 +1,302 @@
+export const metadata = {
+  title: "Wie Enzyme arbeiten",
+  description:
+    "Verfolge ein Enzym vom Ribosom in den Darm, teste die Spezifität des aktiven Zentrums, denaturiere Enzyme mit Hitze und Säure und untersuche Sättigung und Lactase.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Ernährung und menschliches Verdauungssystem",
+};
+
+## Enzyme für den Export
+
+Ein **Enzym** ist ein Protein, das eine chemische Reaktion beschleunigt, ohne verbraucht zu werden. Manche Enzyme arbeiten in der Zelle, die sie bildet. Verdauungsenzyme arbeiten draußen im Darm, also muss die Zelle sie verpacken und ausschleusen.
+
+Vergleiche im Modell unten die beiden Wege in einer Zelle der Bauchspeicheldrüse. Wechsle zwischen einem Enzym, das in der Zelle bleibt, und der **Pankreasamylase**, die ausgeschleust wird.
+
+<EnzymeSecretionLab
+  title={<>Wege intrazellulärer und extrazellulärer Enzyme</>}
+  description={
+    <>
+      Vergleiche den Aufbau intrazellulärer Enzyme mit dem Sekretionsweg der
+      Pankreasamylase in einer Drüsenzelle.
+    </>
+  }
+  labels={{
+    example: <>Beispielenzym</>,
+    examples: {
+      extracellular: <>Pankreasamylase</>,
+      intracellular: <>Enzyme der Glykolyse</>,
+    },
+    parts: {
+      duct: "Ausführgang",
+      golgi: "Golgi-Apparat",
+      membrane: "Plasmamembran",
+      nucleus: "Zellkern",
+      reticulum: "Raues endoplasmatisches Retikulum",
+      ribosome: "Ribosom",
+      vesicle: "Sekretvesikel",
+    },
+    place: <>Wirkungsort</>,
+    places: {
+      extracellular: <>Dünndarm</>,
+      intracellular: <>Cytoplasma</>,
+    },
+    route: "Enzymart",
+    routes: {
+      extracellular: "Extrazelluläres Enzym",
+      intracellular: "Intrazelluläres Enzym",
+    },
+    step: <>Aktueller Schritt</>,
+    steps: {
+      boundRibosome: <>Gebundenes Ribosom baut die Kette</>,
+      cytoplasm: <>Enzym wirkt direkt im Cytoplasma</>,
+      exocytosis: <>Exozytose gibt das Enzym in den Gang ab</>,
+      freeRibosome: <>Freies Ribosom baut das Enzym im Cytoplasma</>,
+      golgi: <>Golgi-Apparat verändert und verpackt es</>,
+      nucleus: <>mRNA verlässt den Zellkern</>,
+      reticulum: <>Protein faltet sich im rauen Retikulum</>,
+      secretory: <>Sekretvesikel trägt es zur Membran</>,
+      transport: <>Transportvesikel bringt es zum Golgi</>,
+    },
+    view: "Aufgeschnittene Drüsenzelle der Bauchspeicheldrüse mit Organellen",
+  }}
+  routes={["intracellular", "extracellular"]}
+/>
+
+Ein Enzym, das in der Zelle bleibt, entsteht an freien Ribosomen im Cytoplasma. Amylase entsteht am rauen endoplasmatischen Retikulum, wird vom Golgi-Apparat in Vesikel verpackt und per **Exozytose** abgegeben. Darum sind Zellen der Bauchspeicheldrüse voller rauem endoplasmatischem Retikulum und Golgi-Stapeln.
+
+Wo diese Enzyme im Darm wirken, steht bei [Verdauung und Aufnahme](/de/faecher/biologie/verdauungssystem/verdauung-und-aufnahme).
+
+## Form des aktiven Zentrums
+
+Jedes Enzym hat ein **aktives Zentrum**, eine Tasche, deren Form nur zu einem Substrat passt. Im Schlüssel-Schloss-Modell passt das Substrat genau hinein. Im **Induced-Fit-Modell** verformt sich das Zentrum beim Binden leicht und umschließt das Substrat fester.
+
+Teste im Modell unten Lactase, Saccharase und Maltase mit jedem Zucker in beiden Modellen und finde heraus, welche Paare reagieren.
+
+<ActiveSiteLab
+  title={<>Substratspezifität der Zweifachzucker-Enzyme</>}
+  description={
+    <>
+      Teste Lactase, Saccharase und Maltase mit Lactose, Saccharose und Maltose
+      im Schlüssel-Schloss- sowie Induced-Fit-Modell.
+    </>
+  }
+  enzymes={["lactase", "sucrase", "maltase"]}
+  labels={{
+    enzyme: "Enzym",
+    enzymes: {
+      lactase: "Lactase",
+      maltase: "Maltase",
+      sucrase: "Saccharase",
+    },
+    fits: <>Substrat passt ins aktive Zentrum</>,
+    model: "Bindungsmodell",
+    models: {
+      inducedFit: "Induced Fit",
+      lockKey: "Schlüssel-Schloss",
+    },
+    no: <>nein</>,
+    parts: {
+      complex: "Enzym-Substrat-Komplex",
+      site: "Aktives Zentrum",
+      water: "Wasser",
+    },
+    products: <>Produkte</>,
+    reused: <>Durch dieses Enzym gespaltene Substrate</>,
+    substrate: "Substrat",
+    substrates: {
+      lactose: "Lactose",
+      maltose: "Maltose",
+      sucrose: "Saccharose",
+    },
+    sugars: {
+      fructose: "Fructose",
+      galactose: "Galactose",
+      glucose: "Glucose",
+    },
+    view: "Ein Enzymmolekül mit aktivem Zentrum zwischen Zuckermolekülen",
+    yes: <>ja</>,
+  }}
+  models={["lockKey", "inducedFit"]}
+  substrates={["lactose", "sucrose", "maltose"]}
+/>
+
+Nur passende Paare reagieren. Lactase spaltet Lactose in Glucose und Galactose, Saccharase spaltet Saccharose in Glucose und Fructose, und Maltase spaltet Maltose in zwei Glucosemoleküle. Nach jeder Reaktion ist das Enzym **unverändert und wieder einsatzbereit**.
+
+## Denaturierung durch Hitze
+
+Jedes Enzym arbeitet bei seiner **optimalen Temperatur** und seinem **optimalen pH-Wert** am schnellsten. Darunter bewegen sich die Moleküle langsam und stoßen seltener zusammen. Weit darüber oder beim falschen pH-Wert brechen Bindungen, die das Protein in Form halten, und das aktive Zentrum verformt sich. Das ist die **Denaturierung**, und sie ist nicht umkehrbar.
+
+Ändere im Modell unten die Badtemperatur für Amylase oder den pH-Wert für Pepsin und drücke dann auf Wiederherstellen, um zu sehen, ob sich das Enzym erholt.
+
+<DenatureLab
+  title={<>Temperatureinfluss bei Amylase und pH-Einfluss bei Pepsin</>}
+  description={
+    <>
+      Stelle die Wasserbadtemperatur für den Iodtest der Amylase oder den
+      pH-Wert für Pepsin ein und prüfe mit Zurücksetzen auf Denaturierung.
+    </>
+  }
+  enzymes={["amylase", "pepsin"]}
+  labels={{
+    active: <>Enzyme mit intaktem aktivem Zentrum</>,
+    collisions: <>Wirksame Stöße pro Sekunde</>,
+    endpoint: <>Zeit bis Substrat verbraucht ist</>,
+    enzyme: "Versuch",
+    enzymes: {
+      amylase: "Amylase und Stärke",
+      pepsin: "Pepsin und Eiweiß",
+    },
+    never: <>nie erreicht</>,
+    parts: {
+      bath: "Wasserbad",
+      lens: "Lupe auf aktives Zentrum",
+      thermometer: "Thermometer",
+      tile: "Tüpfelplatte",
+      tube: "Reagenzglas",
+    },
+    ph: "pH-Wert der Lösung",
+    rate: <>Relative Reaktionsrate</>,
+    restore: "Zurück zu optimalen Bedingungen",
+    temperature: "Temperatur des Wasserbads",
+    test: <>Aktuelles Testergebnis</>,
+    tests: {
+      clear: <>Trübung jetzt klar</>,
+      cloudy: <>Suspension noch trüb</>,
+      noStarch: <>Iod gelbbraun</>,
+      starch: <>Iod blauschwarz</>,
+    },
+    time: "Zeit",
+    view: "Wasserbad mit Reagenzglas, Tüpfelplatte und Lupe aufs aktive Zentrum",
+  }}
+  ph={{ max: 13, min: 1, value: 7 }}
+  temperature={{ max: 80, min: 0, value: 20 }}
+/>
+
+Ein abgekühltes Enzym erholt sich beim Erwärmen, weil seine Form nie beschädigt war. Ein überhitztes Enzym oder Pepsin in basischer Lösung bleibt inaktiv, weil **sein aktives Zentrum die Form verloren hat**.
+
+> Kälte bremst ein Enzym nur. Hitze und extremer pH-Wert verformen das aktive Zentrum, und das Enzym fällt dauerhaft aus.
+
+## Tempo einer Enzymreaktion
+
+Das **Tempo** einer Enzymreaktion gibt an, wie schnell Substrat verbraucht wird oder Produkt entsteht. Zwei Versuche zeigen, was es bestimmt: Einer verfolgt Stärke über die Zeit, der andere verändert die Zahl der Enzym- und Substratmoleküle.
+
+### Stärke im Iodtest
+
+Iodlösung färbt sich mit Stärke blauschwarz, also kannst du jede Minute Tropfen eines Stärke-Amylase-Gemischs testen, bis die Farbe **orangebraun** bleibt. Das Diagramm unten modelliert die restliche Stärke über die Zeit. Ändere das Verdauungstempo und verschiebe die Zeitmarke.
+
+<MathVisual
+  title={<>Verbleibende Stärke während der Verdauung durch Amylase</>}
+  description={
+    <>
+      Relative Stärke <InlineMath math="10e^{-km}" /> über die Zeit{" "}
+      <InlineMath math="m" /> in Minuten, und unter <InlineMath math="1" /> bleibt
+      Iod hell.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 14 }, y: { min: 0, max: 10.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "k", min: 0.1, max: 1, value: 0.5, step: 0.05, label: "k" },
+      { name: "m", min: 0, max: 14, value: 4, step: 0.5, label: "m" },
+    ],
+    objects: [
+      { id: "starch", kind: "function", appearance: "primary", formula: "10exp(-k x)", domain: { min: 0, max: 14 } },
+      { id: "limit", kind: "function", appearance: "construction", formula: "1 + 0x", domain: { min: 0, max: 14 } },
+      { id: "now", kind: "marker", x: "m", y: "10exp(-k m)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "remaining", formula: "10exp(-k m)" },
+    ],
+  }}
+  labels={{
+    k: <>Verdauungsgeschwindigkeit <InlineMath math="k" /></>,
+    m: <>Zeit <InlineMath math="m" /> in Minuten</>,
+    remaining: <>Verbleibende Stärke</>,
+  }}
+/>
+
+Die Stärke nimmt zuerst schnell und dann langsamer ab. Mit <InlineMath math="k = 0{,}5" /> fällt sie nach etwa <InlineMath math="4{,}6" /> Minuten unter die Nachweisgrenze des Iodtests, denn:
+
+<BlockMath math="10e^{-0{,}5m} = 1 \quad \Rightarrow \quad m = 2\ln 10 \approx 4{,}6" />
+
+Ein größeres <InlineMath math="k" />, durch mehr Enzym oder eine Temperatur näher am Optimum, **baut die Stärke schneller ab**.
+
+### Besetzte aktive Zentren
+
+Verändere im Modell unten die Zahl der Enzym- und Substratmoleküle und beobachte, wie viele **aktive Zentren besetzt** sind.
+
+<EnzymeSaturationLab
+  title={<>Sättigung aktiver Zentren und begrenzender Faktor</>}
+  description={
+    <>
+      Ändere die Zahl der Enzym- und Substratmoleküle und beobachte den Wechsel
+      des begrenzenden Faktors von Substrat zu Enzym.
+    </>
+  }
+  enzymes={{ max: 20, min: 1, value: 10 }}
+  labels={{
+    busy: <>Besetzte aktive Zentren</>,
+    curve: <>Rate gegen Substratkonzentration</>,
+    enzymes: "Enzymmoleküle",
+    limiting: <>Begrenzender Faktor</>,
+    limits: {
+      enzyme: <>Enzymkonzentration</>,
+      substrate: <>Substratkonzentration</>,
+    },
+    parts: { enzyme: "Enzym", product: "Produkt", substrate: "Substrat" },
+    rate: <>Gespaltene Substrate pro Sekunde</>,
+    substrates: "Substratmoleküle",
+    time: "Zeit",
+    view: "Enzym- und Substratmoleküle in Lösung",
+  }}
+  substrates={{ max: 200, min: 0, value: 20 }}
+  turnover={2}
+/>
+
+Bei wenig Substrat steigert mehr Substrat das Tempo, weil freie aktive Zentren Arbeit finden. Sind alle Zentren besetzt, flacht die Kurve ab, und nur mehr Enzym kann das Tempo weiter erhöhen. Zuerst **begrenzt das Substrat das Tempo**, danach das Enzym.
+
+## Lactase in der Säule
+
+Viele Erwachsene können Milchzucker, die Lactose, nicht verdauen. Molkereien stellen **lactosearme Milch** her, indem sie Milch durch eine Säule mit Alginatkugeln leiten, in denen Lactase eingeschlossen ist.
+
+Vergleiche im Modell unten eingeschlossene Lactase mit freier Lactase, die in die Milch gerührt wird, und ändere den Milchdurchfluss.
+
+<LactaseColumnLab
+  title={<>Säule mit immobilisierter Lactase für lactosearme Milch</>}
+  description={
+    <>
+      Vergleiche in Alginatkugeln gebundene Lactase mit frei eingerührter
+      Lactase bei verschiedenen Flussraten der Milch.
+    </>
+  }
+  flow={{ max: 10, min: 1, value: 5 }}
+  labels={{
+    batches: <>Chargen mit derselben Lactase</>,
+    enzyme: <>Lactase in der auslaufenden Milch</>,
+    flow: "Milchflussrate",
+    glucose: <>Glucoseteststreifen</>,
+    lactose: <>Restlactose in der Milch</>,
+    method: "Verfahren",
+    methods: {
+      free: "Lactase frei eingerührt",
+      immobilised: "Lactase in Alginatkugeln",
+    },
+    negative: <>keine Glucose</>,
+    none: <>keine</>,
+    parts: {
+      beads: "Alginatkugeln",
+      column: "Glassäule",
+      milk: "Milch",
+      strip: "Glucoseteststreifen",
+    },
+    positive: <>Glucose vorhanden</>,
+    present: <>in der Milch enthalten</>,
+    view: "Glassäule mit Alginatkugeln und durchfließender Milch",
+  }}
+  methods={["immobilised", "free"]}
+/>
+
+Eingeschlossene Lactase bleibt in der Säule, die Milch fließt also enzymfrei ab, und dieselben Kugeln behandeln **eine Charge nach der anderen**. Fließt die Milch zu schnell, berührt sie die Kugeln kürzer, und mehr Lactose bleibt ungespalten.

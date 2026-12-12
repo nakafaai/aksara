@@ -11,23 +11,23 @@ const lesson: LessonModule = {
     id: "sistem-pencernaan",
     ms: "sistem-pencernaan",
   },
-  sections: ["digestion-absorption"],
+  sections: ["diet", "digestion", "enzymes"],
   slug: "digestive-system",
   translations: {
     de: {
-      description: "Erkläre Verdauung, Aufnahme und Energiegehalt.",
+      description: "Ernährung, Energie, Verdauung, Aufnahme und Enzyme.",
       title: "Ernährung und Verdauung",
     },
     en: {
-      description: "Explain digestion, absorption and food energy.",
+      description: "Diet and food energy, digestion, absorption and enzymes.",
       title: "Nutrition and Digestion",
     },
     id: {
-      description: "Jelaskan pencernaan, penyerapan, dan energi makanan.",
+      description: "Gizi, energi makanan, pencernaan, penyerapan, dan enzim.",
       title: "Nutrisi dan Pencernaan",
     },
     ms: {
-      description: "Terangkan pencernaan, penyerapan dan tenaga makanan.",
+      description: "Gizi, tenaga makanan, pencernaan, penyerapan dan enzim.",
       title: "Nutrisi dan Pencernaan",
     },
   },
