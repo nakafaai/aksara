@@ -1,0 +1,244 @@
+export const metadata = {
+  title: "Ecological Succession and Colonisation",
+  description:
+    "Follow primary and secondary succession from pioneer species to a climax community, and calculate how settling mud moves a mangrove swamp seawards.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Ecosystem",
+};
+
+## Succession Step by Step
+
+Bare rock, a burnt hillside and a fresh mudflat all start almost empty, yet decades later each can hold a busy community. **Ecological succession** is the gradual replacement of one community by another in the same area. It begins with **colonisation**, the arrival of **pioneer species**, the first organisms able to survive the harsh conditions there.
+
+Each community changes the place it lives in. Pioneers add dead organic matter, trap soil and shade the ground, and those changes let new species move in and outcompete them. The sequence ends in a **climax community**, a fairly stable community that stays until a fire, a flood or land clearing starts the process again.
+
+> Every community in a succession changes the soil, light and water around it, and those changes suit the next community better than the one that made them.
+
+Succession rearranges the same parts you met in [food webs and nutrient cycles](/en/subjects/biology/ecosystem/food-webs-and-nutrient-cycles): each new community brings new producers, new consumers and a longer food web.
+
+## Two Kinds of Succession
+
+Ecologists sort succession by one question: was there soil when the community began? The answer decides **which pioneers arrive first** and how long the climb to a climax community takes.
+
+### Starting from Bare Rock
+
+**Primary succession** starts where there is no soil at all, such as cooled lava, rock left behind by a melting glacier, or a new sandbank. Lichens and mosses arrive first. Lichens release acids that slowly weather the rock surface, and their dead remains mix with rock grains and windblown dust into the first thin soil.
+
+Grasses and small plants root in that soil, their remains deepen it further, and shrubs and then trees follow. **Building soil from rock is slow**, so primary succession can take hundreds of years.
+
+### Starting from Soil
+
+**Secondary succession** starts after a disturbance removes the community but leaves the soil, for example after a forest fire, a flood or an abandoned farm field. Seeds, roots and soil microbes are already in the ground, so grasses and fast-growing plants come back within a few seasons.
+
+Because nobody has to wait for soil, **secondary succession reaches a climax community much faster** than primary succession on the same kind of land.
+
+### Comparing Pathways
+
+Step through primary and secondary succession on land to see how pioneer species weather bedrock, **deepen topsoil**, and raise biodiversity all the way to a climax forest.
+
+<EcologicalSuccessionLab
+  title={<>Primary and Secondary Ecological Succession</>}
+  description={
+    <>
+      Compare primary succession starting from bare rock with secondary
+      succession starting with existing topsoil across five stages to climax
+      forest.
+    </>
+  }
+  pathways={["primary", "secondary"]}
+  stages={["bareRock", "lichenMoss", "grassShrub", "youngWoodland", "climaxForest"]}
+  labels={{
+    pathway: "Succession pathway",
+    stage: "Succession stage",
+    view: "Landscape diorama progressing from pioneer colonization through shrubs to climax forest",
+    soilDepth: <>Topsoil depth</>,
+    biodiversity: <>Biodiversity index</>,
+    parts: {
+      bedrock: "Bedrock layer",
+      topsoil: "Topsoil horizon",
+      pioneerPlant: "Pioneer plants",
+      shrubLayer: "Shrub layer",
+      canopyTree: "Canopy trees",
+    },
+    pathways: {
+      primary: "Primary succession",
+      secondary: "Secondary succession",
+    },
+    stages: {
+      bareRock: {
+        name: "Bare ground",
+        summary: (
+          <>
+            Exposed substrate holds almost no organic matter in primary
+            succession, whereas secondary sites retain a soil layer.
+          </>
+        ),
+      },
+      lichenMoss: {
+        name: "Lichens and moss",
+        summary: (
+          <>
+            Hardy pioneers weather rock, trap dust, and leave thin organic
+            humus behind when they die.
+          </>
+        ),
+      },
+      grassShrub: {
+        name: "Grass and shrubs",
+        summary: (
+          <>
+            Deeper soil supports grasses and woody shrubs that shade the ground
+            and stabilize moisture.
+          </>
+        ),
+      },
+      youngWoodland: {
+        name: "Young woodland",
+        summary: (
+          <>
+            Fast-growing trees build a partial canopy, creating new microhabitats
+            for birds and insects.
+          </>
+        ),
+      },
+      climaxForest: {
+        name: "Climax forest",
+        summary: (
+          <>
+            A layered forest canopy reaches maximum topsoil thickness and high,
+            self-sustaining biodiversity.
+          </>
+        ),
+      },
+    },
+  }}
+/>
+
+Secondary succession reaches every stage with thicker topsoil and faster recovery because soil microbes and seeds already sit in the ground, whereas primary succession must build soil slowly from bare rock.
+
+## Succession in a Mangrove Swamp
+
+A mangrove swamp is an ecosystem on a muddy shore that seawater floods at high tide. Its abiotic components are salt water, soft mud that lacks oxygen, and the tides.
+
+Its biotic components include mangrove trees, crabs, prawns, mudskippers, snails and monkeys. Mangrove trees have pneumatophores, prop roots and concentrated root cell sap, as described in [plant adaptations in a mangrove swamp](/en/subjects/biology/plant-adaptations/different-habitats).
+
+Mangrove succession follows the same rule on a shore instead of on rock. At the seaward edge, **the pioneer species Avicennia and Sonneratia** colonise the bare mud first. Their roots slow the water, so mud settles and the ground rises.
+
+Once the ground is higher and flooded less often, Rhizophora replaces the pioneers. Its prop roots trap even more mud, then Bruguiera takes over, and finally land plants grow where seawater no longer floods.
+
+| Zone from the sea | Main plants | Seawater flooding |
+| :--- | :--- | :--- |
+| Pioneer zone | Avicennia and Sonneratia | Every high tide |
+| Middle zone | Rhizophora | Less often, because the ground has risen |
+| Inner zone | Bruguiera | Less often again |
+| Land edge | Land plants | No longer flooded by seawater |
+
+Read the table from top to bottom and you read the swamp from the sea towards the land. **Each zone was once the pioneer zone**, and the trees there now grow on mud that earlier communities trapped.
+
+## Mud Moves the Shoreline
+
+This model assumes the mud surface drops <InlineMath math="0.03\text{ m}" /> for every metre towards the sea, starting <InlineMath math="1.5\text{ m}" /> above mean sea level at the landward edge. The slider <InlineMath math="s" /> adds a layer of settled mud. Move the slider and watch the seaward edge shift.
+
+<MathVisual
+  title={<>Settling Mud Pushes the Edge of the Swamp Seawards</>}
+  description={
+    <>
+      Mud height <InlineMath math="1.5 - 0.03x + s" /> in metres against the
+      distance <InlineMath math="x" /> from land. The horizontal lines are mean
+      sea level and the high-tide level.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 105 }, y: { min: -1.6, max: 3.3 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "s", min: 0, max: 1.5, value: 0, step: 0.05, label: "s" },
+    ],
+    objects: [
+      { id: "mud", kind: "function", appearance: "secondary", formula: "1.5 - 0.03x + s", domain: { min: 0, max: 100 } },
+      { id: "sea", kind: "function", appearance: "primary", formula: "0x", domain: { min: 0, max: 105 } },
+      { id: "tide", kind: "function", appearance: "reference", formula: "1 + 0x", domain: { min: 0, max: 105 } },
+      { id: "shore", kind: "marker", x: "(1.5 + s)/0.03", y: "0", appearance: "warning" },
+      { id: "edge", kind: "marker", x: "(0.5 + s)/0.03", y: "1", appearance: "highlight" },
+    ],
+    labels: [
+      { key: "pioneer", objectId: "shore", at: { x: "(1.5 + s)/0.03", y: "0" }, placement: "below-left" },
+      { key: "land", objectId: "edge", at: { x: "(0.5 + s)/0.03", y: "1" }, placement: "above-left" },
+    ],
+    readouts: [
+      { key: "seaward", formula: "(1.5 + s)/0.03" },
+      { key: "landward", formula: "(0.5 + s)/0.03" },
+    ],
+  }}
+  labels={{
+    s: <>Settled mud <InlineMath math="s" /> in metres</>,
+    pioneer: <>Pioneers at the seaward edge</>,
+    land: <>High-tide limit</>,
+    seaward: <>Seaward edge from land in metres</>,
+    landward: <>High-tide limit from land in metres</>,
+  }}
+/>
+
+Every <InlineMath math="0.3\text{ m}" /> of mud pushes **the seaward edge <InlineMath math="10" /> metres forward**. The pioneers move onto the new mud in front, while the area behind the high-tide limit becomes land. Mangrove swamps protect the coast from waves and erosion, serve as breeding grounds for fish and prawns, and supply timber and charcoal.
+
+### Where Mud Meets Sea
+
+Before any extra mud settles, where does the mud surface meet mean sea level? At that point the mud height is zero, so set the formula equal to zero and solve for <InlineMath math="x" />:
+
+<MathContainer>
+<BlockMath math="1.5 - 0.03x + s = 0" />
+<BlockMath math="x = \frac{1.5 + s}{0.03}" />
+<BlockMath math="x = \frac{1.5 + 0}{0.03} = 50\text{ m}" />
+</MathContainer>
+
+Check by putting <InlineMath math="x = 50" /> back into the mud height with no extra mud:
+
+<BlockMath math="1.5 - 0.03 \times 50 = 0\text{ m}" />
+
+**The seaward edge starts <InlineMath math="50" /> metres from land**, which matches the readout when the slider sits at <InlineMath math="s = 0" />.
+
+### Mud for a Wider Swamp
+
+How much mud must settle to push the seaward edge from <InlineMath math="50" /> metres to <InlineMath math="75" /> metres? Put <InlineMath math="x = 75" /> into the same formula and solve for <InlineMath math="s" />:
+
+<MathContainer>
+<BlockMath math="75 = \frac{1.5 + s}{0.03}" />
+<BlockMath math="s = 75 \times 0.03 - 1.5 = 0.75\text{ m}" />
+</MathContainer>
+
+Check with the slope instead. The mud drops <InlineMath math="0.03\text{ m}" /> for every metre, so gaining <InlineMath math="25" /> metres needs this much mud:
+
+<BlockMath math="25 \times 0.03\text{ m} = 0.75\text{ m}" />
+
+**The two methods agree**, so the edge moves <InlineMath math="25" /> metres once <InlineMath math="0.75\text{ m}" /> of mud has settled.
+
+## Checking Succession Reasoning
+
+Three statements about succession sound right but fail. Compare each with what you have just worked through.
+
+| Mistake | Why it's wrong | How to check |
+| :--- | :--- | :--- |
+| Succession ends when the pioneer species arrive. | Pioneers change the habitat and are then replaced by later species. | Compare the species living there now with the first arrivals. |
+| Secondary succession starts from bare rock. | Secondary succession starts where soil is left after a disturbance. | Ask whether the disturbance left soil behind. |
+| A climax community can never change. | A fire, a flood or land clearing can send it back to an earlier stage. | Look for a recent disturbance in the area. |
+
+All three mistakes treat succession as a fixed ladder. **Succession is a process that each community drives**, and a disturbance can restart it at any rung.
+
+Try these two questions. The first sorts two kinds of succession, the second uses the mud model.
+
+1. Lava covers one hillside, and a fire burns a nearby forest down to the soil. Which site goes through primary succession, which goes through secondary succession, and which reaches a climax community sooner?
+
+2. In the mud model, <InlineMath math="0.6\text{ m}" /> of mud settles. Find the new position of the seaward edge and how far it moved.
+
+**Solution 1**: The lava hillside has no soil, so it goes through **primary succession** that starts with lichens and mosses. The burnt forest keeps its soil, seeds and roots, so it goes through **secondary succession** and reaches a climax community sooner.
+
+**Solution 2**: Put <InlineMath math="s = 0.6" /> into the position of the seaward edge:
+
+<MathContainer>
+<BlockMath math="x = \frac{1.5 + 0.6}{0.03} = 70\text{ m}" />
+<BlockMath math="70\text{ m} - 50\text{ m} = 20\text{ m}" />
+</MathContainer>
+
+Check: every <InlineMath math="0.3\text{ m}" /> of mud moves the edge <InlineMath math="10" /> metres, so <InlineMath math="0.6\text{ m}" /> moves it <InlineMath math="20" /> metres.

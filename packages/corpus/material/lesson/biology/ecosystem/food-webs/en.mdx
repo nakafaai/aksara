@@ -1,0 +1,259 @@
+export const metadata = {
+  title: "Food Webs and Nutrient Cycles",
+  description:
+    "Sort biotic and abiotic components, name six species interactions, calculate energy transfer efficiency in ecological pyramids, and follow the nitrogen cycle.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Ecosystem",
+};
+
+## Community and Ecosystem
+
+An **ecosystem** is a community of organisms interacting with each other and with the **abiotic components** around them. Organisms of one species form a **population**, all the populations in one area form a **community**, and the community together with its light, water, soil and air forms an ecosystem.
+
+> Energy flows in one direction through trophic levels and dissipates as heat at every step, whereas carbon and nitrogen cycle continuously through organisms and their physical environment.
+
+| Term | Meaning | Example in a mangrove swamp |
+| :--- | :--- | :--- |
+| Species | Organisms that can breed with each other and produce fertile offspring | Mud crab |
+| Population | All the organisms of one species in one area at one time | All the mud crabs in that swamp |
+| Community | All the populations of different species in the same area | Mangrove trees, crabs, mudskippers, monkeys |
+| Habitat | The place where an organism lives | The mud between the mangrove roots |
+| Niche | An organism's role: its food, activities and interactions | Crabs eat fallen leaves and break down organic waste |
+| Ecosystem | A community together with its abiotic components | The whole mangrove swamp with its salt water and mud |
+
+One species is a population and several species together are a community, so **count the species named**. Here you measure how energy and nutrients move between the producers, consumers and decomposers met in [living organisms in an ecosystem](/en/subjects/biology/biodiversity/living-organisms).
+
+### Biotic and Abiotic
+
+Biotic components are grouped by how they get food. **Autotrophs** make their own food. Photoautotrophs such as plants use light, while chemoautotrophs such as nitrifying bacteria use energy from chemical reactions.
+
+**Heterotrophs** get food from other organisms in three ways: holozoic, which means swallowing and digesting food as animals do, saprophytic, which means digesting dead organic matter outside the body, and parasitic, which means absorbing food from a living host.
+
+Abiotic components set the limits for every organism:
+
+- **pH**: most plants grow well in soil that's close to neutral, and only certain plants are adapted to acidic peat soil.
+- **Temperature**: temperature controls the rate of enzyme reactions, so organisms are only active within a certain range.
+- **Light intensity**: light sets the rate of photosynthesis, so the plants on a rainforest floor differ from the plants in the canopy.
+- **Humidity**: moist air cuts transpiration and the water that animals such as earthworms lose.
+- **Topography**: altitude, gradient and the direction a slope faces change the temperature, light and water that reach an area.
+- **Microclimate**: small local conditions under a rock or a canopy, such as a shady, damp spot, let small organisms live there even when the surrounding area is dry.
+
+### Six Species Interactions
+
+Organisms in a community interact in ways that affect each side differently. The symbol <InlineMath math="+" /> means the organism benefits, <InlineMath math="-" /> means it's harmed and <InlineMath math="0" /> means it's unaffected.
+
+| Interaction | Effect | Example |
+| :--- | :--- | :--- |
+| Mutualism | <InlineMath math="+/+" /> | Rhizobium bacteria in legume root nodules fix nitrogen, and the plant supplies sugar |
+| Commensalism | <InlineMath math="+/0" /> | A bird's nest fern grows on a tree branch to reach light without harming the tree |
+| Parasitism | <InlineMath math="+/-" /> | Dodder absorbs water and food from its host plant |
+| Saprophytism | Waste is broken down | Fungi and bacteria digest fallen leaves and absorb the products |
+| Competition | <InlineMath math="-/-" /> | Rice seedlings compete with each other and with weeds for light and nutrients |
+| Predation | <InlineMath math="+/-" /> | Barn owls hunt rats in paddy fields and oil palm plantations |
+
+**Intraspecific competition** happens between organisms of the same species, while **interspecific competition** happens between different species. Both happen when resources such as food, light, water or space are limited.
+
+Predation keeps prey and predator populations oscillating in turn. When rats are plentiful in a paddy field, more barn owl chicks survive. The larger owl population then reduces rat numbers until food runs low for the owls too. Oil palm planters in Malaysia install barn owl nest boxes as **biological control** to curb rat damage without poison.
+
+Check yourself with a pair the table doesn't list. Cattle egrets walk beside grazing buffalo and catch the insects that the buffalo's hooves stir up, while the buffalo gains nothing and loses nothing. **This is commensalism**, <InlineMath math="+/0" />, because only the egret benefits.
+
+## Food Chains and Pyramids
+
+Each feeding step puts an organism on a **trophic level**. Producers are on the first level, primary consumers on the second, and so on. A **food chain** follows one path, for example mangrove leaves to crabs to fish to herons. A **food web** joins many chains that cross, so one organism can sit on more than one trophic level.
+
+Ecology uses three pyramids. A **pyramid of numbers** counts the organisms at each level, a **pyramid of biomass** weighs their dry mass, and a **pyramid of energy** measures the energy flowing through each level over time.
+
+The first two can be inverted. One large tree supports thousands of caterpillars, inverting the pyramid of numbers. In the English Channel, <InlineMath math="4\text{ g m}^{-2}" /> of phytoplankton supports <InlineMath math="21\text{ g m}^{-2}" /> of zooplankton because phytoplankton reproduce rapidly. **A pyramid of energy is always upright**, because energy is lost as heat at every level.
+
+Explore how roughly <InlineMath math="10\%" /> of producer energy passes to each higher trophic level and what happens to the food web when predators vanish, algae bloom, or fish are overharvested.
+
+<FoodWebTrophicLab
+  title={<>Trophic Energy Pyramid and Food Web Disturbances</>}
+  description={
+    <>
+      Adjust initial producer energy input and switch ecological scenarios to
+      compare energy transfer across trophic levels and heat loss at every step.
+    </>
+  }
+  scenarios={["balanced", "removePredator", "algalBloom", "overharvest"]}
+  energyInput={{ min: 1000, max: 20000, value: 10000 }}
+  labels={{
+    scenario: "Ecosystem scenario",
+    energyInput: "Producer energy input",
+    view: "Trophic energy pyramid linking producers, consumers, decomposers, and heat loss",
+    energyCascade: <>Energy cascade</>,
+    outcome: <>Ecosystem response</>,
+    parts: {
+      producer: "Producers",
+      primaryConsumer: "Primary consumers",
+      secondaryConsumer: "Secondary consumers",
+      tertiaryConsumer: "Tertiary consumers",
+      decomposer: "Decomposers",
+      heatLoss: "Heat loss",
+    },
+    scenarios: {
+      balanced: {
+        name: "Balanced web",
+        effect: (
+          <>
+            About <InlineMath math="10\%" /> of energy advances at each transfer,
+            keeping all four trophic tiers stable.
+          </>
+        ),
+      },
+      removePredator: {
+        name: "Predator removed",
+        effect: (
+          <>
+            Without apex predators, primary consumers surge and overgraze the
+            producer base.
+          </>
+        ),
+      },
+      algalBloom: {
+        name: "Algal bloom",
+        effect: (
+          <>
+            Excess nutrient runoff spikes producer biomass while oxygen loss
+            shrinks upper consumer tiers.
+          </>
+        ),
+      },
+      overharvest: {
+        name: "Overharvesting",
+        effect: (
+          <>
+            Heavy extraction depletes producers and starves secondary and
+            tertiary consumers sharply.
+          </>
+        ),
+      },
+    },
+  }}
+/>
+
+Raising producer energy input widens every tier proportionally, yet tertiary consumers still receive only a tiny fraction of the starting energy. Disturbances like removing apex predators cascade downward and destabilize the producer base.
+
+This next model compares two classic field pyramids built from real data. The top area of each layer is proportional to its value. Rotate the model and compare which way the two pyramids point.
+
+<MathVisual
+  title={<>Silver Springs Energy Pyramid and English Channel Biomass Pyramid</>}
+  description={
+    <>
+      Left: energy in <InlineMath math="\text{kcal m}^{-2}\text{ yr}^{-1}" /> at Silver
+      Springs, Florida. Right: biomass in{" "}
+      <InlineMath math="\text{g m}^{-2}" /> in the English Channel. The area of
+      each layer is proportional to its value.
+    </>
+  }
+  scene={{
+    space: "space",
+    frame: { kind: "cartesian", x: { min: -8, max: 8 }, y: { min: 0, max: 2.5 }, z: { min: -4, max: 4 } },
+    view: { kind: "camera", position: { x: 2, y: 7, z: 12 }, target: { x: 0, y: 0.8, z: 0 } },
+    objects: [
+      { id: "producers", kind: "cuboid", appearance: "construction", center: { x: -4, y: 0.25, z: 0 }, size: { length: 6, height: 0.5, width: 6 } },
+      { id: "primary", kind: "cuboid", appearance: "highlight", center: { x: -4, y: 0.75, z: 0 }, size: { length: 6 * Math.sqrt(3368 / 20810), height: 0.5, width: 6 * Math.sqrt(3368 / 20810) } },
+      { id: "secondary", kind: "cuboid", appearance: "primary", center: { x: -4, y: 1.25, z: 0 }, size: { length: 6 * Math.sqrt(383 / 20810), height: 0.5, width: 6 * Math.sqrt(383 / 20810) } },
+      { id: "tertiary", kind: "cuboid", appearance: "warning", center: { x: -4, y: 1.75, z: 0 }, size: { length: 6 * Math.sqrt(21 / 20810), height: 0.5, width: 6 * Math.sqrt(21 / 20810) } },
+      { id: "phytoplankton", kind: "cuboid", appearance: "construction", center: { x: 5, y: 0.25, z: 0 }, size: { length: 3 * Math.sqrt(4 / 21), height: 0.5, width: 3 * Math.sqrt(4 / 21) } },
+      { id: "zooplankton", kind: "cuboid", appearance: "highlight", center: { x: 5, y: 0.75, z: 0 }, size: { length: 3, height: 0.5, width: 3 } },
+    ],
+    labels: [
+      { key: "producers", objectId: "producers", at: { x: -0.6, y: 0.25, z: 0 }, placement: "right" },
+      { key: "primary", objectId: "primary", at: { x: -0.6, y: 0.75, z: 0 }, placement: "right" },
+      { key: "secondary", objectId: "secondary", at: { x: -0.6, y: 1.25, z: 0 }, placement: "right" },
+      { key: "tertiary", objectId: "tertiary", at: { x: -0.6, y: 1.75, z: 0 }, placement: "right" },
+      { key: "phytoplankton", objectId: "phytoplankton", at: { x: 6.7, y: 0.25, z: 0 }, placement: "right" },
+      { key: "zooplankton", objectId: "zooplankton", at: { x: 5, y: 1, z: 0 }, placement: "above" },
+    ],
+  }}
+  labels={{
+    producers: <InlineMath math="\text{Producers: }20{,}810" />,
+    primary: <InlineMath math="\text{Primary consumers: }3{,}368" />,
+    secondary: <InlineMath math="\text{Secondary consumers: }383" />,
+    tertiary: <InlineMath math="\text{Tertiary consumers: }21" />,
+    phytoplankton: <InlineMath math="\text{Phytoplankton: }4" />,
+    zooplankton: <InlineMath math="\text{Zooplankton: }21" />,
+  }}
+/>
+
+The left pyramid narrows at every level, while the right one stands on its narrow base because **phytoplankton reproduce fast enough** to feed a larger mass of zooplankton. Biomass can be inverted, energy cannot.
+
+## Energy Transfer Efficiency
+
+Odum measured the left pyramid at Silver Springs. This chart shows the same four levels as bars and adds **the energy that passes through decomposers**, which feed on waste and dead bodies.
+
+<Chart
+  title={<>Energy Flow through the Silver Springs Ecosystem</>}
+  bars="apart"
+  categories={["Producers", "Primary consumers", "Secondary consumers", "Tertiary consumers", "Decomposers"]}
+  series={[
+    { label: "Energy in kcal per square metre per year", mark: "bar", values: [20810, 3368, 383, 21, 5060] },
+  ]}
+  valueLabel="Energy in kcal per square metre per year"
+  description={
+    <>
+      Odum's measurements at Silver Springs, Florida:{" "}
+      <InlineMath math="20{,}810" />, <InlineMath math="3{,}368" />,{" "}
+      <InlineMath math="383" /> and <InlineMath math="21" /> for the four
+      trophic levels, and <InlineMath math="5{,}060\text{ kcal m}^{-2}\text{ yr}^{-1}" /> for
+      decomposers.
+    </>
+  }
+/>
+
+Now work out how much energy moves up. **Energy transfer efficiency** is the energy at one level divided by the energy at the level before, times <InlineMath math="100\%" />. Calculate the efficiency of the three transfers at Silver Springs:
+
+<MathContainer>
+<BlockMath math="\frac{3{,}368}{20{,}810} \times 100\% = 16.2\%" />
+<BlockMath math="\frac{383}{3{,}368} \times 100\% = 11.4\%" />
+<BlockMath math="\frac{21}{383} \times 100\% = 5.5\%" />
+</MathContainer>
+
+The efficiencies sit between <InlineMath math="5\%" /> and <InlineMath math="17\%" />, so roughly a tenth of the energy reaches the next level. Multiplying the three efficiencies checks the tertiary consumer energy directly:
+
+<BlockMath math="20{,}810 \times 0.162 \times 0.114 \times 0.055 \approx 21" />
+
+That rapid drop explains why food chains rarely go beyond four or five levels.
+
+With no field data, ecologists use the **ten percent rule**: about <InlineMath math="10\%" /> of the energy at one level reaches the next. Say the mangrove leaves along one shore fix <InlineMath math="50{,}000\text{ kJ}" /> in a year. Follow that energy to crabs, fish and herons:
+
+<MathContainer>
+<BlockMath math="\text{Crabs} = 50{,}000\text{ kJ} \times 0.1 = 5{,}000\text{ kJ}" />
+<BlockMath math="\text{Fish} = 5{,}000\text{ kJ} \times 0.1 = 500\text{ kJ}" />
+<BlockMath math="\text{Herons} = 500\text{ kJ} \times 0.1 = 50\text{ kJ}" />
+</MathContainer>
+
+Check in one step, because three transfers multiply the energy by a tenth three times:
+
+<BlockMath math="50{,}000\text{ kJ} \times 0.1^3 = 50\text{ kJ}" />
+
+**Only a thousandth of the leaf energy reaches the herons**, and the rest leaves the chain as heat and waste.
+
+## Carbon and Nitrogen Cycles
+
+Energy flows through an ecosystem once, but elements such as carbon and nitrogen are **used again and again**. These cycles depend on decomposers and on particular bacteria.
+
+In the **carbon cycle**, plants take in carbon dioxide during photosynthesis and build glucose. Carbon passes to animals through food. Respiration by every organism, decay by decomposers and the burning of fossil fuels return carbon dioxide to the air. Some carbon stays locked away for a long time in coal, petroleum and peat.
+
+In the **nitrogen cycle**, air holds about <InlineMath math="78\%" /> nitrogen, but plants can't use nitrogen gas directly. Nitrogen-fixing bacteria such as Rhizobium, and lightning, turn it into nitrogen compounds. Decomposers turn the protein in dead bodies into ammonia.
+
+Nitrifying bacteria turn ammonia into nitrite, then into **nitrate that roots absorb**. Denitrifying bacteria turn nitrate back into nitrogen gas in soil that lacks oxygen.
+
+<Mermaid
+  title={<>The Nitrogen Cycle</>}
+  description={<>Bacteria move nitrogen between the air, the soil and living things at every step.</>}
+  chart={`flowchart LR
+    N2["Nitrogen in the air"] -->|"Nitrogen fixation"| NH4["Ammonia and ammonium ions"]
+    NH4 -->|"Nitrification"| NO2["Nitrite"]
+    NO2 -->|"Nitrification"| NO3["Nitrate"]
+    NO3 -->|"Absorbed by roots"| P["Plant protein"]
+    P -->|"Eaten"| A["Animal protein"]
+    P -->|"Dead bodies and waste"| D["Decomposers"]
+    A -->|"Dead bodies and waste"| D
+    D -->|"Ammonification"| NH4
+    NO3 -->|"Denitrification"| N2`}
+/>
+
+Every arrow in the diagram depends on microbial enzymes. Without nitrifying bacteria, ammonia would never convert into the nitrates that plant roots can absorb, and without decomposers, nitrogen locked in dead tissue would leave the cycle.
