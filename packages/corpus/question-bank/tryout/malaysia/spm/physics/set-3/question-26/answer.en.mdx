@@ -1,6 +1,28 @@
-# Atmospheric pressure acts on both sides, so only the water counts
+# Given
 
-Outside, the pressure is atmospheric plus the water: <InlineMath math="1.0 \times 10^5 + h\rho g" />. Inside it is atmospheric. The atmospheric parts **cancel**, so the net pressure is <InlineMath math="50 \times 1030 \times 10 = 515\,000" /> Pa.
+The submarine rests <InlineMath math="50\text{ m}" /> below the sea surface, and its hatch has an area of <InlineMath math="0.50\text{ m}^2" />. The **air inside is at atmospheric pressure**, <InlineMath math="1.0\times 10^5\text{ Pa}" />, the same as at the surface. Seawater has a density of <InlineMath math="1030\text{ kg m}^{-3}" />, <InlineMath math="g=10\text{ m s}^{-2}" />, and the hatch can bear a **net force of at most <InlineMath math="6.0\times 10^5\text{ N}" />**.
+
+# Asked
+
+The net force of the water on the hatch, the greatest safe depth, and the air pressure inside that makes the net force on the hatch zero at that depth.
+
+# Solution
+
+Press a door from both sides with the same push and it does not move. The air above the sea presses on the water outside the hatch, and the air inside presses back with the **same atmospheric pressure**. Only the extra push of the water column is left to load the hatch.
+
+> When the same atmospheric pressure acts on both sides of a surface, it cancels, and only the liquid pressure <InlineMath math="h\rho g" /> makes a net force. To cancel the whole outside pressure, though, the inside must match the water and the atmosphere together.
+
+## Net force at fifty metres
+
+Outside the hatch the pressure is the atmosphere plus the water column, and inside it is the atmosphere alone. The **atmospheric parts cancel**, so the net pressure is the water column only.
+
+<BlockMath math="\begin{aligned}
+\Delta p&=h\rho g=50\times 1030\times 10=515\,000\text{ Pa}\\
+F&=\Delta p\,A=515\,000\times 0.50\\
+&=2.575\times 10^5\text{ N}\approx 2.6\times 10^5\text{ N}
+\end{aligned}" />
+
+The flowchart below puts the pressure outside and the pressure inside next to each other. Look at where the two atmospheric terms meet and leave only the water.
 
 <Mermaid
   title={<>Atmospheric Pressure Cancels</>}
@@ -14,12 +36,34 @@ Outside, the pressure is atmospheric plus the water: <InlineMath math="1.0 \time
   `}
 />
 
-Net force: <InlineMath math="515\,000 \times 0.50 = 2.6 \times 10^5" /> N. Because the net pressure is <InlineMath math="h\rho g" /> alone, it is proportional to depth, and doubles at <InlineMath math="100" /> m.
+The net pressure is <InlineMath math="h\rho g" /> alone, so the net force is **proportional to the depth**. At twice the depth the hatch would carry twice the force.
 
-**Deepest safe depth, then opening the hatch**: the net pressure may reach <InlineMath math="6.0 \times 10^5 \div 0.50 = 1.2 \times 10^6" /> Pa, which the water column gives at <InlineMath math="h = 1.2 \times 10^6 \div (1030 \times 10) = 117" /> m. The water outside then presses with the atmosphere above it as well, <InlineMath math="1.0 \times 10^5 + 1.2 \times 10^6 = 1.3 \times 10^6" /> Pa, so the air inside must reach that pressure for no net force.
+## Greatest safe depth
 
-# Why the other options are wrong
+Turn the largest allowed force into the largest net pressure, and then find the depth of water that gives that pressure. The answer is the **depth limit of the hatch**.
 
-- <InlineMath math="3.1 \times 10^5\text{ N}" /> and <InlineMath math="107\text{ m}" /> count the atmosphere outside but forget the air inside pushes back with **one atmosphere**.
-- <InlineMath math="1.2 \times 10^6\text{ Pa}" /> with the right depth matches only the water column and forgets the **atmosphere above the sea** also presses on the hatch.
-- <InlineMath math="5.2 \times 10^5\text{ N}" /> and <InlineMath math="58\text{ m}" /> leave out the area of the hatch, which is half a square metre.
+<BlockMath math="\begin{aligned}
+\Delta p_{\max}&=\frac{F_{\max}}{A}=\frac{6.0\times 10^5}{0.50}=1.2\times 10^6\text{ Pa}\\
+h_{\max}&=\frac{\Delta p_{\max}}{\rho g}=\frac{1.2\times 10^6}{1030\times 10}\\
+&=116.5\text{ m}\approx 117\text{ m}
+\end{aligned}" />
+
+## Inside pressure for zero net force
+
+At that depth the water outside presses with its own column **and with the atmosphere above the sea**. For no net force, the air inside must match both together.
+
+<BlockMath math="\begin{aligned}
+p_{\text{inside}}&=p_{\text{atm}}+h\rho g\\
+&=1.0\times 10^5+1.2\times 10^6\\
+&=1.3\times 10^6\text{ Pa}
+\end{aligned}" />
+
+## Answers that lose the atmosphere or the area
+
+- <InlineMath math="3.1\times 10^5\text{ N}" /> with about <InlineMath math="107\text{ m}" /> counts the atmosphere outside but forgets that the air inside pushes back with **one atmosphere too**.
+- <InlineMath math="1.2\times 10^6\text{ Pa}" /> with the right force and depth matches only the water column and forgets the atmosphere above the sea.
+- <InlineMath math="5.2\times 10^5\text{ N}" /> with about <InlineMath math="58\text{ m}" /> treats the pressure as the force and leaves out the area of half a square metre.
+
+# Answer
+
+The net force on the hatch is **<InlineMath math="2.6\times 10^5\text{ N}" />, the submarine can rest at most about <InlineMath math="117\text{ m}" /> deep, and the air inside must reach <InlineMath math="1.3\times 10^6\text{ Pa}" />** there for zero net force.

@@ -1,6 +1,28 @@
-# Bangun ulang hambatannya, tambahkan hambatan dalam, lalu cari dayanya
+# Diketahui
 
-Hambatan sebanding panjang, jadi tiap seperempat <InlineMath math="2{,}0\,\Omega" />. Tiap pasangan seri <InlineMath math="4{,}0\,\Omega" />, dan dua cabang <InlineMath math="4{,}0\,\Omega" /> yang sama **paralel** memberi <InlineMath math="2{,}0\,\Omega" />.
+Seutas kawat homogen <InlineMath math="8{,}0\,\Omega" /> dipotong menjadi **empat bagian sama panjang**. Dua bagian disambung ujung ke ujung, dua lainnya juga, dan **kedua pasangan dipasang berdampingan** di antara kutub sebuah sel. Sel itu punya GGL <InlineMath math="6{,}0\text{ V}" /> dan **hambatan dalam <InlineMath math="1{,}0\,\Omega" />**.
+
+# Ditanyakan
+
+Arus dari sel dan daya yang terdisipasi di jaringan kawat, sebelum dan sesudah salah satu dari empat bagian itu putus.
+
+# Penyelesaian
+
+Anggap sel itu seperti pompa yang punya pipa sempit di dalamnya. Bagaimanapun kawat di luar disusun, air tetap harus melewati **pipa di dalam pompa itu sendiri**, yaitu hambatan dalam. Bagian yang putus menutup salah satu dari dua jalur di luar, jadi air yang mengalir secara keseluruhan berkurang.
+
+> Hambatan sebanding dengan panjang, jadi seperempat kawat punya seperempat hambatan. Arus dari sel adalah GGL dibagi jumlah hambatan luar dan hambatan dalam.
+
+## Hambatan jaringan
+
+Tiap seperempat berhambatan <InlineMath math="2{,}0\,\Omega" />. Tiap pasangan seri berhambatan <InlineMath math="4{,}0\,\Omega" />, dan dua **cabang yang sama dirangkai paralel** membuatnya tinggal separuh.
+
+<BlockMath math="\begin{aligned}
+R_{\text{bagian}}&=\frac{8{,}0}{4}=2{,}0\,\Omega\\
+R_{\text{pasangan}}&=2{,}0+2{,}0=4{,}0\,\Omega\\
+R_{\text{jaringan}}&=\frac{4{,}0\times 4{,}0}{4{,}0+4{,}0}=2{,}0\,\Omega
+\end{aligned}" />
+
+Diagram alir di bawah menyusun ulang jaringan langkah demi langkah sampai ke daya. Perhatikan tempat hambatan dalam bergabung dengan jaringan.
 
 <Mermaid
   title={<>Dari Kawat yang Dipotong ke Daya</>}
@@ -14,12 +36,36 @@ Hambatan sebanding panjang, jadi tiap seperempat <InlineMath math="2{,}0\,\Omega
   `}
 />
 
-Arus: <InlineMath math="I = 6{,}0 \div (2{,}0 + 1{,}0) = 2{,}0" /> A. Daya dalam rangkaian: <InlineMath math="I^2 R = 2{,}0^2 \times 2{,}0 = 8{,}0" /> W. <InlineMath math="4{,}0" /> W sisanya terbuang di dalam sel.
+Jaringan berhambatan <InlineMath math="2{,}0\,\Omega" />, dan sel menambahkan **<InlineMath math="1{,}0\,\Omega" /> miliknya sendiri** secara seri.
 
-**Potongan yang putus**: pasangan dengan potongan yang putus tidak dialiri arus, jadi rangkaian menjadi satu cabang <InlineMath math="4{,}0\,\Omega" />. Maka <InlineMath math="I = 6{,}0 \div (4{,}0 + 1{,}0) = 1{,}2" /> A dan rangkaian mengambil <InlineMath math="1{,}2^2 \times 4{,}0 = 5{,}8" /> W. Putusnya kawat menambah hambatan, jadi arus dan daya sama-sama turun.
+## Arus dan daya sebelum putus
 
-# Kenapa pilihan lain salah
+Bagi GGL dengan hambatan total, lalu pakai <InlineMath math="I^2R" /> dengan **hambatan jaringan saja**.
 
-- <InlineMath math="1{,}5\text{ A}" /> setelah putus melupakan **hambatan dalam** sel, yang tetap mengambil bagiannya dari GGL.
-- <InlineMath math="3{,}0\text{ A}" /> melupakan hambatan dalam sejak awal.
-- <InlineMath math="12\text{ W}" /> dan <InlineMath math="7{,}2\text{ W}" /> adalah daya total dari GGL, <InlineMath math="EI" />, yang termasuk kerugian di dalam sel.
+<BlockMath math="\begin{aligned}
+I&=\frac{E}{R+r}=\frac{6{,}0}{2{,}0+1{,}0}=2{,}0\text{ A}\\
+P&=I^2R=2{,}0^2\times 2{,}0=8{,}0\text{ W}
+\end{aligned}" />
+
+Sel memberikan <InlineMath math="12\text{ W}" /> seluruhnya, dan **<InlineMath math="4{,}0\text{ W}" /> sisanya hilang di dalam sel**.
+
+## Arus dan daya sesudah putus
+
+Pasangan yang berisi bagian putus tidak lagi dialiri arus, jadi jaringan menjadi **satu cabang <InlineMath math="4{,}0\,\Omega" />**.
+
+<BlockMath math="\begin{aligned}
+I&=\frac{6{,}0}{4{,}0+1{,}0}=1{,}2\text{ A}\\
+P&=1{,}2^2\times 4{,}0=5{,}76\text{ W}\approx 5{,}8\text{ W}
+\end{aligned}" />
+
+Kawat yang putus menaikkan hambatan jaringan, jadi **arus dan daya sama-sama turun**.
+
+## Jawaban yang membuang atau salah memasukkan hambatan dalam
+
+- <InlineMath math="1{,}5\text{ A}" /> dengan <InlineMath math="9{,}0\text{ W}" /> sesudah putus melupakan **hambatan dalam**, yang tetap mengambil bagiannya dari GGL.
+- <InlineMath math="3{,}0\text{ A}" /> dengan <InlineMath math="18\text{ W}" /> mengabaikan hambatan dalam sejak awal.
+- <InlineMath math="12\text{ W}" /> lalu <InlineMath math="7{,}2\text{ W}" /> adalah daya total <InlineMath math="EI" />, yang ikut menghitung kehilangan di dalam sel.
+
+# Jawaban
+
+Sel memberikan **<InlineMath math="2{,}0\text{ A}" /> dengan <InlineMath math="8{,}0\text{ W}" /> di jaringan, dan sesudah putus <InlineMath math="1{,}2\text{ A}" /> dengan <InlineMath math="5{,}8\text{ W}" />**.

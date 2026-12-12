@@ -1,6 +1,27 @@
-# Voltmeter paralel mengubah hambatan yang diukurnya
+# Diketahui
 
-Tanpa meteran, tiap resistor mengambil separuh tegangan sumber, <InlineMath math="6{,}0" /> V. Tetapi voltmeter <InlineMath math="10\text{ k}\Omega" /> terpasang **paralel** dengan resistor bawah: <InlineMath math="(10 \times 10) \div (10 + 10) = 5\text{ k}\Omega" />.
+Dua resistor <InlineMath math="10\text{ k}\Omega" /> dirangkai seri pada sumber <InlineMath math="12\text{ V}" /> yang hambatan dalamnya dapat diabaikan. Voltmeter **<InlineMath math="10\text{ k}\Omega" />** dipasang pada resistor bawah, lalu diganti voltmeter **<InlineMath math="1\text{ M}\Omega" />**. Bacaannya harus **berada dalam <InlineMath math="1\%" /> dari <InlineMath math="6{,}0\text{ V}" /> yang sebenarnya**.
+
+# Ditanyakan
+
+Bacaan tiap voltmeter, dan hambatan terkecil yang boleh dimiliki voltmeter agar bacaannya berada dalam <InlineMath math="1\%" /> dari <InlineMath math="6{,}0\text{ V}" />.
+
+# Penyelesaian
+
+Mengukur kedalaman genangan air dengan spons besar akan mengubah kedalaman yang diukur. Voltmeter yang dipasang paralel mirip spons itu, karena ia **membuka jalur kedua bagi arus** di sekitar resistor yang diukurnya. Hanya meter dengan hambatan yang jauh lebih besar yang membiarkan rangkaian hampir tidak berubah.
+
+> Voltmeter ikut menjadi bagian rangkaian, paralel dengan komponen yang diukurnya. Makin kecil hambatannya dibanding resistor itu, makin besar ia menurunkan tegangan yang hendak dibacanya.
+
+## Bacaan meter sepuluh kiloohm
+
+Meter dan resistor bawah membentuk **pasangan paralel**, dan pasangan itu seri dengan resistor atas.
+
+<BlockMath math="\begin{aligned}
+R_{\text{pasangan}}&=\frac{10\times 10}{10+10}=5{,}0\text{ k}\Omega\\
+V&=12\times\frac{5{,}0}{10+5{,}0}=4{,}0\text{ V}
+\end{aligned}" />
+
+Diagram alir di bawah menjalankan pembagi tegangan yang sama dua kali, sekali untuk tiap meter. Perhatikan seberapa besar bagian bawah pembagi mengecil pada tiap kasus.
 
 <Mermaid
   title={<>Meteran Menjadi Bagian Rangkaian</>}
@@ -13,12 +34,43 @@ Tanpa meteran, tiap resistor mengambil separuh tegangan sumber, <InlineMath math
   `}
 />
 
-Kini pembaginya <InlineMath math="10\text{ k}\Omega" /> dan <InlineMath math="5\text{ k}\Omega" />, jadi bagian bawah mendapat <InlineMath math="12 \times 5 \div 15 = 4{,}0" /> V. Dengan meteran <InlineMath math="1\text{ M}\Omega" /> bagian bawah sekitar <InlineMath math="9{,}9\text{ k}\Omega" />, dan pembacaannya sekitar <InlineMath math="6{,}0" /> V, karena meteran yang jauh lebih besar dari resistor hampir tidak menarik arus.
+Meter <InlineMath math="10\text{ k}\Omega" /> membuat hambatan bawah tinggal separuh, jadi bagian bawah hanya mendapat sepertiga tegangan sumber. Meter <InlineMath math="1\text{ M}\Omega" /> **hampir tidak mengubah bagian bawah**.
 
-**Hambatan terkecil untuk <InlineMath math="1\%" />**: bacaan harus paling sedikit <InlineMath math="5{,}94" /> V, jadi pasangan bawah butuh <InlineMath math="12 R_p \div (10\,000 + R_p) \ge 5{,}94" />, yang memberi <InlineMath math="R_p \ge 9802\,\Omega" />. Paralel dengan <InlineMath math="10\text{ k}\Omega" />, itu butuh <InlineMath math="R_V \ge 9802 \times 10\,000 \div 198 = 4{,}95 \times 10^5\,\Omega" />, sekitar <InlineMath math="0{,}50\text{ M}\Omega" />.
+## Bacaan meter satu megaohm
 
-# Kenapa pilihan lain salah
+Meter kedua seratus kali lebih besar dari resistornya, jadi pasangan paralel tetap mendekati <InlineMath math="10\text{ k}\Omega" /> dan bacaannya tetap **dekat dengan nilai sebenarnya**.
 
-- <InlineMath math="6{,}0\text{ V}" /> dengan meter mana pun menganggap kedua voltmeter **ideal**, padahal yang pertama tidak lebih besar daripada resistor yang diukurnya.
-- <InlineMath math="1{,}0\text{ M}\Omega" /> aman tetapi bukan yang terkecil: meter dengan separuh hambatan itu sudah dalam batas <InlineMath math="1\%" />.
-- <InlineMath math="8{,}0\text{ V}" /> adalah tegangan pada resistor **atas** saat meter pertama dipasang.
+<BlockMath math="\begin{aligned}
+R_{\text{pasangan}}&=\frac{10\times 1000}{10+1000}=9{,}90\text{ k}\Omega\\
+V&=12\times\frac{9{,}90}{10+9{,}90}=5{,}97\text{ V}\approx 6{,}0\text{ V}
+\end{aligned}" />
+
+## Hambatan terkecil untuk galat satu persen
+
+Bacaan harus paling sedikit <InlineMath math="0{,}99\times 6{,}0=5{,}94\text{ V}" />. Cari dulu **pasangan paralel terkecil** yang memberi bacaan itu, lalu meter yang membentuk pasangan itu.
+
+<BlockMath math="\begin{aligned}
+12\times\frac{R_p}{10\,000+R_p}&\ge 5{,}94\\
+6{,}06\,R_p&\ge 59\,400\\
+R_p&\ge 9802\,\Omega
+\end{aligned}" />
+
+Pasangan itu adalah resistor bawah dan meter yang dirangkai paralel, jadi selesaikan hubungan itu untuk meternya.
+
+<BlockMath math="\begin{aligned}
+\frac{1}{R_V}&=\frac{1}{R_p}-\frac{1}{10\,000}\\
+R_V&=\frac{9802\times 10\,000}{10\,000-9802}\\
+&=4{,}95\times 10^5\,\Omega\approx 0{,}50\text{ M}\Omega
+\end{aligned}" />
+
+Meter dengan **sekitar lima puluh kali hambatan** komponen yang diukurnya menjaga galat tetap dalam <InlineMath math="1\%" />.
+
+## Jawaban yang menganggap meter ideal atau menukar resistor
+
+- <InlineMath math="6{,}0\text{ V}" /> dengan meter mana pun menganggap kedua voltmeter **ideal**, padahal meter pertama tidak lebih besar dari resistor yang diukurnya.
+- <InlineMath math="1{,}0\text{ M}\Omega" /> memang aman tetapi bukan yang terkecil, karena meter dengan setengah hambatan itu sudah berada dalam <InlineMath math="1\%" />.
+- <InlineMath math="8{,}0\text{ V}" /> adalah tegangan pada resistor atas saat meter pertama dipasang, bukan bacaan pada resistor bawah.
+
+# Jawaban
+
+Meter <InlineMath math="10\text{ k}\Omega" /> membaca **<InlineMath math="4{,}0\text{ V}" />, meter <InlineMath math="1\text{ M}\Omega" /> membaca sekitar <InlineMath math="6{,}0\text{ V}" />, dan voltmeter memerlukan paling sedikit <InlineMath math="0{,}50\text{ M}\Omega" />** agar tetap dalam <InlineMath math="1\%" />.

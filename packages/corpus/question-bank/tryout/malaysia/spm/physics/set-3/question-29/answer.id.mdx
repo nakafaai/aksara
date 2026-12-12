@@ -1,6 +1,28 @@
-# Arus paralel dijumlahkan, jadi bandingkan tiap total dengan sekring
+# Diketahui
 
-Tiap peralatan menarik <InlineMath math="I = P \div V" />: ketel <InlineMath math="2200 \div 240 = 9{,}17" /> A, pemanggang <InlineMath math="5{,}0" /> A, microwave <InlineMath math="3{,}33" /> A. Dalam paralel **arusnya dijumlahkan** lewat sekring.
+Stopkontak sambungan itu punya **sekring <InlineMath math="13\text{ A}" />** dan memakai sumber <InlineMath math="240\text{ V}" />. Ketel berdaya <InlineMath math="2{,}2\text{ kW}" />, pemanggang roti <InlineMath math="1{,}2\text{ kW}" />, dan oven microwave <InlineMath math="0{,}80\text{ kW}" />, dan **peralatan dirangkai paralel**. Kabel ke stopkontak dinding berhambatan <InlineMath math="0{,}40\,\Omega" />.
+
+# Ditanyakan
+
+Pasangan peralatan yang memutus sekring, dan daya yang terbuang di kabel saat ketel dan oven microwave menyala bersamaan.
+
+# Penyelesaian
+
+Bayangkan kabel itu sebagai satu pintu yang harus dilewati arus setiap peralatan. Tiap peralatan yang dirangkai paralel mengirim **alirannya sendiri melalui pintu itu**, jadi aliran-aliran itu bertambah. Sekring memeriksa jumlahnya, dan kabel memanas sebanding dengan kuadrat jumlah itu.
+
+> Arus peralatan yang dirangkai paralel bertambah di kabel dan sekring yang dipakai bersama. Daya yang terbuang di kabel adalah <InlineMath math="I^2R" />, bukan <InlineMath math="IR" />, yang hanya tegangan yang turun di kabel.
+
+## Arus tiap peralatan
+
+Tiap peralatan bekerja pada <InlineMath math="240\text{ V}" /> penuh, jadi arusnya adalah **daya dibagi tegangan**.
+
+<BlockMath math="\begin{aligned}
+I_{\text{ketel}}&=\frac{2200}{240}=9{,}17\text{ A}\\
+I_{\text{pemanggang}}&=\frac{1200}{240}=5{,}00\text{ A}\\
+I_{\text{microwave}}&=\frac{800}{240}=3{,}33\text{ A}
+\end{aligned}" />
+
+Grafik di bawah menjumlahkan arus ini untuk tiap kombinasi. Bandingkan tiap batang dengan batas sekring <InlineMath math="13\text{ A}" />.
 
 <Chart
   title={<>Arus Total Tiap Kombinasi</>}
@@ -13,12 +35,26 @@ Tiap peralatan menarik <InlineMath math="I = P \div V" />: ketel <InlineMath mat
   description={<>Ketel dan pemanggang <InlineMath math="14{,}2\text{ A}" />, ketel dan microwave <InlineMath math="12{,}5\text{ A}" />, pemanggang dan microwave <InlineMath math="8{,}3\text{ A}" />, ketiganya <InlineMath math="17{,}5\text{ A}" />, dibanding sekring <InlineMath math="13\text{ A}" />.</>}
 />
 
-Ketel dan pemanggang: <InlineMath math="14{,}2" /> A, di atas <InlineMath math="13" /> A, jadi sekring putus. Ketel dan microwave: <InlineMath math="12{,}5" /> A, sedikit di bawah, jadi bertahan. Pemanggang dan microwave: <InlineMath math="8{,}3" /> A, aman.
+Di antara pasangan, hanya **ketel dengan pemanggang roti** yang melewati <InlineMath math="13\text{ A}" />, yaitu <InlineMath math="14{,}2\text{ A}" />. Ketel dengan oven microwave menarik <InlineMath math="12{,}5\text{ A}" /> dan pemanggang roti dengan microwave <InlineMath math="8{,}3\text{ A}" />, jadi kedua pasangan itu aman.
 
-**Kabelnya**: dengan ketel dan microwave menyala, <InlineMath math="12{,}5" /> A mengalir lewat kabel, jadi kabel membuang <InlineMath math="I^2 R = 12{,}5^2 \times 0{,}40 = 63" /> W sambil menurunkan <InlineMath math="12{,}5 \times 0{,}40 = 5{,}0" /> V dari sumber.
+## Daya yang terbuang di kabel
 
-# Kenapa pilihan lain salah
+Saat ketel dan oven microwave menyala, seluruh <InlineMath math="12{,}5\text{ A}" /> mengalir melalui kabel. Kabel mengubah energi menjadi panas dengan laju **<InlineMath math="I^2R" />**.
 
-- Pemanggang dan microwave bersama hanya menarik <InlineMath math="8{,}3" /> A, jadi **tidak setiap pasangan** memutus sekring.
-- <InlineMath math="5\text{ W}" /> memakai <InlineMath math="IR" />, yaitu penurunan <InlineMath math="5{,}0" /> V, seolah itu dayanya.
-- Ketel dengan pemanggang sudah mencapai <InlineMath math="14{,}2" /> A, jadi sekring tidak butuh ketiganya.
+<BlockMath math="\begin{aligned}
+P_{\text{kabel}}&=I^2R=12{,}5^2\times 0{,}40\\
+&=62{,}5\text{ W}\approx 63\text{ W}\\
+V_{\text{kabel}}&=IR=12{,}5\times 0{,}40=5{,}0\text{ V}
+\end{aligned}" />
+
+Kabel juga menurunkan tegangan <InlineMath math="5{,}0\text{ V}" />, tetapi itu tegangan, **bukan daya**, dan tidak boleh dikira sebagai watt yang terbuang.
+
+## Pernyataan yang salah menilai pasangan atau kabel
+
+- Menyebut setiap dua peralatan memutus sekring mengabaikan **pemanggang roti dengan oven microwave**, yang bersama hanya menarik <InlineMath math="8{,}3\text{ A}" />.
+- Sekitar <InlineMath math="5\text{ W}" /> memakai <InlineMath math="IR" />, yaitu penurunan <InlineMath math="5{,}0\text{ V}" />, seolah itu daya.
+- Menyebut hanya ketiganya yang memutus sekring melewatkan bahwa ketel dengan pemanggang roti sudah mencapai <InlineMath math="14{,}2\text{ A}" />.
+
+# Jawaban
+
+**Ketel dengan pemanggang roti memutus sekring, ketel dengan oven microwave tidak, dan kabel saat itu membuang sekitar <InlineMath math="63\text{ W}" />**.
