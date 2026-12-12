@@ -1,16 +1,27 @@
-# A substance rescues a strain only if it comes after the missing step
+# Given
 
-A strain grows when it is given a substance made **after its blocked step**, because its other enzymes can turn that substance into Z. A substance made before the block piles up at the block and never reaches Z.
+- A fungus makes amino acid Z from a precursor in four steps, through intermediates P, Q and R in an **unknown order**.
+- Strains X, Y and W each lack **a different enzyme** of the pathway.
+- X grows with P, Q or Z, Y grows with Q or Z, and W grows with Z only.
+- A blocked strain **builds up the substrate** of its missing enzyme.
 
-## Placing the blocks
+# Asked
 
-The more substances rescue a strain, **the earlier its block**.
+Which of the four statements about the pathway and the strains are correct.
 
-- X is rescued by P, Q and Z, but not R. Its block lies after R and before P.
-- Y is rescued by Q and Z only. Its block lies after P and before Q.
-- W is rescued by Z alone. Its block is the last step, from Q to Z.
+# Solution
 
-So the pathway runs precursor, R, P, Q, Z.
+A car stuck behind a closed bridge can finish its trip only if someone drives it past the bridge first. A blocked strain works the same way, because it grows only when given **a substance made after its blocked step**, which its other enzymes can turn into Z.
+
+> Each step of a metabolic pathway is catalysed by its own enzyme. When one enzyme is missing, the substance it would act on builds up, and every product after it is not made.
+
+## Placing each block
+
+The more substances rescue a strain, **the earlier its block**. X is rescued by everything except R, Y only by Q and Z, and W only by Z.
+
+## Drawing the pathway
+
+The blocks put the intermediates in one order, with each strain missing one step.
 
 <Mermaid
   title={<>The Pathway to Z and the Step Each Strain Lacks</>}
@@ -18,23 +29,21 @@ So the pathway runs precursor, R, P, Q, Z.
   chart={"flowchart LR\n  S[Precursor] --> R[R]\n  R -->|missing in X| P[P]\n  P -->|missing in Y| Q[Q]\n  Q -->|missing in W| Z[Z]"}
 />
 
-## What each strain builds up
-
-A strain builds up the substance that its **missing enzyme would act on**, the one just before the block.
-
-- X builds up R, Y builds up P and W builds up Q.
+The pathway runs **R, then P, then Q, then Z**, so X lacks the step from R to P, Y the step from P to Q, and W the step from Q to Z.
 
 ## Judging each statement
 
-- I: the order R, then P, then Q follows from the blocks. Statement I is correct.
-- II: Y lacks the enzyme that turns P into Q, so P builds up. Statement II is correct.
-- III: a strain blocked at both steps can't turn P into Q. Only a substance after the **later block** can rescue it, that is Q or Z. Statement III is wrong.
-- IV: W builds up Q, and Q lies after the blocks of both X and Y, which is why both grow when Q is added. Statement IV is correct.
+- I is correct. The blocks place the intermediates in the order **R, then P, then Q**.
+- II is correct. Y lacks the enzyme that turns P into Q, so **P builds up** in strain Y.
+- III is wrong. A strain blocked at both steps cannot turn P into Q, so only a substance after **the later block** can rescue it.
+- IV is correct. W builds up Q, which lies **after the blocks of both X and Y**, so both grow when given it.
 
-So statements I, II and IV are correct.
+## Choices that misplace a block
 
-# Why the other options are wrong
+- I, II, III and IV reasons that P rescues X, so it must rescue the double strain, **forgetting that the second block stops P**.
+- I and IV only takes the built up substance to be the product of the missing enzyme, although **a blocked enzyme leaves its substrate behind**.
+- I and II only puts the block of W at the first step, although a first step block would be **rescued by every intermediate**.
 
-- I, II, III and IV reasons that P rescues strain X, so it must rescue the double strain too, **forgetting that the second block stops P on its way to Z**.
-- I and IV only takes the built-up substance to be the product of the missing enzyme, so it says Y builds up Q, **but a blocked enzyme leaves its substrate behind**, not its product.
-- I and II only puts W's missing enzyme at the first step because no intermediate rescues W. A first-step block would be rescued by every intermediate, so **W's block must be the last step**, and the Q it builds up feeds X and Y.
+# Answer
+
+The correct statements are **I, II and IV**, since the pathway runs R, P, Q, Z, strain Y builds up P, and the Q that strain W builds up rescues both X and Y.

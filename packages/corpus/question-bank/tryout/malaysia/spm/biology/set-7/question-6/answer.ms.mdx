@@ -1,16 +1,27 @@
-# Satu bahan memulihkan strain hanya jika bahan itu terletak selepas langkah yang tersekat
+# Diberi
 
-Satu strain tumbuh apabila diberi bahan yang dihasilkan **selepas langkah yang tersekat**, kerana enzim lain strain itu dapat menukarkan bahan tersebut kepada Z. Bahan yang dihasilkan sebelum sekatan terkumpul di sekatan itu dan tidak pernah sampai kepada Z.
+- Sejenis kulat menghasilkan asid amino Z daripada bahan pemula melalui empat langkah, dengan bahan perantara P, Q dan R dalam **urutan yang tidak diketahui**.
+- Strain X, Y dan W masing-masing kekurangan **enzim yang berbeza** dalam laluan itu.
+- X tumbuh dengan P, Q atau Z, Y tumbuh dengan Q atau Z, dan W tumbuh dengan Z sahaja.
+- Strain yang tersekat **mengumpulkan substrat** bagi enzim yang hilang.
 
-## Menentukan kedudukan sekatan
+# Ditanya
 
-Semakin banyak bahan yang memulihkan satu strain, **semakin awal sekatannya**.
+Pernyataan yang betul tentang laluan dan strain itu.
 
-- X dipulihkan oleh P, Q dan Z, tetapi tidak oleh R. Sekatannya terletak selepas R dan sebelum P.
-- Y dipulihkan oleh Q dan Z sahaja. Sekatannya terletak selepas P dan sebelum Q.
-- W dipulihkan oleh Z sahaja. Sekatannya ialah langkah terakhir, daripada Q kepada Z.
+# Penyelesaian
 
-Jadi laluan itu ialah bahan pemula, R, P, Q, Z.
+Kereta yang tersekat di hadapan jambatan yang ditutup hanya dapat meneruskan perjalanan jika seseorang membawanya melepasi jambatan itu dahulu. Strain yang tersekat juga begitu, kerana ia hanya tumbuh apabila diberi **bahan yang dihasilkan selepas langkah yang tersekat**, yang dapat ditukarkan kepada Z oleh enzimnya yang lain.
+
+> Setiap langkah dalam laluan metabolik dimangkinkan oleh enzimnya sendiri. Apabila satu enzim hilang, bahan yang sepatutnya ditindakkan olehnya terkumpul, dan setiap hasil selepasnya tidak dihasilkan.
+
+## Menentukan setiap sekatan
+
+Semakin banyak bahan yang menyelamatkan sesuatu strain, **semakin awal sekatannya**. X diselamatkan oleh semua bahan kecuali R, Y hanya oleh Q dan Z, dan W hanya oleh Z.
+
+## Melukis laluan itu
+
+Sekatan-sekatan itu menyusun bahan perantara dalam satu urutan, dengan setiap strain kehilangan satu langkah.
 
 <Mermaid
   title={<>Laluan kepada Z dan Langkah yang Tiada pada Setiap Strain</>}
@@ -18,23 +29,21 @@ Jadi laluan itu ialah bahan pemula, R, P, Q, Z.
   chart={"flowchart LR\n  S[Bahan pemula] --> R[R]\n  R -->|tiada pada X| P[P]\n  P -->|tiada pada Y| Q[Q]\n  Q -->|tiada pada W| Z[Z]"}
 />
 
-## Bahan yang dikumpul oleh setiap strain
-
-Satu strain mengumpul bahan yang **sepatutnya ditindakkan oleh enzim yang tiada**, iaitu bahan sejurus sebelum sekatan.
-
-- X mengumpul R, Y mengumpul P dan W mengumpul Q.
+Laluan itu bergerak **R, kemudian P, kemudian Q, kemudian Z**, jadi X kehilangan langkah R ke P, Y langkah P ke Q, dan W langkah Q ke Z.
 
 ## Menilai setiap pernyataan
 
-- I: urutan R, kemudian P, kemudian Q terhasil daripada kedudukan sekatan. Pernyataan I betul.
-- II: Y kekurangan enzim yang menukarkan P kepada Q, jadi P terkumpul. Pernyataan II betul.
-- III: strain yang tersekat pada kedua-dua langkah tidak dapat menukarkan P kepada Q. Hanya bahan selepas **sekatan yang kemudian** dapat memulihkannya, iaitu Q atau Z. Pernyataan III salah.
-- IV: W mengumpul Q, dan Q terletak selepas sekatan X dan sekatan Y, sebab itulah kedua-duanya tumbuh apabila Q ditambah. Pernyataan IV betul.
+- I betul. Sekatan-sekatan itu menyusun bahan perantara dalam urutan **R, kemudian P, kemudian Q**.
+- II betul. Y kekurangan enzim yang menukarkan P kepada Q, jadi **P terkumpul** dalam strain Y.
+- III salah. Strain yang tersekat pada dua langkah tidak dapat menukarkan P kepada Q, jadi hanya bahan selepas **sekatan yang kemudian** dapat menyelamatkannya.
+- IV betul. W mengumpulkan Q, yang terletak **selepas sekatan X dan Y**, jadi kedua-duanya tumbuh apabila diberi Q.
 
-Jadi pernyataan I, II dan IV betul.
+## Pilihan yang salah meletakkan sekatan
 
-# Kenapa pilihan lain salah
+- I, II, III dan IV beranggapan P menyelamatkan X, jadi P mesti menyelamatkan strain bersekatan dua, **terlupa bahawa sekatan kedua menghalang P**.
+- I dan IV sahaja menganggap bahan yang terkumpul ialah hasil enzim yang hilang, walaupun **enzim yang tersekat meninggalkan substratnya**.
+- I dan II sahaja meletakkan sekatan W pada langkah pertama, walaupun sekatan pada langkah pertama akan **diselamatkan oleh setiap bahan perantara**.
 
-- I, II, III dan IV menganggap bahawa P memulihkan strain X, jadi P mesti memulihkan strain berganda juga, **terlupa bahawa sekatan kedua menghalang P daripada sampai kepada Z**.
-- I dan IV sahaja menganggap bahan yang terkumpul ialah hasil enzim yang tiada, jadi mengatakan Y mengumpul Q, **tetapi enzim yang tiada meninggalkan substratnya**, bukan hasilnya.
-- I dan II sahaja meletakkan enzim yang tiada pada W di langkah pertama kerana tiada bahan perantara yang memulihkan W. Sekatan di langkah pertama akan dipulihkan oleh setiap bahan perantara, jadi **sekatan W mesti di langkah terakhir**, dan Q yang dikumpulnya membekalkan X dan Y.
+# Jawapan
+
+Pernyataan yang betul ialah **I, II dan IV**, kerana laluan itu bergerak R, P, Q, Z, strain Y mengumpulkan P, dan Q yang dikumpulkan oleh strain W menyelamatkan X dan Y.

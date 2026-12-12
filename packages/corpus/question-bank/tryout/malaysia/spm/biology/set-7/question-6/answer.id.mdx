@@ -1,16 +1,27 @@
-# Suatu zat memulihkan galur hanya jika zat itu ada setelah langkah yang hilang
+# Diketahui
 
-Suatu galur tumbuh jika diberi zat yang dibuat **setelah langkah yang terblok**, karena enzim lainnya bisa mengubah zat itu menjadi Z. Zat yang dibuat sebelum blok menumpuk di blok itu dan tidak pernah sampai ke Z.
+- Sejenis jamur membuat asam amino Z dari prekursor dalam empat langkah, lewat zat antara P, Q, dan R dengan **urutan yang tidak diketahui**.
+- Galur X, Y, dan W masing-masing kekurangan **enzim yang berbeda** dari jalur itu.
+- X tumbuh dengan P, Q, atau Z, Y tumbuh dengan Q atau Z, dan W tumbuh hanya dengan Z.
+- Galur yang terblok **menumpuk substrat** dari enzim yang hilang.
 
-## Menempatkan blok
+# Ditanyakan
 
-Makin banyak zat yang memulihkan suatu galur, **makin awal bloknya**.
+Pernyataan yang benar tentang jalur dan galur itu.
 
-- X dipulihkan oleh P, Q, dan Z, tetapi tidak oleh R. Bloknya ada setelah R dan sebelum P.
-- Y dipulihkan oleh Q dan Z saja. Bloknya ada setelah P dan sebelum Q.
-- W dipulihkan oleh Z saja. Bloknya adalah langkah terakhir, dari Q ke Z.
+# Penyelesaian
 
-Jadi jalurnya adalah prekursor, R, P, Q, Z.
+Mobil yang tertahan di depan jembatan yang ditutup hanya bisa melanjutkan perjalanan jika seseorang membawanya melewati jembatan itu dulu. Galur yang terblok juga begitu, karena ia hanya tumbuh jika diberi **zat yang dibuat setelah langkah yang terblok**, yang bisa diubah menjadi Z oleh enzimnya yang lain.
+
+> Setiap langkah jalur metabolik dikatalisis oleh enzimnya sendiri. Saat satu enzim hilang, zat yang seharusnya diubahnya menumpuk, dan semua produk sesudahnya tidak terbentuk.
+
+## Menentukan setiap blok
+
+Makin banyak zat yang memulihkan suatu galur, **makin awal bloknya**. X dipulihkan oleh semua zat kecuali R, Y hanya oleh Q dan Z, dan W hanya oleh Z.
+
+## Menggambar jalurnya
+
+Blok-blok itu menyusun zat antara dalam satu urutan, dengan tiap galur kehilangan satu langkah.
 
 <Mermaid
   title={<>Jalur Menuju Z dan Langkah yang Hilang pada Tiap Galur</>}
@@ -18,23 +29,21 @@ Jadi jalurnya adalah prekursor, R, P, Q, Z.
   chart={"flowchart LR\n  S[Prekursor] --> R[R]\n  R -->|hilang pada X| P[P]\n  P -->|hilang pada Y| Q[Q]\n  Q -->|hilang pada W| Z[Z]"}
 />
 
-## Zat yang ditimbun tiap galur
+Jalurnya berjalan **R, lalu P, lalu Q, lalu Z**, jadi X kehilangan langkah R ke P, Y langkah P ke Q, dan W langkah Q ke Z.
 
-Suatu galur menimbun zat yang **seharusnya diolah enzim yang hilang**, yaitu zat tepat sebelum blok.
+## Menilai setiap pernyataan
 
-- X menimbun R, Y menimbun P, dan W menimbun Q.
+- I benar. Blok-blok itu menyusun zat antara dalam urutan **R, lalu P, lalu Q**.
+- II benar. Y kekurangan enzim yang mengubah P menjadi Q, jadi **P menumpuk** di galur Y.
+- III salah. Galur yang terblok di dua langkah tidak bisa mengubah P menjadi Q, jadi hanya zat setelah **blok yang belakangan** yang bisa memulihkannya.
+- IV benar. W menumpuk Q, yang terletak **setelah blok X dan Y**, jadi keduanya tumbuh saat diberi Q.
 
-## Menilai tiap pernyataan
+## Pilihan yang salah menaruh blok
 
-- I: urutan R, lalu P, lalu Q mengikuti posisi blok. Pernyataan I benar.
-- II: Y tidak punya enzim yang mengubah P menjadi Q, jadi P menumpuk. Pernyataan II benar.
-- III: galur yang terblok di kedua langkah tidak bisa mengubah P menjadi Q. Hanya zat setelah **blok yang belakangan** yang bisa memulihkannya, yaitu Q atau Z. Pernyataan III salah.
-- IV: W menimbun Q, dan Q ada setelah blok X maupun blok Y, itulah sebabnya keduanya tumbuh saat diberi Q. Pernyataan IV benar.
+- I, II, III, dan IV beranggapan P memulihkan X, jadi P pasti memulihkan galur berblok ganda, **lupa bahwa blok kedua menahan P**.
+- I dan IV saja menganggap zat yang menumpuk adalah produk enzim yang hilang, padahal **enzim yang terblok meninggalkan substratnya**.
+- I dan II saja menaruh blok W di langkah pertama, padahal blok di langkah pertama akan **dipulihkan oleh setiap zat antara**.
 
-Jadi pernyataan I, II, dan IV benar.
+# Jawaban
 
-# Mengapa pilihan lain salah
-
-- I, II, III, dan IV menganggap P memulihkan galur X, jadi P pasti memulihkan galur ganda juga, **lupa bahwa blok kedua menghentikan P sebelum sampai ke Z**.
-- I dan IV saja menganggap zat yang menumpuk adalah produk enzim yang hilang, jadi menyebut Y menimbun Q, **padahal enzim yang hilang meninggalkan substratnya**, bukan produknya.
-- I dan II saja menaruh enzim yang hilang pada W di langkah pertama karena tidak ada zat antara yang memulihkan W. Blok di langkah pertama justru dipulihkan oleh semua zat antara, jadi **blok W pasti di langkah terakhir**, dan Q yang ditimbunnya bisa dipakai X dan Y.
+Pernyataan yang benar adalah **I, II, dan IV**, karena jalurnya berjalan R, P, Q, Z, galur Y menumpuk P, dan Q yang ditumpuk galur W memulihkan X dan Y.
