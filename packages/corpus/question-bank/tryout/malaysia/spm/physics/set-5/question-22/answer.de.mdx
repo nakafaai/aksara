@@ -1,6 +1,47 @@
-# Die Steifigkeit vorn bestimmen, dann alles addieren, was die Hinterfedern tragen
+# Gegeben
 
-Die Vorderfedern tragen <InlineMath math="0{,}60 \times 3140 = 1880" /> N, **jede Vorderfeder** also <InlineMath math="942" /> N bei <InlineMath math="0{,}050" /> m: <InlineMath math="k = 1{,}9 \times 10^4" /> N/m.
+Vier gleiche Federn tragen das Auto, eine an jedem Rad. Die Fahrgäste haben zusammen eine Masse von <InlineMath math="320\text{ kg}" />, und **die beiden Vorderfedern tragen <InlineMath math="60\%" /> ihres Gewichts**, zu gleichen Teilen, die beiden Hinterfedern den Rest. Die Front sinkt um <InlineMath math="5{,}0\text{ cm}" />.
+
+Danach kommen <InlineMath math="100\text{ kg}" /> Gepäck direkt über die Hinterachse, also **tragen nur die beiden Hinterfedern das Gepäck**. Es gilt <InlineMath math="g=9{,}81\text{ N kg}^{-1}" />.
+
+# Gesucht
+
+Die Federkonstante jeder Feder und wie weit das Heck insgesamt gesunken ist, gemessen von vor dem Einsteigen der Fahrgäste.
+
+# Lösung
+
+Setz dich vorn auf die Bettkante, und das Bett gibt vorn nach. Leg eine schwere Tasche ans Fußende, und nur das Fußende sinkt weiter. Genauso **spürt jede Feder nur die Last direkt über ihr**, also verfolgst du den Anteil jeder einzelnen Feder.
+
+> Gleiche Federn haben dieselbe Federkonstante, also wird eine Feder, die einen größeren Teil der Last trägt, stärker zusammengedrückt.
+
+## Federkonstante aus den Vorderfedern
+
+Nur bei den Vorderfedern sind Kraft und Stauchung beide bekannt. Bestimme zuerst die Kraft auf **eine Vorderfeder** und teile sie dann durch ihre Stauchung von <InlineMath math="0{,}050\text{ m}" />.
+
+<BlockMath math="\begin{aligned}
+W&=mg=(320)(9{,}81)=3139{,}2\text{ N}\\
+F_{\text{vorn}}&=\frac{0{,}60\times3139{,}2}{2}=941{,}8\text{ N}\\
+k&=\frac{F}{x}=\frac{941{,}8}{0{,}050}=1{,}884\times10^{4}\text{ N m}^{-1}
+\end{aligned}" />
+
+Die Federkonstante beträgt etwa <InlineMath math="1{,}9\times10^{4}\text{ N m}^{-1}" />, und **alle vier Federn haben diesen Wert**, weil sie gleich sind.
+
+## Gesamte Absenkung des Hecks
+
+Jede Hinterfeder trägt zuerst die Hälfte der restlichen <InlineMath math="40\%" /> des Fahrgastgewichts. Danach **trägt sie die Hälfte des Gepäcks**, weil der Kofferraum nur über der Hinterachse liegt.
+
+<BlockMath math="\begin{aligned}
+F_{1}&=\frac{0{,}40\times3139{,}2}{2}=627{,}8\text{ N}\\
+x_{1}&=\frac{F_{1}}{k}=\frac{627{,}8}{1{,}884\times10^{4}}=0{,}0333\text{ m}\\
+F_{2}&=\frac{(100)(9{,}81)}{2}=490{,}5\text{ N}\\
+x_{2}&=\frac{F_{2}}{k}=\frac{490{,}5}{1{,}884\times10^{4}}=0{,}0260\text{ m}
+\end{aligned}" />
+
+Die beiden Stauchungen addieren sich, weil das Gepäck dazukommt, während die Fahrgäste noch im Auto sitzen.
+
+<BlockMath math="x_{1}+x_{2}=3{,}33\text{ cm}+2{,}60\text{ cm}=5{,}93\text{ cm}\approx5{,}9\text{ cm}" />
+
+Das Flussdiagramm unten verfolgt den Anteil jeder Feder vom vorderen Messwert bis zur Summe am Heck. Folge beiden hinteren Zweigen bis in das letzte Feld.
 
 <Mermaid
   title={<>Jede Feder trägt ihren eigenen Anteil</>}
@@ -16,10 +57,14 @@ Die Vorderfedern tragen <InlineMath math="0{,}60 \times 3140 = 1880" /> N, **jed
   `}
 />
 
-Jede Hinterfeder nimmt <InlineMath math="628" /> N der Fahrgäste auf und sinkt <InlineMath math="3{,}3" /> cm, dann <InlineMath math="491" /> N Gepäck, weitere <InlineMath math="2{,}6" /> cm. Insgesamt ist das Heck <InlineMath math="5{,}9" /> cm gesunken, **mehr als die Front**.
+Das Heck liegt am Ende **etwa einen Zentimeter tiefer als die Front**, weil es zusätzlich zu seinem Anteil der Fahrgäste das Gepäck trägt.
 
-# Warum die anderen Antworten falsch sind
+## Fehler bei der Verteilung der Last
 
-- <InlineMath math="1{,}6 \times 10^4\text{ N m}^{-1}" /> verteilt die Fahrgäste **gleich auf vier Federn**, doch vorn liegt mehr.
-- <InlineMath math="4{,}6\text{ cm}" /> verteilt das Gepäck auf alle vier Federn, doch nur die **Hinterfedern** liegen unter dem Kofferraum.
-- <InlineMath math="2{,}6\text{ cm}" /> zählt nur das Gepäck und vergisst, dass das Heck unter den Fahrgästen **schon gesunken** war.
+- <InlineMath math="1{,}6\times10^{4}\text{ N m}^{-1}" /> mit <InlineMath math="8{,}1\text{ cm}" /> verteilt das Fahrgastgewicht **gleich auf vier Federn**, doch die Vorderfedern tragen <InlineMath math="60\%" />.
+- <InlineMath math="4{,}6\text{ cm}" /> verteilt das Gepäck auf alle vier Federn, doch **nur die Hinterfedern** liegen unter dem Kofferraum.
+- <InlineMath math="2{,}6\text{ cm}" /> zählt nur das Gepäck und vergisst, dass das Heck **unter den Fahrgästen schon gesunken** war.
+
+# Antwort
+
+Jede Feder hat **eine Federkonstante von <InlineMath math="1{,}9\times10^{4}\text{ N m}^{-1}" />, und das Heck ist insgesamt <InlineMath math="5{,}9\text{ cm}" /> gesunken**.

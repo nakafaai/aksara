@@ -1,6 +1,32 @@
-# The tension appears on both sides of the balance, so solve for it as an unknown
+# Given
 
-The rope's upward part, <InlineMath math="0.60T" />, **reduces the normal force** to <InlineMath math="490.5 - 0.60T" />, and the friction is a fifth of that. At steady speed the horizontal part balances it: <InlineMath math="0.80T = 0.20(490.5 - 0.60T)" />, so <InlineMath math="0.92T = 98.1" /> and <InlineMath math="T = 107" /> N.
+A worker drags a <InlineMath math="50\text{ kg}" /> crate **at a steady speed** across a level floor. The coefficient of friction is <InlineMath math="0.20" /> and <InlineMath math="g=9.81\text{ N kg}^{-1}" />.
+
+The rope first makes <InlineMath math="37^\circ" /> above the horizontal, with <InlineMath math="\sin37^\circ=0.60" /> and <InlineMath math="\cos37^\circ=0.80" />. It is then **raised to <InlineMath math="53^\circ" />**, with <InlineMath math="\sin53^\circ=0.80" /> and <InlineMath math="\cos53^\circ=0.60" />.
+
+# Asked
+
+The tension that keeps the crate moving steadily with the rope at <InlineMath math="53^\circ" />, and the angle at which the rope does less work on the crate for each metre.
+
+# Solution
+
+Pull a loaded sledge with the rope held high and the sledge feels lighter, because **the rope lifts part of its weight** off the ground. Less weight pressing on the ground means less friction to beat, but a steeper rope also points less of its pull forward.
+
+> At steady speed the forward pull exactly equals the friction, so the work done for each metre equals the friction force, and friction falls as the rope lifts more of the crate.
+
+## Balance with the rope at the first angle
+
+The upward part of the tension, <InlineMath math="0.60T" />, **reduces the normal force**, and the friction is <InlineMath math="0.20" /> of that normal force. At steady speed the forward part, <InlineMath math="0.80T" />, balances the friction.
+
+<BlockMath math="\begin{aligned}
+R&=mg-0.60T=490.5-0.60T\\
+0.80T&=0.20(490.5-0.60T)\\
+0.80T&=98.1-0.12T\\
+0.92T&=98.1\\
+T&=106.6\text{ N}
+\end{aligned}" />
+
+The flowchart below follows the same balance for the <InlineMath math="37^\circ" /> rope. Notice that the normal force already contains <InlineMath math="T" /> before the friction is found.
 
 <Mermaid
   title={<>The Rope Lifts as Well as Pulls</>}
@@ -10,20 +36,41 @@ The rope's upward part, <InlineMath math="0.60T" />, **reduces the normal force*
       N0["Normal force R = 490.5 − 0.60T"] --> N1["Friction = 0.20 R"]
       N1 --> N2["Steady speed: 0.80T = 0.20(490.5 − 0.60T)"]
       N2 --> N3["0.92T = 98.1: T = 107 N"]
-      N3 --> N4["Work = 0.80 × 107 × 10 = 853 J"]
   `}
 />
 
-Only the **horizontal component** moves along the floor, so the work is <InlineMath math="0.80 \times 107 \times 10 = 853" /> J.
+Because the normal force contains <InlineMath math="T" />, **the tension sits on both sides of the balance**, so collect the <InlineMath math="T" /> terms on one side before dividing.
 
-**The rate of working**: only the horizontal part, <InlineMath math="0.80 \times 107 = 85" /> N, acts along the motion, so the power is <InlineMath math="85 \times 0.50 = 43" /> W, all of it **turned to heat by friction**.
+## Tension with the steeper rope
 
-**The steeper rope**: now <InlineMath math="0.60T = 0.20(490.5 - 0.80T)" />, so <InlineMath math="0.76T = 98.1" /> and <InlineMath math="T = 129" /> N. The extra lift cuts the friction, but **less of the pull is horizontal**, so the tension rises.
+At <InlineMath math="53^\circ" /> the sine and cosine swap values, so the upward part is now <InlineMath math="0.80T" /> and **the forward part shrinks to <InlineMath math="0.60T" />**. Write the same balance with the new parts.
 
-**Work per metre**: only the horizontal part does work. At <InlineMath math="37^\circ" /> it is <InlineMath math="0.80 \times 107 = 85" /> J per metre, at <InlineMath math="53^\circ" /> only <InlineMath math="0.60 \times 129 = 77" /> J per metre. The bigger tension does **less work**, because the steeper rope lifts more and so lowers the friction.
+<BlockMath math="\begin{aligned}
+0.60T&=0.20(490.5-0.80T)\\
+0.60T&=98.1-0.16T\\
+0.76T&=98.1\\
+T&=129.1\text{ N}\approx129\text{ N}
+\end{aligned}" />
 
-# Why the other options are wrong
+The steeper rope lifts more and cuts the friction, but **less of its pull points forward**, so the tension still rises from about <InlineMath math="107\text{ N}" /> to <InlineMath math="129\text{ N}" />.
 
-- <InlineMath math="164\text{ N}" /> takes the friction as a fifth of the full weight, ignoring the **lift from the rope**.
-- <InlineMath math="107\text{ N}" /> swaps the sine and cosine at the steeper angle, so it **repeats the first balance**.
-- More work at <InlineMath math="53^\circ" /> judges by the tension, but the work depends on the **horizontal component**.
+## Work for each metre dragged
+
+The vertical part of the tension is at right angles to the motion, so it does no work. **Only the forward part does work** along the floor. Multiply it by a displacement of <InlineMath math="1.0\text{ m}" /> at each angle.
+
+<BlockMath math="\begin{aligned}
+W_{37}&=(0.80)(106.6)(1.0)=85.3\text{ J}\\
+W_{53}&=(0.60)(129.1)(1.0)=77.5\text{ J}
+\end{aligned}" />
+
+The larger tension at <InlineMath math="53^\circ" /> does **less work for each metre**, because that work equals the friction, and the steeper rope presses the crate less firmly onto the floor.
+
+## Slips with the lift and the work
+
+- <InlineMath math="164\text{ N}" /> takes the friction as a fifth of the full weight and ignores **the lift from the rope**.
+- <InlineMath math="107\text{ N}" /> with the same work swaps the sine and cosine at <InlineMath math="53^\circ" />, so it **repeats the first balance**.
+- <InlineMath math="129\text{ N}" /> with more work at <InlineMath math="53^\circ" /> judges the work by the size of the tension, but **only the forward part** does work along the floor.
+
+# Answer
+
+With the rope at <InlineMath math="53^\circ" />, the crate needs **a tension of <InlineMath math="129\text{ N}" />, and the rope does less work for each metre at <InlineMath math="53^\circ" /> than at <InlineMath math="37^\circ" />**.
