@@ -11,7 +11,7 @@ const lesson: LessonModule = {
     id: "sistem-kekebalan",
     ms: "keimunan",
   },
-  sections: ["body-defence"],
+  sections: ["defence-lines", "vaccination", "disorders"],
   slug: "immunity",
   translations: {
     de: {
