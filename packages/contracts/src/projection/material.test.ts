@@ -264,6 +264,61 @@ describe("material projection", () => {
     }
   });
 
+  it("signs the former paths of retired lessons only when a lesson has them", () => {
+    const formerPaths = [
+      "subjects/test/material/earlier",
+      "subjects/test/material/old",
+    ] as const;
+    const successor = makeMaterialLessonProjection(
+      Schema.decodeSync(MaterialLessonRouteSchema)({
+        ...baseRoute,
+        formerPaths,
+      }),
+      projection.metadata
+    );
+    const canonical = canonicalizeMaterialProjection(successor);
+
+    expect(successor.formerPaths).toEqual(formerPaths);
+    expect(canonicalizeMaterialProjection(projection)).not.toContain(
+      "formerPaths"
+    );
+    expect(canonical).toContain(
+      '"contentKey":"test:material-a","formerPaths":["subjects/test/material/earlier","subjects/test/material/old"],"graph":'
+    );
+    expect(
+      Schema.decodeSync(Schema.fromJsonString(MaterialLessonProjectionSchema))(
+        canonical
+      )
+    ).toEqual(successor);
+  });
+
+  it("rejects former paths that repeat, leave their order or locale, or name the lesson itself", () => {
+    const decode = Schema.decodeUnknownExit(MaterialLessonProjectionSchema);
+    for (const [formerPaths, message] of [
+      [[], "Missing key"],
+      [
+        ["subjects/test/material/old", "subjects/test/material/old"],
+        "Expected strictly ascending former material paths.",
+      ],
+      [
+        ["subjects/test/material/old", "subjects/test/material/earlier"],
+        "Expected strictly ascending former material paths.",
+      ],
+      [["subjects"], "Expected a material lesson path with a parent route."],
+      [
+        ["materi/test/material/lama"],
+        "Expected former material paths in the lesson's own namespace",
+      ],
+      [
+        [projection.publicPath],
+        "Expected former material paths in the lesson's own namespace",
+      ],
+      [undefined, "formerPaths"],
+    ] as const) {
+      expectFailure(decode({ ...projection, formerPaths }), message);
+    }
+  });
+
   it("rejects invalid route namespaces, mismatched locales, bad keys, and incoherent parents or graphs", () => {
     expectFailure(
       Schema.decodeExit(MaterialLessonRouteSchema)({
