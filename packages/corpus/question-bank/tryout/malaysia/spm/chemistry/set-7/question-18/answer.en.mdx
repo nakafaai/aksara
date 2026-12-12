@@ -1,6 +1,50 @@
-# Read the rate from the graph, make the hydroxide, dissolve only what the water holds, then titrate a quarter of that
+# Given
 
-In the first <InlineMath math="20\text{ s}" /> the hydrogen reaches <InlineMath math="120\text{ cm}^3" />, so the average rate is <InlineMath math="120\div20=6.0\text{ cm}^3\text{ s}^{-1}" />. The calcium is <InlineMath math="0.40\div40=0.0100\text{ mol}" />, which forms <InlineMath math="0.0100\text{ mol}" /> of calcium hydroxide, <InlineMath math="0.74\text{ g}" />. **The water dissolves only <InlineMath math="0.17\text{ g}" />**, so <InlineMath math="0.57\text{ g}" /> stays as solid. The <InlineMath math="25.0\text{ cm}^3" /> of filtrate holds a quarter of the dissolved hydroxide, <InlineMath math="0.0425\div74=5.74\times10^{-4}\text{ mol}" />. **Each calcium hydroxide takes two hydrochloric acid**, <InlineMath math="1.15\times10^{-3}\text{ mol}" />, <InlineMath math="23.0\text{ cm}^3" />.
+**<InlineMath math="0.40\text{ g}" /> of calcium** reacts with <InlineMath math="100\text{ cm}^3" /> of water, and the hydrogen is collected at room conditions. At room temperature, **<InlineMath math="100\text{ cm}^3" /> of water dissolves at most <InlineMath math="0.17\text{ g}" /> of calcium hydroxide**. The graph gives <InlineMath math="120\text{ cm}^3" /> of hydrogen at <InlineMath math="20\text{ s}" />. <InlineMath math="25.0\text{ cm}^3" /> of the filtrate is titrated with <InlineMath math="0.0500\text{ mol dm}^{-3}" /> hydrochloric acid. <InlineMath math="\text{H}=1" />, <InlineMath math="\text{O}=16" />, <InlineMath math="\text{Ca}=40" />.
+
+# Asked
+
+The average rate of reaction in the first <InlineMath math="20\text{ s}" />, the mass of white solid left, and the volume of acid the titration needs.
+
+# Solution
+
+Stir spoon after spoon of sugar into a glass of iced tea. After a few spoons **the extra sugar just settles at the bottom**, and every sip of tea tastes equally sweet. Calcium hydroxide behaves like that sugar: the water holds only <InlineMath math="0.17\text{ g}" />, the rest stays as white solid, and the clear filtrate is a saturated solution.
+
+> A filtrate taken from a saturated mixture has the solubility concentration, so a portion of it holds that share of the dissolved solid, never any of the undissolved solid.
+
+## Reading the rate from the graph
+
+The graph below is the one in the question. Read the volume at <InlineMath math="20\text{ s}" /> and note where the curve ends.
+
+<Chart
+  title={<>Hydrogen from calcium and water</>}
+  description={<>Total hydrogen collected at each time: <InlineMath math="0\text{ cm}^3" /> at <InlineMath math="0\text{ s}" />, <InlineMath math="70\text{ cm}^3" /> at <InlineMath math="10\text{ s}" />, <InlineMath math="120\text{ cm}^3" /> at <InlineMath math="20\text{ s}" />, <InlineMath math="160\text{ cm}^3" /> at <InlineMath math="30\text{ s}" />, <InlineMath math="190\text{ cm}^3" /> at <InlineMath math="40\text{ s}" />, <InlineMath math="220\text{ cm}^3" /> at <InlineMath math="50\text{ s}" />, <InlineMath math="240\text{ cm}^3" /> at <InlineMath math="60\text{ s}" />.</>}
+  categories={["0", "10", "20", "30", "40", "50", "60"]}
+  series={[
+    { label: "Hydrogen", mark: "line", values: [0, 70, 120, 160, 190, 220, 240] },
+  ]}
+  valueLabel="Volume (cm³)"
+/>
+
+The curve reaches <InlineMath math="120\text{ cm}^3" /> at <InlineMath math="20\text{ s}" />, and **the average rate divides that volume by the whole <InlineMath math="20\text{ s}" />**:
+
+<BlockMath math="\begin{aligned}
+\text{average rate}&=\frac{120}{20}=6.0\text{ cm}^3\text{ s}^{-1}
+\end{aligned}" />
+
+## Calcium hydroxide formed and dissolved
+
+One calcium atom gives **one calcium hydroxide unit and one hydrogen molecule**:
+
+<BlockMath math="\begin{aligned}
+\text{Ca}+2\text{H}_2\text{O}&\rightarrow\text{Ca(OH)}_2+\text{H}_2\\
+n(\text{Ca})&=\frac{0.40}{40}=0.0100\text{ mol}\\
+V(\text{H}_2)&=0.0100\times24\,000=240\text{ cm}^3\\
+m(\text{Ca(OH)}_2)&=0.0100\times74=0.74\text{ g}\\
+m(\text{solid})&=0.74-0.17=0.57\text{ g}
+\end{aligned}" />
+
+The <InlineMath math="240\text{ cm}^3" /> matches the end of the curve, which confirms that all the calcium reacted. The chart below splits the calcium hydroxide into the part that dissolves and the part left as solid.
 
 <Chart
   title={<>Calcium hydroxide in the flask</>}
@@ -13,13 +57,25 @@ In the first <InlineMath math="20\text{ s}" /> the hydrogen reaches <InlineMath 
   valueLabel="Mass (g)"
 />
 
+The dissolved bar is much shorter than the solid bar, so **most of the calcium hydroxide stays undissolved**. Only the dissolved part reaches the filtrate and the titration.
+
+## The titration of the filtrate
+
+The <InlineMath math="25.0\text{ cm}^3" /> portion holds a quarter of the dissolved hydroxide, and **each calcium hydroxide neutralises two hydrochloric acid**:
+
 <BlockMath math="\begin{aligned}
-\text{rate}&=\tfrac{120}{20}=6.0\text{ cm}^3\text{ s}^{-1},\quad m_{\text{solid}}=0.0100\times74-0.17=0.57\text{ g}\\
-V(\text{HCl})&=\tfrac{2\times(0.0425\div74)}{0.0500}=0.0230\text{ dm}^3=23.0\text{ cm}^3
+m(\text{in }25.0\text{ cm}^3)&=0.17\times\frac{25.0}{100}=0.0425\text{ g}\\
+n(\text{Ca(OH)}_2)&=\frac{0.0425}{74}=5.74\times10^{-4}\text{ mol}\\
+n(\text{HCl})&=2\times5.74\times10^{-4}=1.15\times10^{-3}\text{ mol}\\
+V(\text{HCl})&=\frac{1.15\times10^{-3}}{0.0500}=0.0230\text{ dm}^3=23.0\text{ cm}^3
 \end{aligned}" />
 
-# Why the other options are wrong
+## Solubility and reading slips
 
-- <InlineMath math="0.74\text{ g}" /> leaves all the calcium hydroxide as solid. **The water dissolves <InlineMath math="0.17\text{ g}" /> of it**.
-- <InlineMath math="12\text{ cm}^3\text{ s}^{-1}" /> divides <InlineMath math="120\text{ cm}^3" /> by <InlineMath math="10\text{ s}" />, but the first <InlineMath math="20\text{ s}" /> is asked for.
-- <InlineMath math="11.5\text{ cm}^3" /> takes one hydrochloric acid per calcium hydroxide, but each hydroxide neutralises two.
+- <InlineMath math="0.74\text{ g}" /> of solid leaves all the calcium hydroxide undissolved, but **the water dissolves <InlineMath math="0.17\text{ g}" /> of it**.
+- <InlineMath math="12\text{ cm}^3\text{ s}^{-1}" /> divides <InlineMath math="120\text{ cm}^3" /> by <InlineMath math="10\text{ s}" />, though the first <InlineMath math="20\text{ s}" /> is asked for.
+- <InlineMath math="11.5\text{ cm}^3" /> takes one hydrochloric acid per calcium hydroxide, though each unit carries two hydroxide ions.
+
+# Answer
+
+The average rate in the first <InlineMath math="20\text{ s}" /> is **<InlineMath math="6.0\text{ cm}^3\text{ s}^{-1}" />**, **<InlineMath math="0.57\text{ g}" /> of white solid** is left, and the titration needs **<InlineMath math="23.0\text{ cm}^3" /> of acid**.
