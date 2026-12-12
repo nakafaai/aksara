@@ -1,6 +1,20 @@
-# Beobachten, was mit der Wirkung jedes Hemmstoffs bei viel Substrat geschieht
+# Gegeben
 
-Ein Hemmstoff, der sich **das aktive Zentrum** mit dem Substrat teilt, verliert an Boden, wenn viel Substrat da ist, denn die Substratmoleküle gewinnen die meisten Begegnungen. Ein Hemmstoff, der **anderswo** bindet, verändert die Form des Enzyms, und zusätzliches Substrat kann das nicht rückgängig machen.
+Eine Enzymreaktion läuft bei Substratkonzentrationen von <InlineMath math="1" /> bis <InlineMath math="40\text{ mM}" />, jeder Hemmstoff in derselben festen Konzentration. **Ohne Hemmstoff steigt die Rate von <InlineMath math="20" /> auf <InlineMath math="91" />**, mit Hemmstoff X von <InlineMath math="10" /> auf <InlineMath math="83" /> und **mit Hemmstoff Y nur von <InlineMath math="10" /> auf <InlineMath math="45" />**.
+
+# Gesucht
+
+Welche der Aussagen I bis IV über die Wirkweise der Hemmstoffe X und Y richtig sind.
+
+# Lösung
+
+Stell dir einen vollen Parkplatz vor, auf dem einige Autos Stellplätze blockieren. Kommen viel mehr Autos, ergattern sie die meisten freien Plätze, doch ein Parkplatz mit klemmender Schranke bleibt halb leer, egal wie viele Autos kommen. **Ein kompetitiver Hemmstoff blockiert das aktive Zentrum, ein nichtkompetitiver verändert das Enzym selbst**.
+
+> Ein Hemmstoff, der um das aktive Zentrum konkurriert, verliert seine Wirkung, wenn viel Substrat da ist, während einer, der woanders bindet, die Höchstrate bei jeder Substratkonzentration niedrig hält.
+
+## Jeden Hemmstoff bei steigendem Substrat verfolgen
+
+Das Diagramm unten zeigt alle drei Raten gegen die Substratkonzentration. Verfolge, wie weit jede gehemmte Kurve am rechten Ende unter der ungehemmten bleibt.
 
 <Chart
   title={<>Reaktionsrate mit und ohne Hemmstoffe</>}
@@ -14,17 +28,30 @@ Ein Hemmstoff, der sich **das aktive Zentrum** mit dem Substrat teilt, verliert 
   description={<>Ohne Hemmstoff steigt die Rate auf <InlineMath math="91" />. Mit X steigt sie auf <InlineMath math="83" /> und nähert sich mit mehr Substrat der ungehemmten Rate. Mit Y flacht sie bei etwa <InlineMath math="45" /> ab, rund der Hälfte des Maximums.</>}
 />
 
-<BlockMath math="\text{X bei }1\text{ mM}: \frac{10}{20}=50\,\%\text{ des Normalwerts},\qquad \text{X bei }40\text{ mM}: \frac{83}{91}\approx91\,\%,\ \text{ein Abfall um etwa }9\,\%" />
+Die X-Kurve nähert sich der ungehemmten Kurve, also **konkurriert X mit dem Substrat**, während die Y-Kurve bei <InlineMath math="45" /> abflacht, weil Y woanders bindet und die Form des aktiven Zentrums verändert.
 
-- I: Bei <InlineMath math="1\text{ mM}" /> halbiert X die Rate, bei <InlineMath math="40\text{ mM}" /> senkt es sie nur um etwa <InlineMath math="9\,\%" />. Seine Wirkung schwindet mit steigendem Substrat, wie bei einem **kompetitiven** Hemmstoff. Aussage I stimmt.
-- II: Y flacht bei etwa <InlineMath math="45" /> ab, rund der Hälfte von <InlineMath math="91" />, und selbst <InlineMath math="40\text{ mM}" /> Substrat heben die Rate nicht. Aussage II stimmt.
-- III: <InlineMath math="91-83=8" />, und <InlineMath math="\tfrac{8}{91}\approx9\,\%" />. Aussage III stimmt.
-- IV: Säße Y im aktiven Zentrum, würde zusätzliches Substrat es verdrängen wie bei X. Die Wirkung von Y bleibt, Y bindet also anderswo und verändert die Form des Enzyms. Aussage IV ist falsch.
+## Die verbleibende Bremswirkung von X
 
-Richtig sind also die Aussagen I, II und III.
+Bei <InlineMath math="1\text{ mM}" /> halbiert X die Rate, doch bei <InlineMath math="40\text{ mM}" /> **wird der Rückgang an der ungehemmten Rate von <InlineMath math="91" /> gemessen**.
 
-# Warum die anderen Antworten falsch sind
+<BlockMath math="\begin{aligned}
+1\text{ mM}&:\ \frac{10}{20}=50\%\text{ des Normalwerts}\\
+40\text{ mM}&:\ \frac{91-83}{91}=\frac{8}{91}\approx0{,}088\approx9\%\text{ Rückgang}
+\end{aligned}" />
 
-- Nur I und II verwirft III, meist weil <InlineMath math="8" /> durch <InlineMath math="83" /> statt durch die **ungehemmte Rate** geteilt wird.
+## Jede Aussage prüfen
+
+- I stimmt. Die Wirkung von X **schrumpft von der Hälfte auf etwa ein Zehntel**, wie es zu einem kompetitiven Hemmstoff passt.
+- II stimmt. Y hält die Rate bei etwa <InlineMath math="45" />, rund der Hälfte von <InlineMath math="91" />, und **selbst <InlineMath math="40\text{ mM}" /> Substrat hebt sie nicht an**.
+- III stimmt. Bei <InlineMath math="40\text{ mM}" /> senkt X die Rate um <InlineMath math="8" /> von <InlineMath math="91" />, **also um etwa <InlineMath math="9\%" />**.
+- IV ist falsch. Säße Y im aktiven Zentrum, würde Substrat es verdrängen, also **muss Y woanders binden**.
+
+## Falsch gelesene Hemmstoffe
+
+- Nur I und II verwirft III, oft nachdem <InlineMath math="8" /> durch <InlineMath math="83" /> statt durch die **ungehemmte Rate** geteilt wurde.
 - Nur II und III verwirft I und übersieht, dass die Wirkung von X **von der Hälfte auf ein Zehntel schrumpft**.
 - Nur I, II und IV setzt Y ins aktive Zentrum, **obwohl Substrat es nicht verdrängen kann**.
+
+# Antwort
+
+Die Aussagen **I, II und III sind richtig**, denn X konkurriert um das aktive Zentrum und senkt die Rate zuletzt nur um etwa <InlineMath math="9\%" />, während Y woanders bindet und die Rate bei etwa <InlineMath math="45" /> deckelt.
