@@ -11,7 +11,7 @@ const lesson: LessonModule = {
     de: "einfuehrung-in-die-chemie",
     ms: "pengenalan-kepada-kimia",
   },
-  sections: ["scientific-method"],
+  sections: ["investigation", "data", "lab-practice"],
   slug: "chemistry-introduction",
   translations: {
     en: {
