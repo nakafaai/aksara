@@ -1,6 +1,24 @@
-# Das erste Kind verrät die Genotypen der Eltern
+# Gegeben
 
-Blutgruppe <InlineMath math="0" /> ist <InlineMath math="I^{O}I^{O}" /> (auch <InlineMath math="ii" /> geschrieben), das erste Kind hat also von **jedem** Elternteil <InlineMath math="I^{O}" /> erhalten. Ein Vater mit Blutgruppe A, der <InlineMath math="I^{O}" /> trägt, ist <InlineMath math="I^{A}I^{O}" />, die Mutter <InlineMath math="I^{B}I^{O}" />.
+Ein Vater mit Blutgruppe A und eine Mutter mit Blutgruppe B haben **ein erstes Kind mit Blutgruppe <InlineMath math="0" />**.
+
+# Gesucht
+
+Wie groß die Wahrscheinlichkeit ist, dass ihr nächstes Kind ein Mädchen mit Blutgruppe AB ist.
+
+# Lösung
+
+Stell dir zwei Beutel mit je einer roten und einer weißen Murmel vor und eine Detektivin, die ein Kind mit zwei weißen Murmeln sieht. **Jeder Beutel muss eine weiße Murmel enthalten**, und dieser eine Hinweis verrät dir den Inhalt beider Beutel, bevor neu gezogen wird.
+
+> Blutgruppe <InlineMath math="0" /> ist nur als <InlineMath math="I^{O}I^{O}" /> möglich, also beweist ein Kind mit Blutgruppe <InlineMath math="0" />, dass beide Eltern das rezessive Allel <InlineMath math="I^{O}" /> tragen.
+
+## Die Eltern bestimmen
+
+Das erste Kind ist <InlineMath math="I^{O}I^{O}" /> (auch <InlineMath math="ii" /> geschrieben), es hat also von **jedem Elternteil** <InlineMath math="I^{O}" /> erhalten. Ein Vater mit Blutgruppe A, der <InlineMath math="I^{O}" /> trägt, ist <InlineMath math="I^{A}I^{O}" />, und eine Mutter mit Blutgruppe B, die es trägt, ist <InlineMath math="I^{B}I^{O}" />.
+
+## Die zwei Genotypen kreuzen
+
+Das Flussdiagramm unten kreuzt <InlineMath math="I^{A}I^{O}" /> mit <InlineMath math="I^{B}I^{O}" /> und zeigt die vier gleich wahrscheinlichen Kinder.
 
 <Mermaid
   title={<>Die Kreuzung <InlineMath math="I^{A}I^{O}\times I^{B}I^{O}" /></>}
@@ -8,14 +26,22 @@ Blutgruppe <InlineMath math="0" /> ist <InlineMath math="I^{O}I^{O}" /> (auch <I
   chart={"flowchart TD\n  F[Vater A: IA IO] --> AB[IA IB: AB, 1/4]\n  F --> AO[IA IO: A, 1/4]\n  M[Mutter B: IB IO] --> AB\n  M --> BO[IB IO: B, 1/4]\n  F --> OO[IO IO: 0, 1/4]\n  M --> AO\n  M --> OO\n  F --> BO"}
 />
 
-Jeder Elternteil gibt jedes Allel mit der Chance einhalb weiter, also <InlineMath math="P(I^{A}I^{B})=\frac{1}{2}\times\frac{1}{2}=\frac{1}{4}" />. Das Geschlecht wird unabhängig festgelegt, mit <InlineMath math="P(\text{Mädchen})=\frac{1}{2}" />:
+Nur eines der vier gleich wahrscheinlichen Kinder ist <InlineMath math="I^{A}I^{B}" />, also ist **die Chance auf Blutgruppe AB eins zu vier**.
 
-<BlockMath math="P(\text{Mädchen mit AB})=\frac{1}{4}\times\frac{1}{2}=\frac{1}{8}." />
+## Die Chance auf ein Mädchen dazunehmen
 
-Das erste Kind ändert die Chancen des nächsten nicht, es hat nur die Genotypen bewiesen. Die Wahrscheinlichkeit ist also <InlineMath math="\frac{1}{8}" />.
+Das Geschlecht wird unabhängig von der Blutgruppe festgelegt, also werden die zwei Chancen multipliziert.
 
-# Warum die anderen Antworten falsch sind
+<BlockMath math="\begin{aligned} P(I^{A}I^{B}) &= \tfrac{1}{2}\times\tfrac{1}{2} = \tfrac{1}{4} \\ P(\text{Mädchen}) &= \tfrac{1}{2} \\ P(\text{Mädchen mit AB}) &= \tfrac{1}{4}\times\tfrac{1}{2} = \tfrac{1}{8} \end{aligned}" />
+
+Das erste Kind ändert die Chancen des nächsten nicht, es hat nur **die Genotypen der Eltern bewiesen**.
+
+## Fehler bei Blutgruppenkreuzungen
 
 - <InlineMath math="\frac{1}{4}" /> ist nur die Chance auf Blutgruppe AB und **vergisst die Chance auf ein Mädchen**.
-- <InlineMath math="\frac{1}{2}" /> ist nur die Chance auf ein Mädchen.
-- <InlineMath math="\frac{1}{32}" /> übersieht, was das erste Kind beweist, und hält jeden Elternteil nur mit der Chance einhalb für heterozygot.
+- <InlineMath math="\frac{1}{2}" /> ist **nur die Chance auf ein Mädchen** und übergeht die Blutgruppe.
+- <InlineMath math="\frac{1}{32}" /> übersieht, was das erste Kind beweist, und **hält jeden Elternteil nur mit der Chance einhalb für heterozygot**.
+
+# Antwort
+
+Die Wahrscheinlichkeit, dass das nächste Kind ein Mädchen mit Blutgruppe AB ist, beträgt **<InlineMath math="\frac{1}{8}" />**.

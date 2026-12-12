@@ -1,6 +1,31 @@
-# Tentukan golongan darah, lalu cocokkan dengan antibodi pasien
+# Diketahui
 
-Sel darah merah menggumpal dengan serum anti-A jika membawa antigen A, dan dengan serum anti-B jika membawa antigen B. Jadi, tabel itu memberi golongan darah berikut:
+Darah dari empat pendonor dicampur dengan serum anti-A dan serum anti-B, dan **tanda centang berarti sel darah merah menggumpal**.
+
+W menggumpal dengan anti-A saja, X menggumpal dengan kedua serum, Y tidak menggumpal sama sekali, dan Z menggumpal dengan anti-B saja. **Seorang pasien bergolongan darah B** membutuhkan sel darah merah, dan hanya antibodi pasien yang perlu diperhitungkan.
+
+# Ditanyakan
+
+Pendonor mana yang bisa memberi sel darah merah kepada pasien dengan aman.
+
+# Penyelesaian
+
+Satpam yang disuruh menahan siapa pun yang memakai lencana merah akan membiarkan orang lain lewat, apa pun pakaian mereka. **Antibodi pasien adalah satpam itu**, dan antigen pendonor yang dikenalinya adalah lencana merah.
+
+> Tentukan antigen tiap pendonor dari penggumpalan, lalu cari antibodi dalam plasma pasien. Pendonor aman hanya jika sel darah merahnya tidak membawa antigen yang diserang antibodi itu.
+
+## Menentukan golongan darah tiap pendonor
+
+Sel darah merah menggumpal dengan serum anti-A jika membawa **antigen A**, dan dengan serum anti-B jika membawa **antigen B**.
+
+- W membawa antigen A saja, jadi W bergolongan A.
+- X membawa antigen A dan B, jadi X bergolongan AB.
+- Y tidak membawa antigen apa pun, jadi Y bergolongan O.
+- Z membawa antigen B saja, jadi Z bergolongan B.
+
+## Mencocokkan dengan antibodi pasien
+
+Pasien bergolongan B punya **antibodi anti-A dalam plasma**, jadi tiap sel pendonor yang membawa antigen A akan digumpalkan. Diagram di bawah mencocokkan tiap pendonor dengan antibodi ini.
 
 <Mermaid
   title={<>Mencocokkan Setiap Donor dengan Anti-A Pasien</>}
@@ -8,15 +33,14 @@ Sel darah merah menggumpal dengan serum anti-A jika membawa antigen A, dan denga
   chart={"flowchart LR\n  P[Pasien golongan B: anti-A di plasma] --> W[W, golongan A: antigen A, tidak aman]\n  P --> X[X, golongan AB: antigen A, tidak aman]\n  P --> Y[Y, golongan O: tanpa antigen, aman]\n  P --> Z[Z, golongan B: antigen B saja, aman]"}
 />
 
-- W membawa antigen A saja: golongan A.
-- X membawa antigen A dan B: golongan AB.
-- Y tidak membawa antigen apa pun: golongan O.
-- Z membawa antigen B saja: golongan B.
+W dan X membawa antigen A dan ditolak, jadi **hanya Y dan Z yang aman**.
 
-Pasien bergolongan darah B, jadi plasmanya mengandung antibodi **anti-A**. Sel darah merah donor aman hanya jika **tidak membawa antigen A**, karena kalau membawa, anti-A pasien akan menggumpalkannya. W dan X membawa antigen A, jadi tidak aman. Y dan Z tidak membawa antigen A, jadi aman. Jadi, pasien bisa menerima darah dari Y dan Z saja.
+## Pilihan pendonor yang salah menilai golongan darah
 
-# Kenapa pilihan lain salah
+- Y saja menerima pendonor universal tetapi menolak Z, padahal **sel golongan B tidak membawa antigen A**.
+- X dan Z menerima X karena menganggap golongan AB sebagai pendonor universal, padahal **golongan AB adalah resipien universal**.
+- W, Y, dan Z menerima W, yang **antigen A-nya digumpalkan** oleh anti-A pasien.
 
-- Y saja menerima donor universal tetapi menolak Z, padahal sel golongan B tidak membawa antigen A.
-- X dan Z menerima X karena keliru menganggap golongan AB sebagai donor universal. Golongan AB adalah **resipien** universal.
-- W, Y, dan Z menerima W, yang antigen A-nya akan digumpalkan oleh anti-A pasien.
+# Jawaban
+
+Pasien bisa menerima sel darah merah dengan aman dari **pendonor Y dan Z saja**, karena keduanya tidak membawa antigen A.

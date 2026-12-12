@@ -1,10 +1,32 @@
-# Verdoppeln ist eine Zweierpotenz, und ein Vorsprung auch
+# Gegeben
 
-Nach <InlineMath math="n" /> Zyklen hat eine Probe ihre Ausgangszahl mal <InlineMath math="2^{n}" />. Y braucht **mehr als** eine Million:
+Dasselbe DNA-Fragment wird per PCR aus zwei Proben vervielfältigt. Probe X beginnt mit <InlineMath math="10" /> Kopien und Probe Y mit <InlineMath math="1280" /> Kopien, und **jeder Zyklus verdoppelt die Zahl der Kopien** in jeder Probe.
 
-<BlockMath math="1280\times2^{n}>1\,000\,000\ \Rightarrow\ 2^{n}>781.25,\qquad 2^{9}=512\ \text{(zu wenig)},\quad 2^{10}=1024\ \text{(genug)}." />
+# Gesucht
 
-Y überschreitet eine Million also nach <InlineMath math="10" /> Zyklen. X beginnt mit <InlineMath math="\frac{1280}{10}=128=2^{7}" />-mal weniger Kopien und braucht genau <InlineMath math="7" /> Verdopplungen mehr: <InlineMath math="10\times2^{17}=1\,310\,720" />, so viel wie Y nach <InlineMath math="10" /> Zyklen.
+Nach wie vielen Zyklen Probe Y erstmals mehr als <InlineMath math="1\,000\,000" /> Kopien enthält und wie viele Zyklen mehr als Y Probe X braucht, um dieselbe Zahl zu überschreiten.
+
+# Lösung
+
+Stell dir vor, du faltest ein Blatt Papier immer wieder in der Mitte. Jede Faltung verdoppelt die Dicke, also braucht ein Blatt, das <InlineMath math="128" />-mal dünner beginnt, **nur sieben Faltungen mehr**, um aufzuholen, denn sieben Verdopplungen ergeben <InlineMath math="128" />. PCR-Kopien wachsen genauso.
+
+> Bei der PCR verdoppelt jeder Zyklus die DNA, also enthält eine Probe nach <InlineMath math="n" /> Zyklen ihre Ausgangszahl mal <InlineMath math="2^{n}" />.
+
+## Wann Y eine Million überschreitet
+
+Probe Y braucht mehr als eine Million Kopien, also sucht die Rechnung unten die kleinste Zweierpotenz, die groß genug ist.
+
+<BlockMath math="\begin{aligned} 1280\times2^{n} &> 1\,000\,000 \\ 2^{n} &> 781{,}25 \\ 2^{9} &= 512 < 781{,}25 \\ 2^{10} &= 1024 > 781{,}25 \end{aligned}" />
+
+Neun Zyklen geben nur <InlineMath math="655\,360" /> Kopien, also **überschreitet Y eine Million erstmals nach <InlineMath math="10" /> Zyklen**.
+
+## Wie weit X zurückliegt
+
+Probe X beginnt mit weniger Kopien, und die Rechnung unten macht aus dem Vorsprung von Y eine Zahl von Verdopplungen.
+
+<BlockMath math="\begin{aligned} \frac{1280}{10} &= 128 = 2^{7} \\ 10\times2^{17} &= 1\,310\,720 \\ 17-10 &= 7 \end{aligned}" />
+
+Das Diagramm unten verfolgt beide Proben von Zyklus <InlineMath math="8" /> bis Zyklus <InlineMath math="17" /> gegen die Millionenlinie.
 
 <Chart
   title={<>Kopien nach jedem Zyklus</>}
@@ -18,10 +40,14 @@ Y überschreitet eine Million also nach <InlineMath math="10" /> Zyklen. X begin
   description={<>Probe Y mit <InlineMath math="1280" /> Ausgangskopien überschreitet eine Million erstmals nach Zyklus <InlineMath math="10" /> mit <InlineMath math="1{.}310{.}720" /> Kopien. Probe X mit <InlineMath math="10" /> Ausgangskopien schafft das erst nach Zyklus <InlineMath math="17" />, sieben Zyklen später.</>}
 />
 
-Y braucht also <InlineMath math="10" /> Zyklen, X <InlineMath math="7" /> mehr.
+X erreicht genau die Zahl, die Y nach <InlineMath math="10" /> Zyklen hatte, also **braucht X <InlineMath math="7" /> Zyklen mehr** als Y.
 
-# Warum die anderen Antworten falsch sind
+## Fehler beim Verdoppeln
 
-- <InlineMath math="9" /> Zyklen geben Y nur <InlineMath math="655\,360" /> Kopien, **noch unter** einer Million.
-- <InlineMath math="128" /> Zyklen mehr hält den Vorsprung für eine Zahl von Zyklen, doch jeder Zyklus verdoppelt nur, ein <InlineMath math="128" />-facher Abstand schließt sich in <InlineMath math="7" /> Zyklen.
-- <InlineMath math="1270" /> mehr ist der Unterschied der Ausgangskopien, nicht der Zyklen.
+- Y nach <InlineMath math="9" /> Zyklen hört einen Zyklus zu früh auf, wenn Y erst <InlineMath math="655\,360" /> Kopien hat, also **noch unter einer Million**.
+- <InlineMath math="128" /> Zyklen mehr hält den <InlineMath math="128" />-fachen Vorsprung für eine Zahl von Zyklen, obwohl **sieben Verdopplungen schon <InlineMath math="128" /> ergeben**.
+- <InlineMath math="1270" /> Zyklen mehr zieht die Ausgangskopien voneinander ab, also **einen Unterschied in Kopien, nicht in Zyklen**.
+
+# Antwort
+
+Probe Y enthält **nach <InlineMath math="10" /> Zyklen erstmals mehr als eine Million Kopien, und X braucht <InlineMath math="7" /> Zyklen mehr**.

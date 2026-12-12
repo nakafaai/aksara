@@ -1,10 +1,32 @@
-# Penggandaan ialah kuasa dua, dan kelebihan awal juga kuasa dua
+# Diberi
 
-Selepas <InlineMath math="n" /> kitaran, satu sampel mempunyai bilangan awalnya didarab dengan <InlineMath math="2^{n}" />. Y memerlukan **lebih daripada** sejuta:
+Serpihan DNA yang sama disalin melalui PCR daripada dua sampel. Sampel X bermula dengan <InlineMath math="10" /> salinan dan sampel Y dengan <InlineMath math="1280" /> salinan, dan **setiap kitaran menggandakan bilangan salinan** dalam setiap sampel.
 
-<BlockMath math="1280\times2^{n}>1\,000\,000\ \Rightarrow\ 2^{n}>781.25,\qquad 2^{9}=512\ \text{(tidak cukup)},\quad 2^{10}=1024\ \text{(cukup)}." />
+# Ditanya
 
-Jadi, Y melepasi sejuta selepas <InlineMath math="10" /> kitaran. X bermula dengan <InlineMath math="\frac{1280}{10}=128=2^{7}" /> kali kurang salinan, jadi X memerlukan tepat <InlineMath math="7" /> penggandaan lagi untuk menyamai Y: <InlineMath math="10\times2^{17}=1\,310\,720" />, sama dengan Y selepas <InlineMath math="10" /> kitaran.
+Selepas berapa kitarankah sampel Y mula mengandungi lebih daripada <InlineMath math="1\,000\,000" /> salinan dan berapa kitaran lagi berbanding Y yang diperlukan oleh sampel X untuk melepasi bilangan yang sama.
+
+# Penyelesaian
+
+Bayangkan kamu melipat sehelai kertas kepada dua berulang kali. Setiap lipatan menggandakan ketebalan, jadi kertas yang bermula <InlineMath math="128" /> kali lebih nipis hanya memerlukan **tujuh lipatan lagi** untuk menyamai, kerana tujuh kali ganda menghasilkan <InlineMath math="128" />. Salinan PCR bertambah dengan cara yang sama.
+
+> Dalam PCR setiap kitaran menggandakan DNA, jadi selepas <InlineMath math="n" /> kitaran satu sampel mengandungi bilangan awalnya didarab dengan <InlineMath math="2^{n}" />.
+
+## Bila Y melepasi sejuta
+
+Sampel Y memerlukan lebih daripada sejuta salinan, jadi pengiraan di bawah mencari kuasa dua terkecil yang cukup besar.
+
+<BlockMath math="\begin{aligned} 1280\times2^{n} &> 1\,000\,000 \\ 2^{n} &> 781.25 \\ 2^{9} &= 512 < 781.25 \\ 2^{10} &= 1024 > 781.25 \end{aligned}" />
+
+Sembilan kitaran hanya memberi <InlineMath math="655\,360" /> salinan, jadi **Y mula melepasi sejuta selepas <InlineMath math="10" /> kitaran**.
+
+## Sejauh mana X ketinggalan
+
+Sampel X bermula dengan salinan yang lebih sedikit, dan pengiraan di bawah menukarkan kelebihan awal Y kepada bilangan penggandaan.
+
+<BlockMath math="\begin{aligned} \frac{1280}{10} &= 128 = 2^{7} \\ 10\times2^{17} &= 1\,310\,720 \\ 17-10 &= 7 \end{aligned}" />
+
+Carta di bawah mengikut kedua-dua sampel dari kitaran <InlineMath math="8" /> hingga kitaran <InlineMath math="17" /> berbanding garis sejuta.
 
 <Chart
   title={<>Salinan Selepas Setiap Kitaran</>}
@@ -18,10 +40,14 @@ Jadi, Y melepasi sejuta selepas <InlineMath math="10" /> kitaran. X bermula deng
   description={<>Sampel Y, bermula dengan <InlineMath math="1280" /> salinan, mula melepasi sejuta selepas kitaran <InlineMath math="10" /> dengan <InlineMath math="1{,}310{,}720" /> salinan. Sampel X, bermula dengan <InlineMath math="10" />, hanya melepasinya selepas kitaran <InlineMath math="17" />, tujuh kitaran kemudian.</>}
 />
 
-Jadi, Y memerlukan <InlineMath math="10" /> kitaran, dan X memerlukan <InlineMath math="7" /> lagi.
+X mencapai tepat bilangan yang dimiliki Y selepas <InlineMath math="10" /> kitaran, jadi **X memerlukan <InlineMath math="7" /> kitaran lagi** berbanding Y.
 
-# Kenapa pilihan lain salah
+## Kesilapan tentang penggandaan
 
-- <InlineMath math="9" /> kitaran hanya memberi Y <InlineMath math="655\,360" /> salinan, yang **masih di bawah** sejuta.
-- <InlineMath math="128" /> kitaran lagi menganggap kelebihan awal sebagai bilangan kitaran, sedangkan setiap kitaran hanya menggandakan, jadi jurang <InlineMath math="128" /> kali ditutup dalam <InlineMath math="7" /> kitaran.
-- <InlineMath math="1270" /> lagi ialah beza bilangan salinan awal, bukan beza kitaran.
+- Y selepas <InlineMath math="9" /> kitaran berhenti satu kitaran terlalu awal, ketika Y hanya mempunyai <InlineMath math="655\,360" /> salinan, iaitu **di bawah sejuta**.
+- <InlineMath math="128" /> kitaran lagi menganggap kelebihan <InlineMath math="128" /> kali ganda sebagai bilangan kitaran, sedangkan **tujuh penggandaan sudah menghasilkan <InlineMath math="128" />**.
+- <InlineMath math="1270" /> kitaran lagi menolak bilangan salinan awal, iaitu **beza salinan, bukan beza kitaran**.
+
+# Jawapan
+
+Sampel Y mula mengandungi lebih daripada sejuta salinan **selepas <InlineMath math="10" /> kitaran, dan X memerlukan <InlineMath math="7" /> kitaran lagi**.

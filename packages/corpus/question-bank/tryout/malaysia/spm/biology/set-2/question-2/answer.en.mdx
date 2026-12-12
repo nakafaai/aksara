@@ -1,14 +1,30 @@
-# Calibrate the eyepiece scale, then rescale it for the new lens
+# Given
 
-One stage micrometer division is <InlineMath math="\frac{1\text{ mm}}{100}=0.01\text{ mm}=10\,\mu\text{m}" />. With the <InlineMath math="\times10" /> objective, <InlineMath math="40" /> eyepiece divisions cover <InlineMath math="10" /> stage divisions, so
+A stage micrometer <InlineMath math="1\text{ mm}" /> long is divided into <InlineMath math="100" /> equal divisions. **With the <InlineMath math="\times10" /> objective, <InlineMath math="40" /> eyepiece divisions line up with <InlineMath math="10" /> stage divisions**. With the <InlineMath math="\times40" /> objective, a cell is **<InlineMath math="32" /> eyepiece divisions long**, and a student draws it <InlineMath math="60\text{ mm}" /> long.
 
-<Mermaid
-  title={<>From the Stage Micrometer to the Drawing</>}
-  description={<>Forty eyepiece divisions equal <InlineMath math="100" /> micrometres at <InlineMath math="\times10" />, so one division is <InlineMath math="2.5" /> micrometres, and <InlineMath math="0.625" /> micrometres at <InlineMath math="\times40" />. The cell is <InlineMath math="20" /> micrometres, and the <InlineMath math="60\text{ mm}" /> drawing is <InlineMath math="\times3000" />.</>}
-  chart={"flowchart LR\n  A[40 divisions = 100 µm at ×10] --> B[1 division = 2.5 µm]\n  B -->|×40 objective: ÷4| C[1 division = 0.625 µm]\n  C -->|32 divisions| D[cell = 20 µm]\n  D -->|60 mm drawing| E[magnification ×3000]"}
-/>
+# Asked
 
-Switch objectives and watch the eyepiece scale stay put while the cell grows across it.
+The magnification of the drawing.
+
+# Solution
+
+A ruler printed on the glass of your binoculars stays the same size whatever you look at. Zoom in, and each mark on it covers less of the scene. The eyepiece scale behaves the same way, because **it stays fixed while the specimen grows**.
+
+> An eyepiece scale has to be calibrated against a stage micrometer for each objective. A stronger objective makes every eyepiece division cover a smaller real length.
+
+## Calibrating at low power
+
+One stage division is a hundredth of a millimetre. Forty eyepiece divisions match ten stage divisions, which fixes **the real length of one eyepiece division** at <InlineMath math="\times10" />.
+
+<BlockMath math="\begin{aligned}
+1\text{ stage division} &= \frac{1000\,\mu\text{m}}{100} = 10\,\mu\text{m}\\
+40\text{ eyepiece divisions} &= 10\times 10\,\mu\text{m} = 100\,\mu\text{m}\\
+1\text{ eyepiece division} &= \frac{100\,\mu\text{m}}{40} = 2.5\,\mu\text{m}
+\end{aligned}" />
+
+## Rescaling at high power
+
+Switch objectives in the lab below and watch the eyepiece scale stay put while the cell grows across it.
 
 <MicroscopeLab
   title={<>Eyepiece Scale on Two Objectives</>}
@@ -31,20 +47,35 @@ Switch objectives and watch the eyepiece scale stay put while the cell grows acr
   specimen="onion"
 />
 
-<BlockMath math="40\text{ eyepiece divisions}=10\times10\,\mu\text{m}=100\,\mu\text{m},\qquad 1\text{ eyepiece division}=2.5\,\mu\text{m}." />
+The <InlineMath math="\times40" /> objective magnifies four times more, so **each division covers a quarter as much** of the cell.
 
-The eyepiece scale sits inside the eyepiece, so it does not grow when the objective changes, but the specimen does. A <InlineMath math="\times40" /> objective magnifies **four times more**, so one eyepiece division now covers **four times less** of the specimen:
+<BlockMath math="\begin{aligned}
+1\text{ eyepiece division} &= \frac{2.5\,\mu\text{m}}{4} = 0.625\,\mu\text{m}\\
+\text{cell length} &= 32\times 0.625\,\mu\text{m} = 20\,\mu\text{m}
+\end{aligned}" />
 
-<BlockMath math="1\text{ eyepiece division}=\frac{2.5\,\mu\text{m}}{4}=0.625\,\mu\text{m},\qquad \text{cell length}=32\times0.625\,\mu\text{m}=20\,\mu\text{m}." />
+## Magnification of the drawing
 
-The drawing magnification compares the drawing with the real cell in the same unit, and <InlineMath math="60\text{ mm}=60\,000\,\mu\text{m}" />:
+Put the drawing and the cell in the same unit before dividing, because **a magnification has no unit**.
 
-<BlockMath math="\text{magnification}=\frac{60\,000\,\mu\text{m}}{20\,\mu\text{m}}=3000." />
+<BlockMath math="\text{magnification} = \frac{60\,000\,\mu\text{m}}{20\,\mu\text{m}} = 3000" />
 
-So the drawing is magnified <InlineMath math="\times3000" />.
+The flowchart retraces the whole chain from the micrometer to the drawing. Check the step marked with the division by four.
 
-# Why the other options are wrong
+<Mermaid
+  title={<>From the Stage Micrometer to the Drawing</>}
+  description={<>Forty eyepiece divisions equal <InlineMath math="100" /> micrometres at <InlineMath math="\times10" />, so one division is <InlineMath math="2.5" /> micrometres, and <InlineMath math="0.625" /> micrometres at <InlineMath math="\times40" />. The cell is <InlineMath math="20" /> micrometres, and the <InlineMath math="60\text{ mm}" /> drawing is <InlineMath math="\times3000" />.</>}
+  chart={"flowchart LR\n  A[40 divisions = 100 µm at ×10] --> B[1 division = 2.5 µm]\n  B -->|×40 objective: ÷4| C[1 division = 0.625 µm]\n  C -->|32 divisions| D[cell = 20 µm]\n  D -->|60 mm drawing| E[magnification ×3000]"}
+/>
+
+Only the **rescaled division of <InlineMath math="0.625\,\mu\text{m}" />** turns the <InlineMath math="32" /> divisions into the true length of the cell.
+
+## Answers that skip the rescaling
 
 - <InlineMath math="\times750" /> keeps the <InlineMath math="\times10" /> calibration of <InlineMath math="2.5\,\mu\text{m}" /> per division, which gives a cell of <InlineMath math="80\,\mu\text{m}" />.
-- <InlineMath math="\times400" /> is the magnification of the microscope, **not of the drawing**.
-- <InlineMath math="\times187.5" /> multiplies by <InlineMath math="4" /> instead of dividing, giving <InlineMath math="10\,\mu\text{m}" /> per division and a cell of <InlineMath math="320\,\mu\text{m}" />.
+- <InlineMath math="\times400" /> is the magnification of the **microscope**, not of the drawing.
+- <InlineMath math="\times187.5" /> multiplies by four instead of dividing, which gives <InlineMath math="10\,\mu\text{m}" /> per division and a cell of <InlineMath math="320\,\mu\text{m}" />.
+
+# Answer
+
+The drawing of the cell has a **magnification of <InlineMath math="\times3000" />**.

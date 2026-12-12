@@ -1,6 +1,29 @@
-# Kondensationen zum Aufbauen, Hydrolysen zum Schneiden zählen
+# Gegeben
 
-Jede Peptidbindung entsteht durch Kondensation und setzt ein Wassermolekül frei, das Spalten einer Bindung durch Hydrolyse **verbraucht** eines. Eine Kette aus <InlineMath math="n" /> Aminosäuren hat <InlineMath math="n-1" /> Peptidbindungen.
+Ein Proteinhormon entsteht zuerst als **eine Polypeptidkette aus <InlineMath math="86" /> Aminosäuren**. Danach bilden sich drei Disulfidbrücken, **ohne dass Wasser frei wird**. Ein Enzym schneidet ein Mittelstück aus <InlineMath math="35" /> Aminosäuren heraus, indem es **die zwei Peptidbindungen hydrolysiert**, die es mit dem Rest verbinden. Übrig bleiben Ketten aus <InlineMath math="21" /> und <InlineMath math="30" /> Aminosäuren.
+
+# Gesucht
+
+Wie viele Wassermoleküle frei werden, wenn die erste Kette aus freien Aminosäuren entsteht, und wie viele verbraucht werden, wenn das Mittelstück herausgeschnitten wird.
+
+# Lösung
+
+Denk an eine Papierkette. Jede Verbindung zwischen zwei Ringen ist ein Gelenk, also hat eine Kette aus zehn Ringen neun Gelenke. **Wasser zählt pro Gelenk, nicht pro Ring**: Für jede Peptidbindung wird eines frei, für jede Spaltung wird eines verbraucht.
+
+> Jede Peptidbindung entsteht durch Kondensation und setzt ein Wassermolekül frei, jede durch Hydrolyse gespaltene Bindung verbraucht eines. Eine Kette aus einer bestimmten Zahl von Aminosäuren hat eine Bindung weniger als diese Zahl.
+
+## Frei werdendes Wasser beim Aufbau der Kette
+
+Zähle die Peptidbindungen in der Kette aus <InlineMath math="86" /> Aminosäuren. **Die Disulfidbrücken liefern kein Wasser**, weil sie ohne Kondensation entstehen.
+
+<BlockMath math="\begin{aligned}
+\text{Peptidbindungen} &= 86 - 1 = 85\\
+\text{frei werdendes Wasser} &= 85
+\end{aligned}" />
+
+## Verbrauchtes Wasser beim Herausschneiden
+
+Gespalten werden nur die zwei Bindungen, die das Mittelstück am Rest halten, also **laufen zwei Hydrolysen ab**. Das Flussdiagramm verfolgt das Hormon von den freien Aminosäuren bis zu den zwei fertigen Ketten.
 
 <Mermaid
   title={<>Aus einer Kette werden zwei</>}
@@ -8,12 +31,26 @@ Jede Peptidbindung entsteht durch Kondensation und setzt ein Wassermolekül frei
   chart={"flowchart LR\n  A[86 freie Aminosäuren] -->|85 Kondensationen: 85 Wasser frei| B[eine Kette aus 86]\n  B -->|3 Disulfidbrücken, kein Wasser| C[gefaltete Kette]\n  C -->|2 Hydrolysen: 2 Wasser verbraucht| D[Kette aus 21 + Kette aus 30]\n  C --> E[Mittelstück aus 35 entfernt]"}
 />
 
-<BlockMath math="\text{gebildet}: 86-1=85\ \text{Bindungen},\ 85\ \text{Wasser frei},\qquad \text{geschnitten}: 2\ \text{Bindungen},\ 2\ \text{Wasser verbraucht}" />
+Der Pfeil zu den zwei fertigen Ketten trägt **nur zwei Wassermoleküle**, egal wie lang das entfernte Stück ist.
 
-Probe: Die beiden Endketten haben <InlineMath math="20+29=49" /> Bindungen, das entfernte Stück <InlineMath math="34" />, also <InlineMath math="49+34+2=85" />. Es werden also <InlineMath math="85" /> Wassermoleküle frei und <InlineMath math="2" /> verbraucht.
+## Die Zahl der Bindungen prüfen
 
-# Warum die anderen Antworten falsch sind
+Addiere die verbleibenden Bindungen, die Bindungen im entfernten Stück und die zwei gespaltenen. Die Summe muss den anfangs gebildeten Bindungen entsprechen.
 
-- <InlineMath math="86" /> frei rechnet ein Wassermolekül pro Aminosäure statt pro Bindung.
-- <InlineMath math="49" /> zählt nur die Bindungen der Endketten und **vergisst die Bindungen des entfernten Stücks**.
-- <InlineMath math="35" /> verbraucht gibt jeder Aminosäure des Stücks ein Wassermolekül, doch geschnitten werden nur die zwei Bindungen, die es halten.
+<BlockMath math="\begin{aligned}
+\text{fertige Ketten} &= 20 + 29 = 49\\
+\text{entferntes Stück} &= 35 - 1 = 34\\
+49 + 34 + 2 &= 85
+\end{aligned}" />
+
+Die Rechnung geht auf, also **ist jede anfangs gebildete Bindung erfasst**.
+
+## Zählungen mit falscher Einheit
+
+- <InlineMath math="86" /> frei mit <InlineMath math="2" /> verbraucht gibt jeder Aminosäure ein Wassermolekül statt **einer pro Peptidbindung**.
+- <InlineMath math="49" /> frei mit <InlineMath math="2" /> verbraucht zählt nur die Bindungen der fertigen Ketten und **vergisst die Bindungen des entfernten Stücks**.
+- <InlineMath math="85" /> frei mit <InlineMath math="35" /> verbraucht gibt jeder Aminosäure des Stücks Wasser, doch **nur zwei Bindungen werden gespalten**.
+
+# Antwort
+
+Beim Aufbau der ersten Kette **werden <InlineMath math="85" /> Wassermoleküle frei**, und beim Herausschneiden des Mittelstücks **werden <InlineMath math="2" /> Wassermoleküle verbraucht**.

@@ -1,6 +1,20 @@
-# Wachstum zeigt, wo sich Zellen strecken, nicht wo sie sich teilen
+# Gegeben
 
-Jeder Abschnitt war anfangs <InlineMath math="1\text{ mm}" /> lang, sein Zuwachs ist also die neue Länge minus <InlineMath math="1" />. Zellen **teilen** sich im Meristem nahe der Spitze, was auf einmal wenig Länge bringt. Sie **strecken** sich direkt dahinter, dort rücken die Marken am weitesten auseinander. Weiter hinten wachsen die Zellen nicht mehr und differenzieren sich.
+Tintenmarken werden alle <InlineMath math="1\text{ mm}" /> entlang der ersten <InlineMath math="7\text{ mm}" /> einer Bohnenwurzel gesetzt, beginnend an der Spitze. **Nach <InlineMath math="24" /> Stunden messen die sieben Abschnitte** <InlineMath math="1{,}1" />, <InlineMath math="1{,}6" />, <InlineMath math="4{,}0" />, <InlineMath math="6{,}5" />, <InlineMath math="2{,}0" />, <InlineMath math="1{,}0" /> und <InlineMath math="1{,}0\text{ mm}" />, von der Spitze aus gezählt.
+
+# Gesucht
+
+Welche Ausgangspositionen von der Spitze aus die Streckungszone und die Differenzierungszone enthalten.
+
+# Lösung
+
+Stell dir ein Fließband in einer Ballonfabrik vor. An der ersten Station entstehen neue Ballons, die noch schlaff sind, an der nächsten **werden sie aufgeblasen und wachsen am stärksten**, und an der letzten werden sie zugebunden und bemalt, wachsen aber nicht mehr. Die Station mit der größten Größenänderung ist leicht zu finden.
+
+> Hinter der Wurzelspitze teilen sich die Zellen im Meristem, strecken sich dann in der Streckungszone und hören danach auf, sich zu strecken, und spezialisieren sich in der Differenzierungszone.
+
+## Die Abschnittslängen lesen
+
+Das Balkendiagramm unten zeigt die Länge jedes Abschnitts nach <InlineMath math="24" /> Stunden, benannt nach seiner Ausgangsposition von der Spitze.
 
 <Chart
   title={<>Länge jedes markierten Abschnitts nach <InlineMath math="24" /> Stunden</>}
@@ -8,17 +22,27 @@ Jeder Abschnitt war anfangs <InlineMath math="1\text{ mm}" /> lang, sein Zuwachs
   categories={["0 bis 1 mm", "1 bis 2 mm", "2 bis 3 mm", "3 bis 4 mm", "4 bis 5 mm", "5 bis 6 mm", "6 bis 7 mm"]}
   series={[{ label: "Länge nach 24 Stunden", mark: "bar", values: [1.1, 1.6, 4, 6.5, 2, 1, 1] }]}
   valueLabel="Länge (mm)"
-  description={<>Jeder Abschnitt war anfangs <InlineMath math="1\text{ mm}" /> lang. Nach <InlineMath math="24" /> Stunden messen die Abschnitte von der Spitze aus <InlineMath math="1.1" />, <InlineMath math="1.6" />, <InlineMath math="4.0" />, <InlineMath math="6.5" />, <InlineMath math="2.0" />, <InlineMath math="1.0" /> und <InlineMath math="1.0\text{ mm}" />.</>}
+  description={<>Jeder Abschnitt war anfangs <InlineMath math="1\text{ mm}" /> lang. Nach <InlineMath math="24" /> Stunden messen die Abschnitte von der Spitze aus <InlineMath math="1{,}1" />, <InlineMath math="1{,}6" />, <InlineMath math="4{,}0" />, <InlineMath math="6{,}5" />, <InlineMath math="2{,}0" />, <InlineMath math="1{,}0" /> und <InlineMath math="1{,}0\text{ mm}" />.</>}
 />
 
-- Die Abschnitte von <InlineMath math="2" /> bis <InlineMath math="4\text{ mm}" /> wuchsen um <InlineMath math="3.0" /> und <InlineMath math="5.5\text{ mm}" />, viel mehr als alle anderen, das ist also die Streckungszone.
-- Die Abschnitte von <InlineMath math="5" /> bis <InlineMath math="7\text{ mm}" /> wuchsen gar nicht, ihre Zellen haben sich also fertig gestreckt und differenzieren sich, etwa zu Wurzelhaaren und Xylem.
-- Die Abschnitte an der Spitze wuchsen nur um <InlineMath math="0.1" /> und <InlineMath math="0.6\text{ mm}" />, passend zu einem Meristem, das sich teilt, aber kaum streckt.
+Jeder Abschnitt begann bei <InlineMath math="1\text{ mm}" />, also ist **sein Zuwachs die neue Länge minus <InlineMath math="1\text{ mm}" />**.
 
-Die Streckungszone liegt also bei <InlineMath math="2" /> bis <InlineMath math="4\text{ mm}" />, die Differenzierungszone bei <InlineMath math="5" /> bis <InlineMath math="7\text{ mm}" />.
+## Die zwei Zonen finden
 
-# Warum die anderen Antworten falsch sind
+Die Rechnung unten bestimmt den Zuwachs der zwei längsten Abschnitte und der Abschnitte, die am weitesten von der Spitze entfernt liegen.
+
+<BlockMath math="\begin{aligned} 4{,}0 - 1 &= 3{,}0\text{ mm} \\ 6{,}5 - 1 &= 5{,}5\text{ mm} \\ 1{,}0 - 1 &= 0\text{ mm} \end{aligned}" />
+
+- Die Abschnitte von <InlineMath math="2" /> bis <InlineMath math="4\text{ mm}" /> wuchsen um <InlineMath math="3{,}0" /> und <InlineMath math="5{,}5\text{ mm}" />, viel mehr als alle anderen, also liegt dort **die Streckungszone**.
+- Die Abschnitte von <InlineMath math="5" /> bis <InlineMath math="7\text{ mm}" /> wuchsen gar nicht, ihre Zellen sind also fertig gestreckt und **differenzieren sich**, etwa zu Wurzelhaaren und Xylem.
+- Die Abschnitte an der Spitze wuchsen nur um <InlineMath math="0{,}1" /> und <InlineMath math="0{,}6\text{ mm}" />, passend zu **einem Meristem, das sich teilt**, aber kaum streckt.
+
+## Fehler bei den Wachstumszonen der Wurzel
 
 - Streckung bei <InlineMath math="0" /> bis <InlineMath math="1\text{ mm}" /> hält die Wurzelspitze, die **kaum gewachsen ist**, für den Bereich mit der stärksten Streckung.
-- Streckung bei <InlineMath math="1" /> bis <InlineMath math="2\text{ mm}" /> wählt die Meristemseite, und Differenzierung bei <InlineMath math="3" /> bis <InlineMath math="4\text{ mm}" /> ist genau der Ort des stärksten Wachstums.
-- Die dritte Antwort vertauscht die beiden Zonen.
+- Streckung bei <InlineMath math="1" /> bis <InlineMath math="2\text{ mm}" /> wählt den Rand des Meristems, und Differenzierung bei <InlineMath math="3" /> bis <InlineMath math="4\text{ mm}" /> liegt genau **am Ort des stärksten Wachstums**.
+- Streckung bei <InlineMath math="5" /> bis <InlineMath math="7\text{ mm}" /> **vertauscht die beiden Zonen** und setzt die Streckung dorthin, wo nichts gewachsen ist.
+
+# Antwort
+
+Die Streckungszone liegt **bei <InlineMath math="2" /> bis <InlineMath math="4\text{ mm}" />** und die Differenzierungszone **bei <InlineMath math="5" /> bis <InlineMath math="7\text{ mm}" />** von der Spitze aus.

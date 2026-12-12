@@ -1,19 +1,22 @@
-# Lesen, was jedes Respirometer misst
+# Gegeben
 
-Die Kapillaren haben denselben Innendurchmesser, also steht jede Strecke für ein Volumen, und beide lassen sich direkt vergleichen.
+Zwei gleiche Respirometer enthalten je <InlineMath math="10\text{ g}" /> derselben keimenden Samen im selben Wasserbad, und **beide Kapillaren haben denselben Innendurchmesser**. Respirometer X enthält **Kaliumhydroxid**, das Kohlenstoffdioxid bindet, und Respirometer Y enthält Wasser. In <InlineMath math="20" /> Minuten wandert die gefärbte Flüssigkeit in X <InlineMath math="30\text{ mm}" /> und in Y <InlineMath math="9\text{ mm}" /> zu den Samen. Der respiratorische Quotient ist so festgelegt.
 
-<Chart
-  title={<>Gasaustausch der Samen in <InlineMath math="20" /> Minuten</>}
-  bars="apart"
-  categories={["Aufgenommener Sauerstoff", "Abgegebenes Kohlenstoffdioxid"]}
-  series={[
-    { label: "Volumen (mm Kapillare)", mark: "bar", values: [30, 21] },
-  ]}
-  valueLabel="Volumen (mm Kapillare)"
-  description={<>Die Samen nehmen Sauerstoff im Wert von <InlineMath math="30\text{ mm}" /> Kapillare auf und geben Kohlenstoffdioxid im Wert von <InlineMath math="21\text{ mm}" /> ab, der RQ ist also <InlineMath math="21" /> durch <InlineMath math="30" />.</>}
-/>
+<BlockMath math="\text{RQ} = \frac{\text{Volumen abgegebenes Kohlenstoffdioxid}}{\text{Volumen aufgenommener Sauerstoff}}" />
 
-Drück auf Abspielen und schau, wie beide Tropfen unterschiedlich schnell zu den Samen kriechen.
+# Gesucht
+
+Der RQ der Samen und was er über das Atmungssubstrat zeigt.
+
+# Lösung
+
+Stell dir einen Beutel vor, der durch ein Loch Luft verliert und durch ein anderes Luft bekommt. **Der Beutel zeigt nur den Unterschied**, also brauchst du einen zweiten Beutel mit einem verschlossenen Loch, um jeden Strom für sich zu messen.
+
+> X zeigt nur den aufgenommenen Sauerstoff, Y zeigt aufgenommenen Sauerstoff minus abgegebenes Kohlenstoffdioxid. Ziehe ab, um das Kohlenstoffdioxid zu finden, und teile dann durch den Sauerstoff.
+
+## Was jedes Respirometer misst
+
+Die Kapillaren haben denselben Innendurchmesser, also **steht jede Strecke für ein Volumen**. Drück auf Abspielen und schau, wie beide Tropfen unterschiedlich schnell zu den Samen kriechen.
 
 <RespirometerLab
   title={<>Zwei Respirometer nebeneinander</>}
@@ -32,15 +35,44 @@ Drück auf Abspielen und schau, wie beide Tropfen unterschiedlich schnell zu den
   oxygen={30}
 />
 
-- In X bindet Kaliumhydroxid das gesamte Kohlenstoffdioxid, die Flüssigkeit bewegt sich also nur, weil Sauerstoff aufgenommen wird. **Aufgenommener Sauerstoff** <InlineMath math="=30" /> Einheiten.
-- In Y bleibt das Kohlenstoffdioxid in der Luft. Die Flüssigkeit bewegt sich um den aufgenommenen Sauerstoff **minus** das abgegebene Kohlenstoffdioxid, also <InlineMath math="30-\text{CO}_2=9" />, und damit **abgegebenes Kohlenstoffdioxid** <InlineMath math="=21" /> Einheiten.
+In X bindet Kaliumhydroxid das gesamte Kohlenstoffdioxid, der Tropfen bewegt sich also nur, weil **Sauerstoff aufgenommen wird**. In Y bleibt das Kohlenstoffdioxid in der Luft, also bewegt sich der Tropfen um **aufgenommenen Sauerstoff minus abgegebenes Kohlenstoffdioxid**.
 
-<BlockMath math="\text{RQ}=\frac{21}{30}=0.70" />
+## Kohlenstoffdioxid und Quotient
 
-Ein RQ von etwa <InlineMath math="0.7" /> ist der Wert für **Fett**, weil Fettmoleküle wenig Sauerstoff enthalten und deshalb pro abgegebenem Kohlenstoffdioxid mehr Sauerstoff nötig ist. Kohlenhydrate ergeben <InlineMath math="1.0" />, Proteine etwa <InlineMath math="0.9" />. Der RQ ist also <InlineMath math="0.70" />, und die Samen veratmen vor allem Fett, wie ölhaltige Samen.
+Nimm X für den Sauerstoff und bestimme dann mit Y **das abgegebene Kohlenstoffdioxid**.
 
-# Warum die anderen Antworten falsch sind
+<BlockMath math="\begin{aligned}
+\text{aufgenommener Sauerstoff} &= 30\\
+30 - \text{Kohlenstoffdioxid} &= 9\\
+\text{abgegebenes Kohlenstoffdioxid} &= 30 - 9 = 21\\
+\text{RQ} &= \frac{21}{30} = 0{,}70
+\end{aligned}" />
 
-- <InlineMath math="0.30" /> nimmt die <InlineMath math="9\text{ mm}" /> von Y als Kohlenstoffdioxidvolumen, doch diese Bewegung ist die **Differenz** aus aufgenommenem Sauerstoff und abgegebenem Kohlenstoffdioxid.
-- <InlineMath math="1.00" /> würde verlangen, dass sich die Flüssigkeit in Y gar nicht bewegt, denn nur dann wäre das abgegebene Kohlenstoffdioxid gleich dem aufgenommenen Sauerstoff.
-- <InlineMath math="1.43" /> kehrt das Verhältnis um, Sauerstoff durch Kohlenstoffdioxid.
+Das Diagramm stellt die beiden Volumina nebeneinander.
+
+<Chart
+  title={<>Gasaustausch der Samen in <InlineMath math="20" /> Minuten</>}
+  bars="apart"
+  categories={["Aufgenommener Sauerstoff", "Abgegebenes Kohlenstoffdioxid"]}
+  series={[
+    { label: "Volumen (mm Kapillare)", mark: "bar", values: [30, 21] },
+  ]}
+  valueLabel="Volumen (mm Kapillare)"
+  description={<>Die Samen nehmen Sauerstoff im Wert von <InlineMath math="30\text{ mm}" /> Kapillare auf und geben Kohlenstoffdioxid im Wert von <InlineMath math="21\text{ mm}" /> ab, der RQ ist also <InlineMath math="21" /> durch <InlineMath math="30" />.</>}
+/>
+
+Der Balken für Kohlenstoffdioxid ist deutlich kürzer als der für Sauerstoff, also **beträgt der RQ <InlineMath math="0{,}70" />**.
+
+## Bedeutung des Quotienten
+
+Ein RQ von etwa <InlineMath math="0{,}7" /> gehört zu **Fett**, denn Fettmoleküle enthalten wenig Sauerstoff und brauchen für jedes abgegebene Kohlenstoffdioxid mehr Sauerstoff. Kohlenhydrate ergeben <InlineMath math="1{,}0" /> und Proteine etwa <InlineMath math="0{,}9" />, also veratmen diese Samen vor allem Fett, wie ölhaltige Samen.
+
+## Werte aus einer falschen Ablesung
+
+- <InlineMath math="0{,}30" /> nimmt die <InlineMath math="9\text{ mm}" /> von Y als Kohlenstoffdioxid, doch diese Bewegung ist **der Unterschied** zwischen aufgenommenem Sauerstoff und abgegebenem Kohlenstoffdioxid.
+- <InlineMath math="1{,}00" /> würde verlangen, dass sich **Y gar nicht bewegt**, denn nur dann ist das abgegebene Kohlenstoffdioxid gleich dem aufgenommenen Sauerstoff.
+- <InlineMath math="1{,}43" /> **kehrt das Verhältnis um** und teilt den Sauerstoff durch das Kohlenstoffdioxid.
+
+# Antwort
+
+Der RQ beträgt **<InlineMath math="0{,}70" />, also ist Fett das wichtigste Atmungssubstrat** der Samen.
