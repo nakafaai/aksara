@@ -1,19 +1,22 @@
-# Read what each respirometer measures
+# Given
 
-The capillaries have the same bore, so each distance stands for a volume and the two can be compared directly.
+Two identical respirometers each hold <InlineMath math="10\text{ g}" /> of the same germinating seeds in one water bath, and **both capillary tubes have the same bore**. Respirometer X contains **potassium hydroxide**, which absorbs carbon dioxide, and respirometer Y contains water. In <InlineMath math="20" /> minutes the coloured liquid moves <InlineMath math="30\text{ mm}" /> towards the seeds in X and <InlineMath math="9\text{ mm}" /> in Y. The respiratory quotient is defined as follows.
 
-<Chart
-  title={<>Gas Exchange of the Seeds in <InlineMath math="20" /> Minutes</>}
-  bars="apart"
-  categories={["Oxygen taken in", "Carbon dioxide released"]}
-  series={[
-    { label: "Volume (mm of capillary)", mark: "bar", values: [30, 21] },
-  ]}
-  valueLabel="Volume (mm of capillary)"
-  description={<>The seeds take in oxygen worth <InlineMath math="30\text{ mm}" /> of capillary and release carbon dioxide worth <InlineMath math="21\text{ mm}" />, so the RQ is <InlineMath math="21" /> over <InlineMath math="30" />.</>}
-/>
+<BlockMath math="\text{RQ} = \frac{\text{volume of carbon dioxide released}}{\text{volume of oxygen taken in}}" />
 
-Press play and watch both drops creep towards the seeds at different speeds.
+# Asked
+
+The RQ of the seeds and what it shows about the respiratory substrate.
+
+# Solution
+
+Picture a bag that loses air through one hole and gains air through another. **The bag only shows the difference**, so you need a second bag with one hole sealed to find each flow on its own.
+
+> X shows the oxygen taken in on its own, while Y shows oxygen taken in minus carbon dioxide released. Subtract to find the carbon dioxide, then divide by the oxygen.
+
+## Reading each respirometer
+
+The capillaries have the same bore, so **each distance stands for a volume**. Press play and watch both drops creep towards the seeds at different speeds.
 
 <RespirometerLab
   title={<>Two Respirometers Side by Side</>}
@@ -32,15 +35,44 @@ Press play and watch both drops creep towards the seeds at different speeds.
   oxygen={30}
 />
 
-- In X, potassium hydroxide absorbs every bit of carbon dioxide, so the liquid moves only because oxygen is taken in. **Oxygen taken in** <InlineMath math="=30" /> units.
-- In Y, carbon dioxide stays in the air. The liquid moves by oxygen taken in **minus** carbon dioxide released, so <InlineMath math="30-\text{CO}_2=9" />, which gives **carbon dioxide released** <InlineMath math="=21" /> units.
+In X, potassium hydroxide absorbs every bit of carbon dioxide, so the drop moves only because **oxygen is taken in**. In Y, carbon dioxide stays in the air, so the drop moves by **oxygen taken in minus carbon dioxide released**.
 
-<BlockMath math="\text{RQ}=\frac{21}{30}=0.70" />
+## Carbon dioxide and the quotient
 
-An RQ of about <InlineMath math="0.7" /> is the value for **lipid**, because lipid molecules hold little oxygen, so more oxygen is needed per carbon dioxide released. Carbohydrate gives <InlineMath math="1.0" />, and protein gives about <InlineMath math="0.9" />. So the RQ is <InlineMath math="0.70" />, and the seeds respire mainly lipid, as oily seeds do.
+Use X for the oxygen, then use Y to find **the carbon dioxide released**.
 
-# Why the other options are wrong
+<BlockMath math="\begin{aligned}
+\text{oxygen taken in} &= 30\\
+30 - \text{carbon dioxide} &= 9\\
+\text{carbon dioxide released} &= 30 - 9 = 21\\
+\text{RQ} &= \frac{21}{30} = 0.70
+\end{aligned}" />
 
-- <InlineMath math="0.30" /> uses the <InlineMath math="9\text{ mm}" /> of Y as the carbon dioxide volume, but that movement is the **difference** between oxygen in and carbon dioxide out.
-- <InlineMath math="1.00" /> would need Y not to move at all, because then the carbon dioxide released would equal the oxygen taken in.
-- <InlineMath math="1.43" /> inverts the ratio, oxygen over carbon dioxide.
+The chart puts the two volumes side by side.
+
+<Chart
+  title={<>Gas Exchange of the Seeds in <InlineMath math="20" /> Minutes</>}
+  bars="apart"
+  categories={["Oxygen taken in", "Carbon dioxide released"]}
+  series={[
+    { label: "Volume (mm of capillary)", mark: "bar", values: [30, 21] },
+  ]}
+  valueLabel="Volume (mm of capillary)"
+  description={<>The seeds take in oxygen worth <InlineMath math="30\text{ mm}" /> of capillary and release carbon dioxide worth <InlineMath math="21\text{ mm}" />, so the RQ is <InlineMath math="21" /> over <InlineMath math="30" />.</>}
+/>
+
+The carbon dioxide bar is clearly shorter than the oxygen bar, so **the RQ is <InlineMath math="0.70" />**.
+
+## What the quotient shows
+
+An RQ of about <InlineMath math="0.7" /> belongs to **lipid**, because lipid molecules hold little oxygen and need more oxygen for each carbon dioxide they release. Carbohydrate gives <InlineMath math="1.0" /> and protein about <InlineMath math="0.9" />, so these seeds respire mainly lipid, as oily seeds do.
+
+## Values built from the wrong reading
+
+- <InlineMath math="0.30" /> uses the <InlineMath math="9\text{ mm}" /> of Y as the carbon dioxide, but that movement is **the difference** between oxygen in and carbon dioxide out.
+- <InlineMath math="1.00" /> would need **Y not to move at all**, because only then does the carbon dioxide released equal the oxygen taken in.
+- <InlineMath math="1.43" /> **turns the ratio upside down** and divides the oxygen by the carbon dioxide.
+
+# Answer
+
+The RQ is **<InlineMath math="0.70" />, so lipid is the main respiratory substrate** of the seeds.
