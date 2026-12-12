@@ -201,7 +201,7 @@ export const merdekaClass11PhysicsTopicNodes = [
             ...merdekaLearningOutcomes,
           },
           {
-            code: "Bab 5 Gelombang, Bunyi dan Cahaya, A Gelombang dan C.1 Interferensi",
+            code: "Bab 5 Gelombang, Bunyi dan Cahaya, A Gelombang, B Bunyi dan C.1 Interferensi",
             ...physicsBookXI,
           },
         ],

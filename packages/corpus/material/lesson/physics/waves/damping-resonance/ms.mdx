@@ -1,0 +1,110 @@
+export const metadata = {
+  title: "Pelembapan dan Resonans",
+  description:
+    "Cari frekuensi asli bandul, lihat cara pelembapan mengecilkan ayunan, dan terangkan resonans dengan bandul Barton, jambatan dan alat muzik.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Gelombang",
+};
+
+## Ayunan Asli
+
+Tarik bandul ke tepi dan lepaskan, dan ia berayun pada **frekuensi aslinya** sendiri. Bandul ringkas dengan panjang tali <InlineMath math="L" /> mempunyai tempoh:
+
+<BlockMath math="T = 2\pi\sqrt{\frac{L}{g}}" />
+
+Bandul sepanjang <InlineMath math="1.0\text{ m}" /> berayun dengan tempoh kira-kira <InlineMath math="2.0\text{ s}" />, iaitu frekuensi asli <InlineMath math="0.5\text{ Hz}" />. Tempoh hanya bergantung pada panjang tali dan graviti, bukan pada jisim ladung. Jambatan panjang dan bangunan tinggi mempunyai frekuensi asli yang rendah, selalunya kurang daripada satu ayunan sesaat.
+
+Jisim pada spring, pembaris yang diapit pada meja dan lantai jambatan juga mempunyai frekuensi asli masing-masing. Kanak-kanak di buaian menunjukkannya dengan jelas, kerana buaian kekal pada rentak yang serupa walaupun ditolak perlahan atau kuat.
+
+## Pelembapan
+
+Ayunan sebenar semakin lemah. Geseran dan rintangan udara mengambil tenaga, jadi amplitud berkurang dengan masa sementara **frekuensinya kekal**. Kehilangan tenaga ini dipanggil **pelembapan**. Gerakkan peluncur pelembapan di bawah untuk melihat sampul ayunan jatuh lebih cepat.
+
+<MathVisual
+  title={<>Ayunan yang Mengalami Pelembapan</>}
+  description={
+    <>
+      Sesaran <InlineMath math="y = 2e^{-bx}\cos(2\pi x)" /> melawan masa{" "}
+      <InlineMath math="x" /> dalam saat. Pemalar pelembapan{" "}
+      <InlineMath math="b" /> menentukan kadar susutan amplitud.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10 }, y: { min: -2.5, max: 2.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "b", min: 0, max: 1, value: 0.2, step: 0.05, label: "b" },
+    ],
+    objects: [
+      { id: "oscillation", kind: "function", appearance: "primary", formula: "2exp(-b x)cos(2pi x)", domain: { min: 0, max: 10 } },
+      { id: "envelope-top", kind: "function", appearance: "construction", formula: "2exp(-b x)", domain: { min: 0, max: 10 } },
+      { id: "envelope-bottom", kind: "function", appearance: "construction", formula: "-2exp(-b x)", domain: { min: 0, max: 10 } },
+    ],
+    readouts: [
+      { key: "remaining", formula: "2exp(-5b)" },
+    ],
+  }}
+  labels={{
+    b: <>Pelembapan <InlineMath math="b" /></>,
+    remaining: <>Amplitud selepas <InlineMath math="5" /> saat</>,
+  }}
+/>
+
+Dengan <InlineMath math="b = 0.2" />, amplitud jatuh daripada <InlineMath math="2" /> kepada kira-kira <InlineMath math="0.74" /> selepas <InlineMath math="5" /> saat. Pemalar pelembapan yang lebih besar menyebabkan ayunan hilang **dalam beberapa kitaran sahaja**.
+
+Penyerap hentakan kereta sengaja menggunakan pelembapan yang kuat. Tanpanya, kereta akan terus melantun lama selepas melanggar bonggol jalan. Bangunan tinggi menggunakan pemberat peredam yang besar berhampiran puncak untuk menenangkan goyangan akibat angin kencang.
+
+## Resonans
+
+Apabila daya berkala memacu suatu sistem, sistem itu dipaksa bergetar pada frekuensi daya pemacu. Jika frekuensi pemacu sama dengan frekuensi asli, tenaga bertambah pada setiap tolakan dan amplitud menjadi sangat besar. Inilah **resonans**. Lengkung di bawah menunjukkan amplitud melawan nisbah kedua-dua frekuensi.
+
+<MathVisual
+  title={<>Lengkung Resonans</>}
+  description={
+    <>
+      Amplitud relatif melawan nisbah frekuensi{" "}
+      <InlineMath math="r = f / f_0" />. Nisbah pelembapan{" "}
+      <InlineMath math="\zeta" /> yang kecil memberi puncak tinggi di{" "}
+      <InlineMath math="r = 1" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 3 }, y: { min: 0, max: 5.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "d", min: 0.1, max: 0.7, value: 0.2, step: 0.05, label: "d" },
+    ],
+    objects: [
+      { id: "response", kind: "function", appearance: "primary", formula: "1/sqrt((1 - x^2)^2 + (2d x)^2)", domain: { min: 0, max: 3 } },
+      { id: "natural", kind: "segment", appearance: "reference", from: { x: 1, y: 0 }, to: { x: 1, y: 5.5 } },
+    ],
+    readouts: [
+      { key: "peak", formula: "1/(2d)" },
+    ],
+  }}
+  labels={{
+    d: <>Nisbah pelembapan <InlineMath math="\zeta" /></>,
+    peak: <>Amplitud pada <InlineMath math="r = 1" /></>,
+  }}
+/>
+
+Puncaknya berada pada <InlineMath math="r = 1" />. Pelembapan yang ringan menghasilkan **puncak yang tinggi dan sempit**, manakala pelembapan yang berat meratakannya. Sebab itu pelembapan menjadi pertahanan utama terhadap resonans yang tidak diingini. Penyanyi bersuara kuat boleh memecahkan gelas nipis dengan menyanyikan nada yang sama dengan frekuensi asli gelas itu.
+
+> Resonans berlaku apabila sistem dipacu pada frekuensi aslinya, jadi setiap tolakan menambah tenaga seiring dengan gerakannya.
+
+## Resonans dalam Kehidupan
+
+Resonans boleh **membantu atau merosakkan**. Jurutera menggunakannya untuk menghasilkan tindak balas besar daripada tolakan kecil, atau mereka bentuk struktur supaya tiada daya harian yang menyamai frekuensi aslinya.
+
+### Bandul Barton
+
+Dalam bandul Barton, satu bandul pemacu yang berat digantung pada tali bersama beberapa bandul kon kertas yang ringan dengan panjang berbeza. Hanya kon yang **sama panjang** dengan bandul pemacu berayun dengan luas, kerana hanya frekuensi aslinya yang sepadan dengan frekuensi pemacu.
+
+### Kebaikan dan Keburukan
+
+Radio memilih satu stesen dengan membuat litarnya beresonans pada **frekuensi stesen** itu. Badan gitar dan alat muzik tiupan menggunakan resonans untuk menguatkan bunyinya. Mesin basuh yang bergegar kuat pada kelajuan tertentu juga sedang mengalami resonans.
+
+Askar tidak berkawad seirama ketika melintasi jambatan, kerana langkah serentak boleh menyamai frekuensi asli jambatan. Pada tahun <InlineMath math="2000" />, orang ramai menyebabkan Jambatan Millennium di London bergoyang sehingga jurutera memasang peredam.

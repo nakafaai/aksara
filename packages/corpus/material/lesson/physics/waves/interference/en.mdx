@@ -1,0 +1,124 @@
+export const metadata = {
+  title: "Superposition Interference and Beats",
+  description:
+    "Add overlapping waves with the superposition principle, find fringe spacing for light and sound with two coherent sources, and count the beats between two close notes.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Waves",
+};
+
+## The Superposition Principle
+
+When two waves meet, the total displacement at each point is the **sum** of the two displacements. Crest on crest builds a bigger crest, which is **constructive interference**. Crest on trough cancels out, which is **destructive interference**. After the waves pass each other, each carries on unchanged.
+
+A steady pattern only forms with **coherent sources**, which have the same frequency and a constant phase difference. Two dippers driven by one motor in a ripple tank make such a pattern, with calm lines between rough ones. Two separate light bulbs never do, because their phases change randomly millions of times each second.
+
+## Fringe Spacing
+
+Where the path difference from the two sources is a whole number of wavelengths, the waves arrive in step and add up. Where it is an odd number of half wavelengths, they cancel. For sources a distance <InlineMath math="a" /> apart and a screen at distance <InlineMath math="D" />, neighbouring maxima are spaced by:
+
+<BlockMath math="x = \frac{\lambda D}{a}" />
+
+The graph below shows the intensity across the screen for light through two slits. Change the wavelength and watch the spacing.
+
+<MathVisual
+  title={<>Young's Double-Slit Interference Pattern</>}
+  description={
+    <>
+      Relative intensity against screen position <InlineMath math="y" /> with{" "}
+      <InlineMath math="a = 0.5\text{ mm}" /> and{" "}
+      <InlineMath math="D = 2\text{ m}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -6, max: 6 }, y: { min: 0, max: 1.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "w", min: 400, max: 700, value: 600, step: 10, label: "w" },
+    ],
+    objects: [
+      { id: "intensity", kind: "function", appearance: "primary", formula: "cos(pi x / (4w/1000))^2", domain: { min: -6, max: 6 } },
+    ],
+    readouts: [
+      { key: "spacing", formula: "4w/1000" },
+    ],
+  }}
+  labels={{
+    w: <>Wavelength in nm</>,
+    spacing: <>Fringe spacing <InlineMath math="x" /> in mm</>,
+  }}
+/>
+
+At <InlineMath math="600\text{ nm}" />, the spacing is <InlineMath math="2.4\text{ mm}" />. Red light always gives **wider fringes** than blue light, because its wavelength is longer.
+
+## Two Coherent Sources
+
+The same spacing rule works for **any coherent pair**, whether the waves are light or sound. Only the scale changes, from millimetres for light to metres for sound, because the wavelengths differ by about a million times.
+
+### Optical Double Slit
+
+In Young's experiment, one laser lights two narrow slits, so the slits act as coherent sources. Pulling the slits closer spreads the fringes, while moving the screen closer **pulls them in**.
+
+> Fringe spacing grows with wavelength and screen distance, and shrinks as the slit separation grows.
+
+<DoubleSlitLab
+  title={<>Young's Double Slit on an Optical Bench</>}
+  description={
+    <>
+      Laser light of <InlineMath math="600\text{ nm}" /> passes through slits{" "}
+      <InlineMath math="0.20\text{ mm}" /> apart onto a screen{" "}
+      <InlineMath math="1.5\text{ m}" /> away.
+    </>
+  }
+  labels={{
+    count: <>Bright fringes from P to Q</>,
+    distance: <>Slits to screen <InlineMath math="D" /></>,
+    distanceName: "Slits to screen",
+    separation: <>Slit separation <InlineMath math="a" /></>,
+    separationName: "Slit separation",
+    spacing: <>Fringe spacing</>,
+    viewLabel: "A double slit and its fringes on a screen",
+  }}
+  distance={1.5}
+  separation={0.2}
+  span={27}
+  wavelength={600}
+/>
+
+Across a <InlineMath math="27\text{ mm}" /> span at <InlineMath math="4.5\text{ mm}" /> spacing, six gaps give **seven bright fringes**. Count the fringes themselves, not only the gaps between them.
+
+### Two Loudspeakers
+
+Walk across a room in front of two loudspeakers driven by **one signal generator**, and you pass alternating loud and quiet spots that follow the same rule.
+
+<SpeakerInterferenceLab
+  title={<>Loud and Quiet Points Between Two Loudspeakers</>}
+  description={
+    <>
+      Two loudspeakers <InlineMath math="1.5\text{ m}" /> apart are heard along
+      a line <InlineMath math="6.0\text{ m}" /> away.
+    </>
+  }
+  labels={{
+    frequency: <>Frequency</>,
+    frequencyName: "Frequency",
+    spacing: <>Distance between loud points</>,
+    viewLabel: "Two loudspeakers seen from above",
+    wavelength: <>Wavelength</>,
+  }}
+  distance={6}
+  frequency={1100}
+  separation={1.5}
+  speed={330}
+/>
+
+At <InlineMath math="1100\text{ Hz}" /> with sound at <InlineMath math="330\text{ m s}^{-1}" />, the wavelength is <InlineMath math="0.30\text{ m}" />, so the **loud spots** lie <InlineMath math="1.2\text{ m}" /> apart.
+
+## Beats
+
+Two notes with slightly different frequencies drift in and out of step. The sound swells and fades regularly, and each swell is a **beat**. The beat frequency is the difference of the two frequencies:
+
+<BlockMath math="f_{\text{beat}} = |f_1 - f_2|" />
+
+A tuning fork at <InlineMath math="440\text{ Hz}" /> and a guitar string at <InlineMath math="444\text{ Hz}" /> give <InlineMath math="4" /> beats per second. Musicians tune by adjusting the string until the beats slow down and vanish. Noise cancelling headphones use the same superposition, adding a wave that is the exact opposite of the outside noise.
