@@ -1,0 +1,94 @@
+export const metadata = {
+  title: "Nuclear Radiation and Decay Equations",
+  description:
+    "Compare alpha, beta and gamma radiation, balance decay equations, measure background radiation, and handle radioactive sources safely.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Nuclear Physics",
+};
+
+## Spontaneous and Random
+
+An unstable nucleus can change into a more stable one by emitting radiation. This **radioactive decay** is spontaneous and random. No one can predict which nucleus decays next, and heating, pressure or chemical reactions cannot speed it up. The radiation also leaves the nucleus in a random direction.
+
+Henri Becquerel discovered the effect in <InlineMath math="1896" />, when uranium salts darkened a photographic plate wrapped in black paper.
+
+Nuclei are usually unstable because they hold **too many neutrons** or are simply too heavy. Each decay moves the nucleus towards a more stable combination of protons and neutrons.
+
+## Three Kinds of Emission
+
+Radioactive nuclei emit three main kinds of radiation. They differ in what they are made of, how strongly they ionise the atoms they pass, and how far they travel through matter:
+
+- An **alpha particle** is a helium nucleus with charge <InlineMath math="+2" />. It ionises strongly and is stopped by paper or a few centimetres of air.
+- A **beta particle** is a fast electron with charge <InlineMath math="-1" />. It ionises moderately and is stopped by a few millimetres of aluminium.
+- **Gamma radiation** is an electromagnetic wave with no charge. It ionises weakly and is only reduced by thick lead or concrete.
+
+### Ionising and Penetrating
+
+Alpha particles carry large charge and kinetic energy, so they knock electrons off many atoms and lose their energy fast. Gamma rays rarely interact, so they **penetrate far**. A lead sheet halves the gamma intensity for every half-value thickness, as the graph below shows.
+
+<MathVisual
+  title={<>Gamma Rays Passing through Lead</>}
+  description={
+    <>
+      Percentage of gamma rays that pass through a lead sheet of thickness{" "}
+      <InlineMath math="x" /> in cm, for a chosen half-value thickness.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 6.5 }, y: { min: 0, max: 105 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "d", min: 0.5, max: 2, value: 1.2, step: 0.1, label: "d" },
+      { name: "s", min: 0, max: 6, value: 3.6, step: 0.2, label: "s" },
+    ],
+    objects: [
+      { id: "curve", kind: "function", appearance: "primary", formula: "100*0.5^(x/d)", domain: { min: 0, max: 6 } },
+      { id: "now", kind: "marker", x: "s", y: "100*0.5^(s/d)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "passing", formula: "100*0.5^(s/d)" },
+      { key: "halvings", formula: "s/d" },
+    ],
+  }}
+  labels={{
+    d: <>Half-value thickness in cm</>,
+    s: <>Lead thickness in cm</>,
+    passing: <>Percentage passing</>,
+    halvings: <>Number of halvings</>,
+  }}
+/>
+
+With a half-value thickness of <InlineMath math="1.2\text{ cm}" />, a lead sheet <InlineMath math="3.6\text{ cm}" /> thick lets through only <InlineMath math="12.5\%" /> of the gamma rays. The intensity **never reaches zero**, which is why gamma sources need thick shielding.
+
+### Bending in Fields
+
+Electric and magnetic fields push charged particles sideways. Alpha and beta particles curve in **opposite directions** because their charges have opposite signs. Beta particles curve more sharply, because they are thousands of times lighter. Gamma rays carry no charge and pass straight through. The direction and size of the bending help scientists identify the radiation from an unknown source.
+
+## Writing Decay Equations
+
+Every decay equation conserves both the **nucleon number** on the top row and the **proton number** on the bottom row.
+
+In alpha decay the nucleon number falls by <InlineMath math="4" /> and the proton number by <InlineMath math="2" />. In beta decay a neutron becomes a proton and an electron, so the proton number rises by <InlineMath math="1" />:
+
+<MathContainer>
+<BlockMath math="{}^{226}_{88}\mathrm{Ra} \rightarrow {}^{222}_{86}\mathrm{Rn} + {}^{4}_{2}\mathrm{He}" />
+<BlockMath math="{}^{14}_{6}\mathrm{C} \rightarrow {}^{14}_{7}\mathrm{N} + {}^{0}_{-1}e" />
+</MathContainer>
+
+Both alpha and beta decay change the nucleus into a **different element**. Gamma emission only releases spare energy from an excited nucleus, so neither number changes.
+
+## Detecting Radiation
+
+A **Geiger-Muller tube** connected to a counter detects ionising radiation and reports a count rate in counts per second or per minute.
+
+Even with no source nearby, the counter clicks because of **background radiation**. Its main sources are radon gas in the air, rocks and buildings, food and drink, and cosmic rays from space. To find the count rate of a source alone, measure the background first and subtract it.
+
+## Staying Safe
+
+Ionising radiation can kill cells, cause **mutations** and lead to cancer. Workers handle sources with long tongs, store them in lead-lined boxes and never point them at people.
+
+Exposure falls when you **reduce the time** near a source, **increase the distance** from it and place **shielding** between the source and the body. Alpha sources are most harmful inside the body, for example when radon gas is breathed in, because their strong ionisation damages nearby cells.
+
+> Less time, more distance and good shielding are the three ways to cut your dose from any radioactive source.

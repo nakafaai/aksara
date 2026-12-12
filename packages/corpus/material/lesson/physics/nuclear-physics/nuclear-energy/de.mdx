@@ -1,0 +1,110 @@
+export const metadata = {
+  title: "Kernspaltung und Kernfusion",
+  description:
+    "Rechne Massendefekte in Energie um, verfolge die Spaltung von Uran-235 und die Kettenreaktion im Reaktor und sieh, wie Kernfusion die Sonne antreibt.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Kernphysik",
+};
+
+## Masse wird zu Energie
+
+Bei jeder Kernreaktion, die Energie freisetzt, sind die Produkte etwas **leichter** als die Ausgangsstoffe. Einsteins Gleichung wandelt diesen Massendefekt in Energie um:
+
+<BlockMath math="E = \Delta m \cdot c^2" />
+
+Dabei ist <InlineMath math="c" /> gleich <InlineMath math="3{,}00 \cdot 10^8\ \text{m/s}" />. Kernmassen werden meist in **atomaren Masseneinheiten** angegeben, rechne also mit <InlineMath math="1\ \text{u} = 1{,}66 \cdot 10^{-27}\ \text{kg}" /> um, bevor du Joule berechnest. Schneller geht es mit der Entsprechung, dass eine atomare Masseneinheit <InlineMath math="931{,}5\ \text{MeV}" /> entspricht.
+
+Weil <InlineMath math="c^2" /> so groß ist, steckt in einer winzigen Masse eine **riesige Energie**. Ein Kilogramm Masse entspricht <InlineMath math="9 \cdot 10^{16}\ \text{J}" />, mehr als ein großes Kraftwerk in einem Jahr liefert.
+
+## Uran spalten
+
+Bei der **Kernspaltung** zerbricht ein schwerer Kern in zwei leichtere Bruchstücke. Uran-235 fängt ein langsames Neutron ein, wird instabil und spaltet sich, wobei Energie und zwei oder drei neue Neutronen frei werden:
+
+<BlockMath math="{}^{235}_{92}\mathrm{U} + {}^{1}_{0}n \rightarrow {}^{141}_{56}\mathrm{Ba} + {}^{92}_{36}\mathrm{Kr} + 3\,{}^{1}_{0}n + \text{Energie}" />
+
+Vergleiche die Gesamtmasse vor und nach der Spaltung im Labor unten.
+
+<FissionLab
+  title={<>Massendefekt bei der Spaltung von Uran-235</>}
+  description={
+    <>
+      Ein langsames Neutron spaltet Uran-235 in Barium-141, Krypton-92 und drei
+      Neutronen und wandelt <InlineMath math="0{,}1859\text{ u}" /> in Energie um.
+    </>
+  }
+  labels={{
+    defect: <>Massendefekt</>,
+    energy: <>Freigesetzte Energie</>,
+    kilograms: <>Massendefekt in kg</>,
+    viewLabel: "Uran-235-Kern spaltet sich in Barium-141, Krypton-92 und drei Neutronen",
+  }}
+  fragments={[140.9144, 91.9262]}
+  lightSpeed={3e8}
+  neutron={1.0087}
+  parent={235.0439}
+  released={3}
+  unit={1.66e-27}
+/>
+
+Die Produkte sind etwa <InlineMath math="0{,}19\ \text{u}" /> leichter als die Ausgangsstoffe. Eine Spaltung setzt deshalb etwa <InlineMath math="2{,}8 \cdot 10^{-11}\ \text{J}" /> frei, also <InlineMath math="173\ \text{MeV}" />. Das ist **millionenfach mehr** als bei einer chemischen Reaktion, etwa der Verbrennung eines Methanmoleküls. Die Bruchstücke fliegen schnell auseinander, und ihre Bewegungsenergie wird im Brennstoff zu Wärme.
+
+## Die Kettenreaktion
+
+Die bei einer Spaltung frei werdenden Neutronen können weitere Urankerne spalten. Diese **Kettenreaktion** kann gleichmäßig laufen oder außer Kontrolle geraten, je nachdem, wie viele Neutronen neue Spaltungen auslösen. Ein Reaktor hält die Kette sorgfältig unter Kontrolle, eine Kernwaffe ist dagegen auf ungebremstes Wachstum ausgelegt.
+
+### Vermehrungsfaktor
+
+Lösen im Mittel <InlineMath math="k" /> Neutronen pro Spaltung eine neue Spaltung aus, enthält Generation <InlineMath math="g" /> genau <InlineMath math="k^g" /> Spaltungen. Verändere <InlineMath math="k" /> unten und vergleiche gleichmäßige Leistung mit ungebremstem Wachstum.
+
+<MathVisual
+  title={<>Spaltungen in einer Kettenreaktion</>}
+  description={
+    <>
+      Anzahl der Spaltungen in Generation <InlineMath math="g" /> für den
+      Multiplikationsfaktor <InlineMath math="k" />, mit <InlineMath math="1024" />{" "}
+      Spaltungen in Generation zehn bei <InlineMath math="k" /> gleich zwei.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10 }, y: { min: 0, max: 1100 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "k", min: 1, max: 2, value: 1.5, step: 0.05, label: "k" },
+      { name: "g", min: 0, max: 10, value: 10, step: 1, label: "g" },
+    ],
+    objects: [
+      { id: "chain", kind: "function", appearance: "primary", formula: "k^x", domain: { min: 0, max: 10 } },
+      { id: "now", kind: "marker", x: "g", y: "k^g", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "fissions", formula: "k^g" },
+    ],
+  }}
+  labels={{
+    k: <>Neutronenfaktor <InlineMath math="k" /></>,
+    g: <>Generation <InlineMath math="g" /></>,
+    fissions: <>Anzahl Spaltungen</>,
+  }}
+/>
+
+Bei <InlineMath math="k = 1" /> bleibt die Zahl der Spaltungen konstant, genau das braucht ein Kraftwerk. Bei <InlineMath math="k = 2" /> ergeben schon zehn Generationen <InlineMath math="1024" /> Spaltungen, und die **Reaktion geht durch**.
+
+### Im Kernreaktor
+
+Ein **Moderator** wie Wasser oder Graphit bremst schnelle Neutronen ab, damit Uran-235 sie leicht einfängt. **Steuerstäbe** aus Bor oder Cadmium schlucken überzählige Neutronen und halten <InlineMath math="k" /> bei eins. Ein Kühlmittel trägt die Wärme zu einem Dampferzeuger, und der Dampf treibt Turbinen an.
+
+Abgebrannte Brennelemente bleiben Tausende Jahre radioaktiv und müssen sicher gelagert werden. Dicke Betonwände rund um den Reaktorkern schlucken Strahlung und schützen das Personal.
+
+## Leichte Kerne verschmelzen
+
+Bei der **Kernfusion** verbinden sich zwei leichte Kerne zu einem schwereren. Deuterium und Tritium verschmelzen zu Helium-4 und einem Neutron und setzen dabei <InlineMath math="17{,}6\ \text{MeV}" /> frei:
+
+<BlockMath math="{}^{2}_{1}\mathrm{H} + {}^{3}_{1}\mathrm{H} \rightarrow {}^{4}_{2}\mathrm{He} + {}^{1}_{0}n + \text{Energie}" />
+
+> Fusion gelingt nur bei Temperaturen von Millionen Kelvin, wenn die Kerne schnell genug sind, um ihre elektrische Abstoßung zu überwinden.
+
+Die Sonne verschmilzt in ihrem Kern Wasserstoff zu Helium und verliert dabei jede Sekunde etwa <InlineMath math="4 \cdot 10^{9}\ \text{kg}" /> Masse als abgestrahlte Energie. Ingenieurinnen und Ingenieure arbeiten noch an **Fusionsreaktoren** auf der Erde, denn ein so heißes Plasma einzuschließen ist extrem schwierig.
+
+Der Lohn wäre groß, denn Deuterium lässt sich aus Meerwasser gewinnen, und Fusion hinterlässt weit weniger langlebigen Abfall als die Kernspaltung.

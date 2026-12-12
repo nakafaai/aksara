@@ -1,0 +1,94 @@
+export const metadata = {
+  title: "Nukleus Atom dan Tenaga Ikatan",
+  description:
+    "Jejaki penemuan nukleus, tulis tatatanda nuklid, bandingkan isotop, kemudian hitung cacat jisim dan tenaga ikatan nukleus helium-4.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Fizik Nuklear",
+};
+
+## Penemuan Nukleus
+
+Pada tahun <InlineMath math="1909" />, Geiger dan Marsden menembak zarah alfa ke arah kerajang emas yang sangat nipis. Hampir semua zarah menembusi secara lurus, tetapi kira-kira satu daripada beberapa ribu zarah terpantul dengan tajam. Rutherford menerangkan keputusan itu dengan **nukleus** yang sangat kecil, tumpat dan bercas positif di pusat setiap atom.
+
+Sudut serakan zarah hanya sepadan dengan nukleus yang memuatkan seluruh cas positif dalam kawasan selebar kira-kira <InlineMath math="10^{-15}\text{ m}" />, manakala atom secara keseluruhan selebar kira-kira <InlineMath math="10^{-10}\text{ m}" />.
+
+> Sebahagian besar atom ialah ruang kosong. Hampir seluruh jisimnya berada dalam nukleus yang kira-kira seratus ribu kali lebih kecil daripada atom itu sendiri.
+
+## Proton dan Neutron
+
+Nukleus mengandungi dua jenis **nukleon**. **Proton** mempunyai cas relatif <InlineMath math="+1" />, **neutron** tidak bercas, dan elektron di sekeliling nukleus bercas <InlineMath math="-1" />. Jisim proton dan neutron hampir sama, manakala elektron kira-kira dua ribu kali lebih ringan.
+
+Dua nombor memerihalkan setiap nukleus. **Nombor proton** <InlineMath math="Z" /> menyatakan bilangan proton dan menentukan unsur. **Nombor nukleon** <InlineMath math="A" /> menyatakan jumlah proton dan neutron. Tatatanda nuklid menulis kedua-duanya di sebelah simbol unsur:
+
+<BlockMath math="{}^{A}_{Z}\mathrm{X} \qquad \text{contohnya} \qquad {}^{23}_{11}\mathrm{Na}" />
+
+Natrium-23 mempunyai <InlineMath math="11" /> proton dan <InlineMath math="12" /> neutron, kerana bilangan neutron ialah <InlineMath math="A - Z" />. Cas nukleus hanya bergantung pada <InlineMath math="Z" />, manakala jisimnya bergantung terutamanya pada <InlineMath math="A" />. Uranium-235, sebagai contoh, mengandungi <InlineMath math="92" /> proton dan <InlineMath math="143" /> neutron.
+
+## Isotop Satu Unsur
+
+**Isotop** ialah nukleus bagi unsur yang sama dengan bilangan neutron yang berbeza. Karbon-12 dan karbon-14 sama-sama mempunyai <InlineMath math="6" /> proton, tetapi karbon-14 membawa <InlineMath math="8" /> neutron. Isotop bertindak balas secara kimia dengan cara yang sama, kerana sifat kimia bergantung pada elektron. Kestabilan nukleusnya boleh sangat berbeza, dan karbon-14 bersifat radioaktif.
+
+Kebanyakan unsur mempunyai beberapa isotop. Hidrogen mempunyai tiga: hidrogen biasa tanpa neutron, **deuterium** dengan satu neutron dan **tritium** dengan dua neutron. Hanya tritium yang radioaktif, dan kedua-dua bentuk berat itu kemudian menjadi bahan api pelakuran.
+
+## Cacat Jisim dan Ikatan
+
+Di dalam nukleus, proton yang bercas positif saling menolak dengan kuat. **Daya nuklear kuat** mengikat nukleon pada jarak yang sangat dekat. Daya ini jauh lebih kuat daripada tolakan elektrik, tetapi hampir hilang di luar jarak beberapa femtometer. Oleh itu, memisahkan nukleus kepada nukleon bebas memerlukan tenaga, dan tenaga yang sama dibebaskan apabila nukleus terbentuk.
+
+### Jisim yang Hilang
+
+Nukleus helium-4 lebih ringan daripada dua proton dan dua neutron yang membinanya. Jisim yang hilang itu ialah **cacat jisim** <InlineMath math="\Delta m" />, dan ia muncul sebagai **tenaga ikatan**:
+
+<BlockMath math="E = \Delta m\,c^2" />
+
+Dua proton dan dua neutron mempunyai jumlah jisim <InlineMath math="4.0319\text{ u}" />, manakala nukleus helium-4 berjisim <InlineMath math="4.0015\text{ u}" />. Cacat <InlineMath math="0.0304\text{ u}" /> bersamaan dengan kira-kira <InlineMath math="28.3\text{ MeV}" />, atau <InlineMath math="7.1\text{ MeV}" /> bagi setiap nukleon.
+
+### Lengkung Tenaga Ikatan
+
+Membahagikan tenaga ikatan dengan bilangan nukleon memberikan **tenaga ikatan per nukleon**, iaitu ukuran sekuat mana setiap nukleon terikat. Terokai nilai ini di bawah untuk nukleus ringan, ferum-56 dan uranium-235.
+
+<NuclearBindingCurveLab
+  title={<>Tenaga Ikatan Nukleus per Nukleon</>}
+  description={
+    <>
+      Pilih nuklid di sepanjang lengkung tenaga ikatan dan tukar antara
+      pelakuran dengan pembelahan untuk melihat pendakian ke arah besi-56.
+    </>
+  }
+  nuclides={["deuterium", "helium4", "carbon12", "iron56", "uranium235"]}
+  processes={["fusion", "fission"]}
+  labels={{
+    nuclide: "Nuklid",
+    nuclides: {
+      deuterium: "Deuterium (H-2)",
+      helium4: "Helium-4",
+      carbon12: "Karbon-12",
+      iron56: "Besi-56",
+      uranium235: "Uranium-235",
+    },
+    process: "Laluan nuklear",
+    processes: {
+      fusion: {
+        name: "Pelakuran Ringan",
+        detail: <>Pelakuran nukleus ringan mendaki curam di cerun kiri ke arah tenaga ikatan lebih tinggi.</>,
+      },
+      fission: {
+        name: "Pembelahan Berat",
+        detail: <>Pembelahan uranium-235 menggerakkan serpihan ke kiri mendekati puncak besi-56 yang lebih kukuh.</>,
+      },
+    },
+    stability: <>Kestabilan relatif</>,
+    bindingPerNucleon: <>Tenaga ikatan per nukleon</>,
+    massDefect: <>Cacat jisim</>,
+    parts: {
+      proton: "Proton",
+      neutron: "Neutron",
+      ironPeak: "Puncak besi-56",
+      fusionZone: "Zon pelakuran",
+      fissionZone: "Zon pembelahan",
+    },
+    view: "Gugusan nukleon 3D bersama lengkung tenaga ikatan per nukleon yang menonjolkan pelakuran, besi-56, dan pembelahan",
+  }}
+/>
+
+Lengkung itu naik dengan curam dari deuterium ke helium-4 dan memuncak berhampiran **ferum-56**, nukleus yang paling stabil. Nukleus ringan membebaskan tenaga apabila bercantum ke atas, dan nukleus berat membebaskan tenaga apabila membelah ke arah puncak.

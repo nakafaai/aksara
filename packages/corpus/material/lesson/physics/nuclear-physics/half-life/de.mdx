@@ -1,0 +1,108 @@
+export const metadata = {
+  title: "Halbwertszeit und Anwendungen",
+  description:
+    "Definiere die Halbwertszeit, lies Zerfallskurven ab, korrigiere Zählraten um die Nullrate und wähle Isotope für Rauchmelder, Dickenmessung und Medizin.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Kernphysik",
+};
+
+## Zufällig und doch planbar
+
+Ein einzelner Kern zerfällt zu einem zufälligen Zeitpunkt. Eine Probe enthält Milliarden Kerne, sodass sich die Zufälle zu einem gleichmäßigen Muster mitteln. Die **Halbwertszeit** <InlineMath math="T_{1/2}" /> eines Isotops ist die Zeit, nach der die Hälfte der Kerne in einer beliebigen Probe zerfallen ist.
+
+Halbwertszeiten reichen von Sekundenbruchteilen bis zu Milliarden Jahren. Iod-131 hat eine Halbwertszeit von <InlineMath math="8" /> Tagen, Kohlenstoff-14 von etwa <InlineMath math="5730" /> Jahren und Uran-238 von etwa <InlineMath math="4{,}5" /> Milliarden Jahren. Auch die **Aktivität** einer Probe, also die Zahl der Zerfälle pro Sekunde, halbiert sich in jeder Halbwertszeit.
+
+Würfel liefern ein gutes Modell. Wirf <InlineMath math="600" /> Würfel und nimm jede Sechs heraus. In der ersten Runde scheiden etwa <InlineMath math="100" /> aus, und der Rest schrumpft in jeder Runde um **denselben Bruchteil**, genau wie eine zerfallende Probe.
+
+## Die Zerfallskurve
+
+Eine Halbwertszeit zieht nie einen festen Betrag ab. Beim **exponentiellen Zerfall** wird der Rest in jedem Intervall <InlineMath math="T_{1/2}" /> mit einem Halb multipliziert. Nach zwei Halbwertszeiten bleibt ein Viertel übrig, nicht null:
+
+<BlockMath math="N = N_0 \cdot \left(\frac{1}{2}\right)^{t / T_{1/2}}" />
+
+Verändere unten die Halbwertszeit <InlineMath math="T" /> und die vergangene Zeit <InlineMath math="t" />, um kurz- und langlebige Isotope zu vergleichen.
+
+<MathVisual
+  title={<>Radioaktive Zerfallskurve</>}
+  description={
+    <>
+      Prozentanteil der unzerfallenen Kerne über der Zeit in Tagen, mit{" "}
+      <InlineMath math="12{,}5\%" /> Restbestand nach drei Halbwertszeiten.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 40 }, y: { min: 0, max: 100 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "h", min: 2, max: 16, value: 8, step: 1, label: "h" },
+      { name: "s", min: 0, max: 40, value: 24, step: 1, label: "s" },
+    ],
+    objects: [
+      { id: "decay", kind: "function", appearance: "primary", formula: "100*0.5^(x/h)", domain: { min: 0, max: 40 } },
+      { id: "now", kind: "marker", x: "s", y: "100*0.5^(s/h)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "remaining", formula: "100*0.5^(s/h)" },
+      { key: "halves", formula: "s/h" },
+    ],
+  }}
+  labels={{
+    h: <>Halbwertszeit <InlineMath math="T" /> (Tage)</>,
+    s: <>Zeit <InlineMath math="t" /> (Tage)</>,
+    remaining: <>Restanteil in Prozent</>,
+    halves: <>Anzahl Halbwertszeiten</>,
+  }}
+/>
+
+Bei <InlineMath math="80\ \text{g}" /> Iod-131 entsprechen vierundzwanzig Tage **drei Halbwertszeiten**, also bleiben <InlineMath math="10\ \text{g}" /> unzerfallen. Die Kurve nähert sich null gleichmäßig an, erreicht sie aber nie ganz.
+
+> Jede Halbwertszeit halbiert den verbleibenden Rest erneut, ganz gleich, wie groß die Anfangsmenge war.
+
+## Nullrate abziehen
+
+Ein echter Zähler registriert immer die **Nullrate** der Umgebung, die konstant bleibt und nicht zerfällt. Bevor du Halbwertszeiten abzählst, ziehst du sie von jedem Messwert ab und erhältst die **korrigierte Zählrate** des Präparats. Miss die Nullrate einige Minuten ohne Präparat und nutze den Mittelwert, damit die Korrektur verlässlich ist. Probiere es im Labor unten aus.
+
+<HalfLifeCounterLab
+  title={<>Halbwertszeit mit Nulleffektkorrektur bestimmen</>}
+  description={
+    <>
+      Das Zählrohr misst einen konstanten Nulleffekt von{" "}
+      <InlineMath math="20\text{ Impulsen min}^{-1}" />, anfangs{" "}
+      <InlineMath math="520\text{ Impulse min}^{-1}" /> und nach{" "}
+      <InlineMath math="12\text{ Stunden}" /> noch{" "}
+      <InlineMath math="145\text{ Impulse min}^{-1}" />.
+    </>
+  }
+  labels={{
+    end: <>Probenrate nach <InlineMath math="12\text{ Stunden}" /></>,
+    halfLife: <>Halbwertszeit</>,
+    start: <>Anfängliche Probenrate</>,
+    viewLabel: "Geiger-Müller-Zählrohr vor einer radioaktiven Probe mit Nulleffektkorrektur",
+  }}
+  background={20}
+  first={520}
+  later={145}
+  time={12}
+/>
+
+Ziehst du <InlineMath math="20" /> Impulse pro Minute ab, werden aus den Messwerten <InlineMath math="500" /> und <InlineMath math="125" />. Das sind genau zwei Halbierungen in <InlineMath math="12" /> Stunden, die Halbwertszeit beträgt also <InlineMath math="6{,}0" /> Stunden. Ohne Korrektur würdest du sie überschätzen.
+
+## Das passende Isotop
+
+Welches Isotop sich für eine Aufgabe eignet, hängt von zwei Eigenschaften ab: von der **Strahlungsart**, die die Reichweite bestimmt, und von der **Halbwertszeit**, die festlegt, wie lange die Quelle nützt und wie lange sie gefährlich bleibt. Eine Quelle im Körper braucht eine kurze Halbwertszeit, eine Quelle in Meldern oder Messgeräten soll dagegen Jahre halten.
+
+### Rauchmelder
+
+Ein Rauchmelder nutzt Americium-241, einen **Alphastrahler** mit einer Halbwertszeit von <InlineMath math="432" /> Jahren. Seine Alphateilchen ionisieren die Luft in einem kleinen Spalt, sodass ein schwacher Strom fließt. Rauch fängt die Teilchen ab, der Strom sinkt, und der Alarm ertönt. Dank der langen Halbwertszeit hält die Quelle so lange wie der Melder.
+
+### Dickenmessung
+
+Fabriken für Papier oder Alufolie setzen eine **Betaquelle** auf eine Seite der Bahn und einen Detektor auf die andere. Wird die Bahn dicker, kommen weniger Betateilchen durch, und die Walzen regeln nach. Alphastrahlung würde vollständig gestoppt, Gammastrahlung käme fast ungeschwächt durch.
+
+### Medizin und Datierung
+
+Kliniken sterilisieren Geräte und behandeln Krebs mit **Gammastrahlung** aus Cobalt-60. Für Untersuchungen im Körper nutzt man Gammastrahler mit Halbwertszeiten von wenigen Stunden, etwa Technetium-99m, damit die Dosis schnell abklingt.
+
+Archäologen datieren Holz und Knochen, indem sie den Rest an **Kohlenstoff-14** messen. Lebewesen nehmen ihn bis zum Tod auf. Danach halbiert er sich alle <InlineMath math="5730" /> Jahre, Holz mit einem Viertel des ursprünglichen Kohlenstoff-14 ist also etwa <InlineMath math="11{.}460" /> Jahre alt.

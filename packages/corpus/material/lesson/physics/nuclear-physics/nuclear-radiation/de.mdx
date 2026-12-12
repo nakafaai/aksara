@@ -1,0 +1,94 @@
+export const metadata = {
+  title: "Kernstrahlung und Zerfallsgleichungen",
+  description:
+    "Vergleiche Alphastrahlung, Betastrahlung und Gammastrahlung, stelle Zerfallsgleichungen auf, miss die Nullrate und geh sicher mit radioaktiven Präparaten um.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Kernphysik",
+};
+
+## Spontan und zufällig
+
+Ein instabiler Kern kann sich in einen stabileren umwandeln, indem er Strahlung aussendet. Dieser **radioaktive Zerfall** geschieht spontan und zufällig. Niemand kann vorhersagen, welcher Kern als Nächstes zerfällt, und weder Erhitzen noch Druck noch chemische Reaktionen beschleunigen ihn. Auch die Richtung der Strahlung ist zufällig.
+
+Henri Becquerel entdeckte die Erscheinung im Jahr <InlineMath math="1896" />, als Uransalze eine lichtdicht verpackte Fotoplatte schwärzten.
+
+Kerne sind meist instabil, weil sie **zu viele Neutronen** enthalten oder schlicht zu schwer sind. Jeder Zerfall bringt den Kern einer stabileren Kombination aus Protonen und Neutronen näher.
+
+## Drei Strahlungsarten
+
+Radioaktive Kerne senden drei Hauptarten von Strahlung aus. Sie unterscheiden sich darin, woraus sie bestehen, wie stark sie die durchquerten Atome ionisieren und wie weit sie in Materie eindringen:
+
+- Ein **Alphateilchen** ist ein Heliumkern mit der Ladung <InlineMath math="+2" />. Es ionisiert stark und wird schon von Papier oder wenigen Zentimetern Luft gestoppt.
+- Ein **Betateilchen** ist ein schnelles Elektron mit der Ladung <InlineMath math="-1" />. Es ionisiert mäßig und wird von wenigen Millimetern Aluminium gestoppt.
+- **Gammastrahlung** ist eine ungeladene elektromagnetische Welle. Sie ionisiert schwach und wird nur durch dickes Blei oder Beton geschwächt.
+
+### Wirkung und Reichweite
+
+Alphateilchen tragen viel Ladung und Bewegungsenergie, reißen deshalb aus vielen Atomen Elektronen heraus und verlieren ihre Energie schnell. Gammastrahlung wechselwirkt selten und **dringt weit ein**. Eine Bleischicht halbiert die Gammaintensität pro Halbwertsdicke, wie das Diagramm unten zeigt.
+
+<MathVisual
+  title={<>Gammastrahlung durchdringt Blei</>}
+  description={
+    <>
+      Anteil der Gammastrahlung in Prozent, der eine Bleischicht der Dicke{" "}
+      <InlineMath math="x" /> in cm durchdringt, bei gewählter Halbwertsdicke.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 6.5 }, y: { min: 0, max: 105 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "d", min: 0.5, max: 2, value: 1.2, step: 0.1, label: "d" },
+      { name: "s", min: 0, max: 6, value: 3.6, step: 0.2, label: "s" },
+    ],
+    objects: [
+      { id: "curve", kind: "function", appearance: "primary", formula: "100*0.5^(x/d)", domain: { min: 0, max: 6 } },
+      { id: "now", kind: "marker", x: "s", y: "100*0.5^(s/d)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "passing", formula: "100*0.5^(s/d)" },
+      { key: "halvings", formula: "s/d" },
+    ],
+  }}
+  labels={{
+    d: <>Halbwertsdicke in cm</>,
+    s: <>Bleidicke in cm</>,
+    passing: <>Durchgelassener Anteil in Prozent</>,
+    halvings: <>Anzahl der Halbierungen</>,
+  }}
+/>
+
+Bei einer Halbwertsdicke von <InlineMath math="1{,}2\ \text{cm}" /> lässt eine <InlineMath math="3{,}6\ \text{cm}" /> dicke Bleischicht nur <InlineMath math="12{,}5\ \%" /> der Gammastrahlung durch. Die Intensität **erreicht nie null**, deshalb brauchen Gammaquellen eine dicke Abschirmung.
+
+### Ablenkung im Feld
+
+Elektrische und magnetische Felder drücken geladene Teilchen zur Seite. Alpha- und Betateilchen werden in **entgegengesetzte Richtungen** abgelenkt, weil ihre Ladungen entgegengesetzte Vorzeichen haben. Betateilchen werden stärker abgelenkt, da sie tausendfach leichter sind. Gammastrahlung ist ungeladen und läuft geradeaus. Richtung und Stärke der Ablenkung verraten, welche Strahlung eine unbekannte Quelle aussendet.
+
+## Gleichungen für Zerfälle
+
+Jede Zerfallsgleichung erhält die **Massenzahl** in der oberen Zeile und die **Kernladungszahl** in der unteren Zeile.
+
+Beim Alphazerfall sinkt die Massenzahl um <InlineMath math="4" /> und die Kernladungszahl um <InlineMath math="2" />. Beim Betazerfall wird ein Neutron zu einem Proton und einem Elektron, sodass die Kernladungszahl um <InlineMath math="1" /> steigt:
+
+<MathContainer>
+<BlockMath math="{}^{226}_{88}\mathrm{Ra} \rightarrow {}^{222}_{86}\mathrm{Rn} + {}^{4}_{2}\mathrm{He}" />
+<BlockMath math="{}^{14}_{6}\mathrm{C} \rightarrow {}^{14}_{7}\mathrm{N} + {}^{0}_{-1}e" />
+</MathContainer>
+
+Alpha- und Betazerfall verwandeln den Kern beide in ein **anderes Element**. Gammastrahlung gibt nur überschüssige Energie eines angeregten Kerns ab, daher ändert sich keine der beiden Zahlen.
+
+## Strahlung nachweisen
+
+Ein **Geiger-Müller-Zählrohr** mit angeschlossenem Zähler weist ionisierende Strahlung nach und zeigt eine Zählrate in Impulsen pro Sekunde oder pro Minute an.
+
+Auch ohne Präparat in der Nähe tickt der Zähler, und zwar wegen der **Nullrate** aus der Umgebungsstrahlung. Ihre Hauptquellen sind Radon in der Luft, Gestein und Gebäude, Nahrung und Getränke sowie kosmische Strahlung. Für die Zählrate des Präparats allein misst du zuerst die Nullrate und ziehst sie ab.
+
+## Strahlenschutz im Alltag
+
+Ionisierende Strahlung kann Zellen töten, **Mutationen** auslösen und Krebs verursachen. Fachleute fassen Präparate mit langen Zangen an, lagern sie in bleiverkleideten Behältern und richten sie nie auf Menschen.
+
+Die Belastung sinkt, wenn du die **Aufenthaltsdauer verkürzt**, den **Abstand vergrößerst** und eine **Abschirmung** zwischen Quelle und Körper bringst. Alphastrahler sind im Körper am gefährlichsten, etwa wenn Radon eingeatmet wird, denn ihre starke Ionisation schädigt die umliegenden Zellen.
+
+> Kurze Zeit, großer Abstand und gute Abschirmung sind die drei Wege, deine Dosis aus jeder radioaktiven Quelle zu senken.
