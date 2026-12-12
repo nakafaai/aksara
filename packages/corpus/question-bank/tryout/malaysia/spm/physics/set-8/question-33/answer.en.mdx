@@ -1,16 +1,34 @@
-# The centre bar is pushed both ways
+# Given
 
-Two friends who pull a child by the arms with equal strength in opposite directions leave the child standing still. Each outer bar carries <InlineMath math="1500\text{ A}" /> against the centre bar's <InlineMath math="3000\text{ A}" />, and opposite currents push apart.
+Three long, straight, parallel bars sit in a row, **each <InlineMath math="0.20\text{ m}" /> from the next**. The centre bar carries <InlineMath math="3000\text{ A}" /> to the cells, and each outer bar carries half of it back. A support every <InlineMath math="2.0\text{ m}" /> takes the magnetic force on one span and can take at most <InlineMath math="1000\text{ N}" />. A long straight wire carrying a current <InlineMath math="I" /> makes this field at a distance <InlineMath math="d" />:
+
+<BlockMath math="B=2.0\times10^{-7}\,\frac{I}{d}" />
+
+At any other bar this field is at right angles to that bar.
+
+# Asked
+
+The net magnetic force on a <InlineMath math="2.0\text{ m}" /> span of the centre bar, the net force on a span of an outer bar, and the largest centre current in a fault before the force on a span is more than a support can take.
+
+# Solution
+
+Two friends who pull a child by the arms with equal strength in opposite directions leave **the child standing still**, and the centre bar is caught between two equal pushes in the same way.
+
+> Opposite currents push each other apart and like currents pull together, with a force that grows with both currents and shrinks with distance. Each bar feels the forces from the other two, with their directions counted.
+
+## The force on the centre bar
+
+Each outer bar carries <InlineMath math="1500\text{ A}" /> against the centre current, and **opposite currents push apart**. The push from one outer bar is:
 
 <BlockMath math="\begin{aligned}
 F&=\left(2.0\times10^{-7}\times\frac{1500}{0.20}\right)\times3000\times2.0=9.0\text{ N}
 \end{aligned}" />
 
-Bar A pushes the centre bar towards C, and bar C pushes it towards A with the same <InlineMath math="9.0\text{ N}" />. **The net force on a span of the centre bar is zero**, even though it carries the biggest current. Adding the two pushes to <InlineMath math="18.0\text{ N}" /> ignores their directions, and it would then make the centre bar's supports the weak point at <InlineMath math="22.4\text{ kA}" />.
+Bar A pushes the centre bar towards C, and bar C pushes it back towards A just as hard, so **the net force on a span of the centre bar is zero**.
 
-# An outer bar feels a push and a pull
+## The force on an outer bar
 
-A magnet on the fridge door can be pushed by one magnet and pulled by another at the same time, and what it feels is the difference. Bar A is pushed away by the centre bar, whose current runs the other way. Bar C, <InlineMath math="0.40\text{ m}" /> away, carries current the same way as A, so it pulls A back towards the middle, only more weakly because it is twice as far and carries half the current.
+Bar A is pushed away by the centre bar, whose current runs the other way. Bar C carries current the same way as A, so **it pulls A back towards the middle**, only more weakly:
 
 <BlockMath math="\begin{aligned}
 F_{\text{B}}&=\left(2.0\times10^{-7}\times\frac{3000}{0.20}\right)\times1500\times2.0=9.0\text{ N}\\
@@ -18,7 +36,7 @@ F_{\text{C}}&=\left(2.0\times10^{-7}\times\frac{1500}{0.40}\right)\times1500\tim
 F&=9.0-2.25=6.75\text{ N}
 \end{aligned}" />
 
-**Each outer bar is pushed outwards, away from the centre bar, with <InlineMath math="6.75\text{ N}" /> per span**. Forgetting the far bar leaves <InlineMath math="9.00\text{ N}" />. Letting the far bar push as well, as if every pair of currents repelled, gives <InlineMath math="11.25\text{ N}" />, but like currents attract.
+The chart below sets out every push and pull on each bar, with forces to the right counted as positive. Compare the net force with the separate pushes on each bar.
 
 <Chart
   title={<>The pushes and pulls on each bar</>}
@@ -34,13 +52,25 @@ F&=9.0-2.25=6.75\text{ N}
   valueLabel="Force (N)"
 />
 
-# A fault hits the force twice
+**On each outer bar the push from the centre bar beats the pull from the far bar**, while the two pushes on the centre bar cancel exactly.
 
-Double the side of a square tile and you need four times the paint, because both the length and the width have grown. In a fault every current grows by the same factor, so every field grows by it too, and the force on a bar goes as the current squared. The outer bars carry the only non-zero force, so they set the limit.
+## The largest current in a fault
+
+Double the side of a square tile and you need four times the paint. In a fault every current grows by the same factor, so **the force on a bar grows as the square of the current**. The outer bars carry the only force that is not zero, so they set the limit:
 
 <BlockMath math="\begin{aligned}
 \frac{F}{6.75}&=\left(\frac{I}{3000}\right)^2\le\frac{1000}{6.75}=148\\
 I&\le3000\times\sqrt{148}=3.65\times10^{4}\text{ A}
 \end{aligned}" />
 
-**The centre bar can carry up to about <InlineMath math="36.5\text{ kA}" /> in a fault**, about twelve times its normal current. The options built on <InlineMath math="9.00\text{ N}" /> and <InlineMath math="11.25\text{ N}" /> carry their slips into this step and give <InlineMath math="31.6\text{ kA}" /> and <InlineMath math="28.3\text{ kA}" />.
+That is about twelve times the normal current, so **the supports leave a wide margin for faults**.
+
+## Answers that lose track of direction
+
+- <InlineMath math="18.0\text{ N}" /> adds the two pushes on the centre bar without their directions, which then gives <InlineMath math="22.4\text{ kA}" />.
+- <InlineMath math="9.00\text{ N}" /> forgets the pull from the far bar and carries the slip on to <InlineMath math="31.6\text{ kA}" />.
+- <InlineMath math="11.25\text{ N}" /> lets the far bar push as well, as if **every pair of currents repelled**, and leads to <InlineMath math="28.3\text{ kA}" />.
+
+# Answer
+
+The net force on a span is **<InlineMath math="0\text{ N}" /> on the centre bar and <InlineMath math="6.75\text{ N}" /> outwards on an outer bar, and the centre bar can carry up to <InlineMath math="36.5\text{ kA}" /> in a fault**.

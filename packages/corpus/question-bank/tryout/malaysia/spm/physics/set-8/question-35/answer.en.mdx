@@ -1,21 +1,48 @@
-# Guess, then test the guess
+# Given
 
-Two rain tanks fill one garden trough through one-way flaps, and the flap from the lower tank only opens if the trough level drops below that tank. Since <InlineMath math="9.0\text{ V}" /> beats <InlineMath math="7.5\text{ V}" />, it is tempting to let the adapter work alone. Then the current is <InlineMath math="(9.0-0.70)/(10+40)=0.166\text{ A}" />, and the panel sits at <InlineMath math="0.166\times40=6.64\text{ V}" />. But <InlineMath math="D_2" /> is forward biased whenever the panel is below <InlineMath math="7.5-0.70=6.80\text{ V}" />, and <InlineMath math="6.64\text{ V}" /> is below that. **The battery cannot stay idle**, so <InlineMath math="0.166\text{ A}" /> with <InlineMath math="0\text{ A}" /> from the battery is the guess, not the answer. The adapter's <InlineMath math="10\,\Omega" /> wastes enough voltage to let the lower supply in.
+A mains adapter with **an e.m.f. of <InlineMath math="9.0\text{ V}" /> and an internal resistance of <InlineMath math="10\,\Omega" />** feeds an alarm panel through diode <InlineMath math="D_1" />. A backup battery of <InlineMath math="7.5\text{ V}" /> with negligible internal resistance feeds the same panel through diode <InlineMath math="D_2" />. Both diodes point towards the panel. A forward biased diode has <InlineMath math="0.70\text{ V}" /> across it, and the panel acts as a fixed <InlineMath math="40\,\Omega" /> resistor.
 
-# The battery props the panel up
+# Asked
 
-A step stool under a sagging shelf takes part of the load once the shelf sinks onto it, and the shelf then sinks no further. With <InlineMath math="D_2" /> conducting, the panel is held at the battery's <InlineMath math="7.5\text{ V}" /> minus its diode's <InlineMath math="0.70\text{ V}" />. Ohm's law gives the panel current, and the adapter's current follows from the voltage left across its own <InlineMath math="10\,\Omega" />.
+The current through the panel, the current the backup battery supplies, and the largest panel current for which the battery still supplies nothing.
+
+# Solution
+
+Two rain tanks fill one garden trough through one-way flaps, and **the flap from the lower tank opens only when the trough level drops below that tank**. The diodes are those flaps, and the panel voltage is the trough level.
+
+> A diode conducts only when its supply side sits more than <InlineMath math="0.70\text{ V}" /> above the panel. Guess which diodes conduct, then check the guess against the panel voltage.
+
+## Testing the adapter alone
+
+Since <InlineMath math="9.0\text{ V}" /> beats <InlineMath math="7.5\text{ V}" />, it is tempting to let the adapter work alone. **That guess sets a panel voltage** that must be compared with the level <InlineMath math="D_2" /> needs:
+
+<BlockMath math="\begin{aligned}
+I&=\frac{9.0-0.70}{10+40}=0.166\text{ A}\\
+V&=0.166\times40=6.64\text{ V}\\
+V_2&=7.5-0.70=6.80\text{ V}
+\end{aligned}" />
+
+The panel would sit below the level that switches <InlineMath math="D_2" /> on, so **the battery cannot stay idle**.
+
+## The currents with both supplies
+
+A step stool under a sagging shelf takes part of the load once the shelf sinks onto it. With <InlineMath math="D_2" /> conducting, **the battery holds the panel at <InlineMath math="6.80\text{ V}" />**, and the adapter supplies what its own <InlineMath math="10\,\Omega" /> allows:
 
 <BlockMath math="\begin{aligned}
 I&=\frac{6.80}{40}=0.170\text{ A}\\
 I_1&=\frac{9.0-0.70-6.80}{10}=0.150\text{ A},\qquad I_2=0.170-0.150=0.0200\text{ A}
 \end{aligned}" />
 
-**The panel draws <InlineMath math="0.170\text{ A}" />, and the battery supplies <InlineMath math="0.0200\text{ A}" /> of it**. Leaving out <InlineMath math="D_2" />'s <InlineMath math="0.70\text{ V}" /> puts the full <InlineMath math="7.5\text{ V}" /> on the panel and gives <InlineMath math="0.188\text{ A}" />, <InlineMath math="0.108\text{ A}" /> and <InlineMath math="0.0800\text{ A}" />, as if the battery's diode cost nothing.
+## The largest current from the adapter alone
 
-# How much the adapter can carry by itself
+A tiring cyclist stays ahead of a steady walker only while still the faster of the two. The adapter holds the panel at <InlineMath math="8.30-10I" /> volts, and **the battery stays out while that is at least <InlineMath math="6.80\text{ V}" />**:
 
-A tiring cyclist stays ahead of a steady walker only while their speed is still above the walker's. The adapter holds the panel at <InlineMath math="8.30-10I" /> volts, and the battery stays out only while that is at least <InlineMath math="6.80\text{ V}" />. That is <InlineMath math="10I\le1.50" />. **A panel drawing up to <InlineMath math="0.150\text{ A}" /> would run on the adapter alone**. The two diode drops cancel here, so the limit is simply <InlineMath math="(9.0-7.5)/10" />. Forgetting <InlineMath math="D_1" /> and working from <InlineMath math="9.0-6.80" /> gives <InlineMath math="0.220\text{ A}" />, which leaves the adapter's own diode out of its path.
+<BlockMath math="\begin{aligned}
+8.30-10I&\ge6.80\\
+I&\le0.150\text{ A}
+\end{aligned}" />
+
+The chart below plots the voltage each supply path can hold at the panel against the panel current. Find where the adapter's line drops to the battery's level.
 
 <Chart
   title={<>Voltage each path can hold at the panel</>}
@@ -28,3 +55,15 @@ A tiring cyclist stays ahead of a steady walker only while their speed is still 
   ]}
   valueLabel="Voltage (V)"
 />
+
+**Left of <InlineMath math="0.150\text{ A}" /> the adapter manages alone**, and since the two diode drops cancel, the limit is simply the <InlineMath math="1.5\text{ V}" /> gap between the supplies divided by <InlineMath math="10\,\Omega" />.
+
+## Answers that drop a diode
+
+- <InlineMath math="0.166\text{ A}" /> with nothing from the battery is the adapter guess, which leaves the panel too low to keep <InlineMath math="D_2" /> off.
+- <InlineMath math="0.188\text{ A}" />, <InlineMath math="0.108\text{ A}" /> and <InlineMath math="0.0800\text{ A}" /> leave out the <InlineMath math="0.70\text{ V}" /> across <InlineMath math="D_2" />, as if **the battery's diode cost nothing**.
+- <InlineMath math="0.220\text{ A}" /> works from <InlineMath math="9.0-6.80" /> and leaves the adapter's own diode out of its path.
+
+# Answer
+
+The panel draws **<InlineMath math="0.170\text{ A}" />, the battery supplies <InlineMath math="0.0200\text{ A}" />, and the panel could draw up to <InlineMath math="0.150\text{ A}" /> with the battery idle**.

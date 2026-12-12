@@ -1,21 +1,48 @@
-# Tebak dulu, lalu uji tebakannya
+# Diketahui
 
-Dua tangki air hujan mengisi satu bak taman lewat katup satu arah, dan katup dari tangki yang lebih rendah baru terbuka kalau permukaan air di bak turun di bawah tangki itu. Karena <InlineMath math="9{,}0\text{ V}" /> lebih tinggi daripada <InlineMath math="7{,}5\text{ V}" />, rasanya wajar membiarkan adaptor bekerja sendirian. Maka arusnya <InlineMath math="(9{,}0-0{,}70)/(10+40)=0{,}166\text{ A}" />, dan panel berada di <InlineMath math="0{,}166\times40=6{,}64\text{ V}" />. Namun <InlineMath math="D_2" /> terbias maju setiap kali panel di bawah <InlineMath math="7{,}5-0{,}70=6{,}80\text{ V}" />, dan <InlineMath math="6{,}64\text{ V}" /> ada di bawah nilai itu. **Baterai tidak bisa tetap menganggur**, jadi <InlineMath math="0{,}166\text{ A}" /> dengan <InlineMath math="0\text{ A}" /> dari baterai hanyalah tebakan, bukan jawaban. Hambatan <InlineMath math="10\,\Omega" /> milik adaptor membuang cukup banyak tegangan sehingga sumber yang lebih rendah ikut masuk.
+Sebuah adaptor listrik dengan **GGL <InlineMath math="9{,}0\text{ V}" /> dan hambatan dalam <InlineMath math="10\,\Omega" />** memasok panel alarm lewat dioda <InlineMath math="D_1" />. Baterai cadangan <InlineMath math="7{,}5\text{ V}" /> dengan hambatan dalam yang bisa diabaikan memasok panel yang sama lewat dioda <InlineMath math="D_2" />. Kedua dioda mengarah ke panel. Dioda berbias maju memiliki tegangan <InlineMath math="0{,}70\text{ V}" />, dan panel berperilaku sebagai resistor tetap <InlineMath math="40\,\Omega" />.
 
-# Baterai menopang tegangan panel
+# Ditanyakan
 
-Bangku kecil di bawah rak yang melengkung ikut menanggung beban begitu rak turun menyentuhnya, dan rak tidak turun lagi. Saat <InlineMath math="D_2" /> menghantar, panel tertahan di <InlineMath math="7{,}5\text{ V}" /> baterai dikurangi <InlineMath math="0{,}70\text{ V}" /> diodenya. Hukum Ohm memberi arus panel, dan arus adaptor didapat dari tegangan yang tersisa di <InlineMath math="10\,\Omega" /> miliknya sendiri.
+Arus lewat panel, arus yang dipasok baterai cadangan, dan arus panel terbesar yang membuat baterai masih tidak memasok apa pun.
+
+# Penyelesaian
+
+Dua tangki air hujan mengisi satu bak taman lewat katup satu arah, dan **katup dari tangki yang lebih rendah baru terbuka saat permukaan bak turun di bawah tangki itu**. Dioda adalah katupnya, dan tegangan panel adalah permukaan bak.
+
+> Dioda hanya menghantar saat sisi sumbernya lebih dari <InlineMath math="0{,}70\text{ V}" /> di atas panel. Tebak dioda mana yang menghantar, lalu periksa tebakan itu dengan tegangan panel.
+
+## Menguji adaptor sendirian
+
+Karena <InlineMath math="9{,}0\text{ V}" /> lebih tinggi daripada <InlineMath math="7{,}5\text{ V}" />, rasanya wajar membiarkan adaptor bekerja sendirian. **Tebakan itu menghasilkan tegangan panel** yang harus dibandingkan dengan batas yang dibutuhkan <InlineMath math="D_2" />:
+
+<BlockMath math="\begin{aligned}
+I&=\frac{9{,}0-0{,}70}{10+40}=0{,}166\text{ A}\\
+V&=0{,}166\times40=6{,}64\text{ V}\\
+V_2&=7{,}5-0{,}70=6{,}80\text{ V}
+\end{aligned}" />
+
+Panel akan berada di bawah batas yang menyalakan <InlineMath math="D_2" />, jadi **baterai tidak bisa tetap menganggur**.
+
+## Arus saat kedua sumber bekerja
+
+Bangku kecil di bawah rak yang melengkung ikut menanggung beban begitu rak turun menyentuhnya. Saat <InlineMath math="D_2" /> menghantar, **baterai menahan panel di <InlineMath math="6{,}80\text{ V}" />**, dan adaptor memasok sebanyak yang diizinkan <InlineMath math="10\,\Omega" /> miliknya:
 
 <BlockMath math="\begin{aligned}
 I&=\frac{6{,}80}{40}=0{,}170\text{ A}\\
 I_1&=\frac{9{,}0-0{,}70-6{,}80}{10}=0{,}150\text{ A},\qquad I_2=0{,}170-0{,}150=0{,}0200\text{ A}
 \end{aligned}" />
 
-**Panel menarik <InlineMath math="0{,}170\text{ A}" />, dan baterai menyumbang <InlineMath math="0{,}0200\text{ A}" /> darinya**. Melupakan <InlineMath math="0{,}70\text{ V}" /> pada <InlineMath math="D_2" /> menaruh <InlineMath math="7{,}5\text{ V}" /> penuh di panel dan memberi <InlineMath math="0{,}188\text{ A}" />, <InlineMath math="0{,}108\text{ A}" />, dan <InlineMath math="0{,}0800\text{ A}" />, seakan-akan dioda baterai tidak memakan tegangan sama sekali.
+## Arus terbesar dari adaptor sendirian
 
-# Seberapa jauh adaptor sanggup sendirian
+Pesepeda yang mulai lelah tetap di depan pejalan kaki yang tenang hanya selama ia masih lebih cepat. Adaptor menahan panel di <InlineMath math="8{,}30-10I" /> volt, dan **baterai tetap diam selama nilai itu paling kecil <InlineMath math="6{,}80\text{ V}" />**:
 
-Pesepeda yang mulai lelah hanya tetap di depan pejalan kaki yang berjalan tenang selama lajunya masih di atas laju pejalan kaki itu. Adaptor menahan panel di <InlineMath math="8{,}30-10I" /> volt, dan baterai tetap diam hanya selama nilai itu paling sedikit <InlineMath math="6{,}80\text{ V}" />. Syaratnya <InlineMath math="10I\le1{,}50" />. **Panel yang menarik sampai <InlineMath math="0{,}150\text{ A}" /> akan berjalan dengan adaptor saja**. Dua tegangan dioda saling menghapus di sini, jadi batasnya cukup <InlineMath math="(9{,}0-7{,}5)/10" />. Melupakan <InlineMath math="D_1" /> dan menghitung dari <InlineMath math="9{,}0-6{,}80" /> memberi <InlineMath math="0{,}220\text{ A}" />, yang membuang dioda adaptor dari jalurnya sendiri.
+<BlockMath math="\begin{aligned}
+8{,}30-10I&\ge6{,}80\\
+I&\le0{,}150\text{ A}
+\end{aligned}" />
+
+Grafik di bawah memplot tegangan yang bisa ditahan tiap jalur sumber di panel terhadap arus panel. Cari titik saat garis adaptor turun ke tingkat baterai.
 
 <Chart
   title={<>Tegangan yang sanggup dijaga tiap jalur di panel</>}
@@ -28,3 +55,15 @@ Pesepeda yang mulai lelah hanya tetap di depan pejalan kaki yang berjalan tenang
   ]}
   valueLabel="Tegangan (V)"
 />
+
+**Di kiri <InlineMath math="0{,}150\text{ A}" /> adaptor sanggup bekerja sendirian**, dan karena kedua penurunan dioda saling meniadakan, batas itu cukup selisih <InlineMath math="1{,}5\text{ V}" /> antara kedua sumber dibagi <InlineMath math="10\,\Omega" />.
+
+## Jawaban yang melupakan satu dioda
+
+- <InlineMath math="0{,}166\text{ A}" /> tanpa arus dari baterai adalah tebakan adaptor saja, yang membuat panel terlalu rendah untuk menjaga <InlineMath math="D_2" /> tetap mati.
+- <InlineMath math="0{,}188\text{ A}" />, <InlineMath math="0{,}108\text{ A}" />, dan <InlineMath math="0{,}0800\text{ A}" /> melupakan <InlineMath math="0{,}70\text{ V}" /> pada <InlineMath math="D_2" />, seakan-akan **dioda baterai tidak memakan tegangan**.
+- <InlineMath math="0{,}220\text{ A}" /> berangkat dari <InlineMath math="9{,}0-6{,}80" /> dan melupakan dioda milik adaptor di jalurnya.
+
+# Jawaban
+
+Panel menarik **<InlineMath math="0{,}170\text{ A}" />, baterai memasok <InlineMath math="0{,}0200\text{ A}" />, dan panel bisa menarik sampai <InlineMath math="0{,}150\text{ A}" /> tanpa bantuan baterai**.
